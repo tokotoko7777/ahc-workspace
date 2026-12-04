@@ -13,12 +13,22 @@ int main() {
         const int mid=rng()%Maze::cells;
         for(int i=0;i<Maze::cells;++i) if(i!=m.target)
             mass[i]=(rng()%65536+1.)*std::exp(-(std::abs(i/20-mid/20)+std::abs(i%20-mid%20))/(1.+run%5));
-        const double total=std::accumulate(mass.begin(),mass.end(),0.);
         int wall=m.funnel_site(1+run%2);
         if(wall<0 || run%3==0) {
             do { wall=rng()%Maze::cells; }
             while(wall==m.target || std::none_of(m.next[wall].begin(),m.next[wall].end(),[&](int to){return to==wall;}));
         }
+        if(run%2==0) for(int d=0;d<4;++d) {
+            if(m.next[wall][d]!=wall) continue;
+            int u=wall;
+            for(int r=1;r<=18;++r) {
+                int v=m.next[u][d^1];
+                if(v==u || v==m.target) break;
+                u=v;
+                if(r==1+run%7 || run%6==0) mass[u]+=3e6/r;
+            }
+        }
+        const double total=std::accumulate(mass.begin(),mass.end(),0.);
         double best=.025;
         std::pair<int,int> expected{-1,0};
         for(int d=0;d<4;++d) if(m.next[wall][d]==wall) {
