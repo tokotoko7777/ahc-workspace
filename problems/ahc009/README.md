@@ -56,3 +56,11 @@ python3 problems/ahc009/replay_action_archive.py \
   problems/ahc009/benchmarks/official-staged-seed-best-actions.tsv \
   "$AHC009_INPUT_DIR" "$AHC009_VIS"
 ```
+
+### 現時点の公式配布100件ベスト: 7,465,913,748
+
+同じ制限時間の対照7,446,875,233から＋19,038,515、69改善・31悪化、最大1.546574秒で全件合法。未使用40件＋5,965,427。初期解を磨く際に各方向に共通する期待値を除き、方向ごとの差分だけを計算した。
+
+- [単体GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/3e3f3da08034bc59056a81a900d1063f5427e856/problems/ahc009/main.cpp)
+- [固定出力100件](benchmarks/official-grid-coordinate-best-actions.tsv)・[対照との比較](benchmarks/official-grid-coordinate.tsv)・[未使用40件](benchmarks/grid-coordinate-confirm.tsv)
+- 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-grid-coordinate-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`
