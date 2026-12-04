@@ -1,0 +1,26 @@
+# AHC009 研究記録
+
+[公式問題文](https://atcoder.jp/contests/ahc009/tasks/ahc009_a)・[公式ツール](https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60.zip)。20×20の迷路で指示を忘れても早く到着できる200手以内の操作列を求める。1始まりの最初の到着手を t とし、得点は round(250000 × E[401−t])。未到着の寄与は0。2秒・1024 MiB。公式ツールの配布100件はseed 0〜99で、本番と同一とは確認していない。
+
+## 2026-12-04
+
+- 調査時の main: `9fb81532ac1f2092309b1e2887756e6c590c9c4d`。作業開始時に名前で確認できた関連PR・リモートブランチなし。
+- ローカルに残っていた既存版 `84e2867fb8cfae68bac4325f7b7b35453a46b723` は隣接2手を16通り厳密評価する。これを単一ファイルとして `cf290542340eee432fbf3f5da4368c9ac189a37c` に保存し、GitHubから同一blobを読み戻した。 `-DAHC_SINGLE_BASE` は旧来の1手版。
+- 本番1位 7,547,834,181 は既存記録で [ALE-BenchのAHC009順位・得点CSV](https://huggingface.co/datasets/SakanaAI/ALE-Bench/blob/main/ahc009.zip) から確認されている。ここでは公式配布ケースのみを比較し、本番超えは未判定。非公開入力、他人の解説・ソースは使用しない。
+- 実験 `72c6cf9f425da8857bfad5f4373c87dafad14648` は分布と後半評価をつなぎ、連続する3手を64通り比較する。比較対照は同じ時間上限で2手の探索を増やす版。両方で1525msの終了目安を使用。前進の全200手再計算による独立照合済み。得点は採点完了前なので未記入。
+
+## 再現
+
+ツールZIPのSHA-256は `550e01f0eef9aaf24e0f28958d9f490a766984dcf93af8110d852df245067e2a`。展開して `cargo build --release --locked --bin gen --bin vis`。以下の環境変数を生成済みツールへの絶対パスに設定する。
+
+```bash
+cd problems/ahc009
+g++ -std=gnu++23 -DAHC_SINGLE_BASE main.cpp -o single
+g++ -std=gnu++23 main.cpp -o pairs
+python3 benchmark.py "$PUBLIC_IN" baseline "$VIS" ./single ./pairs
+g++ -std=gnu++23 -DAHC_EXTRA_PAIRS_EXPERIMENT experiments/three-neighborhood.cpp -o long-pairs
+g++ -std=gnu++23 -DAHC_TRIPLE_EXPERIMENT experiments/three-neighborhood.cpp -o triples
+python3 benchmark.py "$DEV_IN" triples-ab "$VIS" ./long-pairs ./triples
+```
+
+開発16件のseed: Pythonで `int.from_bytes(hashlib.sha256(f'ahc009-workspace-20261204-dev:{i}'.encode()).digest()[:8],'little')` を i=0〜15 について1行ずつ出し、公式genに渡す。時間制限で試す回数が変わるため、測定を並列にせず同じCPUで比較する。
