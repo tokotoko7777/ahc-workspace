@@ -40,6 +40,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
+#define AHC_DISTINCT_PREFIX_RESTART
 #pragma GCC optimize("O3")
 #include <algorithm>
 #include <array>
@@ -661,6 +662,10 @@ int main() {
         if(cache.score()>best_score) { best_score=cache.score(); best=cache.actions(); }
     };
     std::array<int,4> directions{0,1,2,3};
+#ifdef AHC_DISTINCT_PREFIX_RESTART
+    struct Reserve { std::vector<int> actions; double score; bool tried=false; };
+    std::vector<Reserve> reserves;
+#endif
     std::set<std::vector<int>> initialized;
     do {
         for(double scale : {1.0, 1.0/(1.0-maze.forget), 1.35/(1.0-maze.forget)}) {
@@ -750,6 +755,10 @@ int main() {
     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
 #endif
     for(auto& seed:seeds) advance_seed(seed,10);
+#ifdef AHC_DISTINCT_PREFIX_RESTART
+    for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+        reserves.push_back({std::move(seed.actions),seed.score});
+#endif
 #else
     improve(best);
 #ifdef AHC_FUNNEL_ADDITIVE
@@ -820,6 +829,29 @@ int main() {
     std::mt19937 search_rng(1909924);
     auto search=best;
     int same=0;
+#ifdef AHC_DISTINCT_PREFIX_RESTART
+    int stalls=0;
+    auto reroot=[&]{
+        if((stalls++%4)!=1) return false;
+        Reserve* candidate=nullptr;
+        double rating=-1e100;
+        for(auto& seed:reserves){
+            if(seed.tried || seed.score<best_score-14.) continue;
+            int diff=0;
+            constexpr int early=80;
+            for(int t=0;t<early;++t) diff+=seed.actions[t]!=best[t];
+            if(diff<12) continue;
+            // Prefer promising seeds with a genuinely different early route.
+            const double rank=seed.score+.06*diff;
+            if(rank>rating){candidate=&seed;rating=rank;}
+        }
+        if(!candidate) return false;
+        candidate->tried=true;
+        search=candidate->actions;
+        same=0;
+        return true;
+    };
+#endif
 #ifdef AHC_SPLICE_EXPERIMENT
     int restarts=0, splices=0, accepted=0;
     ForwardBackwardDP<int> donor(Maze::cells), anchor(Maze::cells);
@@ -862,6 +894,9 @@ int main() {
                 same=0;
                 continue;
             }
+#endif
+#ifdef AHC_DISTINCT_PREFIX_RESTART
+            if(reroot()) continue;
 #endif
             search=best;
             const int width=4+int(search_rng()%11);
