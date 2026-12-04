@@ -2509,3 +2509,7 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 ### AHC009 追記 (2026-12-04 20:10 UTC)
 
 公式配布100件の新ベスト **7,487,082,878**（前ベスト＋2,245,270）。同時間の対照＋4,654,658（45改善・40悪化・15同点）、未使用40件＋2,259,097。全件合法、最長1.5441秒、固定出力100件を両採点器で再検証。序盤が異なる有望な初期解にも終盤の探索を振り分ける。作業ブランチ `codex/ahc009-research-20261204` の [単体C++23](https://github.com/tokotoko7777/ahc-workspace/blob/bf931506877d6889119d9bda3f8c7df1ee9cf404/problems/ahc009/main.cpp) と [固定出力](https://github.com/tokotoko7777/ahc-workspace/blob/830a269f8261aa911da63c72fed2eee69642fbb3/problems/ahc009/benchmarks/official-distinct-prefix-best-actions.tsv)。本番1位7,547,834,181との同条件は未確認、未マージ。部分列回転は開発32件で−294,776のため見送り。次は高速化後の終盤探索で3手同時評価を高速化し、同時間で別経路を掘り直す回数を増やして再比較する。
+
+### AHC009 追記 (2026-12-04 21:00 UTC)
+
+公式配布100件ベスト **7,497,190,512**（前ベスト＋10,107,634、同時間対照＋10,195,653、56/8/36）。未使用40件＋608,396。全件合法、最大1.540225秒。3手同時評価の積和を並列化、固定作業量で評価結果が一致し時間31.94%減。[採用ソース](https://github.com/tokotoko7777/ahc-workspace/blob/69512eb9146912035e740c469e50d7b355ca783f/problems/ahc009/main.cpp)・[出力100件](https://github.com/tokotoko7777/ahc-workspace/blob/7b05697f817f0aaf9847b20b2e1ec7edd485098c/problems/ahc009/benchmarks/official-distinct-packed-best-actions.tsv)。作業ブランチ `codex/ahc009-research-20261204`、本番1位7,547,834,181とは同条件未確認、未マージ。次はゼロ確率の先頭・末尾を積和から落とせるか測る。
