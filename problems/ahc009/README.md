@@ -35,3 +35,9 @@ g++ -std=gnu++23 -DAHC_DISABLE_FUNNEL_ADDITIVE main.cpp -o /tmp/ahc009-no-waypoi
 python3 benchmark.py tools/in results-funnel tools/target/release/vis /tmp/ahc009-no-waypoints /tmp/ahc009-best
 ```
 Run serially on an otherwise idle CPU. Wall-clock search can yield different scores between runs. See [all 100 paired scores](benchmarks/official-funnel-add.tsv), [first unseen 24](benchmarks/funnel-portfolio.tsv), and [earlier experiments](benchmarks/20261204-funnel-and-five.md). The previous version is preserved at `6e62e200beef87faaa23b9f02d88f4f008685d33`.
+
+## Straight-run portfolio (current distributed best)
+
+`main.cpp` at `304f28e6352f2fff0fbd685f9c1e696bcf48418a` adds at most two initial schedules from a shortest-path search over straight runs. Buffer additional repeats when a wall or the target can absorb overshoot; penalize uncertainty when a run ends at an open junction. The default retains the previous waypoint portfolio and search, and can be built as submitted with `g++ -std=gnu++23 main.cpp -o /tmp/ahc009-best`.
+
+Official distributed 100: **7,430,092,573** versus 7,358,967,042 with the same 1525 ms budget and run routes disabled (51 wins, 41 losses, 8 ties, +71,125,531; all 100 legal, worst 1.551 s). The previous measured best was 7,363,254,739. Fresh generated 40: +22,331,422 (24/15/1). Reproduce paired benchmark using `-DAHC_DISABLE_RUN_ROUTES` for the control. [Public distributed 100 ledger](benchmarks/official-run-routes.tsv), [unseen 40 ledger](benchmarks/run-routes-confirm.tsv). System tests are not proven identical; no ranking claim. Previous executable source remains at `c5c012e53a3a60a1a477622f9bfdb9d09bb39cfb`.
