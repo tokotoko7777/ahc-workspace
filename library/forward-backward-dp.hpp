@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <cstddef>
@@ -65,18 +66,7 @@ class ForwardBackwardDP {
   template <class Transitions>
   Real score_if_changed(std::size_t position, const Action& action, Transitions&& transitions) const {
     check_position(position);
-    Real result = prefix_score_[position];
-    for (int from = 0; from < states_; ++from) {
-      const Real probability = forward_[position][from];
-      if (probability == Real{0}) continue;
-      Real value = 0;
-      transitions(position, from, action, [&](int to, Real p, Real reward) {
-        check_edge(to, p, reward);
-        if (p != Real{0}) value += p * (reward + (to < 0 ? Real{0} : backward_[position + 1][to]));
-      });
-      result += probability * value;
-    }
-    return result;
+    return score_at(position, action, transitions);
   }
 
   template <class Transitions>
@@ -90,6 +80,53 @@ class ForwardBackwardDP {
     ready_ = true;
   }
 
+  // For a small fixed action set, visit each active state once per turn.
+  // Each action still accumulates its terms in the original state order.
+  template<std::size_t K, class Transitions>
+  std::size_t coordinate_sweep_fixed(bool reverse, const std::array<Action,K>& choices,
+                                    Transitions&& transitions, Real min_gain=Real{0}) {
+    check_ready();
+    if (!(min_gain >= Real{0})) throw std::invalid_argument("invalid minimum gain");
+    ready_=false;
+    std::size_t changed=0, n=actions_.size();
+    for(std::size_t k=0;k<n;++k) {
+      const std::size_t t=reverse ? n-1-k : k;
+      std::array<Real,K> values;
+      values.fill(prefix_score_[t]);
+      for(int from=0;from<states_;++from) {
+        const Real probability=forward_[t][from];
+        if(probability==Real{0}) continue;
+        for(std::size_t j=0;j<K;++j) {
+          Real value=0;
+          transitions(t,from,choices[j],[&](int to,Real p,Real reward) {
+            check_edge(to,p,reward);
+            if(p!=Real{0}) value+=p*(reward+(to<0?Real{0}:backward_[t+1][to]));
+          });
+          values[j]+=probability*value;
+        }
+      }
+      Action old=actions_[t], selected=old;
+      // For code using a proper exhaustive alphabet never re-evaluate the old action.
+      Real old_value=prefix_score_[t];
+      bool found=false;
+      for(std::size_t j=0;j<K;++j) if(choices[j]==old) {
+        old_value=values[j]; found=true; break;
+      }
+      if(!found) old_value=score_at(t,old,transitions);
+      Real best=old_value+min_gain;
+      for(std::size_t j=0;j<K;++j)
+        if(values[j]>best) { best=values[j]; selected=choices[j]; }
+      if(!(selected==old)) { actions_[t]=std::move(selected); ++changed; }
+      if(reverse) advance_backward(t,transitions);
+      else advance_forward(t,transitions);
+    }
+    if(reverse) for(std::size_t t=0;t<n;++t) advance_forward(t,transitions);
+    else for(std::size_t t=n;t>0;--t) advance_backward(t-1,transitions);
+    refresh_score();
+    ready_=true;
+    return changed;
+  }
+
   Real score() const { check_ready(); return score_; }
   const std::vector<Action>& actions() const { check_ready(); return actions_; }
 
@@ -101,6 +138,21 @@ class ForwardBackwardDP {
   std::vector<std::vector<Real>> forward_, backward_;
   std::vector<Real> prefix_score_;
 
+  template <class Transitions>
+  Real score_at(std::size_t position, const Action& action, Transitions& transitions) const {
+    Real result = prefix_score_[position];
+    for (int from = 0; from < states_; ++from) {
+      const Real probability = forward_[position][from];
+      if (probability == Real{0}) continue;
+      Real value = 0;
+      transitions(position, from, action, [&](int to, Real p, Real reward) {
+        check_edge(to, p, reward);
+        if (p != Real{0}) value += p * (reward + (to < 0 ? Real{0} : backward_[position + 1][to]));
+      });
+      result += probability * value;
+    }
+    return result;
+  }
   void check_ready() const {
     if (!ready_) throw std::logic_error("build a valid cache first");
   }
