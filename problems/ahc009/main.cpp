@@ -1,3 +1,4 @@
+#define AHC_PARALLEL_TRIPLE_DOT
 #ifndef AHC_DISABLE_GRID_RESTARTS
 #define AHC_GRID_RESTARTS
 #endif
@@ -502,11 +503,33 @@ int triple_sweep(const Maze& m, std::vector<int>& a, int offset) {
             back(suffix[t+3],tail[x],t+2,x);
         }
         for(int b=0;b<4;++b) for(int c=0;c<4;++c) back(tail[c],two[4*b+c],t+1,b);
+#ifdef AHC_PARALLEL_TRIPLE_DOT
+        // Each of the four lanes is a separate dot product. The same
+        // left-to-right floating-point addition order is kept within a lane.
+        using D2=double __attribute__((vector_size(16)));
+        std::array<D2,N> front01,front23;
+        for(int i=0;i<N;++i) {
+            front01[i]=D2{fwd[0][i],fwd[1][i]};
+            front23[i]=D2{fwd[2][i],fwd[3][i]};
+        }
+        std::array<std::array<double,4>,16> values;
+        for(int yz=0;yz<16;++yz){
+            D2 a01{now[0],now[1]},a23{now[2],now[3]};
+            for(int i=0;i<N;++i){
+                const D2 b{two[yz][i],two[yz][i]};
+                a01+=front01[i]*b;
+                a23+=front23[i]*b;
+            }
+            values[yz]={a01[0],a01[1],a23[0],a23[1]};
+        }
+        auto value=[&](int x,int yz){return values[yz][x];};
+#else
         auto value=[&](int x,int yz) {
             double v=now[x];
             for(int i=0;i<N;++i) v+=fwd[x][i]*two[yz][i];
             return v;
         };
+#endif
         int bx=a[t], byz=4*a[t+1]+a[t+2];
         double best=value(bx,byz)+1e-9;
         for(int x=0;x<4;++x) for(int yz=0;yz<16;++yz) {
