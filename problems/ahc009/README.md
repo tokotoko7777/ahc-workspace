@@ -42,7 +42,7 @@ Run serially on an otherwise idle CPU. Wall-clock search can yield different sco
 
 Official distributed 100: **7,430,092,573** versus 7,358,967,042 with the same 1525 ms budget and run routes disabled (51 wins, 41 losses, 8 ties, +71,125,531; all 100 legal, worst 1.551 s). The previous measured best was 7,363,254,739. Fresh generated 40: +22,331,422 (24/15/1). Reproduce paired benchmark using `-DAHC_DISABLE_RUN_ROUTES` for the control. [Public distributed 100 ledger](benchmarks/official-run-routes.tsv), [unseen 40 ledger](benchmarks/run-routes-confirm.tsv). System tests are not proven identical; no ranking claim. Previous executable source remains at `c5c012e53a3a60a1a477622f9bfdb9d09bb39cfb`.
 
-### 現時点の公式配布100件ベスト: 7,449,206,413
+### 旧ベスト: 7,449,206,413
 
 同じ1.525秒の探索予算で初期解を段階的に改善する版を採用。対照 7,439,756,701 から +9,449,712、37改善・41悪化・22同点（最大1.5815秒、全件合法）。未使用40ケースは +9,087,912。公式配布ケースの結果で、本番順位の判定ではない。
 
@@ -57,7 +57,7 @@ python3 problems/ahc009/replay_action_archive.py \
   "$AHC009_INPUT_DIR" "$AHC009_VIS"
 ```
 
-### 現時点の公式配布100件ベスト: 7,465,913,748
+### 旧ベスト: 7,465,913,748
 
 同じ制限時間の対照7,446,875,233から＋19,038,515、69改善・31悪化、最大1.546574秒で全件合法。未使用40件＋5,965,427。初期解を磨く際に各方向に共通する期待値を除き、方向ごとの差分だけを計算した。
 
@@ -65,7 +65,7 @@ python3 problems/ahc009/replay_action_archive.py \
 - [固定出力100件](benchmarks/official-grid-coordinate-best-actions.tsv)・[対照との比較](benchmarks/official-grid-coordinate.tsv)・[未使用40件](benchmarks/grid-coordinate-confirm.tsv)
 - 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-grid-coordinate-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`
 
-### 現時点の公式配布100件ベスト: 7,484,837,608
+### 旧ベスト: 7,484,837,608
 
 同じ制限時間の対照7,467,793,399から＋17,044,209、78改善・19悪化・3同点、最長1.596915秒で全件合法。未使用40件＋20,556,950。初期のランダムやり直しに格子専用の高速評価を適用し、12回のまま終盤の探索時間を確保した。
 
@@ -81,4 +81,4 @@ python3 problems/ahc009/replay_action_archive.py \
 - 未使用40件: 2,985,888,875→2,988,147,972（＋2,259,097、18改善・15悪化・7同点）。大会本番と同じケースかは未確認。
 - [単体GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/bf931506877d6889119d9bda3f8c7df1ee9cf404/problems/ahc009/main.cpp)・[配布100件の対照](benchmarks/official-distinct-prefix.tsv)・[未使用40件](benchmarks/distinct-prefix-confirm.tsv)・[固定出力](benchmarks/official-distinct-prefix-best-actions.tsv)
 - 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-distinct-prefix-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`（公式・独立の両採点器で得点一致を確認済み）。
-- 不採用: 部分列を回転させるキックは、96%以上のケースで何らかの点差があったものの、開発32件で−294,776（15改善・17悪化、上位2改善除外で−1,366,050）。[実験コード](experiments/rotation-kick.cpp)・[対照](benchmarks/rotation-kick-dev.tsv)。
+- 不採用: 部分列を回転させるキックは、開発32件で−294,776（15改善・17悪化、上位2改善除外で−1,366,050）。[実験コード](experiments/rotation-kick.cpp)・[対照](benchmarks/rotation-kick-dev.tsv)。
