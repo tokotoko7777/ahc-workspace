@@ -72,3 +72,13 @@ python3 problems/ahc009/replay_action_archive.py \
 - [単体GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/140c47c4b2c424890fa90410b775c4362bd42c3d/problems/ahc009/main.cpp)
 - [固定出力100件](benchmarks/official-grid-restarts-best-actions.tsv)・[対照との比較](benchmarks/official-grid-restarts.tsv)・[未使用40件](benchmarks/grid-restarts-confirm.tsv)
 - 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-grid-restarts-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`
+
+### 2026-12-04 20:10 UTC: 公式配布100件ベスト 7,487,082,878
+
+終盤が停滞した際、一定間隔で、最初の80手のうち12手以上が異なる初期解に切り替える。候補は現在の最良解と差が350万点以内で未使用のものから選ぶ。探索上限は同じ1.525秒。
+
+- 公式配布100件: 対照7,482,428,220→7,487,082,878（＋4,654,658、45改善・40悪化・15同点、上位2改善除外でも＋1,563,134）。最長1.544049秒、全件合法。
+- 未使用40件: 2,985,888,875→2,988,147,972（＋2,259,097、18改善・15悪化・7同点）。大会本番と同じケースかは未確認。
+- [単体GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/bf931506877d6889119d9bda3f8c7df1ee9cf404/problems/ahc009/main.cpp)・[配布100件の対照](benchmarks/official-distinct-prefix.tsv)・[未使用40件](benchmarks/distinct-prefix-confirm.tsv)・[固定出力](benchmarks/official-distinct-prefix-best-actions.tsv)
+- 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-distinct-prefix-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`（公式・独立の両採点器で得点一致を確認済み）。
+- 不採用: 部分列を回転させるキックは、96%以上のケースで何らかの点差があったものの、開発32件で−294,776（15改善・17悪化、上位2改善除外で−1,366,050）。[実験コード](experiments/rotation-kick.cpp)・[対照](benchmarks/rotation-kick-dev.tsv)。
