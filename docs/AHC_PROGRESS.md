@@ -2487,3 +2487,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - 公式配布100ケースのベストは **7,430,092,573**（[C++](https://github.com/tokotoko7777/ahc-workspace/blob/304f28e6352f2fff0fbd685f9c1e696bcf48418a/problems/ahc009/main.cpp)、[行動列つき固定記録](https://github.com/tokotoko7777/ahc-workspace/blob/4a5f14003b7ce75a05001f56951cba69898fccc4/problems/ahc009/benchmarks/official-run-routes-best-actions.tsv)）。公式採点器と独立実装で再採点して一致。順位判定は未判定、mainへの反映なし。
 - 3手評価の内積を、加算順を保ったまま別出力間で並列化。固定1,440スイープで35.5%時間短縮、開発28件＋6,260,540点、未使用40件＋1,164,559点。公式配布100件では同一時間の対照7,429,854,699→7,419,584,915、56改善・32悪化・12同点、100件合法（[比較](https://github.com/tokotoko7777/ahc-workspace/blob/ffa4f3040978491dffaa5fb8393927d3c1983a38/problems/ahc009/benchmarks/official-triple-packed.tsv)）。解答への採用は見送り、汎用部品は作業ブランチに保存。
 - 次は直進経路の初期解が時間で落ちない順序を検証する。診断で、同一ケース・同じ版でも高速化対象に入る前に解の点数が約1,300万点振れる例を確認した。
+
+### 2026-12-04 22:15 JST: AHC009 初期解の段階配分
+
+- 公式配布100ケースの累計ベスト **7,449,206,413**（前ベスト +19,113,840）。同条件の再実行対照7,439,756,701から +9,449,712、37改善・41悪化・22同点、最大1.5815秒、100件合法。上振れ上位2件を除くと−3,356,589。別の未使用40ケースは +9,087,912（23/11/6、上位2件除き+3,500,347）。公式配布と本番の同一ケース確認なし。本番1位7,547,834,181との厳密比較は未判定。main未反映。
+- 各初期解に短い1手ずつの改善を先に実行し、その後で個別に追加探索する。探索開始時の候補漏れを減らす。[単体GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/cc7cb0c6b2ed4d215864653ac63c9b947054d261/problems/ahc009/main.cpp)・[公式100件の比較](https://github.com/tokotoko7777/ahc-workspace/blob/8f84819a1ece8d983afd642ffc02256a41b9ee0c/problems/ahc009/benchmarks/official-staged-seed.tsv)・[固定出力を再採点](https://github.com/tokotoko7777/ahc-workspace/blob/1f31df8f47938c7cfde9e45b6bf617f615b6ad2c/problems/ahc009/benchmarks/official-staged-seed-best-actions.tsv)・[未使用40件](https://github.com/tokotoko7777/ahc-workspace/blob/eb813c6fb42bc9bf8ce54be40284f1168320957c/problems/ahc009/benchmarks/staged-seed-confirm.tsv)。作業ブランチ `codex/ahc009-research-20261204`。入力・出力SHAを照合し、公式採点器と独立採点器で一致。
+- 次は初期解を共通化した上で3手探索の並列化を再比較し、合計点だけでなく下振れと実行時間のばらつきも調べる。
