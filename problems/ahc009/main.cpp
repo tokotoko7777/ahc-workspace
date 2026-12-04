@@ -1,3 +1,6 @@
+#ifndef AHC_DISABLE_GRID_COORDINATE
+#define AHC_GRID_COORDINATE
+#endif
 #ifndef AHC_DISABLE_STAGED_SEED_BANK
 #define AHC_STAGED_SEED_BANK
 #endif
@@ -573,6 +576,72 @@ std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mod
     return result;
 }
 #endif
+#ifdef AHC_GRID_COORDINATE
+// Grid-only coordinate pass. The unchanged stay-value is common to every
+// action, so compare only weighted differences from successful moves.
+class GridCoordinate {
+    static constexpr int N=Maze::cells,T=Maze::turns;
+    using F=std::array<double,N>;
+    const Maze& m;
+    const double p,q;
+    std::vector<F> prefix,suffix;
+    std::array<std::array<int,N>,4> go{};
+    void forward(int t,int a){
+        const auto& from=prefix[t]; auto& to=prefix[t+1];
+        to.fill(0.);
+        for(int i=0;i<N;++i){
+            const int j=go[a][i];
+            const double f=from[i];
+            if(j==i) to[i]+=f;
+            else {
+                to[i]+=p*f;
+                if(j!=m.target) to[j]+=q*f;
+            }
+        }
+    }
+    void backward(int t,int a){
+        const auto& from=suffix[t+1]; auto& to=suffix[t];
+        for(int i=0;i<N;++i){
+            const int j=go[a][i];
+            to[i]=j==i ? from[i] : p*from[i]+q*(j==m.target ? 400.-t : from[j]);
+        }
+    }
+public:
+    explicit GridCoordinate(const Maze& maze):m(maze),p(m.forget),q(1.-p),prefix(T+1),suffix(T+1){
+        prefix[0][m.start]=1.;
+        for(int i=0;i<N;++i)for(int a=0;a<4;++a)go[a][i]=m.next[i][a];
+    }
+    int sweep(std::vector<int>& a,bool reverse){
+        if(reverse) {
+            for(int t=0;t<T;++t) forward(t,a[t]);
+        } else {
+            for(int t=T-1;t>=0;--t) backward(t,a[t]);
+        }
+        int changes=0;
+        for(int k=0;k<T;++k){
+            const int t=reverse?T-1-k:k;
+            const auto& f=prefix[t]; const auto& s=suffix[t+1];
+            F val=s; val[m.target]=400.-t;
+            std::array<double,4> gain{};
+            for(int d=0;d<4;++d) {
+                const auto& row=go[d];
+                double g=0.;
+                for(int i=0;i<N;++i) g+=f[i]*(val[row[i]]-val[i]);
+                gain[d]=q*g;
+            }
+            int choice=a[t];
+            double best=gain[choice]+1e-9;
+            for(int d=0;d<4;++d) if(gain[d]>best){best=gain[d];choice=d;}
+            changes+=(a[t]!=choice);
+            a[t]=choice;
+            if(reverse) backward(t,choice);
+            else forward(t,choice);
+        }
+        return changes;
+    }
+};
+#endif
+
 int main() {
     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1525);
@@ -637,6 +706,18 @@ int main() {
     if(w1>=0) insert(maze.greedy(3.0,directions,w1));
     if(w2>=0) insert(maze.greedy(6.0,directions,w2));
 #endif
+#ifdef AHC_GRID_COORDINATE
+    GridCoordinate grid(maze);
+    auto advance_seed=[&](Seed& seed,int target){
+        if(seed.settled || std::chrono::steady_clock::now()>=stop) return;
+        for(;seed.work<target && std::chrono::steady_clock::now()<stop;++seed.work){
+            if(!grid.sweep(seed.actions,seed.work%2==0)){seed.settled=true;break;}
+        }
+        cache.build(initial,seed.actions,transitions);
+        consider();
+        seed.score=cache.score();
+    };
+#else
     auto advance_seed=[&](Seed& seed,int target){
         if(seed.settled || std::chrono::steady_clock::now()>=stop) return;
         cache.build(initial,std::move(seed.actions),transitions);
@@ -652,6 +733,7 @@ int main() {
         seed.actions=cache.actions();
         seed.score=cache.score();
     };
+#endif
     for(auto& seed:seeds) advance_seed(seed,3);
 #ifdef AHC_STAGED_RANK
     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
