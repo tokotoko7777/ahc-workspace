@@ -24,3 +24,14 @@ python3 benchmark.py "$DEV_IN" triples-ab "$VIS" ./long-pairs ./triples
 ```
 
 開発16件のseed: Pythonで `int.from_bytes(hashlib.sha256(f'ahc009-workspace-20261204-dev:{i}'.encode()).digest()[:8],'little')` を i=0〜15 について1行ずつ出し、公式genに渡す。時間制限で試す回数が変わるため、測定を並列にせず同じCPUで比較する。
+
+## Best measured on the public distributed 100 inputs
+
+`main.cpp` at `c5c012e53a3a60a1a477622f9bfdb9d09bb39cfb` enables the additive wall-end initialization. The matched benchmark scored **7,363,254,739** (100/100 legal, all official and independent scores equal, worst external wall time 1.5432 s). In the same batch with the same 1525 ms search budget, the no-waypoint control scored 7,306,432,264 (difference +56,822,475, 53/34/13). This is not an official system-test/rank comparison.
+
+```sh
+g++ -std=gnu++23 main.cpp -o /tmp/ahc009-best
+g++ -std=gnu++23 -DAHC_DISABLE_FUNNEL_ADDITIVE main.cpp -o /tmp/ahc009-no-waypoints
+python3 benchmark.py tools/in results-funnel tools/target/release/vis /tmp/ahc009-no-waypoints /tmp/ahc009-best
+```
+Run serially on an otherwise idle CPU. Wall-clock search can yield different scores between runs. See [all 100 paired scores](benchmarks/official-funnel-add.tsv), [first unseen 24](benchmarks/funnel-portfolio.tsv), and [earlier experiments](benchmarks/20261204-funnel-and-five.md). The previous version is preserved at `6e62e200beef87faaa23b9f02d88f4f008685d33`.
