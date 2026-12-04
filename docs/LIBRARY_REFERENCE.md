@@ -2028,3 +2028,17 @@ ID昇順で初期化したグラフは、期限切れ辺を `erase_next(id,u,v)`
 [使用例](../examples/weighted_bottleneck_witness_usage.cpp)、
 [乱択照合](../tests/weighted_bottleneck_witness_test.cpp)、
 [AHC007での利用](../problems/ahc007/solver.cpp)。
+
+### ForwardBackwardDP: 小さい固定候補集合をまとめて評価
+
+すべての時刻で候補が同じなら、`std::array<Action, K>` を `coordinate_sweep_fixed` に渡せます。現在の操作が候補に無くても維持できます。候補の比較順と状態ごとの加算順は、各候補を個別に評価する場合と同じです。Actionには等値比較が必要です。
+
+```cpp
+ForwardBackwardDP<int> dp(state_count);
+dp.build(initial, actions, transitions);
+const std::array<int, 4> UDLR = {0, 1, 2, 3};
+dp.coordinate_sweep_fixed(false, UDLR, transitions, 1e-9);
+// false は先頭から、true は末尾から順に1手ずつ改善。
+```
+
+[ランダム差分テスト](../tests/forward_backward_fixed_alphabet_test.cpp)では全4,000 sweepが個別評価・更新と一致。[AHC009の実験](../problems/ahc009/experiments/fixed-alphabet.cpp)では同じ探索回数で対象処理が約11%短縮。ただし同じ制限時間の未使用24件では得点が伸びなかったため、AHC009の配布ケース最良版には無効のままです。
