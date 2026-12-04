@@ -307,3 +307,5 @@
 | 問題 | 部品 | 不便だった点 | 実際の回避策 | 改善案・対応状況 |
 | --- | --- | --- | --- | --- |
 | AHC009 | ForwardBackwardDP | 別の行動列の後半をつなぐたびに全列の確率DPを作り直す必要があった。時刻をずらすと到着報酬もずれる | 前半の確定得点と未到着分布、後半価値を別にキャッシュ。異時刻では後半の初到着確率に時刻差を掛けて補正 | [同時刻のAPI提案](https://github.com/tokotoko7777/ahc-workspace/blob/deb3464ff6d32e6b1f21533921a07c941556c29b/problems/ahc009/experiments/FORWARD_BACKWARD_SPLICE_PROPOSAL.md) と [異時刻の試作・照合記録](https://github.com/tokotoko7777/ahc-workspace/blob/16d1669b885dcb07de08686b0ccf7d9a1f74e740/problems/ahc009/benchmarks/20261204-combined.md)。同時刻1206点、異時刻2010点を全再計算と照合。汎用libraryへの組み込みは未実施。 |
+
+- **AHC009 / ForwardBackwardDP**: 毎手の4候補を別々に評価すると確率分布を4度読み、現手も再評価していた。AHC009で状態ごとに候補をまとめる方式を試し、8盤面の固定回数で同一解・約11%短縮。ただし同時間の未使用24件では得点が下がったため、解答には未採用。小さい固定候補集合用APIを[ライブラリの作業ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/e689e3480e2fab037287939987cb8f45ef650578/library/forward-backward-dp.hpp)に保存し、個別評価・更新との4,000回差分テストを追加。候補によって遷移発生順が変わるため、遷移コールバックは入力から同じ結果を返す必要がある。
