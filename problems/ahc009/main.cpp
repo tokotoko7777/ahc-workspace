@@ -1,3 +1,6 @@
+#ifndef AHC_DISABLE_RUN_ROUTES
+#define AHC_RUN_ROUTES
+#endif
 #ifndef AHC_DISABLE_FUNNEL_ADDITIVE
 #define AHC_FUNNEL_ADDITIVE
 #endif
@@ -509,6 +512,64 @@ int triple_sweep(const Maze& m, std::vector<int>& a, int offset) {
 }
 #endif
 
+#ifdef AHC_RUN_ROUTES
+// Search over whole runs, not individual edges of one shortest path.
+// A run ending against a wall can tolerate overshooting; a free turn cannot.
+std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mode) {
+    constexpr int N=Maze::cells,T=Maze::turns,H=5*N;
+    std::array<double,H> dist;
+    std::array<int,H> parent{}, used{};
+    dist.fill(1e100);
+    parent.fill(-1);
+    const double p=m.forget,q=1.-p;
+    using Entry=std::pair<double,int>;
+    std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> pq;
+    const int start=5*m.start+4;
+    dist[start]=0.;
+    pq.emplace(0.,start);
+    int goal=-1;
+    while(!pq.empty()) {
+        const auto [distance,id]=pq.top(); pq.pop();
+        if(distance!=dist[id]) continue;
+        const int u=id/5,prev=id%5;
+        if(u==m.target) { goal=id; break; }
+        for(int d=0;d<4;++d) if(d!=prev) {
+            int v=u;
+            for(int len=1;len<Maze::side;++len) {
+                const int w=m.next[v][d];
+                if(w==v) break;
+                v=w;
+                const bool end=m.next[v][d]==v || v==m.target;
+                const double spread=std::sqrt(len*p)/q;
+                // Wall-stopped arrivals can use more repeats without moving
+                // beyond the junction; free turns instead incur uncertainty.
+                const double nd=distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread;
+                const int to=5*v+d;
+                if(nd<dist[to]) {
+                    dist[to]=nd;
+                    parent[to]=id;
+                    const double buffer=end ? (mode==0?1.10:1.50)*spread : (mode==0?.0:.25)*spread;
+                    used[to]=std::max(len,int(std::lround(len/q+buffer)));
+                    pq.emplace(nd,to);
+                }
+                if(v==m.target) break;
+            }
+        }
+    }
+    if(goal<0) return m.geometric({0,1,2,3},1./q);
+    std::vector<int> path, result;
+    for(int v=goal;v!=start;v=parent[v])
+        path.insert(path.end(),used[v],v%5);
+    std::reverse(path.begin(),path.end());
+    if(path.empty()) return m.geometric({0,1,2,3},1./q);
+    // Keep several more attempts toward the target, then replay the route
+    // to rescue mass that did not follow the first pass.
+    path.insert(path.end(),6,path.back());
+    result.reserve(T);
+    for(int t=0;t<T;++t) result.push_back(path[t%path.size()]);
+    return result;
+}
+#endif
 int main() {
     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1525);
@@ -563,6 +624,12 @@ int main() {
     improve(maze.greedy(12.0,directions));
 #else
     for(double tau:{1.5,3.0,6.0,12.0}) improve(maze.greedy(tau,directions));
+#endif
+#ifdef AHC_RUN_ROUTES
+    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(100)<stop)
+        improve(run_route(maze,.95,1.25,0));
+    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(100)<stop)
+        improve(run_route(maze,1.30,2.85,1));
 #endif
     std::mt19937 rng(371229);
     for(int k=0;k<12 && std::chrono::steady_clock::now()<stop;++k) {
