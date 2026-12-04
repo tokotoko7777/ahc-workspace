@@ -2042,3 +2042,15 @@ dp.coordinate_sweep_fixed(false, UDLR, transitions, 1e-9);
 ```
 
 [ランダム差分テスト](../tests/forward_backward_fixed_alphabet_test.cpp)では全4,000 sweepが個別評価・更新と一致。[AHC009の実験](../problems/ahc009/experiments/fixed-alphabet.cpp)では同じ探索回数で対象処理が約11%短縮。ただし同じ制限時間の未使用24件では得点が伸びなかったため、AHC009の配布ケース最良版には無効のままです。
+
+### BatchDot4
+
+[BatchDot4](../library/batch-dot4.hpp) は、固定した4本のベクトルと複数の行との内積を評価する。4本を一度だけ詰め直して別々の内積を並列化する。各内積の加算順は左から右のまま。GCC/Clangの16バイトベクトルが既定で、それ以外や `-DAHC_BATCH_DOT4_SCALAR` はスカラー。加算順を変えるコンパイル設定は精度が変わる場合がある。
+
+```cpp
+std::array<std::array<double, 3>, 4> lhs{{{1,0,0},{0,1,0},{0,0,1},{1,1,1}}};
+ahc::BatchDot4<3> packed(lhs);
+auto values = packed.dot({10,20,30});  // 10, 20, 30, 60
+```
+
+[AHC009の3手近傍の実験](../problems/ahc009/experiments/triple-packed.cpp) の `triple_sweep` では同じ方法で確率分布4本×将来価値16本を評価する。[固定仕事量の計測](../problems/ahc009/benchmarks/triple-packed-kernel.tsv)・[正しさのテスト](../tests/batch_dot4_test.cpp)。通常版のテストは `g++ -O3 -std=gnu++23 -I. tests/batch_dot4_test.cpp -o /tmp/dot4 && /tmp/dot4`。スカラー版も `-DAHC_BATCH_DOT4_SCALAR` を足して確認できる。
