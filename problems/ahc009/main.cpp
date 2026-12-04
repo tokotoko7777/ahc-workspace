@@ -1,3 +1,6 @@
+#ifndef AHC_DISABLE_GRID_RESTARTS
+#define AHC_GRID_RESTARTS
+#endif
 #ifndef AHC_DISABLE_GRID_COORDINATE
 #define AHC_GRID_COORDINATE
 #endif
@@ -670,7 +673,15 @@ int main() {
 #ifndef AHC_GEOMETRIC_ONLY
     const auto stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(1050);
     std::vector<std::vector<int>> parent_bank;
+#ifdef AHC_GRID_COORDINATE
+    GridCoordinate grid(maze);
+#endif
     auto improve=[&](std::vector<int> actions) {
+#if defined(AHC_GRID_COORDINATE) && defined(AHC_GRID_RESTARTS)
+        for(int k=0;k<10 && std::chrono::steady_clock::now()<stop;++k)
+            if(!grid.sweep(actions,k%2==0)) break;
+        cache.build(initial,std::move(actions),transitions);
+#else
         cache.build(initial,std::move(actions),transitions);
         for(int k=0;k<10 && std::chrono::steady_clock::now()<stop;++k) {
             auto changed=cache.coordinate_sweep(k%2==0,[&](std::size_t) -> const auto& {
@@ -678,6 +689,7 @@ int main() {
             },transitions,1e-9);
             if(!changed) break;
         }
+#endif
         consider();
         if(parent_bank.size()<5 && std::find(parent_bank.begin(),parent_bank.end(),cache.actions())==parent_bank.end())
             parent_bank.push_back(cache.actions());
@@ -707,7 +719,6 @@ int main() {
     if(w2>=0) insert(maze.greedy(6.0,directions,w2));
 #endif
 #ifdef AHC_GRID_COORDINATE
-    GridCoordinate grid(maze);
     auto advance_seed=[&](Seed& seed,int target){
         if(seed.settled || std::chrono::steady_clock::now()>=stop) return;
         for(;seed.work<target && std::chrono::steady_clock::now()<stop;++seed.work){
@@ -763,7 +774,12 @@ int main() {
 #endif
 #endif
     std::mt19937 rng(371229);
-    for(int k=0;k<12 && std::chrono::steady_clock::now()<stop;++k) {
+#ifdef AHC_GRID_MORE_RESTARTS
+    constexpr int preliminary_restarts=24;
+#else
+    constexpr int preliminary_restarts=12;
+#endif
+    for(int k=0;k<preliminary_restarts && std::chrono::steady_clock::now()<stop;++k) {
         auto next=best;
         int start=rng()%(Maze::turns-10);
         for(int j=start;j<start+6;++j) next[j]=rng()%4;
