@@ -1,3 +1,6 @@
+#ifndef AHC_DISABLE_FUNNEL_ADDITIVE
+#define AHC_FUNNEL_ADDITIVE
+#endif
 #ifndef AHC_EXTRA_PAIRS_EXPERIMENT
 #define AHC_TRIPLE_EXPERIMENT
 #endif
@@ -308,18 +311,71 @@ struct Maze {
     }
 
 #ifndef AHC_GEOMETRIC_ONLY
-    std::vector<int> greedy(double tau, const std::array<int,4>& order) const {
+    std::array<int,cells> distance_from(int root) const {
+        std::array<int,cells> d;
+        d.fill(cells);
+        std::array<int,cells> que{};
+        d[root]=0; que[0]=root;
+        for(int i=0,n=1;i<n;++i) for(int j:next[que[i]]) if(d[j]==cells) {
+            d[j]=d[que[i]]+1; que[n++]=j;
+        }
+        return d;
+    }
+
+    int funnel_site(int fraction, int exclude=-1) const {
+        const auto from=distance_from(start);
+        constexpr std::array<int,4> opposite{1,0,3,2};
+        double best=-1e100; int chosen=-1;
+        for(int u=0;u<cells;++u) {
+            int detour=from[u]+dist[u]-dist[start];
+            if(detour>8 || from[u]<6 || dist[u]<6) continue;
+            if(exclude>=0 && std::abs(u/side-exclude/side)+std::abs(u%side-exclude%side)<4) continue;
+            int ray=0;
+            for(int a=0;a<4;++a) if(next[u][a]==u) {
+                int z=u,k=0;
+                while(next[z][opposite[a]]!=z) {
+                    z=next[z][opposite[a]];
+                    ++k;
+                }
+                ray=std::max(ray,k);
+            }
+            if(ray<3) continue;
+            const double value=1.05*std::min(ray,11)-1.1*detour-
+                               .60*std::abs(from[u]-fraction*dist[start]/3.);
+            if(value>best){best=value; chosen=u;}
+        }
+        return chosen;
+    }
+
+    std::vector<int> greedy(double tau, const std::array<int,4>& order, int waypoint=-1) const {
         std::vector<int> out;
         std::array<double,cells> mass{}, potential{};
         for(int i=0;i<cells;++i) potential[i]=std::exp(-dist[i]/tau);
+        std::array<double,cells> waypoint_value{};
+        std::array<int,cells> corridor{};
+        int limit=0;
+        if(waypoint>=0) {
+            corridor=distance_from(waypoint);
+            limit=std::min(105,int(1.65*corridor[start]/(1.-forget))+12);
+            for(int i=0;i<cells;++i) waypoint_value[i]=std::exp(-corridor[i]/4.)+.18*potential[i];
+        }
         mass[start]=1.0;
         for(int turn=0;turn<turns;++turn) {
+            if(waypoint>=0) {
+                double near=0, alive=0;
+                for(int i=0;i<cells;++i) {
+                    alive+=mass[i];
+                    if(corridor[i]<=2) near+=mass[i];
+                }
+                if(near>=.58*alive || turn>=limit) waypoint=-1;
+            }
+            const auto& value_map=waypoint>=0?waypoint_value:potential;
             int best=order[0];
             double best_value=-1e300;
             for(int a:order) {
                 double value=0;
                 for(int i=0;i<cells;++i)
-                    value += mass[i]*(potential[next[i][a]]-potential[i]);
+                    value += mass[i]*(value_map[next[i][a]]-value_map[i]);
                 if(value>best_value) { best_value=value; best=a; }
             }
             out.push_back(best);
@@ -494,7 +550,20 @@ int main() {
             parent_bank.push_back(cache.actions());
     };
     improve(best);
+#ifdef AHC_FUNNEL_ADDITIVE
     for(double tau:{1.5,3.0,6.0,12.0}) improve(maze.greedy(tau,directions));
+    const int w1=maze.funnel_site(1), w2=maze.funnel_site(2,w1);
+    if(w1>=0 && std::chrono::steady_clock::now()<stop) improve(maze.greedy(3.0,directions,w1));
+    if(w2>=0 && std::chrono::steady_clock::now()<stop) improve(maze.greedy(6.0,directions,w2));
+#elif defined(AHC_FUNNEL_EXPERIMENT)
+    const int w1=maze.funnel_site(1), w2=maze.funnel_site(2,w1);
+    improve(maze.greedy(1.5,directions));
+    improve(maze.greedy(3.0,directions,w1));
+    improve(maze.greedy(6.0,directions,w2));
+    improve(maze.greedy(12.0,directions));
+#else
+    for(double tau:{1.5,3.0,6.0,12.0}) improve(maze.greedy(tau,directions));
+#endif
     std::mt19937 rng(371229);
     for(int k=0;k<12 && std::chrono::steady_clock::now()<stop;++k) {
         auto next=best;
@@ -606,4 +675,5 @@ int main() {
 
     for(int a:best) std::cout<<Maze::labels[a];
     std::cout<<'\n';
+    return 0;
 }
