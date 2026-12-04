@@ -301,3 +301,9 @@
 | 問題 | 部品 | 不便だった点 | 実際の回避策 | 改善案・対応状況 |
 | --- | --- | --- | --- | --- |
 | AHC008 | グリッドBFS | 距離が2以下の全点では、必ず2歩進む動物の偶奇が表現できず、置ける柵まで候補から外れた | 歩数の層ごとに終点を列挙し、犬など複数歩数の可能性だけ合併 | [部品・例・愚直DPとの比較](proposals/EXACT_STEP_FRONTIER.md)。試作の次ターン安全確認に使用。最終捕獲を保証しない。 |
+
+## 異なる行動列の前後をつなぐ確率DP
+
+| 問題 | 部品 | 不便だった点 | 実際の回避策 | 改善案・対応状況 |
+| --- | --- | --- | --- | --- |
+| AHC009 | ForwardBackwardDP | 別の行動列の後半をつなぐたびに全列の確率DPを作り直す必要があった。時刻をずらすと到着報酬もずれる | 前半の確定得点と未到着分布、後半価値を別にキャッシュ。異時刻では後半の初到着確率に時刻差を掛けて補正 | [同時刻のAPI提案](https://github.com/tokotoko7777/ahc-workspace/blob/deb3464ff6d32e6b1f21533921a07c941556c29b/problems/ahc009/experiments/FORWARD_BACKWARD_SPLICE_PROPOSAL.md) と [異時刻の試作・照合記録](https://github.com/tokotoko7777/ahc-workspace/blob/16d1669b885dcb07de08686b0ccf7d9a1f74e740/problems/ahc009/benchmarks/20261204-combined.md)。同時刻1206点、異時刻2010点を全再計算と照合。汎用libraryへの組み込みは未実施。 |
