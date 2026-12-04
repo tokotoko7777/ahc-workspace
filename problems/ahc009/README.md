@@ -41,3 +41,18 @@ Run serially on an otherwise idle CPU. Wall-clock search can yield different sco
 `main.cpp` at `304f28e6352f2fff0fbd685f9c1e696bcf48418a` adds at most two initial schedules from a shortest-path search over straight runs. Buffer additional repeats when a wall or the target can absorb overshoot; penalize uncertainty when a run ends at an open junction. The default retains the previous waypoint portfolio and search, and can be built as submitted with `g++ -std=gnu++23 main.cpp -o /tmp/ahc009-best`.
 
 Official distributed 100: **7,430,092,573** versus 7,358,967,042 with the same 1525 ms budget and run routes disabled (51 wins, 41 losses, 8 ties, +71,125,531; all 100 legal, worst 1.551 s). The previous measured best was 7,363,254,739. Fresh generated 40: +22,331,422 (24/15/1). Reproduce paired benchmark using `-DAHC_DISABLE_RUN_ROUTES` for the control. [Public distributed 100 ledger](benchmarks/official-run-routes.tsv), [unseen 40 ledger](benchmarks/run-routes-confirm.tsv). System tests are not proven identical; no ranking claim. Previous executable source remains at `c5c012e53a3a60a1a477622f9bfdb9d09bb39cfb`.
+
+### 現時点の公式配布100件ベスト: 7,449,206,413
+
+同じ1.525秒の探索予算で初期解を段階的に改善する版を採用。対照 7,439,756,701 から +9,449,712、37改善・41悪化・22同点（最大1.5815秒、全件合法）。未使用40ケースは +9,087,912。公式配布ケースの結果で、本番順位の判定ではない。
+
+- [採用ソース](https://github.com/tokotoko7777/ahc-workspace/blob/cc7cb0c6b2ed4d215864653ac63c9b947054d261/problems/ahc009/main.cpp)
+- [固定出力100件](benchmarks/official-staged-seed-best-actions.tsv)・[対照との比較](benchmarks/official-staged-seed.tsv)・[未使用40件](benchmarks/staged-seed-confirm.tsv)
+
+```sh
+g++ -std=gnu++23 problems/ahc009/main.cpp -o /tmp/ahc009
+# 探索し直さず、保存時と同じ出力を公式採点器と独立実装で再採点
+python3 problems/ahc009/replay_action_archive.py \
+  problems/ahc009/benchmarks/official-staged-seed-best-actions.tsv \
+  "$AHC009_INPUT_DIR" "$AHC009_VIS"
+```
