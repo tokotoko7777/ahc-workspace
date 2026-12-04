@@ -82,3 +82,11 @@ python3 problems/ahc009/replay_action_archive.py \
 - [単体GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/bf931506877d6889119d9bda3f8c7df1ee9cf404/problems/ahc009/main.cpp)・[配布100件の対照](benchmarks/official-distinct-prefix.tsv)・[未使用40件](benchmarks/distinct-prefix-confirm.tsv)・[固定出力](benchmarks/official-distinct-prefix-best-actions.tsv)
 - 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-distinct-prefix-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`（公式・独立の両採点器で得点一致を確認済み）。
 - 不採用: 部分列を回転させるキックは、開発32件で−294,776（15改善・17悪化、上位2改善除外で−1,366,050）。[実験コード](experiments/rotation-kick.cpp)・[対照](benchmarks/rotation-kick-dev.tsv)。
+
+### 公式配布100件ベスト: 7,497,190,512
+
+3手同時評価の独立な積和を2組の2レーンに詰め、各候補の加算順を変えずに高速化した。8盤面×20初期解×9走査は行動列のハッシュが一致し、同作業量のカーネル時間は合計31.94%減。古い初期解構成では不採用だったが、現在の探索では同時間の対照に対して改善した。
+
+- 公式配布100件: 7,486,994,859→7,497,190,512（＋10,195,653、56改善・8悪化・36同点、上位2改善を除き＋5,479,504）。最大1.540225秒、100件合法。未使用40件＋608,396（24改善・3悪化・13同点）。本番との同条件は未確認。
+- [採用C++23](https://github.com/tokotoko7777/ahc-workspace/blob/69512eb9146912035e740c469e50d7b355ca783f/problems/ahc009/main.cpp)・[配布100比較](benchmarks/official-distinct-packed.tsv)・[未使用40比較](benchmarks/distinct-packed-confirm.tsv)・[固定作業量の時間](benchmarks/distinct-packed-check.tsv)。
+- 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-distinct-packed-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`。保存時の得点が公式・独立採点器で全件一致。
