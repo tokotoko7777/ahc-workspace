@@ -1,3 +1,6 @@
+#ifndef AHC_DISABLE_STAGED_SEED_BANK
+#define AHC_STAGED_SEED_BANK
+#endif
 #ifndef AHC_DISABLE_RUN_ROUTES
 #define AHC_RUN_ROUTES
 #endif
@@ -610,6 +613,51 @@ int main() {
         if(parent_bank.size()<5 && std::find(parent_bank.begin(),parent_bank.end(),cache.actions())==parent_bank.end())
             parent_bank.push_back(cache.actions());
     };
+#ifdef AHC_STAGED_SEED_BANK
+    // Every route type gets a short exact polish before any gets a long one.
+    struct Seed {
+        std::vector<int> actions;
+        int work=0;
+        bool settled=false;
+        double score=0.;
+    };
+    std::vector<Seed> seeds;
+    auto insert=[&](std::vector<int> a) {
+        if(std::none_of(seeds.begin(),seeds.end(),[&](const Seed& s){return s.actions==a;}))
+            seeds.push_back({std::move(a)});
+    };
+    insert(best);
+#ifdef AHC_RUN_ROUTES
+    insert(run_route(maze,.95,1.25,0));
+    insert(run_route(maze,1.30,2.85,1));
+#endif
+    for(double tau:{1.5,3.0,6.0,12.0}) insert(maze.greedy(tau,directions));
+#ifdef AHC_FUNNEL_ADDITIVE
+    const int w1=maze.funnel_site(1),w2=maze.funnel_site(2,w1);
+    if(w1>=0) insert(maze.greedy(3.0,directions,w1));
+    if(w2>=0) insert(maze.greedy(6.0,directions,w2));
+#endif
+    auto advance_seed=[&](Seed& seed,int target){
+        if(seed.settled || std::chrono::steady_clock::now()>=stop) return;
+        cache.build(initial,std::move(seed.actions),transitions);
+        for(;seed.work<target && std::chrono::steady_clock::now()<stop;++seed.work){
+            if(!cache.coordinate_sweep(seed.work%2==0,[&](std::size_t)->const auto&{
+                return directions;
+            },transitions,1e-9)) {
+                seed.settled=true;
+                break;
+            }
+        }
+        consider();
+        seed.actions=cache.actions();
+        seed.score=cache.score();
+    };
+    for(auto& seed:seeds) advance_seed(seed,3);
+#ifdef AHC_STAGED_RANK
+    std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+#endif
+    for(auto& seed:seeds) advance_seed(seed,10);
+#else
     improve(best);
 #ifdef AHC_FUNNEL_ADDITIVE
     for(double tau:{1.5,3.0,6.0,12.0}) improve(maze.greedy(tau,directions));
@@ -630,6 +678,7 @@ int main() {
         improve(run_route(maze,.95,1.25,0));
     if(std::chrono::steady_clock::now()+std::chrono::milliseconds(100)<stop)
         improve(run_route(maze,1.30,2.85,1));
+#endif
 #endif
     std::mt19937 rng(371229);
     for(int k=0;k<12 && std::chrono::steady_clock::now()<stop;++k) {
