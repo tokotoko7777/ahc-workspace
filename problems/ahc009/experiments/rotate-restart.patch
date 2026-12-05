@@ -1,0 +1,23 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -985,7 +985,19 @@
+             search=best;
+             const int width=4+int(search_rng()%11);
+             const int left=search_rng()%(Maze::turns-width+1);
+-            for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
++            if ((it&1)==0) {
++                // Relocate a short command block inside the interval. This
++                // can shift the timing of a turn without deleting any commands.
++                const int shift=1+search_rng()%std::min(3,width-1);
++                const bool late=search_rng()%2;
++                std::rotate(search.begin()+left,
++                            search.begin()+left+(late?shift:width-shift),
++                            search.begin()+left+width);
++                if(std::equal(search.begin()+left,search.begin()+left+width,best.begin()+left))
++                    for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
++            } else {
++                for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
++            }
+             same=0;
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
