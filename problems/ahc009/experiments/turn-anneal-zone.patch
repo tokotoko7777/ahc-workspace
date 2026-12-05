@@ -1,0 +1,21 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -785,8 +785,17 @@
+             limits[++runs]=T;
+         };
+         bounds();
++        int center=0, remaining=0;
+         while(runs>=2 && Clock::now()<deadline) {
+-            const int id=1+rng()%(runs-1), mid=limits[id];
++            if(remaining==0) {
++                center=12+int(rng()%141);
++                remaining=24;
++            }
++            --remaining;
++            const auto low=std::lower_bound(limits.begin()+1,limits.begin()+runs,center-15);
++            const auto high=std::upper_bound(low,limits.begin()+runs,center+15);
++            if(low==high) {remaining=0; continue;}
++            const int id=int(low-limits.begin()+rng()%(high-low)), mid=limits[id];
+             if(mid>=155 && (rng()&3)!=0) continue;
+             const int sign=(rng()&1)?1:-1, size=(rng()%8<6?1:2+int(rng()%2));
+             const int shift=sign*size;
