@@ -1,0 +1,73 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -913,6 +913,59 @@
+     std::mt19937 search_rng(1909924);
+     auto search=best;
+     int same=0;
++    bool rescue_tried=false;
++    auto rescue_tail=[&] {
++        constexpr int C=Maze::cells,T=Maze::turns,cut=126;
++        std::array<double,C> live{},tmp{};
++        live[maze.start]=1.;
++        for(int t=0;t<cut;++t) {
++            tmp.fill(0.);
++            for(int i=0;i<C;++i) {
++                const int j=maze.next[i][best[t]];
++                if(i==j) tmp[i]+=live[i];
++                else {
++                    tmp[i]+=maze.forget*live[i];
++                    tmp[j]+=(1.-maze.forget)*live[i];
++                }
++            }
++            tmp[maze.target]=0.;
++            live.swap(tmp);
++        }
++        double live_sum=0.;
++        for(double v:live) live_sum+=v;
++        if(live_sum<.015) return false;
++        double top=-1.;
++        std::vector<int> picked;
++        std::array<double,C> priorities{};
++        const double q=1.-maze.forget;
++        for(int i=0;i<C;++i) {
++            if(i==maze.target || maze.dist[i]>=C) continue;
++            double weight=live[i];
++            for(int j:maze.next[i]) if(j!=i) weight+=.25*live[j];
++            const double slack=T-cut-maze.dist[i]/q;
++            if(slack>5.) priorities[i]=weight*slack;
++        }
++        Maze from=maze;
++        for(int z=0;z<2;++z) {
++            const int at=int(std::max_element(priorities.begin(),priorities.end())-priorities.begin());
++            if(priorities[at]<=0.) break;
++            from.start=at;
++            for(int i=0;i<C;++i)
++                if(std::abs(i/Maze::side-at/Maze::side)+std::abs(i%Maze::side-at%Maze::side)<=3) priorities[i]=0.;
++            for(int mode=0;mode<=1;++mode) {
++                auto route=run_route(from,.95,1.25,mode);
++                auto cand=best;
++                std::copy_n(route.begin(),T-cut,cand.begin()+cut);
++                const double value=maze.score_only(cand);
++                if(value>top) {top=value;picked=std::move(cand);}
++            }
++        }
++        if(picked.empty() || top+3.<best_score) return false;
++        if(top>best_score){best_score=top;best=picked;}
++        search=std::move(picked);
++        same=0;
++        return true;
++    };
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
+     auto reroot=[&]{
+@@ -972,6 +1025,10 @@
+ #endif
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
++            if(!rescue_tried) {
++                rescue_tried=true;
++                if(rescue_tail()) continue;
++            }
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+                 splice(parent_bank[search_rng()%parent_bank.size()])) {
