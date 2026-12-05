@@ -1,0 +1,83 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -388,6 +388,61 @@
+         return chosen;
+     }
+ 
++    std::vector<int> block_roll_seed() const {
++        constexpr int K=6,H=4;
++        using F=std::array<double,cells>;
++        struct Node {
++            F f{};
++            int key=0;
++            double hit=0., rank=0.;
++        };
++        const double p=forget,q=1.-p;
++        F w, live{};
++        const double scale=std::clamp(dist[start]*.20,3.,9.);
++        for(int i=0;i<cells;++i) w[i]=std::exp(-dist[i]/scale);
++        live[start]=1.;
++        std::vector<int> actions;
++        actions.reserve(turns);
++        // Maintain an exact small distribution beam within each block.
++        std::array<Node,K> beam;
++        std::array<Node,4*K> next_beam;
++        for(int t=0;t<turns;t+=H) {
++            int n=1;
++            beam[0].f=live;
++            beam[0].key=0; beam[0].hit=0.;
++            for(int k=0;k<H;++k) {
++                for(int j=0;j<n;++j) for(int d=0;d<4;++d) {
++                    const auto& z=beam[j];
++                    auto& x=next_beam[4*j+d];
++                    x.f.fill(0.);
++                    for(int i=0;i<cells;++i) {
++                        const int v=next[i][d];
++                        if(v==i) x.f[i]+=z.f[i];
++                        else {x.f[i]+=p*z.f[i]; x.f[v]+=q*z.f[i];}
++                    }
++                    x.hit=z.hit+x.f[target]*(1.+.002*(H-k));
++                    x.f[target]=0.;
++                    x.rank=x.hit;
++                    for(int i=0;i<cells;++i) x.rank+=x.f[i]*w[i];
++                    x.key=4*z.key+d;
++                }
++                std::array<int,4*K> index{};
++                for(int j=0;j<4*n;++j) index[j]=j;
++                const int keep=std::min(K,4*n);
++                std::partial_sort(index.begin(),index.begin()+keep,index.begin()+4*n,[&](int i,int j) {
++                    const auto& u=next_beam[i]; const auto& v=next_beam[j];
++                    return u.rank!=v.rank ? u.rank>v.rank : u.key<v.key;
++                });
++                n=keep;
++                for(int j=0;j<n;++j) beam[j]=next_beam[index[j]];
++            }
++            int key=beam[0].key;
++            for(int k=H-1;k>=0;--k) actions.push_back((key>>(2*k))&3);
++            live=beam[0].f;
++        }
++        return actions;
++    }
++
+     std::vector<int> greedy(double tau, const std::array<int,4>& order, int waypoint=-1) const {
+         std::vector<int> out;
+         std::array<double,cells> mass{}, potential{};
+@@ -839,6 +894,18 @@
+     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,10);
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(100)<stop) {
++        auto a=maze.block_roll_seed();
++        if(std::none_of(seeds.begin(),seeds.end(),[&](const Seed& z){ return z.actions==a; })) {
++            Seed trial{std::move(a)};
++            const double old=best_score;
++            advance_seed(trial,3);
++            if(trial.score+6.>=old) {
++                advance_seed(trial,10);
++                if(trial.score+2.>=best_score) seeds.push_back(std::move(trial));
++            }
++        }
++    }
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+         reserves.push_back({std::move(seed.actions),seed.score});
