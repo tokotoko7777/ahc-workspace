@@ -1,0 +1,167 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -724,6 +724,143 @@
+ };
+ #endif
+ 
++class InterleaveRepair {
++    static constexpr int N=Maze::cells,T=Maze::turns;
++    using F=std::array<double,N>;
++    const Maze& m;
++    double p,q;
++    std::array<std::array<int,N>,4> next{};
++    std::vector<F> prefix,suffix;
++    std::array<double,T+1> reward{};
++    double forward(const F& a,F& b,int d,int t) const {
++        for(int i=0;i<N;++i) b[i]=p*a[i];
++        for(int i=0;i<N;++i) b[next[d][i]]+=q*a[i];
++        const double r=(400.-t)*b[m.target];
++        b[m.target]=0.;
++        return r;
++    }
++    int prefix_valid=0,suffix_valid=T;
++    void ensure(const std::vector<int>& a,int l,int r) {
++        for(int t=prefix_valid;t<l;++t)
++            reward[t+1]=reward[t]+forward(prefix[t],prefix[t+1],a[t],t);
++        prefix_valid=std::max(prefix_valid,l);
++        for(int t=suffix_valid-1;t>=r;--t) {
++            const auto& b=suffix[t+1];
++            auto& v=suffix[t];
++            const auto& row=next[a[t]];
++            for(int i=0;i<N;++i) {
++                const int j=row[i];
++                v[i]=p*b[i]+q*(j==m.target ? 400.-t : b[j]);
++            }
++        }
++        suffix_valid=std::min(suffix_valid,r);
++    }
++    double evaluate(const std::vector<int>& old,const std::vector<int>& a,int l,int r) {
++        ensure(old,l,r);
++        F work[2];
++        double result=reward[l]+forward(prefix[l],work[0],a[l],l);
++        for(int i=l+1;i<r;++i)
++            result+=forward(work[(i-l-1)%2],work[(i-l)%2],a[i],i);
++        const auto& alive=work[(r-l-1)%2];
++        for(int i=0;i<N;++i) result+=alive[i]*suffix[r][i];
++        return result;
++    }
++public:
++    explicit InterleaveRepair(const Maze& maze):m(maze),p(m.forget),q(1.-p),prefix(T+1),suffix(T+1) {
++        prefix[0][m.start]=1.;
++        for(int d=0;d<4;++d) for(int i=0;i<N;++i) next[d][i]=m.next[i][d];
++    }
++    int run(std::vector<int>& a,std::vector<int>& best,double& score,
++        std::chrono::steady_clock::time_point deadline,std::mt19937& rng) {
++        constexpr int L=18,W=2;
++        struct Node { F f{}; double gained=0,rank=0; unsigned mask=0; };
++        prefix_valid=0; suffix_valid=T;
++        std::vector<std::array<int,4>> windows;
++        for(int l=0;l+12<T && l<150;l+=3){
++            int dirs[2]={a[l],-1}; int n0=1,r=l+1;
++            for(;r<T && r<l+L;++r) {
++                if(a[r]==dirs[0]) {++n0;continue;}
++                if(dirs[1]<0) dirs[1]=a[r];
++                else if(a[r]!=dirs[1]) break;
++            }
++            if(r-l>=12 && n0>=3 && r-l-n0>=3)
++                windows.push_back({l,r,dirs[0],dirs[1]});
++        }
++        std::shuffle(windows.begin(),windows.end(),rng);
++        int improved=0;
++        for(auto w:windows){
++            if(std::chrono::steady_clock::now()>=deadline) break;
++            const int l=w[0],r=w[1],a0=w[2],a1=w[3],n=r-l;
++            if(std::any_of(a.begin()+l,a.begin()+r,[&](int d){return d!=a0 && d!=a1;})) continue;
++            const int need0=std::count(a.begin()+l,a.begin()+r,a0),need1=n-need0;
++            if(need0<3 || need1<3) continue;
++            ensure(a,l,r);
++            std::array<F,L+1> hi;
++            hi[n]=suffix[r];
++            for(int t=n-1;t>=0;--t) for(int i=0;i<N;++i){
++                const int j=next[a0][i],k=next[a1][i];
++                const double jv=j==m.target ? 400.-(t+l):hi[t+1][j];
++                const double kv=k==m.target ? 400.-(t+l):hi[t+1][k];
++                hi[t][i]=p*hi[t+1][i]+q*std::max(jv,kv);
++            }
++            std::array<std::array<Node,W>,L+1> row{},next_row{};
++            std::array<int,L+1> count{},next_count{};
++            row[0][0].f=prefix[l];
++            row[0][0].gained=reward[l];
++            count[0]=1;
++            auto push=[&](Node&& ns,int k){
++                auto& len=next_count[k];
++                auto& dst=next_row[k];
++                if(len==W && ns.rank<=dst[W-1].rank+1e-9) return;
++                for(int i=0;i<len;++i) {
++                    if(std::abs(dst[i].rank-ns.rank)>1e-9) continue;
++                    double diff=0.;
++                    for(int u=0;u<N;++u) diff+=std::abs(dst[i].f[u]-ns.f[u]);
++                    if(diff<1e-10) return;
++                }
++                if(len<W) ++len;
++                int i=len-1;
++                while(i>0 && dst[i-1].rank<ns.rank) {
++                    dst[i]=std::move(dst[i-1]); --i;
++                }
++                dst[i]=std::move(ns);
++            };
++            for(int t=0;t<n;++t){
++                next_count.fill(0);
++                for(int k=0;k<=need0;++k) for(int i=0;i<count[k];++i){
++                    const auto& src=row[k][i];
++                    for(int v=0;v<2;++v){
++                        if((v==0 && k==need0)||(v==1 && t-k==need1)) continue;
++                        Node dst;
++                        dst.mask=src.mask|(unsigned(v)<<t);
++                        dst.gained=src.gained+forward(src.f,dst.f,v==0?a0:a1,l+t);
++                        dst.rank=dst.gained;
++                        for(int j=0;j<N;++j) dst.rank+=dst.f[j]*hi[t+1][j];
++                        push(std::move(dst),k+(v==0));
++                    }
++                }
++                // Only the valid entries are copied into the live layer.
++                count=next_count;
++                for(int k=0;k<=need0;++k) for(int i=0;i<count[k];++i)
++                    row[k][i]=std::move(next_row[k][i]);
++            }
++            if(!count[need0]) continue;
++            auto cand=a;
++            auto mask=row[need0][0].mask;
++            for(int t=0;t<n;++t) cand[l+t]=((mask>>t)&1U)?a1:a0;
++#ifdef AHC_INTERLEAVE_VERIFY
++            if(std::abs(row[need0][0].rank-m.score_only(cand))>1e-9) std::abort();
++#endif
++            const double exact=m.score_only(cand);
++            if(exact<=score+1e-9) continue;
++            a=std::move(cand); best=a; score=exact; ++improved;
++            prefix_valid=std::min(prefix_valid,l);
++            suffix_valid=std::max(suffix_valid,r);
++        }
++        return improved;
++    }
++};
++
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+@@ -991,8 +1128,20 @@
+         return true;
+     };
+ #endif
++    bool tried_interleave=false;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
++            if(!tried_interleave && std::chrono::steady_clock::now()+std::chrono::milliseconds(60)<absolute_limit) {
++                tried_interleave=true;
++                InterleaveRepair repair(maze);
++                std::mt19937 repair_rng(2819);
++                auto fixed=best;
++                if(repair.run(fixed,best,best_score,
++                        std::chrono::steady_clock::now()+std::chrono::milliseconds(16),repair_rng)>0){
++                    search=std::move(fixed); same=0; continue;
++                }
++            }
++
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+                 splice(parent_bank[search_rng()%parent_bank.size()])) {
