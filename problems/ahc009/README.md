@@ -182,3 +182,11 @@ python3 problems/ahc009/replay_action_archive.py \
 - [採用ソース](https://github.com/tokotoko7777/ahc-workspace/blob/837028beae4ca28bbfb2743b38420ae791fb8608/problems/ahc009/main.cpp)・[固定出力100件](https://github.com/tokotoko7777/ahc-workspace/blob/b649540652bb73c6a42ce53e03c2fc1b9355cb59/problems/ahc009/benchmarks/official-grid-coordinate-masks-7531844082-actions.tsv)・[対照と比較](https://github.com/tokotoko7777/ahc-workspace/blob/bd5d458db21735e810d0acc8a1e6e38a782bf96c/problems/ahc009/benchmarks/official-grid-coordinate-masks-repeat-paired.tsv)。公式・独立浮動小数点・整数厳密の再採点で一致。SHA-256: ソース `63fc57da9aec5a47a3e32d3eb6b81b786f9362b168b7231c646726d0dde8f538`、出力 `b0885e14720d8d099a34cc07d55882fa600acc816af5b8ceba895548c4c43ca1`。
 - ビルド: `g++ -std=gnu++23 problems/ahc009/main.cpp -o /tmp/ahc009-best`。再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-grid-coordinate-masks-7531844082-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`。
 - 目標値との差は15,990,099点。配布100件であり本番順位の比較は未判定。次は終盤で、盤面上の未到達確率の偏りに応じて停滞した区間の再構築を検証する。
+
+## 2026-12-06: 研究を中断
+
+ユーザーの指示で、ここでAHC009の改善・定期確認を停止。最終採用 **7,531,844,082点（公式配布100件、全件合法）**。目標値との差は15,990,099点で、mainへのマージはなし。
+
+- 採用ソース: `837028beae4ca28bbfb2743b38420ae791fb8608` の `problems/ahc009/main.cpp`。
+- [再採点用の固定100出力](benchmarks/official-grid-coordinate-masks-7531844082-actions.tsv): 保存コミット `b649540652bb73c6a42ce53e03c2fc1b9355cb59`、公式・独立浮動小数点・整数厳密一致。
+- 最後の角を使う初期経路は開発24件で −4,760,657 点、2改善・8悪化・14同点、上位2改善除外 −5,013,808。[対比較](benchmarks/corner-snap-dev.tsv)。未使用・公式配布の追加比較に進めず不採用。
