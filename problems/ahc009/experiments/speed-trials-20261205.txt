@@ -1,0 +1,164 @@
+Three independent patches against experiments/screened-budget1700.cpp at e41ccc3a129b0b4bf73a3c3c49b893d3a2980f74. Apply only the chosen section.\n
+### pair-simd
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -450,11 +450,22 @@
+             arrival[a]=first_mass[a][goal]*(400.-t);
+             first_mass[a][goal]=0.;
+         }
+-        auto score_pair=[&](int a, int b) {
+-            double value=arrival[a];
+-            for(int i=0;i<n;++i) value+=first_mass[a][i]*second[b][i];
+-            return value;
+-        };
++        using D2=double __attribute__((vector_size(16)));
++        std::array<D2,n> s01,s23;
++        for(int i=0;i<n;++i) {
++            s01[i]=D2{second[0][i],second[1][i]};
++            s23[i]=D2{second[2][i],second[3][i]};
++        }
++        std::array<std::array<double,4>,4> scores;
++        for(int a=0;a<4;++a) {
++            D2 z01{arrival[a],arrival[a]},z23{arrival[a],arrival[a]};
++            for(int i=0;i<n;++i) {
++                const D2 f{first_mass[a][i],first_mass[a][i]};
++                z01+=f*s01[i]; z23+=f*s23[i];
++            }
++            scores[a]={z01[0],z01[1],z23[0],z23[1]};
++        }
++        auto score_pair=[&](int a,int b) { return scores[a][b]; };
+         int a=actions[t], b=actions[t+1];
+         double value=score_pair(a,b)+1e-9;
+         for(int x=0;x<4;++x) for(int y=0;y<4;++y) {
+
+### neighbor-back
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -45,6 +45,8 @@
+ #pragma GCC optimize("O3")
+ #include <algorithm>
+ #include <array>
++#include <bit>
++#include <cstdint>
+ #include <chrono>
+ #include <cmath>
+ #include <iostream>
+@@ -270,6 +272,33 @@
+     double forget;
+     std::array<std::array<int,4>,cells> next{};
+     std::array<int,cells> dist{};
++    std::array<std::array<std::uint64_t,cells>,4> open_mask{}, hit_mask{};
++
++    template<int delta,class F>
++    inline void backward_lane(const F& src,F& dst,int t,int d,double p,double q) const {
++        const auto& open=open_mask[d];
++        const auto& hit=hit_mask[d];
++        const auto reward=std::bit_cast<std::uint64_t>(400.-t);
++        constexpr int lo=delta<0?-delta:0, hi=cells-(delta>0?delta:0);
++        for(int i=0;i<lo;++i) dst[i]=p*src[i]+q*(i==target?400.-t:src[i]);
++        for(int i=lo;i<hi;++i) {
++            const auto here=std::bit_cast<std::uint64_t>(src[i]);
++            const auto there=std::bit_cast<std::uint64_t>(src[i+delta]);
++            const auto moved=here^((here^there)&open[i]);
++            const auto v=moved^((moved^reward)&hit[i]);
++            dst[i]=p*src[i]+q*std::bit_cast<double>(v);
++        }
++        for(int i=hi;i<cells;++i) dst[i]=p*src[i]+q*(i==target?400.-t:src[i]);
++    }
++    template<class F>
++    inline void backward_fixed(const F& src,F& dst,int t,int d,double p,double q) const {
++        switch(d) {
++            case 0: backward_lane<-side>(src,dst,t,d,p,q); break;
++            case 1: backward_lane<side>(src,dst,t,d,p,q); break;
++            case 2: backward_lane<-1>(src,dst,t,d,p,q); break;
++            default: backward_lane<1>(src,dst,t,d,p,q); break;
++        }
++    }
+ 
+     bool read() {
+         int sr,sc,tr,tc;
+@@ -286,6 +315,10 @@
+                        c>0 && horizontal[r][c-1]=='0' ? i-1 : i,
+                        c+1<side && horizontal[r][c]=='0' ? i+1 : i};
+         }
++        for(int d=0;d<4;++d) for(int i=0;i<cells;++i) {
++            open_mask[d][i]=0-std::uint64_t(next[i][d]!=i);
++            hit_mask[d][i]=0-std::uint64_t(next[i][d]==target);
++        }
+         dist.fill(cells);
+         std::queue<int> q;
+         q.push(target); dist[target]=0;
+@@ -417,10 +450,7 @@
+     const double p=maze.forget, q=1.-p;
+     const int goal=maze.target;
+     auto back_step=[&](const Field& suffix, Field& value, int t, int a) {
+-        for(int i=0;i<n;++i) {
+-            const int j=maze.next[i][a];
+-            value[i]=p*suffix[i]+q*(j==goal ? 400.-t : suffix[j]);
+-        }
++        maze.backward_fixed(suffix,value,t,a,p,q);
+     };
+     std::vector<Field> suffix(len+1);
+     for(int t=len-1;t>=0;--t) back_step(suffix[t+1],suffix[t],t,actions[t]);
+@@ -476,10 +506,7 @@
+     constexpr int N=Maze::cells, T=Maze::turns;
+     const double p=m.forget,q=1.-p;
+     auto back=[&](const F& src,F& dst,int t,int d) {
+-        for(int i=0;i<N;++i) {
+-            const int j=m.next[i][d];
+-            dst[i]=p*src[i]+q*(j==m.target ? 400.-t : src[j]);
+-        }
++        m.backward_fixed(src,dst,t,d,p,q);
+     };
+     auto forward=[&](const F& src,F& dst,int d) {
+         for(int i=0;i<N;++i) dst[i]=p*src[i];
+
+### score-only
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -298,6 +298,33 @@
+         return true;
+     }
+ 
++    // Only forward accumulation is needed after a complete sweep.
++    // Match the generic scorer's floating operation order, including walls.
++    double score_only(const std::vector<int>& actions) const {
++        std::array<double,cells> a{},b{};
++        a[start]=1.;
++        const double p=forget,q=1.-p;
++        double total=0.;
++        for(int t=0;t<(int)actions.size();++t) {
++            const int d=actions[t];
++            b.fill(0.);
++            double added=0.;
++            for(int u=0;u<cells;++u) {
++                const double f=a[u];
++                if(!f) continue;
++                const int v=next[u][d];
++                if(v==u) {b[u]+=f; continue;}
++                b[u]+=f*p;
++                const double moved=f*q;
++                if(v==target) added+=moved*(400.-t);
++                else b[v]+=moved;
++            }
++            a.swap(b);
++            total+=added;
++        }
++        return total;
++    }
++
+     auto transitions() const {
+         return [&](std::size_t turn, int from, int action, auto emit) {
+             int to=next[from][action];
+@@ -968,9 +995,9 @@
+         const int changed = adjacent_sweep(maze,search,it%2);
+ #endif
+         if(changed) {
+-            cache.build(initial,search,transitions);
+             const double old=best_score;
+-            consider();
++            const double score=maze.score_only(search);
++            if(score>best_score) {best_score=score;best=search;}
+             same=best_score>old+1e-9 ? 0 : same+1;
+         } else ++same;
+     }
