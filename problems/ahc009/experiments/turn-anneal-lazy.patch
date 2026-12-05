@@ -1,0 +1,62 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -738,10 +738,12 @@
+         b[m.target]=0.;
+         return r;
+     }
+-    void build(const std::vector<int>& a) {
+-        for(int t=0;t<T;++t)
++    int prefix_valid=0,suffix_valid=T;
++    void ensure(const std::vector<int>& a,int l,int r) {
++        for(int t=prefix_valid;t<l;++t)
+             reward[t+1]=reward[t]+forward(prefix[t],prefix[t+1],a[t],t);
+-        for(int t=T-1;t>=0;--t) {
++        prefix_valid=std::max(prefix_valid,l);
++        for(int t=suffix_valid-1;t>=r;--t) {
+             const auto& b=suffix[t+1];
+             auto& v=suffix[t];
+             const auto& row=next[a[t]];
+@@ -750,8 +752,10 @@
+                 v[i]=p*b[i]+q*(j==m.target ? 400.-t : b[j]);
+             }
+         }
++        suffix_valid=std::min(suffix_valid,r);
+     }
+-    double evaluate(const std::vector<int>& a,int l,int r) const {
++    double evaluate(const std::vector<int>& old,const std::vector<int>& a,int l,int r) {
++        ensure(old,l,r);
+         F work[2];
+         double result=reward[l]+forward(prefix[l],work[0],a[l],l);
+         for(int i=l+1;i<r;++i)
+@@ -769,8 +773,8 @@
+             std::chrono::steady_clock::time_point deadline,std::mt19937& rng) {
+         using Clock=std::chrono::steady_clock;
+         const auto start=Clock::now();
+-        build(a);
+-        double current=reward[T], best_seen=score;
++        prefix_valid=0; suffix_valid=T;
++        double current=m.score_only(a), best_seen=score;
+         std::vector<int> best_here=best;
+         std::vector<int> candidate=a;
+         std::array<int,T+1> limits{};
+@@ -801,7 +805,7 @@
+                 std::fill(candidate.begin()+l,candidate.begin()+r,a[shift>0?mid-1:mid]);
+             } else continue;
+             ++proposals;
+-            const double trial=evaluate(candidate,l,r), delta=trial-current;
++            const double trial=evaluate(a,candidate,l,r), delta=trial-current;
+ #ifdef AHC_ANNEAL_VERIFY
+             if(std::abs(trial-m.score_only(candidate))>1e-9) std::abort();
+ #endif
+@@ -818,7 +822,10 @@
+                 ++accepted;
+                 worse+=delta<-1e-9;
+                 std::copy(candidate.begin()+l,candidate.begin()+r,a.begin()+l);
+-                build(a); current=reward[T]; bounds();
++                prefix_valid=std::min(prefix_valid,l);
++                suffix_valid=std::max(suffix_valid,r);
++                current=trial;
++                bounds();
+                 if(current>best_seen+1e-9) {best_seen=current;best_here=a;}
+             } else {
+                 std::copy(a.begin()+l,a.begin()+r,candidate.begin()+l);
