@@ -1,0 +1,127 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -723,6 +723,103 @@
+ };
+ #endif
+ 
++class JointDuration {
++    static constexpr int N=Maze::cells,T=Maze::turns;
++    using F=std::array<double,N>;
++    const Maze& m;
++    double p,q;
++    std::array<std::array<int,N>,4> next{};
++    std::vector<F> prefix,suffix;
++    std::array<double,T+1> reward{};
++    double forward(const F& a,F& b,int d,int t) const {
++        for(int i=0;i<N;++i) b[i]=p*a[i];
++        for(int i=0;i<N;++i) b[next[d][i]]+=q*a[i];
++        const double r=(400.-t)*b[m.target];
++        b[m.target]=0.;
++        return r;
++    }
++    int prefix_valid=0,suffix_valid=T;
++    void ensure(const std::vector<int>& a,int l,int r) {
++        for(int t=prefix_valid;t<l;++t)
++            reward[t+1]=reward[t]+forward(prefix[t],prefix[t+1],a[t],t);
++        prefix_valid=std::max(prefix_valid,l);
++        for(int t=suffix_valid-1;t>=r;--t) {
++            const auto& b=suffix[t+1];
++            auto& v=suffix[t];
++            const auto& row=next[a[t]];
++            for(int i=0;i<N;++i) {
++                const int j=row[i];
++                v[i]=p*b[i]+q*(j==m.target ? 400.-t : b[j]);
++            }
++        }
++        suffix_valid=std::min(suffix_valid,r);
++    }
++    double evaluate(const std::vector<int>& old,const std::vector<int>& a,int l,int r) {
++        ensure(old,l,r);
++        F work[2];
++        double result=reward[l]+forward(prefix[l],work[0],a[l],l);
++        for(int i=l+1;i<r;++i)
++            result+=forward(work[(i-l-1)%2],work[(i-l)%2],a[i],i);
++        const auto& alive=work[(r-l-1)%2];
++        for(int i=0;i<N;++i) result+=alive[i]*suffix[r][i];
++        return result;
++    }
++public:
++    explicit JointDuration(const Maze& maze):m(maze),p(m.forget),q(1.-p),prefix(T+1),suffix(T+1) {
++        prefix[0][m.start]=1.;
++        for(int d=0;d<4;++d) for(int i=0;i<N;++i) next[d][i]=m.next[i][d];
++    }
++    int run(std::vector<int>& a,std::vector<int>& best,double& score,
++            std::chrono::steady_clock::time_point deadline,std::mt19937& rng) {
++        prefix_valid=0; suffix_valid=T;
++        double current=m.score_only(a);
++        std::vector<int> cand=a;
++        std::array<int,T+1> ends{};
++        int runs=0, trials=0, accepted=0;
++        for(int t=1;t<T;++t) if(a[t]!=a[t-1]) ends[++runs]=t;
++        ends[++runs]=T;
++        // The boundaries move, but all interval endpoints and run directions stay fixed.
++        std::vector<int> windows;
++        for(int i=0;i+3<=runs;++i) if(ends[i]<160) windows.push_back(i);
++        std::shuffle(windows.begin(),windows.end(),rng);
++        for(int i:windows) {
++            if(std::chrono::steady_clock::now()>=deadline) break;
++            const int l=ends[i],x=ends[i+1],y=ends[i+2],r=ends[i+3];
++            const int d0=a[l],d1=a[x],d2=a[y];
++            double val=current;
++            int nx=x,ny=y;
++            for(int xx=std::max(l+1,x-2);xx<=std::min(r-2,x+2);++xx)
++              for(int yy=std::max(xx+1,y-2);yy<=std::min(r-1,y+2);++yy) {
++                if(xx==x && yy==y) continue;
++                const int left=std::min(x,xx),right=std::max(y,yy);
++                for(int j=left;j<right;++j) cand[j]=(j<xx?d0:j<yy?d1:d2);
++                const double trial=evaluate(a,cand,left,right);
++                ++trials;
++#ifdef AHC_JOINT_VERIFY
++                if(std::abs(trial-m.score_only(cand))>1e-9) std::abort();
++#endif
++                if(trial>val+1e-9) {val=trial;nx=xx;ny=yy;}
++                std::copy(a.begin()+left,a.begin()+right,cand.begin()+left);
++            }
++            if(nx!=x || ny!=y) {
++                const int left=std::min(x,nx),right=std::max(y,ny);
++                for(int j=left;j<right;++j) a[j]=cand[j]=(j<nx?d0:j<ny?d1:d2);
++                ends[i+1]=nx;ends[i+2]=ny;
++                prefix_valid=std::min(prefix_valid,left);
++                suffix_valid=std::max(suffix_valid,right);
++                current=val;
++                ++accepted;
++            }
++        }
++        const double v=m.score_only(a);
++        if(v>score) {score=v;best=a;}
++#ifdef AHC_JOINT_VERIFY
++        std::cerr<<"joint "<<trials<<' '<<accepted<<'\n';
++#endif
++        return accepted;
++    }
++};
++
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+@@ -982,8 +1079,20 @@
+         return true;
+     };
+ #endif
++    bool tried_joint=false;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
++            if(!tried_joint && std::chrono::steady_clock::now()+std::chrono::milliseconds(50)<absolute_limit) {
++                tried_joint=true;
++                JointDuration joint(maze);
++                std::mt19937 repair_rng(127109);
++                auto fixed=best;
++                if(joint.run(fixed,best,best_score,
++                        std::chrono::steady_clock::now()+std::chrono::milliseconds(13),repair_rng)>0){
++                    search=std::move(fixed); same=0; continue;
++                }
++            }
++
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+                 splice(parent_bank[search_rng()%parent_bank.size()])) {
