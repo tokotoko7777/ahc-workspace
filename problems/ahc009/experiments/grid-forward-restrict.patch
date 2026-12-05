@@ -1,0 +1,51 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -655,18 +655,26 @@
+     const double p,q;
+     std::vector<F> prefix,suffix;
+     std::array<std::array<int,N>,4> go{};
++    std::array<F,4> stay{}, incoming{};
++    template<int Delta> static void forward_shift(const double* __restrict__ from,
++        double* __restrict__ to, const double* __restrict__ stay,
++        const double* __restrict__ incoming) {
++        constexpr int lo=std::max(0,-Delta), hi=std::min(N,N-Delta);
++        for(int i=0;i<lo;++i) to[i]=stay[i]*from[i];
++        for(int i=lo;i<hi;++i) to[i]=stay[i]*from[i]+incoming[i]*from[i+Delta];
++        for(int i=hi;i<N;++i) to[i]=stay[i]*from[i];
++    }
+     void forward(int t,int a){
++        // A grid move has at most one distinct source per destination.
++        // Stay and incoming are the same two summands as the scatter loop.
+         const auto& from=prefix[t]; auto& to=prefix[t+1];
+-        to.fill(0.);
+-        for(int i=0;i<N;++i){
+-            const int j=go[a][i];
+-            const double f=from[i];
+-            if(j==i) to[i]+=f;
+-            else {
+-                to[i]+=p*f;
+-                if(j!=m.target) to[j]+=q*f;
+-            }
++        switch(a) {
++            case 0: forward_shift<Maze::side>(from.data(),to.data(),stay[a].data(),incoming[a].data()); break;
++            case 1: forward_shift<-Maze::side>(from.data(),to.data(),stay[a].data(),incoming[a].data()); break;
++            case 2: forward_shift<1>(from.data(),to.data(),stay[a].data(),incoming[a].data()); break;
++            case 3: forward_shift<-1>(from.data(),to.data(),stay[a].data(),incoming[a].data()); break;
+         }
++        to[m.target]=0.;
+     }
+     void backward(int t,int a){
+         const auto& from=suffix[t+1]; auto& to=suffix[t];
+@@ -678,7 +686,11 @@
+ public:
+     explicit GridCoordinate(const Maze& maze):m(maze),p(m.forget),q(1.-p),prefix(T+1),suffix(T+1){
+         prefix[0][m.start]=1.;
+-        for(int i=0;i<N;++i)for(int a=0;a<4;++a)go[a][i]=m.next[i][a];
++        for(int i=0;i<N;++i)for(int a=0;a<4;++a) {
++            const int j=go[a][i]=m.next[i][a];
++            stay[a][i]=(i==j?1.:p);
++            if(i!=j) incoming[a][j]=q;
++        }
+     }
+     int sweep(std::vector<int>& a,bool reverse){
+         if(reverse) {
