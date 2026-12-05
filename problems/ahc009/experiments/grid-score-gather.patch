@@ -1,0 +1,69 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -270,6 +270,7 @@
+     double forget;
+     std::array<std::array<int,4>,cells> next{};
+     std::array<int,cells> dist{};
++    std::array<std::array<double,cells>,4> stay_weight{},enter_weight{};
+ 
+     bool read() {
+         int sr,sc,tr,tc;
+@@ -286,6 +287,11 @@
+                        c>0 && horizontal[r][c-1]=='0' ? i-1 : i,
+                        c+1<side && horizontal[r][c]=='0' ? i+1 : i};
+         }
++        for(int i=0;i<cells;++i) for(int d=0;d<4;++d){
++            const int j=next[i][d];
++            stay_weight[d][i]=i==j?1.:forget;
++            if(i!=j) enter_weight[d][j]=1.-forget;
++        }
+         dist.fill(cells);
+         std::queue<int> q;
+         q.push(target); dist[target]=0;
+@@ -300,28 +306,33 @@
+ 
+     // Only forward accumulation is needed after a complete sweep.
+     // Match the generic scorer's floating operation order, including walls.
++    template<int Delta> static void gather(const double* __restrict__ prev,
++        double* __restrict__ next_mass,const double* __restrict__ stay,
++        const double* __restrict__ enter) {
++        constexpr int lo=std::max(0,-Delta), hi=std::min(cells,cells-Delta);
++        for(int i=0;i<lo;++i) next_mass[i]=stay[i]*prev[i];
++        for(int i=lo;i<hi;++i) next_mass[i]=stay[i]*prev[i]+enter[i]*prev[i+Delta];
++        for(int i=hi;i<cells;++i) next_mass[i]=stay[i]*prev[i];
++    }
+     double score_only(const std::vector<int>& actions) const {
+         std::array<double,cells> buf[2]{};
+         auto *a=&buf[0], *b=&buf[1];
+         (*a)[start]=1.;
+-        const double p=forget,q=1.-p;
+         double total=0.;
+         for(int t=0;t<(int)actions.size();++t) {
+             const int d=actions[t];
+-            b->fill(0.);
+-            double added=0.;
+-            for(int u=0;u<cells;++u) {
+-                const double f=(*a)[u];
+-                if(!f) continue;
+-                const int v=next[u][d];
+-                if(v==u) {(*b)[u]+=f; continue;}
+-                (*b)[u]+=f*p;
+-                const double moved=f*q;
+-                if(v==target) added+=moved*(400.-t);
+-                else (*b)[v]+=moved;
++            auto* stay=stay_weight[d].data();
++            auto* enter=enter_weight[d].data();
++            switch(d){
++            case 0: gather<side>(a->data(),b->data(),stay,enter); break;
++            case 1: gather<-side>(a->data(),b->data(),stay,enter); break;
++            case 2: gather<1>(a->data(),b->data(),stay,enter); break;
++            case 3: gather<-1>(a->data(),b->data(),stay,enter); break;
+             }
++            // At most one outside cell enters the goal on a given command.
++            total+=(*b)[target]*(400.-t);
++            (*b)[target]=0.;
+             std::swap(a,b);
+-            total+=added;
+         }
+         return total;
+     }
