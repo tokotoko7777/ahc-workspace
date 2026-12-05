@@ -1,0 +1,64 @@
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -549,8 +549,8 @@
+ // Search over whole runs, not individual edges of one shortest path.
+ // A run ending against a wall can tolerate overshooting; a free turn cannot.
+ std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mode, std::array<unsigned char,4*Maze::cells>* mask=nullptr,
+-                           double reuse_fee=0.) {
+-    constexpr int N=Maze::cells,T=Maze::turns,H=5*N;
++                           double reuse_fee=0.,int anchor=-1) {
++    constexpr int N=Maze::cells,T=Maze::turns,S=5*N,H=2*S;
+     std::array<double,H> dist;
+     std::array<int,H> parent{}, used{}, raw{};
+     dist.fill(1e100);
+@@ -565,8 +565,9 @@
+     while(!pq.empty()) {
+         const auto [distance,id]=pq.top(); pq.pop();
+         if(distance!=dist[id]) continue;
+-        const int u=id/5,prev=id%5;
+-        if(u==m.target) { goal=id; break; }
++        const int u=(id%S)/5,prev=id%5;
++        const bool anchored=id>=S;
++        if(u==m.target) { if(anchor<0 || anchored) { goal=id; break; } continue; }
+         for(int d=0;d<4;++d) if(d!=prev) {
+             int v=u, reuse=0;
+             for(int len=1;len<Maze::side;++len) {
+@@ -579,7 +580,7 @@
+                 // Wall-stopped arrivals can use more repeats without moving
+                 // beyond the junction; free turns instead incur uncertainty.
+                 const double nd=distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread+reuse_fee*reuse;
+-                const int to=5*v+d;
++                const int to=5*v+d+(anchored || (v==anchor && m.next[v][d]==v) ? S : 0);
+                 if(nd<dist[to]) {
+                     dist[to]=nd;
+                     parent[to]=id;
+@@ -598,7 +599,7 @@
+     for(int v=goal;v!=start;v=parent[v]) {
+         path.insert(path.end(),used[v],v%5);
+         if(mask && reuse_fee==0) {
+-            int u=parent[v]/5, d=v%5;
++            int u=(parent[v]%S)/5, d=v%5;
+             for(int j=0;j<raw[v];++j) {edges.emplace_back(u,d);u=m.next[u][d];}
+         }
+     }
+@@ -812,6 +813,20 @@
+     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,10);
++#if defined(AHC_RUN_ROUTES) && defined(AHC_FUNNEL_ADDITIVE)
++    if(w1>=0 && std::chrono::steady_clock::now()+std::chrono::milliseconds(40)<stop) {
++        auto a=run_route(maze,.95,1.25,0,nullptr,0.,w1);
++        if(std::none_of(seeds.begin(),seeds.end(),[&](const Seed& x){return x.actions==a;})) {
++            Seed trial{std::move(a)};
++            const double reference=best_score;
++            advance_seed(trial,3);
++            if(trial.score+4.>=reference) {
++                advance_seed(trial,10);
++                if(trial.score+2.>=best_score) seeds.push_back(std::move(trial));
++            }
++        }
++    }
++#endif
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+         reserves.push_back({std::move(seed.actions),seed.score});
