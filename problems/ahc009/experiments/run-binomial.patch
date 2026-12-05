@@ -1,0 +1,77 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -584,6 +584,32 @@
+     dist.fill(1e100);
+     parent.fill(-1);
+     const double p=m.forget,q=1.-p;
++    // Exact distribution of the displacement of a run when it starts at
++    // the nominal waypoint. Wall/goal stops cap the number of moves.
++    constexpr int K=48,S=Maze::side;
++    std::array<std::array<std::array<float,S>,S>,K+1> loss;
++    std::array<std::array<unsigned char,4>,N> ray{};
++    if(mode==2){
++        std::array<double,K+1> b{};
++        b[0]=1.;
++        for(int k=0;k<=K;++k){
++            for(int cap=1;cap<S;++cap)
++                for(int len=1;len<=cap;++len){
++                    double v=0.;
++                    for(int j=0;j<=k;++j) {
++                        int move=std::min(j,cap);
++                        v+=b[j]*((move<len?1.:1.25)*std::abs(move-len));
++                    }
++                    loss[k][cap][len]=v;
++                }
++            if(k==K) break;
++            for(int j=k+1;j>0;--j) b[j]=p*b[j]+q*b[j-1];
++            b[0]*=p;
++        }
++        for(int u=0;u<N;++u) for(int d=0;d<4;++d){
++            for(int v=u;v!=m.target && m.next[v][d]!=v;v=m.next[v][d]) ++ray[u][d];
++        }
++    }
+     using Entry=std::pair<double,int>;
+     std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> pq;
+     const int start=5*m.start+4;
+@@ -606,14 +632,29 @@
+                 const double spread=std::sqrt(len*p)/q;
+                 // Wall-stopped arrivals can use more repeats without moving
+                 // beyond the junction; free turns instead incur uncertainty.
+-                const double nd=distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread+reuse_fee*reuse;
++                int k_used=0;
++                double local=0.;
++                if(mode==2){
++                    local=1e100;
++                    const int cap=ray[u][d];
++                    const int hi=std::min(K,int(std::ceil(len/q+2.6*spread))+1);
++                    for(int k=len;k<=hi;++k){
++                        const double candidate=k+risk_fee*loss[k][cap][len];
++                        if(candidate<local){local=candidate;k_used=k;}
++                    }
++                }
++                const double nd=mode==2 ? distance+local+turn_fee+reuse_fee*reuse :
++                    distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread+reuse_fee*reuse;
+                 const int to=5*v+d;
+                 if(nd<dist[to]) {
+                     dist[to]=nd;
+                     parent[to]=id;
+                     raw[to]=len;
+-                    const double buffer=end ? (mode==0?1.10:1.50)*spread : (mode==0?.0:.25)*spread;
+-                    used[to]=std::max(len,int(std::lround(len/q+buffer)));
++                    if(mode==2) used[to]=k_used;
++                    else {
++                        const double buffer=end ? (mode==0?1.10:1.50)*spread : (mode==0?.0:.25)*spread;
++                        used[to]=std::max(len,int(std::lround(len/q+buffer)));
++                    }
+                     pq.emplace(nd,to);
+                 }
+                 if(v==m.target) break;
+@@ -807,7 +848,7 @@
+     std::array<unsigned char,4*Maze::cells> run_edge_mask{};
+     const auto run0=insert(run_route(maze,.95,1.25,0,&run_edge_mask));
+     const auto run1=insert(run_route(maze,1.30,2.85,1));
+-    auto side_path=run_route(maze,1.30,2.85,1,&run_edge_mask,1.35);
++    auto side_path=run_route(maze,1.30,4.25,2,&run_edge_mask,1.35);
+     const bool redundant=std::any_of(seeds.begin(),seeds.end(),[&](const Seed& z){
+         return z.actions==side_path;
+     });
