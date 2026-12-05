@@ -1,0 +1,45 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -930,11 +930,26 @@
+     const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(225));
+     const auto start_actions=best;
+     std::mt19937 refine_rng(908145);
+-    auto polish=[&](std::vector<int> actions) {
++    std::set<std::vector<int>> seen_polish;
++    auto polish=[&](std::vector<int> actions,bool primary) {
+ #ifdef AHC_ADJACENT_PAIRS
+         int no_edits=0;
+         for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k) {
+             if(adjacent_sweep(maze,actions,k%2)) no_edits=0; else if(++no_edits==2) break;
++            if(k==1){
++                // Subsequent parities and objective are deterministic. Mark
++                // only a state whose identical remaining polish was tried.
++                auto key=actions;
++                key.push_back(no_edits);
++                if(!seen_polish.insert(std::move(key)).second) break;
++#ifdef AHC_POLISH_RACE
++                if(!primary) {
++                    const double old=best_score;
++                    const double now=score_and_consider(actions);
++                    if(now<old-2.25) return;
++                }
++#endif
++            }
+         }
+         score_and_consider(actions);
+ #else
+@@ -946,12 +961,12 @@
+         consider();
+ #endif
+     };
+-    polish(start_actions);
++    polish(start_actions,true);
+     for(int attempt=0;std::chrono::steady_clock::now()<refine_limit;++attempt) {
+         auto actions=best;
+         int length=4+2*(attempt%4), t=refine_rng()%(Maze::turns-length+1);
+         for(int j=t;j<t+length;++j) actions[j]=refine_rng()%4;
+-        polish(std::move(actions));
++        polish(std::move(actions),false);
+     }
+ #endif
+ #endif
