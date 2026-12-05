@@ -1,0 +1,18 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -791,8 +791,13 @@
+             const int sign=(rng()&1)?1:-1, size=(rng()%8<6?1:2+int(rng()%2));
+             const int shift=sign*size;
+             int l,r;
+-            const int mode=rng()%4;
+-            if(mode==0 && id+1<runs && limits[id+1]-mid<=7 &&
++            const int mode=rng()%5;
++            if(mode==4 && id+1<runs && limits[id+1]-mid<=5) {
++                // Replace a whole short run; merging adjacent runs can change
++                // the route skeleton rather than only reschedule its turns.
++                l=mid; r=limits[id+1];
++                std::fill(candidate.begin()+l,candidate.begin()+r,(a[mid]+1+rng()%3)%4);
++            } else if(mode==0 && id+1<runs && limits[id+1]-mid<=7 &&
+                mid+shift>limits[id-1] && limits[id+1]+shift<limits[id+2]) {
+                 // Translate one short run as a block, changing both turns.
+                 const int end=limits[id+1];
