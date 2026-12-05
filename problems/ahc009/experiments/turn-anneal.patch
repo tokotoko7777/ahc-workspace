@@ -1,0 +1,148 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -723,6 +723,117 @@
+ };
+ #endif
+ 
++class TurnAnneal {
++    static constexpr int N=Maze::cells,T=Maze::turns;
++    using F=std::array<double,N>;
++    const Maze& m;
++    double p,q;
++    std::array<std::array<int,N>,4> next{};
++    std::vector<F> prefix,suffix;
++    std::array<double,T+1> reward{};
++    double forward(const F& a,F& b,int d,int t) const {
++        for(int i=0;i<N;++i) b[i]=p*a[i];
++        for(int i=0;i<N;++i) b[next[d][i]]+=q*a[i];
++        const double r=(400.-t)*b[m.target];
++        b[m.target]=0.;
++        return r;
++    }
++    void build(const std::vector<int>& a) {
++        for(int t=0;t<T;++t)
++            reward[t+1]=reward[t]+forward(prefix[t],prefix[t+1],a[t],t);
++        for(int t=T-1;t>=0;--t) {
++            const auto& b=suffix[t+1];
++            auto& v=suffix[t];
++            const auto& row=next[a[t]];
++            for(int i=0;i<N;++i) {
++                const int j=row[i];
++                v[i]=p*b[i]+q*(j==m.target ? 400.-t : b[j]);
++            }
++        }
++    }
++    double evaluate(const std::vector<int>& a,int l,int r) const {
++        F work[2];
++        double result=reward[l]+forward(prefix[l],work[0],a[l],l);
++        for(int i=l+1;i<r;++i)
++            result+=forward(work[(i-l-1)%2],work[(i-l)%2],a[i],i);
++        const auto& alive=work[(r-l-1)%2];
++        for(int i=0;i<N;++i) result+=alive[i]*suffix[r][i];
++        return result;
++    }
++public:
++    explicit TurnAnneal(const Maze& maze):m(maze),p(m.forget),q(1.-p),prefix(T+1),suffix(T+1) {
++        prefix[0][m.start]=1.;
++        for(int d=0;d<4;++d) for(int i=0;i<N;++i) next[d][i]=m.next[i][d];
++    }
++    int run(std::vector<int>& a,std::vector<int>& best,double& score,
++            std::chrono::steady_clock::time_point deadline,std::mt19937& rng) {
++        using Clock=std::chrono::steady_clock;
++        const auto start=Clock::now();
++        build(a);
++        double current=reward[T], best_seen=score;
++        std::vector<int> best_here=best;
++        std::vector<int> candidate=a;
++        std::array<int,T+1> limits{};
++        int runs=0, proposals=0, accepted=0, worse=0;
++        auto bounds=[&]{
++            runs=0; limits[0]=0;
++            for(int i=1;i<T;++i) if(a[i-1]!=a[i]) limits[++runs]=i;
++            limits[++runs]=T;
++        };
++        bounds();
++        while(runs>=2 && Clock::now()<deadline) {
++            const int id=1+rng()%(runs-1), mid=limits[id];
++            if(mid>=155 && (rng()&3)!=0) continue;
++            const int sign=(rng()&1)?1:-1, size=(rng()%8<6?1:2+int(rng()%2));
++            const int shift=sign*size;
++            int l,r;
++            const int mode=rng()%4;
++            if(mode==0 && id+1<runs && limits[id+1]-mid<=7 &&
++               mid+shift>limits[id-1] && limits[id+1]+shift<limits[id+2]) {
++                // Translate one short run as a block, changing both turns.
++                const int end=limits[id+1];
++                l=std::min(mid,mid+shift); r=std::max(end,end+shift);
++                std::fill(candidate.begin()+l,candidate.begin()+mid+shift,a[mid-1]);
++                std::fill(candidate.begin()+mid+shift,candidate.begin()+end+shift,a[mid]);
++                std::fill(candidate.begin()+end+shift,candidate.begin()+r,a[end]);
++            } else if(mid+shift>limits[id-1] && mid+shift<limits[id+1]) {
++                l=std::min(mid,mid+shift); r=std::max(mid,mid+shift);
++                std::fill(candidate.begin()+l,candidate.begin()+r,a[shift>0?mid-1:mid]);
++            } else continue;
++            ++proposals;
++            const double trial=evaluate(candidate,l,r), delta=trial-current;
++#ifdef AHC_ANNEAL_VERIFY
++            if(std::abs(trial-m.score_only(candidate))>1e-9) std::abort();
++#endif
++            bool take=delta>1e-9;
++#ifndef AHC_ANNEAL_GREEDY
++            const double elapsed=std::chrono::duration<double>(Clock::now()-start).count();
++            const double span=std::chrono::duration<double>(deadline-start).count();
++            const double fraction=std::min(1.,elapsed/span);
++            const double temperature=.25*std::exp(-4.5*fraction);
++            if(!take && delta>-10.*temperature)
++                take=(double(rng())+.5)*0x1p-32<std::exp(delta/temperature);
++#endif
++            if(take) {
++                ++accepted;
++                worse+=delta<-1e-9;
++                std::copy(candidate.begin()+l,candidate.begin()+r,a.begin()+l);
++                build(a); current=reward[T]; bounds();
++                if(current>best_seen+1e-9) {best_seen=current;best_here=a;}
++            } else {
++                std::copy(a.begin()+l,a.begin()+r,candidate.begin()+l);
++            }
++        }
++        a=best_here;
++        const double verified=m.score_only(a);
++        if(verified>score+1e-9) {score=verified;best=a;}
++#ifdef AHC_ANNEAL_TRACE
++        std::cerr<<"anneal "<<proposals<<' '<<accepted<<' '<<worse<<' '<<verified<<'\n';
++#endif
++        return proposals;
++    }
++};
++
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+@@ -982,8 +1093,19 @@
+         return true;
+     };
+ #endif
++    bool annealed=false;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
++            if(!annealed && std::chrono::steady_clock::now()+std::chrono::milliseconds(130)<absolute_limit) {
++                annealed=true;
++                TurnAnneal local(maze);
++                std::mt19937 anneal_rng(593170);
++                search=best;
++                local.run(search,best,best_score,
++                          std::chrono::steady_clock::now()+std::chrono::milliseconds(70),anneal_rng);
++                same=0;
++            } else {
++
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+                 splice(parent_bank[search_rng()%parent_bank.size()])) {
+@@ -999,6 +1121,7 @@
+             const int left=search_rng()%(Maze::turns-width+1);
+             for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
+             same=0;
++            }
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
+         const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2)
