@@ -1,0 +1,89 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -774,41 +774,58 @@
+         prefix_valid=0; suffix_valid=T;
+         double current=m.score_only(a);
+         std::vector<int> cand=a;
+-        std::array<int,T+1> ends{};
+-        int runs=0, trials=0, accepted=0;
+-        for(int t=1;t<T;++t) if(a[t]!=a[t-1]) ends[++runs]=t;
+-        ends[++runs]=T;
+-        // The boundaries move, but all interval endpoints and run directions stay fixed.
+-        std::vector<int> windows;
+-        for(int i=0;i+3<=runs;++i) if(ends[i]<160) windows.push_back(i);
+-        std::shuffle(windows.begin(),windows.end(),rng);
+-        for(int i:windows) {
++        int trials=0, accepted=0;
++        std::vector<int> boundaries;
++        for(int t=1;t<T && t<163;++t) if(a[t]!=a[t-1]) boundaries.push_back(t);
++        std::shuffle(boundaries.begin(),boundaries.end(),rng);
++        for(int mid:boundaries) {
+             if(std::chrono::steady_clock::now()>=deadline) break;
+-            const int l=ends[i],x=ends[i+1],y=ends[i+2],r=ends[i+3];
+-            const int d0=a[l],d1=a[x],d2=a[y];
++            const int d=a[mid-1],e=a[mid];
++            if(d==e) continue;
++            int l=mid-1,r=mid+1;
++            while(l>0 && a[l-1]==d) --l;
++            while(r<T && a[r]==e) ++r;
++            // Exchanging commands on axes can commute when unobstructed,
++            // but produces a different distribution around a wall.
++            const int na=mid-l,nb=r-mid;
++            if(na+nb>24 || (d/2==e/2 && na+nb>9)) continue;
++            int bs=0,bk=0;
+             double val=current;
+-            int nx=x,ny=y;
+-            for(int xx=std::max(l+1,x-2);xx<=std::min(r-2,x+2);++xx)
+-              for(int yy=std::max(xx+1,y-2);yy<=std::min(r-1,y+2);++yy) {
+-                if(xx==x && yy==y) continue;
+-                const int left=std::min(x,xx),right=std::max(y,yy);
+-                for(int j=left;j<right;++j) cand[j]=(j<xx?d0:j<yy?d1:d2);
+-                const double trial=evaluate(a,cand,left,right);
+-                ++trials;
++            auto write=[&](int side,int k) {
++                if(side==1) {
++                    std::fill(cand.begin()+l,cand.begin()+l+k,e);
++                    std::fill(cand.begin()+l+k,cand.begin()+mid+k,d);
++                    std::fill(cand.begin()+mid+k,cand.begin()+r,e);
++                } else {
++                    std::fill(cand.begin()+l,cand.begin()+mid-k,d);
++                    std::fill(cand.begin()+mid-k,cand.begin()+r-k,e);
++                    std::fill(cand.begin()+r-k,cand.begin()+r,d);
++                }
++            };
++            for(int side=1;side<=2;++side){
++                const int n=side==1?nb:na;
++                const std::array<int,4> moves={1,2,3,n};
++                for(int j=0;j<4;++j){
++                    const int k=moves[j];
++                    if(k>n || (j==3 && (k<=3 || side==2))) continue;
++                    write(side,k);
++                    const double trial=evaluate(a,cand,l,r);
++                    ++trials;
+ #ifdef AHC_JOINT_VERIFY
+-                if(std::abs(trial-m.score_only(cand))>1e-9) std::abort();
++                    if(std::abs(trial-m.score_only(cand))>1e-9) std::abort();
+ #endif
+-                if(trial>val+1e-9) {val=trial;nx=xx;ny=yy;}
+-                std::copy(a.begin()+left,a.begin()+right,cand.begin()+left);
++                    if(trial>val+1e-9) {val=trial;bs=side;bk=k;}
++                }
+             }
+-            if(nx!=x || ny!=y) {
+-                const int left=std::min(x,nx),right=std::max(y,ny);
+-                for(int j=left;j<right;++j) a[j]=cand[j]=(j<nx?d0:j<ny?d1:d2);
+-                ends[i+1]=nx;ends[i+2]=ny;
+-                prefix_valid=std::min(prefix_valid,left);
+-                suffix_valid=std::max(suffix_valid,right);
++            if(bs) {
++                write(bs,bk);
++                std::copy(cand.begin()+l,cand.begin()+r,a.begin()+l);
++                prefix_valid=std::min(prefix_valid,l);
++                suffix_valid=std::max(suffix_valid,r);
+                 current=val;
+                 ++accepted;
++            } else {
++                std::copy(a.begin()+l,a.begin()+r,cand.begin()+l);
+             }
+         }
+         const double v=m.score_only(a);
