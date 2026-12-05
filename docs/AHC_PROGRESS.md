@@ -2519,3 +2519,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [2手評価の高速化](https://github.com/tokotoko7777/ahc-workspace/blob/883429af4f9faa22e800655ad8a09f687429b74c/problems/ahc009/benchmarks/packed-pair-dot-dev.tsv): 固定作業量で18.6%高速化、8ケースの解が一致。同時間の開発32件は +376,949 点だが上位2改善を除くと −562,669 点のため見送り。
 - [探索時に到着重みを一時的に変える案](https://github.com/tokotoko7777/ahc-workspace/blob/9a476cdad961f02df1714d84715429479cd8ac2e/problems/ahc009/benchmarks/tilted-restart-dev.tsv): 1,196回のペア決定で独立計算と一致、開発32件は −3,763,360 点、16勝15敗1分。採用せず。
 - 次は、現行解の先頭・末尾を固定し、別の初期解から中間区間だけを移植する[実験](https://github.com/tokotoko7777/ahc-workspace/blob/a1c3337fac68ededd6ab1b699a6cd65d86fee2b0/problems/ahc009/experiments/middle-patch.cpp)。作業ブランチは `codex/ahc009-research-20261204`。
+
+### AHC009 2026-12-05 12:01 JST
+- 公式配布100ケースの採用ベスト **7,497,190,512** を維持。参考上限は[現在地を観測できる別条件](https://github.com/tokotoko7777/ahc-workspace/blob/db4a03b32134eb497eca9d937cdb51fe2201a5bc/problems/ahc009/benchmarks/20261205-feedback-ceiling.md)での計算で、本番比較ではない。
+- [合法な後半手順から逆算する初期経路案](https://github.com/tokotoko7777/ahc-workspace/blob/7ef3c632fcdbba55e539d5f4950ccdd81bd15d75/problems/ahc009/experiments/bank-rollout.cpp)は開発32件 **+2,615,984**、未使用40件 **+8,669,176**、いずれも上位2改善除外後もプラス。作業ブランチ `codex/ahc009-research-20261204` で公式配布100件を同条件で検証中。
+- 同じ候補計算を28.1%高速化した試作は固定作業量8件で手順一致。採否は同時間で別途計測する。
