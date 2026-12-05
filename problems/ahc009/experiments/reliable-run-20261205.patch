@@ -1,0 +1,69 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -556,6 +556,30 @@
+     dist.fill(1e100);
+     parent.fill(-1);
+     const double p=m.forget,q=1.-p;
++    // Exact success probabilities for a run starting on its planned cell.
++    // A free junction requires exactly len successes; a wall/goal only
++    // requires at least len. Optimize repeats and the route in one Dijkstra.
++    double step_cost[2][Maze::side]{};
++    int steps[2][Maze::side]{};
++    if(mode==2) {
++        constexpr int R=96;
++        double prob[R+1][R+1]{};
++        prob[0][0]=1.;
++        for(int t=1;t<=R;++t) for(int k=0;k<=t;++k)
++            prob[t][k]=p*prob[t-1][k]+(k?q*prob[t-1][k-1]:0.);
++        for(int end=0;end<2;++end) for(int len=1;len<Maze::side;++len) {
++            step_cost[end][len]=1e100;
++            for(int t=len;t<=R;++t) {
++                double hit=prob[t][len];
++                if(end) for(int k=len+1;k<=t;++k) hit+=prob[t][k];
++                const double cost=t-4.5*std::log(hit);
++                if(cost<step_cost[end][len]) {
++                    step_cost[end][len]=cost;
++                    steps[end][len]=t;
++                }
++            }
++        }
++    }
+     using Entry=std::pair<double,int>;
+     std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> pq;
+     const int start=5*m.start+4;
+@@ -578,14 +602,15 @@
+                 const double spread=std::sqrt(len*p)/q;
+                 // Wall-stopped arrivals can use more repeats without moving
+                 // beyond the junction; free turns instead incur uncertainty.
+-                const double nd=distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread+reuse_fee*reuse;
++                const double nd= mode==2 ? distance+step_cost[end][len]+turn_fee+reuse_fee*reuse :
++                    distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread+reuse_fee*reuse;
+                 const int to=5*v+d;
+                 if(nd<dist[to]) {
+                     dist[to]=nd;
+                     parent[to]=id;
+                     raw[to]=len;
+                     const double buffer=end ? (mode==0?1.10:1.50)*spread : (mode==0?.0:.25)*spread;
+-                    used[to]=std::max(len,int(std::lround(len/q+buffer)));
++                    used[to]=mode==2 ? steps[end][len] : std::max(len,int(std::lround(len/q+buffer)));
+                     pq.emplace(nd,to);
+                 }
+                 if(v==m.target) break;
+@@ -806,6 +831,17 @@
+            alternate.score+12.0>=best_score)
+             seeds.push_back(std::move(alternate));
+     }
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(35)<stop) {
++        auto a=run_route(maze,.95,0.,2);
++        if(std::none_of(seeds.begin(),seeds.end(),[&](const Seed& z){ return z.actions==a; })) {
++            Seed trial{std::move(a)};
++            const double reference=std::max(seeds[run0].score,seeds[run1].score);
++            const double previous_best=best_score;
++            advance_seed(trial,3);
++            if(trial.score>reference+2. && trial.score+12.>=previous_best)
++                seeds.push_back(std::move(trial));
++        }
++    }
+ #endif
+ 
+ #ifdef AHC_STAGED_RANK
