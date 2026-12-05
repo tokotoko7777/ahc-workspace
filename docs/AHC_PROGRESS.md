@@ -2526,3 +2526,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - 同じ候補計算を28.1%高速化した試作は固定作業量8件で手順一致。採否は同時間で別途計測する。
 
 - 12:06 JST追記: [公式配布100件の同条件比較](https://github.com/tokotoko7777/ahc-workspace/blob/81c5040fcd1b8a72b53a54092da5d97a0212211e/problems/ahc009/benchmarks/bank-rollout-official.tsv)では現行ソース **7,498,058,847**、新案 **7,497,535,559**（−523,288、36勝47敗17分、全件合法）。新案は不採用。現行の再計測は凍結済みの既報値より+868,335だが、ソース変更による改善ではない。[両実装の再現条件](https://github.com/tokotoko7777/ahc-workspace/blob/c10b8f047e731b93822543cca2cce7bd719931a3/problems/ahc009/benchmarks/20261205-bank-rollout.md)と実出力を保存。次は高速化版で同予算の対照比較。
+
+### AHC009 2026-12-05 13:11 JST
+- 目標は **7,547,834,181点を厳密に超えること**。現行コードの公式配布100件の最高実測は **7,498,058,847**（目標値との差 **49,775,334**）。新しい環境で[保存した100件の出力](https://github.com/tokotoko7777/ahc-workspace/blob/0e5019cceea6e0c9039b920655aa25bfc518073c/problems/ahc009/benchmarks/official-bank-rollout-control-actions.tsv)の公式・独立採点一致を再確認。
+- 高速化した後半手順バンクは開発32件で−4,682,684点。[経路を分ける案](https://github.com/tokotoko7777/ahc-workspace/blob/2359ce1271b929b3c2dec0f72b513c0469a538b4/problems/ahc009/benchmarks/20261205-run-edge-diversity.md)は1件で+11,280,615点だったが、既存案の全置換は見送り。旧案を残し、短い探索で高得点だった別経路だけを追加する候補を別の32件で検証中。`codex/ahc009-research-20261204`。
+- 数値目標を超えた場合、得点・条件・コミット・100件の固定出力とケース別採点・再現手順を記録する。本番と同一条件の1位超えは未判定。
