@@ -2598,3 +2598,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - 開発24件 +747,212。未使用40件 +528,949（17/1/22、上位2改善除外 +93,152）。[未使用40比較](https://github.com/tokotoko7777/ahc-workspace/blob/0225a9867dc2ce5e12509f2ee720c07b21a75ae0/problems/ahc009/benchmarks/grid-coordinate-lanes-confirm.tsv)。
 - [採用GNU C++23](https://github.com/tokotoko7777/ahc-workspace/blob/e002613281395d0169b45a999ff2fd9daae655f9/problems/ahc009/main.cpp)・[保存出力100件](https://github.com/tokotoko7777/ahc-workspace/blob/ab9d1ce89a79c9dd73bce01802065892c23a2e19/problems/ahc009/benchmarks/official-grid-coordinate-lanes-7530341127-actions.tsv)。単一ファイルは `g++ -std=gnu++23 problems/ahc009/main.cpp -o ahc009`。再採点は `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-grid-coordinate-lanes-7530341127-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`。公式・独立浮動小数点・厳密整数で一致。
 - 目標まで17,493,054点。本番と同一入力かは未確認、main未マージ。
+
+### AHC009: 2026-12-06 固定シフト版を研究ブランチに採用
+
+- **7,531,844,082点**（従来最高 +1,502,955）。同じ1.80秒の旧版 7,529,668,718 に対し +2,175,364、35改善・11悪化・54同点。最大2改善を外しても +1,143,170。全100件合法、最長1.821244秒。初回は7,530,225,331、未使用2組・計104件は +2,719,765（最大2改善除外 +491,603）。
+- [採用ソース](https://github.com/tokotoko7777/ahc-workspace/blob/837028beae4ca28bbfb2743b38420ae791fb8608/problems/ahc009/main.cpp)・[固定出力100件](https://github.com/tokotoko7777/ahc-workspace/blob/b649540652bb73c6a42ce53e03c2fc1b9355cb59/problems/ahc009/benchmarks/official-grid-coordinate-masks-7531844082-actions.tsv)・[対照と比較](https://github.com/tokotoko7777/ahc-workspace/blob/bd5d458db21735e810d0acc8a1e6e38a782bf96c/problems/ahc009/benchmarks/official-grid-coordinate-masks-repeat-paired.tsv)。公式・独立浮動小数点・整数厳密の再採点で一致。SHA-256: ソース `63fc57da9aec5a47a3e32d3eb6b81b786f9362b168b7231c646726d0dde8f538`、出力 `b0885e14720d8d099a34cc07d55882fa600acc816af5b8ceba895548c4c43ca1`。
+- 目標値との差は15,990,099点。配布100件であり本番順位の比較は未判定。次は終盤で、盤面上の未到達確率の偏りに応じて停滞した区間の再構築を検証する。
