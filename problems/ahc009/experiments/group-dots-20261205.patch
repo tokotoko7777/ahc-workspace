@@ -1,0 +1,48 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -45,6 +45,8 @@
+ #pragma GCC optimize("O3")
+ #include <algorithm>
+ #include <array>
++#include <bit>
++#include <cstdint>
+ #include <chrono>
+ #include <cmath>
+ #include <iostream>
+@@ -539,13 +541,35 @@
+             front01[i]=D2{fwd[0][i],fwd[1][i]};
+             front23[i]=D2{fwd[2][i],fwd[3][i]};
+         }
++        static_assert(N%8==0 && N/8<=64);
++        std::uint64_t forward_mask=0;
++        for(int k=0;k<N/8;++k) {
++            // Positive finite masses: any positive element makes the group live.
++            D2 any01{},any23{};
++            for(int i=k*8;i<k*8+8;++i){ any01+=front01[i];any23+=front23[i]; }
++            if(any01[0]!=0. || any01[1]!=0. || any23[0]!=0. || any23[1]!=0.)
++                forward_mask|=std::uint64_t{1}<<k;
++        }
+         std::array<std::array<double,4>,16> values;
+         for(int yz=0;yz<16;++yz){
+             D2 a01{now[0],now[1]},a23{now[2],now[3]};
+-            for(int i=0;i<N;++i){
++            auto term=[&](int i) {
+                 const D2 b{two[yz][i],two[yz][i]};
+                 a01+=front01[i]*b;
+                 a23+=front23[i]*b;
++            };
++            std::uint64_t active=0;
++            for(std::uint64_t todo=forward_mask;todo;todo&=todo-1) {
++                const int k=std::countr_zero(todo),i=8*k;
++                const auto& b=two[yz];
++                if((b[i]+b[i+1]+b[i+2]+b[i+3])+(b[i+4]+b[i+5]+b[i+6]+b[i+7])!=0.)
++                    active|=std::uint64_t{1}<<k;
++            }
++            if(std::popcount(active)>35) {
++                for(int i=0;i<N;++i) term(i);
++            } else for(;active;active&=active-1) {
++                const int i=8*std::countr_zero(active);
++                for(int j=0;j<8;++j) term(i+j);
+             }
+             values[yz]={a01[0],a01[1],a23[0],a23[1]};
+         }
