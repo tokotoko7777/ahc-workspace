@@ -1,0 +1,112 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -724,6 +724,54 @@
+ };
+ #endif
+ 
++#ifdef AHC_DISTINCT_PREFIX_RESTART
++// Coarse distribution at four checkpoints, including a distinct absorbed bin.
++static constexpr std::array<int,4> pmf_times{30,60,90,120};
++using PmfSignature=std::array<std::array<double,26>,pmf_times.size()>;
++static PmfSignature pmf_signature(const Maze& m,const std::vector<int>& actions){
++    constexpr int N=Maze::cells;
++    std::array<double,N> rows[2]{};
++    auto *a=&rows[0],*b=&rows[1];
++    (*a)[m.start]=1.;
++    const double p=m.forget,q=1.-p;
++    double gone=0.;
++    size_t k=0;
++    PmfSignature sig{};
++    for(int t=0;t<pmf_times.back();++t){
++        const int d=actions[t];
++        b->fill(0.);
++        for(int i=0;i<N;++i){
++            const double mass=(*a)[i];
++            if(!mass) continue;
++            const int j=m.next[i][d];
++            if(i==j) (*b)[i]+=mass;
++            else {
++                (*b)[i]+=p*mass;
++                if(j==m.target) gone+=q*mass;
++                else (*b)[j]+=q*mass;
++            }
++        }
++        std::swap(a,b);
++        if(t+1==pmf_times[k]){
++            for(int i=0;i<N;++i)
++                sig[k][(i/Maze::side/4)*5+i%Maze::side/4]+=(*a)[i];
++            sig[k][25]=gone;
++            ++k;
++        }
++    }
++    return sig;
++}
++static double pmf_distance(const PmfSignature& a,const PmfSignature& b){
++    double d=0.;
++    for(size_t k=0;k<a.size();++k) {
++        double x=0.;
++        for(size_t i=0;i<a[k].size();++i) x+=std::abs(a[k][i]-b[k][i]);
++        d=std::max(d,x*.5);
++    }
++    return d;
++}
++#endif
++
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+@@ -750,7 +798,12 @@
+     };
+     std::array<int,4> directions{0,1,2,3};
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+-    struct Reserve { std::vector<int> actions; double score; bool tried=false; };
++    struct Reserve {
++        std::vector<int> actions;
++        double score;
++        bool tried=false, signature_ready=false;
++        PmfSignature signature{};
++    };
+     std::vector<Reserve> reserves;
+ #endif
+     std::set<std::vector<int>> initialized;
+@@ -936,18 +989,35 @@
+     int same=0;
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
++    std::vector<int> signature_actions;
++    PmfSignature best_sig{};
+     auto reroot=[&]{
+         if((stalls++%4)!=1) return false;
++        if(std::none_of(reserves.begin(),reserves.end(),[&](const Reserve& s){
++           return !s.tried && s.score>=best_score-14.;
++        })) return false;
++        if(signature_actions!=best){
++            signature_actions=best;
++            best_sig=pmf_signature(maze,best);
++        }
+         Reserve* candidate=nullptr;
+         double rating=-1e100;
+         for(auto& seed:reserves){
+             if(seed.tried || seed.score<best_score-14.) continue;
++            if(!seed.signature_ready){
++                seed.signature=pmf_signature(maze,seed.actions);
++                seed.signature_ready=true;
++            }
++            const double distance=pmf_distance(best_sig,seed.signature);
++#ifdef AHC_PMF_HYBRID
+             int diff=0;
+-            constexpr int early=80;
+-            for(int t=0;t<early;++t) diff+=seed.actions[t]!=best[t];
+-            if(diff<12) continue;
+-            // Prefer promising seeds with a genuinely different early route.
+-            const double rank=seed.score+.06*diff;
++            for(int t=0;t<80;++t) diff+=seed.actions[t]!=best[t];
++            if(diff<12 && distance<.18) continue;
++            const double rank=seed.score+std::max(.06*diff,2.75*distance);
++#else
++            if(distance<.18) continue;
++            const double rank=seed.score+2.75*distance;
++#endif
+             if(rank>rating){candidate=&seed;rating=rank;}
+         }
+         if(!candidate) return false;
