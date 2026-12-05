@@ -22,3 +22,7 @@ next[i] = stay_weight[i] * previous[i]
 ## 2026-12-05: 前向きスコア計算への適用
 
 同じ gather を、序盤から終盤まで使う `Maze::score_only` に適用。[試作差分](../../problems/ahc009/experiments/grid-score-gather.patch)。保存済み操作列25件から部分変更した9,600候補で、scatter と gather の得点がビット単位で一致。同じ候補を2反復ずつ測った[カーネル単体](../../problems/ahc009/benchmarks/grid-score-gather-kernel.jsonl)の合計は8,413ms→536ms。ループ順は交互。これは採用版全体の倍率ではない。[全体の固定仕事量](../../problems/ahc009/benchmarks/grid-score-gather-fixed-profile.jsonl)で同じ出力の16件は約6%短縮したが、同じ1.80秒での[未使用40件](../../problems/ahc009/benchmarks/grid-score-gather-confirm.tsv)は−960,131点だったため、全段階への適用は見送り。探索の予算配分を変える場合は、全体得点と時間も別に確認する。
+
+## 2026-12-06: 序盤の逆向き期待値にも固定シフトを使う
+
+[試作](../../problems/ahc009/experiments/grid-backward-gather.patch)は `GridCoordinate::backward` だけの変更。移動先を読むので向きは前向き gather と逆。壁では出られないセルの重みを1、隣から読む重みを0にする。ゴール到達の報酬は毎手変わるが、その方向からゴールへ入る外部セルは最大1個なので、ループ終了後にその値だけ上書きする。分岐をループから除きながら、元の演算順も維持できる。4件の検証版で全ての更新行を旧版と照合。[固定仕事量16件](../../problems/ahc009/benchmarks/grid-backward-gather-fixed-profile.jsonl)の出力ハッシュは全件一致、16件すべて短縮、合計時間8.22%短縮。[同時間の開発24件](../../problems/ahc009/benchmarks/grid-backward-gather-dev.tsv)は+421,413点。採用判断は別の未使用ケースと公式配布100件で確認する。
