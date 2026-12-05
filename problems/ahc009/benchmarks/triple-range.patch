@@ -1,0 +1,32 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -538,14 +538,27 @@
+         // left-to-right floating-point addition order is kept within a lane.
+         using D2=double __attribute__((vector_size(16)));
+         std::array<D2,N> front01,front23;
+-        for(int i=0;i<N;++i) {
++        int lo=0,hi=N;
++        if(t<=108){
++            auto active=[&](int i){return fwd[0][i] || fwd[1][i] || fwd[2][i] || fwd[3][i];};
++            while(lo<hi && !active(lo)) ++lo;
++            while(lo<hi && !active(hi-1)) --hi;
++        }
++        // No point farther than the number of available moves can reach the
++        // goal. This interval is a superset in row-major order.
++        const int rad=T-t-1;
++        if(rad<Maze::side){
++            lo=std::max(lo,std::max(0,m.target/Maze::side-rad)*Maze::side);
++            hi=std::min(hi,std::min(Maze::side,m.target/Maze::side+rad+1)*Maze::side);
++        }
++        for(int i=lo;i<hi;++i) {
+             front01[i]=D2{fwd[0][i],fwd[1][i]};
+             front23[i]=D2{fwd[2][i],fwd[3][i]};
+         }
+         std::array<std::array<double,4>,16> values;
+         for(int yz=0;yz<16;++yz){
+             D2 a01{now[0],now[1]},a23{now[2],now[3]};
+-            for(int i=0;i<N;++i){
++            for(int i=lo;i<hi;++i){
+                 const D2 b{two[yz][i],two[yz][i]};
+                 a01+=front01[i]*b;
+                 a23+=front23[i]*b;
