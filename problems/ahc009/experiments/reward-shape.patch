@@ -1,0 +1,117 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -571,6 +571,79 @@
+     }
+     return edits;
+ }
++int shaped_triple_sweep(const Maze& m,std::vector<int>& a,int offset,
++                       const std::array<double,Maze::turns>& reward) {
++    using F=std::array<double,Maze::cells>;
++    constexpr int N=Maze::cells, T=Maze::turns;
++    const double p=m.forget,q=1.-p;
++    auto back=[&](const F& src,F& dst,int t,int d) {
++        for(int i=0;i<N;++i) {
++            const int j=m.next[i][d];
++            dst[i]=p*src[i]+q*(j==m.target ? reward[t] : src[j]);
++        }
++    };
++    auto forward=[&](const F& src,F& dst,int d) {
++        for(int i=0;i<N;++i) dst[i]=p*src[i];
++        for(int i=0;i<N;++i) dst[m.next[i][d]]+=q*src[i];
++        const double arrived=dst[m.target];
++        dst[m.target]=0;
++        return arrived;
++    };
++    std::vector<F> suffix(T+1);
++    for(int t=T-1;t>=0;--t) back(suffix[t+1],suffix[t],t,a[t]);
++    F live{}, tmp{};
++    live[m.start]=1;
++    for(int t=0;t<offset;++t) { forward(live,tmp,a[t]); live.swap(tmp); }
++    int edits=0;
++    for(int t=offset;t+2<T;t+=3) {
++        std::array<F,4> fwd,tail;
++        std::array<F,16> two;
++        std::array<double,4> now;
++        for(int x=0;x<4;++x) {
++            now[x]=forward(live,fwd[x],x)*(reward[t]);
++            back(suffix[t+3],tail[x],t+2,x);
++        }
++        for(int b=0;b<4;++b) for(int c=0;c<4;++c) back(tail[c],two[4*b+c],t+1,b);
++#ifdef AHC_PARALLEL_TRIPLE_DOT
++        // Each of the four lanes is a separate dot product. The same
++        // left-to-right floating-point addition order is kept within a lane.
++        using D2=double __attribute__((vector_size(16)));
++        std::array<D2,N> front01,front23;
++        for(int i=0;i<N;++i) {
++            front01[i]=D2{fwd[0][i],fwd[1][i]};
++            front23[i]=D2{fwd[2][i],fwd[3][i]};
++        }
++        std::array<std::array<double,4>,16> values;
++        for(int yz=0;yz<16;++yz){
++            D2 a01{now[0],now[1]},a23{now[2],now[3]};
++            for(int i=0;i<N;++i){
++                const D2 b{two[yz][i],two[yz][i]};
++                a01+=front01[i]*b;
++                a23+=front23[i]*b;
++            }
++            values[yz]={a01[0],a01[1],a23[0],a23[1]};
++        }
++        auto value=[&](int x,int yz){return values[yz][x];};
++#else
++        auto value=[&](int x,int yz) {
++            double v=now[x];
++            for(int i=0;i<N;++i) v+=fwd[x][i]*two[yz][i];
++            return v;
++        };
++#endif
++        int bx=a[t], byz=4*a[t+1]+a[t+2];
++        double best=value(bx,byz)+1e-9;
++        for(int x=0;x<4;++x) for(int yz=0;yz<16;++yz) {
++            const auto v=value(x,yz);
++            if(v>best) { best=v; bx=x; byz=yz; }
++        }
++        edits+= bx!=a[t] || byz!=4*a[t+1]+a[t+2];
++        a[t]=bx; a[t+1]=byz/4; a[t+2]=byz%4;
++        forward(fwd[bx],tmp,a[t+1]);
++        forward(tmp,live,a[t+2]);
++    }
++    return edits;
++}
+ #endif
+ 
+ #ifdef AHC_RUN_ROUTES
+@@ -991,8 +1064,34 @@
+         return true;
+     };
+ #endif
++    bool tried_shape=false;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
++#if defined(AHC_TRIPLE_EXPERIMENT)
++            if(!tried_shape && std::chrono::steady_clock::now()+std::chrono::milliseconds(110)<absolute_limit) {
++                tried_shape=true;
++                std::array<double,Maze::turns> reward{};
++                for(int t=0;t<Maze::turns;++t) {
++#ifdef AHC_SHAPE_COVERAGE
++                    reward[t]=400.-t+420.;
++#else
++                    reward[t]=400.-t+160.*std::exp(-t/65.);
++#endif
++                }
++                auto alt=best;
++                int edits=0;
++                for(int k=0;k<3;++k) {
++                    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(75)>=absolute_limit) break;
++                    edits+=shaped_triple_sweep(maze,alt,k,reward);
++                }
++                const double exact=maze.score_only(alt);
++                if(exact>best_score) {best_score=exact;best=alt;}
++                if(edits && exact>=best_score-3.5) {
++                    search=std::move(alt);same=0;continue;
++                }
++            }
++#endif
++
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+                 splice(parent_bank[search_rng()%parent_bank.size()])) {
