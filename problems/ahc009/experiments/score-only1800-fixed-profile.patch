@@ -1,0 +1,81 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -713,7 +713,7 @@
+ 
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+-    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
++    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(10000);
+     (void)absolute_limit;
+     Maze maze;
+     if (!maze.read()) return 1;
+@@ -741,7 +741,7 @@
+         }
+     } while(std::next_permutation(directions.begin(),directions.end()));
+ #ifndef AHC_GEOMETRIC_ONLY
+-    const auto stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(1050);
++    const auto stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(10000);
+     std::vector<std::vector<int>> parent_bank;
+ #ifdef AHC_GRID_COORDINATE
+     GridCoordinate grid(maze);
+@@ -880,8 +880,8 @@
+     }
+ 
+ #if defined(AHC_ADJACENT_PAIRS) || defined(AHC_EXTRA_DIVERSITY)
+-    const auto refine_stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(225);
+-    const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(225));
++    const auto refine_stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(10000);
++    const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(10000));
+     const auto start_actions=best;
+     std::mt19937 refine_rng(908145);
+     auto polish=[&](std::vector<int> actions) {
+@@ -901,7 +901,7 @@
+         consider();
+     };
+     polish(start_actions);
+-    for(int attempt=0;std::chrono::steady_clock::now()<refine_limit;++attempt) {
++    for(int attempt=0;attempt<4;++attempt) {
+         auto actions=best;
+         int length=4+2*(attempt%4), t=refine_rng()%(Maze::turns-length+1);
+         for(int j=t;j<t+length;++j) actions[j]=refine_rng()%4;
+@@ -913,6 +913,8 @@
+     std::mt19937 search_rng(1909924);
+     auto search=best;
+     int same=0;
++    double pair_ms=0.,triple_ms=0.;
++    int pair_n=0,triple_n=0;
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
+     auto reroot=[&]{
+@@ -970,7 +972,7 @@
+         return true;
+     };
+ #endif
+-    for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
++    for(int it=0;it<90;++it) {
+         if(same>=6) {
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+@@ -989,11 +991,14 @@
+             same=0;
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
++        const auto before=std::chrono::steady_clock::now();
+         const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2)
+                                      : triple_sweep(maze,search,(it-it/3)%3);
+ #else
+         const int changed = adjacent_sweep(maze,search,it%2);
+ #endif
++        const double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-before).count();
++        if(it%3==2) {pair_ms+=ms;++pair_n;} else {triple_ms+=ms;++triple_n;}
+         if(changed) {
+             const double old=best_score;
+             const double score=maze.score_only(search);
+@@ -1006,6 +1011,7 @@
+ #endif
+ #endif
+ 
++    std::cerr<<pair_n<<" "<<pair_ms<<" "<<triple_n<<" "<<triple_ms<<"\n";
+     for(int a:best) std::cout<<Maze::labels[a];
+     std::cout<<'\n';
+     return 0;
