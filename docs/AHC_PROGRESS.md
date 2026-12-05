@@ -2531,3 +2531,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - 目標は **7,547,834,181点を厳密に超えること**。現行コードの公式配布100件の最高実測は **7,498,058,847**（目標値との差 **49,775,334**）。新しい環境で[保存した100件の出力](https://github.com/tokotoko7777/ahc-workspace/blob/0e5019cceea6e0c9039b920655aa25bfc518073c/problems/ahc009/benchmarks/official-bank-rollout-control-actions.tsv)の公式・独立採点一致を再確認。
 - 高速化した後半手順バンクは開発32件で−4,682,684点。[経路を分ける案](https://github.com/tokotoko7777/ahc-workspace/blob/2359ce1271b929b3c2dec0f72b513c0469a538b4/problems/ahc009/benchmarks/20261205-run-edge-diversity.md)は1件で+11,280,615点だったが、既存案の全置換は見送り。旧案を残し、短い探索で高得点だった別経路だけを追加する候補を別の32件で検証中。`codex/ahc009-research-20261204`。
 - 数値目標を超えた場合、得点・条件・コミット・100件の固定出力とケース別採点・再現手順を記録する。本番と同一条件の1位超えは未判定。
+
+### AHC009 2026-12-05 13:20 JST
+- 公式配布100件の採用版 **7,513,058,597**、同条件旧版から **+15,210,691**。全件合法・最大1.572134秒。未使用40件も **+5,193,648**。目標値にあと34,775,584点。本番と同条件の1位超えは未判定。
+- [採用C++23](https://github.com/tokotoko7777/ahc-workspace/blob/60fbeb57b7c65882f896649f36d1b7ec4c3840ed/problems/ahc009/main.cpp)、[固定出力100件](https://github.com/tokotoko7777/ahc-workspace/blob/010cb3cce6af7b0187be0a6e8b641a301f213f15/problems/ahc009/benchmarks/official-screened-edges-best-actions.tsv)、[同条件比較](https://github.com/tokotoko7777/ahc-workspace/blob/e45d181e2089a77f5ea1444274400146ca0f90f5/problems/ahc009/benchmarks/diverse-run-screened-official.tsv)。作業ブランチ `codex/ahc009-research-20261204`。
+- 変更: 通常の2経路を維持し、短い試走の得点で選んだ別経路のみ追加する。次は追加探索時間の効果と、今の条件で拾えない別経路の見つけ方を分けて検証。
