@@ -1,0 +1,19 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -1036,6 +1036,7 @@
+     std::vector<int> slack_actions;
+     std::array<double,Maze::turns> slack{};
+     unsigned kick=0;
++    std::mt19937 slack_rng(372816);
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
+ #ifdef AHC_SPLICE_EXPERIMENT
+@@ -1064,7 +1065,7 @@
+                 constexpr int draws=3;
+ #endif
+                 for(int j=0;j<draws;++j){
+-                    const int start=j==0?left:search_rng()%(Maze::turns-width+1);
++                    const int start=j==0?left:slack_rng()%(Maze::turns-width+1);
+                     double v=0.;
+                     for(int i=start;i<start+width;++i)v+=slack[i];
+                     if(v>rating) {rating=v;pick=start;}
