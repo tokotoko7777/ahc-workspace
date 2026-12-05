@@ -1,0 +1,51 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -918,15 +918,6 @@
+     };
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,3);
+-    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(50)<stop) {
+-        auto prefix=belief_prefix_seed(maze);
+-        if(!prefix.empty() && std::none_of(seeds.begin(),seeds.end(),[&](const Seed& s){return s.actions==prefix;})) {
+-            Seed alternative{std::move(prefix)};
+-            advance_seed(alternative,3);
+-            if(alternative.score+12.>=best_score)
+-                seeds.push_back(std::move(alternative));
+-        }
+-    }
+ #ifdef AHC_RUN_ROUTES
+     // Preserve both normal routes. One alternate can enter the long stage
+     // only when its short exact polish is already competitive.
+@@ -1074,6 +1065,7 @@
+         return true;
+     };
+ #endif
++    bool tried_belief=false;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
+ #ifdef AHC_SPLICE_EXPERIMENT
+@@ -1085,6 +1077,24 @@
+ #endif
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+             if(reroot()) continue;
++            // Replace one existing random restart, not a slot in initial
++            // route polishing. Spend refinement only on a competitive basin.
++            if(!tried_belief &&
++               std::chrono::steady_clock::now()+std::chrono::milliseconds(115)<absolute_limit) {
++                tried_belief=true;
++                auto alt=belief_prefix_seed(maze);
++                if(!alt.empty()) {
++                    for(int k=0;k<4;++k) {
++                        if(!grid.sweep(alt,k%2==0)) break;
++                    }
++                    double val=maze.score_only(alt);
++                    if(val>best_score-7.) {
++                        if(val>best_score) {best_score=val;best=alt;}
++                        search=std::move(alt); same=0; continue;
++                    }
++                }
++            }
++
+ #endif
+             search=best;
+             const int width=4+int(search_rng()%11);
