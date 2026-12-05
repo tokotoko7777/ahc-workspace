@@ -713,7 +713,7 @@ public:
 
 int main() {
     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
-    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1700);
+    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
     (void)absolute_limit;
     Maze maze;
     if (!maze.read()) return 1;
