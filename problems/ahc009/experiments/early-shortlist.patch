@@ -1,0 +1,37 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -934,6 +934,34 @@
+         improve(std::move(next));
+     }
+ 
++#if defined(AHC_DISTINCT_PREFIX_RESTART) && defined(AHC_TRIPLE_EXPERIMENT) && defined(AHC_ADJACENT_PAIRS)
++    // Compare quickly refined starts, before committing the pair-only phase
++    // to a single basin. The original best remains a valid fallback.
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(420)<absolute_limit) {
++        const auto incumbent=best;
++        std::vector<const Reserve*> short_list;
++        for(const auto& z:reserves) {
++            if(z.score+18.<best_score || z.actions==incumbent) continue;
++            int diff=0;
++            for(int i=0;i<100;++i)diff+=z.actions[i]!=incumbent[i];
++            if(diff>=9) short_list.push_back(&z);
++        }
++        std::stable_sort(short_list.begin(),short_list.end(),[](const Reserve* a,const Reserve* b){return a->score>b->score;});
++        auto trial=[&](std::vector<int> a,int phase){
++            if(std::chrono::steady_clock::now()+std::chrono::milliseconds(380)>=absolute_limit) return;
++            adjacent_sweep(maze,a,phase%2);
++            triple_sweep(maze,a,phase%3);
++            score_and_consider(a);
++        };
++#ifdef AHC_SHORTLIST_CONTROL
++        trial(incumbent,0);
++        trial(best,1);
++#else
++        for(size_t i=0;i<std::min<size_t>(2,short_list.size());++i)
++            trial(short_list[i]->actions,int(i));
++#endif
++    }
++#endif
+ #if defined(AHC_ADJACENT_PAIRS) || defined(AHC_EXTRA_DIVERSITY)
+     const auto refine_stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(225);
+     const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(225));
