@@ -1,0 +1,101 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -438,7 +438,7 @@
+ // Optimize disjoint adjacent pairs using one frozen suffix and a live prefix.
+ // Alternate parities between passes. Four reverse value vectors for the
+ // second action are reused across all four first actions.
+-int adjacent_sweep(const Maze& maze, std::vector<int>& actions, int parity) {
++int adjacent_sweep(const Maze& maze, std::vector<int>& actions, int parity,double* reached=nullptr) {
+     using Field = std::array<double,Maze::cells>;
+     constexpr int n=Maze::cells, len=Maze::turns;
+     const double p=maze.forget, q=1.-p;
+@@ -459,11 +459,14 @@
+             next[i]+=p*mass[i];
+             next[maze.next[i][a]]+=q*mass[i];
+         }
++        const double hit=next[goal];
+         next[goal]=0.;
+         mass=next;
++        return hit;
+     };
+     int edits=0;
+-    if(parity) advance(actions[0]);
++    double sum=0.;
++    if(parity) sum=400.*advance(actions[0]);
+     std::array<Field,4> second{}, first_mass{};
+     for(int t=parity;t+1<len;t+=2) {
+         for(int b=0;b<4;++b) back_step(suffix[t+2],second[b],t+1,b);
+@@ -491,14 +494,19 @@
+         edits+=a!=actions[t] || b!=actions[t+1];
+         actions[t]=a; actions[t+1]=b;
+         mass=first_mass[a];
+-        advance(b);
++        sum+=arrival[a];
++        sum+=(399.-t)*advance(b);
++    }
++    if(reached) {
++        if(parity) sum+=(401.-len)*advance(actions[len-1]);
++        *reached=sum;
+     }
+     return edits;
+ }
+ #endif
+ 
+ #if defined(AHC_TRIPLE_EXPERIMENT)
+-int triple_sweep(const Maze& m, std::vector<int>& a, int offset) {
++int triple_sweep(const Maze& m, std::vector<int>& a, int offset,double* reached=nullptr) {
+     using F=std::array<double,Maze::cells>;
+     constexpr int N=Maze::cells, T=Maze::turns;
+     const double p=m.forget,q=1.-p;
+@@ -519,7 +527,8 @@
+     for(int t=T-1;t>=0;--t) back(suffix[t+1],suffix[t],t,a[t]);
+     F live{}, tmp{};
+     live[m.start]=1;
+-    for(int t=0;t<offset;++t) { forward(live,tmp,a[t]); live.swap(tmp); }
++    double sum=0.;
++    for(int t=0;t<offset;++t) { sum+=(400.-t)*forward(live,tmp,a[t]); live.swap(tmp); }
+     int edits=0;
+     for(int t=offset;t+2<T;t+=3) {
+         std::array<F,4> fwd,tail;
+@@ -565,8 +574,16 @@
+         }
+         edits+= bx!=a[t] || byz!=4*a[t+1]+a[t+2];
+         a[t]=bx; a[t+1]=byz/4; a[t+2]=byz%4;
+-        forward(fwd[bx],tmp,a[t+1]);
+-        forward(tmp,live,a[t+2]);
++        sum+=now[bx];
++        sum+=(399.-t)*forward(fwd[bx],tmp,a[t+1]);
++        sum+=(398.-t)*forward(tmp,live,a[t+2]);
++    }
++    if(reached) {
++        for(int t=offset+3*((T-offset)/3);t<T;++t) {
++            sum+=(400.-t)*forward(live,tmp,a[t]);
++            live.swap(tmp);
++        }
++        *reached=sum;
+     }
+     return edits;
+ }
+@@ -988,15 +1005,18 @@
+             for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
+             same=0;
+         }
++        double sweep_score=0.;
+ #if defined(AHC_TRIPLE_EXPERIMENT)
+-        const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2)
+-                                     : triple_sweep(maze,search,(it-it/3)%3);
++        const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2,&sweep_score)
++                                     : triple_sweep(maze,search,(it-it/3)%3,&sweep_score);
+ #else
+-        const int changed = adjacent_sweep(maze,search,it%2);
++        const int changed = adjacent_sweep(maze,search,it%2,&sweep_score);
+ #endif
+         if(changed) {
+             const double old=best_score;
+-            const double score=maze.score_only(search);
++            // Sweep propagation and the scorer differ only in roundoff;
++            // confirm every near-incumbent value in original arithmetic.
++            const double score=sweep_score+1e-7>=best_score ? maze.score_only(search) : sweep_score;
+             if(score>best_score) {best_score=score;best=search;}
+             same=best_score>old+1e-9 ? 0 : same+1;
+         } else ++same;
