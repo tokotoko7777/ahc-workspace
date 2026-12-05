@@ -1,0 +1,81 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -1038,6 +1038,67 @@
+         return true;
+     };
+ #endif
++
++    // Meet in the middle: enumerate all 4^5 local replacements by sharing
++    // 16 forward distributions and 64 backward value rows.
++    const auto exact_five = [&](int left) {
++        using F=std::array<double,Maze::cells>;
++        constexpr int N=Maze::cells;
++        const auto p=maze.forget,q=1.-p;
++        auto forward=[&](const F& x,F& y,int d){
++            for(int u=0;u<N;++u) y[u]=p*x[u];
++            for(int u=0;u<N;++u) y[maze.next[u][d]]+=q*x[u];
++            const double hit=y[maze.target]; y[maze.target]=0.;
++            return hit;
++        };
++        auto backward=[&](const F& x,F& y,int d,int t){
++            for(int u=0;u<N;++u){
++                const int v=maze.next[u][d];
++                y[u]=p*x[u]+q*(v==maze.target ? 400.-t : x[v]);
++            }
++        };
++        F live{},tail{},tmp{},mid{};
++        live[maze.start]=1.;
++        for(int t=0;t<left;++t){forward(live,tmp,best[t]); live.swap(tmp);}
++        for(int t=Maze::turns-1;t>=left+5;--t){backward(tail,tmp,best[t],t);tail.swap(tmp);}
++        std::array<F,16> fronts;
++        std::array<double,16> bonus;
++        for(int a=0;a<4;++a){
++            const double hit=forward(live,mid,a)*(400-left);
++            for(int b=0;b<4;++b) bonus[4*a+b]=hit+forward(mid,fronts[4*a+b],b)*(399-left);
++        }
++        const int seed_ab=4*best[left]+best[left+1];
++        int ab=seed_ab,c=best[left+2],d=best[left+3],e=best[left+4];
++        F z1{},z2{},z3{};
++        const auto dot=[&](int j){
++            double s=bonus[j];
++            for(int u=0;u<N;++u) s+=fronts[j][u]*z3[u];
++            return s;
++        };
++        backward(tail,z1,e,left+4);backward(z1,z2,d,left+3);backward(z2,z3,c,left+2);
++        double high=dot(ab)+1e-9;
++        bool found=false;
++        for(int e0=0;e0<4;++e0){
++            backward(tail,z1,e0,left+4);
++            for(int d0=0;d0<4;++d0){
++                backward(z1,z2,d0,left+3);
++                for(int c0=0;c0<4;++c0){
++                    backward(z2,z3,c0,left+2);
++                    for(int j=0;j<16;++j){
++                        double s=dot(j);
++                        if(s>high){high=s;ab=j;c=c0;d=d0;e=e0;found=true;}
++                    }
++                }
++            }
++        }
++        if(!found) return false;
++        auto repaired=best;
++        repaired[left]=ab/4;repaired[left+1]=ab%4;repaired[left+2]=c;repaired[left+3]=d;repaired[left+4]=e;
++        if(maze.score_only(repaired)<=best_score+1e-9) return false;
++        search=std::move(repaired);
++        return true;
++    };
++    int restarts_with_repair=0;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
+ #ifdef AHC_SPLICE_EXPERIMENT
+@@ -1054,6 +1115,10 @@
+             const int width=4+int(search_rng()%11);
+             const int left=search_rng()%(Maze::turns-width+1);
+             for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
++            if((restarts_with_repair++%3)==1 && exact_five(std::min(left,Maze::turns-5))) {
++                const double score=maze.score_only(search);
++                if(score>best_score){ best_score=score;best=search; }
++            }
+             same=0;
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
