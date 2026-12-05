@@ -1,0 +1,68 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -541,28 +541,54 @@
+         }
+         std::array<std::array<double,4>,16> values;
+         for(int yz=0;yz<16;++yz){
+-            D2 a01{now[0],now[1]},a23{now[2],now[3]};
+-            for(int i=0;i<N;++i){
+-                const D2 b{two[yz][i],two[yz][i]};
+-                a01+=front01[i]*b;
+-                a23+=front23[i]*b;
++            D2 x0{now[0],now[1]},y0{now[2],now[3]},x1{},y1{},x2{},y2{},x3{},y3{};
++            for(int i=0;i<N;i+=4){
++                const D2 b0{two[yz][i],two[yz][i]},b1{two[yz][i+1],two[yz][i+1]},
++                         b2{two[yz][i+2],two[yz][i+2]},b3{two[yz][i+3],two[yz][i+3]};
++                x0+=front01[i]*b0; x1+=front01[i+1]*b1;
++                x2+=front01[i+2]*b2; x3+=front01[i+3]*b3;
++                y0+=front23[i]*b0; y1+=front23[i+1]*b1;
++                y2+=front23[i+2]*b2; y3+=front23[i+3]*b3;
+             }
++            const D2 a01=(x0+x1)+(x2+x3),a23=(y0+y1)+(y2+y3);
+             values[yz]={a01[0],a01[1],a23[0],a23[1]};
+         }
+-        auto value=[&](int x,int yz){return values[yz][x];};
+-#else
+-        auto value=[&](int x,int yz) {
++        auto approx=[&](int x,int yz){return values[yz][x];};
++#endif
++        auto exact=[&](int x,int yz) {
+             double v=now[x];
+             for(int i=0;i<N;++i) v+=fwd[x][i]*two[yz][i];
+             return v;
+         };
+-#endif
+         int bx=a[t], byz=4*a[t+1]+a[t+2];
+-        double best=value(bx,byz)+1e-9;
++        double margin=1e-9;
++#ifdef AHC_PARALLEL_TRIPLE_DOT
++        // With nonnegative summands and totals <= 400, each sum's rounding
++        // error is below 402*2^-53*400 (about 2e-11). Include both sums
++        // and the incumbent margin in a conservative 2e-10 band.
++        constexpr double band=2e-10;
++        double old_approx=approx(bx,byz)+margin;
++        double old_exact=0.;
++        bool have_exact=false;
++        for(int x=0;x<4;++x) for(int yz=0;yz<16;++yz) {
++            if(x==bx && yz==byz) continue;
++            const double v=approx(x,yz);
++            if(v<old_approx-band) continue;
++            if(v>old_approx+band) {
++                bx=x; byz=yz; old_approx=v; margin=0.; have_exact=false;
++            } else {
++                if(!have_exact) {old_exact=exact(bx,byz)+margin; have_exact=true;}
++                const double z=exact(x,yz);
++                if(z>old_exact) {bx=x; byz=yz; old_approx=v; old_exact=z; margin=0.;}
++            }
++        }
++#else
++        double best=exact(bx,byz)+margin;
+         for(int x=0;x<4;++x) for(int yz=0;yz<16;++yz) {
+-            const auto v=value(x,yz);
++            const auto v=exact(x,yz);
+             if(v>best) { best=v; bx=x; byz=yz; }
+         }
++#endif
+         edits+= bx!=a[t] || byz!=4*a[t+1]+a[t+2];
+         a[t]=bx; a[t+1]=byz/4; a[t+2]=byz%4;
+         forward(fwd[bx],tmp,a[t+1]);
