@@ -1,0 +1,44 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -819,7 +819,7 @@
+             const double elapsed=std::chrono::duration<double>(Clock::now()-start).count();
+             const double span=std::chrono::duration<double>(deadline-start).count();
+             const double fraction=std::min(1.,elapsed/span);
+-            const double temperature=.25*std::exp(-4.5*fraction);
++            const double temperature=.18*std::exp(-1.5*fraction);
+             if(!take && delta>-10.*temperature)
+                 take=(double(rng())+.5)*0x1p-32<std::exp(delta/temperature);
+ #endif
+@@ -836,12 +836,16 @@
+                 std::copy(a.begin()+l,a.begin()+r,candidate.begin()+l);
+             }
+         }
++        // Preserve the best encountered output, but deliberately give the
++        // next exact pair/triple descent the final (possibly worse) basin.
++        auto landing=std::move(a);
+         a=best_here;
+         const double verified=m.score_only(a);
+         if(verified>score+1e-9) {score=verified;best=a;}
+ #ifdef AHC_ANNEAL_TRACE
+         std::cerr<<"anneal "<<proposals<<' '<<accepted<<' '<<worse<<' '<<verified<<'\n';
+ #endif
++        a=std::move(landing);
+         return proposals;
+     }
+ };
+@@ -1108,13 +1112,13 @@
+     bool annealed=false;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
+-            if(!annealed && std::chrono::steady_clock::now()+std::chrono::milliseconds(130)<absolute_limit) {
++            if(!annealed && std::chrono::steady_clock::now()+std::chrono::milliseconds(74)<absolute_limit) {
+                 annealed=true;
+                 TurnAnneal local(maze);
+                 std::mt19937 anneal_rng(593170);
+                 search=best;
+                 local.run(search,best,best_score,
+-                          std::chrono::steady_clock::now()+std::chrono::milliseconds(70),anneal_rng);
++                          std::chrono::steady_clock::now()+std::chrono::milliseconds(14),anneal_rng);
+                 same=0;
+             } else {
+ 
