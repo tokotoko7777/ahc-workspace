@@ -8,7 +8,7 @@ using Field = std::array<double,Maze::cells>;
 
 double feedback_ceiling(const Maze& m, int block) {
     const double p=m.forget,q=1-p;
-    std::array<Field,6> buf{}; // slots 1..5 used only while descending the trie
+    std::array<Field,9> buf{}; // one scratch vector for each trie depth
     Field best{}, end{};
     auto expand=[&](auto&& self,const Field& after,int depth,int left,int t)->void{
         if(t<left){
@@ -47,7 +47,7 @@ long double waiting_ceiling(const Maze& m) {
     }
     return value;
 }
-int main() {
+int main(int argc, char** argv) {
     Maze m;
     if(!m.read()) return 1;
     auto a=feedback_ceiling(m,1),b=feedback_ceiling(m,4),c=feedback_ceiling(m,5);
@@ -55,6 +55,12 @@ int main() {
     auto conservative=[](double x) {
         return static_cast<long long>(std::floor(250000*x+.501));
     };
+    if(argc==2) {
+        const int block=std::atoi(argv[1]);
+        if(block<1 || block>8) return 3;
+        std::cout<<conservative(feedback_ceiling(m,block))<<'\n';
+        return 0;
+    }
     std::cout<<m.dist[m.start]<<'\t'<<std::setprecision(15)
              <<m.forget<<'\t'<<conservative(a)<<'\t'<<conservative(b)<<'\t'<<conservative(c)<<'\n';
 }
