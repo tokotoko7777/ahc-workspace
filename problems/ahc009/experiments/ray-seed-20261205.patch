@@ -1,0 +1,71 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -388,6 +388,52 @@
+         return chosen;
+     }
+ 
++    std::vector<int> ray_seed() const {
++        using F=std::array<double,cells>;
++        F live{},weight{},tmp{},next_mass{},chosen_mass{};
++        const double p=forget,q=1.-p;
++        const double tau=std::clamp(dist[start]*.22,4.,11.);
++        for(int i=0;i<cells;++i) weight[i]=std::exp(-dist[i]/tau);
++        live[start]=1.;
++        std::vector<int> actions;
++        actions.reserve(turns);
++        int previous=-1;
++        double remaining=1.;
++        while((int)actions.size()<turns) {
++            double base=0.;
++            for(int i=0;i<cells;++i) base+=live[i]*weight[i];
++            const int max_len=std::min(15,turns-int(actions.size()));
++            int best_d=0,best_n=1;
++            double best_rank=-1e99,best_hit=0.;
++            for(int d=0;d<4;++d) {
++                tmp=live;
++                double hits=0.;
++                for(int n=1;n<=max_len;++n) {
++                    next_mass.fill(0.);
++                    for(int i=0;i<cells;++i) {
++                        const int j=next[i][d];
++                        if(j==i) next_mass[i]+=tmp[i];
++                        else {next_mass[i]+=p*tmp[i];next_mass[j]+=q*tmp[i];}
++                    }
++                    hits+=next_mass[target];next_mass[target]=0.;
++                    tmp.swap(next_mass);
++                    double end=hits;
++                    for(int i=0;i<cells;++i) end+=tmp[i]*weight[i];
++                    // Compress position uncertainty at alignments without
++                    // locking construction to one predetermined geometry.
++                    const double rank=(end-base)/(3.+n)+.00005*hits
++                                      -(d==previous ? .00002*remaining:0.);
++                    if(rank>best_rank) {
++                        best_rank=rank;best_d=d;best_n=n;chosen_mass=tmp;best_hit=hits;
++                    }
++                }
++            }
++            actions.insert(actions.end(),best_n,best_d);
++            live=chosen_mass;remaining=std::max(0.,remaining-best_hit);previous=best_d;
++        }
++        return actions;
++    }
++
+     std::vector<int> greedy(double tau, const std::array<int,4>& order, int waypoint=-1) const {
+         std::vector<int> out;
+         std::array<double,cells> mass{}, potential{};
+@@ -839,6 +885,15 @@
+     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,10);
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(90)<stop) {
++        Seed candidate{maze.ray_seed()};
++        const double old=best_score;
++        advance_seed(candidate,3);
++        if(candidate.score+8.>=old) {
++            advance_seed(candidate,10);
++            if(candidate.score+2.>=best_score) seeds.push_back(std::move(candidate));
++        }
++    }
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+         reserves.push_back({std::move(seed.actions),seed.score});
