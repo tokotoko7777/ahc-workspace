@@ -1,0 +1,31 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -901,7 +901,28 @@
+         consider();
+     };
+     polish(start_actions);
++    // Give a distinct existing route one early pair-polish slot. Leave
++    // the other slots, deadline and final fallback unchanged.
++    Reserve* alt=nullptr;
++    double rate=-1e100;
++    for(auto& z:reserves) {
++        if(z.score<best_score-12.)continue;
++        int diff=0;
++        for(int t=0;t<85;++t) diff+=z.actions[t]!=best[t];
++        if(diff<12)continue;
++        const double cur=z.score+.055*diff;
++        if(cur>rate){rate=cur;alt=&z;}
++    }
+     for(int attempt=0;std::chrono::steady_clock::now()<refine_limit;++attempt) {
++        if(attempt==0 && alt) {
++            const double old=best_score;
++            const auto incumbent=best;
++            polish(alt->actions);
++            // Keep the original route available for late restarts even
++            // if this alternate's basin becomes the global incumbent.
++            if(best_score>old+1e-9) reserves.push_back({incumbent,old});
++            continue;
++        }
+         auto actions=best;
+         int length=4+2*(attempt%4), t=refine_rng()%(Maze::turns-length+1);
+         for(int j=t;j<t+length;++j) actions[j]=refine_rng()%4;
