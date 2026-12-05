@@ -2524,3 +2524,5 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - 公式配布100ケースの採用ベスト **7,497,190,512** を維持。参考上限は[現在地を観測できる別条件](https://github.com/tokotoko7777/ahc-workspace/blob/db4a03b32134eb497eca9d937cdb51fe2201a5bc/problems/ahc009/benchmarks/20261205-feedback-ceiling.md)での計算で、本番比較ではない。
 - [合法な後半手順から逆算する初期経路案](https://github.com/tokotoko7777/ahc-workspace/blob/7ef3c632fcdbba55e539d5f4950ccdd81bd15d75/problems/ahc009/experiments/bank-rollout.cpp)は開発32件 **+2,615,984**、未使用40件 **+8,669,176**、いずれも上位2改善除外後もプラス。作業ブランチ `codex/ahc009-research-20261204` で公式配布100件を同条件で検証中。
 - 同じ候補計算を28.1%高速化した試作は固定作業量8件で手順一致。採否は同時間で別途計測する。
+
+- 12:06 JST追記: [公式配布100件の同条件比較](https://github.com/tokotoko7777/ahc-workspace/blob/81c5040fcd1b8a72b53a54092da5d97a0212211e/problems/ahc009/benchmarks/bank-rollout-official.tsv)では現行ソース **7,498,058,847**、新案 **7,497,535,559**（−523,288、36勝47敗17分、全件合法）。新案は不採用。現行の再計測は凍結済みの既報値より+868,335だが、ソース変更による改善ではない。[両実装の再現条件](https://github.com/tokotoko7777/ahc-workspace/blob/c10b8f047e731b93822543cca2cce7bd719931a3/problems/ahc009/benchmarks/20261205-bank-rollout.md)と実出力を保存。次は高速化版で同予算の対照比較。
