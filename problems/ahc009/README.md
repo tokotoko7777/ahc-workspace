@@ -127,3 +127,9 @@ python3 problems/ahc009/replay_action_archive.py \
 - [採用コード](https://github.com/tokotoko7777/ahc-workspace/blob/dda9fcbe7b884882cf92321dfdbcadc9ca5278db/problems/ahc009/main.cpp) / [固定全100出力](https://github.com/tokotoko7777/ahc-workspace/blob/ba68255b77967f145f8fd9a784e1c90c6a03c450/problems/ahc009/benchmarks/official-score-only-7517963777-actions.tsv) / [未使用40件の比較](https://github.com/tokotoko7777/ahc-workspace/blob/cf7eb9cc909e57c0dc04b228fb46e9c2b92f5402/problems/ahc009/benchmarks/score-only-confirm-paired.tsv)。
 - 単一ファイル `g++ -std=gnu++23 problems/ahc009/main.cpp -o ahc009`。出力の再採点は `python3 problems/ahc009/replay_action_archive.py <tsv> <official-tools>/in <official-tools>/target/release/vis`。公式・独立・整数厳密で一致。
 - 次は高速版の1.800秒化を別計測し、差分再利用について実時間に効く箇所を選ぶ。
+
+### AHC009 2026-12-05 16:02 JST: 高速版の1.800秒設定を採用
+
+- 採用版は [df1a687ebc6f2a25431a303cf5549d09ccb91ebf](https://github.com/tokotoko7777/ahc-workspace/blob/df1a687ebc6f2a25431a303cf5549d09ccb91ebf/problems/ahc009/main.cpp)（作業ブランチのみ）。公式配布100件 **7,521,485,020点**（同一条件の1.70秒版 +4,032,505、最長1.811928秒）。再計測 **7,521,422,338点**（同 +2,949,255、最長1.810987秒）。未使用32件 +459,795、最長1.815963秒。計232件で不正・時間超過なし。
+- [初回全出力アーカイブ](https://github.com/tokotoko7777/ahc-workspace/blob/667f077b1cd7b9a22a869f1dca1d8e3661b14932/problems/ahc009/benchmarks/official-score-only1800-7521485020-actions.tsv)。公式・独立・厳密で100件再採点済み。[初回ペア](https://github.com/tokotoko7777/ahc-workspace/blob/2da5040fa6ab51146edb860216169d05bf229267/problems/ahc009/benchmarks/score-only1800-official-paired.tsv)、[再計測](https://github.com/tokotoko7777/ahc-workspace/blob/44f9941bdc3cea242bfa5756c496ef3f31260169/problems/ahc009/benchmarks/score-only1800-official-repeat-paired.tsv)、[未使用ペア](https://github.com/tokotoko7777/ahc-workspace/blob/f7dc6a926a80dac416e1075dd9fd952eb96051c9/problems/ahc009/benchmarks/score-only1800-confirm-paired.tsv)。再現手順は前節と同じ。
+- 目標との差は26,349,161点、GitHub mainは未マージ。次は同じ1.8秒で、命令の方向順を保ったまま別の2区間の繰り返し回数を同時に調整する近傍を検証する。
