@@ -121,3 +121,9 @@ python3 problems/ahc009/replay_action_archive.py \
 - [提出用GNU C++23候補](https://github.com/tokotoko7777/ahc-workspace/blob/e41ccc3a129b0b4bf73a3c3c49b893d3a2980f74/problems/ahc009/experiments/screened-budget1700.cpp) / [同条件比較](https://github.com/tokotoko7777/ahc-workspace/blob/2f7bdabf06e7121fa7aa35bd2047a47a59c5744e/problems/ahc009/benchmarks/screened-budget1700-official-paired.tsv)
 - [固定100出力と入力・出力ハッシュ](https://github.com/tokotoko7777/ahc-workspace/blob/82762a96e31003599b41447ac6b8f66f7f76b85e/problems/ahc009/benchmarks/official-budget1700-7516674742-actions.tsv) を `python3 problems/ahc009/replay_action_archive.py <tsv> <official-tools>/in <official-tools>/target/release/vis` で再採点済み（独立浮動小数点と整数厳密採点も一致）。
 - 目標7,547,834,181より31,159,439点下。目標を超えるまでは研究ブランチ `codex/ahc009-research-20261204`。本番入力との同一性未確認。次は手つかず24件で時間枠を再確認し、取り残した位置分布から後半を組み立て直す案を同予算で比較する。
+
+### AHC009 2026-12-05 15:26 JST: 同予算の高速版を採用
+採用した1.700秒版は公式配布100件 **7,517,963,777点**、同期旧版 7,515,858,308 から +2,105,469（51改善 / 12悪化 / 37同点）、最長1.725559秒。未使用40件も +1,127,027（22/1/17）。スコア確認時に不要な逆向き表の構築を省き、固定探索量8件で出力一致・合計所要時間6.63%短縮。別の1.800秒候補の最高実測7,518,330,367は保留、リポジトリのmainは未変更。目標には未到達。
+- [採用コード](https://github.com/tokotoko7777/ahc-workspace/blob/dda9fcbe7b884882cf92321dfdbcadc9ca5278db/problems/ahc009/main.cpp) / [固定全100出力](https://github.com/tokotoko7777/ahc-workspace/blob/ba68255b77967f145f8fd9a784e1c90c6a03c450/problems/ahc009/benchmarks/official-score-only-7517963777-actions.tsv) / [未使用40件の比較](https://github.com/tokotoko7777/ahc-workspace/blob/cf7eb9cc909e57c0dc04b228fb46e9c2b92f5402/problems/ahc009/benchmarks/score-only-confirm-paired.tsv)。
+- 単一ファイル `g++ -std=gnu++23 problems/ahc009/main.cpp -o ahc009`。出力の再採点は `python3 problems/ahc009/replay_action_archive.py <tsv> <official-tools>/in <official-tools>/target/release/vis`。公式・独立・整数厳密で一致。
+- 次は高速版の1.800秒化を別計測し、差分再利用について実時間に効く箇所を選ぶ。
