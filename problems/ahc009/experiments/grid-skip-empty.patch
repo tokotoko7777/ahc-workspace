@@ -1,0 +1,46 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -934,6 +934,7 @@
+     std::mt19937 search_rng(1909924);
+     auto search=best;
+     int same=0;
++    unsigned proven_empty=0;
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
+     auto reroot=[&]{
+@@ -993,6 +994,7 @@
+ #endif
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
++            proven_empty=0;
+ #ifdef AHC_SPLICE_EXPERIMENT
+             if((restarts++&1)==0 && parent_bank.size()>1 &&
+                 splice(parent_bank[search_rng()%parent_bank.size()])) {
+@@ -1010,11 +1012,24 @@
+             same=0;
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
+-        const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2)
+-                                     : triple_sweep(maze,search,(it-it/3)%3);
++        const bool pair=it%3==2;
++        const int index=pair?(it/3)%2:(it-it/3)%3;
++        const unsigned bit=1U<<(pair?3+index:index);
+ #else
+-        const int changed = adjacent_sweep(maze,search,it%2);
++        const int index=it%2;
++        const unsigned bit=1U<<index;
+ #endif
++        if(proven_empty&bit) {
++            ++same;
++            continue;
++        }
++#if defined(AHC_TRIPLE_EXPERIMENT)
++        const int changed = pair ? adjacent_sweep(maze,search,index) : triple_sweep(maze,search,index);
++#else
++        const int changed = adjacent_sweep(maze,search,index);
++#endif
++        if(changed) proven_empty=0;
++        else proven_empty|=bit;
+         if(changed) {
+             const double old=best_score;
+             const double score=maze.score_only(search);
