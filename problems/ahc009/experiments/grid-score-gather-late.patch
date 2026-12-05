@@ -1,0 +1,53 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -314,7 +314,7 @@
+         for(int i=lo;i<hi;++i) next_mass[i]=stay[i]*prev[i]+enter[i]*prev[i+Delta];
+         for(int i=hi;i<cells;++i) next_mass[i]=stay[i]*prev[i];
+     }
+-    double score_only(const std::vector<int>& actions) const {
++    double score_only_late(const std::vector<int>& actions) const {
+         std::array<double,cells> buf[2]{};
+         auto *a=&buf[0], *b=&buf[1];
+         (*a)[start]=1.;
+@@ -337,6 +337,32 @@
+         return total;
+     }
+ 
++    double score_only(const std::vector<int>& actions) const {
++        std::array<double,cells> buf[2]{};
++        auto *a=&buf[0], *b=&buf[1];
++        (*a)[start]=1.;
++        const double p=forget,q=1.-p;
++        double total=0.;
++        for(int t=0;t<(int)actions.size();++t) {
++            const int d=actions[t];
++            b->fill(0.);
++            double added=0.;
++            for(int u=0;u<cells;++u) {
++                const double f=(*a)[u];
++                if(!f) continue;
++                const int v=next[u][d];
++                if(v==u) {(*b)[u]+=f; continue;}
++                (*b)[u]+=f*p;
++                const double moved=f*q;
++                if(v==target) added+=moved*(400.-t);
++                else (*b)[v]+=moved;
++            }
++            std::swap(a,b);
++            total+=added;
++        }
++        return total;
++    }
++
+     auto transitions() const {
+         return [&](std::size_t turn, int from, int action, auto emit) {
+             int to=next[from][action];
+@@ -1028,7 +1054,7 @@
+ #endif
+         if(changed) {
+             const double old=best_score;
+-            const double score=maze.score_only(search);
++            const double score=maze.score_only_late(search);
+             if(score>best_score) {best_score=score;best=search;}
+             same=best_score>old+1e-9 ? 0 : same+1;
+         } else ++same;
