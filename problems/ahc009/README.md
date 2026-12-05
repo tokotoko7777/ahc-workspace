@@ -102,3 +102,5 @@ python3 problems/ahc009/replay_action_archive.py \
 ```
 
 [公式ツール](https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60.zip)はSHA-256 `550e01f0eef9aaf24e0f28958d9f490a766984dcf93af8110d852df245067e2a`、展開先の `tools/` で `cargo build --locked --release --bins`。ベンチマークの対照集計は `python3 problems/ahc009/benchmark_report.py LEDGER_DIR`、3本目と比較する場合は `--reference diversity`、固定出力の書き出しは `--archive sweep`。
+
+数値目標を上回った実測は、[達成時の固定出力保存・再採点の手順](benchmarks/20261205-threshold-verification.md)で記録する。整数だけで計算する補助採点器（`exact_score.py`）でも現行と比較版の固定出力を各100件確認済み。事後にケース別で最良を選んだ集計は研究用で、達成判定に使わない。
