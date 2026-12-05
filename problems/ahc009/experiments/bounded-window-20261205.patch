@@ -1,0 +1,113 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -434,6 +434,80 @@
+ };
+ 
+ 
++struct WindowPatch {
++    std::vector<int> actions;
++    int visited=0;
++    bool complete=true;
++};
++WindowPatch bounded_window(const Maze& m,const std::vector<int>& src,int left,int width,int cap,
++                           bool exhaustive=false) {
++    using F=std::array<double,Maze::cells>;
++    constexpr int T=Maze::turns,N=Maze::cells;
++    const int end=left+width, g=m.target;
++    const double p=m.forget,q=1.-p;
++    std::array<F,9> upper{}, mass{};
++    F buf{}, row{};
++    const auto value=[&](const F& suffix,int t,int u,int d) {
++        const int v=m.next[u][d];
++        return p*suffix[u]+q*(v==g?400.-t:suffix[v]);
++    };
++    for(int t=T-1;t>=end;--t) {
++        for(int i=0;i<N;++i) buf[i]=i==g?0.:value(row,t,i,src[t]);
++        row.swap(buf);
++    }
++    upper[width]=row;
++    for(int k=width-1;k>=0;--k) for(int i=0;i<N;++i) {
++        if(i==g) continue;
++        for(int d=0;d<4;++d)
++            upper[k][i]=std::max(upper[k][i],value(upper[k+1],left+k,i,d));
++    }
++    auto advance=[&](const F& f,F& dst,int d,int t) {
++        dst.fill(0.);
++        for(int i=0;i<N;++i) {
++            const double z=f[i];
++            if(z==0.) continue;
++            const int j=m.next[i][d];
++            if(j==i) dst[i]+=z;
++            else {dst[i]+=p*z;dst[j]+=q*z;}
++        }
++        const double hit=dst[g]*(400.-t);
++        dst[g]=0.;
++        return hit;
++    };
++    auto dot=[&](double v,const F& f,const F& w) {
++        for(int i=0;i<N;++i) v+=f[i]*w[i];
++        return v;
++    };
++    mass[0][m.start]=1.;
++    // Prefix reward is identical for every completion, so omit it.
++    for(int t=0;t<left;++t){advance(mass[0],buf,src[t],t);mass[0].swap(buf);}
++    double base=0.;
++    for(int k=0;k<width;++k) base+=advance(mass[k],mass[k+1],src[left+k],left+k);
++    double best=dot(base,mass[width],upper[width]);
++    WindowPatch out{src};
++    std::array<int,8> word{};
++    auto dfs=[&](auto&& self,int k,double got)->void {
++        if(k==width) {
++            const double v=dot(got,mass[k],upper[k]);
++            if(v>best+1e-10) {
++                best=v;
++                std::copy_n(word.begin(),width,out.actions.begin()+left);
++            }
++            return;
++        }
++        if(!exhaustive && dot(got,mass[k],upper[k])+1e-9<=best) return;
++        for(int r=0;r<4;++r) {
++            if(out.visited==cap) {out.complete=false;return;}
++            word[k]=(src[left+k]+r)&3;
++            ++out.visited;
++            const double v=advance(mass[k],mass[k+1],word[k],left+k);
++            self(self,k+1,got+v);
++        }
++    };
++    dfs(dfs,0,0.);
++    return out;
++}
++
+ #ifdef AHC_ADJACENT_PAIRS
+ // Optimize disjoint adjacent pairs using one frozen suffix and a live prefix.
+ // Alternate parities between passes. Four reverse value vectors for the
+@@ -913,6 +987,8 @@
+     std::mt19937 search_rng(1909924);
+     auto search=best;
+     int same=0;
++    int bounded_tries=0;
++    std::mt19937 window_rng(7171224);
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
+     auto reroot=[&]{
+@@ -982,6 +1058,20 @@
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+             if(reroot()) continue;
+ #endif
++            if(bounded_tries<3 &&
++               std::chrono::steady_clock::now()+std::chrono::milliseconds(50)<absolute_limit) {
++                ++bounded_tries;
++                const int left=12+window_rng()%163;
++                auto z=bounded_window(maze,best,left,8,1800);
++                auto value=maze.score_only(z.actions);
++                if(value>best_score+1e-9) {
++                    best_score=value;
++                    best=std::move(z.actions);
++                    search=best;
++                    same=0;
++                    continue;
++                }
++            }
+             search=best;
+             const int width=4+int(search_rng()%11);
+             const int left=search_rng()%(Maze::turns-width+1);
