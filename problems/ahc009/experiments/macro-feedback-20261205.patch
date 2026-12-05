@@ -1,0 +1,97 @@
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -325,6 +325,77 @@
+     }
+ 
+ #ifndef AHC_GEOMETRIC_ONLY
++    std::vector<int> macro_recovery(std::vector<int> out) const {
++        using F=std::array<double,cells>;
++        const double p=forget,q=1.-p;
++        F live{}; live[start]=1.;
++        double arrived=0.;
++        auto forward=[&](const F& f,F& g,int d) {
++            g.fill(0.);
++            for(int i=0;i<cells;++i) {
++                g[i]+=p*f[i];
++                g[next[i][d]]+=q*f[i];
++            }
++            const double hit=g[target]; g[target]=0.;
++            return hit;
++        };
++        F temp;
++        int cut=0;
++        const int first=std::clamp(int(1.1*dist[start]/q),24,78);
++        const int last=std::min(100,first+22);
++        for(;cut<last;++cut) {
++            arrived+=forward(live,temp,out[cut]); live.swap(temp);
++            if(cut+1>=first && arrived>=.35) {++cut;break;}
++        }
++        // With full feedback, distance decreases on every unforgotten
++        // command. A two-horizon binomial CDF gives a short-term rescue
++        // benefit with a slower fallback for dispersed probability mass.
++        constexpr int H=24;
++        double prob[H+1][H+1]{};
++        prob[0][0]=1.;
++        for(int k=1;k<=H;++k) for(int x=0;x<=k;++x)
++            prob[k][x]=p*prob[k-1][x]+(x?q*prob[k-1][x-1]:0.);
++        for(int k=1;k<=H;++k) for(int x=k-1;x>=0;--x)
++            prob[k][x]+=prob[k][x+1];
++        std::array<F,H+1> terminal;
++        for(int k=0;k<=H;++k) for(int i=0;i<cells;++i) {
++            const int d=dist[i], short_k=std::min(8,k);
++            terminal[k][i]=.72*(d<=short_k?prob[short_k][d]:0.)
++                         +.24*(d<=k?prob[k][d]:0.)
++                         +.04*std::exp(-.12*d);
++        }
++        for(int t=cut;t<turns;t+=2) {
++            F w=terminal[std::min(H,std::max(0,turns-t-2))];
++            std::array<F,4> back{};
++            for(int b=0;b<4;++b) for(int i=0;i<cells;++i)
++                back[b][i]=p*w[i]+q*w[next[i][b]];
++            std::array<F,4> pre{};
++            std::array<double,4> reward{};
++            for(int a=0;a<4;++a) reward[a]=forward(live,pre[a],a);
++            int a0=out[t], a1=t+1<turns ? out[t+1] : 0;
++            double best=-1.;
++            for(int a=0;a<4;++a) {
++                if(t+1==turns) {
++                    double value=1.003*reward[a];
++                    for(int i=0;i<cells;++i) value+=pre[a][i]*w[i];
++                    if(value>best+1e-14) {best=value;a0=a;}
++                    continue;
++                }
++                for(int b=0;b<4;++b) {
++                    double value=1.003*reward[a];
++                    for(int i=0;i<cells;++i) value+=pre[a][i]*back[b][i];
++                    if(value>best+1e-14) {best=value;a0=a;a1=b;}
++                }
++            }
++            out[t]=a0;
++            if(t+1<turns) {
++                out[t+1]=a1;
++                forward(pre[a0],live,a1);
++            }
++        }
++        return out;
++    }
++
+     std::array<int,cells> distance_from(int root) const {
+         std::array<int,cells> d;
+         d.fill(cells);
+@@ -812,6 +883,16 @@
+     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,10);
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(40)<stop) {
++        const double old=best_score;
++        Seed recovery{maze.macro_recovery(best)};
++        advance_seed(recovery,3);
++        if(recovery.score+2.0>=old) {
++            advance_seed(recovery,10);
++            if(recovery.score+2.0>=best_score)
++                seeds.push_back(std::move(recovery));
++        }
++    }
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+         reserves.push_back({std::move(seed.actions),seed.score});
