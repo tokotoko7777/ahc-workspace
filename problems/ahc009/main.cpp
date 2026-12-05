@@ -298,6 +298,33 @@ struct Maze {
         return true;
     }
 
+    // Only forward accumulation is needed after a complete sweep.
+    // Match the generic scorer's floating operation order, including walls.
+    double score_only(const std::vector<int>& actions) const {
+        std::array<double,cells> a{},b{};
+        a[start]=1.;
+        const double p=forget,q=1.-p;
+        double total=0.;
+        for(int t=0;t<(int)actions.size();++t) {
+            const int d=actions[t];
+            b.fill(0.);
+            double added=0.;
+            for(int u=0;u<cells;++u) {
+                const double f=a[u];
+                if(!f) continue;
+                const int v=next[u][d];
+                if(v==u) {b[u]+=f; continue;}
+                b[u]+=f*p;
+                const double moved=f*q;
+                if(v==target) added+=moved*(400.-t);
+                else b[v]+=moved;
+            }
+            a.swap(b);
+            total+=added;
+        }
+        return total;
+    }
+
     auto transitions() const {
         return [&](std::size_t turn, int from, int action, auto emit) {
             int to=next[from][action];
@@ -968,9 +995,9 @@ int main() {
         const int changed = adjacent_sweep(maze,search,it%2);
 #endif
         if(changed) {
-            cache.build(initial,search,transitions);
             const double old=best_score;
-            consider();
+            const double score=maze.score_only(search);
+            if(score>best_score) {best_score=score;best=search;}
             same=best_score>old+1e-9 ? 0 : same+1;
         } else ++same;
     }
