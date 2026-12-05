@@ -104,3 +104,12 @@ python3 problems/ahc009/replay_action_archive.py \
 [公式ツール](https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60.zip)はSHA-256 `550e01f0eef9aaf24e0f28958d9f490a766984dcf93af8110d852df245067e2a`、展開先の `tools/` で `cargo build --locked --release --bins`。ベンチマークの対照集計は `python3 problems/ahc009/benchmark_report.py LEDGER_DIR`、3本目と比較する場合は `--reference diversity`、固定出力の書き出しは `--archive sweep`。
 
 数値目標を上回った実測は、[達成時の固定出力保存・再採点の手順](benchmarks/20261205-threshold-verification.md)で記録する。整数だけで計算する補助採点器（`exact_score.py`）でも現行と比較版の固定出力を各100件確認済み。事後にケース別で最良を選んだ集計は研究用で、達成判定に使わない。
+
+### 採用ベスト 7,513,058,597（公式配布100件）
+
+既存2本の経路は残し、同じ辺を避けて作った別経路を3回だけ先行評価する。通常の2経路より高得点で、全体の最良候補にも近い場合だけ深い探索に加える。
+
+- 同条件の旧版 **7,497,847,906 → 7,513,058,597（+15,210,691）**。11勝23敗66分、上位2改善を除いても+3,754,636、最大悪化−190,828。全100件合法、最大1.572134秒。配布100件と本番入力の同一性は未確認。
+- 未使用40件 **+5,193,648**（8勝11敗21分、上位2改善除外後+1,578,130、最大悪化−79,923）。開発32件 **+2,375,043**。すべて公式と別実装の採点が一致。
+- [単体C++23の採用コミット](https://github.com/tokotoko7777/ahc-workspace/blob/60fbeb57b7c65882f896649f36d1b7ec4c3840ed/problems/ahc009/main.cpp)、[100件の固定出力](benchmarks/official-screened-edges-best-actions.tsv)、[同条件の比較](benchmarks/diverse-run-screened-official.tsv)、[未使用40件の比較](benchmarks/diverse-run-screened-confirm.tsv)。
+- `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-screened-edges-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`。目標値との差は34,775,584点（厳密に超えるには34,775,585点）。
