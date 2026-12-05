@@ -90,3 +90,15 @@ python3 problems/ahc009/replay_action_archive.py \
 - 公式配布100件: 7,486,994,859→7,497,190,512（＋10,195,653、56改善・8悪化・36同点、上位2改善を除き＋5,479,504）。最大1.540225秒、100件合法。未使用40件＋608,396（24改善・3悪化・13同点）。本番との同条件は未確認。
 - [採用C++23](https://github.com/tokotoko7777/ahc-workspace/blob/69512eb9146912035e740c469e50d7b355ca783f/problems/ahc009/main.cpp)・[配布100比較](benchmarks/official-distinct-packed.tsv)・[未使用40比較](benchmarks/distinct-packed-confirm.tsv)・[固定作業量の時間](benchmarks/distinct-packed-check.tsv)。
 - 再採点: `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-distinct-packed-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`。保存時の得点が公式・独立採点器で全件一致。
+
+### 採用ソースの再計測: 7,498,058,847（公式配布100件）
+
+[採用C++23](https://github.com/tokotoko7777/ahc-workspace/blob/69512eb9146912035e740c469e50d7b355ca783f/problems/ahc009/main.cpp)は変更なし。制限時間付きの探索を同じ100件で再度実行した観測値で、アルゴリズム改善としては数えない。100件すべて合法、最大1.542秒。[固定出力](benchmarks/official-bank-rollout-control-actions.tsv)を新しい作業環境から再採点し、公式・独立の両採点器で100件の得点が一致した。配布ケースと本番ケースの同一性は未確認。
+
+```sh
+python3 problems/ahc009/replay_action_archive.py \
+  problems/ahc009/benchmarks/official-bank-rollout-control-actions.tsv \
+  "$AHC009_INPUT_DIR" "$AHC009_VIS"
+```
+
+[公式ツール](https://img.atcoder.jp/ahc009/cf3f791aac0f80374c60.zip)はSHA-256 `550e01f0eef9aaf24e0f28958d9f490a766984dcf93af8110d852df245067e2a`、展開先の `tools/` で `cargo build --locked --release --bins`。ベンチマークの対照集計は `python3 problems/ahc009/benchmark_report.py LEDGER_DIR`、3本目と比較する場合は `--reference diversity`、固定出力の書き出しは `--archive sweep`。
