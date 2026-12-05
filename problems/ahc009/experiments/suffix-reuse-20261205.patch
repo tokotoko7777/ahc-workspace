@@ -1,0 +1,111 @@
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -407,11 +407,36 @@
+ };
+ 
+ 
++// Immutable pre-pass backward rows; actions may change during a sweep.
++struct SweepSuffix {
++    using Field=std::array<double,Maze::cells>;
++    std::vector<Field> rows=std::vector<Field>(Maze::turns+1);
++    std::array<int,Maze::turns> snapshot{};
++    bool ready=false;
++#ifdef AHC_SUFFIX_PROFILE
++    long long recomputed=0,calls=0;
++#endif
++    template<class Step>
++    const std::vector<Field>& prepare(const std::vector<int>& a,Step&& step) {
++        int last=Maze::turns-1;
++        if(ready) while(last>=0 && a[last]==snapshot[last]) --last;
++#ifdef AHC_SUFFIX_PROFILE
++        recomputed+=last+1; ++calls;
++#endif
++        for(int t=last;t>=0;--t) {
++            step(rows[t+1],rows[t],t,a[t]);
++            snapshot[t]=a[t];
++        }
++        ready=true;
++        return rows;
++    }
++};
++
+ #ifdef AHC_ADJACENT_PAIRS
+ // Optimize disjoint adjacent pairs using one frozen suffix and a live prefix.
+ // Alternate parities between passes. Four reverse value vectors for the
+ // second action are reused across all four first actions.
+-int adjacent_sweep(const Maze& maze, std::vector<int>& actions, int parity) {
++int adjacent_sweep(const Maze& maze, std::vector<int>& actions, int parity, SweepSuffix* keep=nullptr) {
+     using Field = std::array<double,Maze::cells>;
+     constexpr int n=Maze::cells, len=Maze::turns;
+     const double p=maze.forget, q=1.-p;
+@@ -422,8 +447,12 @@
+             value[i]=p*suffix[i]+q*(j==goal ? 400.-t : suffix[j]);
+         }
+     };
+-    std::vector<Field> suffix(len+1);
+-    for(int t=len-1;t>=0;--t) back_step(suffix[t+1],suffix[t],t,actions[t]);
++    std::vector<Field> work;
++    if(!keep) {
++        work.resize(len+1);
++        for(int t=len-1;t>=0;--t) back_step(work[t+1],work[t],t,actions[t]);
++    }
++    const auto& suffix=keep?keep->prepare(actions,back_step):work;
+     Field mass{};
+     mass[maze.start]=1.;
+     auto advance=[&](int a) {
+@@ -471,7 +500,7 @@
+ #endif
+ 
+ #if defined(AHC_TRIPLE_EXPERIMENT)
+-int triple_sweep(const Maze& m, std::vector<int>& a, int offset) {
++int triple_sweep(const Maze& m, std::vector<int>& a, int offset, SweepSuffix* keep=nullptr) {
+     using F=std::array<double,Maze::cells>;
+     constexpr int N=Maze::cells, T=Maze::turns;
+     const double p=m.forget,q=1.-p;
+@@ -488,8 +517,12 @@
+         dst[m.target]=0;
+         return arrived;
+     };
+-    std::vector<F> suffix(T+1);
+-    for(int t=T-1;t>=0;--t) back(suffix[t+1],suffix[t],t,a[t]);
++    std::vector<F> work;
++    if(!keep) {
++        work.resize(T+1);
++        for(int t=T-1;t>=0;--t) back(work[t+1],work[t],t,a[t]);
++    }
++    const auto& suffix=keep?keep->prepare(a,back):work;
+     F live{}, tmp{};
+     live[m.start]=1;
+     for(int t=0;t<offset;++t) { forward(live,tmp,a[t]); live.swap(tmp); }
+@@ -885,6 +918,7 @@
+ #if defined(AHC_TRIPLE_EXPERIMENT) || defined(AHC_EXTRA_PAIRS_EXPERIMENT)
+     std::mt19937 search_rng(1909924);
+     auto search=best;
++    SweepSuffix sweep_suffix;
+     int same=0;
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
+@@ -962,10 +996,10 @@
+             same=0;
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
+-        const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2)
+-                                     : triple_sweep(maze,search,(it-it/3)%3);
++        const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2,&sweep_suffix)
++                                     : triple_sweep(maze,search,(it-it/3)%3,&sweep_suffix);
+ #else
+-        const int changed = adjacent_sweep(maze,search,it%2);
++        const int changed = adjacent_sweep(maze,search,it%2,&sweep_suffix);
+ #endif
+         if(changed) {
+             cache.build(initial,search,transitions);
+@@ -979,6 +1013,9 @@
+ #endif
+ #endif
+ 
++#ifdef AHC_SUFFIX_PROFILE
++    std::cerr << sweep_suffix.recomputed << " " << sweep_suffix.calls << "\n";
++#endif
+     for(int a:best) std::cout<<Maze::labels[a];
+     std::cout<<'\n';
+     return 0;
