@@ -1,0 +1,29 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -540,14 +540,21 @@
+             front23[i]=D2{fwd[2][i],fwd[3][i]};
+         }
+         std::array<std::array<double,4>,16> values;
+-        for(int yz=0;yz<16;++yz){
++        // Tile two right-side vectors; reuse both packed fronts in
++        // each iteration while preserving each sum's order.
++        for(int yz=0;yz<16;yz+=2) {
+             D2 a01{now[0],now[1]},a23{now[2],now[3]};
+-            for(int i=0;i<N;++i){
+-                const D2 b{two[yz][i],two[yz][i]};
+-                a01+=front01[i]*b;
+-                a23+=front23[i]*b;
++            D2 b01=a01,b23=a23;
++            const auto& one=two[yz];
++            const auto& two2=two[yz+1];
++            for(int i=0;i<N;++i) {
++                const D2 f01=front01[i],f23=front23[i];
++                const D2 v{one[i],one[i]},w{two2[i],two2[i]};
++                a01+=f01*v; a23+=f23*v;
++                b01+=f01*w; b23+=f23*w;
+             }
+             values[yz]={a01[0],a01[1],a23[0],a23[1]};
++            values[yz+1]={b01[0],b01[1],b23[0],b23[1]};
+         }
+         auto value=[&](int x,int yz){return values[yz][x];};
+ #else
