@@ -1,0 +1,60 @@
+--- a/problems/ahc009/experiments/screened-budget1700.cpp
++++ b/problems/ahc009/experiments/screened-budget1700.cpp
+@@ -887,19 +887,50 @@
+     auto search=best;
+     int same=0;
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
++    using Mass=std::array<double,Maze::cells>;
++    constexpr int prefix_cut=80, rem=Maze::turns-prefix_cut;
++    const double p=maze.forget,q=1.-p;
++    std::array<double,Maze::cells+1> bound{}, prob{};
++    prob[0]=1.;
++    // Fully observable can always reduce distance by one each remembered
++    // command. First hit on remaining turn k has probability p(S[k-1]=d-1)*q.
++    for(int k=1;k<=rem;++k) {
++        for(int d=1;d<=k;++d) bound[d]+=prob[d-1]*q*(401.-prefix_cut-k)/400.;
++        for(int d=k;d>0;--d) prob[d]=p*prob[d]+q*prob[d-1];
++        prob[0]*=p;
++    }
++    auto shape=[&](const std::vector<int>& a) {
++        Mass f{},g{};
++        f[maze.start]=1.;
++        for(int t=0;t<prefix_cut;++t) {
++            g.fill(0.);
++            for(int i=0;i<Maze::cells;++i) {
++                g[i]+=p*f[i];
++                g[maze.next[i][a[t]]]+=q*f[i];
++            }
++            g[maze.target]=0.;
++            f.swap(g);
++        }
++        return f;
++    };
++    std::vector<Mass> reserve_shapes; // compute lazily, only if reroot can run
+     int stalls=0;
+     auto reroot=[&]{
+         if((stalls++%4)!=1) return false;
+         Reserve* candidate=nullptr;
+         double rating=-1e100;
+-        for(auto& seed:reserves){
++        if(reserve_shapes.empty())
++            for(const auto& seed:reserves) reserve_shapes.push_back(shape(seed.actions));
++        const auto current=shape(best);
++        for(size_t i=0;i<reserves.size();++i) {
++            auto& seed=reserves[i];
+             if(seed.tried || seed.score<best_score-14.) continue;
+-            int diff=0;
+-            constexpr int early=80;
+-            for(int t=0;t<early;++t) diff+=seed.actions[t]!=best[t];
+-            if(diff<12) continue;
+-            // Prefer promising seeds with a genuinely different early route.
+-            const double rank=seed.score+.06*diff;
++            double diff=0.;
++            for(int u=0;u<Maze::cells;++u)
++                diff+=std::abs(current[u]-reserve_shapes[i][u])*bound[maze.dist[u]];
++            if(diff<.018) continue;
++            // Interval width for possible suffix effect, with fixed maximum bonus.
++            const double rank=seed.score+std::min(4.,20.*diff);
+             if(rank>rating){candidate=&seed;rating=rank;}
+         }
+         if(!candidate) return false;
