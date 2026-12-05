@@ -44,6 +44,8 @@
 #define AHC_DISTINCT_PREFIX_RESTART
 #pragma GCC optimize("O3")
 #include <algorithm>
+#include <bit>
+#include <cstdint>
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -658,6 +660,9 @@ class GridCoordinate {
     std::array<std::array<int,N>,4> go{};
     std::array<F,4> stay{}, incoming{}, outgoing{};
     std::array<int,4> goal_from{-1,-1,-1,-1};
+    using D2=double __attribute__((vector_size(16)));
+    using U2=std::uint64_t __attribute__((vector_size(16)));
+    std::array<U2,N> mask01{},mask23{};
     template<int Delta> static void forward_shift(const double* __restrict__ from,
         double* __restrict__ to, const double* __restrict__ stay,
         const double* __restrict__ incoming) {
@@ -717,8 +722,15 @@ public:
                 if(j==m.target) goal_from[a]=i;
             }
         }
+        for(int i=0;i<N;++i){
+            auto mask=[&](int d){return go[d][i]!=i?~std::uint64_t(0):std::uint64_t(0);};
+            mask01[i]=U2{mask(0),mask(1)};
+            mask23[i]=U2{mask(2),mask(3)};
+        }
     }
     int sweep(std::vector<int>& a,bool reverse){
+        std::array<double,N+2*Maze::side> padded{};
+        double* val=padded.data()+Maze::side;
         if(reverse) {
             for(int t=0;t<T;++t) forward(t,a[t]);
         } else {
@@ -728,14 +740,15 @@ public:
         for(int k=0;k<T;++k){
             const int t=reverse?T-1-k:k;
             const auto& f=prefix[t]; const auto& s=suffix[t+1];
-            F val=s; val[m.target]=400.-t;
-            using D2=double __attribute__((vector_size(16)));
+            std::copy(s.begin(),s.end(),val); val[m.target]=400.-t;
             D2 sums01{},sums23{};
             for(int i=0;i<N;++i) {
                 const D2 weight{f[i],f[i]};
                 const D2 src{val[i],val[i]};
-                sums01+=weight*(D2{val[go[0][i]],val[go[1][i]]}-src);
-                sums23+=weight*(D2{val[go[2][i]],val[go[3][i]]}-src);
+                const D2 delta01=D2{val[i-Maze::side],val[i+Maze::side]}-src;
+                const D2 delta23=D2{val[i-1],val[i+1]}-src;
+                sums01+=weight*std::bit_cast<D2>(std::bit_cast<U2>(delta01)&mask01[i]);
+                sums23+=weight*std::bit_cast<D2>(std::bit_cast<U2>(delta23)&mask23[i]);
             }
             const std::array<double,4> gain{q*sums01[0],q*sums01[1],q*sums23[0],q*sums23[1]};
 #ifdef AHC_GAIN_VERIFY
