@@ -1,0 +1,356 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -781,7 +781,7 @@
+             limits[++runs]=T;
+         };
+         bounds();
+-        while(runs>=2 && Clock::now()<deadline) {
++        while(runs>=2 && proposals<600) {
+             const int id=1+rng()%(runs-1), mid=limits[id];
+             if(mid>=155 && (rng()&3)!=0) continue;
+             const int sign=(rng()&1)?1:-1, size=(rng()%8<6?1:2+int(rng()%2));
+@@ -809,7 +809,7 @@
+ #ifndef AHC_ANNEAL_GREEDY
+             const double elapsed=std::chrono::duration<double>(Clock::now()-start).count();
+             const double span=std::chrono::duration<double>(deadline-start).count();
+-            const double fraction=std::min(1.,elapsed/span);
++            const double fraction=proposals/600.;
+             const double temperature=.25*std::exp(-4.5*fraction);
+             if(!take && delta>-10.*temperature)
+                 take=(double(rng())+.5)*0x1p-32<std::exp(delta/temperature);
+@@ -834,314 +834,28 @@
+     }
+ };
+ 
+-int main() {
+-    std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+-    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+-    (void)absolute_limit;
+-    Maze maze;
+-    if (!maze.read()) return 1;
+-    ForwardBackwardDP<int> cache(Maze::cells);
+-    const auto transitions=maze.transitions();
+-    std::vector<double> initial(Maze::cells);
+-    initial[maze.start]=1.;
+-    std::vector<int> best;
+-    double best_score=-1.0;
+-    auto consider = [&] {
+-        if(cache.score()>best_score) { best_score=cache.score(); best=cache.actions(); }
+-    };
+-    std::array<int,4> directions{0,1,2,3};
+-#ifdef AHC_DISTINCT_PREFIX_RESTART
+-    struct Reserve { std::vector<int> actions; double score; bool tried=false; };
+-    std::vector<Reserve> reserves;
+-#endif
+-    std::set<std::vector<int>> initialized;
+-    do {
+-        for(double scale : {1.0, 1.0/(1.0-maze.forget), 1.35/(1.0-maze.forget)}) {
+-            auto path=maze.geometric(directions,scale);
+-            if(!initialized.insert(path).second) continue;
+-            cache.build(initial,std::move(path),transitions);
+-            consider();
+-        }
+-    } while(std::next_permutation(directions.begin(),directions.end()));
+-#ifndef AHC_GEOMETRIC_ONLY
+-    const auto stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(1050);
+-    std::vector<std::vector<int>> parent_bank;
+-#ifdef AHC_GRID_COORDINATE
+-    GridCoordinate grid(maze);
+-#endif
+-    auto improve=[&](std::vector<int> actions) {
+-#if defined(AHC_GRID_COORDINATE) && defined(AHC_GRID_RESTARTS)
+-        for(int k=0;k<10 && std::chrono::steady_clock::now()<stop;++k)
+-            if(!grid.sweep(actions,k%2==0)) break;
+-        cache.build(initial,std::move(actions),transitions);
+-#else
+-        cache.build(initial,std::move(actions),transitions);
+-        for(int k=0;k<10 && std::chrono::steady_clock::now()<stop;++k) {
+-            auto changed=cache.coordinate_sweep(k%2==0,[&](std::size_t) -> const auto& {
+-                return directions;
+-            },transitions,1e-9);
+-            if(!changed) break;
+-        }
+-#endif
+-        consider();
+-        if(parent_bank.size()<5 && std::find(parent_bank.begin(),parent_bank.end(),cache.actions())==parent_bank.end())
+-            parent_bank.push_back(cache.actions());
+-    };
+-#ifdef AHC_STAGED_SEED_BANK
+-    // Every route type gets a short exact polish before any gets a long one.
+-    struct Seed {
+-        std::vector<int> actions;
+-        int work=0;
+-        bool settled=false;
+-        double score=0.;
+-    };
+-    std::vector<Seed> seeds;
+-    auto insert=[&](std::vector<int> a) {
+-        const auto it=std::find_if(seeds.begin(),seeds.end(),[&](const Seed& s){return s.actions==a;});
+-        if(it!=seeds.end()) return size_t(it-seeds.begin());
+-        seeds.push_back({std::move(a)});
+-        return seeds.size()-1;
+-    };
+-    insert(best);
+-#ifdef AHC_RUN_ROUTES
+-    std::array<unsigned char,4*Maze::cells> run_edge_mask{};
+-    const auto run0=insert(run_route(maze,.95,1.25,0,&run_edge_mask));
+-    const auto run1=insert(run_route(maze,1.30,2.85,1));
+-    auto side_path=run_route(maze,1.30,2.85,1,&run_edge_mask,1.35);
+-    const bool redundant=std::any_of(seeds.begin(),seeds.end(),[&](const Seed& z){
+-        return z.actions==side_path;
+-    });
+-#endif
+-    for(double tau:{1.5,3.0,6.0,12.0}) insert(maze.greedy(tau,directions));
+-#ifdef AHC_FUNNEL_ADDITIVE
+-    const int w1=maze.funnel_site(1),w2=maze.funnel_site(2,w1);
+-    if(w1>=0) insert(maze.greedy(3.0,directions,w1));
+-    if(w2>=0) insert(maze.greedy(6.0,directions,w2));
+-#endif
+-#ifdef AHC_GRID_COORDINATE
+-    auto advance_seed=[&](Seed& seed,int target){
+-        if(seed.settled || std::chrono::steady_clock::now()>=stop) return;
+-        for(;seed.work<target && std::chrono::steady_clock::now()<stop;++seed.work){
+-            if(!grid.sweep(seed.actions,seed.work%2==0)){seed.settled=true;break;}
+-        }
+-        cache.build(initial,seed.actions,transitions);
+-        consider();
+-        seed.score=cache.score();
+-    };
+-#else
+-    auto advance_seed=[&](Seed& seed,int target){
+-        if(seed.settled || std::chrono::steady_clock::now()>=stop) return;
+-        cache.build(initial,std::move(seed.actions),transitions);
+-        for(;seed.work<target && std::chrono::steady_clock::now()<stop;++seed.work){
+-            if(!cache.coordinate_sweep(seed.work%2==0,[&](std::size_t)->const auto&{
+-                return directions;
+-            },transitions,1e-9)) {
+-                seed.settled=true;
+-                break;
+-            }
+-        }
+-        consider();
+-        seed.actions=cache.actions();
+-        seed.score=cache.score();
+-    };
+-#endif
+-    for(auto& seed:seeds) advance_seed(seed,3);
+-#ifdef AHC_RUN_ROUTES
+-    // Preserve both normal routes. One alternate can enter the long stage
+-    // only when its short exact polish is already competitive.
+-    if(!redundant && std::chrono::steady_clock::now()+std::chrono::milliseconds(35)<stop) {
+-        Seed alternate{std::move(side_path)};
+-        advance_seed(alternate,3);
+-        if(alternate.score>std::max(seeds[run0].score,seeds[run1].score)+2.0 &&
+-           alternate.score+12.0>=best_score)
+-            seeds.push_back(std::move(alternate));
+-    }
+-#endif
+ 
+-#ifdef AHC_STAGED_RANK
+-    std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+-#endif
+-    for(auto& seed:seeds) advance_seed(seed,10);
+-#ifdef AHC_DISTINCT_PREFIX_RESTART
+-    for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+-        reserves.push_back({std::move(seed.actions),seed.score});
+-#endif
+-#else
+-    improve(best);
+-#ifdef AHC_FUNNEL_ADDITIVE
+-    for(double tau:{1.5,3.0,6.0,12.0}) improve(maze.greedy(tau,directions));
+-    const int w1=maze.funnel_site(1), w2=maze.funnel_site(2,w1);
+-    if(w1>=0 && std::chrono::steady_clock::now()<stop) improve(maze.greedy(3.0,directions,w1));
+-    if(w2>=0 && std::chrono::steady_clock::now()<stop) improve(maze.greedy(6.0,directions,w2));
+-#elif defined(AHC_FUNNEL_EXPERIMENT)
+-    const int w1=maze.funnel_site(1), w2=maze.funnel_site(2,w1);
+-    improve(maze.greedy(1.5,directions));
+-    improve(maze.greedy(3.0,directions,w1));
+-    improve(maze.greedy(6.0,directions,w2));
+-    improve(maze.greedy(12.0,directions));
+-#else
+-    for(double tau:{1.5,3.0,6.0,12.0}) improve(maze.greedy(tau,directions));
+-#endif
+-#ifdef AHC_RUN_ROUTES
+-    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(100)<stop)
+-        improve(run_route(maze,.95,1.25,0));
+-    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(100)<stop)
+-        improve(run_route(maze,1.30,2.85,1));
+-#endif
+-#endif
+-    std::mt19937 rng(371229);
+-#ifdef AHC_GRID_MORE_RESTARTS
+-    constexpr int preliminary_restarts=24;
+-#else
+-    constexpr int preliminary_restarts=12;
+-#endif
+-    for(int k=0;k<preliminary_restarts && std::chrono::steady_clock::now()<stop;++k) {
+-        auto next=best;
+-        int start=rng()%(Maze::turns-10);
+-        for(int j=start;j<start+6;++j) next[j]=rng()%4;
+-        improve(std::move(next));
+-    }
+-
+-#if defined(AHC_ADJACENT_PAIRS) || defined(AHC_EXTRA_DIVERSITY)
+-    const auto refine_stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(225);
+-    const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(225));
+-    const auto start_actions=best;
+-    std::mt19937 refine_rng(908145);
+-    auto polish=[&](std::vector<int> actions) {
+-#ifdef AHC_ADJACENT_PAIRS
+-        int no_edits=0;
+-        for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k) {
+-            if(adjacent_sweep(maze,actions,k%2)) no_edits=0; else if(++no_edits==2) break;
+-        }
+-        cache.build(initial,std::move(actions),transitions);
+-#else
+-        cache.build(initial,std::move(actions),transitions);
+-        for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k)
+-            if(!cache.coordinate_sweep(k%2==0,[&](std::size_t) -> const auto& {
+-                return directions;
+-            },transitions,1e-9)) break;
+-#endif
+-        consider();
+-    };
+-    polish(start_actions);
+-    for(int attempt=0;std::chrono::steady_clock::now()<refine_limit;++attempt) {
+-        auto actions=best;
+-        int length=4+2*(attempt%4), t=refine_rng()%(Maze::turns-length+1);
+-        for(int j=t;j<t+length;++j) actions[j]=refine_rng()%4;
+-        polish(std::move(actions));
+-    }
+-#endif
+-#endif
+-#if defined(AHC_TRIPLE_EXPERIMENT) || defined(AHC_EXTRA_PAIRS_EXPERIMENT)
+-    std::mt19937 search_rng(1909924);
+-    auto search=best;
+-    int same=0;
+-#ifdef AHC_DISTINCT_PREFIX_RESTART
+-    int stalls=0;
+-    auto reroot=[&]{
+-        if((stalls++%4)!=1) return false;
+-        Reserve* candidate=nullptr;
+-        double rating=-1e100;
+-        for(auto& seed:reserves){
+-            if(seed.tried || seed.score<best_score-14.) continue;
+-            int diff=0;
+-            constexpr int early=80;
+-            for(int t=0;t<early;++t) diff+=seed.actions[t]!=best[t];
+-            if(diff<12) continue;
+-            // Prefer promising seeds with a genuinely different early route.
+-            const double rank=seed.score+.06*diff;
+-            if(rank>rating){candidate=&seed;rating=rank;}
+-        }
+-        if(!candidate) return false;
+-        candidate->tried=true;
+-        search=candidate->actions;
+-        same=0;
+-        return true;
+-    };
+-#endif
+-#ifdef AHC_SPLICE_EXPERIMENT
+-    int restarts=0, splices=0, accepted=0;
+-    ForwardBackwardDP<int> donor(Maze::cells), anchor(Maze::cells);
+-    auto splice=[&](const std::vector<int>& other) {
+-        anchor.build(initial,best,transitions);
+-        donor.build(initial,other,transitions);
+-        int prefix=0,total=0,where=-1;
+-        bool donor_first=false;
+-        for(int i=0;i<150;++i) total+=best[i]!=other[i];
+-        double bound=anchor.score()-3.0;
+-        for(int t=1;t<150;++t) {
+-            prefix+=best[t-1]!=other[t-1];
+-            if(t<12) continue;
+-            if(total-prefix>=6) {
+-                const double s=anchor.score_splice(t,donor);
+-                if(s>bound) { bound=s; where=t; donor_first=false; }
+-            }
+-            if(prefix>=6) {
+-                const double s=donor.score_splice(t,anchor);
+-                if(s>bound) { bound=s; where=t; donor_first=true; }
+-            }
+-        }
+-        if(where<0) return false;
+-        search=donor_first?other:best;
+-        const auto& tail=donor_first?best:other;
+-        std::copy(tail.begin()+where,tail.end(),search.begin()+where);
+-        ++splices;
+-        const double old=best_score;
+-        cache.build(initial,search,transitions);
+-        consider();
+-        accepted+=best_score>old+1e-9;
+-        return true;
+-    };
+-#endif
+-    bool annealed=false;
+-    for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+-        if(same>=6) {
+-            if(!annealed && std::chrono::steady_clock::now()+std::chrono::milliseconds(130)<absolute_limit) {
+-                annealed=true;
+-                TurnAnneal local(maze);
+-                std::mt19937 anneal_rng(593170);
+-                search=best;
+-                local.run(search,best,best_score,
+-                          std::chrono::steady_clock::now()+std::chrono::milliseconds(70),anneal_rng);
+-                same=0;
+-            } else {
+-
+-#ifdef AHC_SPLICE_EXPERIMENT
+-            if((restarts++&1)==0 && parent_bank.size()>1 &&
+-                splice(parent_bank[search_rng()%parent_bank.size()])) {
+-                same=0;
+-                continue;
+-            }
+-#endif
+-#ifdef AHC_DISTINCT_PREFIX_RESTART
+-            if(reroot()) continue;
+-#endif
+-            search=best;
+-            const int width=4+int(search_rng()%11);
+-            const int left=search_rng()%(Maze::turns-width+1);
+-            for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
+-            same=0;
+-            }
+-        }
+-#if defined(AHC_TRIPLE_EXPERIMENT)
+-        const int changed = it%3==2 ? adjacent_sweep(maze,search,(it/3)%2)
+-                                     : triple_sweep(maze,search,(it-it/3)%3);
+-#else
+-        const int changed = adjacent_sweep(maze,search,it%2);
+-#endif
+-        if(changed) {
+-            const double old=best_score;
+-            const double score=maze.score_only(search);
+-            if(score>best_score) {best_score=score;best=search;}
+-            same=best_score>old+1e-9 ? 0 : same+1;
+-        } else ++same;
++int main() {
++    std::ios::sync_with_stdio(false);
++    Maze m;
++    if(!m.read()) return 1;
++    std::string input; std::cin>>input;
++    if(input.size()!=200) return 2;
++    std::vector<int> a;
++    for(char c:input) {
++        const auto* at=std::find(Maze::labels,Maze::labels+4,c);
++        if(at==Maze::labels+4) return 2;
++        a.push_back(int(at-Maze::labels));
+     }
+-#if defined(AHC_SPLICE_EXPERIMENT) && defined(AHC_TRACE_SPLICE)
+-    std::cerr << "splice " << splices << " direct gains " << accepted << '\n';
+-#endif
+-#endif
+-
+-    for(int a:best) std::cout<<Maze::labels[a];
++    std::vector<int> best=a;
++    double x=m.score_only(a);
++    TurnAnneal local(m);
++    std::mt19937 rng(593170);
++    const auto start=std::chrono::steady_clock::now();
++    const int n=local.run(a,best,x,start+std::chrono::seconds(10),rng);
++    const auto end=std::chrono::steady_clock::now();
++    if(n!=600) return 3;
++    for(int d:best) std::cout<<Maze::labels[d];
+     std::cout<<'\n';
+-    return 0;
++    std::cerr<<"wall "<<std::chrono::duration<double>(end-start).count()<<'\n';
+ }
