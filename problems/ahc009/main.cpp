@@ -548,10 +548,11 @@ int triple_sweep(const Maze& m, std::vector<int>& a, int offset) {
 #ifdef AHC_RUN_ROUTES
 // Search over whole runs, not individual edges of one shortest path.
 // A run ending against a wall can tolerate overshooting; a free turn cannot.
-std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mode) {
+std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mode, std::array<unsigned char,4*Maze::cells>* mask=nullptr,
+                           double reuse_fee=0.) {
     constexpr int N=Maze::cells,T=Maze::turns,H=5*N;
     std::array<double,H> dist;
-    std::array<int,H> parent{}, used{};
+    std::array<int,H> parent{}, used{}, raw{};
     dist.fill(1e100);
     parent.fill(-1);
     const double p=m.forget,q=1.-p;
@@ -567,20 +568,22 @@ std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mod
         const int u=id/5,prev=id%5;
         if(u==m.target) { goal=id; break; }
         for(int d=0;d<4;++d) if(d!=prev) {
-            int v=u;
+            int v=u, reuse=0;
             for(int len=1;len<Maze::side;++len) {
                 const int w=m.next[v][d];
                 if(w==v) break;
+                if(mask) reuse+=(*mask)[4*v+d];
                 v=w;
                 const bool end=m.next[v][d]==v || v==m.target;
                 const double spread=std::sqrt(len*p)/q;
                 // Wall-stopped arrivals can use more repeats without moving
                 // beyond the junction; free turns instead incur uncertainty.
-                const double nd=distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread;
+                const double nd=distance+len/q+turn_fee+(end ? .12 : risk_fee)*spread+reuse_fee*reuse;
                 const int to=5*v+d;
                 if(nd<dist[to]) {
                     dist[to]=nd;
                     parent[to]=id;
+                    raw[to]=len;
                     const double buffer=end ? (mode==0?1.10:1.50)*spread : (mode==0?.0:.25)*spread;
                     used[to]=std::max(len,int(std::lround(len/q+buffer)));
                     pq.emplace(nd,to);
@@ -591,8 +594,20 @@ std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mod
     }
     if(goal<0) return m.geometric({0,1,2,3},1./q);
     std::vector<int> path, result;
-    for(int v=goal;v!=start;v=parent[v])
+    std::vector<std::pair<int,int>> edges;
+    for(int v=goal;v!=start;v=parent[v]) {
         path.insert(path.end(),used[v],v%5);
+        if(mask && reuse_fee==0) {
+            int u=parent[v]/5, d=v%5;
+            for(int j=0;j<raw[v];++j) {edges.emplace_back(u,d);u=m.next[u][d];}
+        }
+    }
+    if(mask && reuse_fee==0 && edges.size()>=6) {
+        // A few common moves at entrance and exit need not be avoided.
+        // The segment list is reversed, but the edges within it need not be.
+        for(auto [u,d]:edges) if(m.dist[u]>3 && m.dist[u]<=m.dist[m.start]-3)
+           (*mask)[4*u+d]=1;
+    }
     std::reverse(path.begin(),path.end());
     if(path.empty()) return m.geometric({0,1,2,3},1./q);
     // Keep several more attempts toward the target, then replay the route
@@ -732,13 +747,20 @@ int main() {
     };
     std::vector<Seed> seeds;
     auto insert=[&](std::vector<int> a) {
-        if(std::none_of(seeds.begin(),seeds.end(),[&](const Seed& s){return s.actions==a;}))
-            seeds.push_back({std::move(a)});
+        const auto it=std::find_if(seeds.begin(),seeds.end(),[&](const Seed& s){return s.actions==a;});
+        if(it!=seeds.end()) return size_t(it-seeds.begin());
+        seeds.push_back({std::move(a)});
+        return seeds.size()-1;
     };
     insert(best);
 #ifdef AHC_RUN_ROUTES
-    insert(run_route(maze,.95,1.25,0));
-    insert(run_route(maze,1.30,2.85,1));
+    std::array<unsigned char,4*Maze::cells> run_edge_mask{};
+    const auto run0=insert(run_route(maze,.95,1.25,0,&run_edge_mask));
+    const auto run1=insert(run_route(maze,1.30,2.85,1));
+    auto side_path=run_route(maze,1.30,2.85,1,&run_edge_mask,1.35);
+    const bool redundant=std::any_of(seeds.begin(),seeds.end(),[&](const Seed& z){
+        return z.actions==side_path;
+    });
 #endif
     for(double tau:{1.5,3.0,6.0,12.0}) insert(maze.greedy(tau,directions));
 #ifdef AHC_FUNNEL_ADDITIVE
@@ -774,6 +796,18 @@ int main() {
     };
 #endif
     for(auto& seed:seeds) advance_seed(seed,3);
+#ifdef AHC_RUN_ROUTES
+    // Preserve both normal routes. One alternate can enter the long stage
+    // only when its short exact polish is already competitive.
+    if(!redundant && std::chrono::steady_clock::now()+std::chrono::milliseconds(35)<stop) {
+        Seed alternate{std::move(side_path)};
+        advance_seed(alternate,3);
+        if(alternate.score>std::max(seeds[run0].score,seeds[run1].score)+2.0 &&
+           alternate.score+12.0>=best_score)
+            seeds.push_back(std::move(alternate));
+    }
+#endif
+
 #ifdef AHC_STAGED_RANK
     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
 #endif
