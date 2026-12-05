@@ -1,0 +1,94 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -576,7 +576,7 @@
+ // Search over whole runs, not individual edges of one shortest path.
+ // A run ending against a wall can tolerate overshooting; a free turn cannot.
+ std::vector<int> run_route(const Maze& m,double turn_fee,double risk_fee,int mode, std::array<unsigned char,4*Maze::cells>* mask=nullptr,
+-                           double reuse_fee=0.) {
++                           double reuse_fee=0.,bool reverse_shape=false) {
+     constexpr int N=Maze::cells,T=Maze::turns,H=5*N;
+     std::array<double,H> dist;
+     std::array<int,H> parent{}, used{}, raw{};
+@@ -585,7 +585,8 @@
+     const double p=m.forget,q=1.-p;
+     using Entry=std::pair<double,int>;
+     std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> pq;
+-    const int start=5*m.start+4;
++    const int dest=reverse_shape ? m.start : m.target;
++    const int start=5*(reverse_shape ? m.target : m.start)+4;
+     dist[start]=0.;
+     pq.emplace(0.,start);
+     int goal=-1;
+@@ -593,7 +594,7 @@
+         const auto [distance,id]=pq.top(); pq.pop();
+         if(distance!=dist[id]) continue;
+         const int u=id/5,prev=id%5;
+-        if(u==m.target) { goal=id; break; }
++        if(u==dest) { goal=id; break; }
+         for(int d=0;d<4;++d) if(d!=prev) {
+             int v=u, reuse=0;
+             for(int len=1;len<Maze::side;++len) {
+@@ -601,7 +602,7 @@
+                 if(w==v) break;
+                 if(mask) reuse+=(*mask)[4*v+d];
+                 v=w;
+-                const bool end=m.next[v][d]==v || v==m.target;
++                const bool end=m.next[v][d]==v || v==dest;
+                 const double spread=std::sqrt(len*p)/q;
+                 // Wall-stopped arrivals can use more repeats without moving
+                 // beyond the junction; free turns instead incur uncertainty.
+@@ -615,7 +616,7 @@
+                     used[to]=std::max(len,int(std::lround(len/q+buffer)));
+                     pq.emplace(nd,to);
+                 }
+-                if(v==m.target) break;
++                if(v==dest) break;
+             }
+         }
+     }
+@@ -623,7 +624,14 @@
+     std::vector<int> path, result;
+     std::vector<std::pair<int,int>> edges;
+     for(int v=goal;v!=start;v=parent[v]) {
+-        path.insert(path.end(),used[v],v%5);
++        if(reverse_shape) {
++            const int d=(v%5)^1;
++            const int endpoint=parent[v]/5;
++            const double spread=std::sqrt(raw[v]*p)/q;
++            const bool stopped=m.next[endpoint][d]==endpoint || endpoint==m.target;
++            const int count=std::max(raw[v],int(std::lround(raw[v]/q+(stopped?1.25:.18)*spread)));
++            path.insert(path.end(),count,d);
++        }else path.insert(path.end(),used[v],v%5);
+         if(mask && reuse_fee==0) {
+             int u=parent[v]/5, d=v%5;
+             for(int j=0;j<raw[v];++j) {edges.emplace_back(u,d);u=m.next[u][d];}
+@@ -635,7 +643,7 @@
+         for(auto [u,d]:edges) if(m.dist[u]>3 && m.dist[u]<=m.dist[m.start]-3)
+            (*mask)[4*u+d]=1;
+     }
+-    std::reverse(path.begin(),path.end());
++    if(!reverse_shape) std::reverse(path.begin(),path.end());
+     if(path.empty()) return m.geometric({0,1,2,3},1./q);
+     // Keep several more attempts toward the target, then replay the route
+     // to rescue mass that did not follow the first pass.
+@@ -839,6 +847,20 @@
+     std::stable_sort(seeds.begin(),seeds.end(),[](const Seed& a,const Seed& b){return a.score>b.score;});
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,10);
++#ifdef AHC_RUN_ROUTES
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(55)<stop) {
++        auto v=run_route(maze,1.05,1.9,1,nullptr,0.,true);
++        if(std::none_of(seeds.begin(),seeds.end(),[&](const Seed& z){return z.actions==v;})) {
++            Seed trial{std::move(v)};
++            const double old=best_score;
++            advance_seed(trial,3);
++            if(trial.score+7.>=old) {
++                advance_seed(trial,10);
++                if(trial.score+2.>=best_score) seeds.push_back(std::move(trial));
++            }
++        }
++    }
++#endif
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     for(auto& seed:seeds) if(seed.work>0 || seed.settled)
+         reserves.push_back({std::move(seed.actions),seed.score});
