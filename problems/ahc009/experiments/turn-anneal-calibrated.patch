@@ -1,0 +1,71 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -769,7 +769,7 @@
+         prefix[0][m.start]=1.;
+         for(int d=0;d<4;++d) for(int i=0;i<N;++i) next[d][i]=m.next[i][d];
+     }
+-    int run(std::vector<int>& a,std::vector<int>& best,double& score,bool greedy, uint32_t seed) {
++    int run(std::vector<int>& a,std::vector<int>& best,double& score,int method, uint32_t seed) {
+         std::mt19937 rng(seed), accept_rng(seed ^ 0x79f11b27U);
+         int excursion=-1, crossed=0, duration=0, attempts=0;
+         double low=score,worst_crossed=0.;
+@@ -785,8 +785,25 @@
+             limits[++runs]=T;
+         };
+         bounds();
++        std::array<std::vector<double>,3> loss;
++        std::vector<double> pooled;
++        std::array<double,3> shape{.25,.25,.25};
++        constexpr int probe=160;
++        int nraw=0;
++        auto quantile=[](std::vector<double>& q) {
++            if(q.empty()) return .25;
++            const size_t k=q.size()*3/10;
++            std::nth_element(q.begin(),q.begin()+k,q.end());
++            return std::clamp(q[k]/std::log(2.),.0002,.4);
++        };
+         while(runs>=2 && proposals<600 && attempts<3000) {
+-            ++attempts;
++            ++nraw;
++            const bool measuring=nraw<=probe;
++            if(nraw==probe+1) {
++                const double fallback=quantile(pooled);
++                for(int i=0;i<3;++i) shape[i]=loss[i].size()>=12?quantile(loss[i]):fallback;
++            }
++            if(!measuring) ++attempts;
+             std::array<uint32_t,7> u{};
+             for(auto& x:u) x=rng();
+             const double coin=(double(accept_rng())+.5)*0x1p-32;
+@@ -813,14 +830,20 @@
+                 l=std::min(mid,mid+shift); r=std::max(mid,mid+shift);
+                 std::fill(candidate.begin()+l,candidate.begin()+r,a[shift>0?mid-1:mid]);
+             } else continue;
+-            ++proposals;
+             const double trial=evaluate(a,candidate,l,r), delta=trial-current;
+ #ifdef AHC_ANNEAL_VERIFY
+             if(std::abs(trial-m.score_only(candidate))>1e-9) std::abort();
+ #endif
++            const int zone=std::min(2,mid/67);
++            if(measuring) {
++                if(delta<-1e-9) {loss[zone].push_back(-delta);pooled.push_back(-delta);}
++                std::copy(a.begin()+l,a.begin()+r,candidate.begin()+l);
++                continue;
++            }
++            ++proposals;
+             bool take=delta>1e-9;
+-            const double temperature=.25*std::exp(-4.5*attempts/1000.);
+-            if(!greedy && !take && delta>-10.*temperature)
++            const double temperature=(method==2?shape[zone]:.25)*std::exp(-4.5*attempts/1000.);
++            if(method && !take && delta>-10.*temperature)
+                 take=coin<std::exp(delta/temperature);
+             if(take) {
+                 ++accepted;
+@@ -872,7 +895,7 @@
+     std::vector<int> best=a;
+     double x=m.score_only(a);
+     TurnAnneal local(m);
+-    if(local.run(a,best,x,std::string(argv[1])=="greedy",std::stoul(argv[2]))!=600) return 3;
++    if(local.run(a,best,x,std::string(argv[1])=="greedy"?0:std::string(argv[1])=="anneal"?1:2,std::stoul(argv[2]))!=600) return 3;
+     for(int d:best) std::cout<<Maze::labels[d];
+     std::cout<<'\n';
+ }
