@@ -1,0 +1,123 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -772,8 +772,7 @@
+     }
+     int run(std::vector<int>& a,std::vector<int>& best,double& score,
+         std::chrono::steady_clock::time_point deadline,std::mt19937& rng) {
+-        constexpr int L=18,W=2;
+-        struct Node { F f{}; double gained=0,rank=0; unsigned mask=0; };
++        constexpr int L=18;
+         prefix_valid=0; suffix_valid=T;
+         std::vector<std::array<int,4>> windows;
+         for(int l=0;l+12<T && l<150;l+=3){
+@@ -794,66 +793,45 @@
+             if(std::any_of(a.begin()+l,a.begin()+r,[&](int d){return d!=a0 && d!=a1;})) continue;
+             const int need0=std::count(a.begin()+l,a.begin()+r,a0),need1=n-need0;
+             if(need0<3 || need1<3) continue;
+-            ensure(a,l,r);
+-            std::array<F,L+1> hi;
+-            hi[n]=suffix[r];
+-            for(int t=n-1;t>=0;--t) for(int i=0;i<N;++i){
+-                const int j=next[a0][i],k=next[a1][i];
+-                const double jv=j==m.target ? 400.-(t+l):hi[t+1][j];
+-                const double kv=k==m.target ? 400.-(t+l):hi[t+1][k];
+-                hi[t][i]=p*hi[t+1][i]+q*std::max(jv,kv);
+-            }
+-            std::array<std::array<Node,W>,L+1> row{},next_row{};
+-            std::array<int,L+1> count{},next_count{};
+-            row[0][0].f=prefix[l];
+-            row[0][0].gained=reward[l];
+-            count[0]=1;
+-            auto push=[&](Node&& ns,int k){
+-                auto& len=next_count[k];
+-                auto& dst=next_row[k];
+-                if(len==W && ns.rank<=dst[W-1].rank+1e-9) return;
+-                for(int i=0;i<len;++i) {
+-                    if(std::abs(dst[i].rank-ns.rank)>1e-9) continue;
+-                    double diff=0.;
+-                    for(int u=0;u<N;++u) diff+=std::abs(dst[i].f[u]-ns.f[u]);
+-                    if(diff<1e-10) return;
+-                }
+-                if(len<W) ++len;
+-                int i=len-1;
+-                while(i>0 && dst[i-1].rank<ns.rank) {
+-                    dst[i]=std::move(dst[i-1]); --i;
+-                }
+-                dst[i]=std::move(ns);
+-            };
+-            for(int t=0;t<n;++t){
+-                next_count.fill(0);
+-                for(int k=0;k<=need0;++k) for(int i=0;i<count[k];++i){
+-                    const auto& src=row[k][i];
+-                    for(int v=0;v<2;++v){
+-                        if((v==0 && k==need0)||(v==1 && t-k==need1)) continue;
+-                        Node dst;
+-                        dst.mask=src.mask|(unsigned(v)<<t);
+-                        dst.gained=src.gained+forward(src.f,dst.f,v==0?a0:a1,l+t);
+-                        dst.rank=dst.gained;
+-                        for(int j=0;j<N;++j) dst.rank+=dst.f[j]*hi[t+1][j];
+-                        push(std::move(dst),k+(v==0));
++            auto cand=a, winner=a;
++            double v=score;
++            const int step=std::max(1,n/6);
++            for(int phase=0;phase<n;phase+=step) {
++                // The two directions occur exactly need0 and need1 times.
++                // Vary the phase and grouping without enumerating all permutations.
++                for(int grain=1;grain<=2;++grain){
++                    int acc=phase, placed=0;
++                    for(int t=0;t<n;++t) {
++                        int take0;
++                        if(grain==1) {
++                            acc+=need0;
++                            take0=acc>=n;
++                            if(take0) acc-=n;
++                        } else {
++                            const int blocks=(n+1)/2;
++                            const int at=t/2+1;
++                            const int stagger=(phase*blocks)/n;
++                            const int desired=std::clamp((at*need0+stagger)/blocks,0,need0);
++                            take0=placed<desired;
++                        }
++                        const int left=n-t;
++                        if(placed==need0) take0=0;
++                        if(need0-placed==left) take0=1;
++                        cand[l+t]=take0?a0:a1;
++                        placed+=take0;
+                     }
+-                }
+-                // Only the valid entries are copied into the live layer.
+-                count=next_count;
+-                for(int k=0;k<=need0;++k) for(int i=0;i<count[k];++i)
+-                    row[k][i]=std::move(next_row[k][i]);
+-            }
+-            if(!count[need0]) continue;
+-            auto cand=a;
+-            auto mask=row[need0][0].mask;
+-            for(int t=0;t<n;++t) cand[l+t]=((mask>>t)&1U)?a1:a0;
++                    const double value=evaluate(a,cand,l,r);
+ #ifdef AHC_INTERLEAVE_VERIFY
+-            if(std::abs(row[need0][0].rank-m.score_only(cand))>1e-9) std::abort();
++                    if(std::abs(value-m.score_only(cand))>1e-9 ||
++                       std::count(cand.begin()+l,cand.begin()+r,a0)!=need0) std::abort();
+ #endif
+-            const double exact=m.score_only(cand);
++                    if(value>v+1e-9) {v=value;winner=cand;}
++                }
++            }
++            if(v<=score+1e-9) continue;
++            const double exact=m.score_only(winner);
+             if(exact<=score+1e-9) continue;
+-            a=std::move(cand); best=a; score=exact; ++improved;
++            a=std::move(winner); best=a; score=exact; ++improved;
+             prefix_valid=std::min(prefix_valid,l);
+             suffix_valid=std::max(suffix_valid,r);
+         }
+@@ -1137,7 +1115,7 @@
+                 std::mt19937 repair_rng(2819);
+                 auto fixed=best;
+                 if(repair.run(fixed,best,best_score,
+-                        std::chrono::steady_clock::now()+std::chrono::milliseconds(16),repair_rng)>0){
++                        std::chrono::steady_clock::now()+std::chrono::milliseconds(9),repair_rng)>0){
+                     search=std::move(fixed); same=0; continue;
+                 }
+             }
