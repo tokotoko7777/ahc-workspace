@@ -18,3 +18,7 @@ next[i] = stay_weight[i] * previous[i]
 ## 汎用部品にする場合
 
 定方向・固定矩形・1ステップの遷移に対象を絞る。任意グラフや複数流入には適用しない。等価な scatter をテスト用に残し、幅1、端の壁、袋小路、吸収点、ランダムな開口マスクと分布を比較する。処理系と盤面サイズを変えて計測し、効果がなければ単純な scatter を残す。これは改修提案で、既存ライブラリのAPI変更ではない。
+
+## 2026-12-05: 前向きスコア計算への適用
+
+同じ gather を、序盤から終盤まで使う `Maze::score_only` に適用。[試作差分](../../problems/ahc009/experiments/grid-score-gather.patch)。保存済み操作列25件から部分変更した9,600候補で、scatter と gather の得点がビット単位で一致。同じ候補を2反復ずつ測った[カーネル単体](../../problems/ahc009/benchmarks/grid-score-gather-kernel.jsonl)の合計は8,413ms→536ms。ループ順は交互。これは採用版全体の倍率ではない。[全体の固定仕事量](../../problems/ahc009/benchmarks/grid-score-gather-fixed-profile.jsonl)で同じ出力の16件は約6%短縮したが、同じ1.80秒での[未使用40件](../../problems/ahc009/benchmarks/grid-score-gather-confirm.tsv)は−960,131点だったため、全段階への適用は見送り。探索の予算配分を変える場合は、全体得点と時間も別に確認する。
