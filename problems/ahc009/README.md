@@ -113,3 +113,11 @@ python3 problems/ahc009/replay_action_archive.py \
 - 未使用40件 **+5,193,648**（8勝11敗21分、上位2改善除外後+1,578,130、最大悪化−79,923）。開発32件 **+2,375,043**。すべて公式と別実装の採点が一致。
 - [単体C++23の採用コミット](https://github.com/tokotoko7777/ahc-workspace/blob/60fbeb57b7c65882f896649f36d1b7ec4c3840ed/problems/ahc009/main.cpp)、[100件の固定出力](benchmarks/official-screened-edges-best-actions.tsv)、[同条件の比較](benchmarks/diverse-run-screened-official.tsv)、[未使用40件の比較](benchmarks/diverse-run-screened-confirm.tsv)。
 - `python3 problems/ahc009/replay_action_archive.py problems/ahc009/benchmarks/official-screened-edges-best-actions.tsv "$AHC009_INPUT_DIR" "$AHC009_VIS"`。目標値との差は34,775,584点（厳密に超えるには34,775,585点）。
+
+### AHC009 2026-12-05 14:00 JST: 探索枠の再検証
+
+公式配布100ケースの最高実測 **7,516,674,742**、既報ベストから +3,616,145。1.525秒設定との同日の直列比較は 7,510,553,861 → 7,516,674,742 (+6,120,881、65改善 / 0悪化 / 35同点)。1.700秒設定は全件合法、最大1.714038秒。1.875秒設定は壁時計2秒超過で不採用。改善はアルゴリズム変更ではなく探索枠を延ばした結果。
+
+- [提出用GNU C++23候補](https://github.com/tokotoko7777/ahc-workspace/blob/e41ccc3a129b0b4bf73a3c3c49b893d3a2980f74/problems/ahc009/experiments/screened-budget1700.cpp) / [同条件比較](https://github.com/tokotoko7777/ahc-workspace/blob/2f7bdabf06e7121fa7aa35bd2047a47a59c5744e/problems/ahc009/benchmarks/screened-budget1700-official-paired.tsv)
+- [固定100出力と入力・出力ハッシュ](https://github.com/tokotoko7777/ahc-workspace/blob/82762a96e31003599b41447ac6b8f66f7f76b85e/problems/ahc009/benchmarks/official-budget1700-7516674742-actions.tsv) を `python3 problems/ahc009/replay_action_archive.py <tsv> <official-tools>/in <official-tools>/target/release/vis` で再採点済み（独立浮動小数点と整数厳密採点も一致）。
+- 目標7,547,834,181より31,159,439点下。目標を超えるまでは研究ブランチ `codex/ahc009-research-20261204`。本番入力との同一性未確認。次は手つかず24件で時間枠を再確認し、取り残した位置分布から後半を組み立て直す案を同予算で比較する。
