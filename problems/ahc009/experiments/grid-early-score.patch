@@ -1,0 +1,80 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -738,6 +738,15 @@
+     auto consider = [&] {
+         if(cache.score()>best_score) { best_score=cache.score(); best=cache.actions(); }
+     };
++    auto score_and_consider=[&](const std::vector<int>& actions) {
++        const double value=maze.score_only(actions);
++#ifdef AHC_EARLY_VERIFY
++        cache.build(initial,actions,transitions);
++        if(value!=cache.score()) std::abort();
++#endif
++        if(value>best_score) {best_score=value; best=actions;}
++        return value;
++    };
+     std::array<int,4> directions{0,1,2,3};
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     struct Reserve { std::vector<int> actions; double score; bool tried=false; };
+@@ -748,8 +757,7 @@
+         for(double scale : {1.0, 1.0/(1.0-maze.forget), 1.35/(1.0-maze.forget)}) {
+             auto path=maze.geometric(directions,scale);
+             if(!initialized.insert(path).second) continue;
+-            cache.build(initial,std::move(path),transitions);
+-            consider();
++            score_and_consider(path);
+         }
+     } while(std::next_permutation(directions.begin(),directions.end()));
+ #ifndef AHC_GEOMETRIC_ONLY
+@@ -762,7 +770,9 @@
+ #if defined(AHC_GRID_COORDINATE) && defined(AHC_GRID_RESTARTS)
+         for(int k=0;k<10 && std::chrono::steady_clock::now()<stop;++k)
+             if(!grid.sweep(actions,k%2==0)) break;
+-        cache.build(initial,std::move(actions),transitions);
++        score_and_consider(actions);
++        if(parent_bank.size()<5 && std::find(parent_bank.begin(),parent_bank.end(),actions)==parent_bank.end())
++            parent_bank.push_back(std::move(actions));
+ #else
+         cache.build(initial,std::move(actions),transitions);
+         for(int k=0;k<10 && std::chrono::steady_clock::now()<stop;++k) {
+@@ -771,10 +781,10 @@
+             },transitions,1e-9);
+             if(!changed) break;
+         }
+-#endif
+         consider();
+         if(parent_bank.size()<5 && std::find(parent_bank.begin(),parent_bank.end(),cache.actions())==parent_bank.end())
+             parent_bank.push_back(cache.actions());
++#endif
+     };
+ #ifdef AHC_STAGED_SEED_BANK
+     // Every route type gets a short exact polish before any gets a long one.
+@@ -813,9 +823,7 @@
+         for(;seed.work<target && std::chrono::steady_clock::now()<stop;++seed.work){
+             if(!grid.sweep(seed.actions,seed.work%2==0)){seed.settled=true;break;}
+         }
+-        cache.build(initial,seed.actions,transitions);
+-        consider();
+-        seed.score=cache.score();
++        seed.score=score_and_consider(seed.actions);
+     };
+ #else
+     auto advance_seed=[&](Seed& seed,int target){
+@@ -902,15 +910,15 @@
+         for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k) {
+             if(adjacent_sweep(maze,actions,k%2)) no_edits=0; else if(++no_edits==2) break;
+         }
+-        cache.build(initial,std::move(actions),transitions);
++        score_and_consider(actions);
+ #else
+         cache.build(initial,std::move(actions),transitions);
+         for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k)
+             if(!cache.coordinate_sweep(k%2==0,[&](std::size_t) -> const auto& {
+                 return directions;
+             },transitions,1e-9)) break;
+-#endif
+         consider();
++#endif
+     };
+     polish(start_actions);
+     for(int attempt=0;std::chrono::steady_clock::now()<refine_limit;++attempt) {
