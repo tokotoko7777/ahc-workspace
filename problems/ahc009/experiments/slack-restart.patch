@@ -1,0 +1,90 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -724,6 +724,48 @@
+ };
+ #endif
+ 
++// Rank an edit location by the value lost by sharing just one command.
++// The reference suffix remains unchanged, and only a relaxed calculation
++// may choose a different command per location. No position is observed.
++static std::array<double,Maze::turns> repair_slack(const Maze& m,const std::vector<int>& a) {
++    constexpr int N=Maze::cells,T=Maze::turns;
++    using Row=std::array<double,N>;
++    std::vector<Row> tail(T+1);
++    const double p=m.forget,q=1.-p;
++    auto continuation=[&](const Row& row,int i,int d,int t) {
++        const int j=m.next[i][d];
++        return j==m.target?400.-t:row[j];
++    };
++    for(int t=T-1;t>=0;--t)
++        for(int i=0;i<N;++i)
++            tail[t][i]=p*tail[t+1][i]+q*continuation(tail[t+1],i,a[t],t);
++    Row buf[2]{};
++    auto* live=&buf[0];auto* next=&buf[1];
++    (*live)[m.start]=1.;
++    std::array<double,T> slack{};
++    for(int t=0;t<T;++t){
++        next->fill(0.);
++        double v=0.;
++        for(int i=0;i<N;++i){
++            double f=(*live)[i];
++            if(!f) continue;
++            int j=m.next[i][a[t]];
++            auto exact=continuation(tail[t+1],i,a[t],t);
++            auto optimistic=exact;
++            for(int d=0;d<4;++d) optimistic=std::max(optimistic,continuation(tail[t+1],i,d,t));
++            v+=f*(optimistic-exact);
++            if(j==i) (*next)[i]+=f;
++            else {
++                (*next)[i]+=p*f;
++                if(j!=m.target) (*next)[j]+=q*f;
++            }
++        }
++        slack[t]=q*v;
++        std::swap(live,next);
++    }
++    return slack;
++}
++
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+@@ -991,6 +1033,9 @@
+         return true;
+     };
+ #endif
++    std::vector<int> slack_actions;
++    std::array<double,Maze::turns> slack{};
++    unsigned kick=0;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
+ #ifdef AHC_SPLICE_EXPERIMENT
+@@ -1005,7 +1050,27 @@
+ #endif
+             search=best;
+             const int width=4+int(search_rng()%11);
+-            const int left=search_rng()%(Maze::turns-width+1);
++            int left=search_rng()%(Maze::turns-width+1);
++            if((kick++&1)==0 && std::chrono::steady_clock::now()+std::chrono::milliseconds(75)<absolute_limit) {
++                if(slack_actions!=best) {
++                    slack_actions=best;
++                    slack=repair_slack(maze,best);
++                }
++                int pick=left;
++                double rating=-1.;
++#ifdef AHC_SLACK_WIDE
++                constexpr int draws=7;
++#else
++                constexpr int draws=3;
++#endif
++                for(int j=0;j<draws;++j){
++                    const int start=j==0?left:search_rng()%(Maze::turns-width+1);
++                    double v=0.;
++                    for(int i=start;i<start+width;++i)v+=slack[i];
++                    if(v>rating) {rating=v;pick=start;}
++                }
++                left=pick;
++            }
+             for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
+             same=0;
+         }
