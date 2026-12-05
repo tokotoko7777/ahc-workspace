@@ -1,0 +1,37 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -301,25 +301,26 @@
+     // Only forward accumulation is needed after a complete sweep.
+     // Match the generic scorer's floating operation order, including walls.
+     double score_only(const std::vector<int>& actions) const {
+-        std::array<double,cells> a{},b{};
+-        a[start]=1.;
++        std::array<double,cells> buf[2]{};
++        auto *a=&buf[0], *b=&buf[1];
++        (*a)[start]=1.;
+         const double p=forget,q=1.-p;
+         double total=0.;
+         for(int t=0;t<(int)actions.size();++t) {
+             const int d=actions[t];
+-            b.fill(0.);
++            b->fill(0.);
+             double added=0.;
+             for(int u=0;u<cells;++u) {
+-                const double f=a[u];
++                const double f=(*a)[u];
+                 if(!f) continue;
+                 const int v=next[u][d];
+-                if(v==u) {b[u]+=f; continue;}
+-                b[u]+=f*p;
++                if(v==u) {(*b)[u]+=f; continue;}
++                (*b)[u]+=f*p;
+                 const double moved=f*q;
+                 if(v==target) added+=moved*(400.-t);
+-                else b[v]+=moved;
++                else (*b)[v]+=moved;
+             }
+-            a.swap(b);
++            std::swap(a,b);
+             total+=added;
+         }
+         return total;
