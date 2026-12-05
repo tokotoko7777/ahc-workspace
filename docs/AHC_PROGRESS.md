@@ -2513,3 +2513,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 ### AHC009 追記 (2026-12-04 21:00 UTC)
 
 公式配布100件ベスト **7,497,190,512**（前ベスト＋10,107,634、同時間対照＋10,195,653、56/8/36）。未使用40件＋608,396。全件合法、最大1.540225秒。3手同時評価の積和を並列化、固定作業量で評価結果が一致し時間31.94%減。[採用ソース](https://github.com/tokotoko7777/ahc-workspace/blob/69512eb9146912035e740c469e50d7b355ca783f/problems/ahc009/main.cpp)・[出力100件](https://github.com/tokotoko7777/ahc-workspace/blob/7b05697f817f0aaf9847b20b2e1ec7edd485098c/problems/ahc009/benchmarks/official-distinct-packed-best-actions.tsv)。作業ブランチ `codex/ahc009-research-20261204`、本番1位7,547,834,181とは同条件未確認、未マージ。次はゼロ確率の先頭・末尾を積和から落とせるか測る。
+
+### AHC009 2026-12-05 11:07 JST
+- 公式配布100ケースでの採用ベスト **7,497,190,512** は維持。別ケースでの本番1位比較は未判定。
+- [2手評価の高速化](https://github.com/tokotoko7777/ahc-workspace/blob/883429af4f9faa22e800655ad8a09f687429b74c/problems/ahc009/benchmarks/packed-pair-dot-dev.tsv): 固定作業量で18.6%高速化、8ケースの解が一致。同時間の開発32件は +376,949 点だが上位2改善を除くと −562,669 点のため見送り。
+- [探索時に到着重みを一時的に変える案](https://github.com/tokotoko7777/ahc-workspace/blob/9a476cdad961f02df1714d84715429479cd8ac2e/problems/ahc009/benchmarks/tilted-restart-dev.tsv): 1,196回のペア決定で独立計算と一致、開発32件は −3,763,360 点、16勝15敗1分。採用せず。
+- 次は、現行解の先頭・末尾を固定し、別の初期解から中間区間だけを移植する[実験](https://github.com/tokotoko7777/ahc-workspace/blob/a1c3337fac68ededd6ab1b699a6cd65d86fee2b0/problems/ahc009/experiments/middle-patch.cpp)。作業ブランチは `codex/ahc009-research-20261204`。
