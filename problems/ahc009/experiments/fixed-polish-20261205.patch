@@ -1,0 +1,23 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -880,8 +880,9 @@
+     }
+ 
+ #if defined(AHC_ADJACENT_PAIRS) || defined(AHC_EXTRA_DIVERSITY)
+-    const auto refine_stop=std::chrono::steady_clock::now()+std::chrono::milliseconds(225);
+-    const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(225));
++    // Four attempt slots as workload, not wall-clock scheduling. Absolute
++    // bailout retains at least 500ms for the late search when possible.
++    const auto refine_limit=absolute_limit-std::chrono::milliseconds(500);
+     const auto start_actions=best;
+     std::mt19937 refine_rng(908145);
+     auto polish=[&](std::vector<int> actions) {
+@@ -901,7 +902,7 @@
+         consider();
+     };
+     polish(start_actions);
+-    for(int attempt=0;std::chrono::steady_clock::now()<refine_limit;++attempt) {
++    for(int attempt=0;attempt<4 && std::chrono::steady_clock::now()<refine_limit;++attempt) {
+         auto actions=best;
+         int length=4+2*(attempt%4), t=refine_rng()%(Maze::turns-length+1);
+         for(int j=t;j<t+length;++j) actions[j]=refine_rng()%4;
