@@ -1,0 +1,29 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -729,13 +729,22 @@
+             const int t=reverse?T-1-k:k;
+             const auto& f=prefix[t]; const auto& s=suffix[t+1];
+             F val=s; val[m.target]=400.-t;
+-            std::array<double,4> gain{};
++            using D2=double __attribute__((vector_size(16)));
++            D2 sums01{},sums23{};
++            for(int i=0;i<N;++i) {
++                const D2 weight{f[i],f[i]};
++                const D2 src{val[i],val[i]};
++                sums01+=weight*(D2{val[go[0][i]],val[go[1][i]]}-src);
++                sums23+=weight*(D2{val[go[2][i]],val[go[3][i]]}-src);
++            }
++            const std::array<double,4> gain{q*sums01[0],q*sums01[1],q*sums23[0],q*sums23[1]};
++#ifdef AHC_GAIN_VERIFY
+             for(int d=0;d<4;++d) {
+-                const auto& row=go[d];
+                 double g=0.;
+-                for(int i=0;i<N;++i) g+=f[i]*(val[row[i]]-val[i]);
+-                gain[d]=q*g;
++                for(int i=0;i<N;++i) g+=f[i]*(val[go[d][i]]-val[i]);
++                if(q*g!=gain[d]) std::abort();
+             }
++#endif
+             int choice=a[t];
+             double best=gain[choice]+1e-9;
+             for(int d=0;d<4;++d) if(gain[d]>best){best=gain[d];choice=d;}
