@@ -1,0 +1,44 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -930,13 +930,26 @@
+     const auto refine_limit=std::min(refine_stop,stop+std::chrono::milliseconds(225));
+     const auto start_actions=best;
+     std::mt19937 refine_rng(908145);
++#ifdef AHC_DISTINCT_PREFIX_RESTART
++    std::vector<Reserve> polished_routes;
++#endif
+     auto polish=[&](std::vector<int> actions) {
+ #ifdef AHC_ADJACENT_PAIRS
+         int no_edits=0;
+         for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k) {
+             if(adjacent_sweep(maze,actions,k%2)) no_edits=0; else if(++no_edits==2) break;
+         }
+-        score_and_consider(actions);
++        const double val=score_and_consider(actions);
++#ifdef AHC_DISTINCT_PREFIX_RESTART
++        if(val>=best_score-7. &&
++           std::none_of(polished_routes.begin(),polished_routes.end(),[&](const Reserve& z){return z.actions==actions;})){
++            polished_routes.push_back({std::move(actions),val});
++            std::stable_sort(polished_routes.begin(),polished_routes.end(),[](const Reserve& x,const Reserve& y){
++                return x.score>y.score;
++            });
++            if(polished_routes.size()>4) polished_routes.pop_back();
++        }
++#endif
+ #else
+         cache.build(initial,std::move(actions),transitions);
+         for(int k=0;k<12 && std::chrono::steady_clock::now()<refine_limit;++k)
+@@ -953,6 +966,13 @@
+         for(int j=t;j<t+length;++j) actions[j]=refine_rng()%4;
+         polish(std::move(actions));
+     }
++#ifdef AHC_DISTINCT_PREFIX_RESTART
++    for(auto& z:polished_routes) {
++        if(z.actions==best || z.score<best_score-7.) continue;
++        if(std::none_of(reserves.begin(),reserves.end(),[&](const Reserve& o){return o.actions==z.actions;}))
++            reserves.push_back(std::move(z));
++    }
++#endif
+ #endif
+ #endif
+ #if defined(AHC_TRIPLE_EXPERIMENT) || defined(AHC_EXTRA_PAIRS_EXPERIMENT)
