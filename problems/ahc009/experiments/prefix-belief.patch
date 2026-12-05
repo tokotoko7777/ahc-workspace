@@ -1,0 +1,108 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -723,6 +723,89 @@
+ };
+ #endif
+ 
++// Beam over the distribution induced by commands; no realized location is read.
++std::vector<int> belief_prefix_seed(const Maze& m) {
++    constexpr int N=Maze::cells, T=Maze::turns, W=16, G=25;
++    using F=std::array<double,N>;
++    struct State { F mass{}; std::vector<int> path; double reward=0, rank=0; int region=0; };
++    std::array<F,T+1> upper{};
++    const double p=m.forget, q=1.-p;
++    for(int t=T-1;t>=0;--t) {
++        for(int d=1;d<N;++d)
++            upper[t][d]=p*upper[t+1][d]+q*(d==1?400.-t:upper[t+1][d-1]);
++    }
++    auto step=[&](const F& src,F& dst,int d,int t){
++        for(int i=0;i<N;++i) dst[i]=p*src[i];
++        for(int i=0;i<N;++i) dst[m.next[i][d]]+=q*src[i];
++        const double hit=dst[m.target];
++        dst[m.target]=0;
++        return hit*(400.-t);
++    };
++    std::vector<State> beam(1), pool;
++    pool.reserve(4*W);
++    beam[0].mass[m.start]=1.;
++    const int horizon=std::clamp(int(m.dist[m.start]/q*.52),22,44);
++    for(int t=0;t<horizon;++t) {
++        pool.clear();
++        for(const auto& s:beam) for(int d=0;d<4;++d){
++            State ns;
++            ns.reward=s.reward+step(s.mass,ns.mass,d,t);
++            ns.path=s.path;
++            ns.path.push_back(d);
++            ns.rank=ns.reward;
++            std::array<double,G> bins{};
++            for(int i=0;i<N;++i) {
++                if(m.dist[i]<N) ns.rank+=ns.mass[i]*upper[t+1][m.dist[i]];
++                bins[(i/Maze::side/4)*5+i%Maze::side/4]+=ns.mass[i];
++            }
++            ns.region=int(std::max_element(bins.begin(),bins.end())-bins.begin());
++            pool.push_back(std::move(ns));
++        }
++        std::stable_sort(pool.begin(),pool.end(),[](const State& a,const State& b){return a.rank>b.rank;});
++        beam.clear();
++        std::array<int,G*4> count{};
++        for(auto& s:pool){
++            const int key=4*s.region+s.path.back();
++#ifndef AHC_BEAM_NO_DIVERSITY
++            if(count[key]>=2) continue;
++#endif
++            bool duplicate=false;
++            for(const auto& b:beam){
++                if(std::abs(b.rank-s.rank)>1e-9) continue;
++                double diff=0;
++                for(int i=0;i<N;++i) diff+=std::abs(s.mass[i]-b.mass[i]);
++                if(diff<1e-10) {duplicate=true;break;}
++            }
++            if(duplicate) continue;
++            ++count[key];
++            beam.push_back(std::move(s));
++            if(beam.size()==W) break;
++        }
++    }
++    std::vector<int> best;
++    double score=-1.;
++    for(int j=0;j<std::min<int>(4,beam.size());++j) {
++        auto s=std::move(beam[j]);
++        F tmp, potential{};
++        for(int i=0;i<N;++i) potential[i]=std::exp(-m.dist[i]/4.);
++        for(int t=horizon;t<T;++t){
++            int d=0;
++            double val=-1.;
++            for(int x=0;x<4;++x) {
++                double v=0.;
++                for(int i=0;i<N;++i) v+=s.mass[i]*potential[m.next[i][x]];
++                if(v>val) {val=v;d=x;}
++            }
++            s.path.push_back(d);
++            step(s.mass,tmp,d,t);
++            s.mass.swap(tmp);
++        }
++        const double got=m.score_only(s.path);
++        if(got>score) {score=got;best=std::move(s.path);}
++    }
++    return best;
++}
++
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+     const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
+@@ -835,6 +918,15 @@
+     };
+ #endif
+     for(auto& seed:seeds) advance_seed(seed,3);
++    if(std::chrono::steady_clock::now()+std::chrono::milliseconds(50)<stop) {
++        auto prefix=belief_prefix_seed(maze);
++        if(!prefix.empty() && std::none_of(seeds.begin(),seeds.end(),[&](const Seed& s){return s.actions==prefix;})) {
++            Seed alternative{std::move(prefix)};
++            advance_seed(alternative,3);
++            if(alternative.score+12.>=best_score)
++                seeds.push_back(std::move(alternative));
++        }
++    }
+ #ifdef AHC_RUN_ROUTES
+     // Preserve both normal routes. One alternate can enter the long stage
+     // only when its short exact polish is already competitive.
