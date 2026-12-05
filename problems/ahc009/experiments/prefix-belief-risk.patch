@@ -1,0 +1,23 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -754,10 +754,19 @@
+             ns.path.push_back(d);
+             ns.rank=ns.reward;
+             std::array<double,G> bins{};
++            double mean=0., second=0.;
+             for(int i=0;i<N;++i) {
+-                if(m.dist[i]<N) ns.rank+=ns.mass[i]*upper[t+1][m.dist[i]];
++                if(m.dist[i]<N) {
++                    ns.rank+=ns.mass[i]*upper[t+1][m.dist[i]];
++                    mean+=ns.mass[i]*m.dist[i];
++                    second+=ns.mass[i]*m.dist[i]*m.dist[i];
++                }
+                 bins[(i/Maze::side/4)*5+i%Maze::side/4]+=ns.mass[i];
+             }
++            // The observed-location relaxation overvalues dispersed mass:
++            // in reality those positions must still share one command stream.
++            // Include absorbed mass in the distance moments at distance zero.
++            ns.rank-=.055*std::max(0.,second-mean*mean);
+             ns.region=int(std::max_element(bins.begin(),bins.end())-bins.begin());
+             pool.push_back(std::move(ns));
+         }
