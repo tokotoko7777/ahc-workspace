@@ -1,0 +1,51 @@
+--- a/problems/ahc009/experiments/score-only1800.cpp
++++ b/problems/ahc009/experiments/score-only1800.cpp
+@@ -913,6 +913,40 @@
+     std::mt19937 search_rng(1909924);
+     auto search=best;
+     int same=0;
++    int kick_count=0;
++    auto transfer_kick=[&]() {
++        struct Run{ int sign,len; };
++        std::vector<Run> runs;
++        for(int d:best) {
++            if(!runs.empty() && runs.back().sign==d) ++runs.back().len;
++            else runs.push_back({d,1});
++        }
++        if(runs.size()<4) return false;
++        // Relocate repeats between turns, preserving the direction sequence.
++        // Use an exact full scorer just for these few long coupled changes.
++        std::vector<int> picked;
++        double top=-1.;
++        int trial=0;
++        for(int draws=0;draws<28 && trial<6;++draws) {
++            int a=search_rng()%runs.size();
++            int b=a+int(search_rng()%15)-7;
++            if(b<0 || b>=int(runs.size()) || a==b || runs[a].len<2) continue;
++            const int k=1+search_rng()%std::min(4,runs[a].len-1);
++            runs[a].len-=k; runs[b].len+=k;
++            std::vector<int> next;
++            next.reserve(Maze::turns);
++            for(auto [d,n]:runs) next.insert(next.end(),n,d);
++            runs[a].len+=k; runs[b].len-=k;
++            const double score=maze.score_only(next);
++            if(score>top) {top=score;picked=std::move(next);}
++            ++trial;
++        }
++        if(picked.empty())return false;
++        if(top>best_score) {best_score=top;best=picked;}
++        search=std::move(picked);
++        same=0;
++        return true;
++    };
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+     int stalls=0;
+     auto reroot=[&]{
+@@ -982,6 +1016,7 @@
+ #ifdef AHC_DISTINCT_PREFIX_RESTART
+             if(reroot()) continue;
+ #endif
++            if((kick_count++%3)==0 && transfer_kick()) continue;
+             search=best;
+             const int width=4+int(search_rng()%11);
+             const int left=search_rng()%(Maze::turns-width+1);
