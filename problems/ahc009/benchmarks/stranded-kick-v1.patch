@@ -1,0 +1,76 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -1038,6 +1038,65 @@
+         return true;
+     };
+ #endif
++
++    // A repair kick concentrates on one spatial cluster of probability that the
++    // unchanged plan is unlikely to deliver. It changes only the kicked interval.
++    const auto stranded_kick = [&](int left, int width, int phase) {
++        using F = std::array<double,Maze::cells>;
++        constexpr int N=Maze::cells,S=Maze::side;
++        const double p=maze.forget,q=1.-p;
++        F live{},tmp{},success{},back{};
++        live[maze.start]=1.;
++        const auto forward=[&](const F& f,F& out,int a){
++            for(int u=0;u<N;++u) out[u]=p*f[u];
++            for(int u=0;u<N;++u) out[maze.next[u][a]]+=q*f[u];
++            out[maze.target]=0.;
++        };
++        for(int t=0;t<left;++t){forward(live,tmp,best[t]);live.swap(tmp);}
++        success[maze.target]=1.;
++        for(int t=Maze::turns-1;t>=left;--t){
++            const int a=best[t];
++            for(int u=0;u<N;++u) back[u]=p*success[u]+q*success[maze.next[u][a]];
++            back[maze.target]=1.;
++            success.swap(back);
++        }
++        std::array<double,16> clusters{};
++        const auto bin=[](int u){return 4*(u/S*4/S)+(u%S*4/S);};
++        for(int u=0;u<N;++u){
++            live[u]*=std::max(0.,1.-success[u]);
++            if(maze.dist[u]<=Maze::turns-left) clusters[bin(u)]+=live[u];
++        }
++        const int top=int(std::max_element(clusters.begin(),clusters.end())-clusters.begin());
++        int second=-1;
++        for(int k=0;k<16;++k) if(k!=top && (second<0||clusters[k]>clusters[second])) second=k;
++        if(clusters[top]<1e-5) return;
++        int focus=top;
++        if((phase&1) && clusters[second]>.30*clusters[top]) focus=second;
++        F value{};
++        const double tau=(phase&2)?5.:9.;
++        int mind=N;
++        for(int u=0;u<N;++u) if(bin(u)==focus&&live[u]>1e-7) mind=std::min(mind,maze.dist[u]);
++        for(int u=0;u<N;++u){
++            if(bin(u)!=focus) live[u]=0.;
++            value[u]=std::exp(-std::max(-6,maze.dist[u]-mind)/tau);
++        }
++        for(int t=left;t<left+width;++t){
++            int a=best[t];
++            const auto gain=[&](int d){
++                double v=0.;
++                for(int u=0;u<N;++u) v+=live[u]*(value[maze.next[u][d]]-value[u]);
++                return v;
++            };
++            double v=gain(a);
++            for(int d=0;d<4;++d) if(d!=a){
++                const double z=gain(d);
++                if(z>v+1e-10){a=d;v=z;}
++            }
++            search[t]=a;
++            forward(live,tmp,a);live.swap(tmp);
++        }
++    };
++    int kick_count=0;
+     for(int it=0;std::chrono::steady_clock::now()<absolute_limit;++it) {
+         if(same>=6) {
+ #ifdef AHC_SPLICE_EXPERIMENT
+@@ -1054,6 +1113,7 @@
+             const int width=4+int(search_rng()%11);
+             const int left=search_rng()%(Maze::turns-width+1);
+             for(int t=left;t<left+width;++t) search[t]=search_rng()%4;
++            if((kick_count++%2)==1) stranded_kick(left,width,kick_count/2);
+             same=0;
+         }
+ #if defined(AHC_TRIPLE_EXPERIMENT)
