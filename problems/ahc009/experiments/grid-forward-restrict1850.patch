@@ -1,0 +1,11 @@
+--- a/problems/ahc009/main.cpp
++++ b/problems/ahc009/main.cpp
+@@ -725,7 +725,7 @@
+ 
+ int main() {
+     std::ios::sync_with_stdio(false); std::cin.tie(nullptr);
+-    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1800);
++    const auto absolute_limit=std::chrono::steady_clock::now()+std::chrono::milliseconds(1850);
+     (void)absolute_limit;
+     Maze maze;
+     if (!maze.read()) return 1;
