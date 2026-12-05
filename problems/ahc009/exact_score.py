@@ -43,8 +43,10 @@ def main():
             if tag in seen or tag not in files:raise ValueError("duplicate or unknown input: "+tag)
             seen.add(tag)
             case=files[tag].read_bytes()
-            assert hashlib.sha256(case).hexdigest()==r["input_sha256"],tag
-            assert hashlib.sha256(r["actions"].encode("ascii")).hexdigest()==r["actions_sha256"],tag
+            if hashlib.sha256(case).hexdigest()!=r["input_sha256"]:
+                raise ValueError("input hash mismatch "+tag)
+            if hashlib.sha256(r["actions"].encode("ascii")).hexdigest()!=r["actions_sha256"]:
+                raise ValueError("output hash mismatch "+tag)
             s=score(case,r["actions"])
             if s!=int(r["score"]): raise ValueError(f"{tag}: exact {s} differs from archived {r['score']}")
             total+=s
