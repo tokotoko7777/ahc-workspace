@@ -1,0 +1,158 @@
+--- bridge.cpp
++++ bridge.cpp
+@@ -8,6 +8,7 @@
+ #include <chrono>
+ #include <cmath>
+ #include <cstdint>
++#include <cstring>
+ #include <iostream>
+ #include <random>
+ #include <string>
+@@ -52,6 +53,59 @@
+         adj[a][2]=c?a-1:-1; adj[a][3]=c+1<n?a+1:-1;
+     }
+ }
++
++// These two small hot paths keep pragma-only builds from calling libstdc++
++// templates for every cable test. Fixed-work tests compare the full output.
++struct FastMT {
++    uint32_t state[624];
++    int next=624;
++    explicit FastMT(uint32_t seed){
++        state[0]=seed;
++        for(uint32_t i=1;i<624;++i)state[i]=1812433253u*(state[i-1]^(state[i-1]>>30))+i;
++    }
++    static uint32_t recurse(uint32_t a,uint32_t b,uint32_t c){
++        uint32_t x=(a&0x80000000u)|(b&0x7fffffffu);
++        return c^(x>>1)^((0u-(x&1u))&0x9908b0dfu);
++    }
++    uint32_t operator()(){
++        if(next==624){
++            for(int i=0;i<227;++i)state[i]=recurse(state[i],state[i+1],state[i+397]);
++            for(int i=227;i<623;++i)state[i]=recurse(state[i],state[i+1],state[i-227]);
++            state[623]=recurse(state[623],state[0],state[396]);
++            next=0;
++        }
++        uint32_t y=state[next++];
++        y^=y>>11;y^=(y<<7)&0x9d2c5680u;y^=(y<<15)&0xefc60000u;return y^(y>>18);
++    }
++    double uniform(){return (*this)()*(1./4294967296.);}
++};
++void sort_code(uint32_t* code,int count){
++    while(count>16){
++        uint32_t a=code[0],b=code[count/2],c=code[count-1];
++        uint32_t pivot=a<b ? (b<c?b:(a<c?c:a)) : (a<c?a:(b<c?c:b));
++        int l=0,r=count-1;
++        for(;;){
++            while(code[l]<pivot)++l;
++            while(code[r]>pivot)--r;
++            if(l>r)break;
++            uint32_t t=code[l];code[l]=code[r];code[r]=t;++l;--r;
++        }
++        if(r+1 < count-l){
++            if(r>0)sort_code(code,r+1);
++            code+=l;count-=l;
++        }else{
++            if(count-l>1)sort_code(code+l,count-l);
++            count=r+1;
++        }
++    }
++    for(int i=1;i<count;++i){
++        uint32_t value=code[i];int j=i;
++        while(j>0&&value<code[j-1]){code[j]=code[j-1];--j;}
++        code[j]=value;
++    }
++}
++
++
+ struct UF {
+     int p[M],size[M];
+     void init(){for(int i=0;i<machine_count;++i){p[i]=i;size[i]=1;}}
+@@ -131,8 +185,8 @@
+         int size[M];
+         for(int i=0;i<machine_count;++i) size[i]=potential.size[potential.root(i)];
+         uint32_t order[2*M];
+-        Plan best,cur;
+-        cur.links.reserve(cap);
++        Step saved[M], local[M];
++        int best_count=0,best_score=0;
+         for(int pass=first;pass<first+policies;++pass){
+             int w=pass%4, sw=w==0?0:w==1?2:w==2?5:11, lengthw=w==3?2:12;
+             for(int i=0;i<E;++i){
+@@ -141,22 +195,25 @@
+                 rank+=uint32_t(mix(e.p*7549u+e.q*11213u+pass*52361u))%(pass<4?128:2048);
+                 order[i]=(uint32_t(200000-rank)<<REMAP)|uint32_t(i);
+             }
+-            sort(order,order+E);
++            sort_code(order,E);
+             Cables occ;
+             UF used;used.init();
+-            cur.score=0;cur.links.clear();
++            int count=0,score=0;
+             for(int j=0;j<E;++j){
+-                if(int(cur.links.size())>=cap)break;
++                if(count>=cap)break;
+                 const auto& e=edge[order[j]&((1U<<REMAP)-1)];
+                 int a=used.root(e.u),b=used.root(e.v);
+                 if(a==b||occ.hit(e.p,e.q))continue;
+                 occ.add(e.p,e.q);
+-                cur.score+=used.join(a,b);
+-                cur.links.push_back({e.p,e.q});
++                score+=used.join(a,b);
++                local[count++]={e.p,e.q};
++            }
++            if(score>best_score){
++                best_score=score;best_count=count;
++                memcpy(saved,local,count*sizeof(Step));
+             }
+-            if(cur.score>best.score)swap(cur,best);
+         }
+-        return best;
++        return {best_score,vector<Step>(saved,saved+best_count)};
+     }
+ };
+ Board make_board(const vector<string>& data,int kk) {
+@@ -190,7 +247,7 @@
+         }
+     }
+ };
+-void adjacent(const Board& original,Solution& best,TP until,int limit,mt19937& rng,Shelf* shelf,Stats& stats) {
++void adjacent(const Board& original,Solution& best,TP until,int limit,FastMT& rng,Shelf* shelf,Stats& stats) {
+     Board board;
+     for(int local=0;local<limit&&Clock::now()<until;++local){
+         int restart=stats.restart++;
+@@ -216,14 +273,14 @@
+                 auto trial=board.plan(budget-int(path.size())-1,4);
+                 ++stats.trial;
+                 board.set(id,src);
+-                double value=trial.score+generate_canonical<double,32>(rng)*.1;
++                double value=trial.score+rng.uniform()*.1;
+                 if(value>best_priority){
+                     best_priority=value;chosen=id;dest=dst;origin=src;evaluated=move(trial);
+                 }
+             }
+             if(chosen<0)continue;
+             double temperature=2.+(1.-iter/420.0)*7.;
+-            if(evaluated.score<current.score && generate_canonical<double,32>(rng)>=
++            if(evaluated.score<current.score && rng.uniform()>=
+                     exp((evaluated.score-current.score-1)/temperature))continue;
+             ++stats.accepted;
+             board.set(chosen,dest);
+@@ -443,7 +500,7 @@
+         if(s.plan.score>0&&s.available(budget)>0)archive.push_back({s.plan.score,i});
+     }
+     sort(archive.begin(),archive.end(),[](auto a,auto b){return a.score>b.score;});
+-    mt19937 patch_rng(163045836);
++    FastMT patch_rng(163045836);
+     int kept=int(archive.size());
+     for(int round=0;round<passes&&Clock::now()<end;++round){
+         int style=round%3,seed_kind;
+@@ -512,7 +569,7 @@
+     Solution best{ {},original.plan(budget,32) };
+     Stats stats;
+     Shelf shelf;
+-    mt19937 rng(73213673);
++    FastMT rng(73213673);
+     const auto end=begin+chrono::milliseconds(AHC013_MS);
+ #if defined(AHC013_FIXED)
+     adjacent(original,best,begin+chrono::seconds(60),3,rng,nullptr,stats);
