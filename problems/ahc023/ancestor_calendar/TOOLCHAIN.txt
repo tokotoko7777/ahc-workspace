@@ -1,0 +1,6 @@
+GNU C++23: g++ (Debian 14.2.0-19) 14.2.0; source has #pragma GCC optimize("O3").
+Final standalone binaries: g++ -std=c++23 gate.cpp / gate-batch.cpp only.
+Experimental -D flags select arms and print counters, not optimize.
+One serial solver at a time, Linux taskset -c 6 / AMD EPYC 9V74;
+time is wall including solver process startup and main, excluding independent replay and vis.
+Official gen/vis: rustc 1.100.0 (0ef1bc386 2026-11-09), Cargo --release --locked.
