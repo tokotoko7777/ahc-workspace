@@ -1,0 +1,198 @@
+{
+  "frozen": {
+    "cases": 20,
+    "max_wall": 0.598274,
+    "median_wall": 0.595261,
+    "max_period": 4406,
+    "score": 595375151,
+    "period": 39470,
+    "max_gap_cost": 29838533032,
+    "top10_gap_cost": 211846422388,
+    "once": 8439,
+    "sa": 0,
+    "shared": 0,
+    "steps": 0,
+    "rand_accept": 0,
+    "old_accept": 0,
+    "re_accept": 0,
+    "probes": 0,
+    "starts": 0,
+    "geometry": 0,
+    "endpoints": 0,
+    "eval": 0,
+    "cover_reject": 0,
+    "valid": 0,
+    "positive": 0,
+    "shorten": 0,
+    "extra_len": 0,
+    "fixed_positive": 0,
+    "fallback": 0
+  },
+  "old": {
+    "cases": 20,
+    "max_wall": 1.725589,
+    "median_wall": 1.7235960000000001,
+    "max_period": 5334,
+    "score": 460537553,
+    "period": 34786,
+    "max_gap_cost": 11781580540,
+    "top10_gap_cost": 94351850444,
+    "once": 11542,
+    "sa": 103520,
+    "shared": 417600,
+    "steps": 46841920,
+    "rand_accept": 7359,
+    "old_accept": 807,
+    "re_accept": 0,
+    "probes": 0,
+    "starts": 0,
+    "geometry": 0,
+    "endpoints": 0,
+    "eval": 0,
+    "cover_reject": 0,
+    "valid": 0,
+    "positive": 0,
+    "shorten": 0,
+    "extra_len": 0,
+    "fixed_positive": 0,
+    "fallback": 0
+  },
+  "rejoin": {
+    "cases": 20,
+    "max_wall": 1.728103,
+    "median_wall": 1.7232595000000002,
+    "max_period": 4236,
+    "score": 442890146,
+    "period": 33602,
+    "max_gap_cost": 11420736076,
+    "top10_gap_cost": 90627752772,
+    "once": 11682,
+    "sa": 103520,
+    "shared": 417600,
+    "steps": 42538432,
+    "rand_accept": 7243,
+    "old_accept": 665,
+    "re_accept": 725,
+    "probes": 14179478,
+    "starts": 517100,
+    "geometry": 355331,
+    "endpoints": 3816659,
+    "eval": 1632987,
+    "cover_reject": 1241251,
+    "valid": 391736,
+    "positive": 1433,
+    "shorten": 282,
+    "extra_len": -1260,
+    "fixed_positive": 0,
+    "fallback": 0
+  },
+  "rejoin_versus_old": {
+    "point_gain": 17647407,
+    "percent_total": -3.8319148753543697,
+    "mean_case_pct": -2.8126846563406644,
+    "median_case_pct": -2.450299034340686,
+    "worst_case_pct": 4.601620363107184,
+    "wtl": [
+      16,
+      0,
+      4
+    ],
+    "losses": [
+      {
+        "seed": "15265095481305614027",
+        "old": 20620193,
+        "new": 21569056,
+        "percent": 4.601620363107184
+      },
+      {
+        "seed": "7493283462749143827",
+        "old": 38299026,
+        "new": 38382931,
+        "percent": 0.21907867839772166
+      },
+      {
+        "seed": "15646261348132105844",
+        "old": 22679202,
+        "new": 22827495,
+        "percent": 0.6538722129641128
+      },
+      {
+        "seed": "11369974340728023369",
+        "old": 36333223,
+        "new": 36339525,
+        "percent": 0.01734500679997364
+      }
+    ]
+  },
+  "old_versus_frozen": {
+    "point_gain": 134837598,
+    "percent_total": -22.647501793369273,
+    "mean_case_pct": -13.662972454748578,
+    "median_case_pct": -14.575447062776792,
+    "worst_case_pct": 5.302982052451299,
+    "wtl": [
+      15,
+      0,
+      5
+    ],
+    "losses": [
+      {
+        "seed": "16421457891191258514",
+        "old": 5028456,
+        "new": 5052451,
+        "percent": 0.4771842490020717
+      },
+      {
+        "seed": "15536604923137490543",
+        "old": 6197309,
+        "new": 6417515,
+        "percent": 3.553251903366439
+      },
+      {
+        "seed": "18403706183499448419",
+        "old": 9768929,
+        "new": 10017285,
+        "percent": 2.542305302863812
+      },
+      {
+        "seed": "13883729186577979076",
+        "old": 9436219,
+        "new": 9936620,
+        "percent": 5.302982052451299
+      },
+      {
+        "seed": "11526732884695513462",
+        "old": 1897441,
+        "new": 1947448,
+        "percent": 2.6354969667041095
+      }
+    ]
+  },
+  "rejoin_versus_frozen": {
+    "point_gain": 152485005,
+    "percent_total": -25.611583678607374,
+    "mean_case_pct": -16.030071902617756,
+    "median_case_pct": -16.617362925566745,
+    "worst_case_pct": 2.7515975078860944,
+    "wtl": [
+      18,
+      0,
+      2
+    ],
+    "losses": [
+      {
+        "seed": "15536604923137490543",
+        "old": 6197309,
+        "new": 6367834,
+        "percent": 2.7515975078860944
+      },
+      {
+        "seed": "13883729186577979076",
+        "old": 9436219,
+        "new": 9583179,
+        "percent": 1.5574034472917608
+      }
+    ]
+  },
+  "same_prefix_cases": 20
+}

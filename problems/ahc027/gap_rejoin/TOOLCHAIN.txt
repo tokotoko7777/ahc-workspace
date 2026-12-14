@@ -1,0 +1,5 @@
+C++23, g++ 14.2.0 (Debian 14.2.0-19). -std=c++23 only for ordinary binary.
+The experimental macros select arms/diagnostics, not optimizations. O3 is in each source.
+Official generator and visualizer: Rust rustc 1.100.0, cargo build --locked --release.
+Serial taskset -c 7 on AMD EPYC 9V74. Wall time includes the child program and I/O,
+not verification. Keep runtime allowance for different judges/loads.
