@@ -16,44 +16,17 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 
 ## 使い始める
 
-コンテストごとに `AHCXXX` フォルダへリポジトリ全体を取得して使えます。
-初回は `git clone` でフォルダごと作成します。以下はAHC004の例なので、参加する回の番号に置き換えてください。
-コマンドはBash（WindowsではGit Bashなど）で実行します。
+初めてなら [使い方の手順](USAGE.md#コンテスト開始時の準備) から始めてください。
 
-```sh
-git clone https://github.com/tokotoko7777/ahc-workspace.git AHC004
-cd AHC004
-mkdir -p problems/ahc004 inputs outputs build
-# 大会開始前に、使う版が公開済みであることを確認して記録する。
-git rev-parse HEAD > build/source-ref.txt
-# 例: 全評価の焼きなまし。使いたい手法の雛形に置き換えられる。
-cp template/sa/full-score.cpp problems/ahc004/main.cpp
-# コピー先のTODO（型・入力・初期解・評価・近傍・出力）を実装する。
-# 公式のテスト入力を inputs/0000.txt に用意してから実行する。
-g++ -O2 -std=c++17 -I . problems/ahc004/main.cpp -o build/solver
-./build/solver < inputs/0000.txt > outputs/0000.txt
-```
+| やりたいこと | 使うもの |
+|---|---|
+| 解法を書く・手元で試す | `problems/ahcXXX/main.cpp` を編集し、`g++ -I .` でコンパイル。Pythonは不要です。 |
+| 提出用ファイルを作る | `python3 scripts/bundle.py` で自作ヘッダを展開し、`build/submit.cpp` を生成。その1ファイルを提出します。 |
+| とりあえず動かす | [入力不要のサンプル](USAGE.md#編集せずに試す) なら、雛形のTODOを埋めずに一連の手順を試せます。 |
 
-以降のコマンドも `AHC004/`（リポジトリのルート）で実行します。
-取得済みのフォルダを更新する時は、編集を始める前にその中で `git pull --ff-only` を使います。
-作業フォルダの配置と取得済みの場合の手順は [コンテスト開始時の準備](USAGE.md#コンテスト開始時の準備) を参照してください。
-
-AHCの提出は1ファイルにまとめます。必要なヘッダを手で貼っても、次のコマンドで展開しても構いません。
-
-```sh
-# Python 3.9以上。追加パッケージは不要。
-python3 scripts/bundle.py problems/ahc004/main.cpp \
-  --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
-# ローカルincludeパスなしでコンパイルし、テスタで確認してからsubmit.cppを提出。
-g++ -O2 -std=c++17 build/submit.cpp -o build/submit_solver
-./build/submit_solver < inputs/0000.txt > outputs/submit_0000.txt
-```
-
-提出するファイルは `build/submit.cpp` です。
-`--source-ref` には開始前に記録した版を渡し、提出時の `HEAD` で記録を上書きしません。
-公開版の確認と出典の仕組みは [出典付き結合](docs/SOURCE_PROVENANCE.md)、
-Windowsの既存クローンで改行差分が出る場合は [改行の確認](USAGE.md#windowsの改行) を参照してください。
-[使い方](USAGE.md) に、初回の準備、実装箇所、評価値の契約、手動結合とコマンド展開の詳細をまとめています。
+`bundle.py` は `#include "library/xxx.hpp"` の位置に、そのヘッダと依存するローカルヘッダの中身を入れます。
+`#include <vector>` などは残ります。元の `main.cpp` や `library/` は変更しません。
+[提出時の手順と出典の付け方](USAGE.md#提出用の1ファイルを作る) も参照してください。
 
 ## 目的別の入口
 
@@ -86,19 +59,21 @@ Windowsの既存クローンで改行差分が出る場合は [改行の確認](
 
 ## 構成
 
-- `library/`: 再利用できるC++ヘッダ101個。
+- `library/`: 再利用できるC++ヘッダ。
 - `template/`: 手法ごとに分類した10本の雛形。選んだ1本を問題用の `main.cpp` にコピーします。
 - `examples/`: 実行できる使用例。
 - `scripts/bundle.py`: 提出用1ファイルへの任意の展開コマンド。
-- `problems/ahc001/` 〜 `problems/ahc074/`: 各回の作業フォルダ。AHC004以降は空です。
+- `problems/ahc001/` 〜 `problems/ahc074/`: 各回の作業フォルダ。既存の実装や検証記録がある回もあります。
 
 | 問題 | 状態 |
 |---|---|
 | [AHC001](problems/ahc001/) | 実装済み。公式シード30件で検証 |
 | [AHC002](problems/ahc002/) | 実装済み。追加20件で検証 |
 | [AHC003](problems/ahc003/) | 現状版を保存。合計50件で検証し、比較の目安は未達 |
+| [AHC004](problems/ahc004/) | 実装と公式配布100ケースの検証記録あり |
+| [AHC007](problems/ahc007/) | 実装と本番同一150ケースの検証記録あり |
 
-各問題の既存 `main.cpp` はC++17の単独ファイルとしてコンパイルできます。
+上のAHC001〜003の `main.cpp` はC++17の単独ファイルとしてコンパイルできます。他の回のビルド条件は各フォルダを参照してください。
 AHC003は対話問題なので、対応する公式ローカルテスタで実行します。
 入力・出力・実行ファイル・公式ツールは各作業フォルダに置けますが、Gitには含めません。
 

@@ -26,10 +26,7 @@ GitHubで `https://github.com/tokotoko7777/ahc-workspace/tree/<記録したコ�
 
 ## 雛形をコピーする
 
-```sh
-mkdir -p problems/ahc004
-cp template/sa/full-score.cpp problems/ahc004/main.cpp
-```
+[使い方の手順](../USAGE.md#問題ごとに書く部分) に従って、問題用の `main.cpp` がまだない場合だけ雛形をコピーします。
 
 雛形先頭には次のようなコピー元の記録があります。問題用に編集するときも残します。
 
@@ -46,7 +43,7 @@ cp template/sa/full-score.cpp problems/ahc004/main.cpp
 ```sh
 python3 scripts/bundle.py problems/ahc004/main.cpp \
   --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
-g++ -O2 -std=c++17 build/submit.cpp -o build/submit_solver
+g++ -O2 -std=c++23 build/submit.cpp -o build/submit_solver
 ```
 
 生成結果には次のURLがコメントとして付きます。

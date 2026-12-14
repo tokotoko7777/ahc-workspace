@@ -1,9 +1,12 @@
 # 使い方: 作業フォルダを作る → 雛形を編集する → 1ファイルで提出
 
-GitとC++17を使える環境を用意します。コマンド展開を使う場合だけPython 3.9以上も必要です。
-コマンドはBash（WindowsではGit Bashなど）を想定しています。
-Pythonのコマンド名が `python` の環境では、以下の `python3` を読み替えてください。
-ヘッダの個別APIは [リファレンス](docs/LIBRARY_REFERENCE.md)、探索手法の判断は [SEARCH_GUIDE.md](SEARCH_GUIDE.md) に分けています。
+GitとGNU C++23対応の `g++` を使います。**Python 3.9以上が必要なのは、自動で提出用ファイルを作るときだけ**です。
+コマンド例はBash用です。WindowsではWSL、または必要なツールにパスを通したGit Bashなどで実行してください。
+Git BashだけではC++コンパイラは付属しません。Pythonのコマンド名が `python` の環境では `python3` を読み替えます。
+
+普段編集するのは `problems/ahc004/main.cpp`。提出するのはそこから生成する `build/submit.cpp` です。
+雛形を編集する前に一度動かしたいなら、[入力不要のサンプル](#編集せずに試す) に進んでください。
+部品の選び方は [探索ガイド](SEARCH_GUIDE.md)、個々のAPIは [リファレンス](docs/LIBRARY_REFERENCE.md) です。
 
 ## コンテスト開始時の準備
 
@@ -107,10 +110,14 @@ git ls-files --eol -- library template
 ## 問題ごとに書く部分
 
 ```sh
-# 使いたい手法の雛形を選ぶ。ここでは全評価の焼きなまし。
-cp template/sa/full-score.cpp problems/ahc004/main.cpp
+# main.cpp がない場合だけコピーする。ここでは全評価の焼きなまし。
+if [ ! -e problems/ahc004/main.cpp ]; then
+  cp template/sa/full-score.cpp problems/ahc004/main.cpp
+fi
 ```
 
+すでに `main.cpp` がある場合は上書きされません。例に使ったAHC004はすでに実装済みなので、コピーはスキップされます。
+既存解を残して別の解を書きたい場合は新しい名前の `.cpp` を使い、ビルドと展開の入力パスもそのファイルに変更します。
 コピーしたファイルで、次を実装します。既に自分の解法がある場合は、必要なincludeと呼び出しだけ取り込めます。
 
 | 箇所 | 書く内容 |
@@ -137,83 +144,99 @@ cp template/sa/full-score.cpp problems/ahc004/main.cpp
 
 ## 手元で実行する
 
-TODOを実装し、公式のテスト入力を `inputs/0000.txt` に用意します。
-`AHC004/` で、ルートをインクルードパスに追加してコンパイルします。
+雛形のTODOを埋めたら、公式のテスト入力を例として `inputs/0000.txt` に置きます。
+リポジトリのルート `AHC004/` で次を実行します。Pythonによる展開は不要です。
 
 ```sh
-g++ -O2 -std=c++17 -Wall -Wextra -I . problems/ahc004/main.cpp -o build/solver
+g++ -O2 -std=c++23 -Wall -Wextra -I . problems/ahc004/main.cpp -o build/solver
 ./build/solver < inputs/0000.txt > outputs/0000.txt
 ```
 
-`#include "library/xxx.hpp"` はコピー先に依存せず、`-I .` で見つかります。
-元の `examples/search/*.cpp` は `../../library/` を使うものがあるので、別の深さへコピーした場合は
-`library/` 形式へ直します。対話問題は、その問題のローカルテスタで確認します。
-
-差分評価や巻き戻しを実装したら、[debugの完成例](examples/debug/README.md) のように全再計算と照合します。
-入力・初期化時間も制限時間に含め、重い近傍・1層の展開・修復処理の内側でも必要に応じて時計を確認します。
+`-I .` は、`#include "library/xxx.hpp"` を探すときにカレントディレクトリ（リポジトリのルート）も使う指定です。
+当日のコンテストで選ぶコンパイラ・規格に合わせてください。
+対話問題は入力リダイレクトではなく、その問題のローカルテスタで実行します。
+差分評価や巻き戻しを使う場合は [検算例](examples/debug/README.md) を参照してください。
 
 ## 提出用の1ファイルを作る
 
-AHCに提出するのは、ローカルヘッダに依存しない **1つのC++ファイル** です。
-手動で貼る方法とコマンドで展開する方法のどちらでも構いません。
+**おすすめは、提出前にPythonでまとめる方法です。** `main.cpp` から実際に参照しているローカルヘッダだけを再帰的に展開します。Pythonの追加パッケージは不要です。
 
-### 手動で貼る
+```text
+problems/ahc004/main.cpp + 参照しているローカルヘッダ
+    ↓ python3 scripts/bundle.py
+build/submit.cpp
+```
 
-1. 自分のソースを別の `build/submit.cpp` へコピーする。
-2. `#include "library/xxx.hpp"` を、そのヘッダの全文へ置き換える。ローカルヘッダ内のローカルincludeも展開する。
-3. 同じヘッダを二重に貼らない。標準の `#include <...>` は残す。
-4. ヘッダ内の出典コメントを残し、[LICENSE](LICENSE) の著作権・許諾表示をコメントとして先頭に含める。
-5. 以下の「展開後の確認」を行う。
+たとえば `#include "library/timer.hpp"` の位置に、そのヘッダの本文を入れます。
+そこからさらに別のローカルヘッダを読んでいれば、その参照も展開します。
+`#include <chrono>` などの山括弧は残すので、提出先で利用できるヘッダを使ってください。
+元のファイルには手を加えません。修正は `main.cpp` 側で行い、提出用ファイルを作り直します。
 
-このリポジトリのヘッダにはinclude guardがないものもあります。単純に同じ内容を二重に貼ると再定義になります。
-条件付きincludeがある場合は、提出時に必要なヘッダが有効な位置に残るように整理してください。
+### 通常の結合
 
-### コマンドで展開する（任意）
-
-[`scripts/bundle.py`](scripts/bundle.py) はPython標準ライブラリだけで動きます。追加インストールは不要です。
+すべてのコマンドは `AHC004/` で実行します。`-o` の後ろが生成先です。
 
 ```sh
 python3 scripts/bundle.py problems/ahc004/main.cpp -o build/submit.cpp
 ```
 
-別のヘッダ置き場を使う場合は `-I` を追加できます。探索順は「include元のディレクトリ → 指定した `-I` → このリポジトリのルート」です。
-
-```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp -I my_headers -o build/submit.cpp
-```
-
-- `#include "..."` を再帰展開し、`#include <...>` はそのまま残します。第三者ヘッダを山括弧で読み込む場合は、提出環境で提供されている必要があります。
-- ヘッダごとのguardを付けるので、複数箇所から読んでも定義は一度だけ有効になります。条件分岐内での読み込みにも対応するため、出力テキストに同じヘッダ本文が複数回現れる場合があります。
-- このリポジトリのMIT表示を先頭に追加します。元ソースとヘッダは変更しません。
-- 存在しないinclude・循環includeはエラーにします。マクロによるinclude、複数行のinclude、X-macroなど同じファイルを繰り返し評価する用途には対応しません。
-- `-o` を省略すると標準出力へ書きます。入力ファイル自身へのリダイレクトはせず、別ファイルを指定してください。`-o` では入力・依存ヘッダへの上書きを検出します。
-
 ### 公開した版のURLを残す
 
-大会開始前に公開したコミットを記録済みなら、Gitも使って次のように結合できます。
+事前公開コードの出典を残す場合は、**上のコマンドの代わりに**こちらを使います。
+`build/source-ref.txt` には [開始前に記録したコミットID](docs/SOURCE_PROVENANCE.md#開始前に版を決める) が必要です。
 
 ```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp \
-  --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
+python3 scripts/bundle.py problems/ahc004/main.cpp --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
 ```
 
-各ヘッダとコピー元の雛形へ、そのコミットのURLを付けます。
-ヘッダが指定版に存在しない・手元と内容が違う場合はエラーです。
-公開日時を自動で保証するものではありません。
-版の記録方法、`AHC_SOURCE` コメント、手動で出典を付ける方法は
-[出典付きで提出用ファイルを作る](docs/SOURCE_PROVENANCE.md) にまとめています。
+`--source-ref` は展開方法を変えるものではありません。展開した `library/` のヘッダが指定版と一致するか検査し、その版のURLをコメントで付けます。
+雛形の `AHC_SOURCE` コメントはコピー元のURLに使うので残してください。
+公開日時や規約への適合を確認する機能ではありません。参加回・部門の公式ルールに従ってください。
+`differs from source-ref` が出たら、記録を更新して通すのではなく、[改行](#windowsの改行) やヘッダの差分を確認します。
 
 ### 展開後の確認
 
+あえて `-I .` を付けずに、生成したC++ファイルだけをコンパイルします。
+
 ```sh
-# -I . を付けず、生成したファイルだけをコンパイルする。
-g++ -O2 -std=c++17 -Wall -Wextra build/submit.cpp -o build/submit_solver
+g++ -O2 -std=c++23 -Wall -Wextra build/submit.cpp -o build/submit_solver
 ./build/submit_solver < inputs/0000.txt > outputs/submit_0000.txt
 ```
 
-この `build/submit.cpp` を提出します。時間制限で終わる探索では反復数が変わるため、
-ローカル版と出力が一致するとは限りません。合法性と得点をテスタで確認します。
-生成後の修正は元の `main.cpp` に行い、再度展開します。
+公式テスタで合法性・得点を確認してから、**`build/submit.cpp`** を提出します。
+時間制限で打ち切る探索は、コンパイル条件や実行時間によって出力が一致しないことがあります。
+対話問題は生成した実行ファイルもローカルテスタ経由で確認してください。
+
+<details>
+<summary>手動で貼り付ける場合・展開コマンドの詳細</summary>
+
+手動の場合は、元ソースを `build/submit.cpp` にコピーし、ローカルincludeをヘッダ本文で置き換えます。
+依存するローカルヘッダも展開し、有効な条件分岐に配置して重複定義を避けます。
+山括弧includeと出典コメントを残し、[LICENSE](LICENSE) の著作権・許諾表示を先頭のコメントに入れます。
+出典の手動記載は [出典付き結合の手順](docs/SOURCE_PROVENANCE.md#手動で結合する場合) を参照してください。
+
+- 追加のヘッダ置き場は `-I my_headers` で指定できます。探索順は「includeを書いたファイルのフォルダ → 指定した `-I` → リポジトリのルート」です。
+- スクリプトは二重定義を防ぐガードとMIT表示を追加します。条件分岐への対応のため、出力テキストに同じ本文が複数回現れることはあります。
+- 見つからない・循環するincludeはエラーです。マクロ展開・複数行のincludeや、同じヘッダを繰り返し評価するX-macro用途には対応しません。
+- `-o` を省略すると標準出力へ書きます。入力ソースにリダイレクトすると上書きするので、上の例のように別ファイルを指定してください。
+
+</details>
+
+## 編集せずに試す
+
+入力のいらない [完成サンプル](examples/basic_usage.cpp) で、通常ビルドと提出用の展開を試せます。
+リポジトリのルートで実行します。`problems/` の既存ファイルは変更しません。
+
+```sh
+mkdir -p build
+g++ -O2 -std=c++23 -I . examples/basic_usage.cpp -o build/basic_usage
+./build/basic_usage
+python3 scripts/bundle.py examples/basic_usage.cpp -o build/basic_submit.cpp
+g++ -O2 -std=c++23 build/basic_submit.cpp -o build/basic_submit
+./build/basic_submit
+```
+
+テスト入力は不要です。両方とも焼きなまし、行動列の再計算、長方形などのサンプル結果を表示します。
 
 ## ライブラリを探す・追加する
 
