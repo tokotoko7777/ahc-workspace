@@ -1,0 +1,856 @@
+{
+  "base": {
+    "cases": 16,
+    "max_wall": 0.021734,
+    "median_wall": 0.00513,
+    "max_ops": 146,
+    "max_cost": 145.0,
+    "median_cost": 36.5,
+    "min_cost": 6.0,
+    "max_wrong": 0,
+    "score": 907000000,
+    "solved": 16,
+    "ops": 923,
+    "cost": 907.0,
+    "drills": 907,
+    "surveys": 0,
+    "guesses": 16,
+    "wrong": 0,
+    "fractional": 0.0,
+    "phases": 0,
+    "components": 0,
+    "complete": 0,
+    "nodes": 0,
+    "eliminated": 0,
+    "joint_proof": 0,
+    "pool": 0,
+    "pool_size": 0,
+    "pool_questions": 0,
+    "answer_actions": 0,
+    "binary_visits": 0,
+    "one_shot": 0,
+    "scan": 0,
+    "survey_k": 0,
+    "gain_micros": 0
+  },
+  "joint": {
+    "cases": 16,
+    "max_wall": 0.029925,
+    "median_wall": 0.005781,
+    "max_ops": 146,
+    "max_cost": 145.0,
+    "median_cost": 36.5,
+    "min_cost": 6.0,
+    "max_wrong": 0,
+    "score": 876000000,
+    "solved": 16,
+    "ops": 892,
+    "cost": 876.0,
+    "drills": 876,
+    "surveys": 0,
+    "guesses": 16,
+    "wrong": 0,
+    "fractional": 0.0,
+    "phases": 866,
+    "components": 1280,
+    "complete": 478,
+    "nodes": 4085,
+    "eliminated": 285,
+    "joint_proof": 2,
+    "pool": 8,
+    "pool_size": 55,
+    "pool_questions": 20,
+    "answer_actions": 16,
+    "binary_visits": 0,
+    "one_shot": 0,
+    "scan": 0,
+    "survey_k": 0,
+    "gain_micros": 0
+  },
+  "guess": {
+    "cases": 16,
+    "max_wall": 0.029871,
+    "median_wall": 0.005357000000000001,
+    "max_ops": 146,
+    "max_cost": 145.0,
+    "median_cost": 36.0,
+    "min_cost": 6.0,
+    "max_wrong": 1,
+    "score": 871000000,
+    "solved": 16,
+    "ops": 887,
+    "cost": 871.0,
+    "drills": 867,
+    "surveys": 0,
+    "guesses": 20,
+    "wrong": 4,
+    "fractional": 0.0,
+    "phases": 866,
+    "components": 1280,
+    "complete": 478,
+    "nodes": 4085,
+    "eliminated": 285,
+    "joint_proof": 2,
+    "pool": 8,
+    "pool_size": 55,
+    "pool_questions": 11,
+    "answer_actions": 20,
+    "binary_visits": 0,
+    "one_shot": 0,
+    "scan": 0,
+    "survey_k": 0,
+    "gain_micros": 0
+  },
+  "survey": {
+    "cases": 16,
+    "max_wall": 0.029187,
+    "median_wall": 0.0057295,
+    "max_ops": 146,
+    "max_cost": 145.0,
+    "median_cost": 36.0,
+    "min_cost": 5.088045090632562,
+    "max_wrong": 1,
+    "score": 869553129,
+    "solved": 16,
+    "ops": 889,
+    "cost": 869.5531284670144,
+    "drills": 867,
+    "surveys": 4,
+    "guesses": 18,
+    "wrong": 2,
+    "fractional": 0.5531284670144061,
+    "phases": 866,
+    "components": 1280,
+    "complete": 478,
+    "nodes": 4085,
+    "eliminated": 285,
+    "joint_proof": 2,
+    "pool": 8,
+    "pool_size": 55,
+    "pool_questions": 11,
+    "answer_actions": 18,
+    "binary_visits": 6,
+    "one_shot": 4,
+    "scan": 0,
+    "survey_k": 319,
+    "gain_micros": 1254647
+  },
+  "joint_vs_base": {
+    "cases": 16,
+    "best_delta": -10000000,
+    "worst_delta": 2000000,
+    "total_delta": -31000000,
+    "wtl": [
+      6,
+      9,
+      1
+    ],
+    "mean_paired_ratio": 0.9524786731418509,
+    "median_paired_ratio": 1.0,
+    "regression": [
+      {
+        "seed": "1033842129077301816",
+        "n": 10,
+        "m": 2,
+        "eps": 0.18,
+        "old": 6000000,
+        "new": 8000000,
+        "delta": 2000000,
+        "old_drills": 6,
+        "new_drills": 8,
+        "new_wrong": 0,
+        "new_survey": 0
+      }
+    ],
+    "noise": {
+      "high": {
+        "cases": 8,
+        "best_delta": -10000000,
+        "worst_delta": 2000000,
+        "total_delta": -23000000,
+        "wtl": [
+          4,
+          3,
+          1
+        ],
+        "mean_paired_ratio": 0.9573563361826917,
+        "median_paired_ratio": 0.9545454545454546,
+        "regression": [
+          {
+            "seed": "1033842129077301816",
+            "n": 10,
+            "m": 2,
+            "eps": 0.18,
+            "old": 6000000,
+            "new": 8000000,
+            "delta": 2000000,
+            "old_drills": 6,
+            "new_drills": 8,
+            "new_wrong": 0,
+            "new_survey": 0
+          }
+        ]
+      },
+      "low": {
+        "cases": 8,
+        "best_delta": -4000000,
+        "worst_delta": 0,
+        "total_delta": -8000000,
+        "wtl": [
+          2,
+          6,
+          0
+        ],
+        "mean_paired_ratio": 0.94760101010101,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      }
+    },
+    "shape_count": {
+      "2": {
+        "cases": 4,
+        "best_delta": -4000000,
+        "worst_delta": 2000000,
+        "total_delta": -2000000,
+        "wtl": [
+          1,
+          2,
+          1
+        ],
+        "mean_paired_ratio": 0.9924242424242424,
+        "median_paired_ratio": 1.0,
+        "regression": [
+          {
+            "seed": "1033842129077301816",
+            "n": 10,
+            "m": 2,
+            "eps": 0.18,
+            "old": 6000000,
+            "new": 8000000,
+            "delta": 2000000,
+            "old_drills": 6,
+            "new_drills": 8,
+            "new_wrong": 0,
+            "new_survey": 0
+          }
+        ]
+      },
+      "4": {
+        "cases": 4,
+        "best_delta": -10000000,
+        "worst_delta": 0,
+        "total_delta": -14000000,
+        "wtl": [
+          2,
+          2,
+          0
+        ],
+        "mean_paired_ratio": 0.886021505376344,
+        "median_paired_ratio": 0.9333333333333333,
+        "regression": []
+      },
+      "5+": {
+        "cases": 8,
+        "best_delta": -6000000,
+        "worst_delta": 0,
+        "total_delta": -15000000,
+        "wtl": [
+          3,
+          5,
+          0
+        ],
+        "mean_paired_ratio": 0.9657344723834086,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      }
+    }
+  },
+  "guess_vs_base": {
+    "cases": 16,
+    "best_delta": -11000000,
+    "worst_delta": 2000000,
+    "total_delta": -36000000,
+    "wtl": [
+      8,
+      7,
+      1
+    ],
+    "mean_paired_ratio": 0.9432909334690717,
+    "median_paired_ratio": 0.9956896551724138,
+    "regression": [
+      {
+        "seed": "1033842129077301816",
+        "n": 10,
+        "m": 2,
+        "eps": 0.18,
+        "old": 6000000,
+        "new": 8000000,
+        "delta": 2000000,
+        "old_drills": 6,
+        "new_drills": 7,
+        "new_wrong": 1,
+        "new_survey": 0
+      }
+    ],
+    "noise": {
+      "high": {
+        "cases": 8,
+        "best_delta": -11000000,
+        "worst_delta": 2000000,
+        "total_delta": -26000000,
+        "wtl": [
+          4,
+          3,
+          1
+        ],
+        "mean_paired_ratio": 0.9483917763773632,
+        "median_paired_ratio": 0.9454545454545454,
+        "regression": [
+          {
+            "seed": "1033842129077301816",
+            "n": 10,
+            "m": 2,
+            "eps": 0.18,
+            "old": 6000000,
+            "new": 8000000,
+            "delta": 2000000,
+            "old_drills": 6,
+            "new_drills": 7,
+            "new_wrong": 1,
+            "new_survey": 0
+          }
+        ]
+      },
+      "low": {
+        "cases": 8,
+        "best_delta": -4000000,
+        "worst_delta": 0,
+        "total_delta": -10000000,
+        "wtl": [
+          4,
+          4,
+          0
+        ],
+        "mean_paired_ratio": 0.9381900905607802,
+        "median_paired_ratio": 0.9956896551724138,
+        "regression": []
+      }
+    },
+    "shape_count": {
+      "2": {
+        "cases": 4,
+        "best_delta": -4000000,
+        "worst_delta": 2000000,
+        "total_delta": -3000000,
+        "wtl": [
+          2,
+          1,
+          1
+        ],
+        "mean_paired_ratio": 0.9757575757575757,
+        "median_paired_ratio": 0.9666666666666667,
+        "regression": [
+          {
+            "seed": "1033842129077301816",
+            "n": 10,
+            "m": 2,
+            "eps": 0.18,
+            "old": 6000000,
+            "new": 8000000,
+            "delta": 2000000,
+            "old_drills": 6,
+            "new_drills": 7,
+            "new_wrong": 1,
+            "new_survey": 0
+          }
+        ]
+      },
+      "4": {
+        "cases": 4,
+        "best_delta": -11000000,
+        "worst_delta": 0,
+        "total_delta": -15000000,
+        "wtl": [
+          2,
+          2,
+          0
+        ],
+        "mean_paired_ratio": 0.8779569892473118,
+        "median_paired_ratio": 0.9333333333333333,
+        "regression": []
+      },
+      "5+": {
+        "cases": 8,
+        "best_delta": -7000000,
+        "worst_delta": 0,
+        "total_delta": -18000000,
+        "wtl": [
+          4,
+          4,
+          0
+        ],
+        "mean_paired_ratio": 0.9597245844356996,
+        "median_paired_ratio": 0.9956896551724138,
+        "regression": []
+      }
+    }
+  },
+  "survey_vs_base": {
+    "cases": 16,
+    "best_delta": -10770584,
+    "worst_delta": 1145865,
+    "total_delta": -37446871,
+    "wtl": [
+      9,
+      6,
+      1
+    ],
+    "mean_paired_ratio": 0.9257308740604696,
+    "median_paired_ratio": 0.967911877394636,
+    "regression": [
+      {
+        "seed": "1033842129077301816",
+        "n": 10,
+        "m": 2,
+        "eps": 0.18,
+        "old": 6000000,
+        "new": 7145865,
+        "delta": 1145865,
+        "old_drills": 6,
+        "new_drills": 7,
+        "new_wrong": 0,
+        "new_survey": 1
+      }
+    ],
+    "noise": {
+      "high": {
+        "cases": 8,
+        "best_delta": -10770584,
+        "worst_delta": 1145865,
+        "total_delta": -26624719,
+        "wtl": [
+          4,
+          3,
+          1
+        ],
+        "mean_paired_ratio": 0.9315223617268256,
+        "median_paired_ratio": 0.9454545454545454,
+        "regression": [
+          {
+            "seed": "1033842129077301816",
+            "n": 10,
+            "m": 2,
+            "eps": 0.18,
+            "old": 6000000,
+            "new": 7145865,
+            "delta": 1145865,
+            "old_drills": 6,
+            "new_drills": 7,
+            "new_wrong": 0,
+            "new_survey": 1
+          }
+        ]
+      },
+      "low": {
+        "cases": 8,
+        "best_delta": -4000000,
+        "worst_delta": 0,
+        "total_delta": -10822152,
+        "wtl": [
+          5,
+          3,
+          0
+        ],
+        "mean_paired_ratio": 0.9199393863941135,
+        "median_paired_ratio": 0.967911877394636,
+        "regression": []
+      }
+    },
+    "shape_count": {
+      "2": {
+        "cases": 4,
+        "best_delta": -4000000,
+        "worst_delta": 1145865,
+        "total_delta": -4676287,
+        "wtl": [
+          3,
+          0,
+          1
+        ],
+        "mean_paired_ratio": 0.9036672090909091,
+        "median_paired_ratio": 0.89366385,
+        "regression": [
+          {
+            "seed": "1033842129077301816",
+            "n": 10,
+            "m": 2,
+            "eps": 0.18,
+            "old": 6000000,
+            "new": 7145865,
+            "delta": 1145865,
+            "old_drills": 6,
+            "new_drills": 7,
+            "new_wrong": 0,
+            "new_survey": 1
+          }
+        ]
+      },
+      "4": {
+        "cases": 4,
+        "best_delta": -10770584,
+        "worst_delta": 0,
+        "total_delta": -14770584,
+        "wtl": [
+          2,
+          2,
+          0
+        ],
+        "mean_paired_ratio": 0.8798071182795699,
+        "median_paired_ratio": 0.9333333333333333,
+        "regression": []
+      },
+      "5+": {
+        "cases": 8,
+        "best_delta": -7000000,
+        "worst_delta": 0,
+        "total_delta": -18000000,
+        "wtl": [
+          4,
+          4,
+          0
+        ],
+        "mean_paired_ratio": 0.9597245844356996,
+        "median_paired_ratio": 0.9956896551724138,
+        "regression": []
+      }
+    },
+    "on_surveys_only": {
+      "cases": 4,
+      "best_delta": -10770584,
+      "worst_delta": 1145865,
+      "total_delta": -11446871,
+      "wtl": [
+        3,
+        0,
+        1
+      ],
+      "mean_paired_ratio": 0.9077167516129032,
+      "median_paired_ratio": 0.89366385,
+      "regression": [
+        {
+          "seed": "1033842129077301816",
+          "n": 10,
+          "m": 2,
+          "eps": 0.18,
+          "old": 6000000,
+          "new": 7145865,
+          "delta": 1145865,
+          "old_drills": 6,
+          "new_drills": 7,
+          "new_wrong": 0,
+          "new_survey": 1
+        }
+      ]
+    }
+  },
+  "guess_vs_joint": {
+    "cases": 16,
+    "best_delta": -1000000,
+    "worst_delta": 0,
+    "total_delta": -5000000,
+    "wtl": [
+      5,
+      11,
+      0
+    ],
+    "mean_paired_ratio": 0.9895439595097921,
+    "median_paired_ratio": 1.0,
+    "regression": [],
+    "noise": {
+      "high": {
+        "cases": 8,
+        "best_delta": -1000000,
+        "worst_delta": 0,
+        "total_delta": -3000000,
+        "wtl": [
+          3,
+          5,
+          0
+        ],
+        "mean_paired_ratio": 0.9884988385598141,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      },
+      "low": {
+        "cases": 8,
+        "best_delta": -1000000,
+        "worst_delta": 0,
+        "total_delta": -2000000,
+        "wtl": [
+          2,
+          6,
+          0
+        ],
+        "mean_paired_ratio": 0.9905890804597701,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      }
+    },
+    "shape_count": {
+      "2": {
+        "cases": 4,
+        "best_delta": -1000000,
+        "worst_delta": 0,
+        "total_delta": -1000000,
+        "wtl": [
+          1,
+          3,
+          0
+        ],
+        "mean_paired_ratio": 0.9833333333333334,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      },
+      "4": {
+        "cases": 4,
+        "best_delta": -1000000,
+        "worst_delta": 0,
+        "total_delta": -1000000,
+        "wtl": [
+          1,
+          3,
+          0
+        ],
+        "mean_paired_ratio": 0.9880952380952381,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      },
+      "5+": {
+        "cases": 8,
+        "best_delta": -1000000,
+        "worst_delta": 0,
+        "total_delta": -3000000,
+        "wtl": [
+          3,
+          5,
+          0
+        ],
+        "mean_paired_ratio": 0.9933736333052986,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      }
+    }
+  },
+  "survey_vs_guess": {
+    "cases": 16,
+    "best_delta": -911955,
+    "worst_delta": 229416,
+    "total_delta": -1446871,
+    "wtl": [
+      2,
+      12,
+      2
+    ],
+    "mean_paired_ratio": 0.9849453703125,
+    "median_paired_ratio": 1.0,
+    "regression": [
+      {
+        "seed": "12842896134421871972",
+        "n": 11,
+        "m": 4,
+        "eps": 0.14,
+        "old": 20000000,
+        "new": 20229416,
+        "delta": 229416,
+        "old_drills": 20,
+        "new_drills": 20,
+        "new_wrong": 0,
+        "new_survey": 1
+      },
+      {
+        "seed": "17922908535524002181",
+        "n": 14,
+        "m": 2,
+        "eps": 0.02,
+        "old": 14000000,
+        "new": 14089803,
+        "delta": 89803,
+        "old_drills": 14,
+        "new_drills": 14,
+        "new_wrong": 0,
+        "new_survey": 1
+      }
+    ],
+    "noise": {
+      "high": {
+        "cases": 8,
+        "best_delta": -854135,
+        "worst_delta": 229416,
+        "total_delta": -624719,
+        "wtl": [
+          1,
+          6,
+          1
+        ],
+        "mean_paired_ratio": 0.988087990625,
+        "median_paired_ratio": 1.0,
+        "regression": [
+          {
+            "seed": "12842896134421871972",
+            "n": 11,
+            "m": 4,
+            "eps": 0.14,
+            "old": 20000000,
+            "new": 20229416,
+            "delta": 229416,
+            "old_drills": 20,
+            "new_drills": 20,
+            "new_wrong": 0,
+            "new_survey": 1
+          }
+        ]
+      },
+      "low": {
+        "cases": 8,
+        "best_delta": -911955,
+        "worst_delta": 89803,
+        "total_delta": -822152,
+        "wtl": [
+          1,
+          6,
+          1
+        ],
+        "mean_paired_ratio": 0.98180275,
+        "median_paired_ratio": 1.0,
+        "regression": [
+          {
+            "seed": "17922908535524002181",
+            "n": 14,
+            "m": 2,
+            "eps": 0.02,
+            "old": 14000000,
+            "new": 14089803,
+            "delta": 89803,
+            "old_drills": 14,
+            "new_drills": 14,
+            "new_wrong": 0,
+            "new_survey": 1
+          }
+        ]
+      }
+    },
+    "shape_count": {
+      "2": {
+        "cases": 4,
+        "best_delta": -911955,
+        "worst_delta": 89803,
+        "total_delta": -1676287,
+        "wtl": [
+          2,
+          1,
+          1
+        ],
+        "mean_paired_ratio": 0.93691378125,
+        "median_paired_ratio": 0.9466165625,
+        "regression": [
+          {
+            "seed": "17922908535524002181",
+            "n": 14,
+            "m": 2,
+            "eps": 0.02,
+            "old": 14000000,
+            "new": 14089803,
+            "delta": 89803,
+            "old_drills": 14,
+            "new_drills": 14,
+            "new_wrong": 0,
+            "new_survey": 1
+          }
+        ]
+      },
+      "4": {
+        "cases": 4,
+        "best_delta": 0,
+        "worst_delta": 229416,
+        "total_delta": 229416,
+        "wtl": [
+          0,
+          3,
+          1
+        ],
+        "mean_paired_ratio": 1.0028677,
+        "median_paired_ratio": 1.0,
+        "regression": [
+          {
+            "seed": "12842896134421871972",
+            "n": 11,
+            "m": 4,
+            "eps": 0.14,
+            "old": 20000000,
+            "new": 20229416,
+            "delta": 229416,
+            "old_drills": 20,
+            "new_drills": 20,
+            "new_wrong": 0,
+            "new_survey": 1
+          }
+        ]
+      },
+      "5+": {
+        "cases": 8,
+        "best_delta": 0,
+        "worst_delta": 0,
+        "total_delta": 0,
+        "wtl": [
+          0,
+          8,
+          0
+        ],
+        "mean_paired_ratio": 1.0,
+        "median_paired_ratio": 1.0,
+        "regression": []
+      }
+    },
+    "on_surveys_only": {
+      "cases": 4,
+      "best_delta": -911955,
+      "worst_delta": 229416,
+      "total_delta": -1446871,
+      "wtl": [
+        2,
+        0,
+        2
+      ],
+      "mean_paired_ratio": 0.9397814812499999,
+      "median_paired_ratio": 0.9498238125,
+      "regression": [
+        {
+          "seed": "12842896134421871972",
+          "n": 11,
+          "m": 4,
+          "eps": 0.14,
+          "old": 20000000,
+          "new": 20229416,
+          "delta": 229416,
+          "old_drills": 20,
+          "new_drills": 20,
+          "new_wrong": 0,
+          "new_survey": 1
+        },
+        {
+          "seed": "17922908535524002181",
+          "n": 14,
+          "m": 2,
+          "eps": 0.02,
+          "old": 14000000,
+          "new": 14089803,
+          "delta": 89803,
+          "old_drills": 14,
+          "new_drills": 14,
+          "new_wrong": 0,
+          "new_survey": 1
+        }
+      ]
+    }
+  }
+}

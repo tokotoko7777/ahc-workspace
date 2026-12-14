@@ -1,0 +1,5 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0; ordinary build -std=c++23.
+In-source #pragma GCC optimize("O3"); no fast-math, architecture flags, or external include paths.
+Rust rustc 1.100.0, cargo build --locked --release --bin gen --bin tester.
+Serial taskset CPU7, AMD EPYC 9V74, 2.30s solver guard. Official wall time includes tester,
+not separate Python replay. Independent live time is reported separately.
