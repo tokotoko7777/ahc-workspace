@@ -95,3 +95,5 @@ g++ -std=c++23 "$e/stride_test.cpp" -o "$d/stride-test"
 "$d/stride-test"
 node "$e/benchmark_recovered.mjs" official.mjs official.wasm tools/in stride-control stride count stride > stride.csv
 ```
+
+次の別実験では、構成を変えず、[同じ重みのクラスを丸ごと圧縮](../class_compression/README.md)した。ラベル付きの部分集合まで保存したが、旧1.8秒版の公式48ケースでは改善0件。
