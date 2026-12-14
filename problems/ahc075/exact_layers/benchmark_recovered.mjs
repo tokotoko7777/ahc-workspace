@@ -25,8 +25,11 @@ const full=1n<<60n, b=new Set([1n,2n,3n,60n,61n,62n,full-1n,full-2n,full-3n]);
 for(const x of [1n<<19n,1n<<20n,1n<<29n,1n<<30n,1n<<39n,1n<<40n,1n<<59n])
  for (const off of [-2n,-1n,0n,1n,2n])
   for (const center of [x,full-x]) if(center+off>0n&&center+off<full) b.add(center+off);
-if(mode==="fallback"||mode==="layouts")for(const x of [...b].sort((a,b)=>a<b?-1:1))rows.push(["boundary",String(x),"60 "+x+"\n"]);
-if(mode==="layouts")for(let i=0;i<30;++i)rows.push(["new-frozen",String(75814000+i),gen(String(75814000+i),genOpt)]);
+if(mode==="fallback"||mode==="layouts"||mode==="stride")for(const x of [...b].sort((a,b)=>a<b?-1:1))rows.push(["boundary",String(x),"60 "+x+"\n"]);
+if(mode==="layouts"||mode==="stride")for(let i=0;i<30;++i){
+  const seed=String((mode==="layouts"?75814000:75815000)+i);
+  rows.push(["new-frozen",seed,gen(seed,genOpt)]);
+}
 if(mode==="spot")rows=rows.filter(([s,id],i)=>i%21===0);
 function check(bin,input){
   const start=performance.now();

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
+#include <bitset>
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
@@ -93,8 +94,23 @@ Layer compose(const Layer& hi, const Layer& lo) {
         result.cards.insert(result.cards.end(),hi.cards.size()+1,std::max(1,lo.cut+1));
         return result;
     }
-    const int stride=lo.sum()+1;
-    result.cut=(hi.cut+1)*stride-1;
+    const int total=lo.sum();
+    int stride=total+1, last=hi.cut;
+#ifdef AHC075_TIGHT_STRIDE
+    // For adjacent attainable high sums a<=h<b, no partial lower block is
+    // admitted when (b-a)*stride>sum(lo). Also isolate the switch-on branch
+    // by making every upper weight strictly greater than lo.cut.
+    std::bitset<76> supported{1};
+    for(int v:hi.cards) supported|=supported<<v;
+    while(!supported[last]) --last;
+    int first=hi.cut+1;
+    const int total_hi=hi.sum();
+    while(first<=total_hi&&!supported[first])++first;
+    const int min_hi=*std::min_element(hi.cards.begin(),hi.cards.end());
+    stride=std::max(1,lo.cut/min_hi+1);
+    if(first<=total_hi) stride=std::max(stride,total/(first-last)+1);
+#endif
+    result.cut=last*stride+total;
     for(int x:hi.cards) result.cards.push_back(x*stride);
     result.cards.push_back(result.cut-lo.cut);
     return result;
@@ -141,10 +157,14 @@ public:
         auto best=build(wanted,{19,19,20},0);
         if(!legal(best))std::abort();
 #ifndef AHC075_ONE_LAYOUT
+#ifndef AHC075_ALL_CANDIDATES
         const auto deadline=start+std::chrono::milliseconds(250);
+#endif
         for(const auto sizes:{std::array{19,19,20},std::array{19,20,19},std::array{20,19,19}})
             for(int mask=0;mask<8;++mask) {
+#ifndef AHC075_ALL_CANDIDATES
                 if(Clock::now()>=deadline) return best;
+#endif
                 auto p=build(wanted,sizes,mask);
                 if(legal(p)&&p.cut<best.cut) best=std::move(p);
             }
@@ -161,4 +181,5 @@ int main() {
     auto answer=Search{}.solve(s,start);
     std::cout<<answer.cut<<'\n';
     for(int i=0;i<n;++i) std::cout<<answer.cards[i]<<(i+1==n?'\n':' ');
+    return 0;
 }
