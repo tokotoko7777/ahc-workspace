@@ -1,0 +1,207 @@
+{
+  "frozen": {
+    "cases": 20,
+    "max_time": 0.601688,
+    "median_time": 0.5406070000000001,
+    "max_keys": 894,
+    "score": 143188,
+    "cost": 56812,
+    "keys": 17506,
+    "fixed": 0,
+    "fixed_acc": 0,
+    "near": 0,
+    "near_acc": 0,
+    "near_gain": 0,
+    "window": 0,
+    "window_acc": 0,
+    "window_gain": 0,
+    "window_cached": 0,
+    "window_timed": 0,
+    "rotate": 0,
+    "rotate_acc": 0,
+    "rotate_gain": 0,
+    "rotation_total_span": 0,
+    "rotation_accepted_span": 0,
+    "rotation_over6": 0,
+    "plateau": 0
+  },
+  "window": {
+    "cases": 20,
+    "max_time": 1.73302,
+    "median_time": 1.7244695,
+    "max_keys": 893,
+    "score": 143324,
+    "cost": 56676,
+    "keys": 17477,
+    "fixed": 360000,
+    "fixed_acc": 211,
+    "near": 20054040,
+    "near_acc": 8,
+    "near_gain": 11,
+    "window": 8221,
+    "window_acc": 68,
+    "window_gain": 125,
+    "window_cached": 20045794,
+    "window_timed": 0,
+    "rotate": 0,
+    "rotate_acc": 0,
+    "rotate_gain": 0,
+    "rotation_total_span": 0,
+    "rotation_accepted_span": 0,
+    "rotation_over6": 0,
+    "plateau": 40010252
+  },
+  "cheap": {
+    "cases": 20,
+    "max_time": 1.73084,
+    "median_time": 1.724913,
+    "max_keys": 893,
+    "score": 143321,
+    "cost": 56679,
+    "keys": 17476,
+    "fixed": 360000,
+    "fixed_acc": 211,
+    "near": 20590326,
+    "near_acc": 7,
+    "near_gain": 10,
+    "window": 9057,
+    "window_acc": 65,
+    "window_gain": 123,
+    "window_cached": 6854378,
+    "window_timed": 0,
+    "rotate": 0,
+    "rotate_acc": 0,
+    "rotate_gain": 0,
+    "rotation_total_span": 0,
+    "rotation_accepted_span": 0,
+    "rotation_over6": 0,
+    "plateau": 27365292
+  },
+  "rotation": {
+    "cases": 20,
+    "max_time": 1.730388,
+    "median_time": 1.72538,
+    "max_keys": 876,
+    "score": 144666,
+    "cost": 55334,
+    "keys": 17072,
+    "fixed": 360000,
+    "fixed_acc": 211,
+    "near": 9895397,
+    "near_acc": 69,
+    "near_gain": 135,
+    "window": 123848,
+    "window_acc": 240,
+    "window_gain": 423,
+    "window_cached": 4823844,
+    "window_timed": 1,
+    "rotate": 4947691,
+    "rotate_acc": 566,
+    "rotate_gain": 920,
+    "rotation_total_span": 86264647,
+    "rotation_accepted_span": 13880,
+    "rotation_over6": 565,
+    "plateau": 5426865
+  },
+  "window_vs_frozen": {
+    "score_gain": 136,
+    "median_gain": 4.5,
+    "mean_gain": 6.8,
+    "cost_percent": -0.23938604520171713,
+    "min_gain": 0,
+    "max_gain": 23,
+    "wtl": [
+      16,
+      4,
+      0
+    ],
+    "losses": []
+  },
+  "cheap_vs_frozen": {
+    "score_gain": 133,
+    "median_gain": 4.5,
+    "mean_gain": 6.65,
+    "cost_percent": -0.23410547067520548,
+    "min_gain": 0,
+    "max_gain": 20,
+    "wtl": [
+      16,
+      4,
+      0
+    ],
+    "losses": []
+  },
+  "rotation_vs_frozen": {
+    "score_gain": 1478,
+    "median_gain": 71.0,
+    "mean_gain": 73.9,
+    "cost_percent": -2.601563050059852,
+    "min_gain": 34,
+    "max_gain": 132,
+    "wtl": [
+      20,
+      0,
+      0
+    ],
+    "losses": []
+  },
+  "cheap_vs_window": {
+    "score_gain": -3,
+    "median_gain": 0.0,
+    "mean_gain": -0.15,
+    "cost_percent": 0.005293245818327463,
+    "min_gain": -5,
+    "max_gain": 2,
+    "wtl": [
+      3,
+      15,
+      2
+    ],
+    "losses": [
+      {
+        "seed": "1873437942601016351",
+        "control": 7169,
+        "candidate": 7164,
+        "gain": -5,
+        "control_keys": 864,
+        "candidate_keys": 863
+      },
+      {
+        "seed": "10520002678013359417",
+        "control": 7134,
+        "candidate": 7132,
+        "gain": -2,
+        "control_keys": 893,
+        "candidate_keys": 893
+      }
+    ]
+  },
+  "rotation_vs_window": {
+    "score_gain": 1342,
+    "median_gain": 63.5,
+    "mean_gain": 67.1,
+    "cost_percent": -2.3678452960688823,
+    "min_gain": 33,
+    "max_gain": 109,
+    "wtl": [
+      20,
+      0,
+      0
+    ],
+    "losses": []
+  },
+  "rotation_vs_cheap": {
+    "score_gain": 1345,
+    "median_gain": 63.0,
+    "mean_gain": 67.25,
+    "cost_percent": -2.3730129324794014,
+    "min_gain": 33,
+    "max_gain": 114,
+    "wtl": [
+      20,
+      0,
+      0
+    ],
+    "losses": []
+  }
+}
