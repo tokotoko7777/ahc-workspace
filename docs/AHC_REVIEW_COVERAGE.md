@@ -73,11 +73,11 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC065](https://atcoder.jp/contests/ahc065/tasks/ahc065_a) | 105 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f531373eb2eaaee30443e6c6df6296f5a83da40a) |
 | [AHC066](https://atcoder.jp/contests/ahc066/tasks/ahc066_a) | 44 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/588082c3b7a07866a338ac201e65b2ac1887bab6) |
 | [AHC067](https://atcoder.jp/contests/ahc067/tasks/ahc067_a) | 93 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/822e6835f0772872f57224924e02be8bace7e852) |
-| [AHC068](https://atcoder.jp/contests/ahc068/tasks/ahc068_a) | 241 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/02a539aa8e143b7e5f56313c4c1f7235bab8c9be) |
+| [AHC068](https://atcoder.jp/contests/ahc068/tasks/ahc068_a) | 241 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/02a539aa8e143b7e5f56313c4c1f7235bab8c9be) · [置換による削除の追試](ahc068-permutation-cancellation/README.md) |
 | [AHC069](https://atcoder.jp/contests/ahc069/tasks/ahc069_a) | 88 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/6bd633eade8df2dd1c67602130cc1aa76d52141a) |
 | [AHC070](https://atcoder.jp/contests/ahc070/tasks/ahc070_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/2f7c8b2c237219e2af6660023b37a296c0ed8fcd) |
 | [AHC071](https://atcoder.jp/contests/ahc071/tasks/ahc071_a) | 135 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/58746cd7d8ae2eefb5147984a11c211581cd72cd) |
-| [AHC072](https://atcoder.jp/contests/ahc072/tasks/ahc072_a) | 96 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/1962da2e33e2d5f72feef3e1b881fc7879690073) |
+| [AHC072](https://atcoder.jp/contests/ahc072/tasks/ahc072_a) | 96 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/1962da2e33e2d5f72feef3e1b881fc7879690073) · [混乗の比較](AHC_PLAYBOOK.md#ahc072-mixed) |
 | [AHC073](https://atcoder.jp/contests/ahc073/tasks/ahc073_a) | 133 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/3468c6eddc918ad794084cb891015db9e20524f7) |
 | [AHC074](https://atcoder.jp/contests/ahc074/tasks/ahc074_a) | 39 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/96edf8020f4615c7d24c1bff857f1369614f6260) |
 | [AHC075](https://atcoder.jp/contests/ahc075/tasks/ahc075_a) | 262 | 近似を2方式で検証、公式Wasmと独立DP一致。通常入力の完全一致・本番比較は未達／未判定 | [実装・採点・次の仮説](../problems/ahc075/README.md) |
