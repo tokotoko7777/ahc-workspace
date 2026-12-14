@@ -8,7 +8,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 |---|---:|---|---|
 | [AHC001](https://atcoder.jp/contests/ahc001/tasks/ahc001_a) | 1382 | 本番 1,000 件完走・未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc001-coordinate-slide-20261120) |
 | [AHC002](https://atcoder.jp/contests/ahc002/tasks/ahc002_a) | 691 | 既存版から着手・未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc002-corridor-repair-20261120) |
-| [AHC003](https://atcoder.jp/contests/ahc003/tasks/ahc003_a) | 860 | 本番 3,000 件完走・未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc003-probe-design-20261120) |
+| [AHC003](https://atcoder.jp/contests/ahc003/tasks/ahc003_a) | 860 | 本番 3,000 件完走・未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc003-probe-design-20261120) · [二択の分散](AHC_PLAYBOOK.md#ahc003-decision) |
 | [AHC004](https://atcoder.jp/contests/ahc004/tasks/ahc004_a) | 記載なし | 旧目標達成・90億点は未達、PR #3でmainに統合 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/blob/7f811080ac468f1ddf53e80cdf327b0e6dc7d98a/problems/ahc004/experiments/local100/README.md) |
 | [AHC005](https://atcoder.jp/contests/ahc005/tasks/ahc005_a) | 記載なし | 配布100件で目標達成。13:00切替に備え最良版凍結 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/6d9d59bf76cb921bba15c12e19ec6f6188bdb401/problems/ahc005/experiments/official100) |
 | [AHC006](https://atcoder.jp/contests/ahc006/tasks/ahc006_a) | 312 | 公式配布100件で目標達成、未使用100件で検証 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/cbebfc73c5260374eb0af7c76fe6f10e0754c32a/problems/ahc006/experiments/official100) |
@@ -28,7 +28,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC020](https://atcoder.jp/contests/ahc020/tasks/ahc020_a) | 550 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/411425e2f761d00f879c4965b8eee3b9e959e56a) |
 | [AHC021](https://atcoder.jp/contests/ahc021/tasks/ahc021_a) | 281 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ce5987e9b2769010a4568b3442108f2e02e29909) |
 | [AHC022](https://atcoder.jp/contests/ahc022/tasks/ahc022_a) | 36 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/8e7f5ef9c7866da0db52954c549e62fa5fc5c791) |
-| [AHC023](https://atcoder.jp/contests/ahc023/tasks/asprocon10_a) | 82 | 凍結初版：本番未達／改良版：未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ac291d5344ff4f4eca283e694da5ba3737b14218) |
+| [AHC023](https://atcoder.jp/contests/ahc023/tasks/asprocon10_a) | 82 | 凍結初版：本番未達／改良版：未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ac291d5344ff4f4eca283e694da5ba3737b14218) · [植付と収穫の境界](AHC_PLAYBOOK.md#ahc023-access) |
 | [AHC024](https://atcoder.jp/contests/ahc024/tasks/ahc024_a) | 187 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/a0aa3ad5ff0cf55d5f3f6ea9c8714d8ca19bcfe9) |
 | [AHC025](https://atcoder.jp/contests/ahc025/tasks/ahc025_a) | 879 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/a0f8cbdebfed6d111fead325f78dfed18fe21923) |
 | [AHC026](https://atcoder.jp/contests/ahc026/tasks/ahc026_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/22fe2ca8760d43489acbd895b3d63a1c9933963f) |
@@ -64,7 +64,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC056](https://atcoder.jp/contests/ahc056/tasks/ahc056_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/fbc469f215b805732151a93d4f8213cb3071663f) |
 | [AHC057](https://atcoder.jp/contests/ahc057/tasks/ahc057_a) | 119 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/743f74ba0a89e40350d866c59c3bb1ce6a036bf1) |
 | [AHC058](https://atcoder.jp/contests/ahc058/tasks/ahc058_a) | 112 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/23fa6eb16cc7acbe74babdf1ff9f57b7f993d483) |
-| [AHC059](https://atcoder.jp/contests/ahc059/tasks/ahc059_a) | 30 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/905faa4a34b05a6b0d5ded139f08fd8414e366fd) |
+| [AHC059](https://atcoder.jp/contests/ahc059/tasks/ahc059_a) | 30 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/905faa4a34b05a6b0d5ded139f08fd8414e366fd) · [回収ブロックDP追試](ahc059-exact-blocks/README.md) |
 | [AHC060](https://atcoder.jp/contests/ahc060/tasks/ahc060_a) | 339 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/b0a4bc8d0ba51540d7f457511cb406a67f8e423b) |
 | [AHC061](https://atcoder.jp/contests/ahc061/tasks/ahc061_a) | 99 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f119f0ff3e0268f477468ab09112488312198e7b) |
 | [AHC062](https://atcoder.jp/contests/ahc062/tasks/ahc062_a) | 67 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/083860ab332b39fa278b1736e3ca1e0561dc6765) |
