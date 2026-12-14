@@ -1,0 +1,27 @@
+timed 5/40 cases
+timed 10/40 cases
+timed 15/40 cases
+timed 20/40 cases
+timed 25/40 cases
+timed 30/40 cases
+timed 35/40 cases
+timed 40/40 cases
+108 official and independent checks passed
+dev
+warm 10 {'score': 16353481, 'total': 1477594377, 'radio': 1118086607, 'wire': 359507770, 'active': 309, 'zero_power_relays': 195, 'edges': 503} wall med/max 0.302411 0.355583 cpu med/max 0.297144 0.354636
+singles 10 {'score': 16455130, 'total': 1451733884, 'radio': 1108982904, 'wire': 342750980, 'active': 287, 'zero_power_relays': 186, 'edges': 471} wall med/max 1.7467325 1.778017 cpu med/max 1.7350925 1.760077
+counts {'extra_steps': 4396051, 'single_trials': 4396051, 'single_legal': 1224396, 'single_best': 267, 'twig_trials': 0, 'twig_pairs': 0, 'twig_legal': 0, 'twig_accepted': 0, 'twig_best': 0, 'both_only': 0, 'frontiers': 0, 'allocations': 0, 'actual_wire_trials': 0, 'two_recipients': 0, 'twig_dtotal': 0, 'twig_dwire': 0, 'twig_dradio': 0, 'net_misses': 52744}
+twig 10 {'score': 16438432, 'total': 1456313346, 'radio': 1117296927, 'wire': 339016419, 'active': 291, 'zero_power_relays': 187, 'edges': 477} wall med/max 1.744626 1.747755 cpu med/max 1.7394735 1.742765
+counts {'extra_steps': 357971, 'single_trials': 346785, 'single_legal': 98599, 'single_best': 250, 'twig_trials': 11196, 'twig_pairs': 11195, 'twig_legal': 11188, 'twig_accepted': 67, 'twig_best': 1, 'both_only': 187469, 'frontiers': 1140555, 'allocations': 34272390, 'actual_wire_trials': 78405, 'two_recipients': 7895, 'twig_dtotal': -1156075, 'twig_dwire': -48617289, 'twig_dradio': 47461214, 'net_misses': 32541}
+twig vs warm change 84951 W/T/L 10 0 0 median 6665.5 worst/best 2985 11975813665541816805 17914 7895081475869431091
+twig vs singles change -16698 W/T/L 6 0 4 median 2530.0 worst/best -29718 4132134836389912792 8047 8763003139359866162
+holdout
+singles 24 {'score': 41067268, 'total': 3177128658, 'radio': 2420777920, 'wire': 756350738, 'active': 640, 'zero_power_relays': 389, 'edges': 1019} wall med/max 1.7433524999999999 1.75181 cpu med/max 1.742369 1.745169
+counts {'extra_steps': 12569358, 'single_trials': 12569358, 'single_legal': 3202012, 'single_best': 653, 'twig_trials': 0, 'twig_pairs': 0, 'twig_legal': 0, 'twig_accepted': 0, 'twig_best': 0, 'both_only': 0, 'frontiers': 0, 'allocations': 0, 'actual_wire_trials': 0, 'two_recipients': 0, 'twig_dtotal': 0, 'twig_dwire': 0, 'twig_dradio': 0, 'net_misses': 139737}
+twig 24 {'score': 41015409, 'total': 3190009196, 'radio': 2463391404, 'wire': 726617792, 'active': 608, 'zero_power_relays': 378, 'edges': 973} wall med/max 1.7434625000000001 1.747009 cpu med/max 1.742489 1.745273
+counts {'extra_steps': 848377, 'single_trials': 821867, 'single_legal': 207649, 'single_best': 437, 'twig_trials': 26534, 'twig_pairs': 26532, 'twig_legal': 26515, 'twig_accepted': 152, 'twig_best': 7, 'both_only': 462028, 'frontiers': 2520754, 'allocations': 84815691, 'actual_wire_trials': 183345, 'two_recipients': 21859, 'twig_dtotal': -26290447, 'twig_dwire': -142053428, 'twig_dradio': 115762981, 'net_misses': 72619}
+warm 24 {'score': 40747071, 'total': 3243404575, 'radio': 2455762370, 'wire': 787642205, 'active': 685, 'zero_power_relays': 387, 'edges': 1059} wall med/max 0.2563995 0.408216 cpu med/max 0.2558105 0.407802
+twig vs warm change 268338 W/T/L 19 5 0 median 5641.5 worst/best 0 1462068971266157740 49467 12876639869918751954
+twig vs singles change -51859 W/T/L 8 1 15 median -1618.0 worst/best -42828 1509767273624681846 30306 12876639869918751954
+smoke
+bare 6 {'score': 10152389, 'total': 810983458, 'radio': 643781730, 'wire': 167201728, 'active': 136, 'zero_power_relays': 100, 'edges': 232} wall med/max 1.7455225 1.76059 cpu med/max 1.7422535 1.756005
