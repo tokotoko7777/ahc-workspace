@@ -1,0 +1,5 @@
+g++ (Debian 14.2.0-19) 14.2.0, GNU C++23, source #pragma GCC optimize("O3").
+-DAHC025_CERTIFIED=0 selects the audited control; -DAHC025_CERT_DIAGNOSTICS exposes replay comments/counters only.
+Default mode needs just g++ -std=c++23 certify.cpp.
+Serial taskset -c 6, wall time includes official tester and solver (AMD EPYC 9V74).
+Rust: rustc 1.100.0 (0ef1bc386 2026-11-09), Cargo --release --locked.
