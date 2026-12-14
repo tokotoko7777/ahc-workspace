@@ -47,6 +47,21 @@ class BundleTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, expected)
 
+    def test_default_expansion_keeps_library_source_comment(self):
+        header = ROOT / 'library' / 'timer.hpp'
+        url = next(line for line in header.read_text(encoding='utf-8').splitlines()
+                   if line.startswith('// https://'))
+        self.write('main.cpp', '#include <iostream>\n#include "library/timer.hpp"\n'
+                   'int main() { Timer timer; std::cout << (timer.elapsed_ms() >= 0); }\n')
+        generated = self.work / 'submit.cpp'
+        result = self.bundle('main.cpp', '-o', generated)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        bundled = generated.read_text(encoding='utf-8')
+        self.assertIn(url, bundled)
+        self.assertIn('#include <iostream>', bundled)
+        self.assertNotRegex(bundled, r'(?m)^\s*#include "library/timer\.hpp"')
+        self.check_runs(bundled, '1')
+
     def test_nested_shared_headers_and_path_aliases(self):
         self.write('value.hpp', 'int value() { return 42; }\n')  # Deliberately no guard.
         self.write('sub/first.hpp', '#include "../value.hpp"\n')

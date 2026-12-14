@@ -4,7 +4,7 @@
 Human Only部門で事前に生成AIを用いて作ったコードを使う場合、開始前に公開し、
 提出コードの該当部分へ参照URLを記載する必要があります。参加回・部門の適用ルールも確認してください。
 
-このリポジトリでは、**大会開始前に公開したコミット**を選び、その版へのURLを残す運用にします。
+通常の展開ではヘッダ内の出典URLコメントがそのまま残ります。**公開時の版へのURLも残したい場合**は、以下のオプションでコミットを指定できます。参加回・部門のルールに沿って出典を確認してください。
 Gitのコミット日時だけではWebでの公開日時は証明できません。手元にあるだけのコミットや、
 大会開始後に初めて公開したコミットを、開始前の公開版として扱わないでください。
 
@@ -41,9 +41,9 @@ GitHubで `https://github.com/tokotoko7777/ahc-workspace/tree/<記録したコ�
 ## 出典付きで結合する
 
 ```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp \
-  --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
-g++ -O2 -std=c++23 build/submit.cpp -o build/submit_solver
+python3 scripts/bundle.py main.cpp \
+  --source-ref "$(cat build/source-ref.txt)" -o submit.cpp
+g++ -O2 -std=c++23 submit.cpp -o submit_solver
 ```
 
 生成結果には次のURLがコメントとして付きます。
@@ -58,13 +58,13 @@ g++ -O2 -std=c++23 build/submit.cpp -o build/submit_solver
 
 `*.cpp` と `*.hpp` は [.gitattributes](../.gitattributes) でLFに固定しているため、
 `core.autocrlf=true` の新規クローンでもヘッダのバイト列が一致します。
-以前のクローンやエディタの保存設定による改行差分は [Windowsの改行](../USAGE.md#windowsの改行) を参照してください。
+以前のクローンで差分が出たら、ルートで `git ls-files --eol -- library` を実行します。`w/crlf` や `w/mixed` のヘッダはエディタでLFに揃えてください。
 旧版の雛形からコピー済みの解法は、元の `AHC_SOURCE` と記録したコミットIDを残します。
 雛形の移動に合わせてコピー元だけを現在のパスに書き換える必要はありません。
 
 URLはこの `tokotoko7777/ahc-workspace` を参照します。別のリポジトリのコードや
 `-I` で追加した外部ヘッダは、その出典を手動で残してください。
-この機能を使わない通常の結合でもリポジトリURLとMIT表示は付きますが、版は固定されません。
+この機能を使わない通常の結合では、ヘッダ内の出典URLコメント、リポジトリURLとMIT表示が残ります。版は固定されません。
 
 ## 手動で結合する場合
 

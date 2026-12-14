@@ -3,6 +3,25 @@
 AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードです。
 汎用の部品を選び、入力・状態・近傍・評価は問題に合わせて書くことを想定しています。
 
+## 使い始める
+
+リポジトリ直下に `main.cpp` を作り、使いたいヘッダを書きます。
+
+```cpp
+#include "library/timer.hpp"
+```
+
+提出前に、同じ場所で次の1行を実行します（Python 3.9以上・追加パッケージ不要）。
+
+```sh
+python3 scripts/bundle.py main.cpp -o submit.cpp
+```
+
+**提出するのは `submit.cpp`**。使ったヘッダがその場に展開され、ヘッダ内のURLコメントも残ります。
+`main.cpp` は変更されません。[そのまま試せる例](USAGE.md) もあります。
+
+## 手法別の雛形
+
 **[手法別の雛形](template/README.md) から、使いたい1本を選んでください。**
 各ファイルに問題ごとに実装するTODOと、探索への接続を示しています。
 雛形は未実装部分を含み、そのまま実行するためのコードではありません。
@@ -13,20 +32,6 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 | ビームサーチ | [状態コピー型](template/beam/simple.cpp)、[Action型・木上型・可変手数型](template/README.md#ビームサーチ) |
 | 破壊・修復（LNS） | [部分的に壊して作り直す](template/lns/destroy-repair.cpp) |
 | 先読み（Rollout） | [候補の先を仮実行して1手選ぶ](template/rollout/deterministic.cpp) |
-
-## 使い始める
-
-初めてなら [使い方の手順](USAGE.md#コンテスト開始時の準備) から始めてください。
-
-| やりたいこと | 使うもの |
-|---|---|
-| 解法を書く・手元で試す | `problems/ahcXXX/main.cpp` を編集し、`g++ -I .` でコンパイル。Pythonは不要です。 |
-| 提出用ファイルを作る | `python3 scripts/bundle.py` で自作ヘッダを展開し、`build/submit.cpp` を生成。その1ファイルを提出します。 |
-| とりあえず動かす | [入力不要のサンプル](USAGE.md#編集せずに試す) なら、雛形のTODOを埋めずに一連の手順を試せます。 |
-
-`bundle.py` は `#include "library/xxx.hpp"` の位置に、そのヘッダと依存するローカルヘッダの中身を入れます。
-`#include <vector>` などは残ります。元の `main.cpp` や `library/` は変更しません。
-[提出時の手順と出典の付け方](USAGE.md#提出用の1ファイルを作る) も参照してください。
 
 ## 目的別の入口
 

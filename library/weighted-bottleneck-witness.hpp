@@ -1,4 +1,5 @@
 #pragma once
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/weighted-bottleneck-witness.hpp
 #include <algorithm>
 #include <array>
 #include <bit>
