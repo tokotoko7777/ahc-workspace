@@ -1,0 +1,39 @@
+Timed 5/36
+Timed 10/36
+Timed 15/36
+Timed 20/36
+Timed 25/36
+Timed 30/36
+Timed 35/36
+Timed 36/36
+Official and independent agree on 126 outputs
+dev
+fixed 10 score 907770 swaps 18446 wall med/max 0.7859925 0.870242 cpu med/max 0.7844264999999999 0.853975 polish median/max us 0.0 0
+counts {'beams': 20, 'mirror_done': 0, 'extra_width': 0, 'pairs': 0, 'disjoint': 0, 'equal_final': 0, 'late_singles': 0, 'scans': 0, 'swept': 0, 'candidates': 0, 'blocked': 0, 'local_tests': 0, 'audits': 10, 'capped': 0}
+fixed_pair 10 score 907780 swaps 18444 wall med/max 0.7846065 0.845813 cpu med/max 0.7812205000000001 0.845077 polish median/max us 1533.5 3566
+counts {'beams': 20, 'mirror_done': 0, 'extra_width': 0, 'pairs': 1, 'disjoint': 1, 'equal_final': 0, 'late_singles': 0, 'scans': 11, 'swept': 20219, 'candidates': 148924, 'blocked': 146954, 'local_tests': 1970, 'audits': 11, 'capped': 0}
+portfolio 10 score 907900 swaps 18420 wall med/max 1.7462035 1.791922 cpu med/max 1.7403629999999999 1.775845 polish median/max us 0.0 0
+counts {'beams': 38, 'mirror_done': 9, 'extra_width': 179, 'pairs': 0, 'disjoint': 0, 'equal_final': 0, 'late_singles': 0, 'scans': 0, 'swept': 0, 'candidates': 0, 'blocked': 0, 'local_tests': 0, 'audits': 27, 'capped': 0}
+portfolio_pair 10 score 907870 swaps 18426 wall med/max 1.736572 1.748917 cpu med/max 1.7218215 1.742557 polish median/max us 1660.0 3502
+counts {'beams': 38, 'mirror_done': 10, 'extra_width': 148, 'pairs': 1, 'disjoint': 1, 'equal_final': 0, 'late_singles': 0, 'scans': 11, 'swept': 20201, 'candidates': 149177, 'blocked': 147276, 'local_tests': 1901, 'audits': 32, 'capped': 0}
+fixed_pair vs fixed swaps 18446 -> 18444 saved 2 W/T/L 1 9 0 median 0.0 worst/best 0 24558572980875846 2 10789332715876635579
+portfolio vs fixed swaps 18446 -> 18420 saved 26 W/T/L 4 6 0 median 0.0 worst/best 0 24558572980875846 8 12769554223114210346
+portfolio_pair vs portfolio swaps 18420 -> 18426 saved -6 W/T/L 1 7 2 median 0.0 worst/best -7 12769554223114210346 4 17122680381809601830
+portfolio selected same start 7 / 10
+same portfolio start subset swaps 12825 -> 12825 saved 0 W/T/L 0 7 0 median 0 worst/best 0 24558572980875846 0 24558572980875846
+holdout
+portfolio 20 score 1813660 swaps 37268 wall med/max 1.7516479999999999 1.799494 cpu med/max 1.7485214999999998 1.789524 polish median/max us 0.0 0
+counts {'beams': 75, 'mirror_done': 20, 'extra_width': 334, 'pairs': 0, 'disjoint': 0, 'equal_final': 0, 'late_singles': 0, 'scans': 0, 'swept': 0, 'candidates': 0, 'blocked': 0, 'local_tests': 0, 'audits': 46, 'capped': 0}
+portfolio_pair 20 score 1813610 swaps 37278 wall med/max 1.7193735 1.750776 cpu med/max 1.717703 1.748978 polish median/max us 1867.0 3967
+counts {'beams': 76, 'mirror_done': 20, 'extra_width': 320, 'pairs': 0, 'disjoint': 0, 'equal_final': 0, 'late_singles': 0, 'scans': 20, 'swept': 37278, 'candidates': 280598, 'blocked': 277060, 'local_tests': 3538, 'audits': 49, 'capped': 0}
+fixed 20 score 1813480 swaps 37304 wall med/max 0.781473 0.938468 cpu med/max 0.7810005 0.937166 polish median/max us 0.0 0
+counts {'beams': 40, 'mirror_done': 0, 'extra_width': 0, 'pairs': 0, 'disjoint': 0, 'equal_final': 0, 'late_singles': 0, 'scans': 0, 'swept': 0, 'candidates': 0, 'blocked': 0, 'local_tests': 0, 'audits': 14, 'capped': 0}
+fixed_pair 20 score 1813480 swaps 37304 wall med/max 0.7854785 1.003415 cpu med/max 0.777225 0.996949 polish median/max us 1745.0 3315
+counts {'beams': 40, 'mirror_done': 0, 'extra_width': 0, 'pairs': 0, 'disjoint': 0, 'equal_final': 0, 'late_singles': 0, 'scans': 20, 'swept': 37304, 'candidates': 281468, 'blocked': 277881, 'local_tests': 3587, 'audits': 14, 'capped': 0}
+fixed_pair vs fixed swaps 37304 -> 37304 saved 0 W/T/L 0 20 0 median 0.0 worst/best 0 6603928505048463433 0 6603928505048463433
+portfolio vs fixed swaps 37304 -> 37268 saved 36 W/T/L 5 15 0 median 0.0 worst/best 0 6603928505048463433 10 10463058341514629435
+portfolio_pair vs portfolio swaps 37268 -> 37278 saved -10 W/T/L 1 17 2 median 0.0 worst/best -6 3080067565887084300 1 15284794297236358252
+portfolio selected same start 17 / 20
+same portfolio start subset swaps 31724 -> 31724 saved 0 W/T/L 0 17 0 median 0 worst/best 0 6603928505048463433 0 6603928505048463433
+smoke
+bare 6 score 544295 swaps 11141 wall med/max 1.715427 1.759529 cpu med/max 1.7115765 1.750073 polish median/max us 0.0 0
