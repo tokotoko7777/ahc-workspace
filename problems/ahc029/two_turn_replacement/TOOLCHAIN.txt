@@ -1,0 +1,6 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0; only -std=c++23 for submit.
+Both baseline and experiment have in-source #pragma GCC optimize("O3").
+Official Rust rustc 1.100.0, cargo build --locked --release --bin gen --bin tester.
+Sequential CPU7 on AMD EPYC 9V74. Reported max wall includes the Rust tester,
+not the separate Python replay or offline counterfactual diagnostic. Independent
+live wall reported separately.
