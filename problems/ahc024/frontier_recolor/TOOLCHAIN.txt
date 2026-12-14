@@ -1,0 +1,5 @@
+Solver: GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Default standalone command: g++ -std=c++23 frontier.cpp -o solver.
+Optimization pragma O3 is in the source; experimental -D flags only select code paths/logs.
+Wall time: serial solver, taskset -c 6, AMD EPYC 9V74, tool CPU time excluded.
+Official gen/vis: rustc 1.100.0 (0ef1bc386 2026-11-09); cargo build --locked --release.
