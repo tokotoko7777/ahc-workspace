@@ -8,7 +8,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 |---|---:|---|---|
 | [AHC001](https://atcoder.jp/contests/ahc001/tasks/ahc001_a) | 1382 | 本番 1,000 件完走・未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc001-coordinate-slide-20261120) |
 | [AHC002](https://atcoder.jp/contests/ahc002/tasks/ahc002_a) | 691 | 既存版から着手・未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc002-corridor-repair-20261120) |
-| [AHC003](https://atcoder.jp/contests/ahc003/tasks/ahc003_a) | 860 | 本番 3,000 件完走・未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc003-probe-design-20261120) · [二択の分散](AHC_PLAYBOOK.md#ahc003-decision) |
+| [AHC003](https://atcoder.jp/contests/ahc003/tasks/ahc003_a) | 860 | 本番 3,000 件完走・未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/codex/ahc003-probe-design-20261120) · [二択の分散・影評価](AHC_PLAYBOOK.md#ahc003-decision) · [公式28件で不採用](../problems/ahc003/mixture_probe/README.md) |
 | [AHC004](https://atcoder.jp/contests/ahc004/tasks/ahc004_a) | 記載なし | 旧目標達成・90億点は未達、PR #3でmainに統合 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/blob/7f811080ac468f1ddf53e80cdf327b0e6dc7d98a/problems/ahc004/experiments/local100/README.md) |
 | [AHC005](https://atcoder.jp/contests/ahc005/tasks/ahc005_a) | 記載なし | 配布100件で目標達成。13:00切替に備え最良版凍結 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/6d9d59bf76cb921bba15c12e19ec6f6188bdb401/problems/ahc005/experiments/official100) |
 | [AHC006](https://atcoder.jp/contests/ahc006/tasks/ahc006_a) | 312 | 公式配布100件で目標達成、未使用100件で検証 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/cbebfc73c5260374eb0af7c76fe6f10e0754c32a/problems/ahc006/experiments/official100) |
