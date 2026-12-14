@@ -23,7 +23,7 @@
 ```sh
 mkdir -p build
 g++ -std=c++23 -DAHC075_ONE_GROUP problems/ahc075/main.cpp -o build/ahc075_base
-g++ -std=c++23 problems/ahc075/main.cpp -o build/ahc075
+g++ -std=c++23 -DAHC075_NO_SPLIT problems/ahc075/main.cpp -o build/ahc075
 g++ -std=c++23 problems/ahc075/count.cpp -o build/ahc075_count
 python3 problems/ahc075/benchmark.py build/ahc075_base build/ahc075 build/ahc075_count "$TOOLS/in" > build/ahc075_comparison.csv
 ```
@@ -43,3 +43,33 @@ g++ -std=c++23 problems/ahc075/exact_pair.cpp -o build/ahc075_exact
 python3 problems/ahc075/benchmark_exact.py build/ahc075_exact build/ahc075_count "$TOOLS/in"
 ```
 
+
+
+## 採用：同じ重みの2枚を逆向きにずらす
+
+最後の1枚だけを完全一致に使う案とは別に、近似誤差を詰めた。閾値は固定し、等しい重み `w,w` を `w−d,w+d` にする。2枚とも取る場合と取らない場合は変わらない。残り58枚の累積を `F` とすると、差分は
+`F(k−w+d)+F(k−w−d)−2F(k−w)`。一次式の区間内では差分0。両方向の折れ点を `d` に移し、各区間の両端と目標を跨ぐ整数位置を調べれば、固定した初期解・選んだ同重みペアに対して最適な `d` を得る。改善しない場合は `d=0` を残す。
+
+| 集合 | 元の2群 | 分割後 | 改善／悪化 | 完全一致 |
+|---|---:|---:|---:|---:|
+| 公式配布100件 | 2,523,354 | **2,880,812** | 50／0 | 0 |
+| 未使用の公式生成150件（seed 75428000〜75428149） | 3,767,389 | **4,290,987** | 63／0 | 0 |
+
+`k` は全件同じ。250入力×2方式の全500出力で、公式WebビジュアライザのWasmと独立DP・整数採点が一致。配布100件はWasm生成器でも同一入力であることを照合。初回の表は別実験のまま。新しい配布100件の実測最大は0.120秒未満（プロセス起動込み、配布の一部は別ベンチと重なったため厳密な速度比較には使わない）。本番ケース・順位の比較ではない。依然として、近似点の改善は完全一致と別です。
+
+[ケース別ログ](compare_split_official.csv) · [Wasm照合](benchmark_wasm.mjs) · [合法な全dを一つずつ試す独立DP](split_test.cpp)（小問題1,500構成、23,264試行）
+
+```sh
+P=problems/ahc075
+mkdir -p build
+g++ -std=c++23 "$P/main.cpp" -o build/ahc075
+g++ -std=c++23 -DAHC075_NO_SPLIT "$P/main.cpp" -o build/ahc075_no_split
+g++ -std=c++23 "$P/count.cpp" -o build/ahc075_count
+g++ -std=c++23 "$P/split_test.cpp" -o build/ahc075_split_test
+./build/ahc075_split_test
+curl -fsSL https://img.atcoder.jp/ahc075/TfcMFUKQ.js -o build/ahc075_vis.mjs
+curl -fsSL https://img.atcoder.jp/ahc075/TfcMFUKQ_bg.wasm -o build/ahc075_vis.wasm
+node "$P/benchmark_wasm.mjs" build/ahc075_vis.mjs build/ahc075_vis.wasm "$TOOLS/in" build/ahc075_no_split build/ahc075 build/ahc075_count
+```
+
+Node 24.24.0で確認。取得時の公式ファイルSHA-256は JS `364cf345d3c7336995487dfaaaffba11e6954199afa3f7383ef4c65a5aed3dbf`、Wasm `bb2b194ec962dd67e010cf9f3639621966dfcc1a7112c7c47e5bb147b2d1dc30`。

@@ -48,6 +48,77 @@ void family(Best& out, int m, int h, int b, int c) {
         do{slope+=events[i++].second;}while(i<events.size()&&events[i].first==x);
     }
 }
+struct Ramp {
+    int x;
+    i64 v, derivative;
+};
+vector<Ramp> ramps(int m,int h,int g,int b,int c,int max_x) {
+    const int U=1<<m;
+    vector<pair<int,i64>> events;
+    for(int i=0;i<=h;i++)for(int j=0;j<=g;j++){
+        const int x=i*b+j*c;
+        if(x>max_x)break;
+        const i64 mult=choose_[h][i]*choose_[g][j];
+        events.emplace_back(x,mult);
+        if(x+U<=max_x)events.emplace_back(x+U,-mult);
+    }
+    sort(events.begin(),events.end());
+    vector<Ramp> a;
+    i64 v=0,q=0;
+    int prev=0;
+    for(size_t z=0;z<events.size();){
+        const int x=events[z].first;
+        v+=q*(x-prev);prev=x;
+        do{q+=events[z++].second;}while(z<events.size()&&events[z].first==x);
+        a.push_back({x,v,q});
+    }
+    return a;
+}
+i64 cdf_x(const vector<Ramp>& a,int x) {
+    if(x<0)return 0;
+    auto it=upper_bound(a.begin(),a.end(),x,[](int x,const Ramp& e){return x<e.x;});
+    if(it==a.begin())return 0;
+    --it;
+    return it->v+(x-it->x)*it->derivative;
+}
+struct Split { int d=0, start=0; i64 error; };
+Split trial_split(int n,const Best& a) {
+    const int g=n-a.m-a.h, x=a.k+1;
+    Split best{0,0,a.delta};
+    if(!a.delta)return best;
+    for(int kind=0;kind<2;++kind){
+        const int w=kind?a.c:a.b;
+        if((kind?g:a.h)<2)continue;
+        const int D=min(w-1,LIM-w), t=x-w;
+        if(D<=0)continue;
+        const auto f=ramps(a.m,a.h-(kind?0:2),g-(kind?2:0),a.b,a.c,x);
+        const i64 base=cdf_x(f,x)+cdf_x(f,x-2*w);
+        const auto score=[&](int d){return base+cdf_x(f,t-d)+cdf_x(f,t+d);};
+        assert(llabs(score(0)-a.s)==a.delta);
+        vector<int> cut{0,D};
+        for(auto e:f){const int k=abs(e.x-t);if(k>0&&k<D)cut.push_back(k);}
+        sort(cut.begin(),cut.end()); cut.erase(unique(cut.begin(),cut.end()),cut.end());
+        const auto take=[&](int d,i64 s){
+            const i64 err=llabs(s-a.s);
+            if(err<best.error)best={d,a.m+(kind?a.h:0),err};
+        };
+        i64 left=score(cut.front());
+        for(size_t i=1;i<cut.size();++i){
+            const int l=cut[i-1],r=cut[i]; const i64 right=score(r);
+            take(r,right);
+            if(r-l>1 && ((left<a.s&&a.s<right)||(right<a.s&&a.s<left))){
+                const i64 slope=(right-left)/(r-l);
+                assert(slope!=0&&(right-left)%(r-l)==0);
+                const int d=l+int((a.s-left)/slope);
+                take(d,left+(d-l)*slope);
+                take(d+1,left+(d+1-l)*slope);
+            }
+            left=right;
+        }
+    }
+    return best;
+}
+
 int main(){
     ios::sync_with_stdio(false);cin.tie(nullptr);
     int n;i64 s;if(!(cin>>n>>s))return 0;
@@ -72,6 +143,17 @@ int main(){
     }
 #endif
     cout<<ans.k<<'\n';
-    for(int i=0;i<N;i++)cout<<(i==0?"":" ")<<(i<ans.m?1<<i:i<ans.m+ans.h?ans.b:ans.c);
+#if !defined(AHC075_NO_SPLIT) && !defined(AHC075_ONE_GROUP)
+    const Split split=trial_split(N,ans);
+#else
+    const Split split{0,0,ans.delta};
+#endif
+    for(int i=0;i<N;i++){
+        int w=i<ans.m?1<<i:i<ans.m+ans.h?ans.b:ans.c;
+        if(i==split.start)w-=split.d;
+        if(i==split.start+1)w+=split.d;
+        cout<<(i==0?"":" ")<<w;
+    }
     cout<<'\n';
+    return 0;
 }

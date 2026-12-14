@@ -80,4 +80,4 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC072](https://atcoder.jp/contests/ahc072/tasks/ahc072_a) | 96 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/1962da2e33e2d5f72feef3e1b881fc7879690073) |
 | [AHC073](https://atcoder.jp/contests/ahc073/tasks/ahc073_a) | 133 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/3468c6eddc918ad794084cb891015db9e20524f7) |
 | [AHC074](https://atcoder.jp/contests/ahc074/tasks/ahc074_a) | 39 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/96edf8020f4615c7d24c1bff857f1369614f6260) |
-| [AHC075](https://atcoder.jp/contests/ahc075/tasks/ahc075_a) | 262 | 新規に合法な近似構成。通常入力の完全一致・本番比較は未達／未判定 | [実装・採点・次の仮説](../problems/ahc075/README.md) |
+| [AHC075](https://atcoder.jp/contests/ahc075/tasks/ahc075_a) | 262 | 近似を2方式で検証、公式Wasmと独立DP一致。通常入力の完全一致・本番比較は未達／未判定 | [実装・採点・次の仮説](../problems/ahc075/README.md) |
