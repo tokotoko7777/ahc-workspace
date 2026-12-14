@@ -97,3 +97,5 @@ node "$e/benchmark_recovered.mjs" official.mjs official.wasm tools/in stride-con
 ```
 
 次の別実験では、構成を変えず、[同じ重みのクラスを丸ごと圧縮](../class_compression/README.md)した。ラベル付きの部分集合まで保存したが、旧1.8秒版の公式48ケースでは改善0件。
+
+次の改善では、29/30枚の構成で[最後の2枚の探索を高速化](../ordered_tail/README.md)。等1.8秒の公式配布・生成24件全件で完全一致、得点は 2,921,921 → 3,051,487。
