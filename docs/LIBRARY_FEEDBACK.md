@@ -315,3 +315,12 @@
 - **AHC009 / ForwardBackwardDP の1手近傍**: 固定グリッド・移動失敗のモデルでは、候補方向に共通する「その場にいる価値」を毎回計算していた。候補間の差分だけを連続配列で比較し、採用した操作列は汎用DPで再評価。1,080回比較で1,079回同操作・1回改善、固定仕事量12.586→3.064秒。今回は問題側の特化実装を採用。成功時1遷移・失敗時その場という設計が別問題にも現れたら汎用API化を検討する。 [実装](https://github.com/tokotoko7777/ahc-workspace/blob/3e3f3da08034bc59056a81a900d1063f5427e856/problems/ahc009/main.cpp)・[比較](https://github.com/tokotoko7777/ahc-workspace/blob/9d8357de611056f5ce421207a388599be55ee202/problems/ahc009/benchmarks/grid-coordinate-work.tsv)。
 
 - **AHC009 / 格子の方向別利得**: 全セルの隣接先を配列から間接参照していたため、規則的な格子でも連続ロードが使えなかった。上下の余白・固定シフト・事前計算の壁マスクに置き換え、固定仕事量16件の行動を変えずに4.93%短縮。問題側に採用、再利用用のAPIと照合テストの案は[固定シフトの提案](https://github.com/tokotoko7777/ahc-workspace/blob/0396f682e035c016a810b6f2c4c463dd0f729d83/docs/library-proposals/padded-grid-wall-gather.md)に記録。
+
+## AHC010〜075の再検証での追加提案
+
+| 問題 | 部品 | 困った点 | 回避策 | 対応状況 |
+|---|---|---|---|---|
+| AHC010 | degree-two-components.hpp | 閉路同士がどのタイルで接触するかを調べるには、集計値だけでなく各線路の成分IDが必要だった。 | 成分IDを得られる問題専用の固定配列スキャナ。 | 軽量な成分IDコールバックの提案。[実測と再現](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/problems/ahc010/switch_union/README.md) |
+| AHC024 | bounded-layer-shortest-path.hpp | 同じ盤で試行するたびに固定遷移と盤を準備し直し、追加フラグなしでは探索回数が足りなかった。 | 盤と遷移のキャッシュ、整数ローリングDP、親バイト配列。 | 固定遷移と可変コストを分離し、作業メモリを再利用するAPIの提案。[差分検証](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/problems/ahc024/frontier_recolor/LIBRARY_FEEDBACK.md) |
+| AHC025 | budgeted-order-buckets.hpp／比較履歴 | 順位を使えても、同じ組の失敗から棄却を証明する処理は別に必要。全履歴の再照合で高Q入力が時間超過。 | 共通項を消す集合比較と、組の版ごとの照合済み末尾・確定棄却のキャッシュ。 | 履歴の符号正規化と版管理を再利用できる別例があれば分離。[採点・提案](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/problems/ahc025/certified_exchange/LIBRARY_FEEDBACK.md) |
+| AHC026 | deterministic-rollout.hpp | 費用だけ欲しい仮実行でも状態のベクタと全操作履歴をコピー。 | 位置と山の最小値を固定配列にし、確定経路だけ操作を記録。 | 評価状態と出力履歴を分ける例を追加する提案。[固定仕事の検証](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/problems/ahc026/suffix_shortcut/LIBRARY_FEEDBACK.md) |
