@@ -1,0 +1,182 @@
+{
+  "dev": {
+    "frozen": {
+      "absolute": 166064101,
+      "wrong": 0,
+      "placement": 1269653474,
+      "measure_cost": 18290300,
+      "queries": 15281,
+      "cases": 8,
+      "wrong_cases": 0,
+      "query_max": 4879,
+      "wall_max": 0.128202,
+      "wall_median": 0.060915000000000004,
+      "clipped": 5668
+    },
+    "row": {
+      "absolute": 213804304,
+      "wrong": 0,
+      "placement": 1269653474,
+      "measure_cost": 16076600,
+      "queries": 13557,
+      "cases": 8,
+      "wrong_cases": 0,
+      "query_max": 5395,
+      "wall_max": 0.264484,
+      "wall_median": 0.070925,
+      "clipped": 5743
+    },
+    "exchange": {
+      "absolute": 235375589,
+      "wrong": 0,
+      "placement": 1269653474,
+      "measure_cost": 10455900,
+      "queries": 8953,
+      "cases": 8,
+      "wrong_cases": 0,
+      "query_max": 3142,
+      "wall_max": 0.57695,
+      "wall_median": 0.10263549999999999,
+      "clipped": 3531
+    },
+    "exchange_vs_frozen": {
+      "wtl": [
+        8,
+        0,
+        0
+      ],
+      "median_absolute_ratio": 1.0358542247139517,
+      "worse": []
+    },
+    "exchange_vs_row": {
+      "wtl": [
+        8,
+        0,
+        0
+      ],
+      "median_absolute_ratio": 1.0165804971605805,
+      "worse": []
+    },
+    "row_cycle_prefix_queries_mean": 549.0
+  },
+  "holdout": {
+    "frozen": {
+      "absolute": 300305311,
+      "wrong": 0,
+      "placement": 3661086774,
+      "measure_cost": 36845300,
+      "queries": 30649,
+      "cases": 16,
+      "wrong_cases": 0,
+      "query_max": 5065,
+      "wall_max": 0.108793,
+      "wall_median": 0.042535,
+      "clipped": 11697
+    },
+    "row": {
+      "absolute": 367884629,
+      "wrong": 0,
+      "placement": 3661086774,
+      "measure_cost": 29210600,
+      "queries": 24671,
+      "cases": 16,
+      "wrong_cases": 0,
+      "query_max": 5174,
+      "wall_max": 0.349638,
+      "wall_median": 0.0520945,
+      "clipped": 10391
+    },
+    "exchange": {
+      "absolute": 425093707,
+      "wrong": 0,
+      "placement": 3661086774,
+      "measure_cost": 19605600,
+      "queries": 16818,
+      "cases": 16,
+      "wrong_cases": 0,
+      "query_max": 3004,
+      "wall_max": 0.881551,
+      "wall_median": 0.0758905,
+      "clipped": 6600
+    },
+    "exchange_vs_frozen": {
+      "wtl": [
+        16,
+        0,
+        0
+      ],
+      "median_absolute_ratio": 1.0100110325649334,
+      "worse": []
+    },
+    "exchange_vs_row": {
+      "wtl": [
+        16,
+        0,
+        0
+      ],
+      "median_absolute_ratio": 1.0030584102050555,
+      "worse": []
+    },
+    "row_cycle_prefix_queries_mean": 568.25
+  },
+  "stress": {
+    "frozen": {
+      "absolute": 42887309,
+      "wrong": 0,
+      "placement": 1158697348,
+      "measure_cost": 37059900,
+      "queries": 30588,
+      "cases": 6,
+      "wrong_cases": 0,
+      "query_max": 6884,
+      "wall_max": 0.365848,
+      "wall_median": 0.2584695,
+      "clipped": 18507
+    },
+    "row": {
+      "absolute": 45051398,
+      "wrong": 0,
+      "placement": 1158697348,
+      "measure_cost": 40921400,
+      "queries": 33835,
+      "cases": 6,
+      "wrong_cases": 0,
+      "query_max": 7444,
+      "wall_max": 0.72973,
+      "wall_median": 0.5942725,
+      "clipped": 20626
+    },
+    "exchange": {
+      "absolute": 51543622,
+      "wrong": 0,
+      "placement": 1158697348,
+      "measure_cost": 24547400,
+      "queries": 20405,
+      "cases": 6,
+      "wrong_cases": 0,
+      "query_max": 4740,
+      "wall_max": 1.535554,
+      "wall_median": 1.39994,
+      "clipped": 12378
+    },
+    "exchange_vs_frozen": {
+      "wtl": [
+        6,
+        0,
+        0
+      ],
+      "median_absolute_ratio": 1.0324665811823748,
+      "worse": []
+    },
+    "exchange_vs_row": {
+      "wtl": [
+        6,
+        0,
+        0
+      ],
+      "median_absolute_ratio": 1.0449069352264837,
+      "worse": []
+    },
+    "row_cycle_prefix_queries_mean": 833.3333333333334
+  }
+}

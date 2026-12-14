@@ -1,0 +1,6 @@
+Serial CPU affinity: taskset -c 6 (official tester + child solver, same CPU).
+Compiler: g++ (Debian 14.2.0-19) 14.2.0, -std=c++23 only for exchange.
+The other arms use -D to select code paths, not extra optimization flags.
+Optimization: #pragma GCC optimize("O3") in the single file.
+Rust: rustc 1.100.0 (0ef1bc386 2026-11-09); cargo --release --locked.
+CPU: AMD EPYC 9V74 80-Core Processor
