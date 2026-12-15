@@ -1,0 +1,16 @@
+Official data-only access check (2026-12-15). No submission code inspected.
+https://atcoder.jp/contests/ahc053/results/json : HTTP 200, JSON,
+Place=1 UserScreenName=yosupo, no numeric contest Score/TotalResult field.
+https://atcoder.jp/contests/ahc053/standings/json : HTTP 200 after redirect
+to the AtCoder login form; no standings read from a signed-in session.
+https://img.atcoder.jp/ahc_standings/ahc053/input.csv : HTTP 403.
+https://img.atcoder.jp/ahc_standings/ahc053/result.csv : HTTP 403.
+https://img.atcoder.jp/ahc053/seeds.txt : HTTP 403 (not linked by statement).
+Official tool ZIP includes 100 demos, not identified as the 150 historical
+cases. No official same-input comparison or first-place completion claimed.
+
+Follow-up metadata-only check: public standings HTML still redirects to
+sign-in (AtCoder). The filtered submissions index was not available
+without access via the public search fetcher; no submission details or
+source code were opened. See official pack and previous records for the
+100-demos vs 150 contest distinction.

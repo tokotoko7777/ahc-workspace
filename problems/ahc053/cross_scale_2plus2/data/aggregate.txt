@@ -1,0 +1,37 @@
+[dev-results] 8 cases, 40 official+independent outputs
+  cross: mean score=695,194,815.9, mean E=1,294,818.6, fine used avg=111.00, k0..k4=[0, 1, 335, 39, 25], wall sum=13.070999s max=1.636030s
+   attempts=90,478, accepted=1,101, penult=1,099, both=1,098, beyond=1,099, scans=84,654,544, cache=178,364, builds=2,592, resets=2,377, gain=1,402,889,128, gain_beyond=1,231,364,824, finepairs=35,092, vartests=82,572
+  fine: mean score=613,759,958.1, mean E=53,619,956.0, fine used avg=113.00, k0..k4=[0, 0, 321, 54, 25], wall sum=13.072826s max=1.638074s
+   attempts=0, accepted=0, penult=0, both=0, beyond=0, scans=0, cache=0, builds=0, resets=0, gain=0, gain_beyond=0, finepairs=53,124, vartests=145,837
+  only: mean score=653,845,172.9, mean E=9,020,820.5, fine used avg=112.62, k0..k4=[0, 0, 322, 55, 23], wall sum=3.699397s max=0.487818s
+   attempts=1,288, accepted=657, penult=655, both=654, beyond=655, scans=1,170,461, cache=1,249, builds=1,327, resets=0, gain=395,175,799, gain_beyond=375,683,035, finepairs=13,678, vartests=37,336
+  v1: mean score=615,495,947.2, mean E=50,371,874.5, fine used avg=112.50, k0..k4=[0, 1, 319, 59, 21], wall sum=13.078236s max=1.640460s
+  warm: mean score=611,881,345.8, mean E=58,417,795.4, fine used avg=112.62, k0..k4=[0, 0, 322, 55, 23], wall sum=3.424358s max=0.466882s
+   attempts=0, accepted=0, penult=0, both=0, beyond=0, scans=0, cache=0, builds=0, resets=0, gain=0, gain_beyond=0, finepairs=13,678, vartests=37,336
+  warm -> only: 4,895,050,766 -> 5,230,761,383 points (+6.85816%), 8W 0T 0L; median Δ=+39,797,817.0, worst=+5.15911% seed=2941802614585567893; sum E 467,342,363->72,166,564 (-84.55809%), median max-pile error 4,472,868.5->2,061,402.5
+  v1 -> fine: 4,923,967,578 -> 4,910,079,665 points (-0.28205%), 4W 2T 2L; median Δ=+164,832.5, worst=-2.13904% seed=2941802614585567893; sum E 402,974,996->428,959,648 (+6.44820%), median max-pile error 4,224,937.5->4,132,042.0
+  v1 -> cross: 4,923,967,578 -> 5,561,558,527 points (+12.94872%), 8W 0T 0L; median Δ=+79,996,356.0, worst=+10.11567% seed=2941802614585567893; sum E 402,974,996->10,358,549 (-97.42948%), median max-pile error 4,224,937.5->218,212.0
+  fine -> cross: 4,910,079,665 -> 5,561,558,527 points (+13.26819%), 8W 0T 0L; median Δ=+80,251,423.5, worst=+11.47523% seed=2383921289531925632; sum E 428,959,648->10,358,549 (-97.58519%), median max-pile error 4,132,042.0->218,212.0
+[holdout-results] 20 cases, 100 official+independent outputs
+  cross: mean score=695,763,142.2, mean E=1,324,164.4, fine used avg=111.50, k0..k4=[0, 1, 839, 89, 71], wall sum=32.695265s max=1.636879s
+   attempts=230,522, accepted=2,652, penult=2,637, both=2,631, beyond=2,637, scans=210,236,306, cache=454,266, builds=6,778, resets=6,091, gain=3,477,941,374, gain_beyond=3,387,763,562, finepairs=89,306, vartests=208,602
+  fine: mean score=616,641,095.1, mean E=47,929,396.1, fine used avg=113.60, k0..k4=[0, 5, 776, 161, 58], wall sum=32.716845s max=1.654463s
+   attempts=0, accepted=0, penult=0, both=0, beyond=0, scans=0, cache=0, builds=0, resets=0, gain=0, gain_beyond=0, finepairs=128,237, vartests=387,588
+  only: mean score=649,719,210.5, mean E=10,610,856.2, fine used avg=113.30, k0..k4=[0, 6, 788, 140, 66], wall sum=8.908322s max=0.572969s
+   attempts=3,152, accepted=1,507, penult=1,488, both=1,486, beyond=1,488, scans=2,789,615, cache=3,271, builds=3,033, resets=0, gain=841,162,278, gain_beyond=801,261,443, finepairs=33,016, vartests=93,340
+  v1: mean score=616,597,638.0, mean E=48,030,676.5, fine used avg=113.55, k0..k4=[0, 7, 773, 162, 58], wall sum=32.704030s max=1.640101s
+  warm: mean score=614,510,019.6, mean E=52,668,970.0, fine used avg=113.30, k0..k4=[0, 6, 788, 140, 66], wall sum=8.503500s max=0.514559s
+   attempts=0, accepted=0, penult=0, both=0, beyond=0, scans=0, cache=0, builds=0, resets=0, gain=0, gain_beyond=0, finepairs=33,016, vartests=93,340
+  warm -> only: 12,290,200,393 -> 12,994,384,209 points (+5.72964%), 20W 0T 0L; median Δ=+35,236,062.0, worst=+4.36941% seed=11694435409833083732; sum E 1,053,379,401->212,217,123 (-79.85369%), median max-pile error 3,540,532.5->2,451,330.0
+  v1 -> fine: 12,331,952,761 -> 12,332,821,902 points (+0.00705%), 8W 3T 9L; median Δ=+0.0, worst=-0.67306% seed=9137181773329639619; sum E 960,613,531->958,587,923 (-0.21087%), median max-pile error 3,185,196.0->3,268,524.5
+  v1 -> cross: 12,331,952,761 -> 13,915,262,845 points (+12.83909%), 20W 0T 0L; median Δ=+81,247,534.0, worst=+9.84830% seed=14533724185931942376; sum E 960,613,531->26,483,289 (-97.24309%), median max-pile error 3,185,196.0->184,940.0
+  fine -> cross: 12,332,821,902 -> 13,915,262,845 points (+12.83113%), 20W 0T 0L; median Δ=+79,055,219.5, worst=+10.05411% seed=14533724185931942376; sum E 958,587,923->26,483,289 (-97.23726%), median max-pile error 3,268,524.5->184,940.0
+[bare-results] 8 cases, 32 official+independent outputs
+  bare_cross: mean score=696,773,340.5, mean E=1,190,620.5, fine used avg=110.38, k0..k4=[0, 1, 337, 40, 22], wall sum=13.076930s max=1.636135s
+  bare_fine: mean score=619,611,215.0, mean E=41,485,637.5, fine used avg=113.38, k0..k4=[0, 2, 311, 65, 22], wall sum=13.071593s max=1.635712s
+  v1: mean score=619,480,078.8, mean E=41,034,939.1, fine used avg=113.00, k0..k4=[0, 3, 317, 53, 27], wall sum=13.075794s max=1.636520s
+  warm: mean score=616,997,237.1, mean E=46,475,274.9, fine used avg=113.38, k0..k4=[0, 2, 321, 45, 32], wall sum=3.478216s max=0.502838s
+   attempts=0, accepted=0, penult=0, both=0, beyond=0, scans=0, cache=0, builds=0, resets=0, gain=0, gain_beyond=0, finepairs=13,695, vartests=37,336
+  v1 -> bare_cross: 4,955,840,630 -> 5,574,186,724 points (+12.47712%), 8W 0T 0L; median Δ=+77,481,585.5, worst=+10.41321% seed=4335481823286629328; sum E 328,279,513->9,524,964 (-97.09852%), median max-pile error 2,739,874.5->203,489.5
+  bare_fine -> bare_cross: 4,956,889,720 -> 5,574,186,724 points (+12.45331%), 8W 0T 0L; median Δ=+77,905,321.5, worst=+10.12016% seed=4335481823286629328; sum E 331,885,100->9,524,964 (-97.13004%), median max-pile error 3,187,162.0->203,489.5
+All verified solver outputs=172, max tester-inclusive wall=1.65446259s

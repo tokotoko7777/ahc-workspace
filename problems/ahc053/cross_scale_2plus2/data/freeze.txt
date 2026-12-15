@@ -1,0 +1,21 @@
+Frozen before the new holdout: same sealed 500-card deck and first 220
+assignments, same 1630ms cap. Prior V1 full solver is unchanged; the two
+new time-matched arms share 48 exact two-pile steps plus 7000 V1 steps
+before splitting into fine-only continuation versus hybrid 2+2 and fine.
+A separate pure bounded 2+2 sweep leaves card counts unchanged and is
+not a wall-time control. Primary metric is the sum of official rounded
+scores on 20 new official-generator seeds. Require gain >=3% and >=15 wins
+vs both full V1 and the common-start fine-only arm, no per-case loss greater
+than 2%, also lower total E, valid interactive output, tester-inclusive
+wall under 2s. Record max-pile errors and commitments beyond the exact
+fixed-two fine-only alternatives. No post-holdout tuning.
+Dev vs full V1: 4,923,967,578 -> 5,561,558,527 (+12.949%, 8W),
+sum E 402,974,996 -> 10,358,549. Dev vs matched fine: +13.268%.
+4b2bf7d52fc62fede64d8448098c73fb3011dad6ca7e2704529181e22a8599bf  publication/prior.cpp
+4f95cbe308b256d33a449c2caeaed5648887332f46d3c32c1b6c87df53754fde  publication/final_solver.cpp
+98ce09cf0cd46e65e6109d5ea4156c33563c45189e501627896b51d8ceefd2b4  publication/cross_scale.hpp
+0afe32a685d08ad9e5806fba4a3bea49d9ce05437c04c1cf64f73efa10d8ab15  publication/make_study.py
+33c1ca10154e25c64d6e7a03dd486746a39057c7e4f8922b80421a2240d3cc09  publication/unit_cross.cpp
+49541a53e176bc7a6a9583050f855a0ea153fff22939a5601e1742631c6ae3b7  publication/dev-seeds.txt
+fdf93f781ea0039708f2b231f161a5644f5cfe4476214460ddbba953a658df3b  publication/holdout-seeds.txt
+d9489617714a8b4ac57c82f010d7769d295a1d60406764e97ff2ea0827a67f95  publication/bare-seeds.txt
