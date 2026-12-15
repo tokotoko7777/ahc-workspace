@@ -15,7 +15,9 @@
 - **再訪AHC022**：本番3,000件・共通基準で **333,349,395,089→440,340,629,353点（206位相当）**。首位Jirotech 2,808,216,532,758点に未達。次は識別に効くセルだけ温度差を残す。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc022-adaptive-thermal-budget/README.md)
 - **再訪AHC025**：公式本番5,000件・同じrank_min集計で360,516,298,336→**373,537,799,245点（254位相当）**。首位 eijirou 492,836,832,577点に未達。高質問数で伸び、低中は同じ出力。次は複数候補列の境界を共有。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/2e8006a50069538e4b93a85599faa0720ed31c7b/docs/ahc025-monotone-crossing/README.md)
 - **再訪AHC030**：公式本番3,000件・ケース基準3件を全員に反映し、365,428,262,949→**686,012,826,122点（40位相当）**。首位 terry_u16 2,140,787,627,196点に未達。次は大きい場合の成分分布の畳み込みと掘削への切替。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/731ae499fa0f9249fc010940834e688e2c77a5a6/docs/ahc030-finite-joint-posterior/README.md)
-- **再訪中：AHC031**。日をまたいで境界を共有する配置を、既存の可変幅案および本番ケースと比較する。
+- **再訪AHC031**：本番2,000件で319,483,503,114→**356,103,335,894点（134位相当）**。首位saharan 1,722,250,219,489点に未達。ストレス12件で費用+5.44%のため既定は維持。次は固定幅での非連続な割当。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc031-temporal-spine/README.md)
+- **再訪AHC048**：本番2,000件で231,681,396,183→**234,169,781,763点（116位相当）**。首位montplusa 1,129,730,769,846点に未達。絶対費用−11.47%。次は分数の粒度を一部で増やし、不利な場合は整数側へ時間を返す。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves/README.md)
+- **再訪中：AHC051**。出口の相互作用への構造変更と、本番比較に使える公式データを調べる。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 

@@ -465,3 +465,12 @@
 | AHC069 | 空き区画の幾何評価 | 退園後の複数盤面を、配置候補ごとに作り直すと重い。 | 新しい長方形に影響される置き位置だけ差分。愚直と固定仕事を照合。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc069-departure-shapes/LIBRARY_FEEDBACK.md) |
 | AHC072 | 塔状態と操作の再生 | 単独搬出を対照にすると混色の上積みを過大評価する。 | 同色グループ2本を対照に、各塔の順序まで揃う窓だけ変更。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc072-mixed-window-split/LIBRARY_FEEDBACK.md) |
 | AHC022 | 正規ノイズ・割当 | 端の丸め・クリップで、無限域の正規分布と識別の難しさが変わる。 | 端点の確率質量を含む尤度。識別に必要な測定と配置費の両方で振幅を選ぶ。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc022-adaptive-thermal-budget/LIBRARY_FEEDBACK.md) |
+
+## 再訪の所感：AHC025・030・031・048（2026-12-16 JST）
+
+| 問題 | 部品 | 不便 | 回避策・状態 |
+|---|---|---|---|
+| AHC025 | 比較クエリのキャッシュ | 候補集合ごとに別の二分探索をすると同じ比較に予算を使う。 | 重軽が確定した単調列の境目を利用。次は異なる候補列で境界を共有。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc025-monotone-crossing/LIBRARY_FEEDBACK.md) |
+| AHC030 | 候補マスク・観測尤度 | 複数油田の位置の直積が急増し、同じ範囲のマスク和も繰り返し計算する。 | 掘削への応答が同じ位置をまとめる。マスク和のキャッシュは固定仕事で速いが、時限付き採否への影響は別。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc030-finite-joint-posterior/LIBRARY_FEEDBACK.md) |
+| AHC031 | 境界の時系列DP | 隣接日の切断位置・幅の差で遷移が重く、日別の調整では全体の壁差分を扱いにくい。 | 通し壁で上下を分割。横壁の軌道を圧縮DPとし、実入力の固定仕事で照合。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc031-temporal-spine/LIBRARY_FEEDBACK.md) |
+| AHC048 | 長方形割当て・色近傍探索 | 余りから供給する先を一件ずつ決めると競合する。分数量り出しの候補列挙も重い。 | 制約内でまとめて割り当て、除外時も再解法を比較。分数レシピの照合にk-d木を試した。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves/LIBRARY_FEEDBACK.md) |
