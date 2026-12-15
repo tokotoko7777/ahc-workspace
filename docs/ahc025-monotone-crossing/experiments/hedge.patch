@@ -1,0 +1,41 @@
+--- candidate.cpp
++++ hedge.cpp
+@@ -90,6 +90,9 @@
+ #define AHC025_PRUNE_MEMO 1
+ #endif
+ 
++#ifndef AHC025_HEDGE_SHARE
++#define AHC025_HEDGE_SHARE 50
++#endif
+ #ifndef AHC025_CHAIN_DEPTH
+ #define AHC025_CHAIN_DEPTH 4
+ #endif
+@@ -780,6 +783,28 @@
+ #endif
+ #ifndef AHC025_RANK_ONLY
+     if constexpr(AHC025_CERTIFIED)cert::plan(b,scale,book,rng,stop);
++    else if(d==2 && q>=10*n && scale.queries>=12) {
++      const int spendable=scale.queries-2;
++      const int qlegacy=spendable*AHC025_HEDGE_SHARE/100;
++      const auto before=b;const auto rngBefore=rng;
++      scale.queries=qlegacy;
++      b.balance(scale,rng,stop);
++      const auto legacy=b;
++      scale.queries+=spendable-qlegacy;
++      b=before;rng=rngBefore;
++      chain025::run(b,scale,book,rng,stop);
++      if(scale.queries>=2&&cert::Clock::now()<stop)b.balance(scale,rng,stop);
++      scale.queries+=2;
++      const auto x=cert::Set::from(legacy.group[0]), y=cert::Set::from(b.group[0]);
++      const auto all=x|cert::Set::from(legacy.group[1]);
++      auto ask=[&](cert::Set a,cert::Set b){
++        int s=book.infer(a,b);
++        return s!=cert::unknown?s:scale.cmp(a.items(),b.items());
++      };
++      const int sa=ask(x.cut(y),y.cut(x));
++      const int sb=sa?ask(chain025::intersection(x,y),all.cut(x|y)):0;
++      if(sa*sb<=0)b=legacy;
++    }
+     else {
+       if(AHC025_CHAIN_MODE && q>=AHC025_CHAIN_MIN_RATIO*n){
+         if constexpr(AHC025_CHAIN_PREFIX>0){

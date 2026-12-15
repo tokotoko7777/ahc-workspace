@@ -1,0 +1,301 @@
+--- prune-prior.cpp
++++ skyline.cpp
+@@ -90,6 +90,24 @@
+ #define AHC025_PRUNE_MEMO 1
+ #endif
+ 
++#ifndef AHC025_CHAIN_DEPTH
++#define AHC025_CHAIN_DEPTH 4
++#endif
++#ifndef AHC025_SKYLINE
++#define AHC025_SKYLINE 0
++#endif
++#ifndef AHC025_CHAIN_MIN_RATIO
++#define AHC025_CHAIN_MIN_RATIO 0
++#endif
++#ifndef AHC025_CHAIN_MODE
++#define AHC025_CHAIN_MODE 0
++#endif
++#ifndef AHC025_CHAIN_PREFIX
++#define AHC025_CHAIN_PREFIX 0
++#endif
++#ifndef AHC025_CHAIN_DIAGNOSTICS
++#define AHC025_CHAIN_DIAGNOSTICS 0
++#endif
+ namespace cert {
+ using namespace std;
+ using Clock=chrono::steady_clock;
+@@ -296,7 +314,7 @@
+         std::vector<Cache> history(d*d);
+         const int max_attempts=5*scale.queries;
+         for(int attempt=0;attempt<max_attempts&&scale.queries>=2;++attempt) {
+-            if constexpr(AHC025_DOMINANCE&&AHC025_PRUNE_MEMO)
++            if constexpr(AHC025_PRUNE_MEMO)
+                 if((attempt&15)==0 && cert::Clock::now()>=stop){
+                     ++cert::stats.deadline;
+                     break;
+@@ -511,6 +529,222 @@
+ }
+ } // namespace cert
+ 
++
++namespace chain025 {
++using namespace std;
++using cert::Set;
++using cert::Book;
++constexpr int unk=cert::unknown;
++struct Partition {Set a; double transfer=0;};
++struct Summary {int groups=0,paths=0,strict=0,one=0,multiple=0,midqueries=0,comparison=0,zero=0;} metrics;
++Set intersection(Set a,Set b){return a.cut(a.cut(b));}
++
++
++bool strictly_heavier(Set l,Set r,const vector<int>& rank){
++    Set x=l.cut(r),y=r.cut(l);
++    if(!y)return bool(x);
++    int nx=x.size(),ny=y.size();
++    if(nx<ny||nx>10||ny>10)return false;
++    array<int,10> a,c;int p=0,q=0;
++    x.each([&](int i){a[p++]=rank[i];});y.each([&](int i){c[q++]=rank[i];});
++    sort(a.begin(),a.begin()+p,greater<int>());sort(c.begin(),c.begin()+q,greater<int>());
++    for(int j=0;j<q;++j)if(a[j]<=c[j])return false;
++    return true;
++}
++struct Bounds {
++    Set universe{};
++    vector<pair<Set,int>> front;
++    int query(Set x,const vector<int>& rank){
++        for(auto i=front.rbegin();i!=front.rend();++i){
++            auto [y,sign]=*i;
++            if(x==y)return sign;
++            if(sign>=0&&strictly_heavier(x,y,rank))return 1;
++            if(sign<=0&&strictly_heavier(y,x,rank))return -1;
++        }
++        return unk;
++    }
++    void add(Set x,int sign,const vector<int>& rank){
++        if(sign==0){if(front.size()==12)front.erase(front.begin());front.emplace_back(x,sign);return;}
++        for(int i=0;i<int(front.size());){
++            auto [y,sgn]=front[i];
++            if(x==y){assert(sign==sgn);return;}
++            if(sign==sgn && (sign>0?strictly_heavier(x,y,rank):strictly_heavier(y,x,rank)))return;
++            if(sign==sgn && (sign>0?strictly_heavier(y,x,rank):strictly_heavier(x,y,rank))){
++                front.erase(front.begin()+i);continue;
++            }
++            ++i;
++        }
++        if(front.size()==12)front.erase(front.begin());
++        front.emplace_back(x,sign);
++    }
++};
++template<class Ask>
++int exact_along(const vector<Partition>& p,Set all,int sign,Ask ask,int allowance,int first,
++                int& mids,int& endpoint_tests) {
++    // For increasing k, the weight of p[k].a decreases strictly.
++    assert(p.size()>=2 && sign>0 && first>0 && first<int(p.size()));
++    int low=0, high=p.size(); // low known heavy; high known light (or sentinel)
++    int current=first;
++    while(high-low>1 && allowance>0 && current>low && current<high){
++        const Set a=p[current].a;
++        const auto [sgn,cost]=ask(a,all.cut(a));
++        if(sgn==unk)break;
++        allowance-=cost;mids+=cost;
++        if(sgn==0)return current;
++        if(sgn>0)low=current;
++        else high=current;
++        if(allowance<=1)break;
++        if(high==int(p.size())){
++            current=min(high-1,low+max(1,(low+1)/2));
++        }else current=(high+low)/2;
++    }
++    if(high<int(p.size()) && allowance>0){
++        // The two orientations differ. Squared difference is ordered by
++        // (w(low)-w(high)) * (w(low)+w(high)-w(all)), first term > 0.
++        const Set a=p[low].a,b=p[high].a;
++        const auto [v,cost]=ask(intersection(a,b),all.cut(a|b));
++        endpoint_tests+=cost;
++        if(v!=unk && v>0)return high;
++    }
++    return low; // Same side as the incumbent and no heavier.
++}
++
++vector<Partition> stairs(const Balancer& b,int ga,int gb,Set a,double target,mt19937& rng,int mode) {
++    vector<Partition> p{{a,0}};
++    const auto& src=b.group[ga]; const auto& dst=b.group[gb];
++    int x=-1,y=-1;double best=1e100,base=0;
++    for(int j:src){
++        auto offer=[&](int k){
++            if(k>=0 && b.rank[j]<=b.rank[k])return;
++            double t=b.w[j]-(k<0?0:b.w[k]);
++            double cost=abs(t-target)+(t>target?.08:0)*t + .024*generate_canonical<double,32>(rng);
++            if(cost<best)x=j,y=k,best=cost,base=t;
++        };
++        if(src.size()>1)offer(-1);
++        for(int k:dst)offer(k);
++    }
++    if(x<0)return p;
++    vector<pair<double,pair<int,int>>> seq{{base,{x,y}}},down,up;
++    int ox=x,oy=y;
++    // Move the fixed one-swap grid's column/row along certified monotone
++    // comparisons. Equal buckets are not sorted by ID.
++    const int length=mode==1?3:5;
++    for(int sd:{-1,1}){
++        x=ox;y=oy;
++        auto& list=sd<0?down:up;
++        for(int k=0;k<length;++k){
++            int nx=-1,ny=-2;double step=1e100,cur=b.w[x]-(y<0?0:b.w[y]);
++            auto go=[&](int j,int l){
++                if(l>=0 && b.rank[j]<=b.rank[l])return;
++                double t=b.w[j]-(l<0?0:b.w[l]);
++                double cost=abs(t-cur);
++                if(cost<step)step=cost,nx=j,ny=l;
++            };
++            for(int j:src)if(sd*(b.rank[j]-b.rank[x])>0)go(j,y);
++            if(y>=0&&sd>0&&src.size()>1)go(x,-1);
++            for(int j:dst)if(y<0?sd<0:sd*(b.rank[y]-b.rank[j])>0)go(x,j);
++            if(nx<0)break;
++            x=nx;y=ny;
++            list.push_back({b.w[x]-(y<0?0:b.w[y]),{x,y}});
++        }
++    }
++    reverse(down.begin(),down.end());
++    auto push=[&](auto z){
++        const auto [d,m]=z;const auto [x,y]=m;
++        Set state=a.cut(Set::one(x));if(y>=0)state.add(y);
++        assert(state);
++        p.push_back({state,d});
++    };
++    for(auto z:down)push(z);
++    push(seq[0]);
++    for(auto z:up)push(z);
++    return p;
++}
++vector<Partition> compound(const Balancer& b,int ga,int gb,Set first,double target,mt19937& rng){
++    vector<Partition> p{{first,0}};
++    const Set all=first|Set::from(b.group[gb]);
++    Set a=first,c=all.cut(a); double moved=0;
++    // A chain whose later members may differ on several items, not merely
++    // multiple proposals which are each one swap from the original.
++    for(int k=0;k<9;++k){
++        int x=-1,y=-2;double best=1e100,dt=0;
++        double gap=k==0?target*.55:target*.42;
++        auto offer=[&](int i,int j){
++            if(j>=0&&b.rank[i]<=b.rank[j])return;
++            const double delta=b.w[i]-(j<0?0:b.w[j]);
++            const double h=abs(delta-gap)+.024*generate_canonical<double,32>(rng);
++            if(h<best)best=h,x=i,y=j,dt=delta;
++        };
++        int n=a.size();
++        a.each([&](int i){
++            if(n>1)offer(i,-1);
++            c.each([&](int j){offer(i,j);});
++        });
++        if(x<0)break;
++        a=a.cut(Set::one(x));if(y>=0)a.add(y);
++        c=all.cut(a);moved+=dt;p.push_back({a,moved});
++    }
++    return p;
++}
++void run(Balancer& b,Scale& scale,Book& book,mt19937& rng,cert::Clock::time_point stop){
++    struct Memo {int a=-1,b=-1,fail=0; Bounds bounds;};
++    vector<Memo> mem(b.d*b.d);
++    const int maxit=scale.queries*4+20;
++    for(int it=0;it<maxit && scale.queries>=2;++it){
++        if((it&7)==0&&cert::Clock::now()>=stop){++cert::stats.deadline;break;}
++        int a=rng()%b.d,c=rng()%b.d;
++        if(a==c)continue;
++        if(it%3==0)for(int i=0;i<2;++i){
++            int x=rng()%b.d,y=rng()%b.d;
++            if(x!=y&&abs(b.load[x]-b.load[y])>abs(b.load[a]-b.load[c]))a=x,c=y;
++        }
++        if(a>c)swap(a,c);
++        auto& m=mem[a*b.d+c];
++        if(m.a!=b.version[a]||m.b!=b.version[c])m={b.version[a],b.version[c],0,{}};
++        if(m.fail>=8)continue;
++        const int remaining=scale.queries;
++        Set u=Set::from(b.group[a]),v=Set::from(b.group[c]),all=u|v;
++        auto ask=[&](Set lhs,Set rhs)->pair<int,int>{
++            int s=book.infer(lhs,rhs);
++            const bool bracket=AHC025_SKYLINE && (lhs|rhs)==all && !intersection(lhs,rhs);
++            if(bracket&&m.bounds.universe!=all)m.bounds={all,{}};
++            if(s!=unk){if(bracket)m.bounds.add(lhs,s,b.rank);return {s,0};}
++            if(bracket){s=m.bounds.query(lhs,b.rank);if(s!=unk){++metrics.zero;return {s,0};}}
++            if(scale.queries==0)return {unk,0};
++            s=scale.cmp(lhs.items(),rhs.items());
++            if(bracket)m.bounds.add(lhs,s,b.rank);
++            return {s,1};
++        };
++        ++metrics.groups;
++        const auto [s,orientation]=ask(u,v);
++        if(!s||s==unk || scale.queries==0){++m.fail;continue;}
++        if(s<0){swap(a,c);swap(u,v);}
++        const double mag=(.041+.19*generate_canonical<double,32>(rng))*sqrt(double(b.n)/b.d);
++        const double target=abs(b.load[a]-b.load[c])*.5+mag;
++        auto path=(AHC025_CHAIN_MODE==2 || (AHC025_CHAIN_MODE>=3 && it%3==1))
++                ?compound(b,a,c,u,target,rng):stairs(b,a,c,u,target,rng,AHC025_CHAIN_MODE);
++        if(path.size()<=1){++m.fail;continue;}
++        int preferred=1;
++        for(int j=2;j<int(path.size());++j)
++            if(abs(path[j].transfer-target)<abs(path[preferred].transfer-target))preferred=j;
++        int allowance=min(scale.queries,(AHC025_CHAIN_MODE==1?3:AHC025_CHAIN_DEPTH));
++        if(remaining<=4)allowance=min(allowance,remaining-orientation);
++        ++metrics.paths;
++        const int k=exact_along(path,all,1,ask,allowance,preferred,metrics.midqueries,metrics.comparison);
++        if(!k){++m.fail;continue;}
++        const Set x=u.cut(path[k].a),y=path[k].a.cut(u);
++        ++metrics.strict;
++        if(x.size()+y.size()>2){++metrics.multiple;++cert::stats.compound;}else ++metrics.one;
++        cert::trace(a,c,x,y);++cert::stats.legacyMoves;
++        const Set dest=path[k].a,other=all.cut(dest);
++        double dt=path[k].transfer;
++        x.each([&](int i){b.where[i]=c;}); y.each([&](int i){b.where[i]=a;});
++        b.group[a]=dest.items(); b.group[c]=other.items();
++        b.load[a]-=dt;b.load[c]+=dt;
++        ++b.version[a];++b.version[c];
++    }
++}
++} // namespace chain025
+ #ifndef AHC025_CERT_TEST
+ int main() {
+     std::ios::sync_with_stdio(false);std::cin.tie(nullptr);
+@@ -518,8 +752,8 @@
+     if(!(std::cin>>n>>d>>q)) return 1;
+     const auto stop=cert::Clock::now()+std::chrono::milliseconds(1320);
+     Scale scale{q};
+-    cert::Book book(AHC025_CERTIFIED?q:0);
+-    if constexpr(AHC025_CERTIFIED)scale.memory=&book;
++    cert::Book book((AHC025_CERTIFIED||AHC025_CHAIN_MODE)?q:0);
++    if constexpr(AHC025_CERTIFIED||AHC025_CHAIN_MODE)scale.memory=&book;
+     std::mt19937 rng(5911291);
+     std::vector<int> items(n);std::iota(items.begin(),items.end(),0);
+ #ifndef AHC025_RANK_ONLY
+@@ -546,7 +780,18 @@
+ #endif
+ #ifndef AHC025_RANK_ONLY
+     if constexpr(AHC025_CERTIFIED)cert::plan(b,scale,book,rng,stop);
+-    else b.balance(scale,rng,stop);
++    else {
++      if(AHC025_CHAIN_MODE && q>=AHC025_CHAIN_MIN_RATIO*n){
++        if constexpr(AHC025_CHAIN_PREFIX>0){
++          const int reserved=scale.queries*(100-AHC025_CHAIN_PREFIX)/100;
++          scale.queries-=reserved;
++          b.balance(scale,rng,stop);
++          scale.queries+=reserved;
++        }
++        if(q>=AHC025_CHAIN_MIN_RATIO*n)chain025::run(b,scale,book,rng,stop);
++        if(scale.queries>=2&&cert::Clock::now()<stop)b.balance(scale,rng,stop);
++      }else b.balance(scale,rng,stop);
++    }
+ #endif
+     cert::stats.used=cert::stats.remaining-scale.queries;
+     cert::stats.dummy=scale.queries;
+@@ -562,5 +807,10 @@
+     while(scale.queries) scale.single(0,1);
+     for(int i=0;i<n;++i) std::cout<<b.where[i]<<(i+1==n?'\n':' ');
+     std::cout<<std::flush;
++#if AHC025_CHAIN_DIAGNOSTICS
++    auto g=chain025::metrics;
++    cerr<<"CHAIN "<<g.groups<<' '<<g.paths<<' '<<g.strict<<' '<<g.one<<' '
++        <<g.multiple<<' '<<g.midqueries<<' '<<g.comparison<<'\n';
++#endif
+ }
+ #endif
