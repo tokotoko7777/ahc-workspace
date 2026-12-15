@@ -1,0 +1,392 @@
+{
+  "frozen": {
+    "cases": 20,
+    "optima": 0,
+    "area_zero": 10,
+    "max_wall": 0.196278,
+    "median_wall": 0.0253115,
+    "median_score": 422489.0,
+    "var_width_cases": 0,
+    "score": 25170260,
+    "area": 12083000,
+    "h": 13087240,
+    "v": 0,
+    "regimes_actual": 20,
+    "fixed_trials": 0,
+    "block_trials": 0,
+    "pruned": 0,
+    "aligned": 0,
+    "updates": 0,
+    "tries": 0,
+    "duplicate": 0,
+    "cached": 0
+  },
+  "fixedstart": {
+    "cases": 20,
+    "optima": 0,
+    "area_zero": 11,
+    "max_wall": 0.226816,
+    "median_wall": 0.025465,
+    "median_score": 404716.0,
+    "var_width_cases": 0,
+    "score": 25130108,
+    "area": 12082900,
+    "h": 13047188,
+    "v": 0,
+    "regimes_actual": 20,
+    "fixed_trials": 20,
+    "block_trials": 0,
+    "pruned": 0,
+    "aligned": 21,
+    "updates": 1,
+    "tries": 0,
+    "duplicate": 0,
+    "cached": 0
+  },
+  "blockstart": {
+    "cases": 20,
+    "optima": 0,
+    "area_zero": 13,
+    "max_wall": 0.218481,
+    "median_wall": 0.025994,
+    "median_score": 402413.0,
+    "var_width_cases": 2,
+    "score": 24339836,
+    "area": 11420500,
+    "h": 12913316,
+    "v": 6000,
+    "regimes_actual": 23,
+    "fixed_trials": 20,
+    "block_trials": 20,
+    "pruned": 0,
+    "aligned": 41,
+    "updates": 3,
+    "tries": 0,
+    "duplicate": 0,
+    "cached": 20
+  },
+  "static": {
+    "cases": 20,
+    "optima": 0,
+    "area_zero": 11,
+    "max_wall": 2.193106,
+    "median_wall": 2.1606255,
+    "median_score": 401817.0,
+    "var_width_cases": 0,
+    "score": 24319950,
+    "area": 11408900,
+    "h": 12911030,
+    "v": 0,
+    "regimes_actual": 20,
+    "fixed_trials": 329805,
+    "block_trials": 0,
+    "pruned": 328727,
+    "aligned": 1378,
+    "updates": 37,
+    "tries": 9932122,
+    "duplicate": 9602337,
+    "cached": 400
+  },
+  "mobile": {
+    "cases": 20,
+    "optima": 0,
+    "area_zero": 17,
+    "max_wall": 2.172755,
+    "median_wall": 2.1591385,
+    "median_score": 118349.0,
+    "var_width_cases": 20,
+    "score": 3821188,
+    "area": 85500,
+    "h": 1725668,
+    "v": 2010000,
+    "regimes_actual": 308,
+    "fixed_trials": 84490,
+    "block_trials": 51661,
+    "pruned": 96465,
+    "aligned": 39690,
+    "updates": 508,
+    "tries": 6884416,
+    "duplicate": 6748305,
+    "cached": 35528
+  },
+  "static_vs_frozen": {
+    "n": 20,
+    "delta": -850310,
+    "wtl": [
+      11,
+      9,
+      0
+    ],
+    "median_delta": -1587.0,
+    "worst_delta": 0,
+    "median_ratio": 0.989223023028809,
+    "mean_ratio": 0.9225371843838945,
+    "area_delta": -674100,
+    "h_delta": -176210,
+    "v_delta": 0,
+    "losses": [],
+    "slack": {
+      "large": {
+        "n": 7,
+        "delta": -153740,
+        "wtl": [
+          7,
+          0,
+          0
+        ],
+        "median_delta": -17680,
+        "worst_delta": -1502,
+        "median_ratio": 0.8751143260996093,
+        "mean_ratio": 0.8456700460342792,
+        "area_delta": 0,
+        "h_delta": -153740,
+        "v_delta": 0,
+        "losses": []
+      },
+      "middle": {
+        "n": 10,
+        "delta": -696570,
+        "wtl": [
+          4,
+          6,
+          0
+        ],
+        "median_delta": 0.0,
+        "worst_delta": 0,
+        "median_ratio": 1.0,
+        "mean_ratio": 0.9531053365437936,
+        "area_delta": -674100,
+        "h_delta": -22470,
+        "v_delta": 0,
+        "losses": []
+      },
+      "tight": {
+        "n": 3,
+        "delta": 0,
+        "wtl": [
+          0,
+          3,
+          0
+        ],
+        "median_delta": 0,
+        "worst_delta": 0,
+        "median_ratio": 1.0,
+        "mean_ratio": 1.0,
+        "area_delta": 0,
+        "h_delta": 0,
+        "v_delta": 0,
+        "losses": []
+      }
+    }
+  },
+  "mobile_vs_frozen": {
+    "n": 20,
+    "delta": -21349072,
+    "wtl": [
+      20,
+      0,
+      0
+    ],
+    "median_delta": -287271.5,
+    "worst_delta": -3788,
+    "median_ratio": 0.2831807013693338,
+    "mean_ratio": 0.3097032063106356,
+    "area_delta": -11997500,
+    "h_delta": -11361572,
+    "v_delta": 2010000,
+    "losses": [],
+    "slack": {
+      "large": {
+        "n": 7,
+        "delta": -772261,
+        "wtl": [
+          7,
+          0,
+          0
+        ],
+        "median_delta": -77837,
+        "worst_delta": -3788,
+        "median_ratio": 0.3636131819340903,
+        "mean_ratio": 0.4025552081295251,
+        "area_delta": 0,
+        "h_delta": -968261,
+        "v_delta": 196000,
+        "losses": []
+      },
+      "middle": {
+        "n": 10,
+        "delta": -8629923,
+        "wtl": [
+          10,
+          0,
+          0
+        ],
+        "median_delta": -330349.5,
+        "worst_delta": -48566,
+        "median_ratio": 0.23200279833928444,
+        "mean_ratio": 0.31654823331488213,
+        "area_delta": -2019500,
+        "h_delta": -8002423,
+        "v_delta": 1392000,
+        "losses": []
+      },
+      "tight": {
+        "n": 3,
+        "delta": -11946888,
+        "wtl": [
+          3,
+          0,
+          0
+        ],
+        "median_delta": -4549618,
+        "worst_delta": -2344760,
+        "median_ratio": 0.07171342028052564,
+        "mean_ratio": 0.07023177871907162,
+        "area_delta": -9978000,
+        "h_delta": -2390888,
+        "v_delta": 422000,
+        "losses": []
+      }
+    }
+  },
+  "blockstart_vs_fixedstart": {
+    "n": 20,
+    "delta": -790272,
+    "wtl": [
+      2,
+      18,
+      0
+    ],
+    "median_delta": 0.0,
+    "worst_delta": 0,
+    "median_ratio": 1.0,
+    "mean_ratio": 0.9778764348791191,
+    "area_delta": -662400,
+    "h_delta": -133872,
+    "v_delta": 6000,
+    "losses": [],
+    "slack": {
+      "large": {
+        "n": 7,
+        "delta": 0,
+        "wtl": [
+          0,
+          7,
+          0
+        ],
+        "median_delta": 0,
+        "worst_delta": 0,
+        "median_ratio": 1.0,
+        "mean_ratio": 1.0,
+        "area_delta": 0,
+        "h_delta": 0,
+        "v_delta": 0,
+        "losses": []
+      },
+      "middle": {
+        "n": 10,
+        "delta": -790272,
+        "wtl": [
+          2,
+          8,
+          0
+        ],
+        "median_delta": 0.0,
+        "worst_delta": 0,
+        "median_ratio": 1.0,
+        "mean_ratio": 0.9557528697582381,
+        "area_delta": -662400,
+        "h_delta": -133872,
+        "v_delta": 6000,
+        "losses": []
+      },
+      "tight": {
+        "n": 3,
+        "delta": 0,
+        "wtl": [
+          0,
+          3,
+          0
+        ],
+        "median_delta": 0,
+        "worst_delta": 0,
+        "median_ratio": 1.0,
+        "mean_ratio": 1.0,
+        "area_delta": 0,
+        "h_delta": 0,
+        "v_delta": 0,
+        "losses": []
+      }
+    }
+  },
+  "mobile_vs_static": {
+    "n": 20,
+    "delta": -20498762,
+    "wtl": [
+      20,
+      0,
+      0
+    ],
+    "median_delta": -274251.0,
+    "worst_delta": -2286,
+    "median_ratio": 0.3206641453045449,
+    "mean_ratio": 0.3448413241986102,
+    "area_delta": -11323400,
+    "h_delta": -11185362,
+    "v_delta": 2010000,
+    "losses": [],
+    "slack": {
+      "large": {
+        "n": 7,
+        "delta": -618521,
+        "wtl": [
+          7,
+          0,
+          0
+        ],
+        "median_delta": -52828,
+        "worst_delta": -2286,
+        "median_ratio": 0.4517472190953436,
+        "mean_ratio": 0.4842824768743761,
+        "area_delta": 0,
+        "h_delta": -814521,
+        "v_delta": 196000,
+        "losses": []
+      },
+      "middle": {
+        "n": 10,
+        "delta": -7933353,
+        "wtl": [
+          10,
+          0,
+          0
+        ],
+        "median_delta": -329039.0,
+        "worst_delta": -48566,
+        "median_ratio": 0.2581732722309642,
+        "mean_ratio": 0.3296153809694356,
+        "area_delta": -1345400,
+        "h_delta": -7979953,
+        "v_delta": 1392000,
+        "losses": []
+      },
+      "tight": {
+        "n": 3,
+        "delta": -11946888,
+        "wtl": [
+          3,
+          0,
+          0
+        ],
+        "median_delta": -4549618,
+        "worst_delta": -2344760,
+        "median_ratio": 0.07171342028052564,
+        "mean_ratio": 0.07023177871907162,
+        "area_delta": -9978000,
+        "h_delta": -2390888,
+        "v_delta": 422000,
+        "losses": []
+      }
+    }
+  }
+}
