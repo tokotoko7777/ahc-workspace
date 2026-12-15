@@ -1,0 +1,6 @@
+# 正式比較の根拠
+
+- [公式問題](https://atcoder.jp/contests/ahc031/tasks/ahc031_a)、[公式質問](https://atcoder.jp/contests/ahc031/clarifications)、[公式ツール](https://img.atcoder.jp/ahc031/PJcas1sL.zip)のみからルールと採点を確認。3秒、1024MiB。絶対費用は 1＋100×不足面積＋両日の壁の対称差。小さいほど良い。相対点は大きいほど良い。
+- [最終順位](https://atcoder.jp/contests/ahc031/results/json)、[本番seed](https://img.atcoder.jp/ahc031/seeds.txt)、[ケース対応表](https://img.atcoder.jp/ahc_standings/ahc031/input.csv)、[ケース別絶対点](https://img.atcoder.jp/ahc_standings/ahc031/result.csv)。真正2,000件、1,059参加者。対応表の連結ハッシュまで前の監査と一致させ、各ケースで `floor((2*10^9*最小費用+自身費用)/(2*自身費用))` を求め、その後で合計する。
+- 旧[時系列spine](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc031-temporal-spine/README.md) の同条件本番点は356,103,335,894（134位相当）、`saharan` は1,722,250,219,489。旧の集計は [prior-authentic.json](results/prior-authentic.json)。本番の同一性と必要な全員共通分母の検証は `audit.py`。公式に提出はしない。
+- main [9fb8153](https://github.com/tokotoko7777/ahc-workspace/commit/9fb81532ac1f2092309b1e2887756e6c590c9c4d)、過去の `fixed-strips` / `official-audit` / `wall-alignment` の各AHC031枝、全状態PR検索（タイトルAHC031で該当なし）、研究枝に公開された旧ソース [blob 95580f4](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc031-temporal-spine/candidate.cpp) を照合。参加者コード・提出・解説・動画を読まず、他の情報源を仮説に使っていない。
