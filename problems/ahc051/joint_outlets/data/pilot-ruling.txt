@@ -1,0 +1,9 @@
+Unusable pilot by design: the old initial graft's dynamic cutoff (twice the
+measured warm preparation time) could stop at different states. On dev
+file 0003, the continued control reported warm 476807918 / signature
+1885778357340252439, whereas the separately executed legacy reference
+scored 487232945 / signature 1566536079255700427. Reject this pilot from
+score comparisons. Replay the same dev inputs with identical fixed work:
+five original starter geometries and at most four original grafts,
+until the common hard deadline if needed. The old adaptive code is retained
+as a distinct arm. Check fixed-warm score AND full output-state signature.

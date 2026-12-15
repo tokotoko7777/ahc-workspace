@@ -1,0 +1,21 @@
+Freeze before building the 20 unseen inputs. Main outcome: total official
+absolute cost (smaller better), comparing control and joint with the exact
+same fixed-work graft start, identical search-time scope (1,380 ms from
+startup) and independently checked final outputs. Both can graft/refit
+and restart using the old mechanisms; joint also spends time on exact
+reconnection sweeps. The fixed-placement/assignment arm is a separate
+causal diagnostic, not the time-matched comparison.
+Adoption gate: reduction at least 2.00%, at least 12 of 20 wins,
+no single input worse by over 12.0%, no invalid output, and <2.0s.
+Warm full-state signature must be identical per input. No post-holdout tuning.
+Development only: 8 common starts; control 3,359,338,991 and joint
+2,944,613,871 absolute sum (-12.35%, 7W1L). Separately fixed assignment
+and placement 4,350,566,820 to 4,270,801,549; 5W3T.
+3cfa8dc31e9f292ed001a0bd495ffc23a2a8aeca3245910d54126642e5b91f1f  publication/incumbent.cpp
+d637fc812519143ea942f230aa43a1e55ef9534fe5d3f645a0e77bbc372cce9c  publication/final_solver.cpp
+b3004768373010a55f7766a2c4c66b688feefc44d3811f9b3573c75c2c26010a  publication/joint_outlets.hpp
+34295d73726af9109660f697f445e9bf1b58ba678758f52a78552bc7329ec726  publication/make_study.py
+f0b52110358e3ca70de5306f1a526c02b575c3ac57e33a2eafad210714c813a3  publication/unit_outlets.cpp
+cf37d3082da24fbc5419a9159f96d9ca89b4ad301e7a2ab499eb637c5de7f47f  publication/dev-seeds.txt
+1529d81677ab61023db848efe1eeedc4b471064e5f4acff14e324d4589167a5d  publication/holdout-seeds.txt
+2790dfec4fd724fcd17c66442010b2724dc4bae92b5a05bdb5ea92282a67f1c0  publication/bare-seeds.txt

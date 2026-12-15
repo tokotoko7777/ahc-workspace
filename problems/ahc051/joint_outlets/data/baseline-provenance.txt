@@ -1,0 +1,11 @@
+Source inspected: public main 9fb81532ac1f2092309b1e2887756e6c590c9c4d
+(no AHC051 solver), relevant branch results codex/ahc051-official-audit-20261121,
+codex/ahc051-planar-reconvergence-20261121 and
+codex/ahc051-planar-split-fit-20261121, no matching PRs. Current strongest
+graft solver Git blob b20b9ea257d35a35d7111f2edfb8a18525c169fc on both audit
+and reconvergence branches. The historical audit pinned this solver at
+858e24331cd9b2b1ad0c114c91e72d341f552d18. The legacy arm simply bundles
+these source modules and sets GCC O3 in-source for plain GNU C++23.
+Official nonoverlap files were verified before generation:
+sys seeds SHA-256 b61fb5678d480a79e25a50141403e14e8e245d5699e90aa53d4fad893e10dee8
+demo seeds SHA-256 6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0

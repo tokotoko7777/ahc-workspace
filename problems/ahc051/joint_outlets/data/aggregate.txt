@@ -1,0 +1,38 @@
+[dev-results] 8 cases / 40 official+independent outputs: N=5..20
+  control: mean=419,917,373.88 installed=50.750, active=50.750, proc=82/82, wall sum=11.095497s median=1.386104s max=1.392462s
+   trials=8, sweeps=0, sites=0, legal=0, blocked=0, ancestor=0, dots=0, changed=0, topology=0, both=0, earlier=0, revived=0, bypass=0, same=0, grafts=300, restarts=0; gain through accepted edits=0.000000
+  fixed: mean=533,850,193.62 installed=13.250, active=13.000, proc=78/82, wall sum=0.340631s median=0.016701s max=0.157297s
+   trials=0, sweeps=19, sites=264, legal=1,739, blocked=4,813, ancestor=1,036, dots=66,575, changed=24, topology=15, both=10, earlier=6, revived=2, bypass=2, same=0, grafts=0, restarts=0; gain through accepted edits=0.795325
+  incumbent: mean=543,820,852.50 installed=13.250, active=13.250, proc=82/82, wall sum=0.351986s median=0.015711s max=0.173528s
+   trials=0, sweeps=0, sites=0, legal=0, blocked=0, ancestor=0, dots=0, changed=0, topology=0, both=0, earlier=0, revived=0, bypass=0, same=0, grafts=0, restarts=0; gain through accepted edits=0.000000
+  joint: mean=368,076,733.88 installed=51.000, active=50.625, proc=78/82, wall sum=11.090680s median=1.384661s max=1.393629s
+   trials=8, sweeps=154, sites=4,823, legal=22,291, blocked=122,518, ancestor=69,063, dots=535,926, changed=258, topology=225, both=30, earlier=44, revived=5, bypass=4, same=3, grafts=302, restarts=0; gain through accepted edits=2.457989
+  legacy: mean=547,326,293.62 installed=13.000, active=13.000, proc=82/82, wall sum=0.289295s median=0.015341s max=0.154011s
+  incumbent -> fixed: 4,350,566,820 -> 4,270,801,549 (-1.83345%), 5W 3T 0L, median Δ=-4,945,252.0, extremes=-37,461,388/+0, worst=+0.00000% seed=8367010410799892616
+  incumbent -> control: 4,350,566,820 -> 3,359,338,991 (-22.78388%), 8W 0T 0L, median Δ=-111,706,206.0, extremes=-170,674,136/-100,445,179, worst=-16.14179% seed=2328146456098541780
+  incumbent -> joint: 4,350,566,820 -> 2,944,613,871 (-32.31655%), 8W 0T 0L, median Δ=-181,350,340.0, extremes=-256,868,096/-89,653,167, worst=-12.88038% seed=2328146456098541780
+  control -> joint: 3,359,338,991 -> 2,944,613,871 (-12.34544%), 7W 0T 1L, median Δ=-68,835,004.0, extremes=-86,193,960/+22,700,840, worst=+3.88919% seed=2328146456098541780
+[holdout-results] 20 cases / 100 official+independent outputs: N=5..20
+  control: mean=474,096,106.40 installed=46.250, active=46.250, proc=275/275, wall sum=27.723535s median=1.384862s max=1.398734s
+   trials=25, sweeps=0, sites=0, legal=0, blocked=0, ancestor=0, dots=0, changed=0, topology=0, both=0, earlier=0, revived=0, bypass=0, same=0, grafts=761, restarts=5; gain through accepted edits=0.000000
+  fixed: mean=581,840,104.30 installed=16.750, active=16.000, proc=244/275, wall sum=1.354488s median=0.065052s max=0.153290s
+   trials=0, sweeps=52, sites=866, legal=6,611, blocked=18,555, ancestor=4,034, dots=280,463, changed=74, topology=57, both=12, earlier=20, revived=2, bypass=18, same=1, grafts=0, restarts=0; gain through accepted edits=2.648188
+  incumbent: mean=590,955,573.55 installed=16.750, active=16.750, proc=275/275, wall sum=1.443555s median=0.067280s max=0.218541s
+   trials=0, sweeps=0, sites=0, legal=0, blocked=0, ancestor=0, dots=0, changed=0, topology=0, both=0, earlier=0, revived=0, bypass=0, same=0, grafts=0, restarts=0; gain through accepted edits=0.000000
+  joint: mean=442,807,542.65 installed=47.850, active=47.000, proc=249/275, wall sum=27.710268s median=1.384523s max=1.396773s
+   trials=22, sweeps=345, sites=10,313, legal=56,149, blocked=300,420, ancestor=118,037, dots=1,769,031, changed=562, topology=496, both=56, earlier=108, revived=9, bypass=20, same=9, grafts=672, restarts=2; gain through accepted edits=7.231702
+  legacy: mean=592,254,971.65 installed=16.650, active=16.650, proc=275/275, wall sum=1.284156s median=0.059411s max=0.151827s
+  incumbent -> fixed: 11,819,111,471 -> 11,636,802,086 (-1.54250%), 18W 2T 0L, median Δ=-7,825,387.5, extremes=-30,910,209/+0, worst=+0.00000% seed=16712473954451156606
+  incumbent -> control: 11,819,111,471 -> 9,481,922,128 (-19.77466%), 20W 0T 0L, median Δ=-115,211,347.5, extremes=-173,995,543/-53,444,068, worst=-7.42271% seed=13799807218672906828
+  incumbent -> joint: 11,819,111,471 -> 8,856,150,853 (-25.06923%), 20W 0T 0L, median Δ=-138,465,248.0, extremes=-259,907,557/-57,741,061, worst=-8.53711% seed=2436571929433027236
+  control -> joint: 9,481,922,128 -> 8,856,150,853 (-6.59962%), 18W 0T 2L, median Δ=-16,366,353.5, extremes=-123,255,606/+7,478,377, worst=+1.22369% seed=2436571929433027236
+[bare-results] 8 cases / 32 official+independent outputs: N=6..19
+  control: mean=428,878,475.00 installed=48.250, active=48.250, proc=91/91, wall sum=11.079078s median=1.384397s max=1.387937s
+  incumbent: mean=566,537,627.62 installed=14.375, active=14.375, proc=91/91, wall sum=0.299390s median=0.024910s max=0.130069s
+   trials=0, sweeps=0, sites=0, legal=0, blocked=0, ancestor=0, dots=0, changed=0, topology=0, both=0, earlier=0, revived=0, bypass=0, same=0, grafts=0, restarts=0; gain through accepted edits=0.000000
+  joint: mean=388,851,450.25 installed=49.000, active=48.625, proc=86/91, wall sum=11.074655s median=1.384631s max=1.385381s
+  legacy: mean=568,669,754.25 installed=14.125, active=14.125, proc=91/91, wall sum=0.263448s median=0.026567s max=0.085130s
+  incumbent -> control: 4,532,301,021 -> 3,431,027,800 (-24.29832%), 8W 0T 0L, median Δ=-137,347,349.5, extremes=-198,932,891/-89,605,763, worst=-13.73672% seed=5696500709549367044
+  incumbent -> joint: 4,532,301,021 -> 3,110,811,602 (-31.36353%), 8W 0T 0L, median Δ=-181,024,558.0, extremes=-216,992,422/-113,918,080, worst=-18.82831% seed=2498365863421696822
+  control -> joint: 3,431,027,800 -> 3,110,811,602 (-9.33295%), 8W 0T 0L, median Δ=-28,721,041.5, extremes=-91,560,854/-8,192,151, worst=-1.64069% seed=2498365863421696822
+All verified solver outputs=172, max wall=1.39873447s
