@@ -1,0 +1,5 @@
+# 公式と既存成果への照合
+
+- [公式問題](https://atcoder.jp/contests/ahc054/tasks/ahc054_a)、[公式質問](https://atcoder.jp/contests/ahc054/clarifications)、[公式ツールv2](https://img.atcoder.jp/ahc054/YDAxDRZr_v2.zip)。2秒、1024MiB。合法な到達経路と既知セルへ壁を置かないことを独立にチェック。得点は冒険者の移動回数。採点上の時間は -1 後の公式継続を除くが、今回のローカル壁時計は含む。
+- [真正3,000seed](https://img.atcoder.jp/ahc054/seeds.txt)、[ケース対応](https://img.atcoder.jp/ahc_standings/ahc054/input.csv)、[ケース別絶対点](https://img.atcoder.jp/ahc_standings/ahc054/result.csv)、[公式結果JSON](https://atcoder.jp/contests/ahc054/results/json)。ケース別最大値を全員共通とし、`floor((2*10^9*自身の絶対点+最大値)/(2*最大値))` をケース別に丸めて合計する。新記録で最大値が変われば1,190人全員の過去結果も同じ基準へ換算。
+- [前回の凍結ソースと本番監査](https://github.com/tokotoko7777/ahc-workspace/tree/research/ahc-playbook/docs/ahc054-spine-portfolio)。前回最高879,929,320,642点（265位相当）、本番首位saharan 2,409,003,089,874点。現行研究枝、main [9fb8153](https://github.com/tokotoko7777/ahc-workspace/commit/9fb81532ac1f2092309b1e2887756e6c590c9c4d)、関連 `blind-side-paths`、`induced-trails`、`official-audit` の3枝、全状態のタイトル該当PR（なし）を確認。公式資料・数値と自作リポジトリだけ。他参加者の提出・解答コード・解説・ブログ・動画を読んでいない。
