@@ -1,0 +1,5 @@
+Pre-holdout freeze: 8 identical historical diversified opening paths and full greedy fallbacks; first 5 decision rounds per trial, 10 first-site shortlist, all feasible second sites; holdout M<=200 diagnostic fixed in advance, 2350ms common budget. Treatment may choose a first project that is not independently profitable; control tests but cannot choose those pairs. Keep treatment as leading candidate only if aggregate cash improves over the matched control, wins > losses and at least 4 wins of 24, with no case below 85% of matched control, and aggregate beats the per-case best of legacy diversified/shape-only portfolios. Otherwise retain as research. No threshold/seed-specific branches in the solver.
+58025d3bf56d485d0c33c53540d581dfaddf1853fc681cf9d00383a930dfdfb0  src/joint_invest.cpp
+7ae18bf9d0d1c43606678401ef653014605ffd77c0d5d94fadda48b0e9a5770a  src/study_slow.cpp
+1e215fb0e731a05cbc4878426a849e5d7941a9a0a99b4c15ac21c2ecf33f1d7d  src/incumbent.cpp
+30c1642a0019d21723812a34fc8f84fcca22fe2d96c059a60835b4661cc53a37  src/benchmark_new.py

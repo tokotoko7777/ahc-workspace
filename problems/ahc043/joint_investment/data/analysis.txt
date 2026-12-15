@@ -1,0 +1,66 @@
+dev
+portfolio 8 17936249 max 1.002906 station 467 final_rate 53449 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 64 explored openings 0
+saved_shapes 8 17855003 max 0.962145 station 462 final_rate 52869 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 0 explored openings 0
+profitable 8 18369325 max 1.985846 station 478 final_rate 53565 pairs 4213342 poor 0 winning_poor 0 winning_zero 0 winning_shared 5 old openings 64 explored openings 64
+joint 8 18583552 max 2.04055 station 506 final_rate 54945 pairs 4587127 poor 42 winning_poor 7 winning_zero 7 winning_shared 6 old openings 64 explored openings 64
+portfolio->profitable all: n=8, 17936249->18369325 delta +433076, +2.41453%, W/T/L 5/3/0; paired-mean +12.17293%, median +2.47478% worst (1.0, '430202618', 2190163, 2190163, 253) best (1.536494523073917, '430202616', 81889, 125822, 99)
+portfolio->profitable M<=200: n=5, 1010003->1091800 delta +81797, +8.09869%, W/T/L 4/1/0; paired-mean +18.83655%, median +14.96407% worst (1.0, '430202621', 129562, 129562, 52) best (1.536494523073917, '430202616', 81889, 125822, 99)
+portfolio->profitable M>200: n=3, 16926246->17277525 delta +351279, +2.07535%, W/T/L 1/2/0; paired-mean +1.06690%, median +0.00000% worst (1.0, '430202618', 2190163, 2190163, 253) best (1.0320069969491763, '430202617', 10975069, 11326348, 1156)
+portfolio->profitable delta excluding largest absolute gain: +81797
+old_best->profitable all: n=8, 18255573->18369325 delta +113752, +0.62311%, W/T/L 5/2/1; paired-mean +11.44722%, median +1.81112% worst (0.955216246082701, '430202622', 3937343, 3761014, 360) best (1.536494523073917, '430202616', 81889, 125822, 99)
+old_best->profitable M<=200: n=5, 1010003->1091800 delta +81797, +8.09869%, W/T/L 4/1/0; paired-mean +18.83655%, median +14.96407% worst (1.0, '430202621', 129562, 129562, 52) best (1.536494523073917, '430202616', 81889, 125822, 99)
+old_best->profitable M>200: n=3, 17245570->17277525 delta +31955, +0.18529%, W/T/L 1/1/1; paired-mean -0.86833%, median +0.00000% worst (0.955216246082701, '430202622', 3937343, 3761014, 360) best (1.0187338371140875, '430202617', 11118064, 11326348, 1156)
+old_best->profitable delta excluding largest absolute gain: -94532
+old_best->joint all: n=8, 18255573->18583552 delta +327979, +1.79660%, W/T/L 6/1/1; paired-mean +35.32009%, median +16.46159% worst (0.955216246082701, '430202622', 3937343, 3761014, 360) best (2.153263645542555, '430202615', 101022, 217527, 58)
+old_best->joint M<=200: n=5, 1010003->1306027 delta +296024, +29.30922%, W/T/L 5/0/0; paired-mean +57.03314%, median +53.64945% worst (1.0198849076321415, '430202619', 649739, 662659, 139) best (2.153263645542555, '430202615', 101022, 217527, 58)
+old_best->joint M>200: n=3, 17245570->17277525 delta +31955, +0.18529%, W/T/L 1/1/1; paired-mean -0.86833%, median +0.00000% worst (0.955216246082701, '430202622', 3937343, 3761014, 360) best (1.0187338371140875, '430202617', 11118064, 11326348, 1156)
+old_best->joint delta excluding largest absolute gain: +119695
+profitable->joint all: n=8, 18369325->18583552 delta +214227, +1.16622%, W/T/L 4/4/0; paired-mean +22.06834%, median +0.11776% worst (1.0, '430202616', 125822, 125822, 99) best (1.872988401828843, '430202615', 116139, 217527, 58)
+profitable->joint M<=200: n=5, 1091800->1306027 delta +214227, +19.62145%, W/T/L 4/1/0; paired-mean +35.30934%, median +5.74567% worst (1.0, '430202616', 125822, 125822, 99) best (1.872988401828843, '430202615', 116139, 217527, 58)
+profitable->joint M>200: n=3, 17277525->17277525 delta +0, +0.00000%, W/T/L 0/3/0; paired-mean +0.00000%, median +0.00000% worst (1.0, '430202617', 11326348, 11326348, 1156) best (1.0, '430202622', 3761014, 3761014, 360)
+profitable->joint delta excluding largest absolute gain: +106345
+
+holdout
+portfolio 24 82024948 max 1.234599 station 1931 final_rate 265036 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 192 explored openings 0
+saved_shapes 24 80294237 max 1.281711 station 1856 final_rate 261043 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 0 explored openings 0
+profitable 24 84303785 max 2.357921 station 1953 final_rate 267552 pairs 17547838 poor 0 winning_poor 0 winning_zero 0 winning_shared 14 old openings 192 explored openings 191
+joint 24 84662980 max 2.355087 station 1978 final_rate 268959 pairs 17871887 poor 108 winning_poor 15 winning_zero 15 winning_shared 12 old openings 192 explored openings 191
+portfolio->profitable all: n=24, 82024948->84303785 delta +2278837, +2.77822%, W/T/L 15/9/0; paired-mean +5.92275%, median +2.75839% worst (1.0, '430204715', 1420536, 1420536, 201) best (1.4322337872384827, '430204726', 153336, 219613, 54)
+portfolio->profitable M<=200: n=9, 2752931->3008266 delta +255335, +9.27502%, W/T/L 8/1/0; paired-mean +11.60223%, median +6.24961% worst (1.0, '430204717', 365452, 365452, 52) best (1.4322337872384827, '430204726', 153336, 219613, 54)
+portfolio->profitable M>200: n=15, 79272017->81295519 delta +2023502, +2.55261%, W/T/L 7/8/0; paired-mean +2.51507%, median +0.00000% worst (1.0, '430204715', 1420536, 1420536, 201) best (1.126018485749774, '430204716', 7872226, 8864272, 1125)
+portfolio->profitable delta excluding largest absolute gain: +1286791
+old_best->profitable all: n=24, 82246509->84303785 delta +2057276, +2.50135%, W/T/L 14/6/4; paired-mean +4.89953%, median +2.28845% worst (0.932483721814466, '430204737', 441849, 412017, 75) best (1.4322337872384827, '430204726', 153336, 219613, 54)
+old_best->profitable M<=200: n=9, 2835422->3008266 delta +172844, +6.09588%, W/T/L 7/1/1; paired-mean +9.22387%, median +5.58419% worst (0.932483721814466, '430204737', 441849, 412017, 75) best (1.4322337872384827, '430204726', 153336, 219613, 54)
+old_best->profitable M>200: n=15, 79411087->81295519 delta +1884432, +2.37301%, W/T/L 7/5/3; paired-mean +2.30493%, median +0.00000% worst (0.9904876067152424, '430204730', 6576263, 6513707, 1398) best (1.126018485749774, '430204716', 7872226, 8864272, 1125)
+old_best->profitable delta excluding largest absolute gain: +1065230
+old_best->joint all: n=24, 82246509->84662980 delta +2416471, +2.93808%, W/T/L 16/4/4; paired-mean +10.47345%, median +3.90381% worst (0.9904876067152424, '430204730', 6576263, 6513707, 1398) best (1.610704596441801, '430204726', 153336, 246979, 54)
+old_best->joint M<=200: n=9, 2835422->3383096 delta +547674, +19.31543%, W/T/L 9/0/0; paired-mean +24.04550%, median +22.72403% worst (1.0102941015509561, '430204717', 365452, 369214, 52) best (1.610704596441801, '430204726', 153336, 246979, 54)
+old_best->joint M>200: n=15, 79411087->81279884 delta +1868797, +2.35332%, W/T/L 7/4/4; paired-mean +2.33023%, median +0.00000% worst (0.9904876067152424, '430204730', 6576263, 6513707, 1398) best (1.126018485749774, '430204716', 7872226, 8864272, 1125)
+old_best->joint delta excluding largest absolute gain: +1424425
+profitable->joint all: n=24, 84303785->84662980 delta +359195, +0.42607%, W/T/L 10/13/1; paired-mean +5.14827%, median +0.00000% worst (0.966718355513154, '430204721', 2098454, 2028614, 234) best (1.3526792299749226, '430204720', 216928, 293434, 99)
+profitable->joint M<=200: n=9, 3008266->3383096 delta +374830, +12.46000%, W/T/L 9/0/0; paired-mean +13.67454%, median +12.46101% worst (1.0102941015509561, '430204717', 365452, 369214, 52) best (1.3526792299749226, '430204720', 216928, 293434, 99)
+profitable->joint M>200: n=15, 81295519->81279884 delta -15635, -0.01923%, W/T/L 1/13/1; paired-mean +0.03251%, median +0.00000% worst (0.966718355513154, '430204721', 2098454, 2028614, 234) best (1.0381581318600865, '430204715', 1420536, 1474741, 201)
+profitable->joint delta excluding largest absolute gain: +268132
+
+stress
+profitable 4 44019439 max 2.357805 station 539 final_rate 146799 pairs 3602828 poor 0 winning_poor 0 winning_zero 0 winning_shared 1 old openings 32 explored openings 30
+joint 4 44019439 max 2.355608 station 539 final_rate 146799 pairs 3722100 poor 0 winning_poor 0 winning_zero 0 winning_shared 1 old openings 32 explored openings 30
+profitable->joint all: n=4, 44019439->44019439 delta +0, +0.00000%, W/T/L 0/4/0; paired-mean +0.00000%, median +0.00000% worst (1.0, '430208915', 9200919, 9200919, 1600) best (1.0, '430208918', 12626771, 12626771, 1600)
+profitable->joint M>200: n=4, 44019439->44019439 delta +0, +0.00000%, W/T/L 0/4/0; paired-mean +0.00000%, median +0.00000% worst (1.0, '430208915', 9200919, 9200919, 1600) best (1.0, '430208918', 12626771, 12626771, 1600)
+profitable->joint delta excluding largest absolute gain: +0
+
+bare
+bare_profitable 4 38850578 max 1.951171 station 545 final_rate 100982 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 0 explored openings 0
+bare_joint 4 38850578 max 1.94902 station 545 final_rate 100982 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 0 explored openings 0
+bare_profitable->bare_joint all: n=4, 38850578->38850578 delta +0, +0.00000%, W/T/L 0/4/0; paired-mean +0.00000%, median +0.00000% worst (1.0, '430206815', 3523772, 3523772, 346) best (1.0, '430206818', 11710674, 11710674, 801)
+bare_profitable->bare_joint M>200: n=4, 38850578->38850578 delta +0, +0.00000%, W/T/L 0/4/0; paired-mean +0.00000%, median +0.00000% worst (1.0, '430206815', 3523772, 3523772, 346) best (1.0, '430206818', 11710674, 11710674, 801)
+bare_profitable->bare_joint delta excluding largest absolute gain: +0
+
+sparse
+bare_profitable 4 1535995 max 0.326367 station 122 final_rate 5087 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 0 explored openings 0
+bare_joint 4 1655251 max 0.26322 station 127 final_rate 5269 pairs 0 poor 0 winning_poor 0 winning_zero 0 winning_shared 0 old openings 0 explored openings 0
+bare_profitable->bare_joint all: n=4, 1535995->1655251 delta +119256, +7.76409%, W/T/L 3/1/0; paired-mean +6.94940%, median +7.99279% worst (1.0, '430210916', 282210, 282210, 100) best (1.1181202959598124, '430210915', 690364, 771910, 100)
+bare_profitable->bare_joint M<=200: n=4, 1535995->1655251 delta +119256, +7.76409%, W/T/L 3/1/0; paired-mean +6.94940%, median +7.99279% worst (1.0, '430210916', 282210, 282210, 100) best (1.1181202959598124, '430210915', 690364, 771910, 100)
+bare_profitable->bare_joint delta excluding largest absolute gain: +37710
+
+fixed-equivalent 8 110 1753260 0.625183077->0.393919119s (1.587x)

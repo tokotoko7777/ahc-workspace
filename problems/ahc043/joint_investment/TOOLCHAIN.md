@@ -1,0 +1,6 @@
+# Toolchain and timing
+
+- Debian GNU g++ 14.2.0, `-std=c++23`, in-file GCC O3 pragma, no additional optimizer, ISA or fast-math flags. The experiment uses preprocessor modes to collect traces and compare variants. The named standalone solvers need no defines or local includes.
+- AMD EPYC 9V74, serial runs pinned to a single logical CPU (7); execution order rotates per seed. Wall time includes process startup, all waiting/budget calculations and stdout, but not the following official visualization or independent checking. Rust 1.100.0 locked release, no official source modification; Python 3.12.16.
+- Official generator/scorer zip and the system seed hash are verified by `reproduce.sh`. New generated inputs are disjoint from the 2,000 final seeds, the same tool's sample seeds, and all listed prior experiment seeds. The 1600-rider ceiling and 100-rider sparse checks set only the official generator's M flag; both are separate from the ordinary holdout.
+- Fixed-work speed checks use no clock stop during search and demand the same projected/committed output hash, feasible opening prefixes, rounds, and pair evaluation count. Long portfolio limits may accept less work on a slower or busier machine.
