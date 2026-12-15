@@ -1,0 +1,94 @@
+--- a/phase-trial.cpp
++++ b/feedback-trial.cpp
+@@ -811,6 +811,49 @@
+    }
+    return w;
+ }
++
++#ifndef AHC066_FEEDBACK
++#define AHC066_FEEDBACK 0
++#endif
++string expand_repr(const string& cmd){
++   string all,mem,rec;
++   bool recording=false;
++   for(char c:cmd){
++      if(c=='M'){if(recording)mem.swap(rec),rec.clear();recording=!recording;}
++      else if(c=='P'){all+=mem;if(recording)rec+=mem;}
++      else {all+=c;if(recording)rec+=c;}
++   }
++   return all;
++}
++vector<string> feedback_words(const string& src,const unordered_set<string>& tried){
++   const string lit=expand_repr(src);
++   struct Pattern {int last=-1,first=0,used=0,length=0;};
++   unordered_map<uint32_t,Pattern> tries;tries.reserve(lit.size()*2);
++   for(int i=0;i<int(lit.size());++i){
++      uint32_t v=1;
++      for(int j=i;j<min(i+14,int(lit.size()))&&lit[j]!='S';++j){
++         v=(v<<2)|((lit[j]=='F')?0:(lit[j]=='R'?1:2));
++         if(j<=i)continue;
++         auto& a=tries[v];
++         if(i>a.last){
++            a.last=j;++a.used;
++            if(a.used==1)a.first=i,a.length=j-i+1;
++         }
++      }
++   }
++   vector<pair<int,string>> ranks; ranks.reserve(64);
++   for(const auto& [_,a]:tries)if(a.used>1){
++      int gain=(a.used-1)*(a.length-1)-2;
++      if(gain<=1)continue;
++      string p=lit.substr(a.first,a.length);
++      if(!tried.count(p))ranks.emplace_back(gain,p);
++   }
++   ranges::sort(ranks,greater<>());
++   vector<string> out;
++   for(int j=0;j<min(12,(int)ranks.size());++j)out.push_back(move(ranks[j].second));
++   return out;
++}
++
+ int main(){
+   ios::sync_with_stdio(false);cin.tie(nullptr);
+   const auto begun=Clock::now();
+@@ -853,7 +896,7 @@
+   const int initialCount=min(int(dict.size()),6);
+   for(;nextDict<initialCount && (nextDict==0||Clock::now()<switch_at);++nextDict)
+       build(nextDict,250);
+-  int oldRound=0;
++  int oldRound=0,feedbacks=0;
+   if constexpr(AHC066_ARM==0){
+       for(;Clock::now()<stop;){
+          if(nextDict<int(dict.size())&&oldRound%3!=1)build(nextDict++,430);
+@@ -866,7 +909,21 @@
+       }
+   }else if constexpr(AHC066_ARM>=4){
+       unordered_set<string> visited(dict.begin(),dict.begin()+nextDict);
++      string last_learn;
++      vector<string> proposed;
++      size_t next_learn=0;
+       for(int trial=0;Clock::now()<stop;++trial){
++         if constexpr(AHC066_FEEDBACK==1){
++             if(trial%6==3 && Clock::now()<stop){
++                 if(last_learn!=out.best.cmd&&(next_learn==proposed.size()||trial%18==3)){
++                   last_learn=out.best.cmd;proposed=feedback_words(last_learn,visited);next_learn=0;
++                 }
++                 while(next_learn<proposed.size()&&!visited.insert(proposed[next_learn]).second)++next_learn;
++                 if(next_learn<proposed.size()){
++                     dict.push_back(proposed[next_learn++]);build(dict.size()-1,420);++feedbacks;continue;
++                 }
++             }
++         }
+          if(AHC066_ARM!=5&&!top.empty()&&trial%4==1){
+            auto& a=*top[(trial/4)%min(size_t(5),top.size())];
+            if constexpr(AHC066_ARM==7)a.refine(rn(x),950,stop);
+@@ -922,8 +979,9 @@
+   }
+   assert(int(out.best.cmd.size())<=w.T&&out.best.exp<=w.T);
+   cerr<<"case_score="<<out.best.cmd.size()<<" exp="<<out.best.exp<<" before="<<before
+-      <<" graphs="<<graphs<<" beams="<<beams<<" mutants="<<mutants<<" pairs="<<pairs<<" switched="<<out.switches<<" nested="<<out.nested
++      <<" feedbacks="<<feedbacks<<" graphs="<<graphs<<" beams="<<beams<<" mutants="<<mutants<<" pairs="<<pairs<<" switched="<<out.switches<<" nested="<<out.nested
+       <<" reg_site="<<out.best.reg_site<<" pre_swaps="<<out.best.pre_swaps<<" site="<<out.site<<" wordA="<<out.A<<" wordB="<<out.B<<" swinners="<<swinners<<" nestwins="<<nestwins<<"\n";
+   for(char c:out.best.cmd)cout<<c<<'\n';
++  return 0;
+ }
+ 

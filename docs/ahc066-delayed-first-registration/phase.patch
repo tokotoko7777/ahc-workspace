@@ -1,0 +1,270 @@
+--- a/incumbent.cpp
++++ b/phase-trial.cpp
+@@ -11,10 +11,17 @@
+ constexpr string_view CH="FRLP";
+ inline C conv(U x){return x==INF?BIG:(C(x>>KC)<<EC)|(x&MASK);}
+ inline C code(int key,int expansion){return (C(key)<<EC)|expansion;}
+-struct Sol{string cmd;int exp;};
++#ifndef AHC066_DELAY
++#define AHC066_DELAY 2
++#endif
++struct Sol{string cmd;int exp;int reg_site=-1,pre_swaps=0;};
+ struct World{
+  int n,m,T,V,Q;
+  vector<int> loc,idPose;
++ array<int16_t,1600> plain;
++ vector<int> plain_order;
++ vector<int16_t> carry_dist;
++ vector<uint8_t> carry_head;
+  vector<array<uint16_t,4>> base;
+  void read(istream& in){
+    in>>n>>m>>T;V=4*n*n;Q=8*m+4;
+@@ -30,7 +37,64 @@
+    }
+    for(int i=0;i<m;++i){int a,b,c,d;in>>a>>b>>c>>d;loc[1+i]=a*n+b;loc[1+m+i]=c*n+d;}
+    for(int x:loc)for(int d=0;d<4;++d)idPose.push_back(4*x+d);
++   if constexpr(AHC066_DELAY>=1)plain_roots();
++ }
++
++ void plain_roots(){
++   plain.fill(-1);plain[0]=0;plain_order.clear();plain_order.push_back(0);
++   for(size_t i=0;i<plain_order.size();++i){
++       int u=plain_order[i];
++       for(int j=0;j<3;++j){
++          int a=base[u][j];if(plain[a]>=0)continue;
++          plain[a]=plain[u]+1;plain_order.push_back(a);
++       }
++   }
++   assert(int(plain_order.size())==V);
++   if constexpr(AHC066_DELAY>=2){
++      carry_dist.resize(m*V);carry_head.resize(m*V);
++      for(int k=0;k<m;++k){
++          int16_t *d=carry_dist.data()+k*V;
++          uint8_t *hq=carry_head.data()+k*V;
++          array<int,4> poseSrc,seed;
++          for(int j=0;j<4;++j)poseSrc[j]=idPose[4*(1+k)+j],seed[j]=j;
++          std::sort(seed.begin(),seed.end(),[&](int i,int j){return pair{plain[poseSrc[i]],i}<pair{plain[poseSrc[j]],j};});
++          array<int,1600> q[2];int size=0,id=0,on=0;
++          std::fill_n(d,V,-1);
++          for(int step=plain[poseSrc[seed[0]]];id<4||size;++step){
++             while(id<4&&plain[poseSrc[seed[id]]]==step){
++                int j=seed[id++],u=poseSrc[j];
++                if(d[u]<0){d[u]=step;hq[u]=j;q[on][size++]=u;}
++             }
++             int next=0;
++             for(int t=0;t<size;++t){
++                 int u=q[on][t];
++                 for(int j=0;j<3;++j){
++                    int v=base[u][j];
++                    if(d[v]<0){d[v]=step+1;hq[v]=hq[u];q[on^1][next++]=v;}
++                 }
++             }
++             size=next;on^=1;
++          }
++      }
++   }
+  }
++ string plain_route(int src,int dst)const{
++   array<int16_t,1600> p;array<uint8_t,1600> action;
++   array<int,1600> q;int size=1;
++   fill_n(p.begin(),V,-2);q[0]=src;p[src]=-1;
++   for(int i=0;i<size&&p[dst]==-2;++i){
++      int u=q[i];
++      for(int a=0;a<3;++a){
++         int y=base[u][a];if(p[y]!=-2)continue;
++         p[y]=u;action[y]=a;q[size++]=y;
++      }
++   }
++   assert(p[dst]!=-2);
++   string s;
++   while(p[dst]>=0){s+=CH[action[dst]];dst=p[dst];}
++   reverse(s.begin(),s.end());return s;
++ }
++
+  int at(int src,string_view literal)const{
+    for(char c:literal){int k=CH.find(c);assert(k<3);src=base[src][k];}
+    return src;
+@@ -46,6 +110,86 @@
+  vector<Arc> rev;
+  vector<U> bw,fw;
+  vector<int> order;
++
++ // Product graph's before-registration layer is the shared plain BFS.
++ // All blue-layer seed costs have the same dictionary literal charge.
++ array<U,1600> startup;
++ array<int16_t,1600> start_predecessor;
++ array<uint8_t,1600> start_move;
++ mutable array<array<C,4>,40> carry_cache{};
++ mutable array<array<int16_t,4>,40> carry_site{};
++ mutable array<uint8_t,40> carry_ready{};
++ void install_later(){
++    startup.fill(INF);
++    int q[2][1600];int on=0,size=0,src=0;
++    for(int step=0;src<w.V||size;++step){
++       // Insert all fresh seeds of this depth before progressing to the next.
++       while(src<w.V&&w.plain[w.plain_order[src]]==step){
++          int u=w.plain_order[src++],v=g[u][3];
++          if(startup[v]==INF){
++             startup[v]=(U(step)<<KC)+step;start_predecessor[v]=int16_t(-1-u);q[on][size++]=v;
++          }else if((startup[v]>>KC)==U(step)&&startup[v]>(U(step)<<KC)+step){
++             startup[v]=(U(step)<<KC)+step;start_predecessor[v]=int16_t(-1-u);
++          }
++       }
++       int z=0;
++       for(int i=0;i<size;++i){
++          const int u=q[on][i];const U du=startup[u];
++          for(int a=0;a<4;++a){
++             const int v=g[u][a];const U val=du+edge[a];
++             if(startup[v]==INF){startup[v]=val;start_predecessor[v]=u;start_move[v]=a;q[on^1][z++]=v;}
++             else if((startup[v]>>KC)==U(step+1)&&startup[v]>val){startup[v]=val;start_predecessor[v]=u;start_move[v]=a;}
++          }
++       }
++       size=z;on^=1;
++    }
++ }
++ C first_pickup(int dst)const{
++    if constexpr(AHC066_DELAY>=1) return conv(startup[w.idPose[dst]])+code(len+2,len);
++    return code(len+2,len)+conv(back(dst)[root]);
++ }
++ string start_route(int goal,int& site) const {
++    if constexpr(AHC066_DELAY>=1){
++       string s;int v=w.idPose[goal];
++       while(start_predecessor[v]>=0){s+=CH[start_move[v]];v=start_predecessor[v];}
++       reverse(s.begin(),s.end());site=-1-start_predecessor[v];
++       return w.plain_route(0,site)+"M"+word+"M"+s;
++    }else{
++       site=0;string s="M"+word+"M";path(s,root,goal);return s;
++    }
++ }
++ C late_pickup(int k,int j)const{
++    if constexpr(AHC066_DELAY<2)return BIG;
++    else{
++       if(!carry_ready[k]){
++          carry_ready[k]=1;const int b=4*(1+w.m+k);
++          const int16_t* d=w.carry_dist.data()+k*w.V;
++          for(int h=0;h<4;++h){
++             C best=BIG;int site=-1;auto target=back(b+h);
++             for(int u=0;u<w.V;++u){
++                const C val=code(int(d[u])+len+4,int(d[u])+len+2)+conv(target[g[u][3]]);
++                if(val<best)best=val,site=u;
++             }
++             carry_cache[k][h]=best;carry_site[k][h]=site;
++          }
++       }
++       return carry_cache[k][j];
++    }
++ }
++ string late_route(int k,int b,int& site)const{
++    site=carry_site[k][b%4];
++    int h=w.carry_head[k*w.V+site],a=w.idPose[4*(1+k)+h];
++    string s=w.plain_route(0,a)+"S"+w.plain_route(a,site)+"M"+word+"M";
++    path(s,g[site][3],b);return s+"S";
++ }
++ C initial_delivery(int t,int v)const{
++    int a=4*(1+t),b=4*(1+w.m+t);
++    C z=late_pickup(t,v);
++    for(int h=0;h<4;++h)
++       z=min(z,first_pickup(a+h)+d(a+h,b+v)+code(2,2));
++    return z;
++ }
++
+  C best=BIG;
+  int num=0;
+  Nav(const World& world,string s):w(world),word(move(s)),len(word.size()),root(w.at(0,word)),g(w.base),offs(w.V+1){
+@@ -58,6 +202,7 @@
+    auto ow=offs;
+    for(int p=0;p<w.V;++p)for(int j=0;j<4;++j)rev[ow[g[p][j]]++]={uint16_t(p),uint8_t(j)};
+    cache(true);
++   if constexpr(AHC066_DELAY>=1)install_later();
+  }
+  void cache(bool backward){
+     auto& a=backward?bw:fw;
+@@ -113,12 +258,12 @@
+     for(int x:ord){v.push_back(4*(1+x));v.push_back(4*(1+w.m+x));}
+     return v;
+  }
++
+  C eval(const vector<int>& ord,Sol* sample=nullptr)const{
+     const auto p=stops(ord);
+     C old[4]{};
+     array<array<int,4>,80> pred{};
+-    const C prefix=code(len+2,len);
+-    for(int j=0;j<4;++j)old[j]=prefix+conv(back(p[0]+j)[root])+code(1,1);
++    for(int j=0;j<4;++j)old[j]=first_pickup(p[0]+j)+code(1,1);
+     for(int t=1;t<int(p.size());++t){
+       C next[4];
+       for(int j=0;j<4;++j){
+@@ -129,21 +274,32 @@
+           if(z<next[j])next[j]=z,pred[t][j]=a;
+         }
+         next[j]+=code(1,1);
++        if constexpr(AHC066_DELAY>=2)if(t==1){
++           C z=late_pickup(ord[0],j);
++           if(z<next[j])next[j]=z,pred[t][j]=-1;
++        }
+       }
+       copy_n(next,4,old);
+     }
+     int bestj=min_element(old,old+4)-old;
+     C r=old[bestj];
+     if(sample&&r<2*BIG && (r&EXMASK)<=C(w.T)&&(r>>EC)<=C(w.T)){
+-       int end[80];
+-       for(int t=p.size()-1;t>=0;--t){end[t]=p[t]+bestj;bestj=pred[t][bestj];}
+-       string ans="M"+word+"M";
+-       for(int t=0;t<int(p.size());++t){path(ans,t?w.idPose[end[t-1]]:root,end[t]);ans+='S';}
++       int end[80];int site=-1;
++       for(int t=p.size()-1;t>=0;--t){
++          end[t]=p[t]+(bestj<0?0:bestj);
++          if(bestj>=0)bestj=pred[t][bestj];
++       }
++       const bool late=pred[1][end[1]%4]<0;
++       string ans;
++       if(late)ans=late_route(ord[0],end[1],site);
++       else ans=start_route(end[0],site)+"S";
++       for(int t=late?2:1;t<int(p.size());++t){path(ans,w.idPose[end[t-1]],end[t]);ans+='S';}
+        assert(ans.size()==r>>EC);
+-       *sample={move(ans),int(r&EXMASK)};
++       *sample={move(ans),int(r&EXMASK),site,int(late)};
+     }
+     return r;
+  }
++
+  vector<int> greedy(int profile)const{
+     vector<int> ord;ord.reserve(w.m);
+     uint64_t avail=(1ULL<<w.m)-1;
+@@ -152,6 +308,15 @@
+        C bv=BIG;int id=-1,bh=-1;
+        for(auto j=avail;j;j&=j-1){
+           int k=countr_zero(j),a=4*(1+k),b=4*(1+w.m+k);
++          if constexpr(AHC066_DELAY>=1)if(ord.empty()){
++             C penalty=BIG;
++             if(profile)for(int u=0;u<4;++u)penalty=min(penalty,first_pickup(a+u));
++             for(int v=0;v<4;++v){
++                 C y=initial_delivery(k,v)+(profile?penalty:0);
++                 if(y<bv)bv=y,id=k,bh=b+v;
++             }
++             continue;
++          }
+           for(int u=0;u<4;++u){
+              C x=conv(back(a+u)[here]);
+              for(int v=0;v<4;++v){
+@@ -224,9 +389,7 @@
+     for(int t=0;t<m;++t){
+         int b=4*(1+t),c=4*(1+m+t);
+         for(int v=0;v<4;++v){
+-            C z=BIG;
+-            for(int u=0;u<4;++u)
+-               z=min(z,conv(back(b+u)[root])+d(b+u,c+v)+code(len+4,len+2));
++            C z=initial_delivery(t,v);
+             initial[t][v]=z;lower[t]=min(lower[t],int(z>>EC)-len-2);
+         }
+         for(int a=0;a<m;++a)if(t!=a)lower[t]=min(lower[t],leg(a,t));
+@@ -760,7 +923,7 @@
+   assert(int(out.best.cmd.size())<=w.T&&out.best.exp<=w.T);
+   cerr<<"case_score="<<out.best.cmd.size()<<" exp="<<out.best.exp<<" before="<<before
+       <<" graphs="<<graphs<<" beams="<<beams<<" mutants="<<mutants<<" pairs="<<pairs<<" switched="<<out.switches<<" nested="<<out.nested
+-      <<" site="<<out.site<<" wordA="<<out.A<<" wordB="<<out.B<<" swinners="<<swinners<<" nestwins="<<nestwins<<"\n";
++      <<" reg_site="<<out.best.reg_site<<" pre_swaps="<<out.best.pre_swaps<<" site="<<out.site<<" wordA="<<out.A<<" wordB="<<out.B<<" swinners="<<swinners<<" nestwins="<<nestwins<<"\n";
+   for(char c:out.best.cmd)cout<<c<<'\n';
+ }
+ 

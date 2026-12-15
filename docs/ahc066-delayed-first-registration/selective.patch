@@ -1,0 +1,47 @@
+--- a/feedback-trial.cpp
++++ b/selective-trial.cpp
+@@ -14,6 +14,9 @@
+ #ifndef AHC066_DELAY
+ #define AHC066_DELAY 2
+ #endif
++#ifndef AHC066_SELECTIVE
++#define AHC066_SELECTIVE 0
++#endif
+ struct Sol{string cmd;int exp;int reg_site=-1,pre_swaps=0;};
+ struct World{
+  int n,m,T,V,Q;
+@@ -119,6 +122,18 @@
+  mutable array<array<C,4>,40> carry_cache{};
+  mutable array<array<int16_t,4>,40> carry_site{};
+  mutable array<uint8_t,40> carry_ready{};
++ bool late_enabled=!AHC066_SELECTIVE;
++ int late_probed_first=-1;
++ void maybe_enable_late(){
++    if constexpr(AHC066_DELAY>=2&&AHC066_SELECTIVE){
++       if(late_enabled||order.empty()||order.front()==late_probed_first)return;
++       late_probed_first=order.front();
++       late_enabled=true;const C trial=eval(order);
++       if(pair{int((trial&EXMASK)>C(w.T)),trial}<pair{int((best&EXMASK)>C(w.T)),best})
++          best=trial;
++       else late_enabled=false;
++    }
++ }
+  void install_later(){
+     startup.fill(INF);
+     int q[2][1600];int on=0,size=0,src=0;
+@@ -161,6 +176,7 @@
+  C late_pickup(int k,int j)const{
+     if constexpr(AHC066_DELAY<2)return BIG;
+     else{
++       if(!late_enabled)return BIG;
+        if(!carry_ready[k]){
+           carry_ready[k]=1;const int b=4*(1+w.m+k);
+           const int16_t* d=w.carry_dist.data()+k*w.V;
+@@ -880,6 +896,7 @@
+   const auto switch_at=begun+chrono::milliseconds(AHC066_MS*54/100);
+   auto navcmp=[](auto& a,auto& b){return pair{int((a->best&EXMASK)>C(a->w.T)),a->best}<pair{int((b->best&EXMASK)>C(b->w.T)),b->best};};
+   auto submit=[&](Nav& a){
++     a.maybe_enable_late();
+      Sol z;
+      a.eval(a.order,&z);
+      out.accept(move(z),-1,0,a.word,"-");
