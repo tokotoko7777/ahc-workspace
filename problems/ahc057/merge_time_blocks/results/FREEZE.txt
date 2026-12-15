@@ -1,0 +1,16 @@
+Frozen from development8 only, before primary20, bare8 and official bundled50.
+Default AHC057_ARM=4; same whole-run 1620ms cap as old extra exchanges and as
+the strong "same time retiming restarts, no explicit rotation" arm.
+No change to fixed parameters or solver after checking heldout.
+Adoption gate: primary20 >=2% lower total cost than time restarts, >=14
+official-score wins vs time restarts, worst relative cost loss <=10%, full
+legality and final standalone8 total better than both equal-time controls.
+Published heuristic comparison is not a reconstructed historical ranking.
+f2d9f45aa3a5ef14900c75b2f19dca51e03c088bacf4cab909bf2305da3f13bd  publication/prior.cpp
+4c1396e628a812a5d64dd46cbddc4ccb2bb6ad421a3a05cb807478da19659bec  publication/final_solver.cpp
+a3ef273e74bd3c5f06d1ccbc50f1181e3ff7242fc50ddb5632f247fcfaa4ff9b  bin/prior
+e53845f7ca5dfca09da3df960d5996b89bf95f63f526b04d2cad1952c3302dee  bin/frozen
+Before any bare case, the time-control standalone generator was corrected to actual ARM=3.
+The primary arm3 binary and selected ARM=4 source/binary are untouched.
+c78f0cdd3f91047ba6f5d2a47e392f3027ddf9f5a4286ce34abcc75cd28c9fd0  publication/time_control.cpp
+a0224447cf099abc2032c05edb37d6877cda311331ac8dca388d13bf806b8725  bin/time_control
