@@ -19,7 +19,7 @@
 - **再訪AHC048**：本番2,000件で231,681,396,183→**234,169,781,763点（116位相当）**。首位montplusa 1,129,730,769,846点に未達。絶対費用−11.47%。次は分数の粒度を一部で増やし、不利な場合は整数側へ時間を返す。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves/README.md)
 - **再訪AHC051**：本番2,000件で432,743,277,594→**515,283,410,018点（76位相当）**。首位eijirou 1,721,504,233,142点に未達。使われていない分別器を撤去し、枝追加と3回多数決を併用。次は4台別々の型を選ぶ。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc051-dag-augmentation/README.md)
 - **再訪AHC054**：本番3,000件で523,712,642,212→**879,929,320,642点（265位相当）**。首位saharan 2,409,003,089,874点に未達。次は主路の両端を保った区間置換。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc054-spine-portfolio/README.md)
-- **再訪中：AHC075**。順序付き探索の重複・遷移の費用を測り、状態表現を見直す。AHC059は[共同修復の試作と不採用理由](https://github.com/tokotoko7777/ahc-workspace/tree/057f068ee37f62b7b4b057c6632b2394a3b758e1/docs/ahc059-joint-relay-diagnostics)を記録済み。
+- **再訪中：AHC023**。複数サブツリーの再割当をまとめ、境界の入口条件と同時間の伸びを検証。AHC075は別150件で+2.02%、本番未判定。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 

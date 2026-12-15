@@ -484,3 +484,5 @@
 |---|---|---|---|
 | AHC051 | 二値分別器の合成 | 到達量を全再計算すると候補を増やせない。独立に選んだ出口同士が干渉する。 | 逆トポロジカル順で受け入れ判定を更新し、複数の分別器を合成。[差分テスト・部品案](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc051-dag-augmentation/LIBRARY_FEEDBACK.md) |
 | AHC054 | 迷路再生・接頭辞のキャッシュ | 似た候補を先頭から毎回再生する。同じ主路と異なる主路で、キャッシュ作成の割が違う。 | 変更が初めて見える時刻までを共有。固定仕事では同主路だけ高速になり、全体へは適用しない。[検証とヘッダ案](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc054-spine-portfolio/LIBRARY_FEEDBACK.md) |
+
+| AHC075 | 多重集合の抽出 | 順番が異なるだけの候補が固定試行の40.9%を占め、頻度分布にも偏り。 | DP前に重複を除き、値の頻度構成を一様抽出する候補を混ぜた。 | [汎用実装・使用例・検証](https://github.com/tokotoko7777/ahc-workspace/tree/ee23d41e52361c375c6a24c4b433397a0e91d2e4/docs/ahc075-multiset-dedup)。固定同一出力9.092→7.401秒、別150件+2.02%。 |
