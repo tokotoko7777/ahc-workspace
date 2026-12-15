@@ -1,0 +1,5 @@
+GNU g++ Debian 14.2.0-19, -std=gnu++23 and in-file #pragma GCC optimize("O3").
+Official v2 gen and tester are the original Rust-tool binaries from the previous verified run (Rust 1.100.0). The reproduction script builds them from the official ZIP.
+The Linux test host is AMD EPYC 9V74. Within a case/core the arms run sequentially in alternating order. Separate pinned cores process independent cases simultaneously.
+The interactive wall times include process startup and the official Rust tester. Response-proxy traces were collected separately, not used to assess the 2-second time limit.
+Neither published rankings nor archived per-case scores were used to learn solutions or select the frozen candidate. No submission or Git write was made.
