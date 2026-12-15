@@ -1,0 +1,111 @@
+--- solver.cpp
++++ v1.cpp
+@@ -199 +199 @@
+-    std::pair<int,std::string> solve_old(int rounds,Clock::time_point deadline,int start=0) const {
++    std::pair<int,std::string> solve_old(int rounds,Clock::time_point deadline) const {
+@@ -202 +202 @@
+-        for(int run=start;run<start+rounds && Clock::now()<deadline;++run) {
++        for(int run=0;run<rounds && Clock::now()<deadline;++run) {
+@@ -269 +269 @@
+-        long long states=0,repairs=0,repair_wins=0,escaped=0,children=0,passes=0,recoveries=0,recovered=0;
++        long long states=0,repairs=0,repair_wins=0,escaped=0,children=0,passes=0;
+@@ -378 +378 @@
+-        void target(const FState& start,int rot,int limit,int maxout,std::vector<Route>& out,bool time_search,bool per_direction,bool allow_other=false){
++        void target(const FState& start,int rot,int limit,int maxout,std::vector<Route>& out,bool time_search,bool per_direction){
+@@ -398 +398 @@
+-                    if(f&&f!=wanted&&!allow_other)continue;
++                    if(f&&f!=wanted)continue;
+@@ -411 +411 @@
+-                        if(ok&&s.k==start.k+1&&(f==wanted||allow_other)){
++                        if(ok&&s.k==start.k+1&&s.p==s.k){
+@@ -423 +423 @@
+-            ++repairs;const int pref=s.p,wanted=z.goal[s.p];
++            ++repairs;const int pref=s.k,wanted=z.goal[s.k];
+@@ -458,17 +457,0 @@
+-        void mend(const FState& s,int rot,std::vector<Route>& out,int repair_depth){
+-            ++recoveries;
+-            std::vector<Route> first;
+-            repair(s,rot,first,repair_depth);
+-            int count=0;
+-            for(auto& r:first){
+-                if(r.s.k!=s.k||r.s.e>=s.e)continue;
+-                std::vector<Route> second;
+-                target(r.s,rot,16,4,second,false,true);
+-                if(second.empty())target(r.s,rot,14,3,second,true,true);
+-                for(auto& x:second){
+-                    x.op=r.op+x.op;out.push_back(std::move(x));++count;
+-                }
+-                if(count>=8)break;
+-            }
+-            recovered+=(count>0);
+-        }
+@@ -503,18 +486 @@
+-        struct Pivot{FState s;std::string prefix;};
+-        std::vector<Pivot> pivots(const std::string& input,int deep=false)const{
+-            FState s=root();std::vector<Pivot> q;
+-            std::string op;
+-            int best=5;
+-            for(char c:input){
+-                const int d=c=='U'?0:c=='D'?1:c=='L'?2:3;
+-                int prev=s.k;apply(s,d);op+=char(d);
+-                if(s.k>prev&&s.k==s.p&&s.p>best){
+-                    best=s.p;
+-                    q.push_back({s,op});
+-                }
+-            }
+-            if(q.size()>size_t(deep?10:6))q.erase(q.begin(),q.end()-(deep?10:6));
+-            return q;
+-        }
+-
+-        void beam(int width,int strategy,int repair_depth,Clock::time_point deadline,RNG& rng,const Pivot* from=nullptr){
++        void beam(int width,int strategy,int repair_depth,Clock::time_point deadline,RNG& rng){
+@@ -523,5 +489,2 @@
+-            FState beginning=from?from->s:root();
+-            int prefix_id=-1;
+-            if(from){ledger.push_back({-1,from->prefix});prefix_id=0;}
+-            std::vector<Child> band{{beginning,prefix_id,0,seal(beginning)}},next;
+-            for(int k=beginning.k;k<z.m&&!band.empty();++k){
++            std::vector<Child> band{{root(),-1,0,0}},next;
++            for(int k=5;k<z.m&&!band.empty();++k){
+@@ -532 +495 @@
+-                int repaired=0,mended=0;
++                int repaired=0;
+@@ -540 +503 @@
+-                    if(out.empty()&&repair_depth>0&&a.s.k==a.s.p&&repaired<5){
++                    if(out.empty()&&repair_depth>0&&repaired<5){
+@@ -543,9 +505,0 @@
+-                    if(strategy>=8&&a.s.p+1==a.s.k&&mended<3&&k>8){
+-                        ++mended;mend(a.s,rot,out,7);
+-                    }
+-                    if(strategy>=5&&out.size()<3){
+-                        std::vector<Route> alt;
+-                        target(a.s,rot,14,6,alt,false,true,true);
+-                        if(alt.empty())target(a.s,rot,12,3,alt,true,true,true);
+-                        for(auto& r:alt)out.push_back(std::move(r));
+-                    }
+@@ -557 +511 @@
+-                        if(r.s.k!=k+1|| (strategy<5&&r.s.p!=r.s.k))std::abort();
++                        if(r.s.k!=k+1||r.s.p!=r.s.k)std::abort();
+@@ -565 +519 @@
+-                        next.push_back({r.s,id,r.q+jitter+(strategy>=5?32.*r.s.e:0),h});
++                        next.push_back({r.s,id,r.q+jitter,h});
+@@ -590,13 +543,0 @@
+-        if(mode>=6){
+-          const auto warm_done=min(deadline,Clock::now()+std::chrono::milliseconds(ms/3));
+-          int runs=12;
+-          int driver=mode==6?12:18;
+-          while(Clock::now()<warm_done){
+-            auto [s,path]=solve_old(driver,warm_done,runs);
+-            if(s<engine.incumbent)engine.incumbent=s,engine.best=std::move(path);
+-            runs+=driver;
+-          }
+-          auto roots=engine.pivots(engine.best,mode>=7);
+-          for(int i=int(roots.size())-1;i>=0&&Clock::now()<deadline;--i)
+-            engine.beam(width,mode>=8?8:5,repair_depth,deadline,random,&roots[i]);
+-        }
+@@ -614 +555 @@
+-                 <<engine.repairs<<' '<<engine.escaped<<' '<<engine.passes<<' '<<engine.recoveries<<' '<<engine.recovered<<'\n';
++                 <<engine.repairs<<' '<<engine.escaped<<' '<<engine.passes<<'\n';
+@@ -624 +565 @@
+-    int mode=7,ms=850,width=48,repair=9;
++    int mode=4,ms=1300,width=24,repair=9;

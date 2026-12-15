@@ -1,0 +1,54 @@
+dev
+bite n 12 cost 3372807 perfect 4 moves 2807 bites 46 errors NA missing NA median_ms 123.028 max_ms 317.836 repairs 8187 escaped 1005 mend_attempts 0 mend_found 0
+clone n 12 cost 4273777 perfect 1 moves 3777 bites 66 errors NA missing NA median_ms 23.730 max_ms 36.952 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+direction n 12 cost 3623153 perfect 2 moves 3153 bites 39 errors NA missing NA median_ms 43.859 max_ms 91.921 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+equal n 12 cost 2504449 perfect 3 moves 4449 bites 73 errors NA missing NA median_ms 402.014 max_ms 408.015 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+old n 12 cost 4273777 perfect 1 moves 3777 bites 66 errors NA missing NA median_ms 7.559 max_ms 10.972 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+one n 12 cost 3823313 perfect 2 moves 3313 bites 54 errors NA missing NA median_ms 38.773 max_ms 64.965 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+ old -> clone: saving=+0 (+0.000%), 0W/12T/0L, median=+0, worst=+0@63121500, best=+0@63121500
+ old -> equal: saving=+1769328 (+41.400%), 12W/0T/0L, median=+109981, worst=+56@63121509, best=+519792@63121511
+ equal -> direction: saving=-1118704 (-44.669%), 3W/0T/9L, median=-59839, worst=-469800@63121511, best=+10065@63121501
+ direction -> bite: saving=+250346 (+6.910%), 5W/3T/4L, median=+0, worst=-40120@63121501, best=+110260@63121506
+ equal -> bite: saving=-868358 (-34.673%), 3W/0T/9L, median=-39906, worst=-379768@63121511, best=+20076@63121500
+dev2
+divers n 12 cost 1313223 perfect 4 moves 3223 bites 33 errors NA missing NA median_ms 442.243 max_ms 449.718 repairs 6649 escaped 925 mend_attempts 0 mend_found 0
+equal n 12 cost 2474693 perfect 3 moves 4693 bites 73 errors NA missing NA median_ms 442.755 max_ms 450.010 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+errors n 12 cost 1343370 perfect 4 moves 3370 bites 40 errors NA missing NA median_ms 246.748 max_ms 446.846 repairs 7675 escaped 960 mend_attempts 0 mend_found 0
+suffix n 12 cost 1332942 perfect 4 moves 2942 bites 25 errors NA missing NA median_ms 439.108 max_ms 442.947 repairs 6985 escaped 898 mend_attempts 0 mend_found 0
+ equal -> errors: saving=+1131323 (+45.716%), 10W/0T/2L, median=+80343, worst=-19862@63121507, best=+230216@63121504
+ errors -> suffix: saving=+10428 (+0.776%), 6W/2T/4L, median=+3, worst=-39990@63121504, best=+40016@63121511
+ suffix -> divers: saving=+19719 (+1.479%), 6W/2T/4L, median=+3.5, worst=-29991@63121501, best=+29994@63121508
+ equal -> divers: saving=+1161470 (+46.934%), 11W/1T/0L, median=+75354.5, worst=+0@63121509, best=+260007@63121511
+dev3
+divers n 12 cost 1193244 perfect 4 moves 3244 bites 37 errors 103 missing 8 median_ms 819.494 max_ms 861.451 repairs 10656 escaped 1285 mend_attempts 0 mend_found 0
+equal n 12 cost 2404508 perfect 3 moves 4508 bites 66 errors 152 missing 44 median_ms 852.447 max_ms 859.183 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+mend n 12 cost 1183079 perfect 3 moves 3079 bites 24 errors 84 missing 17 median_ms 852.303 max_ms 858.458 repairs 18451 escaped 2458 mend_attempts 8201 mend_found 915
+mixed n 12 cost 1373095 perfect 4 moves 3095 bites 37 errors 93 missing 22 median_ms 405.956 max_ms 771.175 repairs 11392 escaped 1309 mend_attempts 0 mend_found 0
+old n 12 cost 4273777 perfect 1 moves 3777 bites 66 errors 147 missing 140 median_ms 7.675 max_ms 12.134 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+ old -> equal: saving=+1869269 (+43.738%), 12W/0T/0L, median=+125135, worst=+56@63121509, best=+519792@63121511
+ equal -> mixed: saving=+1031413 (+42.895%), 10W/0T/2L, median=+59976.5, worst=-19687@63121507, best=+240091@63121503
+ mixed -> divers: saving=+179851 (+13.098%), 6W/3T/3L, median=+28, worst=-131@63121506, best=+69905@63121511
+ divers -> mend: saving=+10165 (+0.852%), 5W/4T/3L, median=+0, worst=-29918@63121506, best=+59992@63121504
+holdout
+candidate n 24 cost 1826154 perfect 11 moves 6154 bites 46 errors 152 missing 15 median_ms 733.006 max_ms 855.991 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+equal n 24 cost 3888629 perfect 10 moves 8629 bites 130 errors 200 missing 94 median_ms 852.034 max_ms 859.006 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+mend n 24 cost 1905916 perfect 12 moves 5916 bites 49 errors 154 missing 18 median_ms 834.984 max_ms 854.498 repairs 25250 escaped 3898 mend_attempts 12160 mend_found 1513
+mixed n 24 cost 1726340 perfect 10 moves 6340 bites 48 errors 130 missing 21 median_ms 391.478 max_ms 845.211 repairs 15355 escaped 2502 mend_attempts 0 mend_found 0
+old n 24 cost 6137322 perfect 4 moves 7322 bites 108 errors 265 missing 174 median_ms 8.686 max_ms 19.023 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+ old -> candidate: saving=+4311168 (+70.245%), 23W/1T/0L, median=+50041.5, worst=+0@63121707, best=+900163@63121705
+ equal -> candidate: saving=+2062475 (+53.039%), 21W/0T/3L, median=+145.5, worst=-29587@63121704, best=+790137@63121702
+ mixed -> candidate: saving=-99814 (-5.782%), 7W/9T/8L, median=+0, worst=-89884@63121702, best=+29971@63121717
+ candidate -> mend: saving=-79762 (-4.368%), 9W/9T/6L, median=+0, worst=-59937@63121711, best=+19946@63121721
+alternate
+candidate n 8 cost 1052256 perfect 2 moves 2256 bites 17 errors 89 missing 8 median_ms 565.513 max_ms 854.473 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+other_rng n 8 cost 1132377 perfect 2 moves 2377 bites 18 errors 79 missing 17 median_ms 564.284 max_ms 853.400 repairs 997 escaped 277 mend_attempts 0 mend_found 0
+ candidate -> other_rng: saving=-80121 (-7.614%), 3W/2T/3L, median=+0, worst=-129987@63121702, best=+39861@63121705
+bare
+candidate n 8 cost 332404 perfect 4 moves 2404 bites 18 errors 23 missing 5 median_ms 742.237 max_ms 852.398 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+old n 8 cost 1832752 perfect 3 moves 2752 bites 31 errors 59 missing 62 median_ms 9.668 max_ms 18.230 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+ old -> candidate: saving=+1500348 (+81.863%), 8W/0T/0L, median=+40052.5, worst=+30@63122103, best=+1079750@63122100
+distributed
+candidate n 50 cost 2893313 perfect 30 moves 13313 bites 120 errors 228 missing 30 median_ms 684.412 max_ms 853.946 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+old n 50 cost 10504603 perfect 15 moves 14603 bites 185 errors 435 missing 307 median_ms 7.877 max_ms 20.176 repairs 0 escaped 0 mend_attempts 0 mend_found 0
+ old -> candidate: saving=+7611290 (+72.457%), 48W/2T/0L, median=+45062.5, worst=+0@26, best=+1229943@19
+verified 432 distinct 94 max_ms 861.451

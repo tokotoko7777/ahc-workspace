@@ -1,0 +1,42 @@
+--- solver.cpp
++++ v2.cpp
+@@ -269 +269 @@
+-        long long states=0,repairs=0,repair_wins=0,escaped=0,children=0,passes=0,recoveries=0,recovered=0;
++        long long states=0,repairs=0,repair_wins=0,escaped=0,children=0,passes=0;
+@@ -423 +423 @@
+-            ++repairs;const int pref=s.p,wanted=z.goal[s.p];
++            ++repairs;const int pref=s.k,wanted=z.goal[s.k];
+@@ -458,17 +457,0 @@
+-        void mend(const FState& s,int rot,std::vector<Route>& out,int repair_depth){
+-            ++recoveries;
+-            std::vector<Route> first;
+-            repair(s,rot,first,repair_depth);
+-            int count=0;
+-            for(auto& r:first){
+-                if(r.s.k!=s.k||r.s.e>=s.e)continue;
+-                std::vector<Route> second;
+-                target(r.s,rot,16,4,second,false,true);
+-                if(second.empty())target(r.s,rot,14,3,second,true,true);
+-                for(auto& x:second){
+-                    x.op=r.op+x.op;out.push_back(std::move(x));++count;
+-                }
+-                if(count>=8)break;
+-            }
+-            recovered+=(count>0);
+-        }
+@@ -532 +515 @@
+-                int repaired=0,mended=0;
++                int repaired=0;
+@@ -543,3 +525,0 @@
+-                    if(strategy>=8&&a.s.p+1==a.s.k&&mended<3&&k>8){
+-                        ++mended;mend(a.s,rot,out,7);
+-                    }
+@@ -601 +581 @@
+-            engine.beam(width,mode>=8?8:5,repair_depth,deadline,random,&roots[i]);
++            engine.beam(width,5,repair_depth,deadline,random,&roots[i]);
+@@ -614 +594 @@
+-                 <<engine.repairs<<' '<<engine.escaped<<' '<<engine.passes<<' '<<engine.recoveries<<' '<<engine.recovered<<'\n';
++                 <<engine.repairs<<' '<<engine.escaped<<' '<<engine.passes<<'\n';
+@@ -624 +604 @@
+-    int mode=7,ms=850,width=48,repair=9;
++    int mode=4,ms=1300,width=24,repair=9;
