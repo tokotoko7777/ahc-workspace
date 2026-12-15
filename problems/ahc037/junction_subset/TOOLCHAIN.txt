@@ -1,0 +1,9 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Submission: g++ -std=c++23 only; in-source GCC pragma O3.
+The historical heap arm is compiled with its recorded -O3 flag; both
+same-time portfolio arms and the ordinary new solver use no optimizer flag.
+Fixed-work timing tests are each a single binary with either the ordinary
+build for both functions or the same -O3 for both. No cross-build speed ratios.
+AMD EPYC 9V74, CPU7 affinity, solver wall time excluding separate official vis.
+Rust 1.100.0 and official tools via cargo --locked --release.
+Python 3.12.16 locally, no third-party packages.
