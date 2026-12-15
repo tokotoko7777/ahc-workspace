@@ -1,0 +1,106 @@
+dev.csv
+exact_old: 8 score=42903805 apples=176345948768784256 max_s=1.627973 {'prefix': [''], 'continued': [None]}
+fast_old: 8 score=43957227 apples=542918800513471920 max_s=1.634079 {'prefix': ['19696', '20096', '20208', '20376', '21368', '21448', '21768', '21960'], 'continued': [None]}
+old_block: 8 score=42038049 apples=118642054154453286 max_s=1.628123 {'prefix': ['1800'], 'continued': [None]}
+one: 8 score=42281186 apples=160138998136150744 max_s=1.623843 {'prefix': ['1800'], 'continued': [None]}
+  {'trials': 10246656, 'changed': 6807649, 'legal': 3947548, 'macro': 0, 'macro_legal': 0, 'macro_accepted': 0, 'macro_best': 0, 'removed': 0, 'transferred': 0, 'transfer_tests': 0, 'off_pre': 564, 'off_final': 564}
+coupled: 8 score=42286848 apples=162617224494426006 max_s=1.635158 {'prefix': ['1800'], 'continued': [None]}
+  {'trials': 10811264, 'changed': 5998991, 'legal': 3361757, 'macro': 4051667, 'macro_legal': 763098, 'macro_accepted': 38093, 'macro_best': 745, 'removed': 0, 'transferred': 0, 'transfer_tests': 0, 'off_pre': 564, 'off_final': 564}
+cross: 8 score=42397997 apples=171136233162419127 max_s=1.628733 {'prefix': ['1800'], 'continued': [None]}
+  {'trials': 10348160, 'changed': 5689542, 'legal': 3257662, 'macro': 3877725, 'macro_legal': 735655, 'macro_accepted': 37096, 'macro_best': 813, 'removed': 0, 'transferred': 41, 'transfer_tests': 1158, 'off_pre': 564, 'off_final': 523}
+common_warm= 8 / 8 arms= ['old_block', 'one', 'coupled', 'cross']
+exact_old -> fast_old: +1053422 (8W 0T 0L) median=+110484 worst=+58254 case=2 apple_min_ratio=1.497485
+exact_old -> old_block: -865756 (2W 0T 6L) median=-124078 worst=-266836 case=4 apple_min_ratio=0.157305
+exact_old -> one: -622619 (2W 0T 6L) median=-96240 worst=-213870 case=4 apple_min_ratio=0.227083
+exact_old -> coupled: -616957 (2W 0T 6L) median=-96776 worst=-211896 case=4 apple_min_ratio=0.230212
+exact_old -> cross: -505808 (3W 0T 5L) median=-95907 worst=-156721 case=4 apple_min_ratio=0.337460
+fast_old -> old_block: -1919178 (0W 0T 8L) median=-260970 worst=-443920 case=7 apple_min_ratio=0.046096
+fast_old -> one: -1676041 (0W 0T 8L) median=-268840 worst=-401288 case=7 apple_min_ratio=0.061944
+fast_old -> coupled: -1670379 (0W 0T 8L) median=-268304 worst=-401288 case=7 apple_min_ratio=0.061944
+fast_old -> cross: -1559230 (0W 0T 8L) median=-240716 worst=-401288 case=7 apple_min_ratio=0.061944
+old_block -> one: +243137 (7W 0T 1L) median=+37761 worst=-22924 case=3 apple_min_ratio=0.853083
+old_block -> coupled: +248799 (7W 0T 1L) median=+37225 worst=-22924 case=3 apple_min_ratio=0.853085
+old_block -> cross: +359948 (7W 0T 1L) median=+46919.5 worst=-22924 case=3 apple_min_ratio=0.853085
+one -> coupled: +5662 (4W 3T 1L) median=+3 worst=-1072 case=0 apple_min_ratio=0.992598
+one -> cross: +116811 (5W 2T 1L) median=+1059.5 worst=-1 case=1 apple_min_ratio=0.999998
+coupled -> cross: +111149 (5W 2T 1L) median=+1592.5 worst=-1 case=1 apple_min_ratio=0.999999
+
+dev-strengthened.csv
+fast_old: 8 score=44193628 apples=557808329784452654 max_s=1.629037 {'prefix': ['19056', '20184', '20368', '21112', '21984', '21992', '22624', '23536'], 'continued': ['0']}
+old_block: 8 score=43893376 apples=513075079292288745 max_s=1.633693 {'prefix': ['15000'], 'continued': ['0']}
+one: 8 score=43986748 apples=553252411453536142 max_s=1.631681 {'prefix': ['15000'], 'continued': ['0']}
+  {'trials': 2630784, 'changed': 1732520, 'legal': 1011113, 'macro': 0, 'macro_legal': 0, 'macro_accepted': 0, 'macro_best': 0, 'removed': 43, 'transferred': 0, 'transfer_tests': 0, 'off_pre': 156, 'off_final': 123}
+coupled: 8 score=43989633 apples=554403725738201828 max_s=1.637536 {'prefix': ['15000'], 'continued': ['0']}
+  {'trials': 2784768, 'changed': 1505755, 'legal': 848699, 'macro': 1044484, 'macro_legal': 186232, 'macro_accepted': 11760, 'macro_best': 594, 'removed': 43, 'transferred': 0, 'transfer_tests': 0, 'off_pre': 156, 'off_final': 123}
+cross: 8 score=44006711 apples=564131501359190850 max_s=1.635047 {'prefix': ['15000'], 'continued': ['0']}
+  {'trials': 2612608, 'changed': 1406921, 'legal': 793727, 'macro': 981235, 'macro_legal': 174310, 'macro_accepted': 10752, 'macro_best': 590, 'removed': 43, 'transferred': 13, 'transfer_tests': 183, 'off_pre': 156, 'off_final': 110}
+old_continued: 8 score=43957692 apples=533291394437329692 max_s=1.633228 {'prefix': ['12976', '14848', '15000'], 'continued': ['3768', '3984', '4240', '4432', '5632', '6472', '7192', '8448']}
+common_warm= 6 / 8 arms= ['old_block', 'one', 'coupled', 'cross', 'old_continued']
+fast_old -> old_block: -300252 (1W 0T 7L) median=-9061 worst=-235077 case=3 apple_min_ratio=0.196043
+fast_old -> one: -206880 (4W 0T 4L) median=+711 worst=-215064 case=3 apple_min_ratio=0.225213
+fast_old -> coupled: -203995 (4W 0T 4L) median=+908 worst=-214388 case=3 apple_min_ratio=0.226272
+fast_old -> cross: -186917 (6W 0T 2L) median=+3535 worst=-214797 case=3 apple_min_ratio=0.225631
+fast_old -> old_continued: -235936 (3W 0T 5L) median=-775 worst=-216497 case=3 apple_min_ratio=0.222987
+old_block -> one: +93372 (8W 0T 0L) median=+9915 worst=+7513 case=0 apple_min_ratio=1.053455
+old_block -> coupled: +96257 (8W 0T 0L) median=+9780.5 worst=+7542 case=2 apple_min_ratio=1.053668
+old_block -> cross: +113335 (8W 0T 0L) median=+13006 worst=+8109 case=6 apple_min_ratio=1.057817
+old_block -> old_continued: +64316 (8W 0T 0L) median=+4529.5 worst=+1906 case=1 apple_min_ratio=1.013301
+one -> coupled: +2885 (3W 2T 3L) median=+0 worst=-437 case=5 apple_min_ratio=0.996977
+one -> cross: +19963 (8W 0T 0L) median=+2289.5 worst=+193 case=6 apple_min_ratio=1.001339
+one -> old_continued: -29056 (2W 0T 6L) median=-3823.5 worst=-12913 case=1 apple_min_ratio=0.914383
+coupled -> cross: +17078 (7W 0T 1L) median=+2308 worst=-409 case=3 apple_min_ratio=0.997170
+coupled -> old_continued: -31941 (2W 0T 6L) median=-3767.5 worst=-15314 case=1 apple_min_ratio=0.899292
+cross -> old_continued: -49019 (0W 0T 8L) median=-4748 worst=-18278 case=1 apple_min_ratio=0.881007
+
+dev-polish.csv
+late_cross: 8 score=44250438 apples=590319790289184373 max_s=1.637108 {'prefix': ['19080', '19592', '19864', '20112', '20168', '20240', '20880', '20944'], 'continued': ['0']}
+  {'trials': 648064, 'changed': 346643, 'legal': 198686, 'macro': 242395, 'macro_legal': 41862, 'macro_accepted': 1161, 'macro_best': 310, 'removed': 6, 'transferred': 3, 'transfer_tests': 64, 'off_pre': 23, 'off_final': 14}
+
+fixed-work.csv
+old: 8 score=42020108 apples=67104800745791365 max_s=1.805156 {'prefix': [''], 'continued': ['']}
+priced: 8 score=42020108 apples=67104800745791365 max_s=0.347342 {'prefix': ['400'], 'continued': ['0']}
+old -> priced: +0 (0W 8T 0L) median=+0 worst=+0 case=0 apple_min_ratio=1.000000
+
+holdout.csv
+exact_old: 20 score=107714273 apples=494659151103842238 max_s=1.635325 {'prefix': [''], 'continued': ['']}
+fast_old: 20 score=110818305 apples=1727903633934389070 max_s=1.631749 {'prefix': ['18984', '19832', '20296', '20392', '20864', '21056', '21112', '21376', '21384', '21416', '21472', '21696', '21888', '22280', '22608', '23072', '23552', '24024', '24144', '24168'], 'continued': ['0']}
+old_continued: 20 score=110832309 apples=1708839855857093287 max_s=1.633394 {'prefix': ['14272', '15000'], 'continued': ['3944', '4904', '5240', '5632', '5800', '5936', '6048', '6072', '6176', '6272', '6384', '6568', '6616', '6984', '7128', '7248', '7560', '7664', '7976', '9488']}
+coupled: 20 score=110860856 apples=1715698475974378296 max_s=1.627629 {'prefix': ['15000'], 'continued': ['0']}
+  {'trials': 8275456, 'changed': 4490849, 'legal': 2433981, 'macro': 3103817, 'macro_legal': 535484, 'macro_accepted': 33989, 'macro_best': 1510, 'removed': 98, 'transferred': 0, 'transfer_tests': 0, 'off_pre': 267, 'off_final': 189}
+cross: 20 score=110893235 apples=1741999814544820217 max_s=1.626417 {'prefix': ['15000'], 'continued': ['0']}
+  {'trials': 7566848, 'changed': 4106847, 'legal': 2237799, 'macro': 2838856, 'macro_legal': 490207, 'macro_accepted': 31645, 'macro_best': 1541, 'removed': 98, 'transferred': 29, 'transfer_tests': 526, 'off_pre': 267, 'off_final': 160}
+late_cross: 20 score=110908783 apples=1766399450627693827 max_s=1.629485 {'prefix': ['18384', '18944', '19144', '19176', '19376', '19456', '19512', '19656', '19728', '19896', '20032', '20344', '20408', '20608', '20648', '20672', '21144', '21280', '21384', '22296'], 'continued': ['0']}
+  {'trials': 1872256, 'changed': 1012565, 'legal': 552859, 'macro': 702595, 'macro_legal': 117276, 'macro_accepted': 3291, 'macro_best': 803, 'removed': 22, 'transferred': 11, 'transfer_tests': 364, 'off_pre': 177, 'off_final': 150}
+common_warm= 19 / 20 arms= ['coupled', 'cross', 'old_continued']
+exact_old -> fast_old: +3104032 (20W 0T 0L) median=+110106 worst=+38694 case=1 apple_min_ratio=1.307620
+exact_old -> old_continued: +3118036 (20W 0T 0L) median=+113730 worst=+48348 case=1 apple_min_ratio=1.398108
+exact_old -> coupled: +3146583 (20W 0T 0L) median=+114740 worst=+50077 case=1 apple_min_ratio=1.414966
+exact_old -> cross: +3178962 (20W 0T 0L) median=+116846 worst=+49095 case=1 apple_min_ratio=1.405366
+exact_old -> late_cross: +3194510 (20W 0T 0L) median=+118860 worst=+41582 case=14 apple_min_ratio=1.334051
+fast_old -> old_continued: +14004 (12W 0T 8L) median=+1610 worst=-9025 case=18 apple_min_ratio=0.939361
+fast_old -> coupled: +42551 (12W 0T 8L) median=+1576 worst=-11822 case=18 apple_min_ratio=0.921319
+fast_old -> cross: +74930 (14W 0T 6L) median=+5005.5 worst=-11567 case=3 apple_min_ratio=0.922952
+fast_old -> late_cross: +90478 (15W 0T 5L) median=+3821 worst=-5843 case=3 apple_min_ratio=0.960307
+old_continued -> coupled: +28547 (14W 0T 6L) median=+1442.5 worst=-7536 case=8 apple_min_ratio=0.949108
+old_continued -> cross: +60926 (17W 0T 3L) median=+2797 worst=-3134 case=3 apple_min_ratio=0.978509
+old_continued -> late_cross: +76474 (14W 0T 6L) median=+4981 worst=-10390 case=14 apple_min_ratio=0.930512
+coupled -> cross: +32379 (16W 1T 3L) median=+697 worst=-1496 case=19 apple_min_ratio=0.989689
+coupled -> late_cross: +47927 (13W 0T 7L) median=+3214 worst=-13784 case=14 apple_min_ratio=0.908873
+cross -> late_cross: +15548 (12W 0T 8L) median=+710.5 worst=-14062 case=14 apple_min_ratio=0.907126
+
+bare.csv
+prior: 8 score=42333287 apples=105698155952019995 max_s=1.724359 {'prefix': [''], 'continued': ['']}
+fast: 8 score=42922463 apples=178173618593319014 max_s=1.625598 {'prefix': [''], 'continued': ['']}
+late: 8 score=42941613 apples=186379332758385879 max_s=1.625663 {'prefix': [''], 'continued': ['']}
+prior -> fast: +589176 (8W 0T 0L) median=+68550 worst=+48679 case=6 apple_min_ratio=1.401329
+prior -> late: +608326 (8W 0T 0L) median=+72958 worst=+47271 case=6 apple_min_ratio=1.387715
+fast -> late: +19150 (4W 0T 4L) median=+483.5 worst=-8559 case=2 apple_min_ratio=0.942396
+
+released.csv
+prior: 50 score=269138393 apples=1441119936541334863 max_s=1.733746 {'prefix': [''], 'continued': ['']}
+fast: 50 score=273950163 apples=2841596997374519690 max_s=1.626691 {'prefix': [''], 'continued': ['']}
+late: 50 score=274089831 apples=2938631895769092388 max_s=1.625024 {'prefix': [''], 'continued': ['']}
+prior -> fast: +4811770 (49W 0T 1L) median=+79709 worst=-335 case=7 apple_min_ratio=0.997682
+prior -> late: +4951438 (50W 0T 0L) median=+85363 worst=+2850 case=39 apple_min_ratio=1.019948
+fast -> late: +139668 (36W 0T 14L) median=+2886 worst=-22962 case=31 apple_min_ratio=0.852855
+
