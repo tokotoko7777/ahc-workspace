@@ -1,0 +1,12 @@
+Public main 9fb81532ac1f2092309b1e2887756e6c590c9c4d contained no AHC053
+solver. Related: codex/ahc053-sealed-two-sum-pools-20261121 (own source
+Git blob ebbf85517512a1e58ceb40be4c4bc0c352cd6cfa) and
+codex/ahc053-tiered-bottleneck-20261121. No matching PRs.
+Legacy is the own frozen sealed two-sum default from
+https://github.com/tokotoko7777/ahc-workspace/tree/2f27c9a55ccab9756b345063427fc7d0899fa92b
+with included header expansion and source GCC pragma added. Older tier-pass
+minimax did not consistently improve the developer control; it is not used
+as the strong baseline for this follow-up.
+Official demo seed hash:
+84681ba3be0333f4b9732224b74a72cd7560435c11069fe2e91e819489a9f9ae
+No old source replaced; sealed deck remains unchanged in every evaluated arm.

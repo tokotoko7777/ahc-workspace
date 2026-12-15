@@ -1,0 +1,47 @@
+[dev-results] 8 cases / 32 verified official+independent outputs
+  fixed: mean score=613,310,257.50, mean E=55,579,612.12, used fine cards avg=100.00, counts 0..4: [0, 0, 400, 0, 0], wall sum=13.0753129s max=1.6378043s
+   pairs=93,358, swaps=0, variable_tests=0, variable=0, grow=0, shrink=0, climb=0, kicks=1,213, resets=1,213
+  flexible: mean score=617,337,515.12, mean E=45,568,922.12, used fine cards avg=112.50, counts 0..4: [0, 1, 318, 61, 20], wall sum=13.1046485s max=1.6498212s
+   pairs=49,061, swaps=21,956, variable_tests=141,276, variable=529, grow=208, shrink=191, climb=72, kicks=2,892, resets=2,892
+  legacy: mean score=600,944,906.00, mean E=98,084,189.25, used fine cards avg=100.00, counts 0..4: [0, 0, 400, 0, 0], wall sum=0.0644846s max=0.0102341s
+  warm: mean score=602,474,131.12, mean E=91,663,764.25, used fine cards avg=100.00, counts 0..4: [0, 0, 400, 0, 0], wall sum=0.1079604s max=0.0158251s
+   pairs=384, swaps=0, variable_tests=0, variable=0, grow=0, shrink=0, climb=0, kicks=0, resets=0
+  legacy -> warm: 4,807,559,248 -> 4,819,793,049 points (+0.25447%), 6W 2T 0L, median Δ=+1,286,565.5, extremes=+0/+4,440,824, worst=+0.00000% seed=15622025256219045032
+  sum E: 784,673,514 -> 733,310,114 (-6.54583%); median paired ratio E=0.942473; median max-pile error 9,131,011.5 -> 6,980,391.5
+  warm -> fixed: 4,819,793,049 -> 4,906,482,060 points (+1.79860%), 8W 0T 0L, median Δ=+10,905,547.5, extremes=+7,431,379/+14,028,285, worst=+1.23966% seed=10266944189419379660
+  sum E: 733,310,114 -> 444,636,897 (-39.36578%); median paired ratio E=0.605221; median max-pile error 6,980,391.5 -> 3,888,452.0
+  legacy -> flexible: 4,807,559,248 -> 4,938,700,121 points (+2.72781%), 8W 0T 0L, median Δ=+17,185,817.5, extremes=+10,945,599/+21,070,030, worst=+1.81442% seed=2247721599594276601
+  sum E: 784,673,514 -> 364,551,377 (-53.54101%); median paired ratio E=0.453210; median max-pile error 9,131,011.5 -> 4,246,234.5
+  fixed -> flexible: 4,906,482,060 -> 4,938,700,121 points (+0.65664%), 6W 0T 2L, median Δ=+4,347,850.5, extremes=-1,101,265/+9,049,102, worst=-0.17898% seed=2247721599594276601
+  sum E: 444,636,897 -> 364,551,377 (-18.01144%); median paired ratio E=0.818805; median max-pile error 3,888,452.0 -> 4,246,234.5
+[holdout-results] 20 cases / 80 verified official+independent outputs
+  fixed: mean score=609,082,355.95, mean E=67,248,707.00, used fine cards avg=100.00, counts 0..4: [0, 0, 1000, 0, 0], wall sum=32.7229604s max=1.6492036s
+   pairs=231,244, swaps=0, variable_tests=0, variable=0, grow=0, shrink=0, climb=0, kicks=3,025, resets=3,025
+  flexible: mean score=616,244,345.40, mean E=48,283,824.65, used fine cards avg=113.30, counts 0..4: [0, 4, 778, 166, 52], wall sum=32.7392831s max=1.6503028s
+   pairs=132,562, swaps=58,572, variable_tests=380,372, variable=1,253, grow=515, shrink=473, climb=135, kicks=7,782, resets=7,782
+  legacy: mean score=598,889,401.00, mean E=109,939,376.95, used fine cards avg=100.00, counts 0..4: [0, 0, 1000, 0, 0], wall sum=0.1752088s max=0.0305199s
+  warm: mean score=600,587,550.25, mean E=100,827,480.55, used fine cards avg=100.00, counts 0..4: [0, 0, 1000, 0, 0], wall sum=0.2971091s max=0.0483765s
+   pairs=960, swaps=0, variable_tests=0, variable=0, grow=0, shrink=0, climb=0, kicks=0, resets=0
+  legacy -> warm: 11,977,788,020 -> 12,011,751,005 points (+0.28355%), 15W 5T 0L, median Δ=+1,288,423.5, extremes=+0/+4,785,040, worst=+0.00000% seed=10217326351299310093
+  sum E: 2,198,787,539 -> 2,016,549,611 (-8.28811%); median paired ratio E=0.942392; median max-pile error 7,178,164.0 -> 7,476,782.5
+  warm -> fixed: 12,011,751,005 -> 12,181,647,119 points (+1.41442%), 20W 0T 0L, median Δ=+7,984,770.5, extremes=+5,672,611/+16,215,418, worst=+0.93700% seed=6810945386138405022
+  sum E: 2,016,549,611 -> 1,344,974,140 (-33.30320%); median paired ratio E=0.692350; median max-pile error 7,476,782.5 -> 4,902,348.5
+  legacy -> flexible: 11,977,788,020 -> 12,324,886,908 points (+2.89785%), 20W 0T 0L, median Δ=+15,945,350.0, extremes=+9,367,494/+32,155,033, worst=+1.54719% seed=7599360072999703797
+  sum E: 2,198,787,539 -> 965,676,493 (-56.08141%); median paired ratio E=0.480485; median max-pile error 7,178,164.0 -> 3,803,011.0
+  fixed -> flexible: 12,181,647,119 -> 12,324,886,908 points (+1.17587%), 20W 0T 0L, median Δ=+6,853,792.5, extremes=+539,342/+14,305,442, worst=+0.08780% seed=7599360072999703797
+  sum E: 1,344,974,140 -> 965,676,493 (-28.20111%); median paired ratio E=0.729349; median max-pile error 4,902,348.5 -> 3,803,011.0
+[bare-results] 8 cases / 32 verified official+independent outputs
+  fixed: mean score=613,084,176.38, mean E=55,568,709.00, used fine cards avg=100.00, counts 0..4: [0, 0, 400, 0, 0], wall sum=13.0759436s max=1.6408589s
+  flexible: mean score=616,843,546.50, mean E=47,044,199.38, used fine cards avg=112.75, counts 0..4: [0, 0, 322, 54, 24], wall sum=13.0702173s max=1.6350588s
+  legacy: mean score=602,311,192.88, mean E=93,465,683.50, used fine cards avg=100.00, counts 0..4: [0, 0, 400, 0, 0], wall sum=0.0590290s max=0.0110316s
+  warm: mean score=603,410,064.62, mean E=88,529,521.75, used fine cards avg=100.00, counts 0..4: [0, 0, 400, 0, 0], wall sum=0.1035557s max=0.0146121s
+   pairs=384, swaps=0, variable_tests=0, variable=0, grow=0, shrink=0, climb=0, kicks=0, resets=0
+  legacy -> warm: 4,818,489,543 -> 4,827,280,517 points (+0.18244%), 6W 2T 0L, median Δ=+359,642.5, extremes=+0/+3,434,300, worst=+0.00000% seed=15374755330642678926
+  sum E: 747,725,468 -> 708,236,174 (-5.28126%); median paired ratio E=0.983592; median max-pile error 8,024,226.0 -> 6,868,206.0
+  warm -> fixed: 4,827,280,517 -> 4,904,673,411 points (+1.60324%), 8W 0T 0L, median Δ=+10,543,917.0, extremes=+1,554,060/+12,442,501, worst=+0.25175% seed=15374755330642678926
+  sum E: 708,236,174 -> 444,549,672 (-37.23144%); median paired ratio E=0.615587; median max-pile error 6,868,206.0 -> 4,102,919.0
+  legacy -> flexible: 4,818,489,543 -> 4,934,748,372 points (+2.41276%), 8W 0T 0L, median Δ=+13,462,451.5, extremes=+8,453,156/+22,279,806, worst=+1.36937% seed=15374755330642678926
+  sum E: 747,725,468 -> 376,353,595 (-49.66687%); median paired ratio E=0.538308; median max-pile error 8,024,226.0 -> 3,626,045.5
+  fixed -> flexible: 4,904,673,411 -> 4,934,748,372 points (+0.61319%), 7W 0T 1L, median Δ=+3,432,993.5, extremes=-115,429/+7,093,936, worst=-0.01881% seed=4967225315104379827
+  sum E: 444,549,672 -> 376,353,595 (-15.34049%); median paired ratio E=0.854451; median max-pile error 4,102,919.0 -> 3,626,045.5
+All verified solver outputs=144, max tester-inclusive wall=1.65030279s

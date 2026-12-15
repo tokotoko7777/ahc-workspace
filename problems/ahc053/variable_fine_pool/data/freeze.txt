@@ -1,0 +1,22 @@
+Freeze before generating 20 holdout cases. Keep the exact old 500-card
+announced deck and first 360 cards' assignments; only edit the final
+140-card pool. Shared 48 two-pile proposals on the ordinary greedy
+pairs. Fixed arm uses the remaining total 1630ms on two-by-two exact
+recombination and four-pile restarts. Flexible arm uses the same time
+for exact 0..4 card choices and the same two-pile proposals when both
+piles keep two cards, otherwise exact one-item exchange.
+Main metric: sum official rounded scores, not only summed error.
+Gate: >=0.40% gain in score and at least 13 wins on the 20 unseen
+cases, no loss greater than 1.0% of per-case score, total integer E
+improvement, all legal and under 2 s tester-inclusive. Worst-pile
+error and pool capacity tracked separately. No holdout tuning.
+Dev: fixed 4,906,482,060 vs flexible 4,938,700,121 points
+(+0.65664%,6W2L); total E 444,636,897 -> 364,551,377.
+d5b0b276bb0cfd84dfddc094a97b864d53cdc9bbb9108c369709e97d30f7f6c3  publication/incumbent.cpp
+4b2bf7d52fc62fede64d8448098c73fb3011dad6ca7e2704529181e22a8599bf  publication/final_solver.cpp
+f644c86175b3829060b2219c0cf41920d90cec3243b05a5c5543aa61dc3fb313  publication/variable_fine.hpp
+b151574402e1fb2bd7e189b8e6b4877e62b3b5ee9c798cfdf26ff50fc3f78d81  publication/unit_pool.cpp
+c38c61b99031a20177f62431cd5c9802188e3e86e35e0e61782c8ff3c4e5a06d  publication/make_study.py
+65c65a22c13c8723ae143a9a3d368113d8d1d84fcee1b261e8a1bb05e4b2135f  publication/dev-seeds.txt
+c059fc25c3b2368753c082a1f55570ce652997c1483fdf26ecf1eef8bf5c6e4e  publication/holdout-seeds.txt
+65f4613f021523e02a31bfda9aed516564696205ebe8dd23fb80015e1368c3ce  publication/bare-seeds.txt
