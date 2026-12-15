@@ -1,0 +1,381 @@
+{
+  "hold": {
+    "arms": {
+      "base": {
+        "n": 46,
+        "cost": 4834514,
+        "perfect": 17,
+        "max_ms": 1513.399,
+        "median_ms": 1503.101
+      },
+      "control": {
+        "n": 46,
+        "cost": 4774627,
+        "perfect": 18,
+        "max_ms": 1512.906,
+        "median_ms": 1502.978
+      },
+      "diverse_only": {
+        "n": 46,
+        "cost": 4694530,
+        "perfect": 18,
+        "max_ms": 1515.391,
+        "median_ms": 1503.1345000000001
+      },
+      "candidate": {
+        "n": 46,
+        "cost": 4854492,
+        "perfect": 17,
+        "max_ms": 1505.119,
+        "median_ms": 1502.6015
+      }
+    },
+    "dense": {
+      "base": {
+        "n": 28,
+        "cost": 4369050,
+        "perfect": 4,
+        "max_ms": 1513.399,
+        "median_ms": 1502.9845
+      },
+      "control": {
+        "n": 28,
+        "cost": 4359079,
+        "perfect": 4,
+        "max_ms": 1512.906,
+        "median_ms": 1502.7425
+      },
+      "diverse_only": {
+        "n": 28,
+        "cost": 4309055,
+        "perfect": 4,
+        "max_ms": 1515.391,
+        "median_ms": 1503.0665
+      },
+      "candidate": {
+        "n": 28,
+        "cost": 4359021,
+        "perfect": 4,
+        "max_ms": 1504.826,
+        "median_ms": 1503.0115
+      }
+    },
+    "comparisons": {
+      "base": {
+        "cases": 46,
+        "diff": 19978,
+        "before": 4834514,
+        "after": 4854492,
+        "pct": 0.41323698721319246,
+        "wtl": [
+          5,
+          38,
+          3
+        ],
+        "shared_exact": {
+          "n": 17,
+          "w": 4,
+          "l": 1,
+          "pct": -0.1968988432192961,
+          "before": 4063,
+          "after": 4055
+        }
+      },
+      "control": {
+        "cases": 46,
+        "diff": 79865,
+        "before": 4774627,
+        "after": 4854492,
+        "pct": 1.6726961079891687,
+        "wtl": [
+          5,
+          36,
+          5
+        ],
+        "shared_exact": {
+          "n": 17,
+          "w": 4,
+          "l": 0,
+          "pct": -0.24600246002460024,
+          "before": 4065,
+          "after": 4055
+        }
+      },
+      "diverse_only": {
+        "cases": 46,
+        "diff": 159962,
+        "before": 4694530,
+        "after": 4854492,
+        "pct": 3.407412456625051,
+        "wtl": [
+          5,
+          36,
+          5
+        ],
+        "shared_exact": {
+          "n": 17,
+          "w": 4,
+          "l": 0,
+          "pct": -0.24600246002460024,
+          "before": 4065,
+          "after": 4055
+        }
+      }
+    }
+  },
+  "extra": {
+    "arms": {
+      "base": {
+        "n": 26,
+        "cost": 3148247,
+        "perfect": 9,
+        "max_ms": 1508.349,
+        "median_ms": 1503.2245
+      },
+      "control": {
+        "n": 26,
+        "cost": 3088474,
+        "perfect": 9,
+        "max_ms": 1508.594,
+        "median_ms": 1503.274
+      },
+      "diverse_only": {
+        "n": 26,
+        "cost": 3058488,
+        "perfect": 9,
+        "max_ms": 1514.113,
+        "median_ms": 1503.3625
+      },
+      "candidate": {
+        "n": 26,
+        "cost": 3048585,
+        "perfect": 9,
+        "max_ms": 1510.719,
+        "median_ms": 1502.89
+      }
+    },
+    "dense": {
+      "base": {
+        "n": 14,
+        "cost": 3005044,
+        "perfect": 0,
+        "max_ms": 1508.224,
+        "median_ms": 1503.7244999999998
+      },
+      "control": {
+        "n": 14,
+        "cost": 2965089,
+        "perfect": 0,
+        "max_ms": 1508.594,
+        "median_ms": 1503.274
+      },
+      "diverse_only": {
+        "n": 14,
+        "cost": 2935103,
+        "perfect": 0,
+        "max_ms": 1514.113,
+        "median_ms": 1503.6085
+      },
+      "candidate": {
+        "n": 14,
+        "cost": 2925208,
+        "perfect": 0,
+        "max_ms": 1510.719,
+        "median_ms": 1503.171
+      }
+    },
+    "comparisons": {
+      "base": {
+        "cases": 26,
+        "diff": -99662,
+        "before": 3148247,
+        "after": 3048585,
+        "pct": -3.165634716716954,
+        "wtl": [
+          8,
+          17,
+          1
+        ],
+        "shared_exact": {
+          "n": 9,
+          "w": 3,
+          "l": 1,
+          "pct": 3.368229403732362,
+          "before": 2197,
+          "after": 2271
+        }
+      },
+      "control": {
+        "cases": 26,
+        "diff": -39889,
+        "before": 3088474,
+        "after": 3048585,
+        "pct": -1.2915439793244172,
+        "wtl": [
+          7,
+          19,
+          0
+        ],
+        "shared_exact": {
+          "n": 9,
+          "w": 4,
+          "l": 0,
+          "pct": -0.3510311540149188,
+          "before": 2279,
+          "after": 2271
+        }
+      },
+      "diverse_only": {
+        "cases": 26,
+        "diff": -9903,
+        "before": 3058488,
+        "after": 3048585,
+        "pct": -0.32378744006842597,
+        "wtl": [
+          5,
+          21,
+          0
+        ],
+        "shared_exact": {
+          "n": 9,
+          "w": 4,
+          "l": 0,
+          "pct": -0.3510311540149188,
+          "before": 2279,
+          "after": 2271
+        }
+      }
+    }
+  },
+  "all": {
+    "arms": {
+      "base": {
+        "n": 72,
+        "cost": 7982761,
+        "perfect": 26,
+        "max_ms": 1513.399,
+        "median_ms": 1503.1255
+      },
+      "control": {
+        "n": 72,
+        "cost": 7863101,
+        "perfect": 27,
+        "max_ms": 1512.906,
+        "median_ms": 1503.03
+      },
+      "diverse_only": {
+        "n": 72,
+        "cost": 7753018,
+        "perfect": 27,
+        "max_ms": 1515.391,
+        "median_ms": 1503.2615
+      },
+      "candidate": {
+        "n": 72,
+        "cost": 7903077,
+        "perfect": 26,
+        "max_ms": 1510.719,
+        "median_ms": 1502.6435
+      }
+    },
+    "dense": {
+      "base": {
+        "n": 42,
+        "cost": 7374094,
+        "perfect": 4,
+        "max_ms": 1513.399,
+        "median_ms": 1503.013
+      },
+      "control": {
+        "n": 42,
+        "cost": 7324168,
+        "perfect": 4,
+        "max_ms": 1512.906,
+        "median_ms": 1502.9355
+      },
+      "diverse_only": {
+        "n": 42,
+        "cost": 7244158,
+        "perfect": 4,
+        "max_ms": 1515.391,
+        "median_ms": 1503.2804999999998
+      },
+      "candidate": {
+        "n": 42,
+        "cost": 7284229,
+        "perfect": 4,
+        "max_ms": 1510.719,
+        "median_ms": 1503.154
+      }
+    },
+    "comparisons": {
+      "base": {
+        "cases": 72,
+        "diff": -79684,
+        "before": 7982761,
+        "after": 7903077,
+        "pct": -0.9982009983763763,
+        "wtl": [
+          13,
+          55,
+          4
+        ],
+        "shared_exact": {
+          "n": 26,
+          "w": 7,
+          "l": 2,
+          "pct": 1.0543130990415335,
+          "before": 6260,
+          "after": 6326
+        }
+      },
+      "control": {
+        "cases": 72,
+        "diff": 39976,
+        "before": 7863101,
+        "after": 7903077,
+        "pct": 0.5083999302565235,
+        "wtl": [
+          12,
+          55,
+          5
+        ],
+        "shared_exact": {
+          "n": 26,
+          "w": 8,
+          "l": 0,
+          "pct": -0.2837326607818411,
+          "before": 6344,
+          "after": 6326
+        }
+      },
+      "diverse_only": {
+        "cases": 72,
+        "diff": 150059,
+        "before": 7753018,
+        "after": 7903077,
+        "pct": 1.9354914434611141,
+        "wtl": [
+          10,
+          57,
+          5
+        ],
+        "shared_exact": {
+          "n": 26,
+          "w": 8,
+          "l": 0,
+          "pct": -0.2837326607818411,
+          "before": 6344,
+          "after": 6326
+        }
+      }
+    }
+  },
+  "gate": {
+    "passes": false,
+    "score": false,
+    "steps": false,
+    "all_legal_timed": true,
+    "dense_nondegradation_both": true
+  }
+}

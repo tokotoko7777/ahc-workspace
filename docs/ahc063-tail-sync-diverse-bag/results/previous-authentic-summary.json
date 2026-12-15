@@ -1,0 +1,258 @@
+{
+  "cases": 2000,
+  "historical_users": 1264,
+  "common_users": 1267,
+  "history_top3": [
+    [
+      "rhoo",
+      1985255142455
+    ],
+    [
+      "bowwowforeach",
+      1982274525352
+    ],
+    [
+      "sor4chi",
+      1979577136101
+    ]
+  ],
+  "common_history_top3": [
+    [
+      "rhoo",
+      1985281373098
+    ],
+    [
+      "bowwowforeach",
+      1982307813524
+    ],
+    [
+      "sor4chi",
+      1979616811118
+    ]
+  ],
+  "update_case_minimums": 0,
+  "arms": {
+    "incumbent850": {
+      "cases": 2000,
+      "raw": 165738556,
+      "missing": 1817,
+      "errors": 12879,
+      "perfect": 844,
+      "wall_median": 826.694,
+      "wall_max": 871.214,
+      "versus_incumbent": [
+        0,
+        2000,
+        0
+      ],
+      "fixed": 1478566455690,
+      "common": 1477231254908,
+      "fixed_rank": 316,
+      "common_rank": 316,
+      "solo_score": 1478978656140,
+      "solo_rhoo": 1985264426742
+    },
+    "candidate": {
+      "cases": 2000,
+      "raw": 141017721,
+      "missing": 1232,
+      "errors": 11578,
+      "perfect": 974,
+      "wall_median": 1502.486,
+      "wall_max": 1537.586,
+      "versus_incumbent": [
+        1407,
+        501,
+        92
+      ],
+      "fixed": 1528098892399,
+      "common": 1528231254924,
+      "fixed_rank": 274,
+      "common_rank": 274,
+      "solo_score": 1528471936762,
+      "solo_rhoo": 1985263636228,
+      "versus_control": [
+        387,
+        1415,
+        198
+      ]
+    },
+    "control": {
+      "cases": 2000,
+      "raw": 144161687,
+      "missing": 1283,
+      "errors": 11791,
+      "perfect": 969,
+      "wall_median": 1502.4795,
+      "wall_max": 1524.323,
+      "versus_incumbent": [
+        1292,
+        613,
+        95
+      ],
+      "fixed": 1526751582263,
+      "common": 1526691396973,
+      "fixed_rank": 274,
+      "common_rank": 274,
+      "solo_score": 1527125691712,
+      "solo_rhoo": 1985263636228,
+      "versus_control": [
+        0,
+        2000,
+        0
+      ]
+    }
+  },
+  "density": {
+    "sparse": {
+      "incumbent850": {
+        "cases": 581,
+        "raw": 2846792,
+        "missing": 14,
+        "errors": 243,
+        "perfect": 502,
+        "wall_median": 677.751,
+        "wall_max": 857.681,
+        "versus_incumbent": [
+          0,
+          581,
+          0
+        ],
+        "fixed": 468865506326,
+        "common": 468432123123
+      },
+      "candidate": {
+        "cases": 581,
+        "raw": 1950004,
+        "missing": 6,
+        "errors": 170,
+        "perfect": 530,
+        "wall_median": 1502.486,
+        "wall_max": 1518.784,
+        "versus_incumbent": [
+          325,
+          233,
+          23
+        ],
+        "fixed": 484855221509,
+        "common": 484739147579
+      },
+      "control": {
+        "cases": 581,
+        "raw": 1919777,
+        "missing": 5,
+        "errors": 169,
+        "perfect": 532,
+        "wall_median": 1502.509,
+        "wall_max": 1521.52,
+        "versus_incumbent": [
+          331,
+          226,
+          24
+        ],
+        "fixed": 485456882901,
+        "common": 485350039453
+      }
+    },
+    "medium": {
+      "incumbent850": {
+        "cases": 790,
+        "raw": 45987406,
+        "missing": 355,
+        "errors": 3863,
+        "perfect": 297,
+        "wall_median": 851.914,
+        "wall_max": 863.605,
+        "versus_incumbent": [
+          0,
+          790,
+          0
+        ],
+        "fixed": 573181566449,
+        "common": 572653512220
+      },
+      "candidate": {
+        "cases": 790,
+        "raw": 37048845,
+        "missing": 194,
+        "errors": 3292,
+        "perfect": 369,
+        "wall_median": 1502.4765000000002,
+        "wall_max": 1519.817,
+        "versus_incumbent": [
+          581,
+          173,
+          36
+        ],
+        "fixed": 597343750002,
+        "common": 597409234408
+      },
+      "control": {
+        "cases": 790,
+        "raw": 37726869,
+        "missing": 240,
+        "errors": 3268,
+        "perfect": 368,
+        "wall_median": 1502.4845,
+        "wall_max": 1523.773,
+        "versus_incumbent": [
+          550,
+          204,
+          36
+        ],
+        "fixed": 597094936704,
+        "common": 597113259657
+      }
+    },
+    "dense": {
+      "incumbent850": {
+        "cases": 629,
+        "raw": 116904358,
+        "missing": 1448,
+        "errors": 8773,
+        "perfect": 45,
+        "wall_median": 851.824,
+        "wall_max": 871.214,
+        "versus_incumbent": [
+          0,
+          629,
+          0
+        ],
+        "fixed": 436519382915,
+        "common": 436145619565
+      },
+      "candidate": {
+        "cases": 629,
+        "raw": 102018872,
+        "missing": 1032,
+        "errors": 8116,
+        "perfect": 75,
+        "wall_median": 1502.509,
+        "wall_max": 1537.586,
+        "versus_incumbent": [
+          501,
+          95,
+          33
+        ],
+        "fixed": 445899920888,
+        "common": 446082872937
+      },
+      "control": {
+        "cases": 629,
+        "raw": 104515041,
+        "missing": 1038,
+        "errors": 8354,
+        "perfect": 69,
+        "wall_median": 1502.473,
+        "wall_max": 1524.323,
+        "versus_incumbent": [
+          411,
+          183,
+          35
+        ],
+        "fixed": 444199762658,
+        "common": 444228097863
+      }
+    }
+  }
+}
