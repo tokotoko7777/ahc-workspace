@@ -4,7 +4,7 @@
 
 AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc-research-progress/docs/AHC_PROGRESS.md) にある既存記録を索引化したもの。この読み物を始めてから74回を再計測したのではありません。条件や点数の詳細は元ログを優先します。075は今回別に実装。以降は点数の羅列ではなく、比較できる知見から読み物へ反映します。
 
-**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。AHC066も本番2,000件で首位未達。次は同条件を再現できるAHC069。
+**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。AHC066も本番2,000件で首位未達。AHC069も本番2,000件で首位未達。次は同条件を再現できるAHC072。
 
 既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
 
@@ -80,7 +80,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC066](https://atcoder.jp/contests/ahc066/tasks/ahc066_a) | 44 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/588082c3b7a07866a338ac201e65b2ac1887bab6) | [検証済み：配送順ビーム、本番2,000件で355位相当・首位未達](ahc066-delivery-order-beam/README.md) · [再訪：途中登録の寄与は本番+0.0685%、既定変更なし](ahc066-delayed-first-registration/README.md) |
 | [AHC067](https://atcoder.jp/contests/ahc067/tasks/ahc067_a) | 93 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/822e6835f0772872f57224924e02be8bace7e852) | [検証済み：グレイコード連鎖、未使用24件で3.08倍](ahc067-gray-counter/README.md) |
 | [AHC068](https://atcoder.jp/contests/ahc068/tasks/ahc068_a) | 241 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/02a539aa8e143b7e5f56313c4c1f7235bab8c9be) · [置換による削除の追試](ahc068-permutation-cancellation/README.md) | [検証済み：等長で同乗を選び直し、未使用24件で−8.22%](ahc068-shortest-layer-rides/README.md) |
-| [AHC069](https://atcoder.jp/contests/ahc069/tasks/ahc069_a) | 88 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/6bd633eade8df2dd1c67602130cc1aa76d52141a) | [検証済み：塞いでいる2組の同時移動、本番2,000件542位相当・首位未達](ahc069-geometric-collision/README.md) |
+| [AHC069](https://atcoder.jp/contests/ahc069/tasks/ahc069_a) | 88 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/6bd633eade8df2dd1c67602130cc1aa76d52141a) | [検証済み：塞いでいる2組の同時移動、本番2,000件542位相当・首位未達](ahc069-geometric-collision/README.md) · [再訪：退園後に残る空き形状、本番2,000件520位相当・首位未達](ahc069-departure-shapes/README.md) |
 | [AHC070](https://atcoder.jp/contests/ahc070/tasks/ahc070_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/2f7c8b2c237219e2af6660023b37a296c0ed8fcd) | [検証済み：端点保存パッチと影響範囲だけの採点、別未使用12件で+45.03%](ahc070-sparse-patch/README.md) |
 | [AHC071](https://atcoder.jp/contests/ahc071/tasks/ahc071_a) | 135 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/58746cd7d8ae2eefb5147984a11c211581cd72cd) | [検証済み：支持費一括計算、1.70秒で全件同点・探索+16.3%](ahc071-column-marginals/README.md) |
 | [AHC072](https://atcoder.jp/contests/ahc072/tasks/ahc072_a) | 96 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/1962da2e33e2d5f72feef3e1b881fc7879690073) · [混乗の比較](AHC_PLAYBOOK.md#ahc072-mixed) | [検証済み：同色キャラバン再構成、本番2,000件495位相当・首位未達](ahc072-packet-retiming/README.md) |

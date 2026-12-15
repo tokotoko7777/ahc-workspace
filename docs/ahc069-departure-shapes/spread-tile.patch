@@ -1,0 +1,100 @@
+--- a/base-forecast.cpp
++++ b/spread-tile.cpp
+@@ -285,6 +285,12 @@
+ #ifndef AHC069_DEEP_EXCHANGE
+ #define AHC069_DEEP_EXCHANGE 1
+ #endif
++#ifndef AHC069_BUDGET_SPREAD
++#define AHC069_BUDGET_SPREAD 1
++#endif
++#ifndef AHC069_SPREAD_LEAD
++#define AHC069_SPREAD_LEAD 100
++#endif
+ constexpr int A=50,S=51;
+ using Mask=array<array<U,A>,2>;
+ struct Suggest {
+@@ -306,7 +312,7 @@
+    array<vector<Region>,151> grass;
+    array<char,151> made{};
+    deque<int> cache;
+-   Clock::time_point geo_stop;
++   Clock::time_point geo_stop,geo_limit,geo_start;
+    using Sig=array<long long,5>;
+    using Prefix=array<Sig,S*S>;
+    array<int,1000> milli_cost{};
+@@ -320,7 +326,8 @@
+       owner.fill(-1);ponds=blocked;
+       r1000=llround(1000.*R);
+       deadline=Clock::now()+chrono::milliseconds(AHC069_ARM>=7?1640:AHC069_TIME);
+-      geo_stop=Clock::now()+chrono::milliseconds(AHC069_TIME);
++      geo_start=Clock::now();
++      geo_stop=geo_limit=geo_start+chrono::milliseconds(AHC069_TIME);
+       return true;
+    }
+    static long long exact(const Guest& g,int l){
+@@ -610,6 +617,40 @@
+       }
+       return d;
+    }
++
++   static Rows overlap_mask(const Region& reg,int k){
++      struct Box{int x,y,h,w;};
++      int rr=reg.row+(reg.top?1:0),last=reg.row+(reg.top?0:reg.h-1);
++      Box b[2]={{rr,reg.col,reg.h-1,reg.w},{last,reg.col+(reg.right?reg.w-reg.tail:0),1,reg.tail}};
++      if(reg.orientation)for(auto& a:b)swap(a.x,a.y),swap(a.h,a.w);
++      Rows f{};
++      for(const auto& a:b)if(a.h&&a.w){
++         int y0=max(0,a.y-k+1),y1=min(A-k,a.y+a.w-1);
++         if(y1<y0)continue;
++         const U z=bits(y1-y0+1)<<y0;
++         for(int x=max(0,a.x-k+1);x<=min(A-k,a.x+a.h-1);++x)f[x]|=z;
++      }
++      return f;
++   }
++   static pair<int,int> tile_score(const Rows& f,const Rows& overlap,int k,int offset){
++      // Any two anchors in the same k*k tile place overlapping k*k plots.
++      // Tiles are not claimed mutually independent across boundaries.
++      int avail=0,lost=0;
++      for(int r=-offset;r<=A-k;r+=k){
++          U before=0,after=0;
++          for(int j=max(0,r);j<=min(A-k,r+k-1);++j){
++             before|=f[j];after|=f[j]&~overlap[j];
++          }
++          for(int c=-offset;c<=A-k&&before;c+=k){
++              int left=max(0,c),right=min(A-k,c+k-1);
++              U z=bits(right-left+1)<<left;
++              if(before&z){++avail;lost+=!(after&z);}
++              before&=~z;
++          }
++      }
++      return {avail,lost};
++   }
++
+    Rows will_be_free(int h) const{
+       Rows x{};
+       for(int r=0;r<A;++r)x[r]=limit^blocked[0][r];
+@@ -676,7 +717,14 @@
+           int d=damages(x.fit[i],r,sides[i]);
+           // Quadratic scarce-capacity penalty, bounded for one isolated window.
+           const double weight=wtime[t]*wsize[i];
+-          const double frac=double(d)/(x.total[i]+9.);
++          double frac=double(d)/(x.total[i]+9.);
++          if constexpr(AHC069_FORECAST>=3){
++             const auto ov=overlap_mask(r,sides[i]);
++             auto [b0,l0]=tile_score(x.fit[i],ov,sides[i],0);
++             auto [b1,l1]=tile_score(x.fit[i],ov,sides[i],sides[i]/2);
++             double tileloss=double(l0+l1)/(b0+b1+4.);
++             frac=.42*frac+.58*tileloss;
++          }
+           merit+=weight*(frac+.50*frac*frac);
+       }
+       const double lifetime=.50+.5*clamp(D/8600.,0.,1.);
+@@ -821,6 +869,8 @@
+ 
+    void go(){
+       for(int i=0;i<M;++i){
++         if constexpr(AHC069_BUDGET_SPREAD)
++           geo_stop=min(geo_limit,geo_start+chrono::microseconds(1000LL*AHC069_TIME*(i+AHC069_SPREAD_LEAD)/M));
+          int id,now,end,size,val;
+          if(!(cin>>id>>now>>end>>size>>val)||id!=i)return;
+          while(!ends.empty()&&ends.top().first<now){

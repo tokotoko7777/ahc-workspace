@@ -1,0 +1,310 @@
+{
+  "cases": 2000,
+  "historical_count": 1128,
+  "maxima_updated": 0,
+  "archived_winner": [
+    "asi1024",
+    1981252894878
+  ],
+  "winner_new_basis": [
+    "asi1024",
+    1981252894878
+  ],
+  "same_basis_asi1024": 1981252894878,
+  "arms": {
+    "prior": {
+      "raw": 119813126140,
+      "relative_fixed": 1439514828798,
+      "relative_joint": 1439514828798,
+      "relative_solo": 1439514828798,
+      "asi1024_solo": 1981252894878,
+      "rank": 542,
+      "ties": 0,
+      "versus_prior": [
+        0,
+        2000,
+        0
+      ],
+      "versus_control": [
+        813,
+        3,
+        1184
+      ],
+      "versus_asi1024": [
+        0,
+        0,
+        2000
+      ],
+      "mean_wall": 0.449083701,
+      "median_wall": 0.436205,
+      "max_wall": 1.188282,
+      "moved": 126195,
+      "accepted": 1241873,
+      "tested": 1226039,
+      "paired": 28470,
+      "tripled": 0,
+      "forecasts": 0,
+      "site_changes": 0,
+      "release_changes": 0,
+      "wide_calls": 0,
+      "wide_pairs": 0,
+      "wide_triples": 0,
+      "proactive_calls": 0,
+      "proactive_wins": 0
+    },
+    "control": {
+      "raw": 120410806427,
+      "relative_fixed": 1446254877057,
+      "relative_joint": 1446254877057,
+      "relative_solo": 1446254877057,
+      "asi1024_solo": 1981252894878,
+      "rank": 535,
+      "ties": 0,
+      "versus_prior": [
+        1184,
+        3,
+        813
+      ],
+      "versus_control": [
+        0,
+        2000,
+        0
+      ],
+      "versus_asi1024": [
+        0,
+        0,
+        2000
+      ],
+      "mean_wall": 0.7205723245,
+      "median_wall": 0.772956,
+      "max_wall": 1.187831,
+      "moved": 130191,
+      "accepted": 1242551,
+      "tested": 2875531,
+      "paired": 29207,
+      "tripled": 0,
+      "forecasts": 0,
+      "site_changes": 0,
+      "release_changes": 0,
+      "wide_calls": 367049,
+      "wide_pairs": 422654,
+      "wide_triples": 0,
+      "proactive_calls": 0,
+      "proactive_wins": 0
+    },
+    "forecast2": {
+      "raw": 121666487276,
+      "relative_fixed": 1460673270499,
+      "relative_joint": 1460673270499,
+      "relative_solo": 1460673270499,
+      "asi1024_solo": 1981252894878,
+      "rank": 520,
+      "ties": 0,
+      "versus_prior": [
+        1465,
+        2,
+        533
+      ],
+      "versus_control": [
+        1183,
+        308,
+        509
+      ],
+      "versus_asi1024": [
+        0,
+        0,
+        2000
+      ],
+      "mean_wall": 0.745707088,
+      "median_wall": 0.838306,
+      "max_wall": 1.208192,
+      "moved": 100801,
+      "accepted": 1246180,
+      "tested": 2511520,
+      "paired": 19687,
+      "tripled": 0,
+      "forecasts": 626130,
+      "site_changes": 184166,
+      "release_changes": 582760,
+      "wide_calls": 336332,
+      "wide_pairs": 372451,
+      "wide_triples": 0,
+      "proactive_calls": 0,
+      "proactive_wins": 0
+    },
+    "candidate": {
+      "raw": 121719632935,
+      "relative_fixed": 1461766259085,
+      "relative_joint": 1461766259085,
+      "relative_solo": 1461766259085,
+      "asi1024_solo": 1981252894878,
+      "rank": 520,
+      "ties": 0,
+      "versus_prior": [
+        1465,
+        2,
+        533
+      ],
+      "versus_control": [
+        1303,
+        63,
+        634
+      ],
+      "versus_asi1024": [
+        0,
+        0,
+        2000
+      ],
+      "mean_wall": 0.7161481755,
+      "median_wall": 0.8518589999999999,
+      "max_wall": 1.278225,
+      "moved": 109895,
+      "accepted": 1245129,
+      "tested": 1205057,
+      "paired": 18136,
+      "tripled": 5076,
+      "forecasts": 621112,
+      "site_changes": 182553,
+      "release_changes": 578063,
+      "wide_calls": 336282,
+      "wide_pairs": 328865,
+      "wide_triples": 153423,
+      "proactive_calls": 0,
+      "proactive_wins": 0
+    }
+  },
+  "timing_near_posthoc": {
+    "prior": {
+      "cases": 874,
+      "raw": 58418631302,
+      "relative": 693419950128
+    },
+    "control": {
+      "cases": 874,
+      "raw": 58601763442,
+      "relative": 695437912313
+    },
+    "forecast2": {
+      "cases": 874,
+      "raw": 59336749017,
+      "relative": 704064492891
+    },
+    "candidate": {
+      "cases": 874,
+      "raw": 59327160700,
+      "relative": 704053715650
+    }
+  },
+  "slices": {
+    "R_low": {
+      "prior": {
+        "cases": 571,
+        "raw": 34132065109,
+        "relative": 407230449273
+      },
+      "control": {
+        "cases": 571,
+        "raw": 34287161353,
+        "relative": 409050489489
+      },
+      "forecast2": {
+        "cases": 571,
+        "raw": 34583637572,
+        "relative": 412394038321
+      },
+      "candidate": {
+        "cases": 571,
+        "raw": 34568165739,
+        "relative": 412250196255
+      }
+    },
+    "R_mid": {
+      "prior": {
+        "cases": 810,
+        "raw": 49252118289,
+        "relative": 587099933090
+      },
+      "control": {
+        "cases": 810,
+        "raw": 49524694393,
+        "relative": 590215420377
+      },
+      "forecast2": {
+        "cases": 810,
+        "raw": 50050922812,
+        "relative": 596301037926
+      },
+      "candidate": {
+        "cases": 810,
+        "raw": 50078972712,
+        "relative": 596908097519
+      }
+    },
+    "R_high": {
+      "prior": {
+        "cases": 619,
+        "raw": 36428942742,
+        "relative": 445184446435
+      },
+      "control": {
+        "cases": 619,
+        "raw": 36598950681,
+        "relative": 446988967191
+      },
+      "forecast2": {
+        "cases": 619,
+        "raw": 37031926892,
+        "relative": 451978194252
+      },
+      "candidate": {
+        "cases": 619,
+        "raw": 37072494484,
+        "relative": 452607965311
+      }
+    },
+    "few_ponds": {
+      "prior": {
+        "cases": 811,
+        "raw": 58356814235,
+        "relative": 625044679402
+      },
+      "control": {
+        "cases": 811,
+        "raw": 58653236359,
+        "relative": 628119553463
+      },
+      "forecast2": {
+        "cases": 811,
+        "raw": 59185100712,
+        "relative": 633561937612
+      },
+      "candidate": {
+        "cases": 811,
+        "raw": 59169982154,
+        "relative": 633525838515
+      }
+    },
+    "many_ponds": {
+      "prior": {
+        "cases": 244,
+        "raw": 10986779914,
+        "relative": 163810988964
+      },
+      "control": {
+        "cases": 244,
+        "raw": 11013105080,
+        "relative": 164147381390
+      },
+      "forecast2": {
+        "cases": 244,
+        "raw": 11146402923,
+        "relative": 165948344354
+      },
+      "candidate": {
+        "cases": 244,
+        "raw": 11186448338,
+        "relative": 166573536612
+      }
+    }
+  }
+}

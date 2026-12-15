@@ -1,0 +1,41 @@
+--- a/proactive-stage.cpp
++++ b/all-arms.cpp
+@@ -294,6 +294,9 @@
+ #ifndef AHC069_PROACTIVE
+ #define AHC069_PROACTIVE 0
+ #endif
++#ifndef AHC069_EXTRA
++#define AHC069_EXTRA 0
++#endif
+ constexpr int A=50,S=51;
+ using Mask=array<array<U,A>,2>;
+ struct Suggest {
+@@ -519,7 +522,7 @@
+       }
+       return best;
+    }
+-   Result single(int id,int now,int max_probes,bool extra=false){
++   Result single(int id,int now,int max_probes,bool extra=false,Clock::time_point soft=Clock::time_point::max()){
+       auto& g=groups[id];
+       vector<int> ss;
+       for(int j=0;j<id;++j)if(!groups[j].cells.empty()&&groups[j].end>now+30&&milli_cost[j]<g.value/3)
+@@ -528,7 +531,7 @@
+       int n=min(int(ss.size()),max_probes);
+       partial_sort(ss.begin(),ss.begin()+n,ss.end(),cmp);
+       Result best;
+-      for(int k=0;k<n&&Clock::now()<deadline;++k){
++      for(int k=0;k<n&&Clock::now()<min(deadline,soft);++k){
+          int j=ss[k];auto& old=groups[j];
+          occupy(old.cells,-1);
+          Region p=find(g.size);
+@@ -904,6 +907,10 @@
+                     r=wide_search(id,now,AHC069_EXCHANGE,AHC069_SEARCH_OPTION,AHC069_DEEP_EXCHANGE);
+                   else r=geometric(id,now,AHC069_ARM!=1&&AHC069_ARM!=7);
+                }
++               if constexpr(AHC069_EXTRA>0)if(Clock::now()<geo_stop && !h && free>=size){
++                  auto b=single(id,now,AHC069_EXTRA,true,geo_stop);
++                  if(b.profit>r.profit)r=move(b);
++               }
+                if((r.profit==0||AHC069_ARM==9)&&Clock::now()<deadline){
+                   auto b=single(id,now,AHC069_ARM>=7?18:4);
+                   if(b.profit>r.profit)r=move(b);

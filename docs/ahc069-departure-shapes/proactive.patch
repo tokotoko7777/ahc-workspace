@@ -1,0 +1,82 @@
+--- a/spread-tile.cpp
++++ b/proactive-stage.cpp
+@@ -291,6 +291,9 @@
+ #ifndef AHC069_SPREAD_LEAD
+ #define AHC069_SPREAD_LEAD 100
+ #endif
++#ifndef AHC069_PROACTIVE
++#define AHC069_PROACTIVE 0
++#endif
+ constexpr int A=50,S=51;
+ using Mask=array<array<U,A>,2>;
+ struct Suggest {
+@@ -706,7 +709,7 @@
+       if(r.size()>10)r.resize(10);
+       return r;
+    }
+-   long long forecasts=0,changed_site=0,forecast_nonuniform=0,wide_calls=0,wide_pairs=0,wide_triples=0;
++   long long forecasts=0,changed_site=0,forecast_nonuniform=0,wide_calls=0,wide_pairs=0,wide_triples=0,proactive_calls=0,proactive_wins=0;
+    double expected_loss(const array<Views,3>& vv,const Region& r,const Guest& g,int now)const{
+       const auto D=g.end-now;
+       const double wtime[3]={.38,.37,.25};
+@@ -825,7 +828,7 @@
+        occupy(arrive,-1);
+        for(int i=0;i<a.n;++i)occupy(groups[a.who[i]].cells,a.who[i]);
+    }
+-   Result wide_search(int id,int now,int cap,int max_options,int extra){
++   Result wide_search(int id,int now,int cap,int max_options,int extra,long long floorprofit=0){
+        ++wide_calls;
+        auto& g=groups[id];valid_regions(g.size);
+        const int allowed=min(90,11+g.size*2/3);
+@@ -845,7 +848,7 @@
+              if(groups[j].end<=now+30||milli_cost[j]>=g.value/2){z=0;break;}
+              z-=milli_cost[j];
+           }
+-          if(z<=0)continue;
++          if(z<=floorprofit)continue;
+           ++inspected;
+           SetTrial o{q,ids,uint8_t(n),z};
+           auto cmp=[](const SetTrial& a,const SetTrial& b){return pair{a.bound,-a.n}>pair{b.bound,-b.n};};
+@@ -859,7 +862,7 @@
+           top.insert(lower_bound(top.begin(),top.end(),o,cmp),o);
+           if(top.size()>size_t(max_options))top.pop_back();
+        }
+-       Result best;
++       Result best;best.profit=floorprofit;
+        for(auto& q:top)if(Clock::now()<end&&q.bound>best.profit){
+           ++probed;wide_pairs+=q.n==2;wide_triples+=q.n>=3;
+           try_many(id,q,best,end,extra);
+@@ -911,6 +914,24 @@
+              }
+              if(r.reg.length)a=r.reg;
+          }
++         if constexpr(AHC069_PROACTIVE&&AHC069_EXCHANGE){
++            if(!h&&a.length&&r.who.empty()&&Clock::now()<geo_stop&&free*100<capacity*57){
++               int L=2*ceil(2*sqrt(size));
++               int bound=a.length;
++               if(bound>=L+2){
++                  const long long floor=exact(g,bound),extra=exact(g,L)-floor;
++                  const long long price=max(1LL,extra/7);
++                  if(extra*40>val){
++                     ++proactive_calls;
++                     auto q=wide_search(id,now,AHC069_EXCHANGE,AHC069_SEARCH_OPTION,AHC069_DEEP_EXCHANGE,floor+price);
++                     if(q.reg.length&&q.profit>floor){
++                         ++proactive_wins;
++                         r=move(q);a=r.reg;
++                     }
++                  }
++               }
++            }
++         }
+          cout<<r.who.size()<<'\n';
+          for(int j:r.who)occupy(groups[j].cells,-1);
+          for(int k=0;k<int(r.who.size());++k){
+@@ -929,7 +950,7 @@
+          cout.flush();
+       }
+       cerr<<"Raw score = "<<max(0LL,receipts)<<'\n';
+-      cerr<<"tested="<<probed<<" inspected="<<inspected<<" paired="<<paired<<" accepted="<<num_accept<<" tripled="<<tripled<<" forecasts="<<forecasts<<" site_changes="<<changed_site<<" release_changes="<<forecast_nonuniform<<" wide_calls="<<wide_calls<<" wide_pairs="<<wide_pairs<<" wide_triples="<<wide_triples<<" timeout_turns="<<throttle<<'\n';
++      cerr<<"tested="<<probed<<" inspected="<<inspected<<" paired="<<paired<<" accepted="<<num_accept<<" proactive_calls="<<proactive_calls<<" proactive_wins="<<proactive_wins<<" tripled="<<tripled<<" forecasts="<<forecasts<<" site_changes="<<changed_site<<" release_changes="<<forecast_nonuniform<<" wide_calls="<<wide_calls<<" wide_pairs="<<wide_pairs<<" wide_triples="<<wide_triples<<" timeout_turns="<<throttle<<'\n';
+    }
+ };
+ int main(){
