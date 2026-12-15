@@ -1,0 +1,25 @@
+dev
+saved 8 error 158528 score 7841472 max 0.781459s warm 0 sim 0 swapped sims 0 accepted 0 acceptedSwap 0 acceptedA 0 disc 0
+dev_free 8 error 154586 score 7845414 max 1.137112s warm 158528 sim 1192 swapped sims 0 accepted 13 acceptedSwap 0 acceptedA 0 disc 0
+dev_both 8 error 148912 score 7851088 max 1.141180s warm 158528 sim 1108 swapped sims 0 accepted 25 acceptedSwap 0 acceptedA 13 disc 103
+dev_swaps 8 error 105872 score 7894128 max 1.134911s warm 158528 sim 852 swapped sims 827 accepted 38 acceptedSwap 36 acceptedA 23 disc 0
+dev_free->dev_both: 154586->148912 (-5674, -3.67045%) W/T/L 8/0/0; max error ratio (0.9957119296316658, '440202622', 18190, 18112); median delta -273.0
+dev_free->dev_swaps: 154586->105872 (-48714, -31.51256%) W/T/L 8/0/0; max error ratio (0.7709351919275981, '440202615', 19226, 14822); median delta -4770.0
+dev_both->dev_swaps: 148912->105872 (-43040, -28.90298%) W/T/L 8/0/0; max error ratio (0.7790392095027857, '440202615', 19026, 14822); median delta -4550.0
+
+holdout
+free 20 error 412382 score 19587618 max 1.604093s warm 424170 sim 5768 swapped sims 0 accepted 57 acceptedSwap 0 acceptedA 0 disc 0
+both 20 error 399300 score 19600700 max 1.596687s warm 424170 sim 5336 swapped sims 0 accepted 87 acceptedSwap 0 acceptedA 37 disc 1000
+swaps 20 error 256860 score 19743140 max 1.601420s warm 424170 sim 4240 swapped sims 4038 accepted 183 acceptedSwap 172 acceptedA 127 disc 64
+free->both: 412382->399300 (-13082, -3.17230%) W/T/L 15/5/0; max error ratio (1.0, '440204722', 16006, 16006); median delta -432.0
+free->swaps: 412382->256860 (-155522, -37.71309%) W/T/L 20/0/0; max error ratio (0.7714891229819859, '440204724', 32086, 24754); median delta -7361.0
+both->swaps: 399300->256860 (-142440, -35.67243%) W/T/L 20/0/0; max error ratio (0.8311173784582326, '440204724', 29784, 24754); median delta -6199.0
+
+bare
+bare_free 12 error 243098 score 11756902 max 1.621521s warm 0 sim 0 swapped sims 0 accepted 0 acceptedSwap 0 acceptedA 0 disc 0
+bare_both 12 error 226694 score 11773306 max 1.598909s warm 0 sim 0 swapped sims 0 accepted 0 acceptedSwap 0 acceptedA 0 disc 0
+bare_swaps 12 error 144762 score 11855238 max 1.604319s warm 0 sim 0 swapped sims 0 accepted 0 acceptedSwap 0 acceptedA 0 disc 0
+bare_free->bare_swaps: 243098->144762 (-98336, -40.45118%) W/T/L 12/0/0; max error ratio (0.8320791409486767, '440206816', 23654, 19682); median delta -7685.0
+bare_both->bare_swaps: 226694->144762 (-81932, -36.14211%) W/T/L 12/0/0; max error ratio (0.9476167549350024, '440206816', 20770, 19682); median delta -6853.0
+
+fixed pipeline 8 boards and 1152 exact sims 2.491428->3.593876s, 0.693x

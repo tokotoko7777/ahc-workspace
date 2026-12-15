@@ -1,0 +1,6 @@
+Frozen at development exit: same known stationary-response warm solve, same 1580 ms wall guard, same 24-way score batches/896 candidate rank frontier and connectivity checks. Only graph edit family is altered: b redirects vs both slots redirects vs both slots with two-source swaps. Candidate passes if aggregate error falls at least 3% against both matched controllers, wins at least half the 20 cases and more than losses, with no +10% error outlier against either; all outputs legal under 2s. No changes using holdout seeds.
+5731424791aaa5efc1882f5c673bff620e62b92475df101d0018bccbea038467  src/rotor_swap.cpp
+371aa68de8d13c54c2f5d9e7beef83d03e88a5e9be56cee3be73b7c1dad2d1b9  src/incumbent.cpp
+4c2f29e72f3c6dd0a486d773c72eca6e5963f33ee8958f0dbed6460684149d90  src/unit_test.cpp
+555924a7148c203a0df4dacecd5ef9cc04739068900de7ec69e23eefa5964a9b  src/fixed_work.cpp
+a84612578455df908b0beec5c38e2740847c16b86c19a2a19f3b273cc8a59ec8  src/benchmark.py
