@@ -1,0 +1,178 @@
+#include <set>
+namespace feedback {
+struct Data {
+    int rounds=0, proposals=0, patched=0, accepted=0, fast_calls=0;
+    long long usec=0,slow_usec=0;
+    int starting=0, ending=0, dropped=0, extras=0;
+};
+struct Tape {
+    std::vector<int> walk,boundaries,wear,edge,cross;
+    Tape(int n,int lb,const Plan& p):
+        wear(p.source.size()),edge(n*n),cross(n*n){
+        int last=0;bool start=false;
+        for(auto [l,a,b]:p.actions){
+            if(l){
+                for(int i=a;i<a+l;++i)++wear[i];
+                start=true;continue;
+            }
+            if(start){boundaries.push_back(walk.size());++cross[last*n+a];++cross[a*n+last];}
+            ++edge[last*n+a];++edge[a*n+last];
+            walk.push_back(a);last=a;start=false;
+        }
+    }
+};
+struct Window {int merit, start; std::vector<int> values;};
+std::vector<Window> mine(const Tape& x,int lb,int n, std::mt19937& rng,int limit){
+    std::vector<Window> seq;
+    std::set<std::vector<int>> keys;
+    std::vector<int> seen(n,-1);
+    int st=0;
+    auto gen=[&](int i) {
+        if(i<0||i+lb>(int)x.walk.size())return;
+        ++st;std::vector<int> vals;
+        for(int j=i;j<(int)x.walk.size()&&j<i+2*lb&&(int)vals.size()<lb;++j) {
+            const int u=x.walk[j];
+            if(seen[u]!=st){seen[u]=st;vals.push_back(u);}
+        }
+        if((int)vals.size()!=lb)return;
+        auto key=vals;
+        std::sort(key.begin(),key.end());
+        if(!keys.insert(std::move(key)).second)return;
+        int weight=0;
+        for(int j=1;j<lb;++j){
+            int z=vals[j-1]*n+vals[j];
+            weight+=x.edge[z]+4*x.cross[z];
+        }
+        seq.push_back({weight*8+int(rng()%61),i,std::move(vals)});
+    };
+    // Favour recurrent crossings over simply copying useful windows already in A.
+    for(int b:x.boundaries){
+        gen(b-1);
+        gen(b-std::max(2,lb/2));
+        if(lb>=6)gen(b-lb+2);
+    }
+    std::sort(seq.begin(),seq.end(),[](const Window&a,const Window&b){
+        return std::pair(a.merit,a.start)>std::pair(b.merit,b.start);
+    });
+    // Reserve a small share for diverse local proposals, not all on the top tangle.
+    if((int)seq.size()>limit){
+        const int k=3*limit/4;
+        std::shuffle(seq.begin()+k,seq.end(),rng);
+        seq.resize(limit);
+    }
+    return seq;
+}
+int slow_score(int n,const std::vector<int>& path,const std::vector<int>& a,int lb,std::vector<int>* output){
+    // Separate full rebuild: for each walk position extend until a city is absent.
+    // Recompute from windows, never reuse an interval or exclusion from Delta.
+    std::vector<int> end(path.size()),has(n,-1);
+    for(int p=0;p+lb<=(int)a.size();++p){
+        for(int j=0;j<lb;++j)has[a[p+j]]=p;
+        for(int t=0;t<(int)path.size();++t)if(has[path[t]]==p){
+            int q=t+1;
+            while(q<(int)path.size()&&has[path[q]]==p)++q;
+            end[t]=std::max(end[t],q);
+        }
+    }
+    int cost=0;
+    for(int t=0;t<(int)path.size();++cost){
+        if(end[t]<=t){cost=frontier::invalid;break;}
+        t=end[t];
+    }
+    if(output)*output=std::move(end);
+    return cost;
+}
+int score_patch(coverage::Delta& q,const std::vector<int>& a,int first,int len,Data& d) {
+    auto s=Clock::now();
+    q.set(a,first,len);
+    int count=q.total();
+    d.usec+=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-s).count();
+    ++d.fast_calls;
+#ifdef AHC036_VERIFY_DELTA
+    s=Clock::now();std::vector<int> expected;
+    int slow=slow_score(q.occurrence.size(),q.walk,a,q.lb,&expected);
+    d.slow_usec+=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-s).count();
+    assert(slow==count);
+    for(int i=0;i<(int)expected.size();++i)assert(q.end(i)==expected[i]);
+#endif
+    return count;
+}
+struct Patch {int raw, first, len, a, b; bool flip;};
+void apply(std::vector<int>& dest,int i,const Window& w,bool reverse){
+    if(reverse)std::copy(w.values.rbegin(),w.values.rend(),dest.begin()+i);
+    else std::copy(w.values.begin(),w.values.end(),dest.begin()+i);
+}
+bool run_patch(const Trip& trip,const frontier::Graph& graph,const std::vector<int>& goals,
+        Plan& best,Clock::time_point until,std::mt19937& rng,Data& stats,bool paired) {
+    if(trip.la-trip.n<trip.lb)return false;
+    const int lb=trip.lb,suffix=trip.la-trip.n;
+    const bool pair=paired&&suffix>=2*lb&&(stats.rounds%3!=1);
+    const int len=lb*(1+pair);
+    Tape tape(trip.n,lb,best);
+    const auto pool=mine(tape,lb,trip.n,rng,pair?30:32);
+    if(pool.empty())return false;
+    ++stats.rounds;
+    // Randomize among low-wear locations after adding a small jitter and retain overlaps.
+    // A's first N cities never change, so no candidate can drop a city from A.
+    std::vector<std::pair<int,int>> slots;
+    const int stride=std::max(1,lb/2);
+    for(int i=trip.n;i+len<=trip.la;i+=stride){
+        int v=0;
+        for(int j=i;j<i+len;++j)v+=2*tape.wear[j];
+        slots.emplace_back(v+int(rng()%16),i);
+    }
+    std::sort(slots.begin(),slots.end());
+    int give=std::min<int>(5,slots.size());
+    const int first=slots[rng()%give].second;
+    coverage::Delta delta(trip.n,tape.walk,lb);
+    delta.prepare(best.source,first,len);
+    bool arm_done=false;
+    std::vector<int> patched=best.source;
+    int reference=score_patch(delta,best.source,first,len,stats);
+    if(reference>best.signals)++stats.dropped; // may occur when best uses partial copies
+    std::vector<Patch> rank;
+    auto offer=[&](int a,int b=-1,bool flip=false){
+        apply(patched,first,pool[a],flip);
+        if(b<0){
+            if(pair)std::copy_n(best.source.begin()+first+lb,lb,patched.begin()+first+lb);
+        }else apply(patched,first+lb,pool[b],!flip);
+        int s=score_patch(delta,patched,first,len,stats);
+        rank.push_back({s,first,len,a,b,flip});
+        ++stats.proposals;
+    };
+    for(int i=0;i<(int)pool.size()&&Clock::now()<until;++i)offer(i);
+    auto order=[&](const Patch& a,const Patch& b){
+        return std::tuple(a.raw,-pool[a.a].merit,a.a,a.b,a.flip)<std::tuple(b.raw,-pool[b.a].merit,b.a,b.b,b.flip);
+    };
+    std::sort(rank.begin(),rank.end(),order);
+    if(pair) {
+        std::vector<int> shortlist;
+        for(int j=0;j<std::min(6,int(rank.size()));++j)shortlist.push_back(rank[j].a);
+        for(int j:shortlist)for(int k:shortlist){
+            if(k==j||Clock::now()>=until)continue;
+            offer(j,k,true);
+        }
+        std::sort(rank.begin(),rank.end(),order);
+    }
+    if(rank.empty())return false;
+    int selected=0;
+    for(const auto& w:rank){
+        if(selected==3||Clock::now()>=until)break;
+        // Keep distinct route choices; same fixed-route costs do not define the same
+        // window or arrival component. Use the exact original frontier to settle.
+        if(selected>0 && w.raw>rank[0].raw+2)break;
+        patched=best.source;
+        apply(patched,w.first,pool[w.a],w.flip);
+        if(w.b>=0)apply(patched,w.first+lb,pool[w.b],!w.flip);
+        auto outcome=frontier::plan_trip(graph,goals,std::move(patched),lb,until);
+        if(outcome.signals==frontier::invalid)break;
+        arm_done=true;++stats.patched;++selected;
+        if(outcome.signals<best.signals){
+            ++stats.accepted;
+            best=std::move(outcome);
+            return true; // all screening evidence is about the old route
+        }
+    }
+    return arm_done;
+}
+}

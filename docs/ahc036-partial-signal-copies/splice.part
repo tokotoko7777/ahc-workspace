@@ -1,0 +1,103 @@
+namespace splice {
+struct Epoch {Action write;int op;std::vector<int> moves;};
+struct Ch {int next=0,value=0,tested=0,fit=0;};
+int optimize(Plan& p,int n,int k, Clock::time_point due, Ch& info) {
+    std::vector<Epoch> ep;
+    for(int i=0;i<(int)p.actions.size();++i){
+        auto a=p.actions[i];
+        if(a.length){
+            if(a.length!=k || a.b!=0)return 0;
+            ep.push_back({a,i,{}});
+        }else{
+            if(ep.empty())return 0;
+            ep.back().moves.push_back(a.a);
+        }
+    }
+    if(ep.size()<3)return 0;
+    const int count=ep.size();
+    std::vector<std::vector<int>> occ(n);
+    for(int j=0;j<(int)p.source.size();++j)occ[p.source[j]].push_back(j);
+    std::vector<std::array<Action,2>> cand(count);
+    for(int i=1;i+1<count && Clock::now()<due;++i){
+        std::vector<int> where(n,-1), key;
+        auto append=[&](int u){if(where[u]<0)where[u]=key.size(),key.push_back(u);};
+        for(int size=1;size<=3&&i+size<=count;++size){
+            for(int u:ep[i+size-1].moves)append(u);
+            if((int)key.size()>k)break;
+            if(size==1)continue;
+            ++info.fit;
+            const uint32_t need=(uint32_t(1)<<key.size())-1;
+            std::array<uint32_t,25> pref{},suff{};
+            auto mask=[&](int v)->uint32_t{return where[v]<0?0:uint32_t(1)<<where[v];};
+            const int prev=ep[i-1].write.a;
+            for(int j=0;j<k;++j)pref[j+1]=pref[j]|mask(p.source[prev+j]);
+            for(int j=k-1;j>=0;--j)suff[j]=suff[j+1]|mask(p.source[prev+j]);
+            const uint32_t missing=need&~pref[k];
+            if(missing==0){cand[i][size-2]={-1,0,0};continue;}
+            const int minlen=__builtin_popcount(missing);
+            if(minlen>=k)continue;
+            int anchor=-1;
+            for(uint32_t u=missing;u;u&=u-1){
+                const int v=key[__builtin_ctz(u)];
+                if(anchor<0||occ[anchor].size()>occ[v].size())anchor=v;
+            }
+            ++info.tested;
+            bool done=false; int last=-1;
+            for(int a:occ[anchor]){
+                if(done)break;
+                for(int l=std::max(last+1,a-k+2);l<=a&&!done;++l){
+                    last=l;
+                    uint32_t copied=0;
+                    for(int r=l;r<std::min(int(p.source.size()),l+k-1);++r){
+                        copied|=mask(p.source[r]);
+                        if((copied&missing)!=missing||r<a)continue;
+                        const int len=r+1-l;
+                        if(len<minlen)continue;
+                        for(int b=0;b+len<=k;++b){
+                            if((copied|pref[b]|suff[b+len])==need){
+                                cand[i][size-2]={len,l,b};done=true;break;
+                            }
+                        }
+                        if(done)break;
+                    }
+                }
+            }
+        }
+    }
+    // A selected span must have an unchanged full copy immediately before it.
+    // After replacing [i,i+s), leave epoch i+s unchanged before the next candidate.
+    std::vector<int> dp(count+2),saves(count);
+    for(int i=count-1;i>=1;--i){
+        dp[i]=dp[i+1];
+        for(int s=2;s<=3&&i+s<=count;++s){
+            const auto a=cand[i][s-2];
+            int gain=s-(a.length>0);
+            if(a.length && gain+dp[i+s+1]>dp[i]){
+                dp[i]=gain+dp[i+s+1];saves[i]=s;
+            }
+        }
+    }
+    if(dp[1]==0)return 0;
+    std::vector<Action> actions;
+    for(int i=0;i<count;){
+        if(!saves[i]){
+            actions.push_back(ep[i].write);
+            for(int u:ep[i].moves)actions.push_back({0,u,0});
+            ++i;continue;
+        }
+        const int size=saves[i];
+        const auto a=cand[i][size-2];
+        if(a.length>0)actions.push_back(a);
+        for(int j=0;j<size;++j)for(int u:ep[i+j].moves)actions.push_back({0,u,0});
+        i+=size;
+        ++info.next;
+        if(i<count){
+            actions.push_back(ep[i].write);
+            for(int u:ep[i].moves)actions.push_back({0,u,0});
+            ++i;
+        }
+    }
+    p.actions=std::move(actions);
+    p.signals-=dp[1];info.value=dp[1];return info.value;
+}
+}

@@ -1,0 +1,71 @@
+namespace motif {
+struct D {int free_cells=0,longest=0,proposals=0,packed=0,spliced=0;};
+bool augment(Plan& p,int n,int k,Clock::time_point due,D& diag){
+    const int L=p.source.size();
+    std::vector<char> used(L);
+    std::vector<splice::Epoch> ep;
+    for(int i=0;i<(int)p.actions.size();++i){
+        auto a=p.actions[i];
+        if(a.length){
+            if(a.length!=k||a.b)return false;
+            std::fill_n(used.begin()+a.a,k,1);
+            ep.push_back({a,i,{}});
+        }else if(!ep.empty())ep.back().moves.push_back(a.a);
+        else return false;
+    }
+    std::vector<std::pair<int,int>> gaps;
+    for(int i=0;i<L;){
+        if(used[i]){++i;continue;}
+        int j=i+1;
+        while(j<L&&!used[j])++j;
+        diag.free_cells+=j-i;diag.longest=std::max(diag.longest,j-i);
+        gaps.emplace_back(i,j);i=j;
+    }
+    if(gaps.empty())return false;
+    std::map<std::vector<int>,int> frequency;
+    for(int i=1;i+1<(int)ep.size()&&Clock::now()<due;++i){
+        std::vector<int> code(n,-1), key;
+        for(int j=i;j<=i+1;++j)for(int v:ep[j].moves)
+            if(code[v]<0){code[v]=key.size();key.push_back(v);}
+        if((int)key.size()>k||key.empty())continue;
+        auto bit=[&](int v){return code[v]>=0?uint32_t(1)<<code[v]:0;};
+        const uint32_t need=(uint32_t(1)<<key.size())-1;
+        std::array<uint32_t,25> pref{},suff{};
+        const int prev=ep[i-1].write.a;
+        for(int j=0;j<k;++j)pref[j+1]=pref[j]|bit(p.source[prev+j]);
+        for(int j=k-1;j>=0;--j)suff[j]=suff[j+1]|bit(p.source[prev+j]);
+        if(pref[k]==need)continue;
+        bool any=false;
+        for(int len=__builtin_popcount(need^pref[k]);len<=std::min(k-1,diag.longest)&&!any;++len) {
+            std::set<std::vector<int>> unique;
+            for(int b=0;b+len<=k;++b){
+                uint32_t lacking=need&~(pref[b]|suff[b+len]);
+                if(__builtin_popcount(lacking)>len||!lacking)continue;
+                std::vector<int> keep;
+                for(;lacking;lacking&=lacking-1)keep.push_back(key[__builtin_ctz(lacking)]);
+                std::sort(keep.begin(),keep.end());
+                keep.resize(len,keep.back());
+                unique.insert(std::move(keep));
+            }
+            for(const auto& a:unique){++frequency[a];++diag.proposals;}
+            any=!unique.empty();
+        }
+    }
+    std::vector<std::pair<int,std::vector<int>>> priority;
+    for(const auto& [a,c]:frequency)priority.emplace_back(c*240/(int)a.size(),a);
+    std::sort(priority.rbegin(),priority.rend());
+    for(const auto& [value,a]:priority){
+        if(Clock::now()>=due)break;
+        // Skip the exact copy when already present, to save a scarce unread slot.
+        if(std::search(p.source.begin(),p.source.end(),a.begin(),a.end())!=p.source.end())continue;
+        int old=-1,need=a.size();
+        for(int i=0;i<(int)gaps.size();++i)
+            if(gaps[i].second-gaps[i].first>=need&&(old<0||gaps[i].second-gaps[i].first<gaps[old].second-gaps[old].first))old=i;
+        if(old<0)continue;
+        std::copy(a.begin(),a.end(),p.source.begin()+gaps[old].first);
+        gaps[old].first+=need;
+        ++diag.packed;
+    }
+    return diag.packed>0;
+}
+}
