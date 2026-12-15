@@ -1,5 +1,11 @@
 # AHC 過去問研究の進捗
 
+## AHC010〜075：初回比較が一巡（2026-12-15 JST）
+
+66回すべてで新たな比較を実施。これは本番1位超えの件数ではない。[全回の比較台帳](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/AHC_REVIEW_COVERAGE.md)から、各回の作業コード・測定・採否・次の仮説を参照。成果は `research/ahc-playbook` に保存し、首位超え未確認の版は `main` に入れていない。
+
+再訪は本番2,000件が検証可能なAHC023から。公表された首位は1,782,120,500点（sugim48）、初回の改良版は未使用12件で旧版比+9.91%だが、本番同条件での得点は未判定。祖先・葉の改良版を凍結し、兄弟部分木の共通通路を使う複数日程をまとめて変更する案と比較する。[初回実験](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/problems/ahc023/ancestor_calendar/README.md)
+
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 
 **現在の進捗（2026-11-21 JST）:** AHC007は本番同一150件で **14,248,878,730**、本番1位を+7,144,789上回った版を [PR #4](https://github.com/tokotoko7777/ahc-workspace/pull/4) でmainに統合。配布・別シードの点数は本番比較と区別する。
