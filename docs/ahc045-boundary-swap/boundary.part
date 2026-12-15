@@ -1,0 +1,348 @@
+struct Boundary045 {
+    using Clock=certified_mst::Clock;
+    using Point=std::array<int,2>;
+    using Panel=std::vector<std::vector<Point>>;
+    using Sizes=std::vector<std::vector<int>>;
+    struct Batch {
+        int n;
+        const Panel& xy;
+        std::vector<std::array<uint16_t,8>> dist;
+        std::vector<unsigned char> present;
+        Batch(int n,const Panel& xy):n(n),xy(xy),dist(n*n),present(n*n) {
+            assert(!xy.empty()&&xy.size()<=8);
+        }
+        const auto& get(int a,int b){
+            if(a>b)std::swap(a,b);
+            const int z=a*n+b;
+            if(!present[z]){
+                present[z]=1;
+                for(int j=0;j<(int)xy.size();++j){
+                    const auto x=xy[j][a],y=xy[j][b];
+                    const int dx=x[0]-y[0],dy=x[1]-y[1];
+                    dist[z][j]=uint16_t(std::sqrt(double(dx*dx+dy*dy)));
+                }
+            }
+            return dist[z];
+        }
+        std::array<int,8> mst(const std::vector<int>& g,bool fast=FAST_PANEL){
+            std::array<int,8> ans{};
+            const int n=g.size();
+            if(n<2)return ans;
+            if(fast&&n<=3){
+                const auto& a=get(g[0],g[1]);
+                if(n==2){for(int r=0;r<(int)xy.size();++r)ans[r]=a[r];return ans;}
+                const auto& b=get(g[0],g[2]);const auto& c=get(g[1],g[2]);
+                for(int r=0;r<(int)xy.size();++r){
+                    int x=a[r],y=b[r],z=c[r];
+                    ans[r]=x+y+z-std::max({x,y,z});
+                }
+                return ans;
+            }
+            std::array<const std::array<uint16_t,8>*,225> w{};
+            for(int i=0;i<n;++i)for(int j=0;j<i;++j)
+                w[i*15+j]=w[j*15+i]=&get(g[i],g[j]);
+            for(int s=0;s<(int)xy.size();++s){
+                int d[15];std::fill(d,d+n,20000);
+                d[0]=0;unsigned seen=0;
+                for(int j=0;j<n;++j){
+                    int u=-1;
+                    for(int v=0;v<n;++v)if(!(seen>>v&1U)&&(u<0||d[v]<d[u]))u=v;
+                    seen|=1U<<u;ans[s]+=d[u];
+                    for(int v=0;v<n;++v)if(!(seen>>v&1U))d[v]=std::min(d[v],int((*w[u*15+v])[s]));
+                }
+            }
+            return ans;
+        }
+    };
+    struct Move {
+        int A,B,a,b,a2=-1,b2=-1;
+        float rough=0,priority=0;
+    };
+    struct Choice {Move x;float score=0,model=0,lo=0,variation=0;};
+    struct Probe {std::vector<int> ids;float value;int A,B;};
+    Model& m;
+    Sizes& g;
+    std::vector<Edges>& known;
+    const std::vector<float>& weight;
+    std::vector<int> owner,index;
+    std::vector<float> value;
+    Clock::time_point stop;
+    int eval=0,baseline_count=0,doubled=0,coal=0,kept=0,launched=0,warmed=0,cleared=0,panels=0;
+    float expected=0,prior_delta=0;
+    int64_t work=0;
+    Boundary045(Model& m,Sizes& g,std::vector<Edges>& known,const std::vector<float>& cost)
+      :m(m),g(g),known(known),weight(cost),owner(m.n),index(m.n),value(m.m),
+       stop(std::min(m.stop-std::chrono::milliseconds(640),Clock::now()+std::chrono::milliseconds(SWAP_MS))){}
+    template<class W> static float mstWeight(const std::vector<int>& g,W weight){
+        int n=g.size();
+        if(n<2)return 0;
+        float d[15];std::fill(d,d+n,1e9f);d[0]=0;
+        unsigned seen=0;float ans=0;
+        for(int j=0;j<n;++j){
+            int u=-1;
+            for(int v=0;v<n;++v)if(!(seen>>v&1U)&&(u<0||d[v]<d[u]))u=v;
+            ans+=d[u];seen|=1U<<u;
+            for(int v=0;v<n;++v)if(!(seen>>v&1U))d[v]=std::min(d[v],weight(g[u],g[v]));
+        }
+        return ans;
+    }
+    bool eligible(int h)const {return g[h].size()<=size_t(m.limit);}
+    float est(int a,int b)const{return weight[a*m.n+b];}
+    auto replace(const Move& x)const{
+        auto a=g[x.A],b=g[x.B];
+        assert(a[index[x.a]]==x.a&&b[index[x.b]]==x.b);
+        a[index[x.a]]=x.b;b[index[x.b]]=x.a;
+        if(x.a2>=0){
+            assert(x.a2!=x.a&&x.b2!=x.b);
+            assert(a[index[x.a2]]==x.a2&&b[index[x.b2]]==x.b2);
+            a[index[x.a2]]=x.b2;b[index[x.b2]]=x.a2;
+        }
+        return std::pair{std::move(a),std::move(b)};
+    }
+    Panel prior()const{
+        constexpr int K=8;
+        Panel panel(K,std::vector<Point>(m.n));
+        uint64_t s=0x503156175d424c41ULL;
+        auto rng=[&](){s^=s<<13;s^=s>>7;s^=s<<17;return s;};
+        for(int v=0;v<m.n;++v)for(int k=0;k<2;++k){
+            auto b=m.pos[v];
+            int l=k?b.ly:b.lx,r=k?b.ry:b.rx;
+            int seq[K];std::iota(seq,seq+K,0);
+            for(int i=K-1;i>0;--i)std::swap(seq[i],seq[rng()%(i+1)]);
+            for(int j=0;j<K;++j)panel[j][v][k]=std::min(r,l+((r-l+1)*(2*seq[j]+1))/(2*K));
+        }
+        return panel;
+    }
+    std::vector<Move> catalog(){
+        std::vector<Move> ret;
+        std::vector<int> cities;
+        for(int h=0;h<m.m;++h){
+            for(int i=0;i<int(g[h].size());++i){int a=g[h][i];owner[a]=h;index[a]=i;}
+            if(eligible(h)){
+                value[h]=mstWeight(g[h],[&](int a,int b){return est(a,b);});
+                cities.insert(cities.end(),g[h].begin(),g[h].end());
+            }
+        }
+        std::vector<unsigned char> seen(m.n*m.n);
+        for(int a:cities){
+            if(CutClock::now()>=stop)break;
+            auto b=cities;
+            const int take=std::min(28,int(b.size()));
+            std::partial_sort(b.begin(),b.begin()+take,b.end(),[&](int x,int y){return std::pair{est(a,x),x}<std::pair{est(a,y),y};});
+            for(int j=0;j<take;++j){
+                int u=a,v=b[j],A=owner[u],B=owner[v];
+                if(A==B||(g[A].size()==1&&g[B].size()==1))continue;
+                if(A>B){std::swap(A,B);std::swap(u,v);}
+                if(seen[u*m.n+v]++)continue;
+                Move x{A,B,u,v};
+                auto [left,right]=replace(x);
+                x.rough=value[A]+value[B]-mstWeight(left,[&](int a,int b){return est(a,b);})-
+                    mstWeight(right,[&](int a,int b){return est(a,b);});
+                auto r=m.pos[u];auto s=m.pos[v];
+                const int span=(r.rx-r.lx+r.ry-r.ly+s.rx-s.lx+s.ry-s.ly)/4;
+                if(x.rough<-std::max(48.0f,1.5f*float(span)))continue;
+                x.priority=x.rough+0.3f*span;
+                ret.push_back(x);
+            }
+        }
+        std::sort(ret.begin(),ret.end(),[](const Move& a,const Move& b){
+            return std::tuple(-a.priority,a.A,a.B,a.a,a.b)<std::tuple(-b.priority,b.A,b.B,b.a,b.b);
+        });
+        if(ret.size()>3400)ret.resize(3400);
+        baseline_count=ret.size();
+        return ret;
+    }
+    auto baseCosts(Batch& s){
+        std::vector<std::array<int,8>> base(m.m);
+        for(int h=0;h<m.m;++h)if(eligible(h))base[h]=s.mst(g[h]);
+        return base;
+    }
+    std::array<int,8> gains(Batch& s,const std::vector<std::array<int,8>>& before,const Move& x){
+        auto [a,b]=replace(x);
+        auto x1=s.mst(a),x2=s.mst(b);
+        std::array<int,8> out{};
+        work+=s.xy.size()*(a.size()*a.size()+b.size()*b.size());
+        for(int i=0;i<(int)s.xy.size();++i)out[i]=before[x.A][i]+before[x.B][i]-x1[i]-x2[i];
+        return out;
+    }
+    std::vector<int> window(const Move& x)const{
+        std::vector<int> ids{ x.a,x.b },other;
+        auto add=[&](int h,int removed){
+            for(int v:g[h])if(v!=removed)other.push_back(v);
+        };
+        add(x.A,x.a);add(x.B,x.b);
+        // Reserve a witness near each threatened member when possible.
+        for(auto [h,a]:{std::pair{x.A,x.a},std::pair{x.B,x.b}}){
+            if((int)ids.size()>=m.limit||g[h].size()<2)break;
+            auto best=std::pair{1e9f,-1};
+            for(int u:g[h])if(u!=a&&std::find(ids.begin(),ids.end(),u)==ids.end())
+               best=std::min(best,std::pair{est(u,a),u});
+            if(best.second>=0)ids.push_back(best.second);
+        }
+        std::sort(other.begin(),other.end(),[&](int a,int b){
+            return std::pair{std::min(est(a,x.a),est(a,x.b)),a}<std::pair{std::min(est(b,x.a),est(b,x.b)),b};
+        });
+        for(int u:other)if(int(ids.size())<m.limit&&std::find(ids.begin(),ids.end(),u)==ids.end())ids.push_back(u);
+        std::sort(ids.begin(),ids.end());
+        return ids;
+    }
+    float probeValue(Batch& prior,const std::vector<std::array<int,8>>& base,const Move& x,std::vector<int>& ids){
+        auto gg=gains(prior,base,x);
+        constexpr int P=8;
+        float mu=std::accumulate(gg.begin(),gg.end(),0)/float(P);
+        std::array<uint64_t,P> id{};
+        std::array<float,P> sum{};
+        std::array<int,P> cnt{};
+        int used=0,n=ids.size();
+        for(int s=0;s<P;++s){
+            multi_cut045::Matrix w{};
+            for(int i=0;i<n;++i)for(int j=i+1;j<n;++j)w[i*15+j]=prior.get(ids[i],ids[j])[s];
+            auto q=multi_cut045::predict(w,n).code;
+            int j=0;while(j<used&&id[j]!=q)++j;
+            if(j==used){id[j]=q;++used;}
+            sum[j]+=gg[s];++cnt[j];
+        }
+        float obs=0;
+        for(int j=0;j<used;++j)obs+=cnt[j]*std::max(0.0f,(sum[j]+mu)/(cnt[j]+1.0f));
+        obs=std::max(0.0f,obs/P-std::max(mu,0.0f));
+        float disp=0;for(int v:gg)disp+=(v-mu)*(v-mu);
+        return 1.7f*obs+0.12f*std::max(0.0f,mu)+0.04f*std::sqrt(disp/P);
+    }
+    std::vector<Probe> makeProbes(const std::vector<Move>& moves,Batch& pp,const std::vector<std::array<int,8>>& base){
+        std::map<std::vector<int>,int> seen;
+        std::vector<Probe> probes;
+        const auto end=std::min(stop,CutClock::now()+std::chrono::milliseconds(78));
+        for(int j=0;j<std::min(920,int(moves.size()));++j){
+            if(CutClock::now()>=end)break;
+            auto& x=moves[j];
+            auto ids=window(x);if(ids.size()<3)continue;
+            float q=probeValue(pp,base,x,ids);
+            auto [i,ok]=seen.try_emplace(ids,int(probes.size()));
+            if(ok)probes.push_back({std::move(ids),q,x.A,x.B});
+            else if(q>probes[i->second].value)probes[i->second].value=q;
+        }
+        return probes;
+    }
+    void ask(std::vector<Probe>& p){
+        int exact=0;
+        for(int h=0;h<m.m;++h)exact+=(g[h].size()>=3&&int(g[h].size())<=m.limit);
+        const int lim=std::max(0,std::min({SWAP_PROBES,m.m/3+5,m.budget-exact-22}));
+        std::vector<int> freq(m.n),by(m.m);
+        for(int tick=0;tick<lim&&!p.empty();++tick){
+            if(CutClock::now()+std::chrono::milliseconds(52)>=stop)break;
+            int best=0;float bs=-1;
+            for(int j=0;j<(int)p.size();++j){
+                const auto& x=p[j];float sum=0;
+                for(int u:x.ids)sum+=1.0f/(1+freq[u]);
+                float v=(x.value+0.012f*m.width*sum/x.ids.size())/
+                         (1+0.37f*(by[x.A]+by[x.B]));
+                if(v>bs)bs=v,best=j;
+            }
+            auto& x=p[best];for(int u:x.ids)++freq[u];
+            for(int z:{x.A,x.B})++by[z];
+            if constexpr(SWAP_WARM>0){
+                if(tick%4==0&&warmed<SWAP_WARM)
+                    for(int z:{x.A,x.B})if(warmed<SWAP_WARM&&g[z].size()>=3&&known[z].empty()){
+                        known[z]=m.query(g[z],true,false);++warmed;
+                    }
+            }
+            m.query(x.ids,true,false);++launched;
+            if(best+1!=(int)p.size())p[best]=std::move(p.back());
+            p.pop_back();
+        }
+    }
+    Choice evaluate(const Move& x,Batch& observed,Batch& prior,
+                    const std::vector<std::array<int,8>>& obase,const std::vector<std::array<int,8>>& pbase) {
+        auto obs=gains(observed,obase,x);auto pp=gains(prior,pbase,x);
+        float mean=0,mp=0,spread=0,minpos=0;
+        const int N=observed.xy.size(),K=prior.xy.size();
+        for(int i=0;i<N;++i){mean+=obs[i];minpos+=obs[i]>0;}
+        mean/=N;
+        for(int i=0;i<K;++i)mp+=pp[i];
+        mp/=K;
+        for(int i=0;i<N;++i){float d=obs[i]-mean;spread+=d*d;}
+        const float se=std::sqrt(spread)/N;
+        float merit=(0.74f*mean+0.18f*mp+0.08f*x.rough)-0.38f*se;
+        if(minpos*2<=N)merit-=0.035f*m.width;
+        return {x,merit,mean,mp,se};
+    }
+    void run(){
+        if(m.m<2||weight.empty())return;
+        const auto moves=catalog();
+        if(moves.empty()||CutClock::now()+std::chrono::milliseconds(25)>=stop)return;
+        Panel p=prior();
+        Batch pbank(m.n,p);
+        const auto pbase=baseCosts(pbank);
+        if constexpr(SWAP_MODE!=4){
+            auto probes=makeProbes(moves,pbank,pbase);
+            coal=probes.size();ask(probes);
+        }
+        Panel q;
+        if constexpr(SWAP_MODE==1||SWAP_MODE==2){
+            if(launched>=2)latent(m,&q,std::min(stop-std::chrono::milliseconds(25),CutClock::now()+std::chrono::milliseconds(102)));
+        }
+        panels=q.size();
+        if constexpr(SWAP_MODE==0) {
+#ifdef AHC045_DIAGNOSTIC
+            std::cerr<<"BOUNDARY "<<baseline_count<<' '<<coal<<' '<<launched<<' '<<warmed<<" 0 0 0 0 0 0 0\n";
+#endif
+            return;
+        }
+        Batch qbank(m.n,q.size()>=2?q:p);
+        const auto qbase=baseCosts(qbank);
+        std::vector<Choice> scored;
+        for(auto& x:moves){
+            if(CutClock::now()>=stop)break;
+            auto c=evaluate(x,qbank,pbank,qbase,pbase);
+            scored.push_back(c);++eval;
+        }
+        if constexpr(SWAP_MODE==2||SWAP_MODE==5){
+            std::map<std::pair<int,int>,std::vector<int>> list;
+            const int single=scored.size();
+            for(int i=0;i<single;++i){
+                const auto& x=scored[i].x;
+                if(g[x.A].size()<2||g[x.B].size()<2)continue;
+                auto& a=list[{x.A,x.B}];
+                using R=std::pair<float,int>;
+                auto it=std::ranges::lower_bound(a,R{-scored[i].score,i},std::less{},[&](int j){return R{-scored[j].score,j};});
+                a.insert(it,i);
+                if(a.size()>7)a.pop_back();
+            }
+            for(auto& [k,a]:list){
+                if(CutClock::now()>=stop)break;
+                if(a.size()<2||scored[a[0]].score<-0.12f*m.width)continue;
+                for(int j=0;j<(int)a.size();++j)for(int i=0;i<j;++i){
+                    auto z=scored[a[i]].x,h=scored[a[j]].x;
+                    if(z.a==h.a||z.b==h.b)continue;
+                    z.a2=h.a;z.b2=h.b;
+                    auto [l,r]=replace(z);
+                    z.rough=value[z.A]+value[z.B]-mstWeight(l,[&](int a,int b){return est(a,b);})-
+                        mstWeight(r,[&](int a,int b){return est(a,b);});
+                    auto y=evaluate(z,qbank,pbank,qbase,pbase);
+                    if(y.score>std::max(scored[a[0]].score,0.0f))scored.push_back(y);
+                }
+            }
+        }
+        std::sort(scored.begin(),scored.end(),[](const Choice& a,const Choice& b){
+            const auto x=a.x,y=b.x;
+            return std::tuple(-a.score,x.A,x.B,x.a,x.b,x.a2,x.b2)<std::tuple(-b.score,y.A,y.B,y.a,y.b,y.a2,y.b2);
+        });
+        std::vector<unsigned char> changed(m.m);
+        for(auto& c:scored){
+            if(c.score<=0.013f*m.width+2)break;
+            auto x=c.x;
+            if(changed[x.A]||changed[x.B])continue;
+            auto [a,b]=replace(x);
+            cleared+=!known[x.A].empty();cleared+=!known[x.B].empty();
+            known[x.A].clear();known[x.B].clear();
+            g[x.A]=std::move(a);g[x.B]=std::move(b);
+            changed[x.A]=changed[x.B]=1;
+            ++kept;doubled+=x.a2>=0;expected+=c.model;prior_delta+=c.lo;
+        }
+#ifdef AHC045_DIAGNOSTIC
+        std::cerr<<"BOUNDARY "<<baseline_count<<' '<<coal<<' '<<launched<<' '<<warmed<<' '
+                 <<panels<<' '<<eval<<' '<<kept<<' '<<doubled<<' '<<cleared<<' '
+                 <<int(expected)<<' '<<int(prior_delta)<<' '<<work<<'\n';
+#endif
+    }
+};
