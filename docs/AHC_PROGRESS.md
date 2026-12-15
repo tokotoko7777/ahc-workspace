@@ -4,7 +4,10 @@
 
 66回すべてで新たな比較を実施。これは本番1位超えの件数ではない。[全回の比較台帳](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/AHC_REVIEW_COVERAGE.md)から、各回の作業コード・測定・採否・次の仮説を参照。成果は `research/ahc-playbook` に保存し、首位超え未確認の版は `main` に入れていない。
 
-再訪AHC023：公式本番2,000件で前回V2の1,363,148,850→1,590,450,800点（+16.67%、全勝）。同じ条件の首位は1,782,120,500点（sugim48）、191,669,700点差で未達。候補・全件明細は [research/ahc-playbook](https://github.com/tokotoko7777/ahc-workspace/blob/93266260d1b4794461b5a1a0dbb2def18fe98f36/docs/ahc023-subtree-phase-access/README.md)。次は窓の外の通路を縮約し、複数区画の再配置で到達性を更新する。続く再訪対象は、本番3,000件の実データがあるAHC045。
+再訪AHC023：公式本番2,000件で前回V2の1,363,148,850→1,590,450,800点（+16.67%、全勝）。同じ条件の首位は1,782,120,500点（sugim48）、191,669,700点差で未達。候補・全件明細は [research/ahc-playbook](https://github.com/tokotoko7777/ahc-workspace/blob/93266260d1b4794461b5a1a0dbb2def18fe98f36/docs/ahc023-subtree-phase-access/README.md)。次は窓の外の通路を縮約し、複数区画の再配置で到達性を更新する。
+- **再訪AHC045**：公式本番3,000件・共通基準で **1,914,503,501,933→2,006,840,772,184点（308→231位相当）**。首位 nikaj 2,988,855,588,054点に未達。次は複数の候補辺に効く回答を優先する質問選択。[コード・全件・再現](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc045-group-before-query/README.md)
+- **再訪AHC056**：公式本番2,000件・共通基準で同時間旧方式 **1,140,567,634,827→1,149,479,565,873点（62位相当）**。首位 saharan 1,899,994,171,242点に未達。未使用44件の絶対費用合計は2,311→2,317のため一律採用せず。次は後続と整合する色集合を保留。[コード・全件・再現](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc056-wildcard-compiler/README.md)
+- **再訪中：AHC061**。公式本番3,000件で、相手の隠れた設定を当てられない状況でも優位を保てるか比較。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 

@@ -446,3 +446,11 @@
 | AHC073 | 行方向のDP | 遷移元の候補が動く範囲で、絶対値コストを最小にする処理がなかった。左右の単調キューを固定配列で作り、復元に必要な添字も持つ。 | 汎用の「範囲が単調に動く絶対距離 min-plus」へ抽出するなら、可行範囲、同点時の復元添字、無限大の扱いを契約に。普通の距離変換とは範囲制約が違う。独立の全走査と50万以上の状態で照合済み。 | 回避策・提案は左欄。 [問題別メモ](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/ahc073-token-coordinate/LIBRARY_FEEDBACK.md) |
 | AHC074 | 既存の列重なり、一般のマッチング | 窓の一致だけでは、紙の順による操作合法性も、未指定窓を含む最短距離も直接求められない。 | 最大6枚の順列グラフを列挙して全始点BFS。部分目標ごとの最短距離も表に保存した。 | 「状態→表示マスク」と「状態→合法遷移」を引数に取る小状態カーネルは再利用候補。今回の実装は問題側に置いた。 [問題別メモ](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/ahc074-tree-overlays/LIBRARY_FEEDBACK.md) |
 | AHC074 | マスク付き状態の高速評価 | 設計試行ごとに紙192枚を逐次再生すると重い一方、論理だけでは合法性の抜けを見落としやすい。 | 模擬用の論理状態と本番の紙移動で最短路表を共用し、独立した物理再生と照合。 | 高速シミュレータと愚直な参照版を同梱する例として再利用できる。汎用部品の変更なし。 [問題別メモ](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/ahc074-tree-overlays/LIBRARY_FEEDBACK.md) |
+
+## 再訪の所感：AHC023・045・056（2026-12-15）
+
+| 問題 | 使った部品 | 不便 | 実際の回避策 | 改善案・対応状況 |
+|---|---|---|---|---|
+| AHC023 | 作物の区間DP・グラフ到達性 | 作物を個別に試すと同じ区間を何度も採点。木に固定した通路は迂回を使えない。 | 同型の作物をまとめ、植付と収穫の実グラフを分ける。 | [測定と次の境界縮約案](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc023-subtree-phase-access/LIBRARY_FEEDBACK.md) |
+| AHC045 | 証明付きMST・サイズ固定の所属交換 | 所属を変えたときに既存質問の結果を使い回せない。独立な辺の推定は同じ都市の座標を共有できない。 | 所属を質問前に決め、同時に仮配置した都市座標で辺を評価。 | [固定仕事と改善案](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc045-group-before-query/LIBRARY_FEEDBACK.md) |
+| AHC056 | 状態機械の規則表 | もう読まれないセルの色を決め打ちすると同じ規則を共有しづらい。 | 観測する必要が出るまで塗り替え色を未確定にする。 | 公式相対点には寄与したが未使用で僅差悪化。[詳細](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc056-wildcard-compiler/LIBRARY_FEEDBACK.md) |
