@@ -1,0 +1,149 @@
+{
+  "cases": 3000,
+  "historical_count": 1063,
+  "archived_winner": [
+    "Jirotech",
+    2808216532758
+  ],
+  "updated_winner": [
+    "Jirotech",
+    2808216532758
+  ],
+  "changed_maxima": 0,
+  "input_sha256": "a7de90d18b5cb76627acdb032a038d37d29713726a0017d01bae03b3f5f150a9",
+  "sha256": {
+    "seeds": "2154215b63e063812cf2bb0ee2370c5193ae4682a3f7ce260e82a52a07663206",
+    "inputs": "144726d1aed0310736ffcdc74be1ebddc0e712e45bba355d861bb728f6e095cd",
+    "scores": "5864a1b7c0699e66db295ed12611c53567e944f5bbd8965621ac8648b34e2cf1",
+    "ranks": "96ec991d8cbedda00a0f71024f6244081e8a61c1aba019de2304e96964d62192"
+  },
+  "arms": {
+    "dense": {
+      "absolute": 54275473473,
+      "fixed": 440340629353,
+      "common": 440340629353,
+      "alone": 440340629353,
+      "wins_ties_losses": [
+        0,
+        3000,
+        0
+      ],
+      "rank": 206,
+      "ties": 0,
+      "wrong": 16,
+      "wrong_cases": 8,
+      "seconds_max": 1.943405,
+      "seconds_median": 0.2270815,
+      "queries_max": 5531,
+      "top_alone": 2808216532758,
+      "placement": 258879581018,
+      "measure_cost": 7108949600,
+      "queries": 5956623
+    },
+    "candidate_v2": {
+      "absolute": 55222218099,
+      "fixed": 489622993592,
+      "common": 489622993592,
+      "alone": 489622993592,
+      "wins_ties_losses": [
+        2093,
+        900,
+        7
+      ],
+      "rank": 184,
+      "ties": 0,
+      "wrong": 20,
+      "wrong_cases": 10,
+      "seconds_max": 2.091333,
+      "seconds_median": 0.2574955,
+      "queries_max": 8802,
+      "top_alone": 2808216532758,
+      "placement": 188126738242,
+      "measure_cost": 9278191400,
+      "queries": 7735020
+    }
+  },
+  "slices": {
+    "1-1": {
+      "dense": {
+        "n": 100,
+        "absolute": 14244943379,
+        "relative": 39861473880,
+        "queries": 52182,
+        "errors": 0
+      },
+      "candidate_v2": {
+        "n": 100,
+        "absolute": 14244943379,
+        "relative": 39861473880,
+        "queries": 52182,
+        "errors": 0
+      }
+    },
+    "1-49": {
+      "dense": {
+        "n": 700,
+        "absolute": 48918049578,
+        "relative": 248896605457,
+        "queries": 415154,
+        "errors": 2
+      },
+      "candidate_v2": {
+        "n": 700,
+        "absolute": 48918049578,
+        "relative": 248896605457,
+        "queries": 415154,
+        "errors": 2
+      }
+    },
+    "64-225": {
+      "dense": {
+        "n": 800,
+        "absolute": 3765102304,
+        "relative": 75717909544,
+        "queries": 765338,
+        "errors": 4
+      },
+      "candidate_v2": {
+        "n": 800,
+        "absolute": 4278842681,
+        "relative": 87619201756,
+        "queries": 852161,
+        "errors": 4
+      }
+    },
+    "256-900": {
+      "dense": {
+        "n": 1500,
+        "absolute": 1592321591,
+        "relative": 115726114352,
+        "queries": 4776131,
+        "errors": 10
+      },
+      "candidate_v2": {
+        "n": 1500,
+        "absolute": 2025325840,
+        "relative": 153107186379,
+        "queries": 6467705,
+        "errors": 14
+      }
+    },
+    "625-900": {
+      "dense": {
+        "n": 600,
+        "absolute": 492212035,
+        "relative": 55811331285,
+        "queries": 2724600,
+        "errors": 6
+      },
+      "candidate_v2": {
+        "n": 600,
+        "absolute": 688299435,
+        "relative": 80159780250,
+        "queries": 4066484,
+        "errors": 8
+      }
+    }
+  },
+  "dense_exact_output_match": 900
+}

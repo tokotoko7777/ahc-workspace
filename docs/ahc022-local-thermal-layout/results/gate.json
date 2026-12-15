@@ -1,0 +1,713 @@
+{
+  "hold": {
+    "all": {
+      "baseline": {
+        "absolute": 1131433797,
+        "wrong": 0,
+        "placement": 5136249778,
+        "measure_cost": 144384800,
+        "queries": 120948,
+        "cases": 60,
+        "bad_cases": 0,
+        "maxwall": 0.678421,
+        "maxqueries": 5242
+      },
+      "extra_queries": {
+        "absolute": 1116107070,
+        "wrong": 0,
+        "placement": 5136249778,
+        "measure_cost": 155986800,
+        "queries": 130426,
+        "cases": 60,
+        "bad_cases": 0,
+        "maxwall": 0.682344,
+        "maxqueries": 5826
+      },
+      "more_amp": {
+        "absolute": 1132931922,
+        "wrong": 0,
+        "placement": 4529536468,
+        "measure_cost": 160169900,
+        "queries": 133941,
+        "cases": 60,
+        "bad_cases": 0,
+        "maxwall": 0.744643,
+        "maxqueries": 6827
+      },
+      "local_safe": {
+        "absolute": 1148370532,
+        "wrong": 0,
+        "placement": 4159142592,
+        "measure_cost": 167549600,
+        "queries": 139898,
+        "cases": 60,
+        "bad_cases": 0,
+        "maxwall": 1.363197,
+        "maxqueries": 5993
+      },
+      "candidate": {
+        "absolute": 1150144065,
+        "wrong": 0,
+        "placement": 3669158162,
+        "measure_cost": 185590400,
+        "queries": 154807,
+        "cases": 60,
+        "bad_cases": 0,
+        "maxwall": 1.38604,
+        "maxqueries": 7946
+      }
+    },
+    "comparison": {
+      "baseline": {
+        "n": 60,
+        "geomean": 1.1982536217852928,
+        "median": 1.2230114876029465,
+        "min": 1.0,
+        "wtl": [
+          42,
+          18,
+          0
+        ],
+        "new": 1150144065,
+        "old": 1131433797,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 60,
+        "geomean": 1.204455057803392,
+        "median": 1.2248921210354635,
+        "min": 1.0,
+        "wtl": [
+          58,
+          2,
+          0
+        ],
+        "new": 1150144065,
+        "old": 1116107070,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 60,
+        "geomean": 1.1489543642231446,
+        "median": 1.2135238384057465,
+        "min": 1.0,
+        "wtl": [
+          42,
+          18,
+          0
+        ],
+        "new": 1150144065,
+        "old": 1132931922,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 60,
+        "geomean": 1.0421030868390948,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          11,
+          49,
+          0
+        ],
+        "new": 1150144065,
+        "old": 1148370532,
+        "lost_on": []
+      }
+    },
+    "target": {
+      "baseline": {
+        "n": 42,
+        "geomean": 1.294829247025559,
+        "median": 1.2355570944757384,
+        "min": 1.1456702440665765,
+        "wtl": [
+          42,
+          0,
+          0
+        ],
+        "new": 101069094,
+        "old": 82358826,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 42,
+        "geomean": 1.299128203459087,
+        "median": 1.2376651676792516,
+        "min": 1.158003704365017,
+        "wtl": [
+          42,
+          0,
+          0
+        ],
+        "new": 101069094,
+        "old": 81939527,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 42,
+        "geomean": 1.2194017874889052,
+        "median": 1.2271851642234708,
+        "min": 1.1456702440665765,
+        "wtl": [
+          42,
+          0,
+          0
+        ],
+        "new": 101069094,
+        "old": 83856951,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 42,
+        "geomean": 1.060685639544541,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          11,
+          31,
+          0
+        ],
+        "new": 101069094,
+        "old": 99295561,
+        "lost_on": []
+      }
+    },
+    "hash_vs_baseline": 18
+  },
+  "extra": {
+    "all": {
+      "baseline": {
+        "absolute": 532207861,
+        "wrong": 0,
+        "placement": 3074038050,
+        "measure_cost": 72820700,
+        "queries": 60985,
+        "cases": 30,
+        "bad_cases": 0,
+        "maxwall": 0.463519,
+        "maxqueries": 4926
+      },
+      "extra_queries": {
+        "absolute": 526874433,
+        "wrong": 0,
+        "placement": 3074038050,
+        "measure_cost": 77801300,
+        "queries": 65058,
+        "cases": 30,
+        "bad_cases": 0,
+        "maxwall": 0.597649,
+        "maxqueries": 5347
+      },
+      "more_amp": {
+        "absolute": 533085022,
+        "wrong": 0,
+        "placement": 2731304188,
+        "measure_cost": 81630200,
+        "queries": 68273,
+        "cases": 30,
+        "bad_cases": 0,
+        "maxwall": 0.676046,
+        "maxqueries": 6295
+      },
+      "local_safe": {
+        "absolute": 538492348,
+        "wrong": 0,
+        "placement": 2473668178,
+        "measure_cost": 83442400,
+        "queries": 69688,
+        "cases": 30,
+        "bad_cases": 0,
+        "maxwall": 1.055222,
+        "maxqueries": 5727
+      },
+      "candidate": {
+        "absolute": 539477832,
+        "wrong": 0,
+        "placement": 2197461234,
+        "measure_cost": 94747100,
+        "queries": 78952,
+        "cases": 30,
+        "bad_cases": 0,
+        "maxwall": 1.385237,
+        "maxqueries": 7315
+      }
+    },
+    "comparison": {
+      "baseline": {
+        "n": 30,
+        "geomean": 1.211296289723528,
+        "median": 1.2354886598079402,
+        "min": 1.0,
+        "wtl": [
+          21,
+          9,
+          0
+        ],
+        "new": 539477832,
+        "old": 532207861,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 30,
+        "geomean": 1.2160675574509237,
+        "median": 1.2381813838900477,
+        "min": 1.0,
+        "wtl": [
+          29,
+          1,
+          0
+        ],
+        "new": 539477832,
+        "old": 526874433,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 30,
+        "geomean": 1.1554327597158145,
+        "median": 1.225455954197142,
+        "min": 1.0,
+        "wtl": [
+          21,
+          9,
+          0
+        ],
+        "new": 539477832,
+        "old": 533085022,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 30,
+        "geomean": 1.0460018928465857,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          6,
+          24,
+          0
+        ],
+        "new": 539477832,
+        "old": 538492348,
+        "lost_on": []
+      }
+    },
+    "target": {
+      "baseline": {
+        "n": 21,
+        "geomean": 1.3150102082753101,
+        "median": 1.2475946018846418,
+        "min": 1.1988552437223043,
+        "wtl": [
+          21,
+          0,
+          0
+        ],
+        "new": 34407401,
+        "old": 27137430,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 21,
+        "geomean": 1.3178321783899076,
+        "median": 1.2498391772850337,
+        "min": 1.2026520890808599,
+        "wtl": [
+          21,
+          0,
+          0
+        ],
+        "new": 34407401,
+        "old": 27052045,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 21,
+        "geomean": 1.2292359487290756,
+        "median": 1.2342023897872891,
+        "min": 1.1845184927881434,
+        "wtl": [
+          21,
+          0,
+          0
+        ],
+        "new": 34407401,
+        "old": 28014591,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 21,
+        "geomean": 1.066359222143668,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          6,
+          15,
+          0
+        ],
+        "new": 34407401,
+        "old": 33421917,
+        "lost_on": []
+      }
+    },
+    "hash_vs_baseline": 9
+  },
+  "stress": {
+    "all": {
+      "baseline": {
+        "absolute": 88168611,
+        "wrong": 0,
+        "placement": 2075331996,
+        "measure_cost": 101167500,
+        "queries": 84066,
+        "cases": 24,
+        "bad_cases": 0,
+        "maxwall": 0.753602,
+        "maxqueries": 5067
+      },
+      "extra_queries": {
+        "absolute": 87302034,
+        "wrong": 0,
+        "placement": 2075331996,
+        "measure_cost": 109658700,
+        "queries": 91000,
+        "cases": 24,
+        "bad_cases": 0,
+        "maxwall": 0.791416,
+        "maxqueries": 5474
+      },
+      "more_amp": {
+        "absolute": 92803415,
+        "wrong": 0,
+        "placement": 1705433254,
+        "measure_cost": 118783700,
+        "queries": 98561,
+        "cases": 24,
+        "bad_cases": 0,
+        "maxwall": 0.985987,
+        "maxqueries": 6403
+      },
+      "local_safe": {
+        "absolute": 100640809,
+        "wrong": 0,
+        "placement": 1689681510,
+        "measure_cost": 120160700,
+        "queries": 99631,
+        "cases": 24,
+        "bad_cases": 0,
+        "maxwall": 1.860823,
+        "maxqueries": 6097
+      },
+      "candidate": {
+        "absolute": 105099801,
+        "wrong": 0,
+        "placement": 1389188446,
+        "measure_cost": 142011600,
+        "queries": 117659,
+        "cases": 24,
+        "bad_cases": 0,
+        "maxwall": 1.813691,
+        "maxqueries": 7642
+      }
+    },
+    "comparison": {
+      "baseline": {
+        "n": 24,
+        "geomean": 1.259933630050089,
+        "median": 1.1937558086844473,
+        "min": 1.0831370060927745,
+        "wtl": [
+          24,
+          0,
+          0
+        ],
+        "new": 105099801,
+        "old": 88168611,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 24,
+        "geomean": 1.2711961864386376,
+        "median": 1.1983889129846004,
+        "min": 1.0969401947148818,
+        "wtl": [
+          24,
+          0,
+          0
+        ],
+        "new": 105099801,
+        "old": 87302034,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 24,
+        "geomean": 1.1352971802554774,
+        "median": 1.1299184145313115,
+        "min": 1.0613744567304966,
+        "wtl": [
+          24,
+          0,
+          0
+        ],
+        "new": 105099801,
+        "old": 92803415,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 24,
+        "geomean": 1.0966880140811899,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          11,
+          13,
+          0
+        ],
+        "new": 105099801,
+        "old": 100640809,
+        "lost_on": []
+      }
+    },
+    "target": {
+      "baseline": {
+        "n": 24,
+        "geomean": 1.259933630050089,
+        "median": 1.1937558086844473,
+        "min": 1.0831370060927745,
+        "wtl": [
+          24,
+          0,
+          0
+        ],
+        "new": 105099801,
+        "old": 88168611,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 24,
+        "geomean": 1.2711961864386376,
+        "median": 1.1983889129846004,
+        "min": 1.0969401947148818,
+        "wtl": [
+          24,
+          0,
+          0
+        ],
+        "new": 105099801,
+        "old": 87302034,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 24,
+        "geomean": 1.1352971802554774,
+        "median": 1.1299184145313115,
+        "min": 1.0613744567304966,
+        "wtl": [
+          24,
+          0,
+          0
+        ],
+        "new": 105099801,
+        "old": 92803415,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 24,
+        "geomean": 1.0966880140811899,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          11,
+          13,
+          0
+        ],
+        "new": 105099801,
+        "old": 100640809,
+        "lost_on": []
+      }
+    },
+    "hash_vs_baseline": 0
+  },
+  "regular": {
+    "all": {
+      "baseline": {
+        "absolute": 1663641658,
+        "wrong": 0,
+        "placement": 8210287828,
+        "measure_cost": 217205500,
+        "queries": 181933,
+        "cases": 90,
+        "bad_cases": 0,
+        "maxwall": 0.678421,
+        "maxqueries": 5242
+      },
+      "extra_queries": {
+        "absolute": 1642981503,
+        "wrong": 0,
+        "placement": 8210287828,
+        "measure_cost": 233788100,
+        "queries": 195484,
+        "cases": 90,
+        "bad_cases": 0,
+        "maxwall": 0.682344,
+        "maxqueries": 5826
+      },
+      "more_amp": {
+        "absolute": 1666016944,
+        "wrong": 0,
+        "placement": 7260840656,
+        "measure_cost": 241800100,
+        "queries": 202214,
+        "cases": 90,
+        "bad_cases": 0,
+        "maxwall": 0.744643,
+        "maxqueries": 6827
+      },
+      "local_safe": {
+        "absolute": 1686862880,
+        "wrong": 0,
+        "placement": 6632810770,
+        "measure_cost": 250992000,
+        "queries": 209586,
+        "cases": 90,
+        "bad_cases": 0,
+        "maxwall": 1.363197,
+        "maxqueries": 5993
+      },
+      "candidate": {
+        "absolute": 1689621897,
+        "wrong": 0,
+        "placement": 5866619396,
+        "measure_cost": 280337500,
+        "queries": 233759,
+        "cases": 90,
+        "bad_cases": 0,
+        "maxwall": 1.38604,
+        "maxqueries": 7946
+      }
+    },
+    "comparison": {
+      "baseline": {
+        "n": 90,
+        "geomean": 1.2025854984725286,
+        "median": 1.226352748429138,
+        "min": 1.0,
+        "wtl": [
+          63,
+          27,
+          0
+        ],
+        "new": 1689621897,
+        "old": 1663641658,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 90,
+        "geomean": 1.2083135172847286,
+        "median": 1.2306779918452075,
+        "min": 1.0,
+        "wtl": [
+          87,
+          3,
+          0
+        ],
+        "new": 1689621897,
+        "old": 1642981503,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 90,
+        "geomean": 1.1511097833287662,
+        "median": 1.214807752435751,
+        "min": 1.0,
+        "wtl": [
+          63,
+          27,
+          0
+        ],
+        "new": 1689621897,
+        "old": 1666016944,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 90,
+        "geomean": 1.0434010714741582,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          17,
+          73,
+          0
+        ],
+        "new": 1689621897,
+        "old": 1686862880,
+        "lost_on": []
+      }
+    },
+    "target": {
+      "baseline": {
+        "n": 63,
+        "geomean": 1.301521585099791,
+        "median": 1.240242318501348,
+        "min": 1.1456702440665765,
+        "wtl": [
+          63,
+          0,
+          0
+        ],
+        "new": 135476495,
+        "old": 109496256,
+        "lost_on": []
+      },
+      "extra_queries": {
+        "n": 63,
+        "geomean": 1.3053331780113189,
+        "median": 1.242683394178987,
+        "min": 1.158003704365017,
+        "wtl": [
+          63,
+          0,
+          0
+        ],
+        "new": 135476495,
+        "old": 108991572,
+        "lost_on": []
+      },
+      "more_amp": {
+        "n": 63,
+        "geomean": 1.2226710682873494,
+        "median": 1.228765492690069,
+        "min": 1.1456702440665765,
+        "wtl": [
+          63,
+          0,
+          0
+        ],
+        "new": 135476495,
+        "old": 111871542,
+        "lost_on": []
+      },
+      "local_safe": {
+        "n": 63,
+        "geomean": 1.0625734717445598,
+        "median": 1.0,
+        "min": 1.0,
+        "wtl": [
+          17,
+          46,
+          0
+        ],
+        "new": 135476495,
+        "old": 132717478,
+        "lost_on": []
+      }
+    },
+    "hash_vs_baseline": 27
+  },
+  "gate": {
+    "pass_check": true,
+    "wall": true,
+    "target_both": true,
+    "regular_safety": true,
+    "stress_safety": true
+  }
+}
