@@ -1,0 +1,35 @@
+    int advanceFast(int i,int state,int depth){
+        int size=0,score=0,base_binds=n_taken;
+        int cells[16], old_colors[16];
+        for(;depth>0&&i>=0&&left>0;--i,--depth){
+            --left;++nodes;
+            int v=p.positions[i],d=p.dirs[i],color=a.initial[v],f=state*4+d;
+            if(color>=0){
+                uint64_t key=(uint64_t(color)*Q+state)*4+d;
+                int h=map.find(key),id=-1;
+                if(map.stamp[h]==map.epoch)id=map.symbol[h];
+                else if(open[f]>=0){
+                    id=open[f];
+                    int expected=requirement(id);
+                    if(expected>=0&&expected!=color)break;
+                    if(expected<0)taken[n_taken++]={id,color};
+                }
+                if(id<0)break;
+                cells[size]=v;old_colors[size++]=color;
+                a.initial[v]=a.rules[id].c;state=a.rules[id].q;
+                ++score;
+            }else{
+                int best=0;
+                for(int id=head[f],seen=0;id>=0&&seen++<PROBE_FAN&&left>0;id=next_rule[id]){
+                    a.initial[v]=a.rules[id].c;
+                    best=max(best,1+advanceFast(i-1,a.rules[id].q,depth-1));
+                    if(best==depth)break;
+                }
+                a.initial[v]=color;score+=best;
+                break;
+            }
+        }
+        while(size){--size;a.initial[cells[size]]=old_colors[size];}
+        n_taken=base_binds;
+        return score;
+    }

@@ -1,0 +1,42 @@
+            if(id<0&&WAIT_BRIDGE>0&&i+1<len&&turns_left>0){
+                const int u=p.positions[i+1],content=a.initial[u],oldstate=next;
+                assert(u!=v&&content>=0);
+                const int sr=binding_id(content,oldstate,4);
+                int move=-1;
+                if(sr>=0){
+                    move=compatible(color,a.rules[sr].q,d);
+                    if(move>=0){
+                        a.initial[u]=a.rules[sr].c;
+                        ++wait_used;++wait_reuse;--turns_left;
+                    }
+                }else{
+                    // Seed a reusable state-transfer instruction only if the
+                    // original movement can thereby be emitted by an old rule.
+                    const int low=*min_element(load.begin(),load.end());
+                    int merit=INT_MIN,via=-1;
+                    for(int q=0;q<Q;++q){
+                        const int slack=load[q]-low;
+                        if(slack>WAIT_BRIDGE-1)continue;
+                        int old=compatible(color,q,d);
+                        if(old<0)continue;
+                        const auto& move_rule=a.rules[old];
+                        const int rank=previous_quality(i,v,previous,move_rule.q,move_rule.c)*2-7*slack;
+                        if(rank>merit){merit=rank;via=q;move=old;}
+                    }
+                    if(via>=0){
+                        const int g=oldstate*5+4, new_color=load[via]++;
+                        int now=a.rules.size();
+                        a.rules.push_back({new_color,via,-1,oldstate,4});
+                        all_next.push_back(by_signature[g]);by_signature[g]=now;
+                        bound_next.push_back(-1);
+                        int oldopen=open[g];open[g]=now;set(now,content);open[g]=oldopen;
+                        a.initial[u]=new_color;++entries;
+                        ++wait_used;--turns_left;
+                    }
+                }
+                if(move>=0){
+                    const auto& r=a.rules[move];
+                    if(color>=0&&r.a<0){set(move,color);++bound;}
+                    id=move;
+                }
+            }

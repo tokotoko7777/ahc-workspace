@@ -1,0 +1,58 @@
+// Bounded transactional look-behind. Inspect only rules already materialized
+// by the reverse compiler; temporary colors and first binds must roll back.
+struct ReuseProbe056 {
+    const Problem& p;
+    Program& a;
+    const FlatCompile& map;
+    const vector<int>& head;
+    const vector<int>& open;
+    const vector<int>& next_rule;
+    int Q, left=0;
+    int64_t nodes=0,tests=0;
+    struct Bind {int id,color;};
+    array<Bind,16> taken{};
+    int n_taken=0;
+    int requirement(int id)const{
+        for(int i=n_taken-1;i>=0;--i)if(taken[i].id==id)return taken[i].color;
+        return a.rules[id].a;
+    }
+    int advance(int i,int state,int depth){
+        if(depth<=0||i<0||left<=0)return 0;
+        --left;++nodes;
+        const auto v=p.positions[i],d=p.dirs[i],color=a.initial[v],f=state*4+d;
+        if(color>=0){
+            uint64_t key=(uint64_t(color)*Q+state)*4+d;
+            int h=map.find(key),id=-1;
+            if(map.stamp[h]==map.epoch)id=map.symbol[h];
+            else if(open[f]>=0){
+                id=open[f];
+                if(int expected=requirement(id);expected>=0&&expected!=color)return 0;
+            }
+            if(id<0)return 0;
+            const bool bind=color>=0&&requirement(id)<0;
+            if(bind)taken[n_taken++]={id,color};
+            a.initial[v]=a.rules[id].c;
+            int k=1+advance(i-1,a.rules[id].q,depth-1);
+            a.initial[v]=color;
+            if(bind)--n_taken;
+            return k;
+        }
+        int best=0;
+        for(int id=head[f],seen=0;id>=0&&seen++<PROBE_FAN&&left>0;id=next_rule[id]){
+            a.initial[v]=a.rules[id].c;
+            best=max(best,1+advance(i-1,a.rules[id].q,depth-1));
+            if(best==depth)break;
+        }
+        a.initial[v]=color;
+        return best;
+    }
+    int fresh(int i,int q,int c){
+        ++tests;left=PROBE_NODES;
+        auto v=p.positions[i],old=a.initial[v];
+        a.initial[v]=c;
+        const int k=advance(i-1,q,PROBE_DEPTH);
+        a.initial[v]=old;
+        assert(n_taken==0);
+        return k;
+    }
+};

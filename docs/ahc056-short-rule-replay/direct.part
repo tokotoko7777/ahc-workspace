@@ -1,0 +1,30 @@
+#ifndef DIRECT_WILD
+#define DIRECT_WILD 1
+#endif
+struct DirectWild056 {
+    vector<unsigned> stamp;
+    vector<int> symbol;
+    unsigned epoch=0;
+    explicit DirectWild056(int max_len){
+        const int qmax=2+int(2*sqrt(double(max_len)));
+        // Every new color number is the size of a deliberately low-load
+        // column: c <= #assigned/Q + 3, since maximum allowed slack is 3.
+        // Lookup may also use the next (fresh) value of that column.
+        const size_t n=4ULL*(max_len+8*qmax+8);
+        stamp.resize(n);symbol.resize(n);
+    }
+    int find(uint64_t k) const {
+        assert(k<stamp.size());
+        return int(k);
+    }
+    void record(int i,uint64_t,int id) {
+        stamp[i]=epoch;symbol[i]=id;
+    }
+};
+struct HashedWild056:FlatCompile{
+    using FlatCompile::FlatCompile;
+    void record(int i,uint64_t k,int id){
+        stamp[i]=epoch;key[i]=k;symbol[i]=id;
+    }
+};
+using WildIndex056=conditional_t<DIRECT_WILD,DirectWild056,HashedWild056>;
