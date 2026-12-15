@@ -1,0 +1,46 @@
+[
+  {
+    "test": "flat_multisets",
+    "control": "restored",
+    "n": 150,
+    "total": 18929188,
+    "control_total": 18553974,
+    "delta": 375214,
+    "wtl": [
+      113,
+      11,
+      26
+    ],
+    "max_gain": 11777,
+    "worst": -7326,
+    "sample_interval": [
+      299472,
+      451075
+    ],
+    "median_k": 11659.0,
+    "elapsed_max": 1825.608,
+    "allones_score_upper": 31630631
+  },
+  {
+    "test": "flat_multisets",
+    "control": "early_unique",
+    "n": 150,
+    "total": 18929188,
+    "control_total": 18583280,
+    "delta": 345908,
+    "wtl": [
+      111,
+      11,
+      28
+    ],
+    "max_gain": 9845,
+    "worst": -7326,
+    "sample_interval": [
+      274921,
+      417599
+    ],
+    "median_k": 11659.0,
+    "elapsed_max": 1825.608,
+    "allones_score_upper": 31630631
+  }
+]

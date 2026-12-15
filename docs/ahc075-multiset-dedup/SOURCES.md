@@ -1,0 +1,8 @@
+# 出典と比較範囲
+
+- [公式問題](https://atcoder.jp/contests/ahc075/tasks/ahc075_a)：60枚、値・閾値は正の整数で最大2^20、2秒、1,024MiB。完全一致なら floor(260000−10000 log₂(k))、非一致は差に応じた別式。本番150件の和で、終了後のシステムテストなし。
+- [公式ツールZIP](https://img.atcoder.jp/ahc075/TfcMFUKQ.zip) SHA-256 c33b788945d4779d5a0903956b96b68e76f5ed3db18f705345dbbba82392cd14、[公式JS](https://img.atcoder.jp/ahc075/TfcMFUKQ.js) 364cf345d3c7336995487dfaaaffba11e6954199afa3f7383ef4c65a5aed3dbf、[公式Wasm](https://img.atcoder.jp/ahc075/TfcMFUKQ_bg.wasm) bb2b194ec962dd67e010cf9f3639621966dfcc1a7112c7c47e5bb147b2d1dc30。配布100件は公式Wasm生成器のseed 0〜99と同じことを照合した。未使用の生成データは本番入力として扱わない。
+- [本番順位表](https://atcoder.jp/contests/ahc075/standings) と [順位表JSON](https://atcoder.jp/contests/ahc075/standings/json) は認証へ遷移。[本番seed候補](https://img.atcoder.jp/ahc075/seeds.txt)、[ケース表候補](https://img.atcoder.jp/ahc_standings/ahc075/input.csv)、[得点行列候補](https://img.atcoder.jp/ahc_standings/ahc075/result.csv) はHTTP 403。公式の本番150件と首位の得点は確認できなかったので、**1位超えは未判定**。他参加者の解答・提出・コード・解説・ブログ・動画は開いていない。AtCoderへ提出していない。
+- [main](https://github.com/tokotoko7777/ahc-workspace/tree/9fb81532ac1f2092309b1e2887756e6c590c9c4d) に075の既定解なし。関連枝名・PR検索に一致なし。[研究枝の確認点](https://github.com/tokotoko7777/ahc-workspace/tree/87c4e8fadc0ef53a3b309dcd97d1dc2d0b51d548/problems/ahc075) に公開済みの短時間exact-layers、ordered-tail試験、過去の全配布100件の評価記録がある。先行のクラス圧縮・層間隔を縮める案は実際の通常ケースで伸びなかった。ここではその追試を繰り返さない。
+- 先行 [ordered-tail](https://github.com/tokotoko7777/ahc-workspace/tree/87c4e8fadc0ef53a3b309dcd97d1dc2d0b51d548/problems/ahc075/ordered_tail) は完全な提出用ソースは元々公開していない。**今回の復元対照は過去バイナリや未公開最新版と同一バイトという意味ではない。** 権限のある旧原本（29/30枚分割）と、公開ordered-tailの候補順等価カーネルを結合して対照を構成した。元の候補列との固定15万コアで成否・全カード・閾値が一致。旧原本と過去のアーカイブは区別し、時間制限の結果を固定仕事の一致と取り違えない。
+- この**公開用資料**に非公開の提出ソース・原本・原本に対するテキスト差分・全出力は入れない。単体提出ソースと元のソルバの再現資産は非公開版でのみ保存。
