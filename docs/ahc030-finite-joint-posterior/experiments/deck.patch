@@ -1,0 +1,617 @@
+--- incumbent.cpp
++++ deck.cpp
+@@ -1,5 +1,23 @@
+ #pragma GCC optimize("O3")
+ // Own frozen baseline https://github.com/tokotoko7777/ahc-workspace/tree/ff4f0b02b3b5d35bb7a63748604649304e7c5d15
++#ifndef AHC030_WORLD_JOIN
++#define AHC030_WORLD_JOIN 0
++#endif
++#ifndef AHC030_NOISY_WEIGHTED
++#define AHC030_NOISY_WEIGHTED 0
++#endif
++#ifndef AHC030_POSTERIOR
++#define AHC030_POSTERIOR 0
++#endif
++#ifndef AHC030_POSTERIOR_VALUE
++#define AHC030_POSTERIOR_VALUE 1
++#endif
++#ifndef AHC030_WORLD_CAP
++#define AHC030_WORLD_CAP 60000
++#endif
++#ifndef AHC030_POSTERIOR_STATS
++#define AHC030_POSTERIOR_STATS 0
++#endif
+ #ifndef AHC030_MODE
+ #define AHC030_MODE 3
+ #endif
+@@ -586,6 +604,563 @@
+     if(!submit(s,found,w))throw logic_error("scan proof");
+ }
+ 
++} // namespace terminal
++using terminal::World;
++using terminal::Mask;
++namespace posterior30 {
++struct Hidden { World w; array<uint16_t,20> at{}; int group=-1;};
++struct Study {int entry=0,survey=0,dig=0,guess=0,wrong=0,fall=0,soft=0,steps=0,join=0; double tail=0.;};
++Study st;
++struct Belief {
++    vector<Hidden> w;
++    vector<Mask> masks;
++    vector<int> live;
++    vector<double> logw,prob,group;
++    int L=0;
++    void finish(){
++        unordered_map<Mask,int> ids;ids.reserve(w.size());
++        for(auto& a:w){
++            auto [it,ins]=ids.try_emplace(a.w.support,masks.size());
++            if(ins)masks.push_back(a.w.support);
++            a.group=it->second;
++        }
++        live.resize(w.size());iota(live.begin(),live.end(),0);
++        logw.assign(w.size(),0.);
++        prob.resize(w.size());group.resize(masks.size());
++    }
++    int normalize(){
++        fill(group.begin(),group.end(),0.);
++        double mx=-1e100,total=0;
++        for(int i:live)mx=max(mx,logw[i]);
++        for(int i:live)total+=(prob[i]=exp(logw[i]-mx));
++        for(int i:live)group[w[i].group]+=(prob[i]/=total);
++        return max_element(group.begin(),group.end())-group.begin();
++    }
++    void dig(int c,int x){
++        erase_if(live,[&](int i){return w[i].w.counts[c]!=x;});
++        assert(!live.empty());
++    }
++    void wrong(int g){
++        erase_if(live,[&](int i){return w[i].group==g;});
++        assert(!live.empty());
++    }
++};
++Belief enumerate(const Solver&s,int cap,Clock::time_point stop){
++    Belief b; b.L=s.L;
++    int product=1;
++    for(const auto& a:s.shapes){
++        if(a.active_count<=0||product>cap/a.active_count)return {};
++        product*=a.active_count;
++    }
++    if(product<=1)return {};
++    vector<vector<int>> domain(s.shapes.size());
++    for(int i=0;i<int(s.shapes.size());++i){
++        for(int j=0;j<int(s.shapes[i].pos.size());++j)
++          if(s.shapes[i].pos[j].active)domain[i].push_back(j);
++        assert(!domain[i].empty());
++    }
++    vector<int> order(domain.size());iota(order.begin(),order.end(),0);
++    sort(order.begin(),order.end(),[&](int a,int c){return domain[a].size()<domain[c].size();});
++    vector<int> observed;
++    for(int c=0;c<s.L;++c)if(s.observed[c]>=0)observed.push_back(c);
++    b.w.reserve(product);
++    Hidden x;
++    bool finished=true;
++    int tick=0;
++    auto dfs=[&](auto&& self,int at,Mask mask)->void{
++        if((++tick&127)==0&&Clock::now()>=stop){finished=false;return;}
++        if(at==int(order.size())){
++            for(int c:observed)if(x.w.counts[c]!=s.observed[c])return;
++            x.w.support=mask;
++            b.w.push_back(x);return;
++        }
++        int f=order[at];
++        for(int j:domain[f]){
++            const auto& v=s.shapes[f].pos[j];
++            bool ok=true;
++            for(int c:v.cells){++x.w.counts[c];if(s.observed[c]>=0&&x.w.counts[c]>s.observed[c])ok=false;}
++            x.at[f]=j;
++            if(ok)self(self,at+1,mask|v.mask);
++            for(int c:v.cells)--x.w.counts[c];
++            if(!finished)break;
++        }
++    };
++    dfs(dfs,0,{});
++    if(!finished||b.w.empty())return {};
++    b.finish();return b;
++}
++Belief enumerate_join(const Solver& s,int cap,Clock::time_point deadline,int budget_ms=10){
++    const int m=s.shapes.size();
++    uint64_t product=1,gate=uint64_t(cap)*uint64_t(400);
++    for(const auto& f:s.shapes){
++        if(product>gate/f.active_count)return {};
++        product*=f.active_count;
++    }
++    if(product<=cap||s.operations<2||m>9)return {};
++    const Clock::time_point stop=min(deadline,Clock::now()+chrono::milliseconds(budget_ms));
++    Mask observed_mask;
++    vector<int> observed;
++    for(int c=0;c<s.L;++c)if(s.observed[c]>=0){
++        observed_mask[c]=1;observed.push_back(c);
++    }
++    struct Signature {Mask Seen;vector<int> positions;vector<int> changed;};
++    vector<vector<Signature>> layer(m);
++    vector<int> order(m);iota(order.begin(),order.end(),0);
++    for(int i=0;i<m;++i){
++        unordered_map<Mask,int> ids;
++        for(int j=0;j<int(s.shapes[i].pos.size());++j){
++            const auto& p=s.shapes[i].pos[j];if(!p.active)continue;
++            const Mask u=p.mask&observed_mask;
++            auto [it,ins]=ids.try_emplace(u,layer[i].size());
++            if(ins)layer[i].push_back({u,{},{}});
++            layer[i][it->second].positions.push_back(j);
++        }
++    }
++    // First assign fields with more informative footprints.
++    stable_sort(order.begin(),order.end(),[&](int a,int b){return layer[a].size()>layer[b].size();});
++    vector<vector<int8_t>> lo(m+1,vector<int8_t>(observed.size())),hi=lo;
++    for(int i=m-1;i>=0;--i){
++        const int j=order[i];lo[i]=lo[i+1];hi[i]=hi[i+1];
++        for(auto& sg:layer[j])for(int k=0;k<int(observed.size());++k)if(sg.Seen[observed[k]])sg.changed.push_back(k);
++        for(int k=0;k<int(observed.size());++k){
++            int c=observed[k];
++            bool all=true,any=false;
++            for(const auto& g:layer[j]){all&=g.Seen[c];any|=g.Seen[c];}
++            lo[i][k]+=all;hi[i][k]+=any;
++        }
++    }
++    Belief b;b.L=s.L;
++    array<int,20> marks{};
++    Hidden x;
++    vector<int> left;for(int c:observed)left.push_back(s.observed[c]);
++    int tick=0,solutions=0; bool valid=true;
++    auto expand=[&](auto&& self,int at,Mask mask)->void{
++        if((++tick&255)==0&&(tick>160000||Clock::now()>=stop)){valid=false;return;}
++        if(at==m){x.w.support=mask;b.w.push_back(x);return;}
++        const int f=order[at];
++        for(int j:layer[f][marks[at]].positions){
++            const auto& p=s.shapes[f].pos[j];x.at[f]=j;
++            for(int u:p.cells)++x.w.counts[u];
++            self(self,at+1,mask|p.mask);
++            for(int u:p.cells)--x.w.counts[u];
++            if(!valid)return;
++        }
++    };
++    auto visit=[&](auto&& self,int at,int factor)->void{
++        if((++tick&127)==0&&(tick>160000||Clock::now()>=stop)){valid=false;return;}
++        for(int j=0;j<int(left.size());++j)
++            if(left[j]<lo[at][j]||left[j]>hi[at][j])return;
++        if(at==m){
++            if(factor>cap-solutions){valid=false;return;}
++            solutions+=factor;
++            expand(expand,0,{});
++            return;
++        }
++        int f=order[at];
++        for(int j=0;j<int(layer[f].size());++j){
++            const auto& g=layer[f][j];
++            for(int c:g.changed)--left[c];
++            marks[at]=j;
++            int sz=g.positions.size();
++            self(self,at+1,factor>cap/sz?cap+1:factor*sz);
++            for(int c:g.changed)++left[c];
++            if(!valid)return;
++        }
++    };
++    visit(visit,0,1);
++    if(!valid||b.w.empty())return {};
++    assert(int(b.w.size())==solutions);
++    b.finish();return b;
++}
++
++using Site=pair<int,double>;
++vector<Site> sample(const Belief& b,int maximum,double shift){
++    vector<Site> z;
++    if(int(b.live.size())<=maximum){
++        for(int i:b.live)if(b.prob[i]>0)z.emplace_back(i,b.prob[i]);
++        return z;
++    }
++    int n=0;double w=0.;
++    for(int i:b.live){
++        w+=b.prob[i];
++        int count=0;
++        while(n<maximum && (n+shift)/maximum<=w){++n;++count;}
++        if(count)z.emplace_back(i,double(count)/maximum);
++    }
++    if(n<maximum){
++        if(z.empty()||z.back().first!=b.live.back())z.emplace_back(b.live.back(),0.);
++        z.back().second+=double(maximum-n)/maximum;
++    }
++    return z;
++}
++struct Probe{
++    vector<int> cs;
++    Mask mask;
++    double price=0,gain=0,risk=1e100;
++    explicit Probe(vector<int> v):cs(std::move(v)){
++        for(int q:cs)mask[q]=1;
++        price=cs.size()>=2?1./sqrt(cs.size()):1.;
++    }
++};
++double guesses(vector<double> x,int cap=64){
++    sort(x.begin(),x.end(),greater<double>());
++    double gain=0;
++    for(int i=1;i<int(x.size());++i)gain+=min(i,cap)*x[i];
++    return gain;
++}
++struct Scorer{
++    const Belief& b;
++    vector<Site> small;
++    vector<int> relevant;
++    vector<int> compact;
++    int groups=0;
++    int total;
++    double eps;
++    Scorer(const Belief& v,vector<Site> t,int tot,double e):b(v),small(std::move(t)),compact(b.group.size(),-1),total(tot),eps(e) {
++        vector<int> used;
++        for(auto [i,p]:small)used.push_back(b.w[i].group);
++        sort(used.begin(),used.end());used.erase(unique(used.begin(),used.end()),used.end());
++        for(int i:used){compact[i]=groups++;relevant.push_back(i);}
++    }
++    vector<int> values(const Probe&q)const{
++        vector<int> v;v.reserve(small.size());
++        for(auto [j,p]:small){
++            int y=0;const auto& w=b.w[j].w.counts;
++            for(int c:q.cs)y+=w[c];
++            v.push_back(y);
++        }
++        return v;
++    }
++    void coarse(Probe& q,const vector<int>& v)const{
++        double mu=0,sq=0;
++        vector<double> mass(groups),sum(groups);
++        for(int i=0;i<int(v.size());++i){
++            const auto [j,p]=small[i];
++            double z=v[i];int k=compact[b.w[j].group];
++            mu+=p*z;sq+=p*z*z;
++            mass[k]+=p;sum[k]+=p*z;
++        }
++        double marginal=0;
++        for(int i=0;i<groups;++i)if(mass[i]>0) marginal+=sum[i]*sum[i]/mass[i];
++        const double between=max(0.,marginal-mu*mu), within=max(0.,sq-marginal);
++        if(q.cs.size()>1){
++            double noise=double(q.cs.size())*eps*(1-eps)/((1-2*eps)*(1-2*eps));
++            q.gain=.5*log1p(between/(noise+within))/q.price;
++        }else{
++            vector<double> joint((total+1)*groups),sum_v(total+1);
++            const auto add=[&](int bin,int g){return bin*groups+g;};
++            for(int i=0;i<int(v.size());++i){
++                auto [j,p]=small[i];
++                joint[add(v[i],compact[b.w[j].group])]+=p;sum_v[v[i]]+=p;
++            }
++            for(int u=0;u<=total;++u)if(sum_v[u]>0)for(int g=0;g<groups;++g){
++                const double p=joint[add(u,g)];
++                if(p>0)q.gain+=p*log(p/(mass[g]*sum_v[u]));
++            }
++        }
++    }
++    double fine(const Probe& q,const vector<int>& v,int cap)const{
++        const int k=q.cs.size();
++        vector<double> joint((total+1)*groups);
++        vector<int> active;
++        vector<unsigned char> mark(total+1);
++        for(int i=0;i<int(v.size());++i){
++            const auto [j,p]=small[i];const int z=v[i];
++            joint[z*groups+compact[b.w[j].group]]+=p;
++            if(!mark[z]){active.push_back(z);mark[z]=1;}
++        }
++        double expected=q.price;
++        vector<double> y(groups);
++        if(k==1){
++            for(int z:active){
++                copy_n(joint.begin()+z*groups,groups,y.begin());
++                expected+=guesses(y,cap);
++            }
++            return expected;
++        }
++        double sig=sqrt(k*eps*(1-eps));
++        int lo=*min_element(active.begin(),active.end()),hi=*max_element(active.begin(),active.end());
++        int minout=max(0,int(floor(k*eps+(1-2*eps)*lo-7.5*sig)));
++        int maxout=int(ceil(k*eps+(1-2*eps)*hi+7.5*sig));
++        for(int r=minout;r<=maxout;++r){
++            fill(y.begin(),y.end(),0.);
++            for(int z:active){
++                const double p=terminal::response(r,k*eps+(1-2*eps)*z,sig);
++                if(p<1e-16)continue;
++                for(int g=0;g<groups;++g)y[g]+=p*joint[z*groups+g];
++            }
++            expected+=guesses(y,cap);
++        }
++        return expected;
++    }
++};
++struct Deck {
++    static constexpr int L=9;
++    vector<int> ids,gid,gmap;
++    array<double,L> prior{};
++    int n=0;
++    vector<unsigned> supports;
++    vector<pair<int,vector<unsigned>>> splits;
++    double retained=0.;
++    Deck(const Belief& b,const Solver& s){
++        ids=b.live;
++        if(ids.size()>L){
++            partial_sort(ids.begin(),ids.begin()+L,ids.end(),
++                [&](int a,int j){return b.prob[a]>b.prob[j] || (b.prob[a]==b.prob[j] && a<j);});
++            ids.resize(L);
++        }
++        n=ids.size();
++        for(int j=0;j<n;++j)retained+=b.prob[ids[j]];
++        if(retained<.987){n=0;return;}
++        for(int j=0;j<n;++j){
++            int g=b.w[ids[j]].group;
++            auto it=find(gmap.begin(),gmap.end(),g);
++            int member=it-gmap.begin();
++            if(it==gmap.end()){gmap.push_back(g);supports.push_back(0);}
++            gid.push_back(member);supports[member]|=1u<<j;
++            prior[j]=b.prob[ids[j]]/retained;
++        }
++        set<vector<unsigned>> seen;
++        for(int k=0;k<s.L;++k)if(s.observed[k]<0){
++            array<unsigned,21> c{};
++            for(int j=0;j<n;++j)c[b.w[ids[j]].w.counts[k]]|=1u<<j;
++            vector<unsigned> p;for(unsigned q:c)if(q)p.push_back(q);
++            if(p.size()<2)continue;
++            sort(p.begin(),p.end());
++            if(seen.insert(p).second)splits.emplace_back(k,std::move(p));
++        }
++    }
++    pair<double,int> solve(const array<double,L>& w) const{
++        array<double,1u<<L> q,z;
++        const unsigned full=(1u<<n)-1;
++        fill_n(z.begin(),full+1,-1.);
++        q[0]=0.;
++        unsigned live=0;
++        for(int i=0;i<n;++i)if(w[i]>1e-100)live|=1u<<i;
++        for(unsigned a=1;a<=full;++a)q[a]=q[a&(a-1)]+w[countr_zero(a)];
++        int action=0;
++        auto dfs=[&](auto&& self,unsigned a)->double{
++            if(!a)return 0.;
++            if(z[a]>=0)return z[a];
++            for(unsigned g:supports)if((a&g)==a)return z[a]=0.;
++            double best=1e100;int arm=0;
++            for(const auto& [c,parts]:splits){
++                double v=q[a];bool split=true;
++                for(unsigned k:parts){
++                    unsigned h=a&k;
++                    if(h==a){split=false;break;}
++                    if(h)v+=self(self,h);
++                    if(v>=best){split=false;break;}
++                }
++                if(split&&v<best)best=v,arm=c+1;
++            }
++            for(int i=0;i<int(supports.size());++i)if(supports[i]&a){
++                const unsigned other=a&~supports[i];
++                double v=q[other]+self(self,other);
++                if(v+1e-13<best)best=v,arm=-gmap[i]-1;
++            }
++            if(a==live)action=arm;
++            return z[a]=best;
++        };
++        double v=dfs(dfs,live);
++        return {v,action};
++    }
++    double after(const Belief& b,const Probe& p,double eps,Clock::time_point stop) const {
++       assert(n&&p.cs.size()>1);
++       const int k=p.cs.size();
++       array<int,L> v{};
++       for(int i=0;i<n;++i)for(int c:p.cs)v[i]+=b.w[ids[i]].w.counts[c];
++       const int a=*min_element(v.begin(),v.begin()+n),q=*max_element(v.begin(),v.begin()+n);
++       double sig=sqrt(k*eps*(1-eps));
++       const int low=max(0,int(floor(k*eps+(1-2*eps)*a-8.*sig)));
++       const int high=int(ceil(k*eps+(1-2*eps)*q+8.*sig));
++       double val=p.price;
++       for(int y=low;y<=high;++y){
++            if((y&7)==0&&Clock::now()>=stop)return 1e100;
++            array<double,L> w{};
++            for(int j=0;j<n;++j)
++              w[j]=prior[j]*terminal::response(y,k*eps+(1-2*eps)*v[j],sig);
++            val+=solve(w).first;
++       }
++       return val;
++    }
++};
++
++struct Guard {
++    int survey_bound=0, guess_bound=0;
++    double spent=0;
++};
++struct Xor {uint64_t x=931694105391ULL;
++ unsigned operator()(){x^=x<<7;x^=x>>9;return unsigned(x^(x>>32));}
++ double uniform(){return double((*this)())*(1./4294967296.);}
++};
++void ask_survey(Solver& s,Belief& b,const Probe& q,const int total){
++    int y=s.survey(q.cs);
++    const int k=q.cs.size();
++    const double sigma=sqrt(k*s.eps*(1.-s.eps));
++    vector<double> loglike(total+1);
++    for(int t=0;t<=total;++t)loglike[t]=log(max(1e-280,terminal::response(y,k*s.eps+(1-2*s.eps)*t,sigma)));
++    vector<vector<int>> sums(s.shapes.size());
++    for(int i=0;i<int(s.shapes.size());++i){
++        sums[i].reserve(s.shapes[i].pos.size());
++        for(const auto& p:s.shapes[i].pos)sums[i].push_back((p.mask&q.mask).count());
++    }
++    for(int j:b.live){
++        int sum=0;
++        for(int i=0;i<int(sums.size());++i)sum+=sums[i][b.w[j].at[i]];
++        b.logw[j]+=loglike[sum];
++    }
++}
++bool decide(Solver&s,Belief& b,terminal::Work&w,Clock::time_point stop){
++    st.entry++;st.steps=b.w.size();
++    Guard guard;
++    guard.survey_bound=s.operations<12?42:25;
++    guard.guess_bound=5;
++    Xor rng;
++    for(int turn=0;turn<s.L+70;++turn){
++        if(Clock::now()>=stop){++st.fall;return false;}
++        const int best=b.normalize();
++        int group_count=0;
++        for(double p:b.group)group_count+=p>1e-15;
++        // Completion requires exact observed feasibility, not zero floating-point weight.
++        bool exactly=true;
++        for(int j:b.live)if(b.w[j].group!=best){exactly=false;break;}
++        if(exactly){if(!terminal::submit(s,b.masks[best],w))throw logic_error("posterior proof");return true;}
++        bool do_survey=st.survey<guard.survey_bound && s.operations<s.L;
++        auto subset=sample(b,220,rng.uniform());
++        vector<double> pm(s.L),stat(s.L),skipped;
++        for(auto [j,p]:subset){
++            const auto& v=b.w[j].w.counts;
++            for(int c=0;c<s.L;++c){pm[c]+=p*v[c];stat[c]+=p*v[c]*v[c];}
++        }
++        vector<pair<double,int>> interesting;
++        for(int c=0;c<s.L;++c)if(s.observed[c]<0){
++            double v=stat[c]-pm[c]*pm[c];
++            if(v>1e-12)interesting.emplace_back(-v,c);
++        }
++        sort(interesting.begin(),interesting.end());
++        if(interesting.empty()){
++            // If weighted particles are too peaked, exact possible worlds still
++            // contain the answer. Find any unobserved differing count.
++            for(int c=0;c<s.L;++c)if(s.observed[c]<0){
++                const int x0=b.w[b.live[0]].w.counts[c];
++                for(int j:b.live)if(b.w[j].w.counts[c]!=x0){interesting.emplace_back(0.,c);break;}
++            }
++        }
++        assert(!interesting.empty());
++        Scorer scorer(b,subset,s.total,s.eps);
++        vector<Probe> pool;
++        set<vector<int>> seen;
++        auto offer=[&](vector<int> cs){
++            if(cs.empty())return;
++            sort(cs.begin(),cs.end());
++            if(seen.insert(cs).second)pool.emplace_back(std::move(cs));
++        };
++        for(int i=0;i<min(9,int(interesting.size()));++i)offer({interesting[i].second});
++        if(do_survey){
++            // Spatial bisections and masks focused on a difference of two valid worlds.
++            for(int xy=0;xy<2;++xy)for(int i:{1,2,3})for(int flip=0;flip<2;++flip){
++                vector<int> v;
++                for(int c=0;c<s.L;++c)if((((xy?c%s.n:c/s.n)*4<i*s.n)?1:0)^flip)v.push_back(c);
++                if(v.size()>1)offer(std::move(v));
++            }
++            for(int i=0;i<9;++i){
++                vector<int> v;int c0=i%3;
++                for(int c=0;c<s.L;++c)if(rng()%10<2+2*c0)v.push_back(c);
++                if(v.size()>1)offer(std::move(v));
++            }
++            for(int i=0;i<10;++i){
++                int j=subset[rng()%subset.size()].first;
++                int k=subset[rng()%subset.size()].first;
++                if(i%3==0)for(int t:b.live)if(b.w[t].group==best){j=t;break;}
++                if(j==k)continue;
++                vector<pair<int,int>> v;
++                for(int c=0;c<s.L;++c){
++                    int diff=int(b.w[j].w.counts[c])-int(b.w[k].w.counts[c]);
++                    if(diff>0)v.emplace_back(-diff,c);
++                }
++                if(v.size()>1){
++                    sort(v.begin(),v.end());
++                    const int len=v.size();
++                    for(int count:{max(2,len/2),len}){
++                        vector<int> q;
++                        for(int z=0;z<count;++z)q.push_back(v[z].second);
++                        offer(std::move(q));
++                    }
++                }
++            }
++        }
++        bool fine=do_survey&&AHC030_POSTERIOR_VALUE>0&&(group_count<=24 || (group_count<=70&&b.group[best]>=.24));
++        for(auto& q:pool) {
++            const auto sums=scorer.values(q);
++            scorer.coarse(q,sums);
++        }
++        if(Clock::now()>=stop){++st.fall;return false;}
++        sort(pool.begin(),pool.end(),[](const Probe&a,const Probe&b){return a.gain>b.gain;});
++        int k=0;
++        bool guess=false;
++        const bool can_guess=st.wrong<guard.guess_bound;
++        if(fine){
++            vector<double> local(scorer.groups);
++            for(auto [j,p]:scorer.small)local[scorer.compact[b.w[j].group]]+=p;
++            const double blind=guesses(local,18);
++            double risk=blind;
++            guess=can_guess; bool got=false;
++            int checked=0,digs=0;
++            for(int i=0;i<int(pool.size());++i){
++                const bool dig=pool[i].cs.size()==1;
++                if(dig)++digs;
++                else if(checked>=15)continue;
++                if(Clock::now()>=stop)break;
++                if(!dig)++checked;
++                pool[i].risk=scorer.fine(pool[i],scorer.values(pool[i]),18);
++                if(pool[i].risk+(dig?0.00001:.012)<risk||(!got&&!can_guess)){
++                    risk=pool[i].risk;k=i;guess=false;got=true;
++                }
++            }
++        }else if(can_guess&&b.group[best]>=(AHC030_POSTERIOR_VALUE==0?.65:.70))guess=true;
++        int guess_group=best, deck_dig=-1;
++        if constexpr(AHC030_NOISY_WEIGHTED>0){
++            if(fine && can_guess){
++                Deck deck(b,s);
++                if(deck.n){
++                    auto [risk,action]=deck.solve(deck.prior);
++                    if(action){
++                        guess=action<0;
++                        if(guess)guess_group=-action-1;
++                        else deck_dig=action-1;
++                        int tries=0;
++                        for(int j=0;j<int(pool.size())&&tries<14;++j)if(pool[j].cs.size()>1){
++                            ++tries;
++                            const double w=deck.after(b,pool[j],s.eps,stop);
++                            if(w+.009<risk){risk=w;k=j;guess=false;deck_dig=-1;}
++                        }
++                    }
++                }
++            }
++        }
++        if(deck_dig>=0){++st.dig;int u=s.dig(deck_dig);b.dig(deck_dig,u);continue;}
++        if(guess){
++            ++st.guess;
++            if(terminal::submit(s,b.masks[guess_group],w))return true;
++            ++st.wrong;b.wrong(guess_group);continue;
++        }
++        if(pool[k].cs.size()>1){
++            ++st.survey;
++            if(fine)++st.soft;
++            guard.spent+=pool[k].price;
++            ask_survey(s,b,pool[k],s.total);
++        }else{
++            ++st.dig;
++            int c=pool[k].cs[0];assert(s.observed[c]<0);
++            int h=s.dig(c);b.dig(c,h);
++        }
++    }
++    ++st.fall;return false;
++}
++} // namespace posterior30
++
++namespace terminal {
+ void improved(Solver& s,int mode,Clock::time_point stop){
+     Work stats;
+     for(int iter=0;iter<s.L;++iter){
+@@ -599,6 +1174,26 @@
+             if(!submit(s,hi==s.total?may:must,stats))throw logic_error("prior proof");
+             return;
+         }
++        if constexpr(AHC030_POSTERIOR){
++            const int cap=s.shapes.size()==2?max(140000,AHC030_WORLD_CAP):AHC030_WORLD_CAP;
++            auto p=posterior30::enumerate(s,cap,stop);
++            if constexpr(AHC030_WORLD_JOIN>0){
++                if(p.w.empty() && (AHC030_WORLD_JOIN!=2 || iter%2==0)){
++                    p=posterior30::enumerate_join(s,cap,stop,AHC030_WORLD_JOIN==2?15:8);
++                    if(!p.w.empty())++posterior30::st.join;
++                }
++            }
++            if(!p.w.empty()){
++                const bool done=posterior30::decide(s,p,stats,stop);
++                if(!done)backup(s,stats);
++#if AHC030_POSTERIOR_STATS
++                const auto z=posterior30::st;
++                cout<<"#POST "<<z.entry<<' '<<z.steps<<' '<<z.survey<<' '<<z.dig<<' '
++                    <<z.guess<<' '<<z.wrong<<' '<<z.fall<<' '<<z.soft<<' '<<z.join<<'\n';
++#endif
++                return;
++            }
++        }
+         ++stats.phases;
+         auto comps=separate(s);
+         auto prev=stats.eliminated;

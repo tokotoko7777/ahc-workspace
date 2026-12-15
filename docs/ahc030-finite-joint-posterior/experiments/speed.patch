@@ -1,0 +1,91 @@
+--- candidate.cpp
++++ speed.cpp
+@@ -6,6 +6,9 @@
+ #ifndef AHC030_NOISY_WEIGHTED
+ #define AHC030_NOISY_WEIGHTED 0
+ #endif
++#ifndef AHC030_SITE_CACHE
++#define AHC030_SITE_CACHE 0
++#endif
+ #ifndef AHC030_POSTERIOR
+ #define AHC030_POSTERIOR 1
+ #endif
+@@ -609,7 +612,7 @@
+ using terminal::Mask;
+ namespace posterior30 {
+ struct Hidden { World w; array<uint16_t,20> at{}; int group=-1;};
+-struct Study {int entry=0,survey=0,dig=0,guess=0,wrong=0,fall=0,soft=0,steps=0,join=0; double tail=0.;};
++struct Study {int entry=0,survey=0,dig=0,guess=0,wrong=0,fall=0,soft=0,steps=0,join=0; long long mask_ns=0,masks=0,checks=0; double tail=0.;};
+ Study st;
+ struct Belief {
+     vector<Hidden> w;
+@@ -816,19 +819,46 @@
+     int groups=0;
+     int total;
+     double eps;
+-    Scorer(const Belief& v,vector<Site> t,int tot,double e):b(v),small(std::move(t)),compact(b.group.size(),-1),total(tot),eps(e) {
++    Scorer(const Belief& v,vector<Site> t,int tot,double e,const Solver& s):b(v),small(std::move(t)),compact(b.group.size(),-1),total(tot),eps(e),solver(s) {
+         vector<int> used;
+         for(auto [i,p]:small)used.push_back(b.w[i].group);
+         sort(used.begin(),used.end());used.erase(unique(used.begin(),used.end()),used.end());
+         for(int i:used){compact[i]=groups++;relevant.push_back(i);}
+     }
++    const Solver& solver;
++    mutable array<array<uint16_t,Limit>,20> stamps{};
++    mutable array<array<uint16_t,Limit>,20> cache;
++    mutable uint16_t epoch=0;
+     vector<int> values(const Probe&q)const{
+         vector<int> v;v.reserve(small.size());
+-        for(auto [j,p]:small){
+-            int y=0;const auto& w=b.w[j].w.counts;
+-            for(int c:q.cs)y+=w[c];
+-            v.push_back(y);
++        auto t0=Clock::now();
++        if constexpr(AHC030_SITE_CACHE){
++            ++epoch;
++            assert(epoch);
++            const int m=solver.m;
++            for(auto [i,p]:small){
++                int sum=0;
++                for(int f=0;f<m;++f){
++                    int j=b.w[i].at[f];
++                    if(stamps[f][j]!=epoch){
++                        stamps[f][j]=epoch;
++                        int y=0;
++                        for(int c:solver.shapes[f].pos[j].cells)y+=q.mask[c];
++                        cache[f][j]=y;
++                    }
++                    sum+=cache[f][j];
++                }
++                v.push_back(sum);
++            }
++        }else{
++            for(auto [j,p]:small){
++                int y=0;const auto& w=b.w[j].w.counts;
++                for(int c:q.cs)y+=w[c];
++                v.push_back(y);
++            }
+         }
++        st.mask_ns+=chrono::duration_cast<chrono::nanoseconds>(Clock::now()-t0).count();
++        ++st.masks;st.checks+=v.size();
+         return v;
+     }
+     void coarse(Probe& q,const vector<int>& v)const{
+@@ -923,7 +953,7 @@
+ #if AHC030_POSTERIOR_STATS
+     auto z=st;
+     cout<<"#POST "<<z.entry<<' '<<z.steps<<' '<<z.survey<<' '<<z.dig<<' '
+-        <<z.guess<<' '<<z.wrong<<' '<<z.fall<<' '<<z.soft<<' '<<z.join<<'\n';
++        <<z.guess<<' '<<z.wrong<<' '<<z.fall<<' '<<z.soft<<' '<<z.join<<' '<<z.masks<<' '<<z.checks<<' '<<z.mask_ns<<'\n';
+ #endif
+ }
+ bool decide(Solver&s,Belief& b,terminal::Work&w,Clock::time_point stop){
+@@ -963,7 +993,7 @@
+             }
+         }
+         assert(!interesting.empty());
+-        Scorer scorer(b,subset,s.total,s.eps);
++        Scorer scorer(b,subset,s.total,s.eps,s);
+         vector<Probe> pool;
+         set<vector<int>> seen;
+         auto offer=[&](vector<int> cs){
