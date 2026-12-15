@@ -1,0 +1,277 @@
+--- incumbent.cpp
++++ refined.cpp
+@@ -158,6 +158,25 @@
+ #define AHC022_REBUILD_POLICY 2
+ #endif
+ static_assert(0<=AHC022_REBUILD_POLICY && AHC022_REBUILD_POLICY<=2);
++
++#ifndef AHC022_GLOBAL_POLICY
++#define AHC022_GLOBAL_POLICY 0
++#endif
++#ifndef AHC022_FIXED_QUERY_MULT
++#define AHC022_FIXED_QUERY_MULT 0
++#endif
++#ifndef AHC022_MAX_COMPONENT
++#define AHC022_MAX_COMPONENT 7
++#endif
++#ifndef AHC022_ARM_QUOTA
++#define AHC022_ARM_QUOTA 0
++#endif
++#ifndef AHC022_SHORT_WARM
++#define AHC022_SHORT_WARM 0
++#endif
++#ifndef AHC022_ARM
++#define AHC022_ARM 0
++#endif
+ namespace cycle_rebuild {
+ constexpr int MAXN=100;
+ using Line=array<double,MAXN>;
+@@ -227,6 +246,88 @@
+     return min(cap,reduced[i][j]+shortest[j][i]);
+   }
+ };
++
++// Exact posterior on the permutations of a single restricted component. Outside
++// assignments and weights below the numerical pruning cutoff are not modelled.
++struct Posterior {
++  static constexpr int K=AHC022_MAX_COMPONENT;
++  int k;
++  double z=0;
++  double marg[K][K]{};
++  double pairp[K][K][K][K]{};
++  int perm[K]{};
++  array<array<double,K>,K> c{};
++  int visited=0;
++  explicit Posterior(int m):k(m){}
++  void dfs(int row,int taken,double cost){
++    if(cost>36.0)return; // reduced costs are nonnegative
++    if(row==k){
++      double w=exp(-cost);z+=w;++visited;
++      for(int i=0;i<k;++i){
++        int a=perm[i];marg[i][a]+=w;
++        for(int j=0;j<k;++j)pairp[i][j][a][perm[j]]+=w;
++      }
++      return;
++    }
++    for(int j=0;j<k;++j)if(!(taken>>j&1)){
++      perm[row]=j;dfs(row+1,taken|(1<<j),cost+c[row][j]);
++    }
++  }
++  // Cov(bit, assignment indicator) over all exits and rows.
++  pair<double,double> stats(int row,int mask,bool self_only=false)const {
++    double p=0;
++    for(int u=0;u<k;++u)if(mask>>u&1)p+=marg[row][u];
++    if(p<=0||p>=z)return {0.,0.};
++    p/=z;
++    double impact=0;
++    for(int j=0;j<k;++j)if(!self_only||row==j)for(int a=0;a<k;++a){
++      double sum=0;
++      for(int u=0;u<k;++u)if(mask>>u&1)sum+=pairp[row][j][u][a];
++      const double cov=(sum-p*marg[j][a])/z;
++      impact+=cov*cov;
++    }
++    return {p,impact};
++  }
++};
++struct Sensor {
++  // Symmetric temperature levels around 500 permit p -> min(p,1-p).
++  static constexpr int NGRID=193;
++  array<double,NGRID> coeff{};
++  void build(int s,int delta){
++    array<double,1001> a,b;
++    for(int z=0;z<=1000;++z){
++      a[z]=exp(rounded_clipped_normal_logmass(z,500-delta,s,0,1000));
++      b[z]=exp(rounded_clipped_normal_logmass(z,500+delta,s,0,1000));
++    }
++    for(int t=0;t<NGRID;++t){
++      const double p=1/(1+exp(18.0-18.0*t/(NGRID-1)));
++      double e=0;
++      for(int z=0;z<=1000;++z){
++        const double sum=(1-p)*a[z]+p*b[z],diff=b[z]-a[z];
++        if(sum>1e-270)e+=(diff/sum)*diff;
++      }
++      coeff[t]=e;
++    }
++  }
++  double gain(double p,double sq)const{
++    if(p<=0||p>=1||sq<=0)return 0;
++    p=min(p,1-p);
++    double idx=clamp((log(p/(1-p))+18.0)*((NGRID-1)/18.0),0.0,double(NGRID-1));
++    int t=int(idx);
++    return sq*(coeff[t]+(t+1<NGRID?(idx-t)*(coeff[t+1]-coeff[t]):0.0));
++  }
++};
++struct Groups {
++  array<int,MAXN> par{};
++  array<vector<int>,MAXN> list;
++  int root(int x){while(x!=par[x])x=par[x]=par[par[x]];return x;}
++  void build(const Gap& g,int n,double t){
++    iota(par.begin(),par.end(),0);
++    for(int i=0;i<n;++i)for(int j=i+1;j<n;++j)
++      if(g.forcing(i,j,28)<t||g.forcing(j,i,28)<t){int a=root(i),b=root(j);if(a!=b)par[b]=a;}
++    for(int i=0;i<n;++i)list[root(i)].push_back(i);
++  }
++};
+ } // namespace cycle_rebuild
+ 
+ namespace {
+@@ -469,17 +570,23 @@
+ #if AHC022_REBUILD_POLICY != 0
+     // Only measurement changes. Both bounded arms use identical initialization,
+     // likelihood, row/offset selector and stopping threshold; one margin differs.
+-    const int rebuild_warm=min(d,s>220?9:5);
++    const int rebuild_warm=min(d,s>220?9:AHC022_SHORT_WARM?3:5);
+     constexpr double cap=28, risk_limit=0.00020346836901064417; // exp(-8.5)
+     for(int i=0;i<n;++i)for(int b=0;b<rebuild_warm;++b)
+       if(used<LIMIT && Clock::now()<deadline)sample(i,b);
+     int rounds=0, extra_local=0;
++    int components=0, enumerated=0, big_groups=0, independent_rows=0, exact_states=0;
++    int exact_count=0, fallback=0, old_calls=0, max_group=0;
++    const int query_cap=AHC022_FIXED_QUERY_MULT>0? min(LIMIT,AHC022_FIXED_QUERY_MULT*n):LIMIT;
+     cycle_rebuild::Gap gap;
+-    struct Choice {double risk; int row,bit;};
+-    while(used<LIMIT && Clock::now()<deadline){
++    cycle_rebuild::Sensor sensor;
++    if constexpr(AHC022_GLOBAL_POLICY>0)sensor.build(s,delta);
++    struct Choice {double risk, gain; int row,bit,group;};
++    while(used<query_cap && Clock::now()<deadline){
+       const auto m=cycle_rebuild::solve(cost);
+       if constexpr(AHC022_REBUILD_POLICY==2)gap.build(cost,m,cap);
+       array<Choice,cycle_rebuild::MAXN> choices;
++      array<double,cycle_rebuild::MAXN> risk_all{};
+       int count=0;
+       for(int i=0;i<n;++i){
+         const int a=m.exit[i];
+@@ -489,14 +596,12 @@
+           const double local=cost[i][m.exit[j]]-cost[i][a];
+           double value=local;
+           if constexpr(AHC022_REBUILD_POLICY==2)value=gap.forcing(i,j,cap);
+-          // Exclude irrelevant tails; the negative-side clip is a numerical
+-          // guard for the row-only ablation, not a calibrated probability.
+           weights[j]= i==j ? 1 : value<cap ? exp(-max(-50.0,value)) : 0;
+-          if(i!=j)
+-            local_risk+=local<cap?exp(-max(-50.0,local)):0;
++          if(i!=j)local_risk+=local<cap?exp(-max(-50.0,local)):0;
+           risk+=i==j?0:weights[j];
+         }
+-        if(risk<risk_limit){
++        risk_all[i]=risk;
++        if(risk<risk_limit && !AHC022_FIXED_QUERY_MULT){
+           extra_local+=local_risk>=risk_limit;
+           continue;
+         }
+@@ -504,31 +609,104 @@
+         int pick=-1;
+         double best_value=0;
+         for(int b=0;b<d;++b){
+-          // Sum each side separately: in the row ablation subtracting from
+-          // the dominant total can discard the much smaller side.
+           double side=0, other=0;
+           for(int j=0;j<n;++j)
+             if(((code[a]^code[m.exit[j]])>>b)&1)side+=weights[j];
+             else other+=weights[j];
+           const auto [y,x]=offsets[b];
+-          double gain=(side/norm)*(other/norm)/((10+abs(y)+abs(x))*(1+0.32*seen[i][b]));
++          const double price=10+abs(y)+abs(x);
++          const double p=side/norm;
++          double gain=(p)*(other/norm)/(price*(1+0.32*seen[i][b]));
++          if constexpr(AHC022_GLOBAL_POLICY>0) {
++            // Brier gain if a single row were distributed over the margin weights.
++            // Use the proper observation channel for large groups as a fallback.
++            double sq=p*p;
++            double mass_sq1=0,mass_sq0=0;
++            for(int j=0;j<n;++j)if(((code[a]^code[m.exit[j]])>>b)&1)
++              mass_sq1+=(weights[j]/norm)*(weights[j]/norm);
++            else mass_sq0+=(weights[j]/norm)*(weights[j]/norm);
++            sq=(1-p)*(1-p)*mass_sq1+sq*mass_sq0;
++            if constexpr(AHC022_ARM!=2)gain=sensor.gain(p,sq)/(price*(1+0.10*seen[i][b]));
++          }
+           if(gain>best_value)best_value=gain,pick=b;
+         }
+-        if(pick>=0)choices[count++]={risk,i,pick};
++        if(pick<0 && AHC022_FIXED_QUERY_MULT)pick=0;
++        if(pick>=0)choices[count++]={risk,best_value,i,pick,i};
+       }
+       if(!count)break;
++      array<int,cycle_rebuild::MAXN> quota; quota.fill(24);
++      if constexpr(AHC022_GLOBAL_POLICY>0){
++        cycle_rebuild::Groups groups;
++        groups.build(gap,n,15.0);
++        for(int i=0;i<count;++i)choices[i].group=groups.root(choices[i].row);
++        array<int,cycle_rebuild::MAXN> pos; pos.fill(-1);
++        for(int i=0;i<count;++i)pos[choices[i].row]=i;
++        for(int j=0;j<n;++j)if(!groups.list[j].empty()){
++          auto& v=groups.list[j];
++          int k=v.size(), active=0;
++          for(int i:v)active+=pos[i]>=0;
++          if(!active)continue;
++          ++components;max_group=max(max_group,k);
++          quota[j]=(k<=cycle_rebuild::Posterior::K? (AHC022_ARM_QUOTA==2?2:1): (AHC022_ARM_QUOTA==0?24:max(4,active/2)));
++          if(k==1){independent_rows+=active;continue;}
++          if(k>cycle_rebuild::Posterior::K){
++            ++big_groups;fallback+=active;continue;
++          }
++          if(Clock::now()+chrono::milliseconds(6)>=deadline)break;
++          ++enumerated;exact_count+=active;
++          cycle_rebuild::Posterior post(k);
++          for(int r=0;r<k;++r)for(int a=0;a<k;++a)post.c[r][a]=gap.reduced[v[r]][v[a]];
++          post.dfs(0,0,0.);
++          exact_states+=post.visited;
++          array<int,32> mask{};
++          for(int b=0;b<d;++b)for(int a=0;a<k;++a)
++            mask[b]|=((code[m.exit[v[a]]]>>b)&1)<<a;
++          for(int a=0;a<k;++a)if(pos[v[a]]>=0){
++            auto& choice=choices[pos[v[a]]];
++            double best=0;int bit=-1;
++            for(int b=0;b<d;++b)if(mask[b]&&mask[b]!=(1<<k)-1){
++              const auto [p,sq]=post.stats(a,mask[b],AHC022_ARM==1);
++              const auto [y,x]=offsets[b];
++              double gain=sensor.gain(p,sq)/(10+abs(y)+abs(x));
++              if(gain>best)best=gain,bit=b;
++            }
++            if(bit>=0)choice.bit=bit,choice.gain=best;
++          }
++        }
++      }
+       ++rounds;
+-      // One question per selected row before recomputing all matching margins.
+-      const int batch=min(24,count), before=used;
+-      partial_sort(choices.begin(),choices.begin()+batch,choices.begin()+count,
+-        [](const Choice& a,const Choice& b){
++      int batch=min(24,count), before=used;
++      if constexpr(AHC022_GLOBAL_POLICY>0){
++        sort(choices.begin(),choices.begin()+count,[](const Choice&a,const Choice&b){
++          if(a.gain!=b.gain)return a.gain>b.gain;
+           if(a.risk!=b.risk)return a.risk>b.risk;
+           return a.row<b.row;
+         });
+-      for(int k=0;k<batch && used<LIMIT && Clock::now()<deadline;++k)
+-        sample(choices[k].row,choices[k].bit);
++        array<int,cycle_rebuild::MAXN> use{};
++        for(int j=0,num=0;j<count&&num<batch&&used<query_cap&&Clock::now()<deadline;++j){
++          // At most one selected measurement per small component in a batch.
++          // One per very large component would be too limiting and invite timeouts.
++          int root=choices[j].group;
++          if(use[root]++>=(AHC022_ARM==3?24:quota[root]))continue;
++          sample(choices[j].row,choices[j].bit);++num;
++        }
++      }else{
++        partial_sort(choices.begin(),choices.begin()+batch,choices.begin()+count,
++          [](const Choice& a,const Choice& b){
++            if(a.risk!=b.risk)return a.risk>b.risk;
++            return a.row<b.row;
++          });
++        for(int k=0;k<batch&&used<query_cap&&Clock::now()<deadline;++k)
++          sample(choices[k].row,choices[k].bit);
++      }
++      old_calls+=used-before;
+       if(used==before)break;
+     }
++#ifdef AHC022_COMPONENT_TRACE
++    cout<<"# rounds "<<rounds<<" groups "<<components<<" exact "<<enumerated<<" big "<<big_groups
++        <<" singles "<<independent_rows<<" states "<<exact_states<<" exact_active "<<exact_count
++        <<" fallback_active "<<fallback<<" max_group "<<max_group<<" sampled "<<old_calls<<'\n';
++#endif
+ #ifdef AHC022_REBUILD_DIAGNOSTICS
+     cerr<<"REBUILD rounds "<<rounds<<" extra_local "<<extra_local
+         <<" budget "<<(used>=LIMIT?1:0)<<" deadline "<<(Clock::now()>=deadline?1:0)<<'\n';

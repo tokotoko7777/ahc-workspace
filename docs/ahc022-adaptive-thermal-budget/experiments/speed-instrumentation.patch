@@ -1,0 +1,28 @@
+--- scc.cpp
++++ speed.cpp
+@@ -656,7 +656,7 @@
+     }
+     for(int i=0;i<n;++i)for(int b:initialization)
+       if(used<LIMIT && Clock::now()<deadline)sample(i,b);
+-    int rounds=0, extra_local=0;
++    int rounds=0, extra_local=0; long long ns=0; int calls=0;
+     int components=0, enumerated=0, big_groups=0, independent_rows=0, exact_states=0;
+     int exact_count=0, fallback=0, old_calls=0, max_group=0;
+     const int query_cap=AHC022_FIXED_QUERY_MULT>0? min(LIMIT,AHC022_FIXED_QUERY_MULT*n):LIMIT;
+@@ -666,7 +666,7 @@
+     struct Choice {double risk, gain; int row,bit,group;};
+     while(used<query_cap && Clock::now()<deadline){
+       const auto m=cycle_rebuild::solve(cost);
+-      if constexpr(AHC022_REBUILD_POLICY==2)gap.build(cost,m,cap);
++      if constexpr(AHC022_REBUILD_POLICY==2){auto a=Clock::now();gap.build(cost,m,cap);ns+=chrono::duration_cast<chrono::nanoseconds>(Clock::now()-a).count();++calls;}
+       array<Choice,cycle_rebuild::MAXN> choices;
+       array<double,cycle_rebuild::MAXN> risk_all{};
+       int count=0;
+@@ -784,6 +784,7 @@
+       old_calls+=used-before;
+       if(used==before)break;
+     }
++    cout<<"# gap "<<calls<<' '<<ns<<'\n';
+ #ifdef AHC022_COMPONENT_TRACE
+     cout<<"# rounds "<<rounds<<" groups "<<components<<" exact "<<enumerated<<" big "<<big_groups
+         <<" singles "<<independent_rows<<" states "<<exact_states<<" exact_active "<<exact_count

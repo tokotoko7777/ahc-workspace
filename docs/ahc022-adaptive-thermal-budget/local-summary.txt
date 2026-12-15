@@ -1,0 +1,24 @@
+test-a 60 W/T/L [42, 18, 0]
+absolute 969738268 1024251721
+wrong 0 0
+placement 13974550630 5815629032
+measure_cost 80735400 146138700
+queries 68952 122438
+S>=100 median ratio 3.1740222711997834 seconds max 1.503101
+regression []
+test-b 30 W/T/L [21, 9, 0]
+absolute 494208979 513718861
+wrong 0 0
+placement 7412147418 2846422366
+measure_cost 39138000 73511000
+queries 33469 61590
+S>=100 median ratio 3.2165843363930935 seconds max 1.703395
+regression []
+stress 15 W/T/L [14, 0, 1]
+absolute 18163887 39456738
+wrong 0 2
+placement 3237341046 1793268514
+measure_cost 41961500 70670300
+queries 35141 58622
+S>=100 median ratio 2.03160393648194 seconds max 2.001169
+regression [('1254573160085695162', '900', '1407838', '977725')]
