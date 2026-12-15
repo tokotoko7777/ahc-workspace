@@ -1,0 +1,35 @@
+[fixed-dev-results] 10 cases, 40 official+independent outputs
+ fixed: score=238,973, warm_steps=270,000, extra_steps=0, peaks=60, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.6145224s, maxWall=0.6542850s
+ fixed_shortlist: score=238,973, warm_steps=270,000, extra_steps=0, peaks=60, extra_completed=0, shortlist=34, shortlist_new_incumbents=0, fixed_shortlist=34, medianWall=0.6791668s, maxWall=0.7304854s
+ saved: score=238,973, warm_steps=0, extra_steps=0, peaks=0, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.6366890s, maxWall=0.7075539s
+ starts: score=238,973, warm_steps=270,000, extra_steps=0, peaks=60, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.6522970s, maxWall=0.6885046s
+  fixed -> starts: 238,973 -> 238,973 (+0.000000%), 0W10T0L, median Δ=0, min/max Δ=+0/+0, worstRatio=+0.00000% (seed 9418953313154391069)
+  fixed -> fixed_shortlist: 238,973 -> 238,973 (+0.000000%), 0W10T0L, median Δ=0, min/max Δ=+0/+0, worstRatio=+0.00000% (seed 9418953313154391069)
+[time-dev-results] 10 cases, 30 official+independent outputs
+ control: score=253,952, warm_steps=270,000, extra_steps=650,460, peaks=199, extra_completed=139, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=1.6760427s, maxWall=1.6854447s
+ fast_fixed: score=238,973, warm_steps=270,000, extra_steps=0, peaks=60, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.5213929s, maxWall=0.5616376s
+ shortlist: score=252,411, warm_steps=270,000, extra_steps=641,312, peaks=196, extra_completed=136, shortlist=125, shortlist_new_incumbents=0, fixed_shortlist=34, medianWall=1.6746066s, maxWall=1.7041393s
+  fast_fixed -> control: 238,973 -> 253,952 (+6.268072%), 6W4T0L, median Δ=1751.5, min/max Δ=+0/+3600, worstRatio=+0.00000% (seed 9418953313154391069)
+  control -> shortlist: 253,952 -> 252,411 (-0.606808%), 0W9T1L, median Δ=0, min/max Δ=-1541/+0, worstRatio=-8.71409% (seed 6048764270030851415)
+[hold-results] 24 cases, 120 official+independent outputs
+ control: score=756,056, warm_steps=648,000, extra_steps=1,571,152, peaks=482, extra_completed=340, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=1.6729250s, maxWall=1.6775740s
+ fast_fixed: score=654,871, warm_steps=648,000, extra_steps=0, peaks=144, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.4986255s, maxWall=0.5542274s
+ scalar_control: score=739,336, warm_steps=648,000, extra_steps=1,191,488, peaks=395, extra_completed=256, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=1.6702880s, maxWall=1.6779594s
+ shortlist: score=756,057, warm_steps=648,000, extra_steps=1,537,288, peaks=474, extra_completed=330, shortlist=275, shortlist_new_incumbents=0, fixed_shortlist=90, medianWall=1.6709764s, maxWall=1.6758627s
+ starts: score=654,872, warm_steps=648,000, extra_steps=0, peaks=144, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.6316106s, maxWall=0.7338690s
+  fast_fixed -> starts: 654,871 -> 654,872 (+0.000153%), 1W23T0L, median Δ=0, min/max Δ=+0/+1, worstRatio=+0.00000% (seed 12594092426278332712)
+  fast_fixed -> control: 654,871 -> 756,056 (+15.451135%), 17W7T0L, median Δ=3347, min/max Δ=+0/+13694, worstRatio=+0.00000% (seed 3492725463158292397)
+  scalar_control -> control: 739,336 -> 756,056 (+2.261489%), 10W14T0L, median Δ=0, min/max Δ=+0/+3738, worstRatio=+0.00000% (seed 15512122278999092461)
+  control -> shortlist: 756,056 -> 756,057 (+0.000132%), 1W22T1L, median Δ=0, min/max Δ=-74/+75, worstRatio=-0.25404% (seed 8071903560770537544)
+[bare-results] 12 cases, 48 official+independent outputs
+ control: score=379,130, warm_steps=0, extra_steps=0, peaks=0, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=1.6546229s, maxWall=1.6599097s
+ saved: score=352,902, warm_steps=0, extra_steps=0, peaks=0, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=0.6297479s, maxWall=0.7115815s
+ scalar_control: score=368,341, warm_steps=0, extra_steps=0, peaks=0, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=1.6541469s, maxWall=1.6575174s
+ shortlist: score=379,130, warm_steps=0, extra_steps=0, peaks=0, extra_completed=0, shortlist=0, shortlist_new_incumbents=0, fixed_shortlist=0, medianWall=1.6548445s, maxWall=1.6621967s
+  scalar_control -> control: 368,341 -> 379,130 (+2.929079%), 4W8T0L, median Δ=0, min/max Δ=+0/+3755, worstRatio=+0.00000% (seed 8832679953336662007)
+  saved -> control: 352,902 -> 379,130 (+7.432092%), 8W4T0L, median Δ=1917.5, min/max Δ=+0/+6242, worstRatio=+0.00000% (seed 4478721929798831097)
+  saved -> shortlist: 352,902 -> 379,130 (+7.432092%), 8W4T0L, median Δ=1917.5, min/max Δ=+0/+6242, worstRatio=+0.00000% (seed 4478721929798831097)
+  control -> shortlist: 379,130 -> 379,130 (+0.000000%), 0W12T0L, median Δ=0, min/max Δ=+0/+0, worstRatio=+0.00000% (seed 5549560395071152819)
+All verified outputs=238, maxWall=1.7041393s
+[fixed-dev-pool] 70 fixed models, 840 starts, raw gain>1e-10: 53, rounded gains 0, max delta 0.0166058607647, max independent error 1.06076186057e-07, start-0 reaches all states 69, strongly connected 69, multiple closed classes 0
+[hold-pool] 168 fixed models, 2016 starts, raw gain>1e-10: 121, rounded gains 1, max delta 0.0545271817791, max independent error 1.83317752089e-07, start-0 reaches all states 167, strongly connected 167, multiple closed classes 0

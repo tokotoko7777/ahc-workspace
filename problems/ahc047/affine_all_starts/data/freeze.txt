@@ -1,0 +1,11 @@
+Frozen primary for shortlist after dev, before generating heldout: same six frozen peaks and continuation RNG sequence. Time cap 1650ms; affine start-0 exact scorer in both primary arms. Candidate preserves only diverse later snapshots as defined; no starting-state relabel.
+Gate: shortlist at least +0.50% rounded score on 24 untouched, more wins than losses, no case >5% lower, legal and under 2 s. Secondary comparisons separate fixed all-start choices and original scorer under the same total budget.
+Dev replay: fixed 238973, equal time control 253952, shortlist 252411 (no intermediate improved historical best; losing case had fewer completed proposals).
+dd05c21b65f5c71e34fb2c1c81bd9bf27d4023bf76d201a28f35c66316408cc7  src/study.cpp
+c884a3ed002cb352c2effa291f1bf67e0f6ceed3957cec77f212734fc462ebb4  src/incumbent.cpp
+b0f512700a379d5b942423b257bd26a58aa2d126e3b50649b58765d2a871b527  src/all_start_affine.hpp
+fa2717d836f65291d1ae116db99ee94b9c15aeaadcbcf63000b433fe3df6d027  src/frozen_fixed_study.cpp
+6963ea4eed6225a3a7a07433fb71bd69fe4e866d65920f012ea72b838dcabdf2  publication/benchmark.py
+0b30b4be0c8f1b4e55ea87a9f2daf5109d12431d611c58001db465fb68af4639  publication/dev-seeds.txt
+4479b6317258755278cf49a18763e3ba97b397d858778d42b5db708e8c2791fb  publication/holdout-seeds.txt
+433e3830cfd42713df37f1cae19f209ec3fb3441c316817e630975ab2aaf62e3  publication/bare-seeds.txt
