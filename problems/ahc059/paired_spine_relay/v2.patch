@@ -1,0 +1,82 @@
+--- solver.cpp
++++ v2.cpp
+@@ -167,2 +166,0 @@
+-    Path snapshot[64];
+-    int nshots=0;
+@@ -333,3 +330,0 @@
+-            if(stage>=10&&nshots<64&&r>=.46+.54*nshots/64.){
+-                snapshot[nshots++]=cur;
+-            }
+@@ -353 +348 @@
+-// A station may be an original cell vacated before h; reserve it permanently in the conservative mode; reuse only after the last visit otherwise.
++// A station may be an original cell vacated before h; reserve it permanently.
+@@ -357,3 +352,2 @@
+-    Event a[CAP]{};
+-    int n=C,sp[CAP]{},cls[CAP]{},at[C]{},station[C]{},used[C]{},split[C/2]{},last[C]{};
+-    int reuses=0,neutral=0;
++    Event a[CAP];
++    int n=C,sp[CAP],cls[CAP],at[C],station[C],used[C]{},split[C/2]{};
+@@ -369 +362,0 @@
+-            last[a[i].x]=i;
+@@ -382,2 +375,2 @@
+-    Choice choose(int p,int mode,bool free_slide=false){
+-        Choice best;if(free_slide)best.saving=-1;
++    Choice choose(int p,int mode){
++        Choice best;
+@@ -390 +383 @@
+-            if(h&&(mode>=11?last[a[h].x]==h:!used[a[h].x]))station[z++]=a[h].x;
++            if(h&&!used[a[h].x])station[z++]=a[h].x;
+@@ -415,3 +408 @@
+-        assert(t.saving>=0&&g<=h&&h<k-1&&cls[h]!=tag[p]+1&&last[x]<=h&&cls[h]==cls[g]);
+-        if(used[x]||used[p])++reuses;
+-        if(!t.saving)++neutral;
++        assert(t.saving>0&&g<=h&&h<k-1&&cls[h]!=tag[p]+1&&at[x]<=h&&cls[h]==cls[g]);
+@@ -427,4 +418 @@
+-    void polish(int mode,int deadline,uint32_t trial=0){
+-        Rng rng{trial};int order[C];
+-        for(int j=0;j<C;++j)order[j]=j;
+-        if(trial)for(int j=C;j>=2;--j)swap2(order[j-1],order[rng.draw(j)]);
++    void polish(int mode,int deadline){
+@@ -433,7 +421,4 @@
+-            for(int i=0;i<C;++i){
+-                int p=order[i];
+-                if((i&15)==0&&micros()>=deadline)return;
+-                if((mode<11&&used[p])||split[tag[p]])continue;
+-                bool slide=trial&&pass==0&&(rng.get()&1);
+-                auto t=choose(p,mode,slide);
+-                if(t.saving>0||(slide&&t.e>=0))add(p,t);
++            for(int p=0;p<C;++p){
++                if((p&15)==0&&micros()>=deadline)return;
++                if(used[p]||split[tag[p]])continue;
++                auto t=choose(p,mode);if(t.saving)add(p,t);
+@@ -460 +445 @@
+-    int stage=11,deadline=1550000,fixed=0;
++    int stage=7,deadline=1550000,fixed=0;
+@@ -477 +462 @@
+-        walk.search(stage,deadline-(stage>=10?65000:12000),fixed);p=walk.best;
++        walk.search(stage,deadline-12000,fixed);p=walk.best;
+@@ -481,20 +465,0 @@
+-    int base_path=path,base_cost=relay.cost(),samples=0;
+-    if(stage>=10){
+-        // Rerank several distinct near-best words by actual movement after X.
+-        auto try_word=[&](const Path& candidate,int mode,uint32_t random_order){
+-            Relay t;t.reset(candidate);
+-            int old=t.cost();
+-            t.polish(mode,deadline,random_order);
+-            ++samples;
+-            if(t.cost()<relay.cost()){p=candidate;path=old;relay=t;}
+-        };
+-        for(int j=walk.nshots-1;j>=0&&micros()<deadline;--j){
+-            if(objective(walk.snapshot[j].a)>base_path+26)continue;
+-            try_word(walk.snapshot[j],7,0);
+-        }
+-        if(stage>=11){
+-            Rng order{seed};
+-            for(int k=0;k<24&&micros()<deadline;++k)
+-                try_word(p,11,k==0?0:order.get());
+-        }
+-    }
+@@ -510,2 +475 @@
+-      <<" samples="<<samples<<" base_path="<<base_path<<" base_cost="<<base_cost
+-      <<" reused="<<relay.reuses<<" neutral="<<relay.neutral<<" relay_us="<<stop-t0<<" eval="<<relay.examined<<'\n';
++      <<" relay_us="<<stop-t0<<" eval="<<relay.examined<<'\n';

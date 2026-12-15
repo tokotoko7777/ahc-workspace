@@ -1,0 +1,83 @@
+bare
+ old-plain: n=8 K=9846 points=121354 mean_us=1554090.2 max_us=1554934 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ plain: n=8 K=7991 points=123209 mean_us=1519126.2 max_us=1523342 puts=187 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ old-plain -> plain: score_delta=+1855, K_saved=+18.840% 8W/0T/0L median=+229.5 worst=+197@59122107 best=+268@59122102
+dev
+ chain_3: n=8 K=8308 points=122892 mean_us=1543823.4 max_us=1549948 puts=0 steps=149766144 nested=0 nested_saved=0 reused=0 neutral=0
+ local_2: n=8 K=8391 points=122809 mean_us=1541850.1 max_us=1547654 puts=0 steps=137310208 nested=0 nested_saved=0 reused=0 neutral=0
+ old: n=8 K=9758 points=121442 mean_us=169253.6 max_us=191466 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ old-plain: n=8 K=9804 points=121396 mean_us=1555622.2 max_us=1560197 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ relay_4: n=8 K=8114 points=123086 mean_us=5103.6 max_us=5941 puts=91 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ relay_5: n=8 K=8104 points=123096 mean_us=4689.2 max_us=5542 puts=95 steps=0 nested=5 nested_saved=12 reused=0 neutral=0
+ relay_6: n=8 K=8073 points=123127 mean_us=4587.5 max_us=5737 puts=112 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ relay_7: n=8 K=8061 points=123139 mean_us=4266.9 max_us=4572 puts=116 steps=0 nested=7 nested_saved=18 reused=0 neutral=0
+ repeat_1: n=8 K=9730 points=121470 mean_us=1553497.2 max_us=1558677 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ warm_0: n=8 K=9758 points=121442 mean_us=302381.5 max_us=321003 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ old -> repeat_1: score_delta=+28, K_saved=+0.287% 3W/5T/0L median=+0 worst=+0@59121500 best=+14@59121503
+ repeat_1 -> local_2: score_delta=+1339, K_saved=+13.762% 8W/0T/0L median=+167.5 worst=+121@59121501 best=+209@59121502
+ local_2 -> chain_3: score_delta=+83, K_saved=+0.989% 8W/0T/0L median=+10 worst=+4@59121505 best=+22@59121503
+ chain_3 -> relay_4: score_delta=+194, K_saved=+2.335% 8W/0T/0L median=+24 worst=+10@59121507 best=+32@59121502
+ relay_4 -> relay_5: score_delta=+10, K_saved=+0.123% 4W/4T/0L median=+1 worst=+0@59121500 best=+4@59121501
+ relay_4 -> relay_6: score_delta=+41, K_saved=+0.505% 8W/0T/0L median=+4 worst=+4@59121500 best=+10@59121502
+ relay_6 -> relay_7: score_delta=+12, K_saved=+0.149% 4W/4T/0L median=+1 worst=+0@59121500 best=+4@59121501
+ chain_3 -> relay_7: score_delta=+247, K_saved=+2.973% 8W/0T/0L median=+29 worst=+17@59121507 best=+42@59121502
+dev2
+ fast_7: n=8 K=8093 points=123107 mean_us=1542962.2 max_us=1545708 puts=113 steps=251506688 nested=6 nested_saved=18 reused=0 neutral=0
+ restart_9: n=8 K=8006 points=123194 mean_us=1541941.4 max_us=1543719 puts=130 steps=238893056 nested=6 nested_saved=16 reused=0 neutral=0
+ trade_8: n=8 K=8012 points=123188 mean_us=1542691.6 max_us=1544294 puts=141 steps=237596672 nested=8 nested_saved=16 reused=0 neutral=0
+ fast_7 -> trade_8: score_delta=+81, K_saved=+1.001% 7W/0T/1L median=+6 worst=-7@59121507 best=+39@59121504
+ trade_8 -> restart_9: score_delta=+6, K_saved=+0.075% 4W/0T/4L median=+0.5 worst=-18@59121504 best=+19@59121502
+dev3
+ rerank_10: n=8 K=7999 points=123201 mean_us=1507958.1 max_us=1519773 puts=154 steps=228079616 nested=10 nested_saved=25 reused=0 neutral=0
+ restart_9: n=8 K=8020 points=123180 mean_us=1542817.4 max_us=1548188 puts=135 steps=236058624 nested=10 nested_saved=20 reused=0 neutral=0
+ reuse_11: n=8 K=7968 points=123232 mean_us=1521815.9 max_us=1529233 puts=218 steps=226576384 nested=12 nested_saved=30 reused=11 neutral=52
+  proxy_path=8291 naive_X=8030 chosen_path=8345 proxy_loss=7 savings_after_rerank=62 strict_rerank=8 samples=477 min_steps=25247744 max_steps=30205952
+ trade_8: n=8 K=8063 points=123137 mean_us=1542866.1 max_us=1553658 puts=126 steps=232310784 nested=4 nested_saved=11 reused=0 neutral=0
+ restart_9 -> rerank_10: score_delta=+21, K_saved=+0.262% 4W/1T/3L median=+1 worst=-13@59121503 best=+20@59121501
+ rerank_10 -> reuse_11: score_delta=+31, K_saved=+0.388% 6W/0T/2L median=+3.5 worst=-4@59121501 best=+17@59121502
+ restart_9 -> reuse_11: score_delta=+52, K_saved=+0.648% 5W/0T/3L median=+9.5 worst=-7@59121503 best=+18@59121506
+fixed-work
+ fast_3_1550_4800000: n=8 K=8433 points=122767 mean_us=348691.8 max_us=368172 puts=0 steps=38400000 nested=0 nested_saved=0 reused=0 neutral=0
+ old: n=8 K=9758 points=121442 mean_us=172731.5 max_us=196910 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ slow_3_1550_4800000: n=8 K=8433 points=122767 mean_us=678007.2 max_us=693683 puts=0 steps=38400000 nested=0 nested_saved=0 reused=0 neutral=0
+ warm_0: n=8 K=9758 points=121442 mean_us=125096.4 max_us=158677 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+  identical old -> warm_0 speed=1.3808x
+ old -> warm_0: score_delta=+0, K_saved=+0.000% 0W/8T/0L median=+0 worst=+0@59121500 best=+0@59121500
+  identical slow_3_1550_4800000 -> fast_3_1550_4800000 speed=1.9444x
+ slow_3_1550_4800000 -> fast_3_1550_4800000: score_delta=+0, K_saved=+0.000% 0W/8T/0L median=+0 worst=+0@59121500 best=+0@59121500
+holdout
+ chain_3: n=20 K=20852 points=307148 mean_us=1541322.0 max_us=1554782 puts=0 steps=636887040 nested=0 nested_saved=0 reused=0 neutral=0
+ local_2: n=20 K=21002 points=306998 mean_us=1540667.3 max_us=1543470 puts=0 steps=577413120 nested=0 nested_saved=0 reused=0 neutral=0
+ old: n=20 K=24559 points=303441 mean_us=189742.2 max_us=541770 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ relay_4: n=20 K=20374 points=307626 mean_us=3315.4 max_us=4720 puts=223 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ relay_5: n=20 K=20356 points=307644 mean_us=2972.8 max_us=3843 puts=232 steps=0 nested=11 nested_saved=22 reused=0 neutral=0
+ relay_6: n=20 K=20239 points=307761 mean_us=3080.8 max_us=4091 puts=290 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ relay_7: n=20 K=20226 points=307774 mean_us=3584.3 max_us=14150 puts=297 steps=0 nested=15 nested_saved=32 reused=0 neutral=0
+ repeat_1: n=20 K=24513 points=303487 mean_us=1552692.6 max_us=1555539 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ restart_9: n=20 K=20169 points=307831 mean_us=1541444.8 max_us=1547386 puts=305 steps=605468672 nested=8 nested_saved=15 reused=0 neutral=0
+ reuse_11: n=20 K=20043 points=307957 mean_us=1520151.3 max_us=1531795 puts=569 steps=582262784 nested=24 nested_saved=50 reused=19 neutral=167
+  proxy_path=20832 naive_X=20175 chosen_path=20911 proxy_loss=12 savings_after_rerank=132 strict_rerank=18 samples=1212 min_steps=27375616 max_steps=30126080
+ old -> repeat_1: score_delta=+46, K_saved=+0.187% 5W/15T/0L median=+0 worst=+0@59121800 best=+18@59121807
+ repeat_1 -> local_2: score_delta=+3511, K_saved=+14.323% 20W/0T/0L median=+169 worst=+138@59121818 best=+219@59121810
+ local_2 -> chain_3: score_delta=+150, K_saved=+0.714% 17W/1T/2L median=+7 worst=-6@59121812 best=+20@59121814
+ chain_3 -> relay_4: score_delta=+478, K_saved=+2.292% 20W/0T/0L median=+24 worst=+14@59121814 best=+36@59121808
+ relay_4 -> relay_5: score_delta=+18, K_saved=+0.088% 8W/12T/0L median=+0 worst=+0@59121801 best=+4@59121806
+ relay_4 -> relay_6: score_delta=+135, K_saved=+0.663% 19W/1T/0L median=+6.5 worst=+0@59121815 best=+18@59121818
+ relay_6 -> relay_7: score_delta=+13, K_saved=+0.064% 5W/14T/1L median=+0 worst=-3@59121801 best=+6@59121806
+ chain_3 -> relay_7: score_delta=+626, K_saved=+3.002% 20W/0T/0L median=+31 worst=+18@59121814 best=+41@59121819
+ chain_3 -> restart_9: score_delta=+683, K_saved=+3.275% 20W/0T/0L median=+34 worst=+12@59121801 best=+50@59121808
+ relay_7 -> restart_9: score_delta=+57, K_saved=+0.282% 12W/0T/8L median=+3.5 worst=-18@59121810 best=+17@59121812
+ restart_9 -> reuse_11: score_delta=+126, K_saved=+0.625% 14W/2T/4L median=+7.5 worst=-8@59121807 best=+18@59121801
+ old -> reuse_11: score_delta=+4516, K_saved=+18.388% 20W/0T/0L median=+224.5 worst=+192@59121818 best=+259@59121819
+ repeat_1 -> reuse_11: score_delta=+4470, K_saved=+18.235% 20W/0T/0L median=+222.5 worst=+181@59121811 best=+259@59121819
+released
+ old: n=50 K=61321 points=758679 mean_us=173137.0 max_us=218045 puts=0 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ plain: n=50 K=50071 points=769929 mean_us=1518844.3 max_us=1537569 puts=1254 steps=0 nested=0 nested_saved=0 reused=0 neutral=0
+ old -> plain: score_delta=+11250, K_saved=+18.346% 50W/0T/0L median=+223 worst=+180@2 best=+286@33
+repeat
+ restart_9_1550_0_809731: n=8 K=8044 points=123156 mean_us=1541267.1 max_us=1542867 puts=124 steps=240181248 nested=4 nested_saved=8 reused=0 neutral=0
+ reuse_11_1550_0_809731: n=8 K=7992 points=123208 mean_us=1520491.9 max_us=1543013 puts=219 steps=230410240 nested=12 nested_saved=24 reused=12 neutral=49
+  proxy_path=8325 naive_X=8095 chosen_path=8349 proxy_loss=6 savings_after_rerank=103 strict_rerank=8 samples=468 min_steps=27885568 max_steps=29499392
+ restart_9_1550_0_809731 -> reuse_11_1550_0_809731: score_delta=+52, K_saved=+0.646% 7W/0T/1L median=+10 worst=-14@59121802 best=+16@59121800
+rows=500 distinct_input_hashes=86 max_us=1560197
+repeat old_K=9794 alternate_K=7992 wins=8
