@@ -1,0 +1,172 @@
+namespace station {
+struct Item{int val=INF,cell=-1;};
+struct Top {
+    Item one,two;
+    SMALL static bool lower(Item p,Item q){return p.val<q.val||(p.val==q.val&&p.cell<q.cell);}
+    SMALL void add(Item p){
+        if(p.cell<0)return;
+        if(p.cell==one.cell){if(lower(p,one))one=p;return;}
+        if(p.cell==two.cell){if(lower(p,two))two=p; if(lower(two,one))swap(two,one);return;}
+        if(lower(p,one))two=one,one=p;
+        else if(lower(p,two))two=p;
+    }
+    SMALL void take(const Top& q,int w){
+        add({q.one.val+w,q.one.cell});add({q.two.val+w,q.two.cell});
+    }
+    SMALL static void swap(Item& a,Item& b){auto c=a;a=b;b=c;}
+};
+struct Hit{int value=INF,x=-1,y=-1;};
+Hit select(const int* A,const int* B,int k,bool neq,bool brute=false){
+    Hit best;
+    auto offer=[&](int cost,int x,int y){
+        if(cost<best.value||(cost==best.value&&(x<best.x||(x==best.x&&y<best.y))))
+            best={cost,x,y};
+    };
+    if(brute){
+        for(int x=0;x<C;++x)if(A[x]<INF)
+            for(int y=0;y<C;++y)if(B[y]<INF&&(!neq||x!=y))
+                offer(A[x]+B[y]+k*d(x,y),x,y);
+        return best;
+    }
+    if(!k){
+        Top t;
+        for(int y=0;y<C;++y)if(B[y]<INF)t.add({B[y],y});
+        for(int x=0;x<C;++x)if(A[x]<INF){
+            Item q=neq&&t.one.cell==x?t.two:t.one;
+            if(q.cell>=0)offer(A[x]+q.val,x,q.cell);
+        }
+        return best;
+    }
+    Top f[C];
+    for(int x=0;x<C;++x)if(B[x]<INF)f[x].one={B[x],x};
+    // Separable L1 distance transform, retaining the two distinct origins.
+    for(int i=0;i<N;i++){
+        const int r=i*N;
+        for(int j=1;j<N;++j)f[r+j].take(f[r+j-1],k);
+        for(int j=N-2;j>=0;--j)f[r+j].take(f[r+j+1],k);
+    }
+    for(int i=1;i<N;i++)for(int j=0;j<N;++j)f[i*N+j].take(f[(i-1)*N+j],k);
+    for(int i=N-2;i>=0;--i)for(int j=0;j<N;++j)f[i*N+j].take(f[(i+1)*N+j],k);
+    for(int x=0;x<C;++x)if(A[x]<INF){
+        Item q=neq&&f[x].one.cell==x?f[x].two:f[x].one;
+        if(q.cell>=0)offer(A[x]+q.val,x,q.cell);
+    }
+    return best;
+}
+struct Measure{
+    int spent=0,gain=0,single=0,pair=0,test=0;
+    int opt=0,repair_test=0,repair_legal=0,repair_gain=0,repair_accept=0,repair_two=0;
+    long long fast_us=0,slow_us=0;
+};
+struct Stations {
+    Relay& r;
+    int release[C]{},down[C]{},up[C]{},who[CAP]{},es[C]{},m=0;
+    explicit Stations(Relay& s):r(s){
+        for(int i=1;i<=r.n;++i){
+            const auto& e=r.a[i];
+            if(e.card<0)continue;
+            if(!release[e.card]&&!e.put)release[e.card]=i;
+            if(e.put)down[e.card]=i,who[i]=e.card+1,es[m++]=e.card;
+        }
+        for(int i=1;i<=r.n;++i){
+            const auto& e=r.a[i];
+            if(e.card>=0&&!e.put&&down[e.card]&&e.id<C/2)up[e.card]=i,who[i]=e.card+1;
+        }
+        for(int i=0;i<m;++i)assert(down[es[i]]<up[es[i]]&&release[es[i]]<down[es[i]]);
+    }
+    bool overlaps(int p,int q)const{return down[p]<up[q]&&down[q]<up[p];}
+    SMALL int cell(int p)const{return r.a[down[p]].x;}
+    void assign(int p,int x){r.a[down[p]].x=r.a[up[p]].x=x;}
+    int unaries(int p,int q,int* h){
+        int x=down[p],y=up[p],edges[4]={x-1,x,y-1,y},nbr[4],cnt=0,k=0;
+        bool unavailable[C]{};
+        for(int i=0;i<m;++i){
+            int z=es[i];
+            if(z!=p&&z!=q&&overlaps(z,p))unavailable[cell(z)]=true;
+        }
+        for(int i=0;i<4;++i){
+            int edge=edges[i];
+            if(i&&edges[i-1]==edge)continue;
+            int other=(who[edge]==p+1)?edge+1:edge;
+            if(who[other]==p+1)continue;
+            if(q>=0&&who[other]==q+1)++k;
+            else nbr[cnt++]=r.a[other].x;
+        }
+        for(int i=0;i<C;++i){
+            int u=INF;
+            if(!unavailable[i]&&release[i]<x){
+                u=0;for(int j=0;j<cnt;++j)u+=d(nbr[j],i);
+            }
+            h[i]=u;
+        }
+        return k;
+    }
+    int solo(int p){
+        int h[C];unaries(p,-1,h);
+        int x=cell(p),cur=x;
+        for(int z=0;z<C;++z)if(h[z]<h[x])x=z;
+        assign(p,x);return h[cur]-h[x];
+    }
+    int coupling(int p,int q)const{
+        int cnt=0,x=down[p],y=up[p];
+        int e[4]={x-1,x,y-1,y};
+        for(int i=0;i<4;++i)if(!i||e[i]!=e[i-1]){
+            int z=who[e[i]]!=p+1?e[i]:e[i]+1;
+            if(who[z]==q+1)++cnt;
+        }
+        return cnt;
+    }
+    int duo(int p,int q,Measure& o,bool slow=false){
+        int A[C],B[C],k=unaries(p,q,A);
+        assert(k==coupling(p,q));
+        unaries(q,p,B);
+        const int x=cell(p),y=cell(q),before=A[x]+B[y]+k*d(x,y);
+        const bool neq=overlaps(p,q);
+        ++o.test;
+        const auto h=select(A,B,k,neq,slow);
+#ifdef REPAIR_ORACLE
+        auto t=Clock::now();
+        auto ref=select(A,B,k,neq,!slow);
+        o.slow_us+=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-t).count();
+        assert(h.x==ref.x&&h.y==ref.y&&h.value==ref.value);
+#endif
+        assert(h.value<=before);
+        if(h.value==before)return 0;
+        assign(p,h.x);assign(q,h.y);return before-h.value;
+    }
+    int optimize(int until,Rng& rng,Measure& o,bool both,int fixed=0,bool slow=false){
+        int before=r.cost(),gain=0;
+        for(int t=0;t<3;++t){
+            int n=0;
+            for(int i=0;i<m;++i){
+                int y=solo(es[(i+t)%m]);
+                gain+=y;n+=y>0;o.single+=y>0;
+            }
+            if(!n)break;
+        }
+        if(both){
+            int eval=0;
+            for(int t=0;t<3;++t){
+                int adjust=0;
+                for(int i=0;i<m;++i){
+                    int p=es[(i+t)%m];
+                    for(int j=i+1;j<m;++j){
+                        if(fixed&&eval>=fixed)goto done;
+                        if(!fixed&&(eval&7)==0&&micros()>=until)goto done;
+                        int q=es[(j+t)%m],k=coupling(p,q);
+                        if(!k&&(!overlaps(p,q)||(rng.get()&3)))continue;
+                        int a=duo(p,q,o,slow);
+                        ++eval;
+                        gain+=a;adjust+=a>0;o.pair+=a>0;
+                    }
+                }
+                if(!adjust)break;
+            }
+        }
+        done:
+        assert(before-r.cost()==gain);
+        o.gain+=gain;
+        return gain;
+    }
+};
+}

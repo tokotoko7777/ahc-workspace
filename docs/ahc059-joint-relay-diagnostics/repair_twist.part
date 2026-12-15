@@ -1,0 +1,123 @@
+namespace repair_twist {
+struct Metrics {int tested=0,repeated=0,shape=0,slot=0,stack=0,other=0,repairs=0,accepted=0,gain=0;};
+int collision(const Relay& s,const bool* can,Metrics& stat){
+    int board[C],deck[C],n=0,live=C;
+    for(int i=0;i<C;++i)board[i]=i;
+    auto tag_relay=[&](int card){return can[card]?card:(can[mate[card]]?mate[card]:-2);};
+    for(int i=1;i<=s.n;++i){
+        auto a=s.a[i];
+        int x=a.x,p=a.card;
+        if(a.put){
+            if(board[x]>=0){++stat.slot;return can[board[x]]?board[x]:tag_relay(p);}
+            if(!n||deck[n-1]!=p){++stat.stack;return tag_relay(p);}
+            board[x]=deck[--n];
+        }else{
+            if(board[x]!=p){
+                ++stat.slot;
+                if(board[x]>=0&&can[board[x]])return board[x];
+                return tag_relay(p);
+            }
+            board[x]=-1;
+            if(n&&tag[deck[n-1]]==tag[p])--n,live-=2;
+            else deck[n++]=p;
+        }
+    }
+    if(!n&&!live)return -1;
+    ++stat.other;
+    return n?tag_relay(deck[n-1]):-2;
+}
+bool stabilize(const Relay& damaged,Relay& result,int norm,Metrics& meter,int* removed,int& n){
+    int early[C]{},drop[C]{},ended[C]{};
+    bool can[C]{},bad[C]{};
+    for(int i=1;i<=damaged.n;++i){
+        auto a=damaged.a[i];
+        if(a.put)drop[a.card]=i,can[a.card]=true;
+        else if(a.id>=C/2)early[a.card]=i;
+        else ended[a.card]=i;
+    }
+    auto drop_pair=[&](int p){
+        if(n==4||p<0||bad[p])return false;
+        removed[n++]=p;bad[p]=true;can[p]=false;return true;
+    };
+    for(int p=0;p<C;++p)if(can[p]&&!(early[p]<drop[p]&&drop[p]<ended[p])){
+        ++meter.shape;
+        if(!drop_pair(p))return false;
+    }
+    for(int trial=0;trial<5;++trial){
+        result=damaged;int j=1;
+        for(int i=1;i<=damaged.n;++i){
+            auto a=damaged.a[i];
+            if(bad[a.card]){
+                if(a.id>=C/2)continue;
+                a.x=a.card;
+            }
+            result.a[j++]=a;
+        }
+        result.a[j]={E,-1,false,-1};result.n=j-1;
+        int p=collision(result,can,meter);
+        if(p==-1){repair::rebuild(result,norm);return true;}
+        if(!drop_pair(p))return false;
+    }
+    return false;
+}
+int optimize(Relay& best,Path& path,int due,Rng& rng,Metrics& meter,int fixed=0){
+    int matching[CAP],loops=0;
+    rotate_tape::make_mate(best,matching);
+    uint64_t memo[8192]{};
+    int old=best.cost();
+    while(fixed?loops<fixed:micros()<due){
+        ++loops;
+        const auto* a=best.a;
+        int l=1+rng.draw(best.n),r=matching[l];
+        if(l>r)swap2(l,r);
+        if(r-l<3)continue;
+        if((rng.get()&3)==0){
+            int hop=1+rng.draw(3);
+            while(hop--&&r<best.n&&matching[r+1]>r+1)r=matching[r+1];
+        }
+        int pick=r,delta=INF;bool back=false;
+        for(int g=l;g<=r;++g){
+            const int s=g==r?l:g+1;
+            for(bool rev:{false,true}){
+                if(g==r&&!rev)continue;
+                int dlt=d(a[l].x,a[r].x)-d(a[g].x,a[s].x)
+                    +d(a[l-1].x,a[rev?g:s].x)+d(a[rev?s:g].x,a[r+1].x)
+                    -d(a[l-1].x,a[l].x)-d(a[r].x,a[r+1].x);
+                if(dlt<delta){pick=g;delta=dlt;back=rev;}
+            }
+        }
+        if(delta>0)continue;
+        uint64_t key=((uint64_t(l)*CAP+r)*CAP+pick)*2+back;
+        uint64_t z=key*0x9e3779b97f4a7c15ULL;
+        int hash=z>>51;
+        if(memo[hash]==key){++meter.repeated;continue;}
+        memo[hash]=key;++meter.tested;
+        Relay raw=best;
+        if(pick!=r)std::rotate(raw.a+l,raw.a+pick+1,raw.a+r+1);
+        if(back)std::reverse(raw.a+l,raw.a+r+1);
+        assert(raw.cost()==best.cost()+delta);
+        Path p=path;int q=1;
+        for(int i=1;i<=raw.n;++i)if(raw.a[i].id<C/2)p.a[q++]=raw.a[i].card;
+        assert(q==C+1);
+        Relay fix;int removed[4],n=0,base=objective(p.a);
+        if(!stabilize(raw,fix,base,meter,removed,n))continue;
+        ++meter.repairs;
+        for(int version=0;version<2;++version){
+            Relay test=fix;
+            for(int i=0;i<n;++i) {
+                const int u=removed[version?n-i-1:i];
+                timed::Opt got;
+                if(timed::choose(test,u,&got,1,0)&&got.ch.saving>0)
+                    test.add(u,got.ch,true);
+            }
+            if(test.cost()>=best.cost()||!repair::legal(test))continue;
+            meter.gain+=best.cost()-test.cost();
+            ++meter.accepted;best=test;path=p;
+            rotate_tape::make_mate(best,matching);
+            std::fill_n(memo,8192,0);
+        }
+    }
+    assert(repair::legal(best));
+    return old-best.cost();
+}
+}

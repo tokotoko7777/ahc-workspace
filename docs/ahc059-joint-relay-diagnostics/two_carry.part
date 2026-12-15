@@ -1,0 +1,143 @@
+namespace carry {
+struct Choice {int saving=0,g=-1,h=-1,A=-1,B=-1;};
+struct Stats {int tested=0,accepted=0,wins=0,change=0,transforms=0;};
+void release(const Relay& r,int k,int* when){
+    int down[C]{},first[C]{},ready[C]{};
+    for(int i=1;i<k;++i){
+        const auto e=r.a[i];
+        if(e.put)down[e.card]=i;
+        else{
+            if(!first[e.card])first[e.card]=i;
+            if(down[e.card]&&e.id<C/2)ready[e.x]=i,down[e.card]=0;
+        }
+    }
+    for(int i=0;i<C;++i)if(down[i])ready[r.a[down[i]].x]=k;
+    for(int i=0;i<C;++i)when[i]=first[i]?std::max(ready[i],first[i]):INF;
+}
+Choice choose(const Relay& r,int p,int q,int until,Stats& info){
+    const int k=r.at[p],l=r.at[q],limit=std::min(k,l)-1;
+    Choice best;
+    if(limit<=0)return best;
+    int edges[4]={k-1,k,l-1,l};
+    std::sort(edges,edges+4);
+    int base=0,n1=0,n2=0,couple=1,nbp[3],nbq[3];
+    for(int j=0;j<4;++j){
+        int i=edges[j];
+        if(j&&i==edges[j-1])continue;
+        base+=d(r.a[i].x,r.a[i+1].x);
+        int x=i,y=i+1;
+        if(x==l||y==k)swap2(x,y);
+        if(x==k&&y==l)++couple;
+        else if(x==k||y==k)nbp[n1++]=r.a[x==k?y:x].x;
+        else nbq[n2++]=r.a[x==l?y:x].x;
+    }
+    int free1[C],free2[C],u1[C],u2[C],Q[C];
+    release(r,k,free1);release(r,l,free2);
+    int m1=INF,m2=INF;
+    for(int e=0;e<C;++e){
+        int a=0,b=0;
+        for(int i=0;i<n1;++i)a+=d(e,nbp[i]);
+        for(int i=0;i<n2;++i)b+=d(e,nbq[i]);
+        u1[e]=a;u2[e]=b;Q[e]=b+d(q,e);
+        if(free1[e]<limit)m1=std::min(m1,a);
+        if(free2[e]<limit)m2=std::min(m2,b);
+    }
+    if(m1+m2>=base)return best;
+    int earlier[CAP],source[CAP],A[C],B[C],Z[C];
+    std::fill_n(earlier,CAP,INF);
+    const int beam=d(p,q);
+    for(int h=0;h<limit;++h){
+        if((h&15)==0&&micros()>=until)break;
+        const int c=r.cls[h];
+        if(c==tag[p]+1)continue;
+        const int a=r.a[h].x,b=r.a[h+1].x,de=d(a,b);
+        const int start=d(a,p)+beam-de, load=start+d(q,b);
+        const int prev=earlier[c];
+        if(std::min(load,prev-de)+m1+m2<base-best.saving){
+            int x=INF,y=INF,z=INF;
+            for(int e=0;e<C;++e){
+                A[e]=free1[e]<=h?u1[e]+d(e,b):INF;
+                if(free2[e]<=h){B[e]=u2[e]+d(a,e);Z[e]=Q[e];}
+                else B[e]=Z[e]=INF;
+                x=std::min(x,A[e]);y=std::min(y,B[e]);z=std::min(z,Z[e]);
+            }
+            auto test=[&](const int* f,int price,int lower,int g){
+                if(lower+price+x>=base-best.saving)return;
+                auto a=station::select(A,f,couple,true);
+                ++info.transforms;
+                int value=base-price-a.value;
+                if(value>best.saving)best={value,g,h,a.x,a.y};
+            };
+            test(Z,start,z,h);
+            if(prev<INF)test(B,prev-de,y,source[c]);
+        }
+        if(load<earlier[c])earlier[c]=load,source[c]=h;
+    }
+    return best;
+}
+bool use(const Relay& r,Relay& w,int p,int q,Choice c,int norm){
+    w=r;
+    int j=1;
+    auto insert=[&](int i){
+        if(i==c.g){
+            w.a[j++]={p,C/2+tag[p],false,p};
+            w.a[j++]={q,C/2+tag[q],false,q};
+        }
+        if(i==c.h){
+            w.a[j++]={c.B,C/2+tag[q],true,q};
+            w.a[j++]={c.A,C/2+tag[p],true,p};
+        }
+    };
+    insert(0);
+    for(int i=1;i<=r.n;++i){
+        w.a[j]=r.a[i];
+        if(i==r.at[p])w.a[j].x=c.A;
+        if(i==r.at[q])w.a[j].x=c.B;
+        ++j;insert(i);
+    }
+    w.a[j]={E,-1,false,-1};w.n=j-1;
+    assert(w.n==r.n+4&&c.saving==r.cost()-w.cost());
+    if(!repair::legal(w))return false;
+    repair::rebuild(w,norm);
+    return true;
+}
+int optimize(Relay& best,int path,int due,Rng& rng,Stats& stat){
+    int old=best.cost();
+    for(int epoch=0;epoch<10&&micros()<due;++epoch){
+        struct Q{int merit,p,q;};
+        Q cand[C*8];int n=0,room[C];
+        for(int p=0;p<C;++p){
+            if(best.split[tag[p]]){room[p]=0;continue;}
+            int k=best.at[p];
+            room[p]=extra(best.a[k-1].x,p,best.a[k+1].x);
+        }
+        for(int p=0;p<C;++p)if(room[p]>0){
+            for(int j=0;j<8;++j){
+                int q=nb[p][j];
+                if(room[q]&&tag[p]!=tag[q]){
+                    int merit=(room[p]+room[q])*6+d(p,q)*-2+int(rng.draw(7));
+                    cand[n++]={merit,p,q};
+                }
+            }
+        }
+        std::sort(cand,cand+n,[](Q a,Q b){return a.merit>b.merit;});
+        int top=0,save=0;
+        Relay replacement;
+        for(int i=0;i<n&&i<64&&micros()<due;++i){
+            auto [weight,p,q]=cand[i];
+            auto z=choose(best,p,q,due,stat);
+            ++stat.tested;
+            if(z.saving>save&&use(best,replacement,p,q,z,path)){
+                save=z.saving;
+                // Always prefer a complete legal improvement, but seek competing carries.
+                top=i;
+                break;
+            }
+        }
+        if(!save)break;
+        best=replacement;
+        ++stat.accepted;stat.change+=save;
+    }
+    return old-best.cost();
+}
+}

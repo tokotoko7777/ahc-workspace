@@ -1,0 +1,53 @@
+namespace timed {
+int branch(Relay& best,const Relay& base,int p,int q,int pathcost,int until,
+           Rng& rng,station::Measure& ms,bool fixed){
+    Opt options[6];
+    int n=choose(base,p,options,6,2);
+    int check=0;
+    for(int i=-1;i<n;++i){
+        if(!fixed&&micros()>=until)break;
+        Relay state=base;
+        if(i>=0)state.add(p,options[i].ch,true);
+        int added=0;
+        if(q>=0&&!state.split[tag[q]]){
+            Opt c;
+            if(choose(state,q,&c,1,0)&&c.ch.saving>=0){state.add(q,c.ch,true);++added;}
+        }
+        int x=nb[p][rng.draw(18)];
+        if(x!=p&&x!=q&&!state.split[tag[x]]){
+            Opt c;
+            if(choose(state,x,&c,1,0)&&c.ch.saving>0){state.add(x,c.ch,true);++added;}
+        }
+        ++ms.opt;
+        if(!repair::legal(state))continue;
+        int z=state.cost();
+        if(z<best.cost()){
+            ++ms.repair_accept;ms.repair_two+=q>=0&&added>0;
+            ms.repair_gain+=best.cost()-z;
+            best=state;check=1;
+        }
+    }
+    if(check)repair::rebuild(best,pathcost);
+    return check;
+}
+int optimize(Relay& best,int path,int due,Rng& rng,station::Measure& ms,int limit=0){
+    int it=0,sum=0;
+    while(limit?it<limit:micros()<due){
+        ++it;
+        int vars[C],cnt=0;
+        for(int i=1;i<=best.n;++i)if(best.a[i].put)vars[cnt++]=best.a[i].card;
+        if(!cnt)break;
+        int p=vars[rng.draw(cnt)],q=-1;
+        if(cnt>1&&it%3!=0){
+            q=vars[rng.draw(cnt)];
+            if(q==p)q=-1;
+        }
+        Relay detached;
+        ++ms.repair_test;
+        if(!repair::detach(best,detached,path,p,q))continue;
+        ++ms.repair_legal;
+        sum+=branch(best,detached,p,q,path,due,rng,ms,limit!=0);
+    }
+    return sum;
+}
+}

@@ -1,0 +1,515 @@
+#pragma GCC optimize("O3")
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
+
+#ifdef ORDINARY_INLINE
+#define SMALL inline
+#else
+#define SMALL inline __attribute__((always_inline))
+#endif
+// AHC059, N=20.  Each cell is also an initial card ID.  S and E are path sentinels.
+using Clock=std::chrono::steady_clock;
+constexpr int N=20, C=400, S=400, E=401, LEN=402, CAP=804, INF=1000000;
+Clock::time_point epoch;
+inline int micros(){return int(std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-epoch).count());}
+struct Rng {
+    uint32_t x;
+    SMALL uint32_t get(){x^=x<<13; x^=x>>17; x^=x<<5; return x;}
+    SMALL unsigned draw(unsigned m){return (uint64_t(get())*m)>>32;}
+};
+int mate[LEN], tag[LEN];
+unsigned char D[LEN][LEN];
+int nb[C][40],dual[C][20];
+SMALL int d(int a,int b){return D[a][b];}
+SMALL int extra(int u,int x,int v){return d(u,x)+d(x,v)-d(u,v);}
+int objective(const int* a,int n=C){int v=0;for(int i=0;i<=n;++i)v+=d(a[i],a[i+1]);return v;}
+SMALL void swap2(int& a,int& b){int t=a;a=b;b=t;}
+void prep(){
+    for(int i=0;i<LEN;++i) for(int j=0;j<LEN;++j)
+        D[i][j]=i==E||j==E?0:std::abs((i%C)/N-(j%C)/N)+std::abs(i%N-j%N);
+    for(int u=0;u<C;++u){
+        // Counting sort: geometric neighbours and neighbours in the paired metric.
+        int cnt[80]{},tmp[LEN];
+        for(int v=0;v<C;++v) ++cnt[d(u,v)];
+        for(int k=1;k<80;++k)cnt[k]+=cnt[k-1];
+        for(int v=C-1;v>=0;--v)tmp[--cnt[d(u,v)]]=v;
+        for(int j=0;j<40;++j)nb[u][j]=tmp[j+1];
+        std::memset(cnt,0,sizeof cnt);
+        for(int v=0;v<C;++v)++cnt[d(u,v)+d(mate[u],mate[v])];
+        for(int k=1;k<80;++k)cnt[k]+=cnt[k-1];
+        for(int v=C-1;v>=0;--v)tmp[--cnt[d(u,v)+d(mate[u],mate[v])]]=v;
+        for(int j=0;j<20;++j)dual[u][j]=tmp[j+1];
+    }
+}
+bool read_input(){
+    int n;if(!(std::cin>>n)||n!=N)return false;
+    int first[C/2]; std::memset(first,-1,sizeof first);
+    for(int i=0;i<C;i++){
+        int t;std::cin>>t;tag[i]=t;
+        if(first[t]<0)first[t]=i;else mate[i]=first[t],mate[first[t]]=i;
+    }
+    prep(); return true;
+}
+struct Path{
+    int a[LEN];
+    void init(){
+        a[0]=S;a[C+1]=E;
+        int used[C]{};
+        for(int p=1;p<=C;p+=2){
+            int best=INF,u=-1;
+            for(int i=0;i<C;++i)if(!used[i]){
+                int key=d(a[p-1],i)*4+d(i,mate[i]);
+                if(key<best)best=key,u=i;
+            }
+            used[u]=used[mate[u]]=1;
+            a[p]=u;a[p+1]=mate[u];
+        }
+    }
+    uint64_t hash()const{uint64_t h=1;for(int i=1;i<=C;++i)h=(h^a[i])*1099511628211ULL;return h;}
+};
+struct Insertion{
+    int delta=INF,l=0,r=0;
+    SMALL void consider(int v,int i,int j){
+        if(v<delta||(v==delta&&(i<l||(l==i&&j<r))))delta=v,l=i,r=j;
+    }
+};
+// Same class-constrained optimum as the library routine, with both orientations
+// fused, dense costs and reusable history. The lower indices win ties.
+struct History{int cost,index;};
+Insertion optimal(const int* w,const int* cls,int& u,int& v){
+    History left[C/2+1]{},right[C/2+1]{};
+    Insertion x,y;
+    for(int g=1;g<C;++g){
+        int a=w[g-1],b=w[g],edge=d(a,b),s=d(a,u)+d(u,b)-edge,t=d(a,v)+d(v,b)-edge;
+        x.consider(d(a,u)+d(u,v)+d(v,b)-edge,g,g);
+        y.consider(d(a,v)+d(v,u)+d(u,b)-edge,g,g);
+        auto& l=left[cls[g]];auto& r=right[cls[g]];
+        if(l.index){x.consider(l.cost+t,l.index,g);y.consider(r.cost+s,r.index,g);}
+        if(!l.index||s<l.cost)l={s,g};
+        if(!r.index||t<r.cost)r={t,g};
+    }
+    if(y.delta<x.delta){swap2(u,v);return y;}
+    return x;
+}
+// Reproduce the 20k + 20k archived algorithm exactly at fixed effort.
+// The extra control repeats the old second phase from the incumbent best.
+long long warm_steps=0;
+void warm(Path& best,bool blocks,uint32_t seed,int limit){
+    Path cur=best;
+    int score=objective(best.a),record=score;
+    Rng rnd{seed}; double temp=1;
+    for(int it=0;it<20000;++it){
+        if(!(it&63)){
+            if(micros()>=limit)return;
+            temp=(blocks?2.:4.)*std::pow(.07,it/20000.);
+        }
+        ++warm_steps;
+        int u=rnd.get()%C,v=mate[u];auto a=cur.a;
+        int w[LEN],cls[LEN],stack[LEN];
+        if(blocks&&it%4==0){
+            int l=1;while(a[l]!=u&&a[l]!=v)++l;
+            int r=l+1;while(a[r]!=u&&a[r]!=v)++r;
+            if(r>l+1){
+                int len=r-l+1,m=LEN-len;
+                std::memcpy(w,a,l*sizeof(int));
+                std::memcpy(w+l,a+r+1,(m-l)*sizeof(int));
+                int cut=d(a[l-1],a[r+1])-d(a[l-1],a[l])-d(a[r],a[r+1]);
+                auto cost=[&](int g,int rev){return d(w[g-1],a[rev?r:l])+d(a[rev?l:r],w[g])-d(w[g-1],w[g]);};
+                int pos=1+rnd.get()%(m-1),rev=rnd.get()%2,add=cost(pos,rev);
+                if(rnd.get()%5)for(int g=1;g<m;++g)for(int z=0;z<2;++z){
+                    int dd=cost(g,z);if(dd<add)add=dd,pos=g,rev=z;
+                }
+                int delta=cut+add;
+                if(delta>0&&(rnd.get()+.5)/4294967296.>=std::exp(-delta/temp))continue;
+                std::memmove(w+pos+len,w+pos,(m-pos)*sizeof(int));
+                for(int i=0;i<len;++i)w[pos+i]=a[rev?r-i:l+i];
+                std::memcpy(a,w,sizeof w);
+                score+=delta;if(score<record)record=score,best=cur;
+                continue;
+            }
+        }
+        int sz=1,sp=0,reduced=0;w[0]=S;stack[0]=0;
+        for(int k=1;k<LEN;++k)if(a[k]!=u&&a[k]!=v){
+            int z=a[k];reduced+=d(w[sz-1],z);cls[sz]=stack[sp];w[sz++]=z;
+            if(z!=E){
+                if(stack[sp]==tag[z]+1)--sp;
+                else stack[++sp]=tag[z]+1;
+            }
+        }
+        Insertion t;
+        if(rnd.get()%5)t=optimal(w,cls,u,v);
+        else{
+            int l=1+rnd.get()%(C-1),r=l,seen=0;
+            for(int g=1;g<C;++g)if(cls[g]==cls[l]&&rnd.get()%unsigned(++seen)==0)r=g;
+            if(r<l)swap2(l,r);
+            t={l==r? d(w[l-1],u)+d(u,v)+d(v,w[l])-d(w[l-1],w[l])
+                : extra(w[l-1],u,w[l])+extra(w[r-1],v,w[r]),l,r};
+        }
+        int next=reduced+t.delta;
+        if(next>score&&(rnd.get()+.5)/4294967296.>=std::exp((score-next)/temp))continue;
+        std::memcpy(a,w,t.l*sizeof(int));a[t.l]=u;
+        std::memcpy(a+t.l+1,w+t.l,(t.r-t.l)*sizeof(int));a[t.r+1]=v;
+        std::memcpy(a+t.r+2,w+t.r,(C-t.r)*sizeof(int));
+        score=next;if(score<record)record=score,best=cur;
+    }
+    assert(objective(best.a)==record);
+}
+
+struct Walk{
+    Path cur,best;
+    Path snapshot[64];
+    int nshots=0;
+    int idx[LEN],score,record;
+    long long it=0,accepts[5]{};
+    Rng rnd{617231};
+    float noise[32768];
+    double temp=1;
+    void start(const Path& p){
+        best=cur=p;score=record=objective(p.a);
+        for(int i=0;i<LEN;++i)idx[p.a[i]]=i;
+        for(int i=0;i<32768;++i)noise[i]=-std::log((i+.5)/32768.);
+    }
+    SMALL bool keep(int delta){return delta<=0||delta<temp*noise[rnd.get()&32767];}
+    SMALL int near(int u){return (rnd.get()&3)?nb[u][rnd.draw(22)]:dual[u][rnd.draw(12)];}
+    inline void rev(int l,int r){
+        int* a=cur.a;
+        for(;l<r;++l,--r){swap2(a[l],a[r]);idx[a[l]]=l;idx[a[r]]=r;}
+    }
+    SMALL void finish(int delta,int move){
+        ++accepts[move];score+=delta;if(score<record)record=score,best=cur;
+#ifdef DIFFERENTIAL
+        int stack[C],sp=0;
+        for(int i=1;i<=C;++i){
+            int x=cur.a[i];assert(idx[x]==i);
+            if(sp&&stack[sp-1]==mate[x])--sp;else stack[sp++]=x;
+        }
+        assert(sp==0&&objective(cur.a)==score);
+#endif
+    }
+    // Sample one endpoint by geometry, then enumerate precisely its gap class.
+    // From a gap after i, jump over the next card and its mate (cyclic at E).
+    void pivot(int u,bool allow_flip){
+        int v=mate[u],l=idx[u],r=idx[v],*a=cur.a;
+        if(l>r)swap2(l,r);
+        int nbid=near(u);
+        if(nbid==v)return;
+        int g=idx[nbid]-(rnd.get()&1);
+        if(g==r)--g;
+        if(g==l)--g;
+        auto next=[&](int i)
+#ifndef ORDINARY_INLINE
+        __attribute__((always_inline))
+#endif
+        {++i;if(i==l)++i;if(i==r)++i;return i;};
+        int gn=next(g);
+        int cut=l+1==r?d(a[l-1],a[r+1])-d(a[l-1],a[l])-d(a[l],a[r])-d(a[r],a[r+1])
+            :-extra(a[l-1],a[l],a[l+1])-extra(a[r-1],a[r],a[r+1]);
+        int x=a[g],y=a[gn],cost=d(x,u)+d(u,v)+d(v,y)-d(x,y),h=g;
+        bool flip=false;
+        int alt=d(x,v)+d(v,u)+d(u,y)-d(x,y);
+        if(alt<cost)cost=alt,flip=true;
+        int eg=d(x,y),first=extra(x,u,y);
+        for(int z=gn==C+1?0:idx[mate[y]]; z!=g;){
+            int zn=next(z),b=a[z],c=a[zn];
+            int cand=first+extra(b,v,c);
+            if(cand<cost)cost=cand,h=z,flip=false;
+            if(allow_flip){
+                // Insert u and v around a reversed balanced interval.
+                cand=(g<z?d(x,u)+d(u,b)+d(y,v)+d(v,c):d(b,v)+d(v,x)+d(c,u)+d(u,y))-eg-d(b,c);
+                if(cand<cost)cost=cand,h=z,flip=true;
+            }
+            z=zn==C+1?0:idx[mate[c]];
+        }
+        int delta=cut+cost;
+        if(!keep(delta))return;
+        if(g==h&&flip){swap2(u,v);flip=false;}
+        if(g>h)swap2(g,h),swap2(u,v);
+        g-=(l<=g)+(r<=g);h-=(l<=h)+(r<=h);
+        if(!flip&&l==g+1&&r==h+2&&a[l]==u)return;
+        int lo=l<g+1?l:g+1,hi=r>h+2?r:h+2;
+        // Remove both endpoints and reinsert; only touch the affected range.
+        int w[LEN],p=lo;
+        for(int i=lo;i<=hi;++i)if(i!=l&&i!=r)w[p++]=a[i];
+        for(int i=lo;i<=g;++i)idx[a[i]=w[i]]=i;
+        idx[a[g+1]=u]=g+1;
+        for(int i=g+1;i<=h;++i)idx[a[i+1]=w[flip?h+g+1-i:i]]=i+1;
+        idx[a[h+2]=v]=h+2;
+        for(int i=h+3;i<=hi;++i)idx[a[i]=w[i-2]]=i;
+        finish(delta,flip?1:0);
+    }
+    void relocate(int u){
+        int* a=cur.a;
+        int v=mate[u],l=idx[u],r=idx[v];
+        if(l>r)swap2(l,r);
+        int g=idx[near(u)]-(rnd.get()&1);
+        if(g>=l&&g<r)return;
+        if(rnd.get()&1)swap2(u,v);
+        int delta=d(a[l-1],a[r+1])-d(a[l-1],a[l])-d(a[r],a[r+1]);
+        if(g==l-1||g==r){
+            if(a[l]==u)return;
+            delta+=d(a[l-1],u)+d(v,a[r+1])-d(a[l-1],a[r+1]);
+            if(!keep(delta))return;
+            rev(l,r);
+        }else{
+            delta+=d(a[g],u)+d(v,a[g+1])-d(a[g],a[g+1]);
+            if(!keep(delta))return;
+            int w[LEN],len=r-l+1,lo,hi;
+            for(int i=0;i<len;++i)w[i]=a[a[l]==u?l+i:r-i];
+            if(g<l){
+                std::memmove(a+g+1+len,a+g+1,(l-g-1)*sizeof(int));
+                std::memcpy(a+g+1,w,len*sizeof(int));lo=g+1;hi=r;
+            }else{
+                std::memmove(a+l,a+r+1,(g-r)*sizeof(int));
+                std::memcpy(a+g-len+1,w,len*sizeof(int));lo=l;hi=g;
+            }
+            for(int i=lo;i<=hi;++i)idx[a[i]]=i;
+        }
+        finish(delta,2);
+    }
+    // If l..r encloses c..e, BOTH side strips can be reversed simultaneously.
+    // All paired endpoints across those strips are reversed on both sides.
+    void spine(int u){
+        int *a=cur.a,l=idx[u],r=idx[mate[u]];if(l>r)swap2(l,r);
+        if(r<=l+2)return;
+        int q=l+1+rnd.draw(r-l-1),c=q,e=idx[mate[a[q]]];
+        if(c>e)swap2(c,e);
+        int t=(rnd.get()&1),s=(rnd.get()&1);
+        int i=l+t,j=c-1+s,k=e+1-s,m=r-t;
+        if(i>j||k>m||(i==j&&k==m))return;
+        int delta=d(a[i-1],a[j])+d(a[i],a[j+1])-d(a[i-1],a[i])-d(a[j],a[j+1])
+                 +d(a[k-1],a[m])+d(a[k],a[m+1])-d(a[k-1],a[k])-d(a[m],a[m+1]);
+        if(!keep(delta))return;
+        if(k==j+1)delta+=d(a[i],a[m])+d(a[j],a[k])-d(a[i],a[k])-d(a[j],a[m]);
+        rev(i,j);rev(k,m);finish(delta,3);
+    }
+    // Replace two labels in situ. This changes four spatial endpoints without
+    // ever changing the order of openings and closings.
+    void exchange(int u){
+        int v=dual[u][rnd.draw(12)];
+        if(v==mate[u])return;
+        int *a=cur.a,p[4]={idx[u],idx[v],idx[mate[u]],idx[mate[v]]};
+        auto partial=[&](){
+            int sum=0;
+            for(int i=0;i<4;++i){
+                int k=p[i];
+                sum+=d(a[k-1],a[k]);
+                if(k+1!=p[0]&&k+1!=p[1]&&k+1!=p[2]&&k+1!=p[3])
+                    sum+=d(a[k],a[k+1]);
+            }
+            return sum;
+        };
+        int before=partial();
+        swap2(a[p[0]],a[p[1]]);swap2(a[p[2]],a[p[3]]);
+        int delta=partial()-before;
+        if(!keep(delta)){
+            swap2(a[p[0]],a[p[1]]);swap2(a[p[2]],a[p[3]]);
+            return;
+        }
+        for(int i=0;i<4;++i)idx[a[p[i]]]=p[i];
+        finish(delta,4);
+    }
+    SMALL void step(int stage){
+        ++it;
+        int u=rnd.draw(C),k=rnd.get()&15;
+        if(stage>=8&&k<2)exchange(u);
+        else if(stage>=3&&k<4)spine(u);
+        else if(k>=11)relocate(u);
+        else pivot(u,stage>=3);
+    }
+    void search(int stage,int deadline,int fixed){
+        int t0=micros();
+        int dur=deadline-t0,last=0;
+        for(int b=0;;b+=2048){
+            int elapsed=micros()-t0;
+            if(elapsed>=dur||(fixed&&b>=fixed))break;
+            double r=fixed?double(b)/fixed:double(elapsed)/dur;
+            if(stage>=10&&nshots<64&&r>=.46+.54*nshots/64.){
+                snapshot[nshots++]=cur;
+            }
+            if(stage>=9){
+                // Spend more of the run on nonzero detours, then restart twice.
+                int epoch_id=r<.55?0:(r<.82?1:2);
+                double x=epoch_id==0?r/.55:(epoch_id==1?(r-.55)/.27:(r-.82)/.18);
+                if((epoch_id==1&&last==0)||(epoch_id==2&&last==1)){
+                    score=record;cur=best;for(int j=1;j<=C;++j)idx[cur.a[j]]=j;
+                }
+                last=epoch_id;
+                temp=(epoch_id==0?2.1:1.03)*std::pow(epoch_id==0?.20:.36,x);
+            }else temp=2.35*std::pow(.08,r);
+            int stop=(fixed&&fixed<b+2048)?fixed:b+2048;
+            for(int i=b;i<stop;++i)step(stage);
+        }
+    }
+};
+// Relay: move one original pickup at k to a previous gap g and drop at h,
+// restoring the same stack at h. k now picks up the card at its new station.
+// A station may be an original cell vacated before h; reserve it permanently in the conservative mode; reuse only after the last visit otherwise.
+struct Relay{
+    struct Event{int x,id;bool put;};
+    struct Choice{int saving=0,g=-1,h=-1,e=-1;};
+    Event a[CAP]{};
+    int n=C,sp[CAP]{},cls[CAP]{},at[C]{},station[C]{},used[C]{},split[C/2]{},last[C]{};
+    int reuses=0,neutral=0;
+    int count=0,distant=0,saved=0,distant_saved=0,checked=0;long long examined=0;
+    void reset(const Path& path){
+        n=C;a[0]={S,-1,false};a[n+1]={E,-1,false};
+        for(int i=1;i<=n;++i){int x=path.a[i];a[i]={x,tag[x],false};}
+        index();
+    }
+    void index(){
+        int dep=0;sp[0]=0;cls[0]=0;
+        for(int i=1;i<=n;++i){
+            last[a[i].x]=i;
+            int id=a[i].id+1;
+            if(sp[dep]==id)--dep;else sp[++dep]=id;
+            cls[i]=sp[dep];
+            if(!a[i].put&&a[i].id==tag[a[i].x])at[a[i].x]=i;
+        }
+        assert(!dep);
+    }
+    int cost() const{
+        int k=0;for(int i=0;i<n;++i)k+=d(a[i].x,a[i+1].x);
+        return k;
+    }
+    int limit(int p)const{return at[p]<at[mate[p]]?at[p]:at[mate[p]];}
+    Choice choose(int p,int mode,bool free_slide=false){
+        Choice best;if(free_slide)best.saving=-1;
+        int k=at[p],b=mode>=6?k-1:std::min(k-1,limit(p)),x=a[k-1].x,y=a[k+1].x;
+        int room=extra(x,p,y);
+        if(!room)return best;
+        int gmin[CAP],hmin[CAP],z=0;
+        std::memset(gmin,0x3f,sizeof gmin);
+        for(int h=0;h<b;++h){
+            if(h&&(mode>=11?last[a[h].x]==h:!used[a[h].x]))station[z++]=a[h].x;
+            int c=cls[h],u=a[h].x,v=a[h+1].x;
+            if(c==tag[p]+1)continue;
+            int prior=(mode&1)?gmin[c]:INF;
+            int same=extra(u,p,v);
+            // For a single gap, visiting p then e is at least as costly as p.
+            if(same<room-best.saving||prior<room-best.saving){
+                examined+=z;
+                for(int j=0;j<z;++j){
+                    int e=station[j];
+                    int benefit=room-extra(x,e,y);
+                    if(benefit<=best.saving)continue;
+                    int c1=d(u,p)+d(p,e)+d(e,v)-d(u,v);
+                    int c2=prior+extra(u,e,v);
+                    int gain=benefit-(c1<c2?c1:c2);
+                    if(gain>best.saving)best={gain,c1<=c2?h:hmin[c],h,e};
+                }
+            }
+            if(same<gmin[c])gmin[c]=same,hmin[c]=h;
+        }
+        ++checked;
+        return best;
+    }
+    void add(int p,Choice t){
+        int k=at[p],x=t.e,h=t.h,g=t.g;
+        assert(t.saving>=0&&g<=h&&h<k-1&&cls[h]!=tag[p]+1&&last[x]<=h&&cls[h]==cls[g]);
+        if(used[x]||used[p])++reuses;
+        if(!t.saving)++neutral;
+        a[k].x=x;used[p]=used[x]=split[tag[p]]=1;
+        int id=C/2+count;
+        std::memmove(a+h+3,a+h+1,(n-h+1)*sizeof(Event));
+        std::memmove(a+g+2,a+g+1,(h-g)*sizeof(Event));
+        a[g+1]={p,id,false};a[h+2]={x,id,true};n+=2;
+        saved+=t.saving;++count;
+        if(g!=h)++distant,distant_saved+=t.saving;
+        index();
+    }
+    void polish(int mode,int deadline,uint32_t trial=0){
+        Rng rng{trial};int order[C];
+        for(int j=0;j<C;++j)order[j]=j;
+        if(trial)for(int j=C;j>=2;--j)swap2(order[j-1],order[rng.draw(j)]);
+        for(int pass=0;pass<10;++pass){
+            int before=count;
+            for(int i=0;i<C;++i){
+                int p=order[i];
+                if((i&15)==0&&micros()>=deadline)return;
+                if((mode<11&&used[p])||split[tag[p]])continue;
+                bool slide=trial&&pass==0&&(rng.get()&1);
+                auto t=choose(p,mode,slide);
+                if(t.saving>0||(slide&&t.e>=0))add(p,t);
+            }
+            if(count==before)break;
+        }
+    }
+    void emit()const{
+        int r=0,c=0;
+        for(int i=1;i<=n;++i){
+            int y=a[i].x/N,x=a[i].x%N;
+            while(r<y)++r,std::cout<<"D\n";
+            while(r>y)--r,std::cout<<"U\n";
+            while(c<x)++c,std::cout<<"R\n";
+            while(c>x)--c,std::cout<<"L\n";
+            std::cout<<(a[i].put?"X\n":"Z\n");
+        }
+    }
+};
+
+#ifndef DIFFERENTIAL
+int main(int argc,char** argv){
+    epoch=Clock::now();std::ios::sync_with_stdio(false);std::cin.tie(nullptr);
+    int stage=11,deadline=1550000,fixed=0;
+    uint32_t seed=617231;
+#ifdef STUDY
+    if(argc>1)stage=std::atoi(argv[1]);
+    if(argc>2)deadline=std::atoi(argv[2])*1000;
+    if(argc>3)fixed=std::atoi(argv[3]);
+    if(argc>4)seed=std::strtoul(argv[4],nullptr,10);
+#endif
+    if(!read_input())return 0;
+    Path p;p.init();
+    warm(p,false,19891765,deadline);warm(p,true,66518751,deadline);
+    int prefix=objective(p.a),prefix_us=micros();auto prefix_hash=p.hash();
+    Walk walk;walk.rnd.x=seed;walk.start(p);
+    if(stage==1){
+        Rng rng{seed};
+        while(micros()<deadline)warm(p,true,rng.get(),deadline);
+    }else if(stage>=2){
+        walk.search(stage,deadline-(stage>=10?65000:12000),fixed);p=walk.best;
+    }
+    Relay relay;relay.reset(p);int path=relay.cost(),t0=micros();
+    if(stage>=4)relay.polish(stage>=8?7:stage,deadline);
+    int base_path=path,base_cost=relay.cost(),samples=0;
+    if(stage>=10){
+        // Rerank several distinct near-best words by actual movement after X.
+        auto try_word=[&](const Path& candidate,int mode,uint32_t random_order){
+            Relay t;t.reset(candidate);
+            int old=t.cost();
+            t.polish(mode,deadline,random_order);
+            ++samples;
+            if(t.cost()<relay.cost()){p=candidate;path=old;relay=t;}
+        };
+        for(int j=walk.nshots-1;j>=0&&micros()<deadline;--j){
+            if(objective(walk.snapshot[j].a)>base_path+26)continue;
+            try_word(walk.snapshot[j],7,0);
+        }
+        if(stage>=11){
+            Rng order{seed};
+            for(int k=0;k<128&&micros()<deadline;++k)
+                try_word(p,11,k==0?0:order.get());
+        }
+    }
+    assert(path==objective(p.a)&&path-relay.saved==relay.cost());
+    int stop=micros();relay.emit();std::cout.flush();
+    std::cerr<<"Moves = "<<relay.cost()<<'\n';
+#ifdef STUDY
+    std::cerr<<"prefix="<<prefix<<" prefix_hash="<<prefix_hash<<" prefix_us="<<prefix_us
+      <<" warm="<<warm_steps<<" path="<<path<<" path_hash="<<p.hash()
+      <<" steps="<<walk.it<<" pivots="<<walk.accepts[0]<<" flips="<<walk.accepts[1]
+      <<" blocks="<<walk.accepts[2]<<" spines="<<walk.accepts[3]
+      <<" exchanges="<<walk.accepts[4]<<" transfers="<<relay.count<<" nested="<<relay.distant<<" nested_saved="<<relay.distant_saved
+      <<" samples="<<samples<<" base_path="<<base_path<<" base_cost="<<base_cost
+      <<" reused="<<relay.reuses<<" neutral="<<relay.neutral<<" relay_us="<<stop-t0<<" eval="<<relay.examined<<'\n';
+#endif
+    return 0;
+}
+#endif

@@ -1,0 +1,75 @@
+namespace rotate_tape {
+struct Stats {int offers=0,invalid=0,positive=0,accepts=0,gain=0,relay_span=0;};
+struct Pick{int p=0,delta=INF;bool rev=false;};
+void make_mate(const Relay& r,int* pair){
+    int first[C];std::fill_n(first,C,-1);
+    for(int i=1;i<=r.n;++i){
+        int z=r.a[i].id;
+        assert(z>=0&&z<C);
+        if(first[z]<0)first[z]=i;
+        else pair[i]=first[z],pair[first[z]]=i;
+    }
+}
+int optimize(Relay& best,Path& path,int until,Rng& rng,Stats& m,int mode,int fixed=0){
+    int relative=0,tries=0;
+    int pair[CAP];
+    make_mate(best,pair);
+    while(fixed?tries<fixed:micros()<until){
+        ++tries;
+        const auto* a=best.a;
+        int l=1+rng.draw(best.n),r=pair[l];
+        if(l>r)swap2(l,r);
+        if((rng.get()&3)==0){
+            int hop=1+rng.draw(3);
+            while(hop--&&r<best.n&&pair[r+1]>r+1)r=pair[r+1];
+        }
+        if(mode>=3&&tries%101==0)l=1,r=best.n;
+        if(r-l<3)continue;
+        auto score=[&](int g,bool rev){
+            int s=g==r?l:g+1;
+            return d(a[l].x,a[r].x)-d(a[g].x,a[s].x)
+              +d(a[l-1].x,a[rev?g:s].x)+d(a[rev?s:g].x,a[r+1].x)
+              -d(a[l-1].x,a[l].x)-d(a[r].x,a[r+1].x);
+        };
+        Pick opt[3];
+        auto check=[&](int g){
+            for(int rev=0;rev<2;++rev){
+                int delta=score(g,rev);
+                if(delta>=0)continue;
+                for(auto& q:opt)if(delta<q.delta){
+                    Pick fresh{g,delta,bool(rev)};
+                    std::swap(q,fresh);
+                    for(auto* i=&q+1;i!=opt+3;++i)std::swap(*i,fresh);
+                    return;
+                }
+            }
+        };
+        if(r-l<=24||mode>=2)for(int g=l;g<=r;++g)check(g);
+        else{check(r);for(int j=0;j<8;++j)check(l+rng.draw(r-l));}
+        for(auto o:opt)if(o.delta<0){
+            ++m.offers;
+            Relay x=best;
+            if(o.p!=r)std::rotate(x.a+l,x.a+o.p+1,x.a+r+1);
+            if(o.rev)std::reverse(x.a+l,x.a+r+1);
+            if(!repair::legal(x)){++m.invalid;continue;}
+            int base=best.cost();
+            assert(x.cost()==base+o.delta);
+            int z=1,rs=0;
+            for(int i=1;i<=x.n;++i){
+                const auto& e=x.a[i];
+                if(e.id<C/2)path.a[z++]=e.card;
+                else if(i>=l&&i<=r)++rs;
+            }
+            assert(z==C+1); // abstract rotatable segment preserves a noncrossing matching
+            repair::rebuild(x,objective(path.a));
+            best=x;
+            make_mate(best,pair);
+            ++m.accepts;m.gain-=o.delta;m.relay_span+=rs!=0;
+            relative-=o.delta;
+            break;
+        }
+    }
+    assert(repair::legal(best));
+    return relative;
+}
+}

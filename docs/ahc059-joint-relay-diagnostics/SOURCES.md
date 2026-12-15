@@ -1,0 +1,11 @@
+# AHC059 出典・比較範囲
+
+- [公式問題](https://atcoder.jp/contests/ahc059/tasks/ahc059_a)、[質問回答](https://atcoder.jp/contests/ahc059/clarifications)（追加質問・回答なし）。
+- [公式Rustツール](https://img.atcoder.jp/ahc059/b8ckwh7N.zip)：ZIP SHA256 `481498bc67a5311e0e51819bb9f81ba576e57b1107043fd873bc953c22a78e50`、
+  `tools/src/lib.rs` `4fd3f3d42e4ecb2a3d0d7fa2854797df787be8a2a11743678641c5a8ac826c0d`、
+  `tools/seeds.txt` `6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0`。
+- [公式結果JSON](https://atcoder.jp/contests/ahc059/results/json)の保存済み公開スナップショット SHA256 `21cd9fec6ef0d7bf4995c3b8c720801de4d38fe008f3f06dec15b1bdc1e333f4` の最終1位は **chokudai**。順位・Performance等はあるが絶対得点はない。
+- [公式順位表](https://atcoder.jp/contests/ahc059/standings) は再訪時にもログインへ遷移。[順位表JSON](https://atcoder.jp/contests/ahc059/standings/json)、[ケース表候補](https://img.atcoder.jp/ahc_standings/ahc059/input.csv)、[絶対点行列候補](https://img.atcoder.jp/ahc_standings/ahc059/result.csv)、[本番seed候補](https://img.atcoder.jp/ahc059/seeds.txt) は公開アクセスで取得できなかった。以前の実装では後3つはHTTP 403。ログイン・提出リンクや他参加者のコードへは進んでいない。配布入力は100ケースで、本番150ケースと同一とは確認できない。
+- 1ケースは全消去なら得点 `16400 - 移動数`、残存時は `400 - 残存枚数`。本番150ケースの得点を足す。分母・再正規化・丸めはない。総操作16,000、TL 2秒、1,024 MiB。コンテスト後のシステムテストはない。今回の150件は**別シードを公式生成器で生成した比較**。1位の点・元の入力が揃わないため本番首位超えは未判定。
+- [main](https://github.com/tokotoko7777/ahc-workspace/tree/9fb81532ac1f2092309b1e2887756e6c590c9c4d) に実装なし。関連は `codex/ahc059-nested-collection-20261121`、`codex/ahc059-balanced-block-relocation-20261121`。[初期独立ソルバ](https://github.com/tokotoko7777/ahc-workspace/tree/905faa4a34b05a6b0d5ded139f08fd8414e366fd/problems/ahc059)、[ブロックDP追試](https://github.com/tokotoko7777/ahc-workspace/blob/4f7d6ac2a9bf86f05ca7035ea1c2d641ab1ee429/docs/ahc059-exact-blocks/README.md)、[最新のpaired-spine relay](https://github.com/tokotoko7777/ahc-workspace/tree/073278abdacad0589992d8bc74b112fc7c7e01a3/problems/ahc059/paired_spine_relay) を照合。関連PR検索は一致なし。後者のソースblob `238c85074252f3c58faad16e611ae8391eb2c91d`、SHA256 `03464779dedddcc752971c45841f28b6f96187d2aefc40f5d389dcc5f0a7e208`。旧ソース `incumbent.cpp` は同一バイト。
+- ユーザーが既に考えていた「ペア順を焼いて途中で集約する」は前提。そこを新しい解法として数えず、集約後を逆操作で戻すこと・2枚の移送制約と実盤の占有を一緒に扱うことを追試。4〜6兄弟の単発DPは先行する実測で76件に改善がなかったため、再試行しなかった。他参加者の提出・コード・ブログ・動画・解説は参照なし。AtCoder提出なし。

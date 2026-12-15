@@ -1,0 +1,120 @@
+namespace repair {
+bool legal(const Relay& r){
+    int board[C],pile[C],sp=0,live=C;
+    for(int i=0;i<C;++i)board[i]=i;
+    for(int i=1;i<=r.n;++i){
+        const auto &a=r.a[i];
+        const int x=a.x,p=a.card;
+        if(x<0||x>=C||p<0||p>=C)return false;
+        if(a.put){
+            if(board[x]>=0||!sp||pile[sp-1]!=p)return false;
+            board[x]=pile[--sp];
+        }else {
+            if(board[x]!=p)return false;
+            board[x]=-1;
+            if(sp&&tag[pile[sp-1]]==tag[p]){--sp;live-=2;}
+            else pile[sp++]=p;
+        }
+    }
+    return !live&&!sp&&r.n+r.cost()<=16000;
+}
+void rebuild(Relay& r,int pathcost){
+    std::fill_n(r.at,C,-1);
+    std::fill_n(r.used,C,0);
+    std::fill_n(r.last,C,0);
+    std::fill_n(r.split,C/2,0);
+    r.count=r.distant=r.distant_saved=r.neutral=r.reuses=0;
+    for(int i=1;i<=r.n;++i){
+        const auto& a=r.a[i];
+        if(a.put){r.used[a.x]=r.used[a.card]=1;r.split[tag[a.card]]=1;++r.count;}
+    }
+    r.saved=pathcost-r.cost();
+    r.index();
+}
+bool detach(const Relay& from,Relay& out,int pathcost,int p,int q=-1){
+    out=from;
+    int j=1;
+    for(int i=1;i<=from.n;++i){
+        auto a=from.a[i];
+        if(a.card==p||a.card==q){
+            if(a.id>=C/2)continue; // the early pickup and the drop of that physical card
+            a.x=a.card;
+        }
+        out.a[j++]=a;
+    }
+    out.n=j-1;out.a[j]={E,-1,false,-1};
+    if(!legal(out))return false;
+    rebuild(out,pathcost);
+    return true;
+}
+int evaluate(Relay& best,int pathcost,int until,Rng& rng,station::Measure& m,int mode,int fixed=0){
+    const int start=best.cost(), t0=micros();
+    if(mode>0){
+        station::Stations s(best);
+        s.optimize(until,rng,m,mode>=2,fixed);
+        rebuild(best,pathcost);
+        assert(legal(best));
+    }
+    if(mode<3) {m.spent=micros()-t0;return start-best.cost();}
+
+    int retry=0,stable=0;
+    Relay second,pivot=best;
+    while((fixed?retry<fixed:micros()<until)){
+        ++retry;
+        int vars[C],M=0;
+        for(int i=1;i<=pivot.n;++i)if(pivot.a[i].put)vars[M++]=pivot.a[i].card;
+        if(!M)break;
+        int p=vars[rng.draw(M)],q=-1;
+        if(M>1&&retry%4){
+            if(retry%3==1) {
+                // Permit correcting the previous pickup that freed the station it now occupies.
+                int cell=-1;
+                for(int i=1;i<=pivot.n;++i)if(pivot.a[i].put&&pivot.a[i].card==p)cell=pivot.a[i].x;
+                if(cell>=0&&pivot.split[tag[cell]]&&tag[p]!=tag[cell]){
+                    for(int i=1;i<=pivot.n;++i)if(pivot.a[i].put&&tag[pivot.a[i].card]==tag[cell])q=pivot.a[i].card;
+                }
+            }
+            if(q<0){
+                q=vars[rng.draw(M)];
+                if(q==p)q=-1;
+            }
+        }
+        ++m.repair_test;
+        if(!detach(pivot,second,pathcost,p,q)){++stable;continue;}
+        ++m.repair_legal;
+        int pool[10]={p,q,mate[p],q<0?-1:mate[q],-1,-1,-1,-1,-1,-1};
+        // Original card location stays part of the identity, even if an earlier attempted move changed its station.
+        for(int i=4;i<10;++i)pool[i]=nb[i&1||q<0?p:q][rng.draw(18)];
+        if(retry%2==1)swap2(pool[0],pool[1]);
+        int saved0=second.cost();
+        for(int i=0;i<10&&(fixed||micros()<until);++i){
+            int u=pool[i];
+            if(u<0||second.split[tag[u]])continue;
+            auto t=second.choose(u,11,i<2&&retry%5==0);
+            if(t.e>=0)second.add(u,t);
+        }
+        if(second.cost()>saved0||!legal(second))continue;
+        if(second.cost()>=best.cost()&&second.cost()<=best.cost()+4&&retry%5==0){
+            station::Stations st(second);
+            for(int k=0;k<st.m;++k){
+                int before=second.cost(),s=st.solo(st.es[k]);
+                assert(s==before-second.cost());
+            }
+            rebuild(second,pathcost);
+        }
+        if(second.cost()<best.cost()){
+            assert(legal(second));
+            m.repair_gain+=best.cost()-second.cost();++m.repair_accept;
+            m.repair_two+=q>=0;
+            best=second;pivot=best;stable=0;
+        }else{
+            ++stable;
+            if((retry%7==0&&second.cost()<=best.cost()+1)||second.cost()==best.cost())pivot=second;
+            if(stable>=50){pivot=best;stable=0;}
+        }
+    }
+    assert(best.saved==pathcost-best.cost()&&legal(best));
+    m.spent=micros()-t0;
+    return start-best.cost();
+}
+}

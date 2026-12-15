@@ -1,0 +1,64 @@
+namespace timed {
+struct Opt {int cell=-1; Relay::Choice ch;};
+SMALL bool prefer(const Opt& x,const Opt& y){
+    if(x.ch.saving!=y.ch.saving)return x.ch.saving>y.ch.saving;
+    if(x.ch.h!=y.ch.h)return x.ch.h<y.ch.h;
+    if(x.ch.g!=y.ch.g)return x.ch.g<y.ch.g;
+    return x.cell<y.cell;
+}
+// The output includes equal-gain, alternative stations, and can keep a mildly
+// non-improving first leg when a second physical card pays back the detour.
+int choose(const Relay& r,int p,Opt* out,int max_keep,int tolerance){
+    assert(!r.split[tag[p]]);
+    const int k=r.at[p],x=r.a[k-1].x,y=r.a[k+1].x;
+    const int alt=extra(x,p,y);
+    if(alt+tolerance<=0||k<3)return 0;
+    int release[C]{},ready[C]{},drop[C]{};
+    for(int i=1;i<k;++i){
+        const auto a=r.a[i];
+        if(a.put)drop[a.card]=i;
+        else{
+            if(!release[a.card])release[a.card]=i;
+            if(drop[a.card]&&a.id<C/2)ready[a.x]=i,drop[a.card]=0;
+        }
+    }
+    // An occupation starting before the final pickup cannot be crossed.
+    // If it ends after k, this station is ruled out for the whole interval.
+    for(int i=0;i<C;++i)if(drop[i])ready[r.a[drop[i]].x]=k;
+    int when[CAP],next[C];std::fill_n(when,CAP,-1);
+    for(int e=0;e<C;++e)if(release[e]){
+        int h=std::max(release[e],ready[e]);
+        if(h<k-1){next[e]=when[h];when[h]=e;}
+    }
+    int gs[CAP],mini[CAP];std::fill_n(mini,CAP,INF);
+    Opt stations[C];
+    for(int e=0;e<C;++e)stations[e]={e,{-tolerance-1,-1,-1,-1}};
+    int a_ready[C],z=0;
+    for(int h=0;h<k-1;++h){
+        for(int e=when[h];e>=0;e=next[e])a_ready[z++]=e;
+        const int c=r.cls[h],a=r.a[h].x,b=r.a[h+1].x;
+        const int pre=mini[c],here=extra(a,p,b);
+        if(c==tag[p]+1)continue;
+        if(std::min(pre,here)<=alt+tolerance)for(int j=0;j<z;++j){
+            const int e=a_ready[j],residual=alt-extra(x,e,y);
+            if(residual-std::min(pre,here)<stations[e].ch.saving)continue;
+            const int same=d(a,p)+d(p,e)+d(e,b)-d(a,b);
+            const int different=pre+extra(a,e,b);
+            const int best=std::min(same,different);
+            const int gain=residual-best;
+            if(gain>stations[e].ch.saving)
+                stations[e].ch={gain,same<=different?h:gs[c],h,e};
+        }
+        if(here<mini[c])mini[c]=here,gs[c]=h;
+    }
+    int count=0;
+    for(int e=0;e<C;++e){
+        const Opt o=stations[e];if(o.ch.e<0)continue;
+        if(count==max_keep&&!prefer(o,out[count-1]))continue;
+        int j=std::min(count,max_keep-1);
+        while(j>0&&prefer(o,out[j-1])){out[j]=out[j-1];--j;}
+        out[j]=o;if(count<max_keep)++count;
+    }
+    return count;
+}
+}

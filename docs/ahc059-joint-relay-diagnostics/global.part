@@ -1,0 +1,48 @@
+namespace greedy {
+struct Meta {int tries=0,applied=0,count=0,gain=0,score=INF;};
+struct Candidate {int p=-1;Relay::Choice c;int tie=0;};
+int build(Relay& out,const Path& p,int until,int depart,Rng& rng,Meta& m) {
+    out=Relay{};out.reset(p);
+    const int original=out.cost();
+    for(int t=0;t<200;++t){
+        if(micros()>=until)break;
+        Candidate best[2];int room[C],queue[C],z=0;
+        for(int u=0;u<C;++u)if(!out.split[tag[u]]){
+            int i=out.at[u];
+            int c=extra(out.a[i-1].x,u,out.a[i+1].x);
+            if(c>0){queue[z++]=u;room[u]=c;}
+        }
+        std::sort(queue,queue+z,[&](int u,int v){return room[u]!=room[v]?room[u]>room[v]:u<v;});
+        const bool second=(t==depart||t==depart+2)&&depart>=0;
+        for(int i=0;i<z;++i){
+            int u=queue[i];
+            if(best[second?1:0].c.saving>room[u])break;
+            if((i&15)==0&&micros()>=until)break;
+            auto a=out.choose(u,11);++m.tries;
+            int tie=(depart<0)?u:rng.draw(C);
+            if(a.saving<=0)continue;
+            auto better=[](Candidate x,Candidate y){
+                return x.c.saving>y.c.saving||(x.c.saving==y.c.saving&&x.tie<y.tie);
+            };
+            Candidate q{u,a,tie};
+            if(better(q,best[0])){best[1]=best[0];best[0]=q;}
+            else if(better(q,best[1]))best[1]=q;
+        }
+        if(best[0].p<0)break;
+        const auto a=second&&best[1].p>=0?best[1]:best[0];
+        out.add(a.p,a.c);++m.count;
+    }
+    assert(out.cost()==original-out.saved&&repair::legal(out));
+    return out.cost();
+}
+void maximize(Relay& best,const Path& p,int until,Rng& rng,Meta& m){
+    const int before=best.cost();
+    Relay proposal;
+    for(int i=-1;i<6&&micros()<until;++i){
+        int z=build(proposal,p,until,i,rng,m);
+        m.score=std::min(m.score,z);
+        if(z<best.cost()){best=proposal;++m.applied;}
+    }
+    m.gain=before-best.cost();
+}
+}

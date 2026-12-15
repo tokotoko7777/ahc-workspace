@@ -1,0 +1,47 @@
+    // A closed interval is a noncrossing matching on a circle, so any cyclic
+    // cut, in either orientation, remains a reducible word. Moving the cut
+    // changes only one internal edge and the two edges to the outside.
+    SMALL int twist_delta(int l,int r,int g,bool rev)const {
+        const int *a=cur.a,s=(g==r)?l:g+1;
+        return d(a[l],a[r])-d(a[g],a[s])
+             +d(a[l-1],a[rev?g:s])+d(a[rev?s:g],a[r+1])
+             -d(a[l-1],a[l])-d(a[r],a[r+1]);
+    }
+    void twist(int u,int stage){
+        int *a=cur.a,l=idx[u],r=idx[mate[u]];
+        if(l>r)swap2(l,r);
+        if(stage>=13&&((rnd.get()&3)==0)){
+            int jump=1+rnd.draw(3);
+            while(jump--&&r<C){
+                int q=idx[mate[a[r+1]]];
+                if(q<r+1)break;
+                r=q;
+            }
+        }
+        if(r-l<3)return;
+        int bg=r,bd=0;bool br=false;
+        auto offer=[&](int g){
+            if(g<l||g>r)return;
+            int x=twist_delta(l,r,g,false),y=twist_delta(l,r,g,true);
+            if(x<bd){bd=x;bg=g;br=false;}
+            if(y<bd){bd=y;bg=g;br=true;}
+        };
+        if(r-l<=8){
+            for(int g=l;g<=r;++g)offer(g);
+        }else{
+            // A sample with annealed positive moves remains possible.
+            bg=l+rnd.draw(r-l);
+            br=(rnd.get()&1);
+            bd=twist_delta(l,r,bg,br);
+            offer(l+rnd.draw(r-l));
+            if(a[l-1]!=S)offer(idx[near(a[l-1])]-1);
+            if(a[r+1]!=E)offer(idx[near(a[r+1])]);
+            offer(r);
+        }
+        if(!bd&&bg==r&&!br)return;
+        if(!keep(bd))return;
+        if(bg!=r)std::rotate(a+l,a+bg+1,a+r+1);
+        if(br)std::reverse(a+l,a+r+1);
+        for(int i=l;i<=r;++i)idx[a[i]]=i;
+        finish(bd,5);
+    }
