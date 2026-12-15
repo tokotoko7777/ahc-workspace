@@ -1,0 +1,63 @@
+[dev-results] 40 outputs
+dev-results saved -> extra: 10 cases 2,401,564 -> 2,399,610 (-0.081364%) 2W 8T 0L medDiff=0 extremeDiff=-1723/0 min/max ratio change=-0.549118%/+0.000000%
+   worst case 0000, seed=13338012880720815344, max 0.2210805 / 0.2331885 s, queries 3025 / 3025, fixed min 2,172,175
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/41, max 0/18
+dev-results saved -> cert: 10 cases 2,401,564 -> 2,295,669 (-4.409418%) 9W 1T 0L medDiff=-7168.5 extremeDiff=-34823/0 min/max ratio change=-11.098044%/+0.000000%
+   worst case 0006, seed=382680868680568745, max 0.2210805 / 0.2269204 s, queries 3025 / 3025, fixed min 2,172,175
+   cert: swaps 0 / 583, initial rejected 0 / 551, relays 0 / 32, left 0 / 0, checks 0 / 7259, projection sweeps 0/0, max 0/0
+   gap closed among same fixed groups 46.1639%
+dev-results extra -> cert: 10 cases 2,399,610 -> 2,295,669 (-4.331579%) 9W 1T 0L medDiff=-7168.5 extremeDiff=-33100/0 min/max ratio change=-10.607172%/+0.000000%
+   worst case 0006, seed=382680868680568745, max 0.2331885 / 0.2269204 s, queries 3025 / 3025, fixed min 2,172,175
+   cert: swaps 0 / 583, initial rejected 0 / 551, relays 0 / 32, left 0 / 0, checks 0 / 7259, projection sweeps 41/0, max 18/0
+[hold-results] 96 outputs
+hold-results saved -> extra: 24 cases 5,966,000 -> 5,955,985 (-0.167868%) 9W 15T 0L medDiff=0 extremeDiff=-3108/0 min/max ratio change=-1.036111%/+0.000000%
+   worst case 0001, seed=5069567557554310157, max 0.7094158 / 0.7222516 s, queries 7765 / 7765, fixed min 5,053,174
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/159, max 0/43
+hold-results saved -> cert: 24 cases 5,966,000 -> 5,594,745 (-6.222846%) 22W 2T 0L medDiff=-12200 extremeDiff=-34880/0 min/max ratio change=-11.053400%/+0.000000%
+   worst case 0013, seed=6648159187132508299, max 0.7094158 / 0.7094668 s, queries 7765 / 7765, fixed min 5,053,174
+   cert: swaps 0 / 1975, initial rejected 0 / 1884, relays 0 / 91, left 0 / 0, checks 0 / 89404, projection sweeps 0/0, max 0/0
+   gap closed among same fixed groups 40.6709%
+hold-results extra -> cert: 24 cases 5,955,985 -> 5,594,745 (-6.065160%) 22W 2T 0L medDiff=-12200 extremeDiff=-33470/0 min/max ratio change=-10.654180%/+0.000000%
+   worst case 0013, seed=6648159187132508299, max 0.7222516 / 0.7094668 s, queries 7765 / 7765, fixed min 5,053,174
+   cert: swaps 0 / 1975, initial rejected 0 / 1884, relays 0 / 91, left 0 / 0, checks 0 / 89404, projection sweeps 159/0, max 43/0
+[focus-dev-results] 20 outputs
+focus-dev-results standard -> focused: 10 cases 2,295,669 -> 2,266,718 (-1.261114%) 7W 3T 0L medDiff=-269 extremeDiff=-14317/0 min/max ratio change=-5.132406%/+0.000000%
+   worst case 0006, seed=382680868680568745, max 0.2296061 / 0.2899417 s, queries 3025 / 3025, fixed min 2,172,175
+   cert: swaps 583 / 620, initial rejected 551 / 586, relays 32 / 34, left 0 / 0, checks 7259 / 9716, projection sweeps 0/0, max 0/0
+   targeted 505/770 tail, prefix 2255, excluded target edge 164/505
+[focus-hold-results] 56 outputs
+focus-hold-results standard -> focused: 28 cases 6,920,543 -> 6,872,583 (-0.693009%) 14W 11T 3L medDiff=-41.5 extremeDiff=-11951/2096 min/max ratio change=-4.280510%/+0.452811%
+   worst case 0003, seed=1891304895640002886, max 0.6303598 / 0.7169355 s, queries 7744 / 7744, fixed min 6,373,548
+   cert: swaps 1626 / 1638, initial rejected 1552 / 1558, relays 74 / 80, left 0 / 0, checks 39826 / 40396, projection sweeps 0/0, max 0/0
+   targeted 1132/1871 tail, prefix 5873, excluded target edge 312/1132
+[bare-results] 36 outputs
+bare-results saved -> cert: 12 cases 3,074,292 -> 2,918,393 (-5.071054%) 12W 0T 0L medDiff=-10017.5 extremeDiff=-29640/-463 min/max ratio change=-9.665548%/-0.243337%
+   worst case 0009, seed=6502347840356272452, max 0.9128156 / 0.6822857 s, queries 3512 / 3512, fixed min 2,513,512
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+bare-results cert -> focused: 12 cases 2,918,393 -> 2,888,298 (-1.031218%) 6W 4T 2L medDiff=-35.5 extremeDiff=-11592/1870 min/max ratio change=-4.123946%/+0.379672%
+   worst case 0011, seed=3425765789993317933, max 0.6822857 / 0.9383607 s, queries 3512 / 3512, fixed min 2,513,512
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+bare-results saved -> focused: 12 cases 3,074,292 -> 2,888,298 (-6.049978%) 12W 0T 0L medDiff=-10511.5 extremeDiff=-40680/-463 min/max ratio change=-13.005819%/-0.243337%
+   worst case 0009, seed=6502347840356272452, max 0.9128156 / 0.9383607 s, queries 3512 / 3512, fixed min 2,513,512
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+[stress3-results] 9 outputs
+stress3-results saved -> cert: 3 cases 1,523,317 -> 1,457,848 (-4.297792%) 3W 0T 0L medDiff=-22511 extremeDiff=-24099/-18859 min/max ratio change=-4.663543%/-3.722161%
+   worst case 0001, seed=11817033403821545199, max 0.7732269 / 0.8551056 s, queries 1200 / 1200, fixed min 557,360
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+stress3-results cert -> focused: 3 cases 1,457,848 -> 1,460,820 (+0.203862%) 2W 0T 1L medDiff=-558 extremeDiff=-611/4141 min/max ratio change=-0.124022%/+0.848898%
+   worst case 0001, seed=11817033403821545199, max 0.8551056 / 0.8805219 s, queries 1200 / 1200, fixed min 557,360
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+stress3-results saved -> focused: 3 cases 1,523,317 -> 1,460,820 (-4.102692%) 3W 0T 0L medDiff=-23069 extremeDiff=-24710/-14718 min/max ratio change=-4.781782%/-2.904861%
+   worst case 0001, seed=11817033403821545199, max 0.7732269 / 0.8805219 s, queries 1200 / 1200, fixed min 557,360
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+[stress15-results] 9 outputs
+stress15-results saved -> cert: 3 cases 728,586 -> 656,705 (-9.865822%) 3W 0T 0L medDiff=-23324 extremeDiff=-25714/-22843 min/max ratio change=-10.658520%/-9.424341%
+   worst case 0001, seed=6904835956759927968, max 0.9282171 / 0.9203373 s, queries 1200 / 1200, fixed min 557,139
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+stress15-results cert -> focused: 3 cases 656,705 -> 628,608 (-4.278481%) 3W 0T 0L medDiff=-9036 extremeDiff=-10745/-8316 min/max ratio change=-4.985177%/-3.787920%
+   worst case 0001, seed=6904835956759927968, max 0.9203373 / 1.3599385 s, queries 1200 / 1200, fixed min 557,139
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+stress15-results saved -> focused: 3 cases 728,586 -> 628,608 (-13.722196%) 3W 0T 0L medDiff=-32360 extremeDiff=-36459/-31159 min/max ratio change=-15.112351%/-12.855275%
+   worst case 0001, seed=6904835956759927968, max 0.9282171 / 1.3599385 s, queries 1200 / 1200, fixed min 557,139
+   cert: swaps 0 / 0, initial rejected 0 / 0, relays 0 / 0, left 0 / 0, checks 0 / 0, projection sweeps 0/0, max 0/0
+Total checked solver outputs=266, max wall=1.3599385s
