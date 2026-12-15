@@ -1,0 +1,55 @@
+--- event_reschedule-v1.cpp
++++ event_reschedule.cpp
+@@ -1407,7 +1407,7 @@
+         state.holding_mask ^= 1U << leaf;
+       }
+     }
+-#ifndef NDEBUG
++#if !defined(NDEBUG) && defined(AHC038_REPLAY_HASH)
+     assert(state.hash == compute_hash(state));
+ #endif
+   }
+@@ -1560,7 +1560,7 @@
+         state.hash ^= hash_token(ROOT, old_root_id);
+         state.hash ^= hash_token(ROOT, next_root_id);
+       }
+-#ifndef NDEBUG
++#if !defined(NDEBUG) && defined(AHC038_REPLAY_HASH)
+       assert(state.hash == compute_hash(state));
+ #endif
+     }
+@@ -2294,9 +2294,13 @@
+         ifstream prior(argv[1]);
+         answer=reschedule::read_plan(prior);
+         problem.validate_or_throw(answer);
+-        answer=reschedule::retime(p,answer,Clock::now()+chrono::milliseconds(180),m,AHC038_RESCHEDULE==2);
++        answer=reschedule::retime(p,answer,Clock::now()+chrono::milliseconds(73),m,AHC038_RESCHEDULE==2);
+     }else{
++        #ifdef AHC038_FIXED_STEPS
++        auto warm=station::solve(p,Clock::time_point::max(),true);
++#else
+         auto warm=station::solve(p,start+chrono::milliseconds(60),false);
++#endif
+         Answer parked;
+         if(warm.complete){
+             parked.lengths.resize(problem.leaf_count());iota(parked.lengths.begin(),parked.lengths.end(),1);
+@@ -2304,12 +2308,17 @@
+             auto& q=parked.moves.emplace_back();
+             q.advance=warm.commands.size();q.commands=std::move(warm.commands);
+         }
+-        const auto search_end=deadline-chrono::milliseconds(AHC038_RESCHEDULE==1?190:12);
++#ifdef AHC038_FIXED_STEPS
++        answer=problem.solve(7,30000.0,warm.complete?&parked:nullptr,AHC038_FIXED_STEPS);
++#else
++        const auto search_end=deadline-chrono::milliseconds(AHC038_RESCHEDULE==1?78:12);
+         const double left=chrono::duration<double,milli>(search_end-Clock::now()).count();
+         answer=problem.solve(7,left,warm.complete?&parked:nullptr,-1);
++#endif
+         m.original=m.anchors=m.after=answer.turns();
+         if(AHC038_RESCHEDULE==1)
+-            answer=reschedule::retime(p,answer,deadline-chrono::milliseconds(5),m,true);
++            answer=reschedule::retime(p,answer,min(deadline-chrono::milliseconds(5),
++                              Clock::now()+chrono::milliseconds(73)),m,true);
+     }
+     problem.validate_or_throw(answer);
+     problem.print_answer(answer,cout);

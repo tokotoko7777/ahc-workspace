@@ -1,0 +1,8 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Submission: g++ -std=c++23 only, in-file GCC O3 pragma.
+Historical legacy reproduction uses the existing -O3 command; actual
+time-matched control and joint builds do not require any optimizer flags.
+Compiler -D flags only select study arms, instrumentation or fixed work.
+AMD EPYC 9V74 CPU7, sequential solver wall time, excluding the separate vis.
+Rust 1.100.0; official gen and vis via cargo --release --locked.
+Python 3.12.16, no third-party Python packages.
