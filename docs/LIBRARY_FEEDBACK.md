@@ -474,3 +474,10 @@
 | AHC030 | 候補マスク・観測尤度 | 複数油田の位置の直積が急増し、同じ範囲のマスク和も繰り返し計算する。 | 掘削への応答が同じ位置をまとめる。マスク和のキャッシュは固定仕事で速いが、時限付き採否への影響は別。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc030-finite-joint-posterior/LIBRARY_FEEDBACK.md) |
 | AHC031 | 境界の時系列DP | 隣接日の切断位置・幅の差で遷移が重く、日別の調整では全体の壁差分を扱いにくい。 | 通し壁で上下を分割。横壁の軌道を圧縮DPとし、実入力の固定仕事で照合。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc031-temporal-spine/LIBRARY_FEEDBACK.md) |
 | AHC048 | 長方形割当て・色近傍探索 | 余りから供給する先を一件ずつ決めると競合する。分数量り出しの候補列挙も重い。 | 制約内でまとめて割り当て、除外時も再解法を比較。分数レシピの照合にk-d木を試した。 [詳細](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves/LIBRARY_FEEDBACK.md) |
+
+## 再訪の所感：AHC051・054（2026-12-16 JST）
+
+| 問題 | 部品 | 不便 | 回避策・状態 |
+|---|---|---|---|
+| AHC051 | 二値分別器の合成 | 到達量を全再計算すると候補を増やせない。独立に選んだ出口同士が干渉する。 | 逆トポロジカル順で受け入れ判定を更新し、複数の分別器を合成。[差分テスト・部品案](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc051-dag-augmentation/LIBRARY_FEEDBACK.md) |
+| AHC054 | 迷路再生・接頭辞のキャッシュ | 似た候補を先頭から毎回再生する。同じ主路と異なる主路で、キャッシュ作成の割が違う。 | 変更が初めて見える時刻までを共有。固定仕事では同主路だけ高速になり、全体へは適用しない。[検証とヘッダ案](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc054-spine-portfolio/LIBRARY_FEEDBACK.md) |

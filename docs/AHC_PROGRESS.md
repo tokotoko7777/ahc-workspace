@@ -17,7 +17,9 @@
 - **再訪AHC030**：公式本番3,000件・ケース基準3件を全員に反映し、365,428,262,949→**686,012,826,122点（40位相当）**。首位 terry_u16 2,140,787,627,196点に未達。次は大きい場合の成分分布の畳み込みと掘削への切替。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/731ae499fa0f9249fc010940834e688e2c77a5a6/docs/ahc030-finite-joint-posterior/README.md)
 - **再訪AHC031**：本番2,000件で319,483,503,114→**356,103,335,894点（134位相当）**。首位saharan 1,722,250,219,489点に未達。ストレス12件で費用+5.44%のため既定は維持。次は固定幅での非連続な割当。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc031-temporal-spine/README.md)
 - **再訪AHC048**：本番2,000件で231,681,396,183→**234,169,781,763点（116位相当）**。首位montplusa 1,129,730,769,846点に未達。絶対費用−11.47%。次は分数の粒度を一部で増やし、不利な場合は整数側へ時間を返す。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves/README.md)
-- **再訪中：AHC051**。出口の相互作用への構造変更と、本番比較に使える公式データを調べる。
+- **再訪AHC051**：本番2,000件で432,743,277,594→**515,283,410,018点（76位相当）**。首位eijirou 1,721,504,233,142点に未達。使われていない分別器を撤去し、枝追加と3回多数決を併用。次は4台別々の型を選ぶ。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc051-dag-augmentation/README.md)
+- **再訪AHC054**：本番3,000件で523,712,642,212→**879,929,320,642点（265位相当）**。首位saharan 2,409,003,089,874点に未達。次は主路の両端を保った区間置換。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc054-spine-portfolio/README.md)
+- **再訪中：AHC017**。複数道路を同時に閉じたときの迂回を評価し、元本番の数値で比較できるか確認する。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 
