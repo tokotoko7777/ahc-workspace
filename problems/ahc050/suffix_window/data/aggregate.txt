@@ -1,0 +1,52 @@
+[dev-results] 8 cases / 24 official+independent outputs
+  adjacent: score=7,846,519 min=968,373 wall sum=13.640002s median=1.703387s max=1.710750s
+   sweeps=49, cut=8, w2=28,419, w4=0, p2=56,838, p4=0, accept2=12,787, accept4=0, escape4=0, moved34=0, gain=20.6564, gain4=0, gain_escape=0
+  four: score=7,840,260 min=966,716 wall sum=13.711188s median=1.705182s max=1.744683s
+   sweeps=13, cut=8, w2=0, w4=3,349, p2=0, p4=80,376, accept2=0, accept4=2,183, escape4=136, moved34=1,600, gain=12.4842, gain4=12.4842, gain_escape=1.6108
+  incumbent: score=7,830,640 min=964,836 wall sum=10.298732s median=1.301305s max=1.439761s
+  Equal common initial route signatures and scores in all cases.
+  incumbent -> adjacent: 7,830,640 -> 7,846,519, +0.20278%; 8W 0T 0L, median delta +1935.5, extremes +540/+3567, worst +0.05451% seed=5794009594061793577, ceiling-gap closing +9.37589%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->1.000000, 75% 0.996916->0.997671, 90% 0.955641->0.962591
+  incumbent -> four: 7,830,640 -> 7,840,260, +0.12285%; 8W 0T 0L, median delta +1163, extremes +209/+2596, worst +0.02110% seed=5794009594061793577, ceiling-gap closing +5.68021%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->1.000000, 75% 0.996916->0.997426, 90% 0.955641->0.959738
+  adjacent -> four: 7,846,519 -> 7,840,260, -0.07977%; 1W 0T 7L, median delta -680, extremes -1657/+64, worst -0.17111% seed=3158237171917895232, ceiling-gap closing -4.07803%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->1.000000, 75% 0.997671->0.997426, 90% 0.962591->0.959738
+[fast-dev-results] 8 cases / 32 official+independent outputs
+  adjacent: score=7,903,904 min=978,587 wall sum=8.721346s median=1.077081s max=1.328034s
+   sweeps=384, cut=0, w2=257,832, w4=0, p2=515,664, p4=0, accept2=119,389, accept4=0, escape4=0, moved34=0, gain=97.0116, gain4=0, gain_escape=0
+  fast_init: score=7,830,640 min=964,836 wall sum=2.342196s median=0.288301s max=0.353572s
+  four: score=7,921,515 min=982,338 wall sum=13.494148s median=1.704127s max=1.710805s
+   sweeps=344, cut=6, w2=74,625, w4=76,674, p2=149,250, p4=1.84018e+06, accept2=876, accept4=57,803, escape4=3,888, moved34=50,229, gain=119.93, gain4=119.811, gain_escape=6.44666
+  incumbent: score=7,830,640 min=964,836 wall sum=10.633240s median=1.326934s max=1.447655s
+  Frozen incumbent and pointer-kernel versions: all output bytes identical.
+  Equal common initial route signatures and scores in all cases.
+  incumbent -> adjacent: 7,830,640 -> 7,903,904, +0.93561%; 8W 0T 0L, median delta +10670.5, extremes +3801/+13751, worst +0.38371% seed=5794009594061793577, ceiling-gap closing +43.25933%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->0.999998, 75% 0.996916->0.998837, 90% 0.955641->0.980962
+  incumbent -> four: 7,830,640 -> 7,921,515, +1.16051%; 8W 0T 0L, median delta +13871.5, extremes +4185/+17502, worst +0.42247% seed=5794009594061793577, ceiling-gap closing +53.65789%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->0.999999, 75% 0.996916->0.999338, 90% 0.955641->0.988685
+  adjacent -> four: 7,903,904 -> 7,921,515, +0.22281%; 8W 0T 0L, median delta +2341.5, extremes +384/+3927, worst +0.03862% seed=5794009594061793577, ceiling-gap closing +18.32647%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 0.999998->0.999999, 75% 0.998837->0.999338, 90% 0.980962->0.988685
+[holdout-results] 18 cases / 54 official+independent outputs
+  adjacent: score=17,793,492 min=971,538 wall sum=30.689362s median=1.704263s max=1.710251s
+   sweeps=1,606, cut=17, w2=1.04715e+06, w4=0, p2=2.09429e+06, p4=0, accept2=449,815, accept4=0, escape4=0, moved34=0, gain=288.908, gain4=0, gain_escape=0
+  four: score=17,808,127 min=977,710 wall sum=30.726569s median=1.703391s max=1.723469s
+   sweeps=848, cut=18, w2=179,576, w4=185,075, p2=359,152, p4=4.4418e+06, accept2=2,140, accept4=141,934, escape4=9,369, moved34=123,328, gain=306.887, gain4=306.444, gain_escape=23.2857
+  incumbent: score=17,571,906 min=950,512 wall sum=5.231476s median=0.285911s max=0.409214s
+  Equal common initial route signatures and scores in all cases.
+  incumbent -> adjacent: 17,571,906 -> 17,793,492, +1.26102%; 18W 0T 0L, median delta +11803.5, extremes +1987/+26708, worst +0.19945% seed=6247312336710680136, ceiling-gap closing +51.76106%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 0.999999->1.000000, 75% 0.995265->0.998708, 90% 0.942199->0.982144
+  incumbent -> four: 17,571,906 -> 17,808,127, +1.34431%; 18W 0T 0L, median delta +12417.5, extremes +1847/+28171, worst +0.18540% seed=6247312336710680136, ceiling-gap closing +55.17970%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 0.999999->0.999998, 75% 0.995265->0.999118, 90% 0.942199->0.985512
+  adjacent -> four: 17,793,492 -> 17,808,127, +0.08225%; 9W 0T 9L, median delta +44, extremes -1255/+6172, worst -0.12720% seed=8337537418482269765, ceiling-gap closing +7.08689%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->0.999998, 75% 0.998708->0.999118, 90% 0.982144->0.985512
+[bare-results] 8 cases / 24 official+independent outputs
+  adjacent: score=7,918,696 min=976,063 wall sum=13.686581s median=1.703907s max=1.754936s
+  four: score=7,917,222 min=979,024 wall sum=13.639725s median=1.703374s max=1.710489s
+  incumbent: score=7,815,541 min=960,345 wall sum=2.327048s median=0.290607s max=0.365324s
+  incumbent -> adjacent: 7,815,541 -> 7,918,696, +1.31987%; 8W 0T 0L, median delta +11623, extremes +6845/+23895, worst +0.69168% seed=1242654631188011527, ceiling-gap closing +55.92300%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->0.999999, 75% 0.995305->0.998653, 90% 0.945662->0.981831
+  incumbent -> four: 7,815,541 -> 7,917,222, +1.30101%; 8W 0T 0L, median delta +11982, extremes +6250/+23016, worst +0.63156% seed=1242654631188011527, ceiling-gap closing +55.12390%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 1.000000->1.000000, 75% 0.995305->0.999137, 90% 0.945662->0.983278
+  adjacent -> four: 7,918,696 -> 7,917,222, -0.01861%; 2W 0T 6L, median delta -531, extremes -1937/+2961, worst -0.19517% seed=5223805933017761870, ceiling-gap closing -1.81295%
+  mean survival checkpoints: 25% 1.000000->1.000000, 50% 0.999999->1.000000, 75% 0.998653->0.999137, 90% 0.981831->0.983278
+All verified solver outputs=134, max wall=1.75493595s

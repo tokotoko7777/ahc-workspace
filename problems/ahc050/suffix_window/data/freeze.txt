@@ -1,0 +1,21 @@
+Freeze before making new holdout inputs: same fast initial five exact adjacent sweeps,
+then time-cap 1,700 ms for both; four-window offsets 0,2,1,3 with every third
+sweep exact adjacent; main control exact adjacent offsets 0,1. Only retire
+after 2/6 consecutive non-improving sweeps respectively, or at the time cap
+(the source loop safety limit is 1024, not the earlier artificial 48).
+An interrupted sweep preserves its certified prefix with the reference suffix.
+Frozen acceptance: all legal and below 2s, at least +0.05% total relative to the
+strong adjacency control, at least 11 wins out of the 18 unused official
+seed cases, and no individual deterioration >0.35%. No retuning on holdout.
+A dev-only 48-pass cap conferred extra wall time on the four-window arm;
+remove it for both before inspecting anything from holdout.
+6e32aa78bc9b331e41725497724997681ead96b38ecdfc532b85d2e8840cca2c  publication/incumbent.cpp
+da9a564551f42a90a1c846ac25c0478c3026a5ef0d9e8b5be900988dd78d1006  publication/unoptimized_study.cpp
+3243d938eeda65890a110c9dc6f1149c9fb84000a82649b35476199279aea13a  publication/final_solver.cpp
+26065b2aa3e11d99cb82d5ea58dbf432e127640974c96ad4ecaf881e2dac6d26  publication/make_study.py
+d0378a5161778097eda18b56e7da7605f596961ae3d685c4612117841f82ff55  publication/fast_patch.py
+555f87e23a4485f65b7aa57eebc89217336cdc3ac0b9c37e57f76dd3318237de  publication/fast_slide_grid.hpp
+797ec366f6f09e4ecc1afd0f6f25a5525512621f10d7be9bfb2d84edcd8ce7b9  publication/window.hpp
+c23a50d74ffe794ab0d8a038429168ec60d67c773cbf699e9633797f4d638972  publication/dev-seeds.txt
+d746cb428bc563ad9dd9058caa1460308c9995a052adac974a741f5ea9b28cfb  publication/holdout-seeds.txt
+7eba7d6a621b5e599150309d8f7c6c580b42c7518ab663caab6054fda09ec519  publication/bare-seeds.txt
