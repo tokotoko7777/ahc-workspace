@@ -1,0 +1,168 @@
+--- solver.cpp
++++ solver_v1.cpp
+@@ -80,7 +80,6 @@
+                 model[k]=k<4 ? .3+.7*u : .1+.4*u;
+             }
+         }
+-        prepare_groups();
+         return true;
+     }
+ 
+@@ -260,22 +259,9 @@
+         while(n--)lo&=lo-1;
+         return offset+__builtin_ctzll(lo);
+     }
+-    std::array<Mask,13> value_groups{};
+-    std::array<Mask,100> same_value{};
+-    void prepare_groups(){
+-        std::array<int,100> ids;
+-        std::iota(ids.begin(),ids.end(),0);
+-        std::stable_sort(ids.begin(),ids.end(),[&](int a,int b){return V[a]>V[b];});
+-        for(int i=0;i<100;++i)value_groups[i/8]|=bit(ids[i]);
+-        for(int i=0;i<100;){
+-            int j=i;Mask equal=0;
+-            while(j<100&&V[ids[i]]==V[ids[j]])equal|=bit(ids[j++]);
+-            for(;i<j;++i)same_value[ids[i]]=equal;
+-        }
+-    }
+     struct Compact {
+         std::array<Mask,8> mine{};
+-        Mask occupied=0,unclaimed=all,one=0,full=0;
++        Mask occupied=0;
+         std::array<uint8_t,100> owner{},level{};
+         std::array<int,8> piece{},score{};
+     };
+@@ -290,12 +276,7 @@
+         for(int i=0;i<100;++i){
+             const int p=cur.owner[i];
+             b.owner[i]=p<0?8:p;b.level[i]=cur.level[i];
+-            if(p>=0){
+-                Mask q=bit(i);b.mine[p]|=q;b.unclaimed^=q;
+-                b.score[p]+=V[i]*cur.level[i];
+-                if(cur.level[i]==1)b.one|=q;
+-                if(cur.level[i]==U)b.full|=q;
+-            }
++            if(p>=0){b.mine[p]|=bit(i);b.score[p]+=V[i]*cur.level[i];}
+         }
+         for(int i=0;i<M;++i)b.occupied|=bit(b.piece[i]);
+         return b;
+@@ -317,22 +298,12 @@
+             Mask q=bit(a);
+             if((dups&q)&&o!=p)continue;
+             if(o==p){
+-                if(lv<U){
+-                    ++b.level[a];b.score[p]+=V[a];
+-                    if(lv==1)b.one^=q;
+-                    if(lv+1==U)b.full|=q;
+-                }
++                if(lv<U)++b.level[a],b.score[p]+=V[a];
+             }else if(lv<=1){
+                 if(o<8)b.mine[o]^=q,b.score[o]-=V[a];
+-                else b.unclaimed^=q;
+-                b.one|=q;
+-                if(U==1)b.full|=q;
+                 b.owner[a]=p;b.level[a]=1;b.mine[p]|=q;b.score[p]+=V[a];
+             }else{
+-                --b.level[a];b.score[o]-=V[a];
+-                if(lv==2)b.one|=q;
+-                if(lv==U)b.full^=q;
+-                continue;
++                --b.level[a];b.score[o]-=V[a];continue;
+             }
+             b.occupied^=bit(b.piece[p]);b.occupied|=q;b.piece[p]=a;
+         }
+@@ -345,25 +316,20 @@
+     Greedy opponent(const Compact& b,int p,int model,double r1,double r2)const{
+         Mask choices=legal(b,p);
+         const auto& w=param[model];
++        std::array<int,5> vmax{0,0,0,0,0};
++        std::array<Mask,5> ties{};
++        for(Mask z=choices;z;){
++            int x=pull(z),o=b.owner[x],l=b.level[x];
++            int k=o==8?0:o==p?(l<U?1:4):(l==1?2:3);
++            int val=k==4?0:V[x];
++            if(val>vmax[k])vmax[k]=val,ties[k]=0;
++            if(val==vmax[k])ties[k]|=bit(x);
++        }
+         double best=-1;Mask winners=0;
+-        Mask us=choices&b.mine[p],empty=choices&b.unclaimed;
+-        Mask other=choices&~(us|empty);
+-        std::array<Mask,5> cats{empty,us&~b.full,other&b.one,other&~b.one,us&b.full};
+-        for(int i=0;i<5;++i)if(cats[i]){
+-            double wv=0;Mask ties=cats[i];
+-            if(i<4){
+-                int winner=-1,vmax=-1;
+-                for(Mask group:value_groups)if(Mask here=group&cats[i]){
+-                    for(;here;){
+-                        int x=pull(here);
+-                        if(V[x]>vmax)vmax=V[x],winner=x;
+-                    }
+-                    break;
+-                }
+-                wv=vmax*w[i];ties&=same_value[winner];
+-            }
+-            if(wv>best)best=wv,winners=0;
+-            if(wv==best)winners|=ties;
++        for(int k=0;k<5;++k)if(ties[k]){
++            const double v=k<4?vmax[k]*w[k]:0.;
++            if(v>best)best=v,winners=0;
++            if(v==best)winners|=ties[k];
+         }
+         Mask q=r1<w[4]?choices:winners;
+         return {winners,choices,w[4]/pop(choices),(1-w[4])/pop(winners),select(q,int(r2*pop(q)))};
+@@ -395,16 +361,13 @@
+         for(;mask;){
+             int a=pull(mask),o=b.owner[a],lv=b.level[a];
+             const Mask z=bit(a);
+-            double safe=1,once=0;
+-            for(int p=1;p<M;++p)if(foe[p].legal_mask&z){
+-                const double hit=(foe[p].mask&z?foe[p].chosen:0)+foe[p].random;
+-                once=once*(1-hit)+safe*hit;safe*=1-hit;
+-            }
++            double safe=1;
++            for(int p=1;p<M;++p)if(foe[p].legal_mask&z)safe*=1-(foe[p].mask&z?foe[p].chosen:0)-foe[p].random;
+             const double future=1.0-turn/100.;
+             double val=0;
+             double harm=o==8?0:(.40+.6*double(b.score[o])/high);
+             if(o==8)val=1.0+future*(.45+.16*(U-1));
+-            else if(o==0)val=(lv<U?1.:0.)+(style>=2?once:1-safe)*(style>=1?1.22:.78);
++            else if(o==0)val=(lv<U?1.:0.)+(1-safe)*(style>=1?1.22:.78);
+             else if(lv==1)val=1.0+(.75+.22*future)*harm;
+             else val=(.75+.4*future)*harm;
+             val*=V[a]*(o==0?1.:safe);
+@@ -427,7 +390,7 @@
+         const int high=*std::max_element(b.score.begin()+1,b.score.begin()+M);
+         return std::log1p(double(b.score[0])/high)*scale;
+     }
+-    int mode=0,budget_ms=750,shortlist=8,paths=44,depth_cap=10;
++    int mode=0,budget_ms=950,shortlist=8,paths=24,depth_cap=7;
+     uint32_t algorithm_seed=197512143;
+     long long visited=0,horizon_sum=0,finalists=0,shortfall=0,own_changes=0;
+     int ledger(const std::vector<std::pair<double,int>>& ranks,const std::array<Prob,8>& forecast_probs,
+@@ -471,7 +434,7 @@
+                         foe[p]=opponent(b,p,c.type[p],c.frame[d].r1[p],c.frame[d].r2[p]);
+                         actions[p]=foe[p].move;
+                     }
+-                    actions[0]=own(b,foe,t+d,mode>=6?2:mode>=3);
++                    actions[0]=own(b,foe,t+d,mode>=3);
+                     evolve(b,actions);++visited;
+                     if(d==horizon/2)integral=compact_value(b,scale);
+                 }
+@@ -479,7 +442,7 @@
+                 // First improvement snapshots stabilize the ranking at early, noisy turns.
+                 sum[j]+=horizon>2?.82*tail+.18*integral:tail;
+                 ++used[j];
+-                double blending=mode==4?.18:mode>=5?.65:.42;
++                double blending=mode==4?.18:mode==5?.65:.42;
+                 val[j]=sum[j]/used[j]+ranks[j].first*blending;
+             }
+             finish();
+@@ -604,7 +567,7 @@
+ int main(int argc,char** argv) {
+     std::ios::sync_with_stdio(false);std::cin.tie(nullptr);
+     Problem p;
+-    p.mode=6;
++    p.mode=3;
+ #ifdef STUDY
+     if(argc>1)p.mode=std::atoi(argv[1]);
+     if(argc>2)p.paths=std::atoi(argv[2]);

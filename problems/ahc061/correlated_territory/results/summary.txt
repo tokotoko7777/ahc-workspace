@@ -1,0 +1,50 @@
+dev
+ clone: n=12 pts=1217718 median_ms=25.891 max_ms=37.816
+ geo: n=12 pts=2046126 median_ms=163.938 max_ms=248.626
+ geo_high: n=12 pts=2199662 median_ms=155.583 max_ms=246.057
+ geo_low: n=12 pts=2125082 median_ms=166.264 max_ms=252.390
+ larger: n=12 pts=2464859 median_ms=429.415 max_ms=591.950
+ old: n=12 pts=1217718 median_ms=13.342 max_ms=41.769
+ one: n=12 pts=1577847 median_ms=51.843 max_ms=91.429
+ plain: n=12 pts=2064015 median_ms=153.088 max_ms=235.003
+ old->clone: delta=+0 (+0.0000%) 0W/12T/0L median=+0 worst=+0@61121500 best=+0@61121500
+ old->one: delta=+360129 (+29.5741%) 8W/0T/4L median=+25260.5 worst=-38636@61121510 best=+96170@61121500
+ one->plain: delta=+486168 (+30.8121%) 8W/0T/4L median=+24555 worst=-10304@61121500 best=+149010@61121508
+ plain->geo: delta=-17889 (-0.8667%) 5W/0T/7L median=-11847 worst=-41092@61121508 best=+106498@61121510
+ geo->geo_low: delta=+78956 (+3.8588%) 8W/0T/4L median=+7008 worst=-117875@61121510 best=+114027@61121502
+ geo->geo_high: delta=+153536 (+7.5037%) 8W/0T/4L median=+9357.5 worst=-34550@61121506 best=+103898@61121503
+ geo_high->larger: delta=+265197 (+12.0563%) 10W/0T/2L median=+18276 worst=-94827@61121503 best=+110102@61121502
+ old->larger: delta=+1247141 (+102.4162%) 12W/0T/0L median=+89800.5 worst=+10415@61121504 best=+282560@61121502
+dev-budget
+ collide750: n=12 pts=1877518 median_ms=758.333 max_ms=761.573
+ deep750: n=12 pts=1940093 median_ms=757.582 max_ms=765.666
+ fast_fixed: n=12 pts=2536060 median_ms=336.581 max_ms=466.072
+ fixed: n=12 pts=2464859 median_ms=326.960 max_ms=501.673
+ one750: n=12 pts=1484380 median_ms=757.998 max_ms=760.251
+ one750->deep750: delta=+455713 (+30.7006%) 11W/0T/1L median=+36261.5 worst=-2691@61121511 best=+79132@61121507
+ deep750->collide750: delta=-62575 (-3.2254%) 4W/2T/6L median=-983.5 worst=-60240@61121503 best=+26211@61121500
+ deep750->fixed: delta=+524766 (+27.0485%) 10W/0T/2L median=+43112.5 worst=-29619@61121503 best=+199268@61121502
+ collide750->fast_fixed: delta=+658542 (+35.0751%) 11W/0T/1L median=+40548 worst=-2375@61121506 best=+223880@61121502
+ fixed->fast_fixed: delta=+71201 (+2.8886%) 5W/6T/1L median=+0 worst=-12837@61121500 best=+44586@61121505
+holdout
+ candidate: n=24 pts=3947666 median_ms=351.198 max_ms=494.044
+ fixed: n=24 pts=3819136 median_ms=334.714 max_ms=514.229
+ old: n=24 pts=2977771 median_ms=14.213 max_ms=21.049
+ one750: n=24 pts=2975600 median_ms=757.211 max_ms=760.617
+ old->candidate: delta=+969895 (+32.5712%) 20W/0T/4L median=+31473 worst=-41818@61121704 best=+136705@61121721
+ one750->candidate: delta=+972066 (+32.6679%) 18W/0T/6L median=+31554.5 worst=-33434@61121714 best=+168178@61121709
+ fixed->candidate: delta=+128530 (+3.3654%) 10W/7T/7L median=+0 worst=-36585@61121715 best=+87588@61121704
+alternate
+ alternate: n=8 pts=1341069 median_ms=354.595 max_ms=468.927
+ candidate: n=8 pts=1316033 median_ms=341.017 max_ms=485.198
+ candidate->alternate: delta=+25036 (+1.9024%) 4W/0T/4L median=+6372 worst=-36976@61121707 best=+37902@61121701
+bare
+ candidate: n=8 pts=1389844 median_ms=331.682 max_ms=408.876
+ old: n=8 pts=1251788 median_ms=11.420 max_ms=22.900
+ old->candidate: delta=+138056 (+11.0287%) 7W/0T/1L median=+13203 worst=-21144@61122107 best=+56469@61122106
+distributed
+ candidate: n=50 pts=9831766 median_ms=321.715 max_ms=487.042
+ old: n=50 pts=6955046 median_ms=11.875 max_ms=25.027
+ old->candidate: delta=+2876720 (+41.3616%) 38W/0T/12L median=+38293.5 worst=-100430@39 best=+296258@25
+kernel same traces 12; full-process speed=1.2219x.
+verified=384 distinct=94 max_ms=765.6657
