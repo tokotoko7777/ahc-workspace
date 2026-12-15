@@ -1,0 +1,422 @@
+--- incumbent.cpp
++++ fast-only.cpp
+@@ -1,6 +1,15 @@
+ #pragma GCC optimize("O3")
+ #include <bits/stdc++.h>
+ using namespace std;
++#ifndef MIX_KIND
++#define MIX_KIND 2
++#endif
++#ifndef MIX_FAST
++#define MIX_FAST 1
++#endif
++#ifndef MIX_FRESH_CONTROL
++#define MIX_FRESH_CONTROL 0
++#endif
+ #ifndef POST_CAP
+ #define POST_CAP 8
+ #endif
+@@ -43,6 +52,7 @@
+   int phase_start=0,post_trials=0,post_keep=0,post_gain=0,post_fail=0;
+   int cache_hit=0,cache_write=0,cache_visits=0,order_tries=0,order_done=0;
+   int greedy=0,blocks=0,trials=0,metric=0,partition=0,strict=0,split=0,exact=0,optimistic=0,certified=0,win_g=0,win_p=0;
++  int mix_windows=0,mix_trials=0,mix_complete=0,mix_accept=0,mix_split=0,mix_gain=0;
+   int fixed_margin=0,full_local_gain=0,max_group=0,separate=0,realized_rides=0,live_exact=0;
+ };
+ struct Problem{
+@@ -491,9 +501,9 @@
+       return pair{cost[all],path};
+     }
+   };
+-  vector<Move> coordinated(Clock::time_point deadline,int mode,Stats& st,vector<Move> best)const{
++  vector<Move> coordinated(Clock::time_point deadline,int mode,Stats& st,vector<Move> best,uint32_t seed=0)const{
+     Ledger book(*this,deadline,st,mode);
+-    mt19937 rng(4242072);
++    mt19937 rng(4242072+seed);
+     const auto t0=Clock::now();
+     const auto span=deadline-t0;
+     for(int i=0;i<3&&Clock::now()<deadline;++i){
+@@ -566,10 +576,10 @@
+     follow(moves,a,home,r,g);
+     return true;
+   }
+-  vector<Move> retime(vector<Move> best,Clock::time_point end,Stats& st)const{
++  vector<Move> retime(vector<Move> best,Clock::time_point end,Stats& st,uint32_t seed=0)const{
+     auto packets=dissect(best);
+     int steady=best.size();
+-    mt19937 rng(909072);
++    mt19937 rng(909072+seed);
+     const auto rnd=[&](int x){return int(rng()%unsigned(x));};
+     while(Clock::now()<end&&!packets.empty()){
+       int have=packets.size(),l=rnd(have);
+@@ -644,44 +654,336 @@
+   }
+ 
+ 
++
++  struct ParityReach {
++    array<int16_t,2*V> dist,prev;
++    array<uint8_t,2*V> dir,len;
++  };
++  int take_step(int p,int d,int z)const{
++    while(z--&&p>=0)p=ray[p][d][0];
++    return p;
++  }
++  ParityReach parity_search(int src,int goal,int ban_a,int ban_b,int payload,const Sheet& g,int needed=-2)const{
++    ParityReach r;r.dist.fill(-1);
++    int16_t q[2*V];q[0]=src*2;r.dist[q[0]]=0;
++    int size=1;
++    int goal_found=0;
++    for(int j=0;j<size;++j){
++      const int node=q[j],p=node/2;
++      if(p==ban_a||p==ban_b)continue;
++      if(p==goal && (needed==-1||needed==(node&1)||(needed==-2&&++goal_found==2)))break;
++      int stride=1+(g[p]>=0);
++      for(int d=0;d<4;++d)for(int z=0;z<stride;++z){
++        int x=ray[p][d][z];if(x<0||(payload>=8&&g[x]>=0))continue;
++        int y=2*x+((node&1)^1);if(r.dist[y]>=0)continue;
++        r.dist[y]=r.dist[node]+1;r.prev[y]=node;r.dir[y]=d;r.len[y]=z+1;
++        q[size++]=y;
++      }
++    }
++    return r;
++  }
++  vector<Move> parity_route(int from,int to,const ParityReach& r,const Sheet& g)const{
++    vector<Move> v;
++    assert(r.dist[to]>=0);
++    while(to!=from*2){int x=r.prev[to];v.push_back({short(x/2),uint8_t(g[x/2]>=0),r.dir[to],r.len[to]});to=x;}
++    reverse(v.begin(),v.end());return v;
++  }
++  Sheet home_back(int h,const Sheet& g)const{
++    Sheet dist;dist.fill(-1);dist[h]=0;
++    short q[V];q[0]=h;int size=1;
++    for(int j=0;j<size;++j){
++       int u=q[j];
++       for(int d=0;d<4;++d)for(int z=0;z<2;++z){
++          int v=ray[u][d][z];if(v<0||dist[v]>=0||(z&&g[v]<0))continue;
++          dist[v]=dist[u]+1;q[size++]=v;
++       }
++    }
++    return dist;
++  }
++  vector<Move> finish_block(int p,int h,const Sheet& g,const Sheet& dist)const{
++    vector<Move> a;
++    while(p!=h){
++       bool ok=false;
++       for(int d=0;d<4&&!ok;++d)for(int z=0;z<=int(g[p]>=0);++z){
++          int v=ray[p][d][z];if(v<0||dist[v]<0||dist[v]+1!=dist[p])continue;
++          a.push_back({short(p),uint8_t(g[p]>=0),uint8_t(d),uint8_t(z+1)});p=v;ok=true;break;
++       }
++       assert(ok);
++    }
++    return a;
++  }
++  struct MixedResult{vector<Move> ops;int split=-1;};
++  MixedResult mixed_order(const Route& route,const Sheet& ground,int ca,int cb,bool allow_split,
++                          Clock::time_point stop,bool shortcut=MIX_FAST)const{
++    if(route.empty()||route.size()>8)return {};
++    const int ha=homes[ca],hb=homes[cb];
++    int n=1,at=route.front(),cnt[2]={};++cnt[ground[at]==cb];
++    auto g=ground;g[at]=-1;
++    struct Item{int pat=-1;vector<Move> a;};
++    array<Item,2> cur;
++    cur[ground[at]==cb].pat=ground[at]==cb;
++    const auto flip=[](int pat,int m){int r=0;for(int j=0;j<m;++j)r=(r<<1)|(pat>>j&1);return r;};
++    for(size_t i=1;i<route.size();++i){
++       if(Clock::now()>=stop)return {};
++       const int u=route[i],k=g[u]==cb;
++       if(g[u]!=ca&&g[u]!=cb)return {};
++       // New pickups are appended at bottom, so the current bottom color is
++       // unique. Before mixing, either parity has the same payload.
++       int required=-2;
++       if(shortcut) {
++          required=-1;
++          if(cnt[0]&&cnt[1]){int bottom=cur[0].pat>=0?0:1;required=(k!=bottom);}
++       }
++       const auto reach=parity_search(at,u,ha,hb,n,g,required);
++       array<Item,2> next;
++       for(int p=0;p<=1;++p)if(reach.dist[2*u+p]>=0){
++          auto piece=parity_route(at,2*u+p,reach,g);
++          for(const auto& x:cur)if(x.pat>=0){
++             int pat=k+2*(p?flip(x.pat,n):x.pat);
++             if(popcount(unsigned(pat^(pat>>1))&((1u<<n)-1u))>1)continue;
++             auto& y=next[pat&1];
++             if(y.pat<0||x.a.size()+piece.size()<y.a.size()){
++                 y.pat=pat;y.a=x.a;y.a.insert(y.a.end(),piece.begin(),piece.end());
++             }
++          }
++       }
++       cur=move(next);if(cur[0].pat<0&&cur[1].pat<0)return {};
++       ++cnt[k];++n;at=u;g[u]=-1;
++    }
++    if(!cnt[0]||!cnt[1])return {};
++    const auto a=home_back(ha,g),b=home_back(hb,g);
++    const auto r=parity_search(at,-1,ha,hb,n,g);
++    MixedResult best;
++    int cost=1000000;
++    for(int c=0;c<=1;++c){
++       int h=c?hb:ha,other=c?ha:hb;
++       const auto& z=c?a:b;
++       for(int p=0;p<=1;++p){
++          int t=r.dist[2*h+p];
++          if(t<0)continue;
++          for(const auto& x:cur)if(x.pat>=0){
++             int top=(x.pat>>(p?0:n-1))&1;
++             vector<Move> extra;
++             int go=h,flag=0;
++             if(top!=c){
++                if(!allow_split)continue;
++                int bestd=20000,d=-1,step=-1;
++                for(int j=0;j<4;++j)for(int l=1;l<=cnt[c]+1;++l){
++                   int dest=take_step(h,j,l);
++                   if(dest<0)break;
++                   if(z[dest]>=0&&1+z[dest]<bestd){
++                      bestd=1+z[dest];d=j;step=l;go=dest;
++                   }
++                }
++                if(d<0)continue;
++                extra.push_back({short(h),uint8_t(cnt[c]),uint8_t(d),uint8_t(step)});
++                flag=1;
++             }
++             int total=int(x.a.size())+t+z[go]+flag;
++             if(total>=cost)continue;
++             cost=total;
++             auto route_tail=parity_route(at,2*h+p,r,g);
++             auto finish=finish_block(go,other,g,z);
++             best.ops=x.a;
++             best.ops.insert(best.ops.end(),route_tail.begin(),route_tail.end());
++             best.ops.insert(best.ops.end(),extra.begin(),extra.end());
++             best.ops.insert(best.ops.end(),finish.begin(),finish.end());
++             assert(int(best.ops.size())==cost);
++             best.split=flag;
++          }
++       }
++    }
++    return best;
++  }
++  // All non-member slimes keep their exact height and order at the boundary.
++  bool boundary_ok(const Sheet& start,const Sheet& target,const vector<Move>& moves)const{
++    array<uint32_t,V> board{};
++    array<int8_t,V> home;home.fill(-1);
++    for(int p=0;p<s;++p)if(start[p]>=0)board[p]=uint32_t(start[p]+1);
++    for(int c=0;c<K;++c)home[homes[c]]=c+1;
++    auto height=[](uint32_t w){return (bit_width(w)+3)/4;};
++    auto pop=[&](int p){
++       if(home[p]<0)return;
++       uint32_t& word=board[p];
++       while(word){
++          auto b=4*(height(word)-1);
++          if(int(word>>b)!=home[p])break;
++          word&=(uint32_t(1)<<b)-1;
++       }
++    };
++    for(const auto m:moves){
++       int u=m.p;if(u<0||u>=s||m.d>=4||m.k>=height(board[u])||!m.z||m.z>m.k+1)return false;
++       int v=take_step(u,m.d,m.z);if(v<0)return false;
++       int h=height(board[u]),g=height(board[v]),cnt=h-m.k;
++       if(g+cnt>8)return false;
++       const uint32_t w=board[u];
++       for(int j=0;j<cnt;++j)board[v]|=((w>>(4*(h-1-j)))&15u)<<(4*(g+j));
++       board[u]&=(uint32_t(1)<<(4*m.k))-1;
++       pop(u);pop(v);
++    }
++    for(int i=0;i<s;++i)if(board[i]!=(target[i]<0?0u:uint32_t(target[i]+1)))return false;
++    return true;
++  }
++  using Arcs=bitset<1600>;
++  Arcs footprint(const vector<Move>& route)const{
++     Arcs s;
++     for(const auto& a:route){
++        int from=a.p;
++        for(int z=0;z<a.z;++z){
++           int next=ray[from][a.d][0];
++           int low=min(next,from);
++           s[4*low+(next-from==n||from-next==n)]=true;
++           from=next;
++        }
++     }
++     return s;
++  }
++  struct Unit{Route nodes;vector<Move> ops;bool mixed=false;int split=0;};
++  vector<Move> mixed_retime(const vector<Move>& solution,Clock::time_point end,Stats& st,uint32_t seed)const{
++    const auto org=dissect(solution);
++    vector<Unit> a;for(auto& p:org)a.push_back({p.nodes,p.moves});
++    mt19937 rnd(seed);
++    int accepted_total=0;
++    for(int batch=0;batch<24&&Clock::now()<end;++batch){
++      struct Pick{int s,t,merit;};vector<Pick> menu;
++      vector<Arcs> arc(a.size());for(size_t i=0;i<a.size();++i)arc[i]=footprint(a[i].ops);
++      for(int i=0;i<(int)a.size();++i)for(int j=i+1;j<(int)a.size()&&j<i+7;++j){
++         if(a[j].mixed||a[i].mixed)break;
++         int c=g0[a[i].nodes[0]],d=g0[a[j].nodes[0]];
++         if(c==d||a[i].nodes.size()+a[j].nodes.size()>8)continue;
++         int shared=(arc[i]&arc[j]).count();
++         int u=a[i].nodes.back(),v=a[j].nodes.back(),spread=abs(u/n-v/n)+abs(u%n-v%n);
++         if(shared==0&&spread>2)continue;
++         int key=shared*110-spread*10-8*(j-i)+rnd()%53;
++         if(key<0)continue;
++         menu.push_back({i,j,key});
++      }
++      if(batch==0)st.mix_windows+=menu.size();
++      sort(menu.begin(),menu.end(),[](const auto& a,const auto& b){return a.merit>b.merit;});
++      if(menu.empty())break;
++      bool anything=false;
++      // Advance the top of the priority list between deterministic restarts.
++      const int base=min((int)menu.size()-1,batch*7);
++      for(int pick=base;pick<int(menu.size())&&pick<base+18;++pick){
++        if(Clock::now()>=end)break;
++        const auto sw=menu[pick];int lo=sw.s,hi=sw.t;
++        Sheet before=g0;
++        for(int i=0;i<lo;++i)for(int z:a[i].nodes)before[z]=-1;
++        Sheet after=before;
++        int old=0;
++        for(int i=lo;i<=hi;++i){old+=a[i].ops.size();for(int z:a[i].nodes)after[z]=-1;}
++        const auto& left=a[lo].nodes;
++        const auto& right=a[hi].nodes;
++        const int ca=g0[left[0]],cb=g0[right[0]];
++        Route all=left;all.insert(all.end(),right.begin(),right.end());
++        vector<Unit> replacement;int gain=0,chosen_split=0;
++        for(int late:{0,1}){
++          Sheet start=before;
++          vector<Unit> rest;
++          int remainder=0,okay=1;
++          if(late)for(int i=lo+1;i<hi;++i){
++              Unit q{a[i].nodes,{}};
++              if(!packet_path(q.nodes,start,q.ops)){okay=0;break;}
++              remainder+=q.ops.size();rest.push_back(move(q));
++          }
++          if(!okay)continue;
++          for(int v=0;v<9&&! (Clock::now()>=end);++v){
++              Route X=left,Y=right;
++              if(v&1)swap(X,Y);
++              if(v&2)reverse(X.begin(),X.end());
++              if(v&4)reverse(Y.begin(),Y.end());
++              Route ord=X;
++              if(v==8&&X.size()+Y.size()>=3)ord.insert(ord.end()-1,Y.begin(),Y.end());
++              else ord.insert(ord.end(),Y.begin(),Y.end());
++              ++st.mix_trials;
++              auto r=mixed_order(ord,start,ca,cb,MIX_KIND>=2,end);
++              if(r.ops.empty())continue;
++              ++st.mix_complete;
++              vector<Unit> whole=rest;
++              int sum=remainder+r.ops.size();
++              Unit mixed{all,move(r.ops),true,r.split};
++              if(late)whole.push_back(move(mixed));
++              else {
++                  whole.push_back(move(mixed));Sheet g=start;
++                  for(int p:all)g[p]=-1;
++                  for(int i=lo+1;i<hi;++i){
++                     Unit q{a[i].nodes,{}};
++                     if(!packet_path(q.nodes,g,q.ops)){sum=old+1;break;}
++                     sum+=q.ops.size();whole.push_back(move(q));
++                  }
++              }
++              if(old-sum<=gain)continue;
++              vector<Move> test;
++              for(const auto& q:whole)test.insert(test.end(),q.ops.begin(),q.ops.end());
++              if(!boundary_ok(before,after,test))std::abort();
++              replacement=move(whole);gain=old-sum;chosen_split=r.split;
++          }
++        }
++        if(gain>0){
++            st.mix_gain+=gain;st.mix_accept++;st.mix_split+=chosen_split;
++            a.erase(a.begin()+lo,a.begin()+hi+1);
++            a.insert(a.begin()+lo,make_move_iterator(replacement.begin()),make_move_iterator(replacement.end()));
++            anything=true;accepted_total+=gain;
++            break;
++        }
++      }
++      if(!anything&&base>=int(menu.size())-3)break;
++    }
++    vector<Move> result;
++    result.reserve(solution.size()-accepted_total);
++    for(auto& u:a)result.insert(result.end(),u.ops.begin(),u.ops.end());
++    assert(result.size()+accepted_total==solution.size());
++    return result;
++  }
++
+ };
+ }
++
+ int main(){
+-  const auto start=Clock::now(),deadline=start+chrono::milliseconds(BUDGET_MS);
++  const auto start=Clock::now(),stop=start+chrono::milliseconds(BUDGET_MS);
+   ios::sync_with_stdio(false);cin.tie(nullptr);
+-  Problem p;p.read();
+-  auto best=p.greedy_itinerary(deadline);
+-  const int frozen=best.size();
+-  Stats st;
+-  const auto end_phase=POST_MODE?deadline-chrono::milliseconds(BUDGET_MS*POST_SHARE/100):deadline;
+-  if constexpr(MODE>=7)best=p.coordinated(end_phase,MODE,st,move(best));
+-  else for(int t=0;FIXED_TRIALS?t<FIXED_TRIALS:Clock::now()<deadline;++t){
+-    vector<Move> a;
+-    const bool group=MODE!=0&&(t==0||t%3!=2);
+-    if(group){
+-      a=p.block_itinerary(deadline,t,MODE,st);
+-      if(a.empty())break;
+-      ++st.trials;
+-    }else{
+-      a=p.greedy_itinerary(deadline,t+1);
+-      if(a.empty())break;
+-      ++st.greedy;
+-    }
+-    if(a.size()<best.size()){best=move(a);if(group)++st.win_p;else ++st.win_g;}
+-  }
+-  st.phase_start=best.size();
+-  if constexpr(POST_MODE)best=p.retime(move(best),deadline,st);
+-  cerr<<"frozen="<<frozen<<" moves="<<best.size()<<" greedy="<<st.greedy<<" blocks="<<st.blocks
+-      <<" route_trials="<<st.trials<<" metric="<<st.metric<<" partitions="<<st.partition
+-      <<" strict="<<st.strict<<" split="<<st.split<<" exact="<<st.exact
+-      <<" stable="<<st.certified<<" optimistic="<<st.optimistic
+-      <<" g_improve="<<st.win_g<<" p_improve="<<st.win_p<<" max_group="<<st.max_group
+-      <<" fixed_delta="<<st.fixed_margin<<" local_gain="<<st.full_local_gain<<" live="<<st.live_exact
+-      <<" cache_hit="<<st.cache_hit<<" cache_write="<<st.cache_write
+-      <<" order_try="<<st.order_tries<<" order_done="<<st.order_done<<" order_states="<<st.cache_visits
+-      <<" phase_start="<<st.phase_start<<" post_trials="<<st.post_trials
+-      <<" post_keep="<<st.post_keep<<" post_gain="<<st.post_gain<<" post_fail="<<st.post_fail
++  Problem p;p.read();Stats st;
++  auto front=[&](Clock::time_point end,uint32_t seed) {
++     auto plan=p.greedy_itinerary(end);
++     const auto t=Clock::now(),mid=t+(end-t)*6/10;
++     if(t<end)plan=p.coordinated(mid,7,st,move(plan),seed);
++     if(Clock::now()<end)plan=p.retime(move(plan),end,st,seed);
++     return plan;
++  };
++  auto first=front(start+chrono::milliseconds(BUDGET_MS*38/100),0);
++  auto second=front(start+chrono::milliseconds(BUDGET_MS*61/100),8301);
++  if(second.size()<first.size())first.swap(second);
++  const int frozen=first.size(),alternate=second.size();
++  st.phase_start=frozen;
++  auto best=first;
++  const auto mid=start+chrono::milliseconds(BUDGET_MS*76/100);
++  auto a=p.retime(first,mid,st,11241);
++  if(a.size()<best.size())best=a;
++  if constexpr(MIX_KIND==0){
++     const auto more=start+chrono::milliseconds(BUDGET_MS*92/100);
++     auto x=p.retime(move(a),more,st,19401);
++     if(x.size()<best.size())best=move(x);
++     if constexpr(MIX_FRESH_CONTROL){
++       auto y=front(stop,40924);if(y.size()<best.size())best=move(y);
++     }else{
++       auto y=p.retime(move(second),stop,st,40924);if(y.size()<best.size())best=move(y);
++     }
++  }else{
++     auto x=p.mixed_retime(a,start+chrono::milliseconds(BUDGET_MS*94/100),st,6251874);
++     if(x.size()<best.size())best=move(x);
++     auto y=p.mixed_retime(second,stop,st,65731);
++     if(y.size()<best.size())best=move(y);
++     if(Clock::now()<stop){
++       auto z=p.retime(move(a),stop,st,40924);
++       if(z.size()<best.size())best=move(z);
++     }
++  }
++  cerr<<"frozen="<<frozen<<" second="<<alternate<<" moves="<<best.size()<<" greedy="<<st.greedy
++      <<" phase_start="<<st.phase_start<<" post_trials="<<st.post_trials<<" post_keep="<<st.post_keep
++      <<" post_gain="<<st.post_gain<<" post_fail="<<st.post_fail
++      <<" mix_windows="<<st.mix_windows<<" mix_trials="<<st.mix_trials<<" mix_complete="<<st.mix_complete
++      <<" mix_accept="<<st.mix_accept<<" mix_split="<<st.mix_split<<" mix_gain="<<st.mix_gain
+       <<" usec="<<chrono::duration_cast<chrono::microseconds>(Clock::now()-start).count()<<'\n';
+   for(auto m:best)cout<<m.p/p.n<<' '<<m.p%p.n<<' '<<int(m.k)<<' '<<dirs[m.d]<<' '<<int(m.z)<<'\n';
++  return 0;
+ }
+-
