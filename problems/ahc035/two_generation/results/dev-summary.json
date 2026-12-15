@@ -1,0 +1,335 @@
+{
+  "prior": {
+    "n": 8,
+    "max_time": 0.051311,
+    "median_time": 0.0501635,
+    "score": 6890553,
+    "mean_score": 861319.125,
+    "mean_t9": 760.625,
+    "mean_t9_ceiling": 869.375,
+    "mean_final_ceiling": 865.375,
+    "chosen": 0,
+    "min_scenarios": 0,
+    "median_scenarios": 0.0,
+    "changed": 0,
+    "complete_continuations": 0
+  },
+  "copy": {
+    "n": 8,
+    "max_time": 0.144313,
+    "median_time": 0.09828100000000001,
+    "score": 6890553,
+    "mean_score": 861319.125,
+    "mean_t9": 760.625,
+    "mean_t9_ceiling": 869.375,
+    "mean_final_ceiling": 865.375,
+    "chosen": 0,
+    "min_scenarios": 0,
+    "median_scenarios": 0.0,
+    "changed": 0,
+    "complete_continuations": 0
+  },
+  "one": {
+    "n": 8,
+    "max_time": 1.565563,
+    "median_time": 1.552896,
+    "score": 6871817,
+    "mean_score": 858977.125,
+    "mean_t9": 759.5,
+    "mean_t9_ceiling": 874.375,
+    "mean_final_ceiling": 869.875,
+    "chosen": 5,
+    "min_scenarios": 40111,
+    "median_scenarios": 40828.5,
+    "changed": 0,
+    "complete_continuations": 0
+  },
+  "two": {
+    "n": 8,
+    "max_time": 1.56214,
+    "median_time": 1.5523894999999999,
+    "score": 6925641,
+    "mean_score": 865705.125,
+    "mean_t9": 762.75,
+    "mean_t9_ceiling": 871.5,
+    "mean_final_ceiling": 867.625,
+    "chosen": 6,
+    "min_scenarios": 34,
+    "median_scenarios": 35.5,
+    "changed": 2,
+    "complete_continuations": 2264
+  },
+  "long": {
+    "n": 8,
+    "max_time": 1.563509,
+    "median_time": 1.556702,
+    "score": 6839809,
+    "mean_score": 854976.125,
+    "mean_t9": 758.375,
+    "mean_t9_ceiling": 867.375,
+    "mean_final_ceiling": 863.5,
+    "chosen": 8,
+    "min_scenarios": 111,
+    "median_scenarios": 118.0,
+    "changed": 0,
+    "complete_continuations": 0
+  },
+  "one_vs_prior": {
+    "delta": -18736,
+    "relative": -0.0027190851010071323,
+    "mean_difference": -2342,
+    "median_delta": 0.0,
+    "wtl": [
+      2,
+      3,
+      3
+    ],
+    "worst": -21890,
+    "best": 13029,
+    "unchanged_t8_layout": 3,
+    "losses": [
+      {
+        "seed": "10412137180084705724",
+        "score_from": 879610,
+        "score_to": 868764,
+        "delta": -10846,
+        "prefix": "b15ff69f9503ce1662242f447a538d0cc5e10717a0cac28bdda3197af5db2313",
+        "t9_from": 778,
+        "t9_to": 765
+      },
+      {
+        "seed": "10575774160886626512",
+        "score_from": 857143,
+        "score_to": 835253,
+        "delta": -21890,
+        "prefix": "41054850b78163dedc4ed4599a12d8b33b6ebf5114f19164c6621b3fe6f0b7d7",
+        "t9_from": 702,
+        "t9_to": 717
+      },
+      {
+        "seed": "3175327999698892846",
+        "score_from": 874587,
+        "score_to": 873487,
+        "delta": -1100,
+        "prefix": "f5f35be1562c2ef41a37a5b68292ea499099579043b5af338e25273812258fd2",
+        "t9_from": 795,
+        "t9_to": 760
+      }
+    ]
+  },
+  "two_vs_prior": {
+    "delta": 35088,
+    "relative": 0.005092189262603452,
+    "mean_difference": 4386,
+    "median_delta": 518.0,
+    "wtl": [
+      4,
+      2,
+      2
+    ],
+    "worst": -17601,
+    "best": 27273,
+    "unchanged_t8_layout": 2,
+    "losses": [
+      {
+        "seed": "10412137180084705724",
+        "score_from": 879610,
+        "score_to": 868764,
+        "delta": -10846,
+        "prefix": "b15ff69f9503ce1662242f447a538d0cc5e10717a0cac28bdda3197af5db2313",
+        "t9_from": 778,
+        "t9_to": 765
+      },
+      {
+        "seed": "3175327999698892846",
+        "score_from": 874587,
+        "score_to": 856986,
+        "delta": -17601,
+        "prefix": "f5f35be1562c2ef41a37a5b68292ea499099579043b5af338e25273812258fd2",
+        "t9_from": 795,
+        "t9_to": 775
+      }
+    ]
+  },
+  "long_vs_prior": {
+    "delta": -50744,
+    "relative": -0.007364285566049633,
+    "mean_difference": -6343,
+    "median_delta": -9857.5,
+    "wtl": [
+      3,
+      0,
+      5
+    ],
+    "worst": -31488,
+    "best": 24845,
+    "unchanged_t8_layout": 0,
+    "losses": [
+      {
+        "seed": "7246276813660965090",
+        "score_from": 836423,
+        "score_to": 826609,
+        "delta": -9814,
+        "prefix": "b526c464578a57deb968933a971092f85699c06742d8ed5b7adc1320bff33257",
+        "t9_from": 761,
+        "t9_to": 742
+      },
+      {
+        "seed": "10412137180084705724",
+        "score_from": 879610,
+        "score_to": 859002,
+        "delta": -20608,
+        "prefix": "b15ff69f9503ce1662242f447a538d0cc5e10717a0cac28bdda3197af5db2313",
+        "t9_from": 778,
+        "t9_to": 777
+      },
+      {
+        "seed": "10575774160886626512",
+        "score_from": 857143,
+        "score_to": 839862,
+        "delta": -17281,
+        "prefix": "41054850b78163dedc4ed4599a12d8b33b6ebf5114f19164c6621b3fe6f0b7d7",
+        "t9_from": 702,
+        "t9_to": 682
+      },
+      {
+        "seed": "3175327999698892846",
+        "score_from": 874587,
+        "score_to": 864686,
+        "delta": -9901,
+        "prefix": "f5f35be1562c2ef41a37a5b68292ea499099579043b5af338e25273812258fd2",
+        "t9_from": 795,
+        "t9_to": 772
+      },
+      {
+        "seed": "2321698673144519652",
+        "score_from": 855592,
+        "score_to": 824104,
+        "delta": -31488,
+        "prefix": "3d4f6d1af491ac416f58e49e8fd88df421ce130c94c8c8e506ce5dc6f660dd6b",
+        "t9_from": 769,
+        "t9_to": 764
+      }
+    ]
+  },
+  "two_vs_one": {
+    "delta": 53824,
+    "relative": 0.00783257179287516,
+    "mean_difference": 6728,
+    "median_delta": 0.0,
+    "wtl": [
+      3,
+      3,
+      2
+    ],
+    "worst": -16501,
+    "best": 27273,
+    "unchanged_t8_layout": 3,
+    "losses": [
+      {
+        "seed": "13501530473729731345",
+        "score_from": 835404,
+        "score_to": 834369,
+        "delta": -1035,
+        "prefix": "00f64865ef3e46d9d13677c4baa92cdeee57212acd0982ae1de73ccb183f9eab",
+        "t9_from": 798,
+        "t9_to": 786
+      },
+      {
+        "seed": "3175327999698892846",
+        "score_from": 873487,
+        "score_to": 856986,
+        "delta": -16501,
+        "prefix": "f5f35be1562c2ef41a37a5b68292ea499099579043b5af338e25273812258fd2",
+        "t9_from": 760,
+        "t9_to": 775
+      }
+    ]
+  },
+  "two_vs_long": {
+    "delta": 85832,
+    "relative": 0.012548888426562788,
+    "mean_difference": 10729,
+    "median_delta": 13231.0,
+    "wtl": [
+      6,
+      0,
+      2
+    ],
+    "worst": -23809,
+    "best": 44517,
+    "unchanged_t8_layout": 0,
+    "losses": [
+      {
+        "seed": "13501530473729731345",
+        "score_from": 858178,
+        "score_to": 834369,
+        "delta": -23809,
+        "prefix": "00f64865ef3e46d9d13677c4baa92cdeee57212acd0982ae1de73ccb183f9eab",
+        "t9_from": 783,
+        "t9_to": 786
+      },
+      {
+        "seed": "3175327999698892846",
+        "score_from": 864686,
+        "score_to": 856986,
+        "delta": -7700,
+        "prefix": "f5f35be1562c2ef41a37a5b68292ea499099579043b5af338e25273812258fd2",
+        "t9_from": 772,
+        "t9_to": 775
+      }
+    ]
+  },
+  "one_vs_long": {
+    "delta": 32008,
+    "relative": 0.0046796628385383275,
+    "mean_difference": 4001,
+    "median_delta": 2096.0,
+    "wtl": [
+      4,
+      0,
+      4
+    ],
+    "worst": -22774,
+    "best": 44517,
+    "unchanged_t8_layout": 0,
+    "losses": [
+      {
+        "seed": "13501530473729731345",
+        "score_from": 858178,
+        "score_to": 835404,
+        "delta": -22774,
+        "prefix": "00f64865ef3e46d9d13677c4baa92cdeee57212acd0982ae1de73ccb183f9eab",
+        "t9_from": 783,
+        "t9_to": 798
+      },
+      {
+        "seed": "10575774160886626512",
+        "score_from": 839862,
+        "score_to": 835253,
+        "delta": -4609,
+        "prefix": "41054850b78163dedc4ed4599a12d8b33b6ebf5114f19164c6621b3fe6f0b7d7",
+        "t9_from": 682,
+        "t9_to": 717
+      },
+      {
+        "seed": "14759986625517127658",
+        "score_from": 891232,
+        "score_to": 885683,
+        "delta": -5549,
+        "prefix": "9e0af6d38ca0b37e26d402f130154aa7c65f9b16154f7f1a60bb6db5fdf912a1",
+        "t9_from": 788,
+        "t9_to": 759
+      },
+      {
+        "seed": "12625764079471653705",
+        "score_from": 876136,
+        "score_to": 868182,
+        "delta": -7954,
+        "prefix": "ebbf29f5f6ef605de3a9bf9c9c0f35496041d319f01baca0daccd3bbe18dd6c6",
+        "t9_from": 759,
+        "t9_to": 743
+      }
+    ]
+  }
+}
