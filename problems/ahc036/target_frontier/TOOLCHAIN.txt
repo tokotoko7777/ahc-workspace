@@ -1,0 +1,6 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Normal standalone build: g++ -std=c++23, in-source GCC O3 only.
+-D flags in the benchmark select study arms and diagnostics, not optimization.
+AMD EPYC 9V74, CPU 7 pinned, sequential solver wall time (excluding separate vis).
+Rust 1.100.0; official gen/vis built with cargo --release --locked.
+Python 3.12.16 locally; no third-party Python dependencies.

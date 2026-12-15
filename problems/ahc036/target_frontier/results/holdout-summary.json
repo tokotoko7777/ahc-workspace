@@ -1,0 +1,119 @@
+{
+  "prior": {
+    "n": 24,
+    "score": 37372,
+    "moves": 221392,
+    "full": 37372,
+    "max_actions": 11944,
+    "median_seconds": 0.14855600000000002,
+    "max_seconds": 0.213494,
+    "layouts": 0,
+    "multi": 0,
+    "max_frontier": 0,
+    "scanned": 0
+  },
+  "greedy": {
+    "n": 24,
+    "score": 37372,
+    "moves": 221392,
+    "full": 37372,
+    "max_actions": 11944,
+    "median_seconds": 0.150129,
+    "max_seconds": 0.1991,
+    "layouts": 0,
+    "multi": 0,
+    "max_frontier": 0,
+    "scanned": 0
+  },
+  "fixed": {
+    "n": 24,
+    "score": 36620,
+    "moves": 225881,
+    "full": 36620,
+    "max_actions": 12234,
+    "median_seconds": 0.21861950000000002,
+    "max_seconds": 0.315868,
+    "layouts": 0,
+    "multi": 12052,
+    "max_frontier": 221,
+    "scanned": 10855735
+  },
+  "control": {
+    "n": 24,
+    "score": 36293,
+    "moves": 220455,
+    "full": 36293,
+    "max_actions": 12260,
+    "median_seconds": 1.460984,
+    "max_seconds": 1.477773,
+    "layouts": 300,
+    "multi": 0,
+    "max_frontier": 0,
+    "scanned": 0
+  },
+  "joint": {
+    "n": 24,
+    "score": 35557,
+    "moves": 224592,
+    "full": 35557,
+    "max_actions": 12354,
+    "median_seconds": 1.458729,
+    "max_seconds": 1.492475,
+    "layouts": 293,
+    "multi": 12052,
+    "max_frontier": 221,
+    "scanned": 10855735
+  },
+  "fixed_vs_greedy": {
+    "delta": -752,
+    "relative": -0.020122016482928395,
+    "median_delta": -32.5,
+    "wtl": [
+      24,
+      0,
+      0
+    ],
+    "best": -51,
+    "worst": -6,
+    "losses": []
+  },
+  "control_vs_prior": {
+    "delta": -1079,
+    "relative": -0.028871882692925184,
+    "median_delta": -43.0,
+    "wtl": [
+      23,
+      1,
+      0
+    ],
+    "best": -165,
+    "worst": 0,
+    "losses": []
+  },
+  "joint_vs_prior": {
+    "delta": -1815,
+    "relative": -0.04856577116557851,
+    "median_delta": -70.5,
+    "wtl": [
+      24,
+      0,
+      0
+    ],
+    "best": -183,
+    "worst": -24,
+    "losses": []
+  },
+  "joint_vs_control": {
+    "delta": -736,
+    "relative": -0.020279392720359297,
+    "median_delta": -31.5,
+    "wtl": [
+      24,
+      0,
+      0
+    ],
+    "best": -55,
+    "worst": -4,
+    "losses": []
+  }
+}
