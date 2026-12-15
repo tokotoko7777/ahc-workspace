@@ -1,0 +1,31 @@
+dev_v1
+old140 8 3932766 max 0.144029s roots 134, depth10 3871, A-weight at depth10 237833 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_old 8 3967753 max 0.486753s roots 131, depth10 3949, A-weight at depth10 245849 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_stage 8 3942334 max 0.491943s roots 131, depth10 3901, A-weight at depth10 241512 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_single 8 3950349 max 0.492923s roots 134, depth10 3953, A-weight at depth10 243874 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_pair 8 3958081 max 0.491736s roots 134, depth10 3985, A-weight at depth10 246256 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_old -> dev_stage: 3967753->3942334 (-25419, -0.64064%), 1/0/7, worst (0.9882190448477505, '410202619', 501742, 495831)
+dev_old -> dev_single: 3967753->3950349 (-17404, -0.43864%), 2/0/6, worst (0.9916464947539501, '410202621', 492847, 488730)
+dev_old -> dev_pair: 3967753->3958081 (-9672, -0.24377%), 2/0/6, worst (0.9891368227175513, '410202620', 495159, 489780)
+dev_stage -> dev_pair: 3942334->3958081 (+15747, +0.39943%), 7/0/1, worst (0.9983669653355959, '410202616', 485599, 484806)
+
+dev
+dev_old 8 3963941 max 0.506706s roots 127, depth10 3944, A-weight at depth10 245423 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_cont 8 3968113 max 0.494100s roots 125, depth10 3958, A-weight at depth10 245645 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+dev_finish 8 3975998 max 0.437873s roots 123, depth10 4010, A-weight at depth10 248966 prefixGain 8095, terminal accepted 234, terminal pair changes 202, at least one single invalid 201
+dev_cont -> dev_finish: 3968113->3975998 (+7885, +0.19871%), 7/0/1, worst (0.9975948522537613, '410202621', 493109, 491923)
+dev_old -> dev_finish: 3963941->3975998 (+12057, +0.30417%), 8/0/0, worst (1.0007303219926602, '410202621', 491564, 491923)
+
+holdout
+old1350 20 10072311 max 1.364715s roots 320, depth10 10177, A-weight at depth10 635912 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+cont 20 10064667 max 1.368413s roots 311, depth10 10140, A-weight at depth10 631260 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+finish 20 10089439 max 1.319133s roots 315, depth10 10219, A-weight at depth10 639438 prefixGain 15224, terminal accepted 433, terminal pair changes 391, at least one single invalid 391
+cont -> finish: 10064667->10089439 (+24772, +0.24613%), 12/0/8, worst (0.9967396283890313, '410204734', 504237, 502593)
+old1350 -> finish: 10072311->10089439 (+17128, +0.17005%), 13/0/7, worst (0.9941664900148387, '410204727', 500042, 497125)
+
+bare
+bare_old 4 2033892 max 1.358777s roots 63, depth10 2039, A-weight at depth10 127288 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+bare_terminal 4 2037784 max 1.303410s roots 62, depth10 2029, A-weight at depth10 128076 prefixGain 0, terminal accepted 0, terminal pair changes 0, at least one single invalid 0
+bare_old -> bare_terminal: 2033892->2037784 (+3892, +0.19136%), 3/0/1, worst (0.9959829937537327, '410206817', 507343, 505305)
+
+fixed 8 3967753 3977137 261 226 226 2499168 157686 0.919609->0.086924s
