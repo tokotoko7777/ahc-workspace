@@ -1,0 +1,7 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Submission build frontier.cpp: g++ -std=c++23 only; in-source GCC O3.
+Historical comparator 'prior': extra -O3 reproduces its old readme. 'prior0' is bare.
+AMD EPYC 9V74, one pinned CPU7 sequentially, wall time from just before
+process creation to exit; official scorer and Python replay excluded.
+Rust rustc 1.100.0; tools gen/vis via cargo build --locked --release.
+Python 3.12.16 in the comparison environment; script needs Python 3.10+.
