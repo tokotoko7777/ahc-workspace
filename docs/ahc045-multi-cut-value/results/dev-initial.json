@@ -1,0 +1,700 @@
+{
+  "overall": {
+    "baseline": {
+      "cases": 20,
+      "score": 4455463,
+      "delta": -5347,
+      "queries": 5832,
+      "wtl": [
+        7,
+        7,
+        6
+      ],
+      "worst_delta": 1209,
+      "max_degradation_pct": 0.4008739358985681,
+      "max_queries": 400,
+      "median_wall": 0.80135935,
+      "max_wall": 1.6306067,
+      "diag_count": 0,
+      "diag_sum": []
+    },
+    "more": {
+      "cases": 20,
+      "score": 4460810,
+      "delta": 0,
+      "queries": 6072,
+      "wtl": [
+        0,
+        20,
+        0
+      ],
+      "worst_delta": 0,
+      "max_degradation_pct": 0.0,
+      "max_queries": 400,
+      "median_wall": 0.8208325,
+      "max_wall": 1.6287735,
+      "diag_count": 17,
+      "diag_sum": [
+        3546.0,
+        9784.0,
+        0.0,
+        0.0,
+        0.0,
+        490.0,
+        2181.0,
+        0.0,
+        604.0,
+        0.0,
+        5488.0
+      ]
+    },
+    "entropy": {
+      "cases": 20,
+      "score": 4449848,
+      "delta": -10962,
+      "queries": 6072,
+      "wtl": [
+        9,
+        8,
+        3
+      ],
+      "worst_delta": 3509,
+      "max_degradation_pct": 1.4200900860795558,
+      "max_queries": 400,
+      "median_wall": 0.89491855,
+      "max_wall": 1.6302779,
+      "diag_count": 17,
+      "diag_sum": [
+        3547.0,
+        9732.0,
+        7734.0,
+        96.0,
+        2180.0,
+        611.0,
+        2180.0,
+        2126740.0,
+        89385.0,
+        6763.122,
+        5491.0
+      ]
+    },
+    "additive": {
+      "cases": 20,
+      "score": 4434932,
+      "delta": -25878,
+      "queries": 6072,
+      "wtl": [
+        10,
+        8,
+        2
+      ],
+      "worst_delta": 2060,
+      "max_degradation_pct": 0.8159773110774862,
+      "max_queries": 400,
+      "median_wall": 0.93124195,
+      "max_wall": 1.6230054,
+      "diag_count": 17,
+      "diag_sum": [
+        3543.0,
+        9892.0,
+        7740.0,
+        98.0,
+        2184.0,
+        685.0,
+        2184.0,
+        2191436.0,
+        1782586.0,
+        8123.165,
+        5483.0
+      ]
+    },
+    "joint": {
+      "cases": 20,
+      "score": 4436381,
+      "delta": -24429,
+      "queries": 6072,
+      "wtl": [
+        10,
+        8,
+        2
+      ],
+      "worst_delta": 1380,
+      "max_degradation_pct": 0.5466255773237528,
+      "max_queries": 400,
+      "median_wall": 0.9103858499999999,
+      "max_wall": 1.624786,
+      "diag_count": 17,
+      "diag_sum": [
+        3546.0,
+        9842.0,
+        7731.0,
+        97.0,
+        2181.0,
+        681.0,
+        2181.0,
+        2165876.0,
+        1608744.0,
+        8104.01,
+        5487.0
+      ]
+    },
+    "jointcount": {
+      "cases": 20,
+      "score": 4447694,
+      "delta": -13116,
+      "queries": 5842,
+      "wtl": [
+        9,
+        6,
+        5
+      ],
+      "worst_delta": 3179,
+      "max_degradation_pct": 1.2392457714002814,
+      "max_queries": 400,
+      "median_wall": 0.899128,
+      "max_wall": 1.6322461,
+      "diag_count": 17,
+      "diag_sum": [
+        3551.0,
+        9808.0,
+        7721.0,
+        98.0,
+        1946.0,
+        676.0,
+        1946.0,
+        2159516.0,
+        1464010.0,
+        7241.057,
+        5497.0
+      ]
+    }
+  },
+  "g0": {
+    "M_range": [
+      "6",
+      "37"
+    ],
+    "stats": {
+      "baseline": {
+        "cases": 6,
+        "score": 1308561,
+        "delta": -7617,
+        "queries": 2400,
+        "wtl": [
+          5,
+          0,
+          1
+        ],
+        "worst_delta": 652,
+        "max_degradation_pct": 0.32731745274730795,
+        "max_queries": 400,
+        "median_wall": 1.0477235,
+        "max_wall": 1.3446891,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "more": {
+        "cases": 6,
+        "score": 1316178,
+        "delta": 0,
+        "queries": 2400,
+        "wtl": [
+          0,
+          6,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 1.0923137,
+        "max_wall": 1.4463319,
+        "diag_count": 6,
+        "diag_sum": [
+          1443.0,
+          5403.0,
+          0.0,
+          0.0,
+          0.0,
+          289.0,
+          957.0,
+          0.0,
+          324.0,
+          0.0,
+          2400.0
+        ]
+      },
+      "entropy": {
+        "cases": 6,
+        "score": 1312269,
+        "delta": -3909,
+        "queries": 2400,
+        "wtl": [
+          5,
+          0,
+          1
+        ],
+        "worst_delta": 3509,
+        "max_degradation_pct": 1.4200900860795558,
+        "max_queries": 400,
+        "median_wall": 1.15733795,
+        "max_wall": 1.4829858,
+        "diag_count": 6,
+        "diag_sum": [
+          1443.0,
+          5360.0,
+          3828.0,
+          33.0,
+          957.0,
+          369.0,
+          957.0,
+          810524.0,
+          35465.0,
+          1890.786,
+          2400.0
+        ]
+      },
+      "additive": {
+        "cases": 6,
+        "score": 1299046,
+        "delta": -17132,
+        "queries": 2400,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "worst_delta": -491,
+        "max_degradation_pct": -0.24649213082657698,
+        "max_queries": 400,
+        "median_wall": 1.1440481999999998,
+        "max_wall": 1.4280932,
+        "diag_count": 6,
+        "diag_sum": [
+          1443.0,
+          5501.0,
+          3828.0,
+          33.0,
+          957.0,
+          414.0,
+          957.0,
+          828444.0,
+          377199.0,
+          2417.5,
+          2400.0
+        ]
+      },
+      "joint": {
+        "cases": 6,
+        "score": 1300829,
+        "delta": -15349,
+        "queries": 2400,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "worst_delta": -423,
+        "max_degradation_pct": -0.20715695444995666,
+        "max_queries": 400,
+        "median_wall": 1.1585749,
+        "max_wall": 1.4327316,
+        "diag_count": 6,
+        "diag_sum": [
+          1443.0,
+          5458.0,
+          3828.0,
+          33.0,
+          957.0,
+          406.0,
+          957.0,
+          828444.0,
+          348062.0,
+          2436.541,
+          2400.0
+        ]
+      },
+      "jointcount": {
+        "cases": 6,
+        "score": 1307403,
+        "delta": -8775,
+        "queries": 2400,
+        "wtl": [
+          5,
+          0,
+          1
+        ],
+        "worst_delta": 1451,
+        "max_degradation_pct": 0.5872187845259149,
+        "max_queries": 400,
+        "median_wall": 1.16803275,
+        "max_wall": 1.4196478,
+        "diag_count": 6,
+        "diag_sum": [
+          1443.0,
+          5431.0,
+          3828.0,
+          33.0,
+          957.0,
+          401.0,
+          957.0,
+          810524.0,
+          347536.0,
+          2412.399,
+          2400.0
+        ]
+      }
+    }
+  },
+  "g1": {
+    "M_range": [
+      "42",
+      "85"
+    ],
+    "stats": {
+      "baseline": {
+        "cases": 6,
+        "score": 1510754,
+        "delta": 2141,
+        "queries": 2360,
+        "wtl": [
+          2,
+          0,
+          4
+        ],
+        "worst_delta": 1209,
+        "max_degradation_pct": 0.4008739358985681,
+        "max_queries": 400,
+        "median_wall": 1.1731823000000001,
+        "max_wall": 1.6306067,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "more": {
+        "cases": 6,
+        "score": 1508613,
+        "delta": 0,
+        "queries": 2400,
+        "wtl": [
+          0,
+          6,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 1.2444174499999998,
+        "max_wall": 1.6287735,
+        "diag_count": 6,
+        "diag_sum": [
+          1461.0,
+          4096.0,
+          0.0,
+          0.0,
+          0.0,
+          196.0,
+          939.0,
+          0.0,
+          233.0,
+          0.0,
+          2361.0
+        ]
+      },
+      "entropy": {
+        "cases": 6,
+        "score": 1501560,
+        "delta": -7053,
+        "queries": 2400,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "worst_delta": 2787,
+        "max_degradation_pct": 1.086435345986972,
+        "max_queries": 400,
+        "median_wall": 1.33898425,
+        "max_wall": 1.6302779,
+        "diag_count": 6,
+        "diag_sum": [
+          1462.0,
+          4087.0,
+          3621.0,
+          24.0,
+          938.0,
+          237.0,
+          938.0,
+          1054056.0,
+          44369.0,
+          3758.05,
+          2364.0
+        ]
+      },
+      "additive": {
+        "cases": 6,
+        "score": 1499867,
+        "delta": -8746,
+        "queries": 2400,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "worst_delta": 2060,
+        "max_degradation_pct": 0.8159773110774862,
+        "max_queries": 400,
+        "median_wall": 1.2826855,
+        "max_wall": 1.6230054,
+        "diag_count": 6,
+        "diag_sum": [
+          1458.0,
+          4106.0,
+          3627.0,
+          26.0,
+          942.0,
+          266.0,
+          942.0,
+          1100832.0,
+          1212737.0,
+          4595.236,
+          2356.0
+        ]
+      },
+      "joint": {
+        "cases": 6,
+        "score": 1499533,
+        "delta": -9080,
+        "queries": 2400,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "worst_delta": 1380,
+        "max_degradation_pct": 0.5466255773237528,
+        "max_queries": 400,
+        "median_wall": 1.2781649499999999,
+        "max_wall": 1.624786,
+        "diag_count": 6,
+        "diag_sum": [
+          1461.0,
+          4099.0,
+          3618.0,
+          25.0,
+          939.0,
+          270.0,
+          939.0,
+          1075272.0,
+          1075537.0,
+          4553.183,
+          2360.0
+        ]
+      },
+      "jointcount": {
+        "cases": 6,
+        "score": 1503794,
+        "delta": -4819,
+        "queries": 2370,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "worst_delta": 3179,
+        "max_degradation_pct": 1.2392457714002814,
+        "max_queries": 400,
+        "median_wall": 1.3440512,
+        "max_wall": 1.6322461,
+        "diag_count": 6,
+        "diag_sum": [
+          1466.0,
+          4092.0,
+          3608.0,
+          25.0,
+          904.0,
+          273.0,
+          904.0,
+          1071424.0,
+          1046372.0,
+          4433.908,
+          2370.0
+        ]
+      }
+    }
+  },
+  "g2": {
+    "M_range": [
+      "151",
+      "375"
+    ],
+    "stats": {
+      "baseline": {
+        "cases": 8,
+        "score": 1636148,
+        "delta": 129,
+        "queries": 1072,
+        "wtl": [
+          0,
+          7,
+          1
+        ],
+        "worst_delta": 129,
+        "max_degradation_pct": 0.04517138865252697,
+        "max_queries": 185,
+        "median_wall": 0.25762215,
+        "max_wall": 0.5502629,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "more": {
+        "cases": 8,
+        "score": 1636019,
+        "delta": 0,
+        "queries": 1272,
+        "wtl": [
+          0,
+          8,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 256,
+        "median_wall": 0.25765499999999997,
+        "max_wall": 0.615653,
+        "diag_count": 5,
+        "diag_sum": [
+          642.0,
+          285.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          285.0,
+          0.0,
+          47.0,
+          0.0,
+          727.0
+        ]
+      },
+      "entropy": {
+        "cases": 8,
+        "score": 1636019,
+        "delta": 0,
+        "queries": 1272,
+        "wtl": [
+          0,
+          8,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 256,
+        "median_wall": 0.30216315000000005,
+        "max_wall": 0.7420181,
+        "diag_count": 5,
+        "diag_sum": [
+          642.0,
+          285.0,
+          285.0,
+          39.0,
+          285.0,
+          5.0,
+          285.0,
+          262160.0,
+          9551.0,
+          1114.286,
+          727.0
+        ]
+      },
+      "additive": {
+        "cases": 8,
+        "score": 1636019,
+        "delta": 0,
+        "queries": 1272,
+        "wtl": [
+          0,
+          8,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 256,
+        "median_wall": 0.30898590000000004,
+        "max_wall": 0.7366118,
+        "diag_count": 5,
+        "diag_sum": [
+          642.0,
+          285.0,
+          285.0,
+          39.0,
+          285.0,
+          5.0,
+          285.0,
+          262160.0,
+          192650.0,
+          1110.429,
+          727.0
+        ]
+      },
+      "joint": {
+        "cases": 8,
+        "score": 1636019,
+        "delta": 0,
+        "queries": 1272,
+        "wtl": [
+          0,
+          8,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 256,
+        "median_wall": 0.30695225000000004,
+        "max_wall": 0.6678321,
+        "diag_count": 5,
+        "diag_sum": [
+          642.0,
+          285.0,
+          285.0,
+          39.0,
+          285.0,
+          5.0,
+          285.0,
+          262160.0,
+          185145.0,
+          1114.286,
+          727.0
+        ]
+      },
+      "jointcount": {
+        "cases": 8,
+        "score": 1636497,
+        "delta": 478,
+        "queries": 1072,
+        "wtl": [
+          0,
+          6,
+          2
+        ],
+        "worst_delta": 349,
+        "max_degradation_pct": 0.16098751308888448,
+        "max_queries": 185,
+        "median_wall": 0.34077445,
+        "max_wall": 0.6582754,
+        "diag_count": 5,
+        "diag_sum": [
+          642.0,
+          285.0,
+          285.0,
+          40.0,
+          85.0,
+          2.0,
+          85.0,
+          277568.0,
+          70102.0,
+          394.75,
+          727.0
+        ]
+      }
+    }
+  }
+}

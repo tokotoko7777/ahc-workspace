@@ -1,0 +1,1254 @@
+#ifndef ADAPT_SURVIVE
+#define ADAPT_SURVIVE 100
+#endif
+#ifndef ADAPT_CACHE
+#define ADAPT_CACHE 1
+#endif
+#ifndef ADAPT_COMPARE
+#define ADAPT_COMPARE 0
+#endif
+#ifndef ADAPT_BUNDLE
+#define ADAPT_BUNDLE 1
+#endif
+#ifndef ADAPT_MODE
+#define ADAPT_MODE 3
+#endif
+#ifndef ADAPT_MS
+#define ADAPT_MS 300
+#endif
+#ifndef ADAPT_PREFIX
+#define ADAPT_PREFIX 60
+#endif
+#ifndef ADAPT_POOL
+#define ADAPT_POOL 1
+#endif
+#ifndef ADAPT_RESERVE
+#define ADAPT_RESERVE 440
+#endif
+#ifndef ADAPT_SHORTLIST
+#define ADAPT_SHORTLIST 4
+#endif
+#ifndef ADAPT_EQUAL
+#define ADAPT_EQUAL 0
+#endif
+#ifndef GROUP_ENABLE
+#define GROUP_ENABLE 1
+#endif
+#ifndef GROUP_PRIOR
+#define GROUP_PRIOR 100
+#endif
+#ifndef GROUP_MS
+#define GROUP_MS 480
+#endif
+#ifndef LATENT_ENABLE
+#define LATENT_ENABLE 1
+#endif
+#ifndef LATENT_REG
+#define LATENT_REG 10
+#endif
+#ifndef LATENT_PRIOR
+#define LATENT_PRIOR 1
+#endif
+#ifndef LATENT_PARTICLES
+#define LATENT_PARTICLES 6
+#endif
+#ifndef LATENT_STEPS
+#define LATENT_STEPS 130
+#endif
+#ifndef LATENT_BLEND
+#define LATENT_BLEND 70
+#endif
+#ifndef LATENT_FULL
+#define LATENT_FULL 1
+#endif
+// AHC045 replayable, oracle-certified tree exchange; derived from own MIT baseline.
+// https://github.com/tokotoko7777/ahc-workspace/blob/ef908953cb79d12f7f5f71ef4aaef53d45fc4c04/problems/ahc045/main.cpp
+#pragma GCC optimize("O3")
+#ifndef AHC045_ARM
+#define AHC045_ARM 2
+#endif
+#include <algorithm>
+#include <iterator>
+#include <map>
+#include <chrono>
+#include <cstdlib>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <limits>
+#include <numeric>
+#include <set>
+#include <tuple>
+#include <utility>
+#include <vector>
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/ef908953cb79d12f7f5f71ef4aaef53d45fc4c04/library/hilbert-order.hpp
+#include <cassert>
+#include <cstdint>
+// Pre-contest public source (created with generative AI):
+// https://github.com/tokotoko7777/ahc-precontest-kit/blob/main/library/hilbert-order.hpp
+
+// 2次元の点を、近い点どうしが近い番号になりやすいHilbert順へ変換する。
+// x, y は 0 <= x,y < 2^bits、bits は1以上31以下。
+// 戻り値の大小で点をsortすれば、空間的にまとまった1次元順序を作れる。
+//
+// 使い方:
+// sort(points.begin(), points.end(), [](auto a, auto b) {
+//   return hilbert_order_2d(a.x, a.y, 10) <
+//          hilbert_order_2d(b.x, b.y, 10);
+// });
+inline std::uint64_t hilbert_order_2d(std::uint32_t x, std::uint32_t y,
+                                      int bits) {
+  assert(1 <= bits && bits <= 31);
+  const std::uint32_t size = std::uint32_t{1} << bits;
+  assert(x < size && y < size);
+
+  const std::uint32_t mask = size - 1;
+  std::uint64_t order = 0;
+  for (std::uint32_t side = size >> 1; side > 0; side >>= 1) {
+    const std::uint32_t right = (x & side) != 0;
+    const std::uint32_t top = (y & side) != 0;
+    order += std::uint64_t{side} * side * ((3 * right) ^ top);
+
+    if (top == 0) {
+      if (right == 1) {
+        x = mask - x;
+        y = mask - y;
+      }
+      const std::uint32_t temporary = x;
+      x = y;
+      y = temporary;
+    }
+  }
+  return order;
+}
+#if !defined(AHC045_DISCOUNT_ONLY) && !defined(AHC045_ORDINAL)
+#define AHC045_ORDINAL
+#endif
+#ifdef AHC045_ORDINAL
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/ef908953cb79d12f7f5f71ef4aaef53d45fc4c04/library/bounded-order-projection.hpp
+#include <algorithm>
+#include <cassert>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+// Cyclic pair projections for a bounded ordinal fit. Each pair (a,b)
+// requests value[a] >= value[b]. This is a bounded-work approximation,
+// not a certificate of global feasibility or a least-squares optimum.
+template<class Real>
+void project_bounded_order(std::vector<Real>& value,const std::vector<Real>& lower,
+                           const std::vector<Real>& upper,
+                           const std::vector<std::pair<int,int>>& constraints,
+                           int sweeps) {
+    static_assert(std::is_floating_point_v<Real>);
+    assert(value.size()==lower.size() && value.size()==upper.size() && sweeps>=0);
+    for(int pass=0;pass<sweeps;++pass) for(auto [a,b]:constraints) {
+        assert(0<=a && a<int(value.size()) && 0<=b && b<int(value.size()));
+        if(value[a]>=value[b]) continue;
+        const Real lo=std::max(lower[a],lower[b]);
+        const Real hi=std::min(upper[a],upper[b]);
+        if(lo<=hi) value[a]=value[b]=std::clamp((value[a]+value[b])*Real(.5),lo,hi);
+    }
+}
+#endif
+
+
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <limits>
+#include <tuple>
+#include <utility>
+#include <vector>
+
+// Constraints are directed: (e,f) means f is earlier than e in the exact
+// canonical complete-graph Kruskal ordering. Each nonempty range must come
+// from at least one whole earlier-edge path connecting e's endpoints.
+namespace certified_mst {
+using Edge = std::pair<int,int>;
+using Clock = std::chrono::steady_clock;
+
+inline int edge_id(int a,int b,int n) {
+    if(a>b) std::swap(a,b);
+    return a*n+b;
+}
+
+struct Stats {
+    int first_bad=0, swaps=0, inserted_bad=0, remaining=0, exhausted=0, dead=0;
+    std::uint64_t checked=0;
+};
+
+struct WitnessIndex {
+    const std::vector<Edge>& ordered;
+    std::vector<int> begin,end;
+    inline bool rejected(int x) const {return begin[x]>=0;}
+    WitnessIndex(int n,const std::vector<Edge>& sorted)
+       :ordered(sorted),begin(n*n,-1),end(n*n,-1) {
+        assert(std::is_sorted(sorted.begin(),sorted.end()));
+        for(int i=0;i<int(sorted.size());++i) {
+            int x=sorted[i].first;
+            if(begin[x]<0) begin[x]=i;
+            end[x]=i+1;
+        }
+    }
+};
+
+inline Stats repair(int n,const std::vector<int>& members,std::vector<Edge>& edges,
+                    const std::vector<float>& cost,const WitnessIndex& witness,
+                    Clock::time_point deadline,std::vector<std::pair<int,int>>* history=nullptr) {
+    Stats result;
+    const int count=members.size();
+    if(count<=2) return result;
+    assert(int(edges.size())==count-1);
+    std::vector<int> index(n,-1),current(edges.size()),bad;
+    for(int i=0;i<count;++i) index[members[i]]=i;
+    for(int i=0;i<count-1;++i) {
+        int e=edge_id(edges[i].first,edges[i].second,n);
+        current[i]=e;
+        if(witness.rejected(e)) bad.push_back(i);
+    }
+    result.first_bad=bad.size();
+    if(bad.empty()) return result;
+
+    std::vector<int> head(count),to(2*(count-1)),next(to.size()),parent(count),
+                     from(count),until(count),cursor(count),stack;
+    stack.reserve(count);
+    // Even ties strictly decrease the canonical Kruskal-rank sum. A deadline
+    // and proposal cap are production safeguards, not correctness assumptions.
+    constexpr int swap_limit=8192;
+    while(!bad.empty() && result.swaps<swap_limit) {
+        if(Clock::now()>=deadline) {++result.exhausted;break;}
+        std::fill(head.begin(),head.end(),-1);
+        for(int i=0;i<count-1;++i) {
+            int a=index[current[i]/n],b=index[current[i]%n];
+            assert(a>=0 && b>=0);
+            to[2*i]=b;next[2*i]=head[a];head[a]=2*i;
+            to[2*i+1]=a;next[2*i+1]=head[b];head[b]=2*i+1;
+        }
+        parent[0]=-1;from[0]=0;cursor=head;
+        int tick=1;
+        stack.push_back(0);
+        while(!stack.empty()) {
+            int v=stack.back(),i=cursor[v];
+            if(i<0) {until[v]=tick;stack.pop_back();continue;}
+            cursor[v]=next[i];
+            int u=to[i];
+            if(u==parent[v]) continue;
+            parent[u]=v;
+            from[u]=tick++;
+            stack.push_back(u);
+        }
+        assert(tick==count);
+        std::tuple<int,float,int,int> key={2,0,0,0};
+        int slot=-1,repl=-1;
+        for(int j=0;j<int(bad.size());++j) {
+            int i=bad[j],e=current[i];
+            int a=index[e/n],b=index[e%n],child=(parent[a]==b?a:b);
+            auto side=[&](int v) {return from[child]<=from[v] && from[v]<until[child];};
+            for(int k=witness.begin[e];k<witness.end[e];++k) {
+                int f=witness.ordered[k].second;
+                ++result.checked;
+                int x=index[f/n],y=index[f%n];
+                if(x<0 || y<0 || side(x)==side(y)) continue;
+                const auto merit=std::tuple(int(witness.rejected(f)),cost[f]-cost[e],f,e);
+                if(merit<key) {key=merit;slot=j;repl=f;}
+            }
+        }
+        if(slot<0) {++result.dead;break;}
+        int i=bad[slot],e=current[i];
+        if(history) history->emplace_back(e,repl);
+        current[i]=repl;
+        edges[i]={repl/n,repl%n};
+        ++result.swaps;
+        if(witness.rejected(repl)) ++result.inserted_bad;
+        else {bad[slot]=bad.back();bad.pop_back();}
+    }
+    result.remaining=bad.size();
+    return result;
+}
+}
+
+struct Box {
+    int lx,rx,ly,ry;
+    int x() const {return (lx+rx)/2;}
+    int y() const {return (ly+ry)/2;}
+};
+
+using Edges=std::vector<std::pair<int,int>>;
+struct Model {
+    int n,m,budget,limit,width,used=0,extra_projection=0;
+    const certified_mst::Clock::time_point stop=
+        certified_mst::Clock::now()+std::chrono::milliseconds(1710);
+    bool room() const {return certified_mst::Clock::now()<stop;}
+    std::vector<int> sizes;
+    std::vector<Box> pos;
+    std::vector<float> cost,lower,upper;
+    std::vector<unsigned char> hit;
+    std::vector<std::pair<int,int>> inequalities;
+    int edge(int a,int b) const {if(a>b) std::swap(a,b);return a*n+b;}
+    float length(int a,int b) const {return cost[edge(a,b)];}
+    void measure() {
+        cost.resize(n*n);lower.resize(n*n);upper.resize(n*n);hit.resize(n*n);
+        for(int a=0;a<n;++a) for(int b=a+1;b<n;++b) {
+            const auto& p=pos[a];const auto& q=pos[b];
+            auto norm=[](int x,int y) {return std::sqrt(double(1LL*x*x+1LL*y*y));};
+            int k=edge(a,b);
+            lower[k]=float(std::floor(norm(std::max({0,p.lx-q.rx,q.lx-p.rx}),
+                                     std::max({0,p.ly-q.ry,q.ly-p.ry}))));
+            upper[k]=float(std::floor(norm(std::max(p.rx-q.lx,q.rx-p.lx),
+                                     std::max(p.ry-q.ly,q.ry-p.ly))));
+            cost[k]=std::max(lower[k],std::min(upper[k],float(norm(p.x()-q.x(),p.y()-q.y()))));
+        }
+    }
+    std::pair<double,Edges> mst(const std::vector<int>& group,bool export_edges) const {
+        const int count=group.size();
+        std::vector<float> key(count,std::numeric_limits<float>::infinity());
+        std::vector<int> parent(count,-1);
+        std::vector<bool> used(count,false);
+        Edges result;
+        if(export_edges) result.reserve(count-1);
+        key[0]=0;
+        double sum=0;
+        for(int j=0;j<count;++j) {
+            int at=-1;
+            for(int i=0;i<count;++i) if(!used[i] && (at<0 || key[i]<key[at])) at=i;
+            used[at]=true;sum+=key[at];
+            if(j && export_edges) result.emplace_back(group[parent[at]],group[at]);
+            for(int i=0;i<count;++i) if(!used[i]) {
+                float z=length(group[at],group[i]);
+                if(z<key[i]) key[i]=z,parent[i]=at;
+            }
+        }
+        return {sum,std::move(result)};
+    }
+    std::vector<std::vector<int>> groups() const {
+        std::vector<std::vector<int>> best;
+        double value=std::numeric_limits<double>::infinity();
+        for(int mode=0;mode<16;++mode) {
+            std::vector<std::pair<std::uint64_t,int>> sorted;
+            for(int j=0;j<n;++j) {
+                int a=pos[j].x(),b=pos[j].y();
+                if(mode&1) std::swap(a,b);
+                if(mode&2) a=10000-a;
+                if(mode&4) b=10000-b;
+                sorted.emplace_back(hilbert_order_2d(a,b,14),j);
+            }
+            std::sort(sorted.begin(),sorted.end());
+            std::vector<int> group_order(m);
+            std::iota(group_order.begin(),group_order.end(),0);
+            if(mode&8) std::stable_sort(group_order.begin(),group_order.end(),[&](int a,int b) {
+                return sizes[a]>sizes[b];
+            });
+            std::vector<std::vector<int>> own(m);
+            double total=0;
+            int k=0;
+            for(int g:group_order) {
+                auto& row=own[g];
+                for(int j=0;j<sizes[g];++j) row.push_back(sorted[k++].second);
+                total+=mst(row,false).first;
+            }
+            if(total<value) value=total,best=std::move(own);
+        }
+        return best;
+    }
+    Edges query(const std::vector<int>& part,bool train) {
+        ++used;
+        std::cout<<"? "<<part.size();
+        for(int x:part) std::cout<<' '<<x;
+        std::cout<<'\n'<<std::flush;
+        const int l=part.size();
+        Edges answer;
+        for(int j=1,a,b;j<l;++j) {
+            if(!(std::cin>>a>>b) || a<0 || b<0) std::exit(1);
+            answer.emplace_back(a,b);
+            if(train) hit[edge(a,b)]=1;
+        }
+#ifdef AHC045_ORDINAL
+        if(train) {
+            std::vector<std::vector<std::pair<int,int>>> branching(l);
+            for(auto [a,b]:answer) {
+                int i=std::find(part.begin(),part.end(),a)-part.begin();
+                int j=std::find(part.begin(),part.end(),b)-part.begin();
+                int k=edge(a,b);
+                branching[i].emplace_back(j,k);branching[j].emplace_back(i,k);
+            }
+            for(int from=0;from<l;++from) {
+                std::vector<int> path;
+                auto visit=[&](auto&& self,int v,int p) -> void {
+                    if(v>from && path.size()>1)
+                        for(int e:path) inequalities.emplace_back(edge(part[from],part[v]),e);
+                    for(auto [u,e]:branching[v]) if(u!=p) {
+                        path.push_back(e);self(self,u,v);path.pop_back();
+                    }
+                };
+                visit(visit,from,-1);
+            }
+        }
+#else
+        (void)train;
+#endif
+        return answer;
+    }
+    void calibrate() {
+        for(int i=0;i<n*n;++i) if(hit[i]) cost[i]=std::max(lower[i],.87f*cost[i]);
+#ifdef AHC045_ORDINAL
+        std::sort(inequalities.begin(),inequalities.end());
+        inequalities.erase(std::unique(inequalities.begin(),inequalities.end()),inequalities.end());
+        project_bounded_order(cost,lower,upper,inequalities,12);
+#if AHC045_ARM == 1 || defined(LONG_PROJECTION)
+        // Spending the same wall-time allowance on the old fit, same observations.
+        // Stop on small residual, cap sweeps rather than intentionally waiting.
+        for(int pass=0;pass<244 && room();++pass) {
+            double max_violation=0;
+            for(auto [a,b]:inequalities) max_violation=std::max(max_violation,double(cost[b])-cost[a]);
+            if(max_violation<=.001) break;
+            project_bounded_order(cost,lower,upper,inequalities,1);
+            ++extra_projection;
+        }
+#endif
+#endif
+    }
+    void fit(const std::vector<std::vector<int>>& group,std::vector<Edges>& known) {
+        std::set<std::vector<int>> seen;
+        std::vector<std::vector<int>> windows;
+        for(int g=0;g<m;++g) {
+            const auto& c=group[g];
+            if(c.size()>=3 && int(c.size())<=limit && used<budget) known[g]=query(c,false);
+            if(int(c.size())<=limit) continue;
+            for(int v:c) {
+                std::vector<int> near=c;
+                std::partial_sort(near.begin(),near.begin()+limit,near.end(),[&](int a,int b) {
+                    return std::pair(length(v,a),a)<std::pair(length(v,b),b);
+                });
+                near.resize(limit);
+                std::sort(near.begin(),near.end());
+                if(seen.insert(near).second) windows.push_back(std::move(near));
+            }
+        }
+        std::vector<int> freq(n);
+        while(used<budget && !windows.empty()) {
+            int best=-1,idx=-1;
+            for(int i=0;i<int(windows.size());++i) {
+                int score=0;
+                for(int v:windows[i]) score+=512/(1+freq[v]);
+                if(score>best) best=score,idx=i;
+            }
+            for(int v:windows[idx]) ++freq[v];
+            query(windows[idx],true);
+            windows[idx]=std::move(windows.back());
+            windows.pop_back();
+        }
+        calibrate();
+    }
+};
+
+void latent(Model& model,std::vector<std::vector<std::array<int,2>>>* panel=nullptr,
+            certified_mst::Clock::time_point cap=certified_mst::Clock::time_point::max()) {
+    const auto began=certified_mst::Clock::now();
+    const int n=model.n;
+    if(model.inequalities.empty())return;
+    using F=std::array<float,2>;
+    struct End{uint16_t a,b;float w;};
+    std::vector<int> table(n*n,-1);
+    std::vector<End> ends;
+    std::vector<std::pair<int,int>> compare;
+    compare.reserve(model.inequalities.size());
+    std::vector<int> deg(n);
+    std::vector<F> low(n),high(n),center(n);
+    const float scale=1.0f/std::max(1,model.width);
+    for(int i=0;i<n;++i){
+        const auto a=model.pos[i];low[i]={a.lx*scale,a.ly*scale};high[i]={a.rx*scale,a.ry*scale};
+        for(int k=0;k<2;++k)center[i][k]=(low[i][k]+high[i][k])*0.5f;
+    }
+    auto intern=[&](int code) {
+        if(table[code]>=0)return table[code];
+        int a=code/n,b=code%n;assert(a<b);
+        table[code]=ends.size();
+        ends.push_back({uint16_t(a),uint16_t(b),0.0f});
+        return table[code];
+    };
+    for(auto [a,b]:model.inequalities){
+        const int u=intern(a),v=intern(b);
+        ++deg[ends[u].a];++deg[ends[u].b];++deg[ends[v].a];++deg[ends[v].b];
+        compare.emplace_back(u,v);
+    }
+    std::vector<float> dist(ends.size()),delta(ends.size()),expect(n*n);
+    std::vector<F> x(n),anchor(n),vel(n),square(n),force(n);
+    std::vector<float> precision(n);
+    for(int i=0;i<n;++i)precision[i]=(LATENT_REG/100.0f)*std::sqrt(float(deg[i]));
+    std::vector<F> slope(ends.size());
+    std::vector<int> pairs;
+    for(int i=0;i<n;++i)for(int j=i+1;j<n;++j)pairs.push_back(i*n+j);
+    uint64_t state=0xa921a8a6931abf11ULL;
+    auto random=[&](){
+        state^=state<<13;state^=state>>7;state^=state<<17;
+        return float((state>>40)&16777215)/16777216.0f;
+    };
+    int reps=0,steps=0;
+    const int particles=panel?8:LATENT_PARTICLES;
+    const int step_limit=panel?56:LATENT_STEPS;
+    auto reserve=std::chrono::milliseconds(panel?0:120);
+    const auto deadline=std::min(model.stop,cap);
+    for(int j=0;j<particles;++j){
+        if(certified_mst::Clock::now()+reserve>=deadline)break;
+        for(int i=0;i<n;++i)for(int k=0;k<2;++k) {
+            anchor[i][k]=LATENT_PRIOR ? low[i][k]+(high[i][k]-low[i][k])*random() : center[i][k];
+            x[i][k]=anchor[i][k];
+        }
+        std::fill(vel.begin(),vel.end(),F{});std::fill(square.begin(),square.end(),F{});
+        int frame=0;
+        for(int it=0;it<step_limit;++it){
+            if(it%4==0&&certified_mst::Clock::now()+reserve>=deadline)break;
+            ++frame;
+            for(int e=0;e<int(ends.size());++e){
+                auto [a,b,_]=ends[e];
+                float dx=x[a][0]-x[b][0],dy=x[a][1]-x[b][1];
+                float d=std::sqrt(dx*dx+dy*dy+1e-10f);
+                dist[e]=d;slope[e]={dx/d,dy/d};
+            }
+            std::fill(delta.begin(),delta.end(),0.0f);
+            for(auto [large,small]:compare){
+                float z=dist[small]-dist[large];
+                if(z>0){delta[small]+=z;delta[large]-=z;}
+            }
+            std::fill(force.begin(),force.end(),F{});
+            for(int e=0;e<int(ends.size());++e) {
+                auto [a,b,_]=ends[e];
+                for(int k=0;k<2;++k){
+                    const float f=delta[e]*slope[e][k];
+                    force[a][k]+=f;force[b][k]-=f;
+                }
+            }
+            const float eta=0.021f*(1.0f-0.71f*it/step_limit);
+            for(int i=0;i<n;++i)for(int k=0;k<2;++k){
+                float span=std::max(0.12f,high[i][k]-low[i][k]);
+                float f=force[i][k]+precision[i]*(x[i][k]-anchor[i][k])/(span*span);
+                vel[i][k]=0.84f*vel[i][k]+0.16f*f;
+                square[i][k]=0.96f*square[i][k]+0.04f*f*f;
+                x[i][k]=std::clamp(x[i][k]-eta*vel[i][k]/(0.00001f+std::sqrt(square[i][k])),low[i][k],high[i][k]);
+            }
+        }
+        if(frame<12)break;
+        if(panel){
+            std::vector<std::array<int,2>> one(n);
+            for(int i=0;i<n;++i){
+                auto box=model.pos[i];
+                one[i]={std::clamp(int(std::lround(x[i][0]*model.width)),box.lx,box.rx),
+                        std::clamp(int(std::lround(x[i][1]*model.width)),box.ly,box.ry)};
+            }
+            panel->push_back(std::move(one));
+        }
+        if constexpr(LATENT_FULL) if(!panel){
+            for(int key:pairs){
+                int a=key/n,b=key%n;float dx=x[a][0]-x[b][0],dy=x[a][1]-x[b][1];
+                expect[key]+=std::sqrt(dx*dx+dy*dy);
+            }
+        }
+        steps+=frame;++reps;
+    }
+    if(!reps||panel)return;
+    const float ratio=LATENT_BLEND/100.0f;
+    const float mul=model.width/float(reps);
+    for(int key:pairs) {
+        auto val=model.cost[key]*(1-ratio)+expect[key]*ratio*mul;
+        model.cost[key]=std::clamp(val,model.lower[key],model.upper[key]);
+    }
+    project_bounded_order(model.cost,model.lower,model.upper,model.inequalities,6);
+#ifdef AHC045_DIAGNOSTIC
+    std::cerr<<"LATENT "<<reps<<' '<<steps<<' '<<ends.size()<<' '<<compare.size()<<' '
+        <<std::chrono::duration_cast<std::chrono::microseconds>(certified_mst::Clock::now()-began).count()<<'\n';
+#endif
+}
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <tuple>
+#include <vector>
+namespace multi_cut045 {
+constexpr int LIM=15;
+struct Edge {int a,b,w; bool operator<(const Edge& y)const{return std::tie(w,a,b)<std::tie(y.w,y.a,y.b);}};
+struct Local {
+    int l=0,k=0;
+    std::array<std::pair<int,int>,LIM> cut{};
+    std::array<unsigned,LIM> side{};
+};
+using Matrix=std::array<int,LIM*LIM>;
+struct Reply {
+    std::array<Edge,LIM-1> tree{};
+    std::array<unsigned char,LIM*LIM> kept{};
+    uint64_t code=0;
+};
+inline Reply predict(const Matrix& w,int l) {
+    Reply r;
+    uint64_t state=1469598103934665603ULL;
+    std::array<int,LIM> key,par;
+    key.fill(INT32_MAX);par.fill(-1);
+    unsigned used=0;
+    key[0]=-1;
+    for(int i=0;i<l;++i){
+        int best=-1;
+        for(int j=0;j<l;++j)if(!(used>>j&1U)&&(best<0||key[j]<key[best]))best=j;
+        used|=1U<<best;
+        if(i){
+            int a=std::min(best,par[best]),b=std::max(best,par[best]);
+            r.tree[i-1]={a,b,w[a*LIM+b]};
+            r.kept[a*LIM+b]=1;
+        }
+        for(int j=0;j<l;++j)if(!(used>>j&1U)){
+            int a=std::min(j,best),b=std::max(j,best);
+            int k=(w[a*LIM+b]<<8)+(a*LIM+b);
+            if(k<key[j]){key[j]=k;par[j]=best;}
+        }
+    }
+    for(int a=0;a<l;++a)for(int b=a+1;b<l;++b)if(r.kept[a*LIM+b])
+        state=(state^uint64_t(a*LIM+b+1))*1099511628211ULL;
+    r.code=state;
+    return r;
+}
+struct Benefit {
+    int joint=0,independent=0,refuted=0;
+    std::array<int,LIM> gain{};
+};
+template<bool joint_eval=true>
+inline Benefit value(const Local& c,const Matrix& d,const Reply& r,unsigned eligible) {
+    Benefit z;
+    unsigned active=0;
+    int base=0;
+    for(int k=0;k<c.k;++k)if(eligible>>k&1U) {
+        auto [a,b]=c.cut[k];
+        if(r.kept[a*LIM+b])continue;
+        active|=1U<<k;
+        int x=d[a*LIM+b],best=x;
+        for(int j=0;j<c.l-1;++j){
+            const auto e=r.tree[j];
+            if((c.side[e.a]^c.side[e.b])>>k&1U)best=std::min(best,e.w);
+        }
+        z.gain[k]=x-best;
+        z.independent+=z.gain[k];
+        ++z.refuted;
+        base+=x;
+    }
+    if constexpr(!joint_eval)return z;
+    if(!active)return z;
+    std::array<unsigned,LIM> tag{};
+    std::array<int,LIM> comp{},parent{};
+    int n=0;
+    for(int i=0;i<c.l;++i){
+        unsigned id=c.side[i]&active;
+        int j=0;while(j<n&&tag[j]!=id)++j;
+        if(j==n){tag[n]=id;parent[n]=n;++n;}
+        comp[i]=j;
+    }
+    auto root=[&](int x){while(parent[x]!=x){parent[x]=parent[parent[x]];x=parent[x];}return x;};
+    std::array<Edge,2*LIM-2> edges;
+    int k=0;
+    for(int i=0;i<c.l-1;++i){auto e=r.tree[i];if(comp[e.a]!=comp[e.b])edges[k++]=e;}
+    for(int i=0;i<c.k;++i)if(active>>i&1U){
+        auto [u,v]=c.cut[i];edges[k++]={u,v,d[u*LIM+v]};
+    }
+    std::sort(edges.begin(),edges.begin()+k);
+    int weight=0,left=n-1;
+    for(int i=0;i<k&&left;++i){
+        auto e=edges[i];int u=root(comp[e.a]),v=root(comp[e.b]);
+        if(u==v)continue;
+        parent[u]=v;weight+=e.w;--left;
+    }
+    z.joint=base-weight;
+    return z;
+}
+}
+
+using CutClock=certified_mst::Clock;
+struct Adaptive045 {
+    using Positions=std::vector<std::array<int,2>>;
+    struct TreeEdge {int a,b,child;};
+    struct Window {
+        std::vector<int> city;
+        std::vector<int> cuts;
+        std::array<float,multi_cut045::LIM> importance{},p_reject{};
+        float entropy=0,gain=0,refutations=0,denom=0,prescreen=0;
+        int tested=0;
+    };
+    Model& m;
+    const std::vector<std::vector<int>>& group;
+    std::vector<Edges>& known;
+    std::vector<std::vector<int>> windows;
+    std::vector<int> freq,tin,tout,tree_key;
+    std::vector<TreeEdge> tree;
+    std::vector<unsigned char> covered;
+    std::vector<float> survival;
+    std::set<std::vector<int>> seen;
+    std::map<std::vector<int>,float> motif;
+    int prefix=0,pool_size=0,measured=0,samples=0,bundles=0,chosen=0,navigated=0,tail_q=0;
+    int64_t fixed_nodes=0;
+    double picked=0,ebefore=0;
+    explicit Adaptive045(Model& m,const std::vector<std::vector<int>>& g,std::vector<Edges>& k)
+      :m(m),group(g),known(k),freq(m.n),tin(m.n),tout(m.n),tree_key(m.n*m.n,-1){}
+    bool add(std::vector<int> c){
+        std::sort(c.begin(),c.end());c.erase(std::unique(c.begin(),c.end()),c.end());
+        if(c.size()<2||int(c.size())>m.limit||!seen.insert(c).second)return false;
+        windows.push_back(std::move(c));return true;
+    }
+    int coverage(const std::vector<int>& c)const {
+        int q=0;for(int v:c)q+=512/(1+freq[v]);return q;
+    }
+    void oldStep(){
+        int idx=0;
+        for(int i=1;i<int(windows.size());++i)if(coverage(windows[i])>coverage(windows[idx]))idx=i;
+        for(int u:windows[idx])++freq[u];
+        m.query(windows[idx],true);
+        windows[idx]=std::move(windows.back());windows.pop_back();
+    }
+    void initial(){
+        for(int g=0;g<m.m;++g){
+            auto& c=group[g];
+            if(c.size()>=3&&int(c.size())<=m.limit&&m.used<m.budget)known[g]=m.query(c,false);
+            if(int(c.size())<=m.limit)continue;
+            for(int v:c){
+                auto near=c;
+                std::partial_sort(near.begin(),near.begin()+m.limit,near.end(),[&](int a,int b){
+                    return std::pair{m.length(v,a),a}<std::pair{m.length(v,b),b};
+                });
+                near.resize(m.limit);add(std::move(near));
+            }
+        }
+    }
+    void rootTrees(){
+        std::vector<std::vector<int>> adj(m.n);
+        certified_mst::WitnessIndex ind(m.n,m.inequalities);
+        for(int g=0;g<m.m;++g){
+            if(int(group[g].size())<=m.limit)continue;
+            auto out=m.mst(group[g],true).second;
+            certified_mst::repair(m.n,group[g],out,m.cost,ind,std::min(m.stop,CutClock::now()+std::chrono::milliseconds(8)));
+            for(auto[a,b]:out){adj[a].push_back(b);adj[b].push_back(a);}
+        }
+        int tick=0;
+        auto go=[&](auto&& self,int u,int p)->void{
+            tin[u]=tick++;
+            for(int v:adj[u])if(v!=p){
+                const int e=tree.size(),a=std::min(u,v),b=std::max(u,v);
+                tree.push_back({a,b,v});
+                tree_key[m.edge(u,v)]=e;
+                self(self,v,u);
+            }
+            tout[u]=tick;
+        };
+        for(int g=0;g<m.m;++g)if(int(group[g].size())>m.limit)go(go,group[g][0],-1);
+        covered.resize(tree.size());survival.assign(tree.size(),0.0f);
+        for(int i=0;i<int(tree.size());++i)covered[i]=ind.rejected(m.edge(tree[i].a,tree[i].b));
+    }
+    void extras(CutClock::time_point stop){
+        std::vector<int> ids(m.n);
+        for(int g=0;g<m.m;++g)for(int v:group[g])ids[v]=g;
+        for(int i=0;i<int(tree.size())&&CutClock::now()<stop;++i){
+            auto e=tree[i];
+            if(covered[i])continue;
+            const auto& c=group[ids[e.a]];
+            std::vector<int> row;
+            for(int v:c)if(v!=e.a&&v!=e.b)row.push_back(v);
+            int span=std::min(int(row.size()),m.limit+2);
+            auto merit=[&](int v){return std::tuple(std::min(m.length(e.a,v),m.length(e.b,v)),
+                            std::max(m.length(e.a,v),m.length(e.b,v)),v);};
+            std::partial_sort(row.begin(),row.begin()+span,row.end(),[&](int a,int b){return merit(a)<merit(b);});
+            row.resize(span);
+            std::vector<int> q{e.a,e.b};
+            for(int j=0;j<m.limit-2;++j)q.push_back(row[j]);
+            add(q);
+            if(m.limit>=4&&i%2==0&&int(row.size())>=m.limit-1){
+                q.back()=row[m.limit-2];add(std::move(q));
+            }
+        }
+    }
+    int addBundles(const std::vector<Positions>& panel,CutClock::time_point cap){
+        struct Path{
+            std::vector<int> nodes;
+            int group=-1,target=-1;
+            float risk=0;
+        };
+        std::vector<Path> paths;
+        std::vector<int> which(m.n),index(m.n);
+        for(int g=0;g<m.m;++g)for(int i=0;i<int(group[g].size());++i){
+            int v=group[g][i];which[v]=g;index[v]=i;
+        }
+        std::vector<std::vector<int>> edges(m.m);
+        for(int i=0;i<int(tree.size());++i)if(!covered[i])edges[which[tree[i].a]].push_back(i);
+        for(auto& sample:panel){
+            for(int g=0;g<m.m&&CutClock::now()<cap;++g){
+                auto& ids=group[g];
+                int n=ids.size();
+                if(n<=m.limit||edges[g].empty())continue;
+                std::vector<uint64_t> key(n,UINT64_MAX);
+                std::vector<int> parent(n,-1),weight(n),depth(n);
+                std::vector<unsigned char> vis(n);
+                key[0]=0;
+                auto dist=[&](int x,int y){
+                    auto a=sample[x],b=sample[y];
+                    const int dx=a[0]-b[0],dy=a[1]-b[1];
+                    return int(std::sqrt(double(dx*dx+dy*dy)));
+                };
+                for(int i=0;i<n;++i){
+                    int v=-1;
+                    for(int j=0;j<n;++j)if(!vis[j]&&(v<0||key[j]<key[v]))v=j;
+                    vis[v]=1;
+                    if(parent[v]>=0){
+                        depth[v]=depth[parent[v]]+1;
+                        weight[v]=dist(ids[v],ids[parent[v]]);
+                    }
+                    for(int u=0;u<n;++u)if(!vis[u]){
+                        const uint64_t k=(uint64_t(dist(ids[u],ids[v]))<<20)+m.edge(ids[u],ids[v]);
+                        if(k<key[u])key[u]=k,parent[u]=v;
+                    }
+                }
+                for(int t:edges[g]){
+                    auto e=tree[t];
+                    int a=index[e.a],b=index[e.b];
+                    if(parent[a]==b||parent[b]==a)continue;
+                    std::vector<int> list;
+                    int worst=0;
+                    while(a!=b&&int(list.size())<m.limit){
+                        if(depth[b]>depth[a])std::swap(a,b);
+                        list.push_back(ids[a]);
+                        worst=std::max(worst,weight[a]);
+                        a=parent[a];
+                    }
+                    if(a!=b||int(list.size())>=m.limit)continue;
+                    list.push_back(ids[a]);
+                    assert(list.size()>=3);
+                    std::sort(list.begin(),list.end());
+                    int loss=dist(e.a,e.b)-worst;
+                    assert(loss>=0);
+                    paths.push_back({std::move(list),g,t,float(loss)+0.045f*m.width});
+                }
+            }
+            if(CutClock::now()>=cap)break;
+        }
+        auto merit=[](const auto& z){return z.risk/std::sqrt(float(z.nodes.size()));};
+        std::stable_sort(paths.begin(),paths.end(),[&](auto& a,auto& b){return merit(a)>merit(b);});
+        // Uneven multiplicity comes from repeated support across particles.
+        // Cap the catalogue to keep the feature cost independent of N^2.
+        if(paths.size()>3600)paths.resize(3600);
+        std::vector<std::vector<int>> around(m.n);
+        for(int i=0;i<int(paths.size());++i)for(int v:paths[i].nodes)around[v].push_back(i);
+        auto fill=[&](std::vector<int> q,int g){
+            if(int(q.size())<m.limit){
+                std::vector<std::pair<float,int>> rest;
+                for(int u:group[g])if(!std::binary_search(q.begin(),q.end(),u)){
+                    float best=std::numeric_limits<float>::infinity();
+                    for(int v:q)best=std::min(best,m.length(u,v));
+                    rest.emplace_back(best,u);
+                }
+                int need=m.limit-q.size();
+                std::partial_sort(rest.begin(),rest.begin()+need,rest.end());
+                for(int i=0;i<need;++i)q.push_back(rest[i].second);
+                std::sort(q.begin(),q.end());
+            }
+            return q;
+        };
+        auto save=[&](std::vector<int> q,int g,float risk) {
+            auto c=fill(std::move(q),g);
+            auto [p,b]=motif.try_emplace(c,risk);
+            if(!b)p->second=std::max(p->second,risk);
+            return int(add(std::move(c)));
+        };
+        std::vector<int> visited(paths.size(),-1);
+        int count=0;
+        for(int i=0;i<int(paths.size())&&i<1300&&CutClock::now()<cap;++i){
+            auto& p=paths[i];
+            if constexpr(ADAPT_BUNDLE!=2)count+=save(p.nodes,p.group,p.risk);
+            if(int(p.nodes.size())>=m.limit)continue;
+            int j=-1;float best=0;
+            for(int u:p.nodes)for(int k:around[u]){
+                if(visited[k]==i)continue;
+                visited[k]=i;
+                auto& q=paths[k];
+                if(q.target==p.target)continue;
+                int sz=0;
+                for(int v:q.nodes)sz+=!std::binary_search(p.nodes.begin(),p.nodes.end(),v);
+                if(int(p.nodes.size())+sz>m.limit)continue;
+                float rank=q.risk/(1+0.5f*sz);
+                if(rank>best){j=k;best=rank;}
+            }
+            if(j>=0){
+                std::vector<int> q;
+                std::set_union(p.nodes.begin(),p.nodes.end(),paths[j].nodes.begin(),paths[j].nodes.end(),std::back_inserter(q));
+                count+=save(std::move(q),p.group,p.risk+paths[j].risk);
+            }
+        }
+        return count;
+    }
+
+    multi_cut045::Local shape(Window& w)const{
+        multi_cut045::Local o; o.l=w.city.size();
+        w.cuts.clear();
+        for(int a=0;a<o.l;++a)for(int b=a+1;b<o.l;++b){
+            int t=tree_key[m.edge(w.city[a],w.city[b])];
+            if(t<0)continue;
+            int id=o.k++;o.cut[id]={a,b};w.cuts.push_back(t);
+            int child=tree[t].child;
+            for(int k=0;k<o.l;++k){
+                int u=tin[w.city[k]];if(tin[child]<=u&&u<tout[child])o.side[k]|=1U<<id;
+            }
+        }
+        assert(o.k<o.l);
+        return o;
+    }
+    void evaluate(Window& w,const std::vector<Positions>& panel) const {
+        const auto o=shape(w);
+        unsigned eligible=0;
+        for(int i=0;i<o.k;++i)if(!covered[w.cuts[i]])eligible|=1U<<i;
+        std::array<uint64_t,16> hashes{};
+        int nr=0;
+        for(auto& s:panel){
+            multi_cut045::Matrix d{};
+            for(int i=0;i<o.l;++i)for(int j=i+1;j<o.l;++j){
+                auto a=s[w.city[i]],b=s[w.city[j]];
+                auto dx=a[0]-b[0],dy=a[1]-b[1];
+                d[i*multi_cut045::LIM+j]=int(std::sqrt(double(dx*dx+dy*dy)));
+            }
+            auto r=multi_cut045::predict(d,o.l);
+            auto v=multi_cut045::value<(ADAPT_MODE!=2)>(o,d,r,eligible);
+            for(int i=0;i<o.k;++i)if((eligible>>i&1U)&&!r.kept[o.cut[i].first*multi_cut045::LIM+o.cut[i].second]){
+                w.importance[i]+=v.gain[i]+0.0125f*m.width;
+                ++w.p_reject[i];
+            }
+            w.gain+=(ADAPT_MODE==2?v.independent:v.joint)+0.0125f*m.width*v.refuted;
+            w.refutations+=v.refuted;
+            for(int i=0;i<nr;++i)w.entropy+=r.code!=hashes[i];
+            hashes[nr++]=r.code;
+        }
+        for(int i=0;i<o.k;++i){w.denom+=w.importance[i];w.p_reject[i]/=nr;}
+        w.gain/=nr;w.refutations/=nr;
+        w.entropy/=std::max(1,(nr-1)*nr/2);
+        w.tested=nr;
+    }
+    void update(const Window& win,const Edges& response,std::vector<int>* changed=nullptr){
+        for(int i=0;i<int(win.cuts.size());++i){
+            int t=win.cuts[i];
+            if(covered[t])continue;
+            auto e=tree[t];
+            if(std::find(response.begin(),response.end(),std::pair{e.a,e.b})==response.end()) {
+                covered[t]=1;++navigated;if(changed)changed->push_back(t);
+            }else if constexpr(ADAPT_SURVIVE>0){
+                if(win.p_reject[i]>0){survival[t]+=win.p_reject[i];if(changed)changed->push_back(t);}
+            }
+        }
+    }
+    float utility(const Window& w)const{
+        const float f=coverage(w.city)/(512.0f*w.city.size());
+        if constexpr(ADAPT_MODE==0)return f;
+        float lifted=0;
+        if(w.tested){
+            float keep=0;
+            for(int i=0;i<int(w.cuts.size());++i)if(!covered[w.cuts[i]]){
+                if constexpr(ADAPT_SURVIVE>0)keep+=w.importance[i]/(1+0.01f*ADAPT_SURVIVE*survival[w.cuts[i]]);
+                else keep+=w.importance[i];
+            }
+            const float alive=w.denom>0?keep/w.denom:0;
+            if constexpr(ADAPT_MODE==1)lifted=w.entropy*0.09f*m.width*f;
+            else lifted=w.gain*alive + (ADAPT_MODE==4?0.08f:0.026f)*w.entropy*m.width*f;
+        }
+        return lifted+0.035f*m.width*f;
+    }
+    void run(){
+        initial();
+        int to=std::min(m.budget,m.used+int(windows.size()));
+        int warm=m.used+(to-m.used)*ADAPT_PREFIX/100;
+        while(m.used<warm&&!windows.empty())oldStep();
+        prefix=m.used;
+        if(m.used>=m.budget||windows.empty()){m.calibrate();return;}
+        auto cutoff=std::min(m.stop-std::chrono::milliseconds(ADAPT_RESERVE),
+                              CutClock::now()+std::chrono::milliseconds(ADAPT_MS));
+        if(CutClock::now()>=cutoff){
+            while(m.used<m.budget&&!windows.empty())oldStep();
+            m.calibrate();return;
+        }
+        auto previous=m.cost;
+        m.calibrate();rootTrees();
+        if constexpr(ADAPT_POOL)extras(std::min(cutoff,CutClock::now()+std::chrono::milliseconds(42)));
+        std::vector<Positions> panel;
+        if constexpr(ADAPT_MODE>0 || ADAPT_BUNDLE>0){
+            latent(m,&panel,std::min(cutoff,CutClock::now()+std::chrono::milliseconds(ADAPT_MS/3)));
+            samples=panel.size();
+            if constexpr(ADAPT_BUNDLE>0)
+               bundles=addBundles(panel,std::min(cutoff,CutClock::now()+std::chrono::milliseconds(ADAPT_MS/3)));
+        }
+        std::vector<Window> choices;
+        choices.reserve(windows.size());
+        for(auto& w:windows){
+            Window q; q.city=std::move(w);shape(q);
+            float score=0;
+            for(int t:q.cuts)if(!covered[t]){
+                auto v=tree[t];int e=m.edge(v.a,v.b);
+                score+=0.22f*(m.upper[e]-m.lower[e])+0.35f*m.cost[e];
+            }
+            if constexpr(ADAPT_BUNDLE>0)if(auto it=motif.find(q.city);it!=motif.end())
+                score+=0.35f*it->second;
+            q.prescreen=score+0.12f*m.width*coverage(q.city)/(512.0f*q.city.size());
+            choices.push_back(std::move(q));
+        }
+        pool_size=choices.size();
+        if constexpr(ADAPT_MODE>0){
+            int cap=std::min(int(choices.size()),std::max(96,(m.budget-m.used)*ADAPT_SHORTLIST));
+            std::vector<int> ix(choices.size());std::iota(ix.begin(),ix.end(),0);
+            std::partial_sort(ix.begin(),ix.begin()+cap,ix.end(),[&](int a,int b){
+                return std::pair{-choices[a].prescreen,a}<std::pair{-choices[b].prescreen,b};
+            });
+            if(samples>=2)for(int i=0;i<cap&&CutClock::now()<cutoff;++i){
+               auto& q=choices[ix[i]];evaluate(q,panel);++measured;
+               fixed_nodes+=int64_t(q.city.size())*q.city.size()*samples;
+            }
+        }
+        m.cost=std::move(previous);
+        int final_limit=ADAPT_EQUAL?to:m.budget;
+        const int count=choices.size();
+        std::vector<int> active(count);
+        std::iota(active.begin(),active.end(),0);
+        std::vector<std::vector<int>> by_city(m.n),by_cut(tree.size());
+        std::vector<unsigned char> dead(count);
+        std::vector<float> cache(count);
+        std::vector<int> stamp(count,-1),dirty,changed;
+        int64_t fast_ns=0,slow_ns=0;
+        const auto stage_begin=CutClock::now();
+        for(int i=0;i<count;++i)if constexpr(ADAPT_CACHE||ADAPT_COMPARE){
+            for(int u:choices[i].city)by_city[u].push_back(i);
+            if(choices[i].tested)for(int e:choices[i].cuts)by_cut[e].push_back(i);
+            cache[i]=utility(choices[i]);
+        }
+        if constexpr(ADAPT_COMPARE)
+            fast_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(CutClock::now()-stage_begin).count();
+        while(m.used<final_limit&&!active.empty()){
+            auto choose=[&](bool fast){
+                int i=0;float best=std::numeric_limits<float>::lowest();
+                for(int j=0;j<int(active.size());++j){
+                    int id=active[j];
+                    float v=fast?cache[id]:utility(choices[id]);
+                    if(v>best)i=j,best=v;
+                }
+                return i;
+            };
+            int i=-1;
+            if constexpr(ADAPT_COMPARE){
+                auto x=CutClock::now();int f=choose(true);auto y=CutClock::now();
+                int g=choose(false);auto z=CutClock::now();
+                assert(f==g);
+                fast_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(y-x).count();
+                slow_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(z-y).count();
+                i=f;
+            }else i=choose(ADAPT_CACHE);
+            int id=active[i]; auto& c=choices[id];
+            picked+=utility(c);
+            ebefore+=c.refutations;
+            chosen+=c.tested>0;
+            auto ret=m.query(c.city,true);
+            ++tail_q;
+            changed.clear();
+            update(c,ret,&changed);
+            for(int u:c.city)++freq[u];
+            dead[id]=1;
+            active[i]=active.back();active.pop_back();
+            if constexpr(ADAPT_CACHE||ADAPT_COMPARE){
+                auto x=CutClock::now();
+                dirty.clear();
+                auto notify=[&](int k){
+                    if(!dead[k]&&stamp[k]!=tail_q){stamp[k]=tail_q;dirty.push_back(k);}
+                };
+                for(int u:c.city)for(int j:by_city[u])notify(j);
+                for(int e:changed)for(int j:by_cut[e])notify(j);
+                for(int j:dirty)cache[j]=utility(choices[j]);
+                if constexpr(ADAPT_COMPARE)fast_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(CutClock::now()-x).count();
+            }
+        }
+        if constexpr(ADAPT_COMPARE)
+          std::cerr<<"CACHE045 "<<tail_q<<' '<<slow_ns<<' '<<fast_ns<<'\n';
+        m.calibrate();
+#ifdef AHC045_DIAGNOSTIC
+        std::cerr<<"MULTICUT "<<prefix<<' '<<pool_size<<' '<<measured<<' '<<samples<<' '<<chosen<<' '<<navigated<<' '<<tail_q<<' '
+                  <<fixed_nodes<<' '<<int(picked)<<' '<<ebefore<<' '<<to<<' '<<bundles<<'\n';
+#endif
+    }
+};
+
+// Remove one vertex from a known MST, contract unchanged fragments, then add
+// the incoming vertex with all spokes. Two exact graphic-matroid updates.
+struct PriorRegroup {
+    using C=certified_mst::Clock;
+    struct E{
+        float w;int a,b;
+        bool operator<(const E& x)const{return std::tie(w,a,b)<std::tie(x.w,x.a,x.b);}
+    };
+    struct T{double total=0;std::vector<E> edges;};
+    struct DSU {
+        std::vector<int> p;
+        explicit DSU(int n):p(n,-1){}
+        int root(int a){while(p[a]>=0){if(p[p[a]]>=0)p[a]=p[p[a]];a=p[a];}return a;}
+        bool join(int a,int b){a=root(a);b=root(b);if(a==b)return false;if(p[a]>p[b])std::swap(a,b);
+            p[a]+=p[b];p[b]=a;return true;}
+    };
+    Model& m;
+    const int n;
+    std::vector<float> w;
+    std::vector<int> where,index;
+    std::vector<T> tree;
+    std::vector<std::vector<int>> near;
+    PriorRegroup(Model& model):m(model),n(m.n),w(n*n),where(n),index(n),tree(m.m),near(n){}
+    E edge(int a,int b)const{if(a>b)std::swap(a,b);return {w[a*n+b],a,b};}
+    void matrix(){
+        for(int a=0;a<n;++a)for(int b=a+1;b<n;++b){
+            auto p=m.pos[a],q=m.pos[b];float x=p.x()-q.x(),y=p.y()-q.y(),dist=m.cost[a*n+b];
+            if constexpr(GROUP_PRIOR){
+                float px=p.rx-p.lx,qx=q.rx-q.lx,py=p.ry-p.ly,qy=q.ry-q.ly;
+                float sx=std::sqrt((px*px+qx*qx)/6),sy=std::sqrt((py*py+qy*qy)/6);
+                auto norm=[](float dx,float dy){return std::sqrt(dx*dx+dy*dy);};
+                float mean=(norm(x-sx,y)+norm(x+sx,y)+norm(x,y-sy)+norm(x,y+sy))*0.25f;
+                dist=dist+(mean-dist)*(GROUP_PRIOR/100.0f);
+            }
+            w[a*n+b]=w[b*n+a]=dist;
+        }
+    }
+    T mst(const std::vector<int>& ids)const{
+        int z=ids.size();T ret;
+        std::vector<float> key(z,std::numeric_limits<float>::infinity());
+        std::vector<int> lead(z,-1);
+        std::vector<unsigned char> used(z);
+        key[0]=0;
+        for(int t=0;t<z;++t){
+            int i=-1;
+            for(int j=0;j<z;++j)if(!used[j]&&(i<0||key[j]<key[i]))i=j;
+            used[i]=1;
+            if(lead[i]>=0){auto e=edge(ids[i],ids[lead[i]]);ret.total+=e.w;ret.edges.push_back(e);}
+            for(int j=0;j<z;++j)if(!used[j]){
+                float v=w[ids[i]*n+ids[j]];if(v<key[j])key[j]=v,lead[j]=i;
+            }
+        }
+        return ret;
+    }
+    T removeThenInsert(const std::vector<int>& ids,const T& now,int u,int v)const{
+        if(ids.size()==1)return {};
+        DSU pieces(n);
+        std::vector<E> remain;remain.reserve(ids.size()*2);
+        for(auto e:now.edges)if(e.a!=u&&e.b!=u){pieces.join(e.a,e.b);remain.push_back(e);}
+        const int degree=int(ids.size())-1-int(remain.size());
+        if(degree>0){
+            std::vector<std::vector<int>> partition;
+            std::vector<int> names(n,-1);
+            for(int a:ids)if(a!=u){
+                int k=pieces.root(a);
+                if(names[k]<0){names[k]=partition.size();partition.push_back({});}
+                partition[names[k]].push_back(a);
+            }
+            std::vector<E> extensions;
+            for(int i=0;i<int(partition.size());++i)for(int j=0;j<i;++j){
+                E best{std::numeric_limits<float>::infinity(),-1,-1};
+                for(int a:partition[i])for(int b:partition[j])best=std::min(best,edge(a,b));
+                extensions.push_back(best);
+            }
+            std::sort(extensions.begin(),extensions.end());
+            for(auto e:extensions)if(pieces.join(e.a,e.b))remain.push_back(e);
+        }
+        for(int a:ids)if(a!=u)remain.push_back(edge(a,v));
+        std::sort(remain.begin(),remain.end());
+        DSU all(n);T ans;ans.edges.reserve(ids.size()-1);
+        for(auto e:remain)if(all.join(e.a,e.b)){
+            ans.total+=e.w;ans.edges.push_back(e);
+            if(ans.edges.size()+1==ids.size())break;
+        }
+        assert(ans.edges.size()+1==ids.size());
+        return ans;
+    }
+    std::pair<int,int> refine(std::vector<std::vector<int>>& groups) {
+        if(m.m<2)return {0,0};
+        auto deadline=std::min(m.stop-std::chrono::milliseconds(900),C::now()+std::chrono::milliseconds(GROUP_MS));
+        matrix();
+        for(int i=0;i<m.m;++i){
+            tree[i]=mst(groups[i]);
+            for(int k=0;k<int(groups[i].size());++k){int a=groups[i][k];where[a]=i;index[a]=k;}
+        }
+        std::vector<int> ids(n);std::iota(ids.begin(),ids.end(),0);
+        for(int a=0;a<n;++a){
+            auto nodes=ids;
+            const int span=std::min(28,n);
+            std::partial_sort(nodes.begin(),nodes.begin()+span,nodes.end(),
+                [&](int u,int v){return std::pair{w[a*n+u],u}<std::pair{w[a*n+v],v};});
+            nodes.resize(span);near[a]=std::move(nodes);
+        }
+        uint64_t random=0xe81a2203f0db02d5ULL;
+        auto pick=[&](int k){random^=random<<13;random^=random>>7;random^=random<<17;return int(random%k);};
+        int accepted=0,tried=0,stable=0;
+        for(int iter=0;iter<22000&&(iter%16||C::now()<deadline);++iter){
+            int a=pick(n),A=where[a],b=-1;
+            for(int j=0;j<8;++j){int q=near[a][pick(near[a].size())];if(where[q]!=A){b=q;break;}}
+            if(b<0&&iter%5==0)b=pick(n);
+            if(b<0)continue;
+            int B=where[b];if(A==B)continue;
+            if(groups[A].size()==1&&groups[B].size()==1)continue;
+            ++tried;
+            auto x=removeThenInsert(groups[A],tree[A],a,b);
+            auto y=removeThenInsert(groups[B],tree[B],b,a);
+            if(x.total+y.total+0.005<tree[A].total+tree[B].total){
+                const int aPos=index[a],bPos=index[b];
+                groups[A][aPos]=b;groups[B][bPos]=a;
+                std::swap(where[a],where[b]);std::swap(index[a],index[b]);
+                tree[A]=std::move(x);tree[B]=std::move(y);
+                ++accepted;stable=0;
+            }else if(++stable>=2600&&tried>=4500)break;
+        }
+        return {tried,accepted};
+    }
+};
+
+#ifndef AHC045_UNIT
+int main() {
+    std::ios::sync_with_stdio(false);std::cin.tie(nullptr);
+    Model model;
+    if(!(std::cin>>model.n>>model.m>>model.budget>>model.limit>>model.width)) return 1;
+    model.sizes.resize(model.m);
+    model.pos.resize(model.n);
+    for(auto& i:model.sizes) std::cin>>i;
+    for(auto& p:model.pos) std::cin>>p.lx>>p.rx>>p.ly>>p.ry;
+    model.measure();
+    auto group=model.groups();
+    if constexpr(GROUP_ENABLE){
+      PriorRegroup position_model(model);
+      auto [tried,changed]=position_model.refine(group);
+#ifdef AHC045_DIAGNOSTIC
+      std::cerr<<"GROUP "<<tried<<' '<<changed<<'\n';
+#endif
+    }
+    std::vector<Edges> known(model.m);
+    if constexpr(ADAPT_MODE<0)model.fit(group,known);
+    else Adaptive045(model,group,known).run();
+    if constexpr(LATENT_ENABLE)latent(model);
+    certified_mst::Stats sum;
+#if AHC045_ARM == 2
+    certified_mst::WitnessIndex witness(model.n,model.inequalities);
+    for(int g=0;g<model.m;++g) if(known[g].empty() && group[g].size()>1) {
+        known[g]=model.mst(group[g],true).second;
+        const auto stats=certified_mst::repair(model.n,group[g],known[g],model.cost,witness,model.stop);
+        sum.first_bad+=stats.first_bad;
+        sum.swaps+=stats.swaps;
+        sum.inserted_bad+=stats.inserted_bad;
+        sum.remaining+=stats.remaining;
+        sum.exhausted+=stats.exhausted;
+        sum.dead+=stats.dead;
+        sum.checked+=stats.checked;
+    }
+#endif
+    std::cout<<"!\n";
+    for(int g=0;g<model.m;++g) {
+        const auto& c=group[g];
+        for(int i=0;i<int(c.size());++i) std::cout<<c[i]<<(i+1==int(c.size())?'\n':' ');
+        if(known[g].empty()) known[g]=model.mst(c,true).second;
+        for(auto [a,b]:known[g]) std::cout<<a<<' '<<b<<'\n';
+    }
+    std::cout<<std::flush;
+#ifdef AHC045_DIAGNOSTIC
+    std::cerr<<"CERT "<<model.used<<' '<<model.inequalities.size()<<' '
+             <<model.extra_projection<<' '<<sum.first_bad<<' '<<sum.swaps<<' '
+             <<sum.inserted_bad<<' '<<sum.remaining<<' '<<sum.exhausted<<' '
+             <<sum.dead<<' '<<sum.checked<<'\n';
+#endif
+}
+
+#endif

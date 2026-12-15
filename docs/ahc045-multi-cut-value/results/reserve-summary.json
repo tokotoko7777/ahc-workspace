@@ -1,0 +1,316 @@
+{
+  "overall": {
+    "baseline": {
+      "cases": 32,
+      "score": 7561177,
+      "delta": -25080,
+      "queries": 10468,
+      "wtl": [
+        16,
+        6,
+        10
+      ],
+      "worst_delta": 2920,
+      "max_degradation_pct": 1.2235764200902088,
+      "max_queries": 400,
+      "median_wall": 0.7164337000000001,
+      "max_wall": 1.6598952,
+      "diag_count": 0,
+      "diag_sum": []
+    },
+    "more": {
+      "cases": 32,
+      "score": 7586257,
+      "delta": 0,
+      "queries": 11644,
+      "wtl": [
+        0,
+        32,
+        0
+      ],
+      "worst_delta": 0,
+      "max_degradation_pct": 0.0,
+      "max_queries": 400,
+      "median_wall": 0.85809205,
+      "max_wall": 1.6609333,
+      "diag_count": 0,
+      "diag_sum": []
+    },
+    "candidate": {
+      "cases": 32,
+      "score": 7496589,
+      "delta": -89668,
+      "queries": 11642,
+      "wtl": [
+        22,
+        9,
+        1
+      ],
+      "worst_delta": 23,
+      "max_degradation_pct": 0.010222085927743187,
+      "max_queries": 400,
+      "median_wall": 0.84792905,
+      "max_wall": 1.6742188,
+      "diag_count": 0,
+      "diag_sum": []
+    },
+    "refresh": {
+      "cases": 32,
+      "score": 7505969,
+      "delta": -80288,
+      "queries": 11640,
+      "wtl": [
+        19,
+        9,
+        4
+      ],
+      "worst_delta": 4704,
+      "max_degradation_pct": 1.994614879046791,
+      "max_queries": 400,
+      "median_wall": 0.9361346500000001,
+      "max_wall": 1.6669652,
+      "diag_count": 0,
+      "diag_sum": []
+    }
+  },
+  "g0": {
+    "M_range": [
+      "2",
+      "29"
+    ],
+    "stats": {
+      "baseline": {
+        "cases": 10,
+        "score": 2307997,
+        "delta": -6712,
+        "queries": 4000,
+        "wtl": [
+          6,
+          0,
+          4
+        ],
+        "worst_delta": 2805,
+        "max_degradation_pct": 1.2235764200902088,
+        "max_queries": 400,
+        "median_wall": 1.21347855,
+        "max_wall": 1.6598952,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "more": {
+        "cases": 10,
+        "score": 2314709,
+        "delta": 0,
+        "queries": 4000,
+        "wtl": [
+          0,
+          10,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 1.4359195,
+        "max_wall": 1.6609333,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "candidate": {
+        "cases": 10,
+        "score": 2286493,
+        "delta": -28216,
+        "queries": 4000,
+        "wtl": [
+          9,
+          0,
+          1
+        ],
+        "worst_delta": 23,
+        "max_degradation_pct": 0.010222085927743187,
+        "max_queries": 400,
+        "median_wall": 1.44391765,
+        "max_wall": 1.6742188,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "refresh": {
+        "cases": 10,
+        "score": 2294562,
+        "delta": -20147,
+        "queries": 4000,
+        "wtl": [
+          7,
+          0,
+          3
+        ],
+        "worst_delta": 4704,
+        "max_degradation_pct": 1.994614879046791,
+        "max_queries": 400,
+        "median_wall": 1.4669056999999999,
+        "max_wall": 1.6669652,
+        "diag_count": 0,
+        "diag_sum": []
+      }
+    }
+  },
+  "g1": {
+    "M_range": [
+      "32",
+      "101"
+    ],
+    "stats": {
+      "baseline": {
+        "cases": 10,
+        "score": 2581666,
+        "delta": -16641,
+        "queries": 3773,
+        "wtl": [
+          7,
+          1,
+          2
+        ],
+        "worst_delta": 1536,
+        "max_degradation_pct": 0.6210928970587046,
+        "max_queries": 400,
+        "median_wall": 0.7164937499999999,
+        "max_wall": 1.3386213,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "more": {
+        "cases": 10,
+        "score": 2598307,
+        "delta": 0,
+        "queries": 4000,
+        "wtl": [
+          0,
+          10,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 0.86116065,
+        "max_wall": 1.4809681,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "candidate": {
+        "cases": 10,
+        "score": 2556883,
+        "delta": -41424,
+        "queries": 4000,
+        "wtl": [
+          9,
+          1,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 0.85985355,
+        "max_wall": 1.5034678,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "refresh": {
+        "cases": 10,
+        "score": 2558642,
+        "delta": -39665,
+        "queries": 4000,
+        "wtl": [
+          8,
+          1,
+          1
+        ],
+        "worst_delta": 22,
+        "max_degradation_pct": 0.010600723740320816,
+        "max_queries": 400,
+        "median_wall": 0.93105025,
+        "max_wall": 1.5812865,
+        "diag_count": 0,
+        "diag_sum": []
+      }
+    }
+  },
+  "g2": {
+    "M_range": [
+      "110",
+      "364"
+    ],
+    "stats": {
+      "baseline": {
+        "cases": 12,
+        "score": 2671514,
+        "delta": -1727,
+        "queries": 2695,
+        "wtl": [
+          3,
+          5,
+          4
+        ],
+        "worst_delta": 2920,
+        "max_degradation_pct": 1.0834758796748087,
+        "max_queries": 400,
+        "median_wall": 0.35666889999999996,
+        "max_wall": 0.7176386,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "more": {
+        "cases": 12,
+        "score": 2673241,
+        "delta": 0,
+        "queries": 3644,
+        "wtl": [
+          0,
+          12,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 0.43261805,
+        "max_wall": 0.8787695,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "candidate": {
+        "cases": 12,
+        "score": 2653213,
+        "delta": -20028,
+        "queries": 3642,
+        "wtl": [
+          4,
+          8,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 0.44693615,
+        "max_wall": 0.9102158,
+        "diag_count": 0,
+        "diag_sum": []
+      },
+      "refresh": {
+        "cases": 12,
+        "score": 2652765,
+        "delta": -20476,
+        "queries": 3640,
+        "wtl": [
+          4,
+          8,
+          0
+        ],
+        "worst_delta": 0,
+        "max_degradation_pct": 0.0,
+        "max_queries": 400,
+        "median_wall": 0.5368483,
+        "max_wall": 0.9942401,
+        "diag_count": 0,
+        "diag_sum": []
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+    int addBundles(const std::vector<Positions>& panel,CutClock::time_point cap){
+        struct Path{
+            std::vector<int> nodes;
+            int group=-1,target=-1;
+            float risk=0;
+        };
+        std::vector<Path> paths;
+        std::vector<int> which(m.n),index(m.n);
+        for(int g=0;g<m.m;++g)for(int i=0;i<int(group[g].size());++i){
+            int v=group[g][i];which[v]=g;index[v]=i;
+        }
+        std::vector<std::vector<int>> edges(m.m);
+        for(int i=0;i<int(tree.size());++i)if(!covered[i])edges[which[tree[i].a]].push_back(i);
+        for(auto& sample:panel){
+            for(int g=0;g<m.m&&CutClock::now()<cap;++g){
+                auto& ids=group[g];
+                int n=ids.size();
+                if(n<=m.limit||edges[g].empty())continue;
+                std::vector<uint64_t> key(n,UINT64_MAX);
+                std::vector<int> parent(n,-1),weight(n),depth(n);
+                std::vector<unsigned char> vis(n);
+                key[0]=0;
+                auto dist=[&](int x,int y){
+                    auto a=sample[x],b=sample[y];
+                    const int dx=a[0]-b[0],dy=a[1]-b[1];
+                    return int(std::sqrt(double(dx*dx+dy*dy)));
+                };
+                for(int i=0;i<n;++i){
+                    int v=-1;
+                    for(int j=0;j<n;++j)if(!vis[j]&&(v<0||key[j]<key[v]))v=j;
+                    vis[v]=1;
+                    if(parent[v]>=0){
+                        depth[v]=depth[parent[v]]+1;
+                        weight[v]=dist(ids[v],ids[parent[v]]);
+                    }
+                    for(int u=0;u<n;++u)if(!vis[u]){
+                        const uint64_t k=(uint64_t(dist(ids[u],ids[v]))<<20)+m.edge(ids[u],ids[v]);
+                        if(k<key[u])key[u]=k,parent[u]=v;
+                    }
+                }
+                for(int t:edges[g]){
+                    auto e=tree[t];
+                    int a=index[e.a],b=index[e.b];
+                    if(parent[a]==b||parent[b]==a)continue;
+                    std::vector<int> list;
+                    int worst=0;
+                    while(a!=b&&int(list.size())<m.limit){
+                        if(depth[b]>depth[a])std::swap(a,b);
+                        list.push_back(ids[a]);
+                        worst=std::max(worst,weight[a]);
+                        a=parent[a];
+                    }
+                    if(a!=b||int(list.size())>=m.limit)continue;
+                    list.push_back(ids[a]);
+                    assert(list.size()>=3);
+                    std::sort(list.begin(),list.end());
+                    int loss=dist(e.a,e.b)-worst;
+                    assert(loss>=0);
+                    paths.push_back({std::move(list),g,t,float(loss)+0.045f*m.width});
+                }
+            }
+            if(CutClock::now()>=cap)break;
+        }
+        auto merit=[](const auto& z){return z.risk/std::sqrt(float(z.nodes.size()));};
+        std::stable_sort(paths.begin(),paths.end(),[&](auto& a,auto& b){return merit(a)>merit(b);});
+        // Uneven multiplicity comes from repeated support across particles.
+        // Cap the catalogue to keep the feature cost independent of N^2.
+        if(paths.size()>3600)paths.resize(3600);
+        std::vector<std::vector<int>> around(m.n);
+        for(int i=0;i<int(paths.size());++i)for(int v:paths[i].nodes)around[v].push_back(i);
+        auto fill=[&](std::vector<int> q,int g){
+            if(int(q.size())<m.limit){
+                std::vector<std::pair<float,int>> rest;
+                for(int u:group[g])if(!std::binary_search(q.begin(),q.end(),u)){
+                    float best=std::numeric_limits<float>::infinity();
+                    for(int v:q)best=std::min(best,m.length(u,v));
+                    rest.emplace_back(best,u);
+                }
+                int need=m.limit-q.size();
+                std::partial_sort(rest.begin(),rest.begin()+need,rest.end());
+                for(int i=0;i<need;++i)q.push_back(rest[i].second);
+                std::sort(q.begin(),q.end());
+            }
+            return q;
+        };
+        auto save=[&](std::vector<int> q,int g,float risk) {
+            auto c=fill(std::move(q),g);
+            auto [p,b]=motif.try_emplace(c,risk);
+            if(!b)p->second=std::max(p->second,risk);
+            return int(add(std::move(c)));
+        };
+        std::vector<int> visited(paths.size(),-1);
+        int count=0;
+        for(int i=0;i<int(paths.size())&&i<1300&&CutClock::now()<cap;++i){
+            auto& p=paths[i];
+            if constexpr(ADAPT_BUNDLE!=2)count+=save(p.nodes,p.group,p.risk);
+            if(int(p.nodes.size())>=m.limit)continue;
+            int j=-1;float best=0;
+            for(int u:p.nodes)for(int k:around[u]){
+                if(visited[k]==i)continue;
+                visited[k]=i;
+                auto& q=paths[k];
+                if(q.target==p.target)continue;
+                int sz=0;
+                for(int v:q.nodes)sz+=!std::binary_search(p.nodes.begin(),p.nodes.end(),v);
+                if(int(p.nodes.size())+sz>m.limit)continue;
+                float rank=q.risk/(1+0.5f*sz);
+                if(rank>best){j=k;best=rank;}
+            }
+            if(j>=0){
+                std::vector<int> q;
+                std::set_union(p.nodes.begin(),p.nodes.end(),paths[j].nodes.begin(),paths[j].nodes.end(),std::back_inserter(q));
+                count+=save(std::move(q),p.group,p.risk+paths[j].risk);
+            }
+        }
+        return count;
+    }

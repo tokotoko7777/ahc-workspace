@@ -1,0 +1,337 @@
+using CutClock=certified_mst::Clock;
+struct Adaptive045 {
+    using Positions=std::vector<std::array<int,2>>;
+    struct TreeEdge {int a,b,child;};
+    struct Window {
+        std::vector<int> city;
+        std::vector<int> cuts;
+        std::array<float,multi_cut045::LIM> importance{},p_reject{};
+        float entropy=0,gain=0,refutations=0,denom=0,prescreen=0;
+        int tested=0;
+    };
+    Model& m;
+    const std::vector<std::vector<int>>& group;
+    std::vector<Edges>& known;
+    std::vector<std::vector<int>> windows;
+    std::vector<int> freq,tin,tout,tree_key;
+    std::vector<TreeEdge> tree;
+    std::vector<unsigned char> covered;
+    std::vector<float> survival;
+    std::set<std::vector<int>> seen;
+    std::map<std::vector<int>,float> motif;
+    int prefix=0,pool_size=0,measured=0,samples=0,bundles=0,chosen=0,navigated=0,tail_q=0;
+    int64_t fixed_nodes=0;
+    double picked=0,ebefore=0;
+    explicit Adaptive045(Model& m,const std::vector<std::vector<int>>& g,std::vector<Edges>& k)
+      :m(m),group(g),known(k),freq(m.n),tin(m.n),tout(m.n),tree_key(m.n*m.n,-1){}
+    bool add(std::vector<int> c){
+        std::sort(c.begin(),c.end());c.erase(std::unique(c.begin(),c.end()),c.end());
+        if(c.size()<2||int(c.size())>m.limit||!seen.insert(c).second)return false;
+        windows.push_back(std::move(c));return true;
+    }
+    int coverage(const std::vector<int>& c)const {
+        int q=0;for(int v:c)q+=512/(1+freq[v]);return q;
+    }
+    void oldStep(){
+        int idx=0;
+        for(int i=1;i<int(windows.size());++i)if(coverage(windows[i])>coverage(windows[idx]))idx=i;
+        for(int u:windows[idx])++freq[u];
+        m.query(windows[idx],true);
+        windows[idx]=std::move(windows.back());windows.pop_back();
+    }
+    void initial(){
+        for(int g=0;g<m.m;++g){
+            auto& c=group[g];
+            if(c.size()>=3&&int(c.size())<=m.limit&&m.used<m.budget)known[g]=m.query(c,false);
+            if(int(c.size())<=m.limit)continue;
+            for(int v:c){
+                auto near=c;
+                std::partial_sort(near.begin(),near.begin()+m.limit,near.end(),[&](int a,int b){
+                    return std::pair{m.length(v,a),a}<std::pair{m.length(v,b),b};
+                });
+                near.resize(m.limit);add(std::move(near));
+            }
+        }
+    }
+    void rootTrees(){
+        tree.clear();std::fill(tree_key.begin(),tree_key.end(),-1);
+        std::vector<std::vector<int>> adj(m.n);
+        certified_mst::WitnessIndex ind(m.n,m.inequalities);
+        for(int g=0;g<m.m;++g){
+            if(int(group[g].size())<=m.limit)continue;
+            auto out=m.mst(group[g],true).second;
+            certified_mst::repair(m.n,group[g],out,m.cost,ind,std::min(m.stop,CutClock::now()+std::chrono::milliseconds(8)));
+            for(auto[a,b]:out){adj[a].push_back(b);adj[b].push_back(a);}
+        }
+        int tick=0;
+        auto go=[&](auto&& self,int u,int p)->void{
+            tin[u]=tick++;
+            for(int v:adj[u])if(v!=p){
+                const int e=tree.size(),a=std::min(u,v),b=std::max(u,v);
+                tree.push_back({a,b,v});
+                tree_key[m.edge(u,v)]=e;
+                self(self,v,u);
+            }
+            tout[u]=tick;
+        };
+        for(int g=0;g<m.m;++g)if(int(group[g].size())>m.limit)go(go,group[g][0],-1);
+        covered.resize(tree.size());survival.assign(tree.size(),0.0f);
+        for(int i=0;i<int(tree.size());++i)covered[i]=ind.rejected(m.edge(tree[i].a,tree[i].b));
+    }
+    void extras(CutClock::time_point stop){
+        std::vector<int> ids(m.n);
+        for(int g=0;g<m.m;++g)for(int v:group[g])ids[v]=g;
+        for(int i=0;i<int(tree.size())&&CutClock::now()<stop;++i){
+            auto e=tree[i];
+            if(covered[i])continue;
+            const auto& c=group[ids[e.a]];
+            std::vector<int> row;
+            for(int v:c)if(v!=e.a&&v!=e.b)row.push_back(v);
+            int span=std::min(int(row.size()),m.limit+2);
+            auto merit=[&](int v){return std::tuple(std::min(m.length(e.a,v),m.length(e.b,v)),
+                            std::max(m.length(e.a,v),m.length(e.b,v)),v);};
+            std::partial_sort(row.begin(),row.begin()+span,row.end(),[&](int a,int b){return merit(a)<merit(b);});
+            row.resize(span);
+            std::vector<int> q{e.a,e.b};
+            for(int j=0;j<m.limit-2;++j)q.push_back(row[j]);
+            add(q);
+            if(m.limit>=4&&i%2==0&&int(row.size())>=m.limit-1){
+                q.back()=row[m.limit-2];add(std::move(q));
+            }
+        }
+    }
+    multi_cut045::Local shape(Window& w)const{
+        multi_cut045::Local o; o.l=w.city.size();
+        w.cuts.clear();
+        for(int a=0;a<o.l;++a)for(int b=a+1;b<o.l;++b){
+            int t=tree_key[m.edge(w.city[a],w.city[b])];
+            if(t<0)continue;
+            int id=o.k++;o.cut[id]={a,b};w.cuts.push_back(t);
+            int child=tree[t].child;
+            for(int k=0;k<o.l;++k){
+                int u=tin[w.city[k]];if(tin[child]<=u&&u<tout[child])o.side[k]|=1U<<id;
+            }
+        }
+        assert(o.k<o.l);
+        return o;
+    }
+    float potential(Window& w)const{
+        shape(w);
+        float score=0;
+        for(int t:w.cuts)if(!covered[t]){
+            auto v=tree[t];int e=m.edge(v.a,v.b);
+            score+=0.22f*(m.upper[e]-m.lower[e])+0.35f*m.cost[e];
+        }
+        if constexpr(ADAPT_BUNDLE>0)if(auto it=motif.find(w.city);it!=motif.end())score+=0.35f*it->second;
+        return score+0.12f*m.width*coverage(w.city)/(512.0f*w.city.size());
+    }
+    void evaluate(Window& w,const std::vector<Positions>& panel) const {
+        const auto o=shape(w);
+        unsigned eligible=0;
+        for(int i=0;i<o.k;++i)if(!covered[w.cuts[i]])eligible|=1U<<i;
+        std::array<uint64_t,16> hashes{};
+        int nr=0;
+        for(auto& s:panel){
+            multi_cut045::Matrix d{};
+            for(int i=0;i<o.l;++i)for(int j=i+1;j<o.l;++j){
+                auto a=s[w.city[i]],b=s[w.city[j]];
+                auto dx=a[0]-b[0],dy=a[1]-b[1];
+                d[i*multi_cut045::LIM+j]=int(std::sqrt(double(dx*dx+dy*dy)));
+            }
+            auto r=multi_cut045::predict(d,o.l);
+            auto v=multi_cut045::value<(ADAPT_MODE!=2)>(o,d,r,eligible);
+            for(int i=0;i<o.k;++i)if((eligible>>i&1U)&&!r.kept[o.cut[i].first*multi_cut045::LIM+o.cut[i].second]){
+                w.importance[i]+=v.gain[i]+0.0125f*m.width;
+                ++w.p_reject[i];
+            }
+            w.gain+=(ADAPT_MODE==2?v.independent:v.joint)+0.0125f*m.width*v.refuted;
+            w.refutations+=v.refuted;
+            for(int i=0;i<nr;++i)w.entropy+=r.code!=hashes[i];
+            hashes[nr++]=r.code;
+        }
+        for(int i=0;i<o.k;++i){w.denom+=w.importance[i];w.p_reject[i]/=nr;}
+        w.gain/=nr;w.refutations/=nr;
+        w.entropy/=std::max(1,(nr-1)*nr/2);
+        w.tested=nr;
+    }
+    void update(const Window& win,const Edges& response,std::vector<int>* changed=nullptr){
+        for(int i=0;i<int(win.cuts.size());++i){
+            int t=win.cuts[i];
+            if(covered[t])continue;
+            auto e=tree[t];
+            if(std::find(response.begin(),response.end(),std::pair{e.a,e.b})==response.end()) {
+                covered[t]=1;++navigated;if(changed)changed->push_back(t);
+            }else if constexpr(ADAPT_SURVIVE>0){
+                if(win.p_reject[i]>0){survival[t]+=win.p_reject[i];if(changed)changed->push_back(t);}
+            }
+        }
+    }
+    float utility(const Window& w)const{
+        const float f=coverage(w.city)/(512.0f*w.city.size());
+        if constexpr(ADAPT_MODE==0)return f;
+        float lifted=0;
+        if(w.tested){
+            float keep=0;
+            for(int i=0;i<int(w.cuts.size());++i)if(!covered[w.cuts[i]]){
+                if constexpr(ADAPT_SURVIVE>0)keep+=w.importance[i]/(1+0.01f*ADAPT_SURVIVE*survival[w.cuts[i]]);
+                else keep+=w.importance[i];
+            }
+            const float alive=w.denom>0?keep/w.denom:0;
+            if constexpr(ADAPT_MODE==1)lifted=w.entropy*0.09f*m.width*f;
+            else lifted=w.gain*alive + (ADAPT_MODE==4?0.08f:0.026f)*w.entropy*m.width*f;
+        }
+        return lifted+0.035f*m.width*f;
+    }
+    void run(){
+        initial();
+        int to=std::min(m.budget,m.used+int(windows.size()));
+        int warm=m.used+(to-m.used)*ADAPT_PREFIX/100;
+        while(m.used<warm&&!windows.empty())oldStep();
+        prefix=m.used;
+        if(m.used>=m.budget||windows.empty()){m.calibrate();return;}
+        const auto began=CutClock::now();
+        auto final_cutoff=std::min(m.stop-std::chrono::milliseconds(ADAPT_RESERVE),
+                              began+std::chrono::milliseconds(ADAPT_MS));
+        auto cutoff=ADAPT_REFRESH?std::min(final_cutoff,began+std::chrono::milliseconds(ADAPT_MS*2/3)):final_cutoff;
+        if(CutClock::now()>=cutoff){
+            while(m.used<m.budget&&!windows.empty())oldStep();
+            m.calibrate();return;
+        }
+        auto previous=m.cost;
+        m.calibrate();rootTrees();
+        if constexpr(ADAPT_POOL)extras(std::min(cutoff,CutClock::now()+std::chrono::milliseconds(42)));
+        std::vector<Positions> panel;
+        if constexpr(ADAPT_MODE>0 || ADAPT_BUNDLE>0){
+            latent(m,&panel,std::min(cutoff,CutClock::now()+std::chrono::milliseconds(ADAPT_MS/3)));
+            samples=panel.size();
+            if constexpr(ADAPT_BUNDLE>0)
+               bundles=addBundles(panel,std::min(cutoff,CutClock::now()+std::chrono::milliseconds(ADAPT_MS/3)));
+        }
+        std::vector<Window> choices;
+        choices.reserve(windows.size());
+        for(auto& w:windows){
+            Window q; q.city=std::move(w);q.prescreen=potential(q);
+            choices.push_back(std::move(q));
+        }
+        pool_size=choices.size();
+        if constexpr(ADAPT_MODE>0){
+            int cap=std::min(int(choices.size()),std::max(96,(m.budget-m.used)*ADAPT_SHORTLIST));
+            std::vector<int> ix(choices.size());std::iota(ix.begin(),ix.end(),0);
+            std::partial_sort(ix.begin(),ix.begin()+cap,ix.end(),[&](int a,int b){
+                return std::pair{-choices[a].prescreen,a}<std::pair{-choices[b].prescreen,b};
+            });
+            if(samples>=2)for(int i=0;i<cap&&CutClock::now()<cutoff;++i){
+               auto& q=choices[ix[i]];evaluate(q,panel);++measured;
+               fixed_nodes+=int64_t(q.city.size())*q.city.size()*samples;
+            }
+        }
+        if constexpr(ADAPT_REFRESH)m.cost=previous;
+        else m.cost=std::move(previous);
+        int final_limit=ADAPT_EQUAL?to:m.budget;
+        const int count=choices.size();
+        std::vector<int> active(count);
+        std::iota(active.begin(),active.end(),0);
+        std::vector<std::vector<int>> by_city(m.n),by_cut(tree.size());
+        std::vector<unsigned char> dead(count);
+        std::vector<float> cache(count);
+        std::vector<int> stamp(count,-1),dirty,changed;
+        int64_t fast_ns=0,slow_ns=0;
+        const auto stage_begin=CutClock::now();
+        for(int i=0;i<count;++i)if constexpr(ADAPT_CACHE||ADAPT_COMPARE){
+            for(int u:choices[i].city)by_city[u].push_back(i);
+            if(choices[i].tested)for(int e:choices[i].cuts)by_cut[e].push_back(i);
+            cache[i]=utility(choices[i]);
+        }
+        if constexpr(ADAPT_COMPARE)
+            fast_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(CutClock::now()-stage_begin).count();
+        const int pivot=std::clamp((final_limit-m.used)/3,24,58);
+        int second_size=0,second_measured=0,second_overlap=0;
+        while(m.used<final_limit&&!active.empty()){
+            if constexpr(ADAPT_REFRESH>0){
+                if(tail_q==pivot&&m.used+12<final_limit&&CutClock::now()+std::chrono::milliseconds(28)<final_cutoff){
+                    m.calibrate();
+                    std::vector<Positions> next;
+                    latent(m,&next,std::min(final_cutoff,CutClock::now()+std::chrono::milliseconds(48)));
+                    if(next.size()>=2){
+                        std::map<std::pair<int,int>,float> prev;
+                        for(int i=0;i<int(tree.size());++i)prev[{tree[i].a,tree[i].b}]=survival[i];
+                        rootTrees();
+                        for(int i=0;i<int(tree.size());++i){
+                            auto p=prev.find({tree[i].a,tree[i].b});
+                            if(p!=prev.end()){survival[i]=p->second;++second_overlap;}
+                        }
+                        second_size=tree.size();
+                        for(int id:active){
+                            Window q;q.city=std::move(choices[id].city);q.prescreen=potential(q);
+                            choices[id]=std::move(q);
+                        }
+                        auto ix=active;
+                        int cap=std::min(int(ix.size()),std::max(72,(final_limit-m.used)*ADAPT_SHORTLIST));
+                        std::partial_sort(ix.begin(),ix.begin()+cap,ix.end(),[&](int a,int b){
+                            return std::pair{-choices[a].prescreen,a}<std::pair{-choices[b].prescreen,b};
+                        });
+                        for(int i=0;i<cap&&CutClock::now()<final_cutoff;++i){
+                            auto& c=choices[ix[i]];evaluate(c,next);++second_measured;
+                            fixed_nodes+=int64_t(c.city.size())*c.city.size()*next.size();
+                        }
+                        if constexpr(ADAPT_CACHE||ADAPT_COMPARE){
+                            by_cut.assign(tree.size(),{});
+                            for(int id:active){
+                                if(choices[id].tested)for(int e:choices[id].cuts)by_cut[e].push_back(id);
+                                cache[id]=utility(choices[id]);
+                            }
+                        }
+                    }
+                    m.cost=previous;
+                }
+            }
+            auto choose=[&](bool fast){
+                int i=0;float best=std::numeric_limits<float>::lowest();
+                for(int j=0;j<int(active.size());++j){
+                    int id=active[j];
+                    float v=fast?cache[id]:utility(choices[id]);
+                    if(v>best)i=j,best=v;
+                }
+                return i;
+            };
+            int i=-1;
+            if constexpr(ADAPT_COMPARE){
+                auto x=CutClock::now();int f=choose(true);auto y=CutClock::now();
+                int g=choose(false);auto z=CutClock::now();
+                assert(f==g);
+                fast_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(y-x).count();
+                slow_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(z-y).count();
+                i=f;
+            }else i=choose(ADAPT_CACHE);
+            int id=active[i]; auto& c=choices[id];
+            picked+=utility(c);
+            ebefore+=c.refutations;
+            chosen+=c.tested>0;
+            auto ret=m.query(c.city,true);
+            ++tail_q;
+            changed.clear();
+            update(c,ret,&changed);
+            for(int u:c.city)++freq[u];
+            dead[id]=1;
+            active[i]=active.back();active.pop_back();
+            if constexpr(ADAPT_CACHE||ADAPT_COMPARE){
+                auto x=CutClock::now();
+                dirty.clear();
+                auto notify=[&](int k){
+                    if(!dead[k]&&stamp[k]!=tail_q){stamp[k]=tail_q;dirty.push_back(k);}
+                };
+                for(int u:c.city)for(int j:by_city[u])notify(j);
+                for(int e:changed)for(int j:by_cut[e])notify(j);
+                for(int j:dirty)cache[j]=utility(choices[j]);
+                if constexpr(ADAPT_COMPARE)fast_ns+=std::chrono::duration_cast<std::chrono::nanoseconds>(CutClock::now()-x).count();
+            }
+        }
+        if constexpr(ADAPT_COMPARE)
+          std::cerr<<"CACHE045 "<<tail_q<<' '<<slow_ns<<' '<<fast_ns<<'\n';
+        m.calibrate();
+#ifdef AHC045_DIAGNOSTIC
+        std::cerr<<"MULTICUT "<<prefix<<' '<<pool_size<<' '<<measured<<' '<<samples<<' '<<chosen<<' '<<navigated<<' '<<tail_q<<' '
+                  <<fixed_nodes<<' '<<int(picked)<<' '<<ebefore<<' '<<to<<' '<<bundles<<' '<<second_size<<' '<<second_overlap<<' '<<second_measured<<'\n';
+#endif
+    }
+};
