@@ -1,0 +1,5 @@
+GNU g++ Debian 14.2.0-19, -std=gnu++23; #pragma GCC optimize("O3") in both solver sources.
+Rust official tools built with cargo build --release --locked --bin gen --bin vis.
+Local CPU AMD EPYC 9V74, test parallelism across separate pinned cores only.
+One solver at a time within a single case/core. Original-case solver wall excludes the time of validation.
+No AtCoder submission was made.

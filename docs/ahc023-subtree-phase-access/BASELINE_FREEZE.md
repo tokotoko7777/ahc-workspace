@@ -1,0 +1,2 @@
+# Freeze AHC023 incumbent before the original-case audit
+Historical phase-corrected control and closed-window control are compiled from the same bundled own source with AHC023_GATE_POLICY=0 (closed also uses AHC023_CLOSED_WINDOWS). Strong incumbent is the published ancestor+leaf V2, SHA-256 72793c7e034c411dada007eb5aeecd872082dd2267562180cf93ade7427bbc03, built unchanged as GNU C++23, 1700ms. Separate new candidate will be tuned only on new generated inputs, not on the original suite or winner metrics.

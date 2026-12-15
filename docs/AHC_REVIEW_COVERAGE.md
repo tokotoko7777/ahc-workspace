@@ -4,7 +4,7 @@
 
 AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc-research-progress/docs/AHC_PROGRESS.md) にある既存記録を索引化したもの。この読み物を始めてから74回を再計測したのではありません。条件や点数の詳細は元ログを優先します。075は今回別に実装。以降は点数の羅列ではなく、比較できる知見から読み物へ反映します。
 
-**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪は本番同条件で測れるAHC023から始め、未達・未判定の回を一問ずつ改善する。
+**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。次は本番3,000件を比較できるAHC045。
 
 既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
 
@@ -34,7 +34,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC020](https://atcoder.jp/contests/ahc020/tasks/ahc020_a) | 550 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/411425e2f761d00f879c4965b8eee3b9e959e56a) | [検証済み：2局移管は不採用](../problems/ahc020/paired_twig/README.md) |
 | [AHC021](https://atcoder.jp/contests/ahc021/tasks/ahc021_a) | 281 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ce5987e9b2769010a4568b3442108f2e02e29909) | [検証済み：2交換削除は不採用](../problems/ahc021/pair_pruning/README.md) |
 | [AHC022](https://atcoder.jp/contests/ahc022/tasks/ahc022_a) | 36 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/8e7f5ef9c7866da0db52954c549e62fa5fc5c791) | [検証済み：再構成版で計測費改善](../problems/ahc022/cycle_margin/README.md) |
-| [AHC023](https://atcoder.jp/contests/ahc023/tasks/asprocon10_a) | 82 | 凍結初版：本番未達／改良版：未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ac291d5344ff4f4eca283e694da5ba3737b14218) · [植付と収穫の境界](AHC_PLAYBOOK.md#ahc023-access) | [検証済み：祖先と葉の同時変更で改善](../problems/ahc023/ancestor_calendar/README.md) |
+| [AHC023](https://atcoder.jp/contests/ahc023/tasks/asprocon10_a) | 82 | 凍結初版：本番未達／改良版：未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ac291d5344ff4f4eca283e694da5ba3737b14218) · [植付と収穫の境界](AHC_PLAYBOOK.md#ahc023-access) | [検証済み：祖先と葉の同時変更で改善](../problems/ahc023/ancestor_calendar/README.md) · [再訪：時間窓×部分木、本番+16.67%・73位相当で首位未達](ahc023-subtree-phase-access/README.md) |
 | [AHC024](https://atcoder.jp/contests/ahc024/tasks/ahc024_a) | 187 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/a0aa3ad5ff0cf55d5f3f6ea9c8714d8ca19bcfe9) | [検証済み：境界の塗替えで20勝](../problems/ahc024/frontier_recolor/README.md) |
 | [AHC025](https://atcoder.jp/contests/ahc025/tasks/ahc025_a) | 879 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/a0f8cbdebfed6d111fead325f78dfed18fe21923) | [検証済み：2案とも既定変更なし](../problems/ahc025/certified_exchange/README.md) |
 | [AHC026](https://atcoder.jp/contests/ahc026/tasks/ahc026_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/22fe2ca8760d43489acbd895b3d63a1c9933963f) | [検証済み：直送2案は既定変更なし](../problems/ahc026/suffix_shortcut/README.md) |
