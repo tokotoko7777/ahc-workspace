@@ -1,0 +1,451 @@
+{
+  "fresh_additional": {
+    "old": {
+      "n": 90,
+      "total": 36211,
+      "mean": 402.34444444444443,
+      "minimum": 103,
+      "maximum": 817,
+      "WTL": [
+        0,
+        90,
+        0
+      ],
+      "worst": {
+        "case": "0000",
+        "N": "16",
+        "K": "11",
+        "M": "42",
+        "old": 256,
+        "new": 256,
+        "delta": 0
+      },
+      "max_seconds": 1.468793,
+      "structural_events": {},
+      "at_most_550": 64
+    },
+    "extra": {
+      "n": 90,
+      "total": 36222,
+      "mean": 402.46666666666664,
+      "minimum": 103,
+      "maximum": 823,
+      "WTL": [
+        35,
+        26,
+        29
+      ],
+      "worst": {
+        "case": "0050",
+        "N": "20",
+        "K": "9",
+        "M": "118",
+        "old": 783,
+        "new": 795,
+        "delta": 12
+      },
+      "max_seconds": 1.463525,
+      "structural_events": {
+        "forest_solved": 0
+      },
+      "at_most_550": 64
+    },
+    "candidate": {
+      "n": 90,
+      "total": 32770,
+      "mean": 364.1111111111111,
+      "minimum": 84,
+      "maximum": 741,
+      "WTL": [
+        90,
+        0,
+        0
+      ],
+      "worst": {
+        "case": "0033",
+        "N": "14",
+        "K": "12",
+        "M": "21",
+        "old": 137,
+        "new": 125,
+        "delta": -12
+      },
+      "max_seconds": 1.466123,
+      "structural_events": {
+        "tree_trials": 0,
+        "tree_relaxed": 0,
+        "tree_legal": 0,
+        "tree_gain": 0,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "forest_solved": 256
+      },
+      "at_most_550": 67
+    }
+  },
+  "challenge_N20K12": {
+    "old": {
+      "n": 36,
+      "total": 24961,
+      "mean": 693.3611111111111,
+      "minimum": 434,
+      "maximum": 1032,
+      "WTL": [
+        0,
+        36,
+        0
+      ],
+      "worst": {
+        "case": "0000",
+        "N": "20",
+        "K": "12",
+        "M": "94",
+        "old": 434,
+        "new": 434,
+        "delta": 0
+      },
+      "max_seconds": 1.45999,
+      "structural_events": {},
+      "at_most_550": 9
+    },
+    "candidate": {
+      "n": 36,
+      "total": 22915,
+      "mean": 636.5277777777778,
+      "minimum": 410,
+      "maximum": 925,
+      "WTL": [
+        36,
+        0,
+        0
+      ],
+      "worst": {
+        "case": "0027",
+        "N": "20",
+        "K": "12",
+        "M": "228",
+        "old": 823,
+        "new": 817,
+        "delta": -6
+      },
+      "max_seconds": 1.457716,
+      "structural_events": {
+        "tree_trials": 0,
+        "tree_relaxed": 0,
+        "tree_legal": 0,
+        "tree_gain": 0,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "forest_solved": 0
+      },
+      "at_most_550": 13
+    }
+  },
+  "unadopted_next_ideas_dev": {
+    "incumbent": {
+      "n": 64,
+      "total": 26574,
+      "mean": 415.21875,
+      "minimum": 75,
+      "maximum": 756,
+      "WTL": [
+        0,
+        64,
+        0
+      ],
+      "worst": {
+        "case": "0000",
+        "N": "19",
+        "K": "6",
+        "M": "172",
+        "old": 546,
+        "new": 546,
+        "delta": 0
+      },
+      "max_seconds": 1.465536,
+      "structural_events": {
+        "tree_trials": 0,
+        "tree_relaxed": 0,
+        "tree_legal": 0,
+        "tree_gain": 0,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "forest_solved": 132
+      },
+      "at_most_550": 45
+    },
+    "redistrict": {
+      "n": 64,
+      "total": 26748,
+      "mean": 417.9375,
+      "minimum": 75,
+      "maximum": 764,
+      "WTL": [
+        24,
+        8,
+        32
+      ],
+      "worst": {
+        "case": "0032",
+        "N": "20",
+        "K": "9",
+        "M": "121",
+        "old": 633,
+        "new": 658,
+        "delta": 25
+      },
+      "max_seconds": 1.467808,
+      "structural_events": {
+        "tree_trials": 1050,
+        "tree_relaxed": 770,
+        "tree_legal": 770,
+        "tree_gain": 2127,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "forest_solved": 133
+      },
+      "at_most_550": 45
+    },
+    "reserved": {
+      "n": 64,
+      "total": 26527,
+      "mean": 414.484375,
+      "minimum": 76,
+      "maximum": 758,
+      "WTL": [
+        32,
+        11,
+        21
+      ],
+      "worst": {
+        "case": "0011",
+        "N": "20",
+        "K": "12",
+        "M": "142",
+        "old": 684,
+        "new": 703,
+        "delta": 19
+      },
+      "max_seconds": 1.465988,
+      "structural_events": {
+        "tree_trials": 0,
+        "tree_relaxed": 0,
+        "tree_legal": 0,
+        "tree_gain": 0,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "anchor_tried": 2014,
+        "anchor_kept": 16,
+        "anchor_gain": 24,
+        "forest_solved": 135
+      },
+      "at_most_550": 45
+    },
+    "park": {
+      "n": 64,
+      "total": 26683,
+      "mean": 416.921875,
+      "minimum": 75,
+      "maximum": 765,
+      "WTL": [
+        22,
+        11,
+        31
+      ],
+      "worst": {
+        "case": "0038",
+        "N": "20",
+        "K": "9",
+        "M": "126",
+        "old": 737,
+        "new": 762,
+        "delta": 25
+      },
+      "max_seconds": 1.464232,
+      "structural_events": {
+        "park_tried": 11852,
+        "park_rides": 695,
+        "park_wins": 189,
+        "park_gain": 316,
+        "tree_trials": 0,
+        "tree_relaxed": 0,
+        "tree_legal": 0,
+        "tree_gain": 0,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "forest_solved": 133
+      },
+      "at_most_550": 45
+    },
+    "detour": {
+      "n": 64,
+      "total": 26613,
+      "mean": 415.828125,
+      "minimum": 76,
+      "maximum": 777,
+      "WTL": [
+        26,
+        11,
+        27
+      ],
+      "worst": {
+        "case": "0037",
+        "N": "20",
+        "K": "9",
+        "M": "127",
+        "old": 756,
+        "new": 777,
+        "delta": 21
+      },
+      "max_seconds": 1.466654,
+      "structural_events": {
+        "park_tried": 17875,
+        "park_rides": 1916,
+        "park_wins": 206,
+        "park_gain": 357,
+        "tree_trials": 0,
+        "tree_relaxed": 0,
+        "tree_legal": 0,
+        "tree_gain": 0,
+        "join_nodes": 0,
+        "join_shared": 0,
+        "join_gain": 0,
+        "forest_solved": 130
+      },
+      "at_most_550": 45
+    }
+  },
+  "congested_global_constructor_dev": {
+    "pure": {
+      "n": 46,
+      "total": 20179,
+      "mean": 438.67391304347825,
+      "minimum": 136,
+      "maximum": 900,
+      "WTL": [
+        0,
+        46,
+        0
+      ],
+      "worst": {
+        "case": "0000",
+        "N": "20",
+        "K": "8",
+        "M": "154",
+        "old": 615,
+        "new": 615,
+        "delta": 0
+      },
+      "max_seconds": 0.335223,
+      "structural_events": {},
+      "at_most_550": 31
+    },
+    "old_ordered": {
+      "n": 46,
+      "total": 27623,
+      "mean": 600.5,
+      "minimum": 112,
+      "maximum": 1669,
+      "WTL": [
+        8,
+        0,
+        38
+      ],
+      "worst": {
+        "case": "0024",
+        "N": "20",
+        "K": "9",
+        "M": "116",
+        "old": 900,
+        "new": 1669,
+        "delta": 769
+      },
+      "max_seconds": 0.228267,
+      "structural_events": {
+        "forest_solved": 368,
+        "forest_fallback": 0
+      },
+      "at_most_550": 30
+    },
+    "cap": {
+      "n": 46,
+      "total": 33162,
+      "mean": 720.9130434782609,
+      "minimum": 125,
+      "maximum": 1886,
+      "WTL": [
+        3,
+        0,
+        43
+      ],
+      "worst": {
+        "case": "0025",
+        "N": "20",
+        "K": "9",
+        "M": "122",
+        "old": 891,
+        "new": 1886,
+        "delta": 995
+      },
+      "max_seconds": 0.288932,
+      "structural_events": {
+        "forest_solved": 362,
+        "forest_fallback": 0
+      },
+      "at_most_550": 26
+    }
+  },
+  "memory": {
+    "boards": 36,
+    "peak_KiB": 12288,
+    "max_seconds": 1.456825
+  },
+  "budget_curve": {
+    "180": {
+      "n": 24,
+      "before": 10786,
+      "after": 10232,
+      "nanos": 1921329622,
+      "accepted": 413,
+      "tried": 4233
+    },
+    "650": {
+      "n": 24,
+      "before": 10786,
+      "after": 10005,
+      "nanos": 7059416599,
+      "accepted": 608,
+      "tried": 14883
+    },
+    "1800": {
+      "n": 24,
+      "before": 10786,
+      "after": 9858,
+      "nanos": 19581038632,
+      "accepted": 734,
+      "tried": 40182
+    },
+    "5000": {
+      "n": 24,
+      "before": 10786,
+      "after": 9683,
+      "nanos": 57066538468,
+      "accepted": 890,
+      "tried": 109493
+    },
+    "12000": {
+      "n": 24,
+      "before": 10786,
+      "after": 9417,
+      "nanos": 144197892953,
+      "accepted": 1126,
+      "tried": 259442
+    }
+  }
+}

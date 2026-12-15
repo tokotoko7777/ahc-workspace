@@ -1,0 +1,178 @@
+{
+  "cases": 2000,
+  "historical_count": 1056,
+  "archived_winner": [
+    "mech_39",
+    1995670086683
+  ],
+  "winner_on_joint": [
+    "mech_39",
+    1995670086683
+  ],
+  "shared_mech39": 1995670086683,
+  "changed_minima": 0,
+  "arms": {
+    "previous": {
+      "raw": 686563,
+      "fixed": 1129052611075,
+      "common": 1129052611075,
+      "solo": 1129052611075,
+      "winner_solo": 1995670086683,
+      "rank": 470,
+      "ties": 0,
+      "max_seconds": 0.78858,
+      "median_seconds": 0.762179,
+      "mean_seconds": 0.7628610755,
+      "versus_previous": [
+        0,
+        2000,
+        0
+      ],
+      "versus_control": [
+        520,
+        584,
+        896
+      ],
+      "versus_winner": [
+        0,
+        0,
+        2000
+      ],
+      "worst_loss_to_control": 32
+    },
+    "control": {
+      "raw": 684505,
+      "fixed": 1131760843880,
+      "common": 1131760843880,
+      "solo": 1131760843880,
+      "winner_solo": 1995670086683,
+      "rank": 470,
+      "ties": 0,
+      "max_seconds": 1.522276,
+      "median_seconds": 1.452204,
+      "mean_seconds": 1.4534730145,
+      "versus_previous": [
+        896,
+        584,
+        520
+      ],
+      "versus_control": [
+        0,
+        2000,
+        0
+      ],
+      "versus_winner": [
+        0,
+        0,
+        2000
+      ],
+      "worst_loss_to_control": 0,
+      "mixed_flights": 36677,
+      "split_departure": 1230,
+      "mixed_flight_cases": 1535,
+      "window_true_split_cases": 996
+    },
+    "candidate": {
+      "raw": 622464,
+      "fixed": 1256463699857,
+      "common": 1256463699857,
+      "solo": 1256463699857,
+      "winner_solo": 1995670086683,
+      "rank": 371,
+      "ties": 0,
+      "max_seconds": 1.475524,
+      "median_seconds": 1.452394,
+      "mean_seconds": 1.4535166985,
+      "versus_previous": [
+        2000,
+        0,
+        0
+      ],
+      "versus_control": [
+        1999,
+        0,
+        1
+      ],
+      "versus_winner": [
+        0,
+        0,
+        2000
+      ],
+      "worst_loss_to_control": 2,
+      "mixed_flights": 40751,
+      "split_departure": 1327,
+      "mixed_flight_cases": 1915,
+      "window_true_split_cases": 989
+    }
+  },
+  "slices": {
+    "sparse": {
+      "previous": {
+        "n": 489,
+        "raw": 91754,
+        "relative": 259171978234
+      },
+      "control": {
+        "n": 489,
+        "raw": 91708,
+        "relative": 259335253711
+      },
+      "candidate": {
+        "n": 489,
+        "raw": 79438,
+        "relative": 301434445723
+      }
+    },
+    "dense": {
+      "previous": {
+        "n": 340,
+        "raw": 196593,
+        "relative": 210702170396
+      },
+      "control": {
+        "n": 340,
+        "raw": 195473,
+        "relative": 211890524184
+      },
+      "candidate": {
+        "n": 340,
+        "raw": 183398,
+        "relative": 225301792991
+      }
+    },
+    "M90plus": {
+      "previous": {
+        "n": 681,
+        "raw": 345290,
+        "relative": 410644915498
+      },
+      "control": {
+        "n": 681,
+        "raw": 343702,
+        "relative": 412424040673
+      },
+      "candidate": {
+        "n": 681,
+        "raw": 319487,
+        "relative": 442933640063
+      }
+    },
+    "walled": {
+      "previous": {
+        "n": 369,
+        "raw": 143041,
+        "relative": 193193539380
+      },
+      "control": {
+        "n": 369,
+        "raw": 142763,
+        "relative": 193441139713
+      },
+      "candidate": {
+        "n": 369,
+        "raw": 125723,
+        "relative": 222365014765
+      }
+    }
+  }
+}
