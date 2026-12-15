@@ -1,0 +1,55 @@
+dev_v1
+incumbent  n=8 sum=10359748 max_time=0.028857 boxes=87803 eq=0/0 work=-1
+mixed      n=8 sum=10195672 max_time=1.431183 boxes=87803 eq=0/0 work=-1
+nominal    n=8 sum=10368574 max_time=0.147675 boxes=87803 eq=0/0 work=4694490
+robust     n=8 sum=10364765 max_time=0.617852 boxes=87803 eq=42/1 work=4694490
+post       n=8 sum=10365031 max_time=0.605227 boxes=87803 eq=42/1 work=4694490
+incumbent ->mixed      delta=-164076, pct=-1.58378%, W/T/L=5/0/3, worst=(1.0050465566971285, '402603119', 1458222, 1465581)
+robust    ->post       delta=+266, pct=+0.00257%, W/T/L=1/5/2, worst=(1.0106369077380883, '402603117', 1278003, 1291597)
+cases with any accepted equation 4
+sse/accuracy: 1226 5259.528481 5253.4836
+
+dev
+mixed      n=8 sum=10195672 max_time=1.402220 boxes=87803 eq=0/0 work=-1
+fast       n=8 sum=10195672 max_time=0.211016 boxes=87803 eq=0/0 work=0
+fresh      n=8 sum=10206199 max_time=0.423240 boxes=87803 eq=0/0 work=2363984
+suffix     n=8 sum=10148709 max_time=0.343085 boxes=87803 eq=0/0 work=1312640
+fast      ->fresh      delta=+10527, pct=+0.10325%, W/T/L=2/5/1, worst=(1.0107674671153488, '402603122', 1324174, 1338432)
+fast      ->suffix     delta=-46963, pct=-0.46062%, W/T/L=3/5/0, worst=(1.0, '402603121', 837289, 837289)
+fresh     ->suffix     delta=-57490, pct=-0.56329%, W/T/L=3/5/0, worst=(1.0, '402603121', 837289, 837289)
+exact mixed vs fast transcripts: 8
+
+holdout
+incumbent  n=24 sum=30655718 max_time=0.031245 boxes=184514 eq=0/0 work=-1
+mixed      n=24 sum=30667871 max_time=0.848872 boxes=184514 eq=0/0 work=-1
+nominal    n=24 sum=30749823 max_time=0.097344 boxes=184514 eq=0/0 work=8452770
+robust     n=24 sum=30729336 max_time=0.385857 boxes=184514 eq=15/1 work=8452770
+post       n=24 sum=30748465 max_time=0.362575 boxes=184514 eq=15/1 work=8452770
+fast       n=24 sum=30667871 max_time=0.142051 boxes=184514 eq=0/0 work=0
+fresh      n=24 sum=30722500 max_time=0.245536 boxes=184514 eq=0/0 work=4301996
+suffix     n=24 sum=30594922 max_time=0.212730 boxes=184514 eq=0/0 work=2385376
+incumbent ->mixed      delta=+12153, pct=+0.03964%, W/T/L=7/3/14, worst=(1.0265792303530035, '402604131', 1022001, 1049165)
+incumbent ->suffix     delta=-60796, pct=-0.19832%, W/T/L=12/2/10, worst=(1.0223901040077057, '402604140', 1471141, 1504080)
+fast      ->fresh      delta=+54629, pct=+0.17813%, W/T/L=4/11/9, worst=(1.015972044794365, '402604132', 1272035, 1292352)
+fast      ->suffix     delta=-72949, pct=-0.23787%, W/T/L=9/9/6, worst=(1.015972044794365, '402604132', 1272035, 1292352)
+fresh     ->suffix     delta=-127578, pct=-0.41526%, W/T/L=8/13/3, worst=(1.0200453491680608, '402604131', 1022731, 1043232)
+robust    ->post       delta=+19129, pct=+0.06225%, W/T/L=0/21/3, worst=(1.008424286641921, '402604145', 1221231, 1231519)
+exact mixed vs fast transcripts: 24
+cases with any accepted equation 7
+sse/accuracy: 3608 5854.400601 5850.408042
+
+edge
+mixed      n=6 sum=9038006 max_time=1.698100 boxes=240000 eq=0/0 work=-1
+fast       n=6 sum=9038006 max_time=0.263911 boxes=240000 eq=0/0 work=0
+fresh      n=6 sum=9124344 max_time=0.484846 boxes=240000 eq=0/0 work=7635600
+suffix     n=6 sum=9104069 max_time=0.401666 boxes=240000 eq=0/0 work=4275480
+fast      ->fresh      delta=+86338, pct=+0.95528%, W/T/L=0/2/4, worst=(1.0343321903767764, '402605159', 1402503, 1450654)
+fast      ->suffix     delta=+66063, pct=+0.73095%, W/T/L=0/2/4, worst=(1.0211913985210728, '402605159', 1402503, 1432224)
+fresh     ->suffix     delta=-20275, pct=-0.22221%, W/T/L=2/4/0, worst=(1.0, '402605158', 1421598, 1421598)
+exact mixed vs fast transcripts: 6
+
+bare
+fastbare   n=4 sum=4822515 max_time=0.089425 boxes=42067 eq=0/0 work=-1
+suffixbare n=4 sum=4817540 max_time=0.132318 boxes=42067 eq=0/0 work=-1
+fastbare  ->suffixbare delta=-4975, pct=-0.10316%, W/T/L=1/2/1, worst=(1.016694903699148, '402605825', 1378804, 1401823)
+
