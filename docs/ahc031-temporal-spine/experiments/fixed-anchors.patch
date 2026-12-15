@@ -1,0 +1,123 @@
+--- candidate.cpp
++++ anchor.cpp
+@@ -1538,6 +1538,94 @@
+ #ifndef AHC031_COL
+ #define AHC031_COL 0
+ #endif
++namespace anchor31 {
++using Clock=regimes::Clock;
++struct Anchor {
++    int cut,k;
++    Score bound;
++    vector<Box> rooms;
++    vector<vector<int>> ids,dyn;
++};
++Anchor prepare(const Solver& s,const vector<Box>& b,int cut,int k){
++    Anchor z{cut,k,0,{b.begin(),b.begin()+k},vector<vector<int>>(s.d),vector<vector<int>>(s.d)};
++    sort(z.rooms.begin(),z.rooms.end(),templates31::cmp);
++    for(int d=0;d<s.d;++d) {
++        set<pair<int,int>> pool;
++        for(int i=0;i<s.n;++i)pool.emplace(s.area[d][i],i);
++        vector<int> anchors;
++        for(auto x:z.rooms){
++            const int c=templates31::capacity(x);
++            auto i=pool.upper_bound({c,INT_MAX});
++            if(i==pool.begin())z.bound+=100LL*(i->first-c);
++            else --i;
++            anchors.push_back(i->second);pool.erase(i);
++        }
++        int sum=0;
++        for(auto [v,i]:pool)z.dyn[d].push_back(i),sum+=v;
++        z.ids[d]=std::move(anchors);
++        z.bound+=100LL*max(0,sum-s.H()*(s.w-cut));
++    }
++    return z;
++}
++struct Stats{int offers=0,used=0,pruned=0,cut=0,k=0;Score gain=0;};
++Stats stats;
++void search(const Solver& s,const regimes::Plan& p,vector<vector<Box>>& out,Score& value,int mode,Clock::time_point end) {
++    const auto start=Clock::now();const int G=p.ends.size();
++    if(G<2)return;
++    auto b=regimes::boxes(s,p);
++    vector<Anchor> candidates;set<tuple<int,int,vector<int>>> seen;
++    for(int d=0;d<s.d;++d)for(int i=1;i<G;++i){
++        const int k=p.ends[i-1],cut=p.rows[d].x[i];
++        if(k<2||s.n-k<2||cut*100<s.w*12||cut*100>s.w*88)continue;
++        vector<int> a;for(int j=0;j<k;++j)a.push_back(templates31::capacity(b[d][j]));sort(a.begin(),a.end());
++        if(seen.emplace(cut,k,std::move(a)).second)candidates.push_back(prepare(s,b[d],cut,k));
++    }
++    stable_sort(candidates.begin(),candidates.end(),[&](const Anchor& a,const Anchor& b){
++        auto pred=[&](const Anchor& x){
++            if(mode==1)return x.bound;
++            int k=s.n-x.k;
++            Score costs=s.H()*k;
++            return x.bound+costs*4+s.d*max(0,s.w*30-x.cut*100);
++        };
++        return pred(a)<pred(b);
++    });
++    Score initial=value;
++    int trials=0;set<int> partition_seen;
++    for(const auto& a:candidates){
++        if(Clock::now()+chrono::milliseconds(10)>=end||value==1||trials>=8)break;
++        ++stats.offers;
++        if(a.bound+1>=value){++stats.pruned;continue;}
++        if(trials<3&&!partition_seen.insert(a.k).second)continue;
++        ++trials;
++        Solver dyn{s.w-a.cut,s.d,s.n-a.k,s.H(),vector<vector<int>>(s.d)};
++        Score anchor_loss=0;
++        for(int d=0;d<s.d;++d){
++            for(int j:a.dyn[d])dyn.area[d].push_back(s.area[d][j]);
++            for(int i=0;i<a.k;++i)anchor_loss+=100LL*max(0,s.area[d][a.ids[d][i]]-templates31::capacity(a.rooms[i]));
++        }
++        auto r=regimes::old_result(dyn);
++        auto stop=min(end,Clock::now()+chrono::milliseconds(44));
++        regimes::Counters c;
++        if(Clock::now()<stop)regimes::run(dyn,r,2,stop,c);
++        Score cost=r.c.value()+anchor_loss;
++        if(cost>=value)continue;
++        value=cost;
++        auto rb=regimes::boxes(dyn,r.p);
++        for(int d=0;d<s.d;++d){
++            for(int j=0;j<a.k;++j)out[d][a.ids[d][j]]=a.rooms[j];
++            for(int j=0;j<dyn.n;++j){
++                auto [y,x,ye,xe]=rb[d][j]; out[d][a.dyn[d][j]]={y,x+a.cut,ye,xe+a.cut};
++            }
++        }
++        stats.cut=a.cut;stats.k=a.k;++stats.used;
++    }
++    stats.gain=initial-value;
++}
++}
++
++#ifndef AHC031_ANCHOR
++#define AHC031_ANCHOR 2
++#endif
+ #ifndef AHC031_TEST
+ int main(){
+     const auto start=regimes::Clock::now();
+@@ -1551,7 +1639,8 @@
+     regimes::Counters stats;
+     const auto end=start+chrono::milliseconds(AHC031_TOTAL_MS);
+     const auto workend=end-chrono::milliseconds(AHC031_TEMPLATE?min(AHC031_TEMPLATE_RESERVE,AHC031_TOTAL_MS/3):0);
+-    const auto stop=AHC031_SPINE?workend-chrono::milliseconds(min(AHC031_SPINE_RESERVE,AHC031_TOTAL_MS/2)):workend;
++    const auto anchorend=AHC031_ANCHOR?workend-chrono::milliseconds(min(470,AHC031_TOTAL_MS/3)):workend;
++    const auto stop=AHC031_SPINE?workend-chrono::milliseconds(min(AHC031_SPINE_RESERVE,AHC031_TOTAL_MS/2)):anchorend;
+     if constexpr(AHC031_MODE){
+         if constexpr(AHC031_TIME_MODE>0||AHC031_VERTICAL_MODE>0){
+             const auto front=stop-chrono::milliseconds(min(AHC031_TEMP_RESERVE,AHC031_TOTAL_MS/2));
+@@ -1576,6 +1665,7 @@
+     auto output=regimes::boxes(s,best.p);
+     Score actual=best.c.value();
+     if constexpr(AHC031_SPINE)spine31::search(s,output,actual,workend);
++    if constexpr(AHC031_ANCHOR>0)anchor31::search(s,best.p,output,actual,AHC031_ANCHOR,workend);
+     if constexpr(AHC031_TEMPLATE>0)templates31::search(s,best.p,output,actual,AHC031_TEMPLATE,end);
+     Score rgain=0;
+     if constexpr(AHC031_RELABEL){
+@@ -1589,6 +1679,7 @@
+         <<stats.phase_cut<<' '<<stats.cached<<'\n';
+ #endif
+ #ifdef AHC031_TEMP_STATS
++    auto v=anchor31::stats;cerr<<"ANCHOR "<<v.offers<<' '<<v.used<<' '<<v.pruned<<' '<<v.cut<<' '<<v.k<<' '<<v.gain<<'\n';
+     auto c=columns31::stats;cerr<<"COLUMN "<<c.tried<<' '<<c.edits<<' '<<c.states<<' '<<c.gain<<' '<<c.us<<'\n';
+     auto a=templates31::stats;cerr<<"TEMPLATE "<<a.gain0<<' '<<a.gain1<<' '<<a.gain2<<' '<<a.count<<' '<<a.epochs<<' '<<a.new_days<<' '<<a.us<<'\n';
+     auto t=temporal31::st;

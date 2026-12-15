@@ -4,7 +4,7 @@
 
 AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc-research-progress/docs/AHC_PROGRESS.md) にある既存記録を索引化したもの。この読み物を始めてから74回を再計測したのではありません。条件や点数の詳細は元ログを優先します。075は今回別に実装。以降は点数の羅列ではなく、比較できる知見から読み物へ反映します。
 
-**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。AHC066も本番2,000件で首位未達。AHC069も本番2,000件で首位未達。AHC072は本番2,000件で改善し首位未達。AHC022の再監査は本番3,000件で首位未達。AHC025は本番5,000件で改善し首位未達。AHC030は本番3,000件で改善し首位未達。次はAHC031を再検証する。
+**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。AHC066も本番2,000件で首位未達。AHC069も本番2,000件で首位未達。AHC072は本番2,000件で改善し首位未達。AHC022の再監査は本番3,000件で首位未達。AHC025は本番5,000件で改善し首位未達。AHC030は本番3,000件で改善し首位未達。AHC031は本番2,000件で改善し首位未達。次はAHC048を再検証する。
 
 既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
 
@@ -42,7 +42,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC028](https://atcoder.jp/contests/ahc028/tasks/ahc028_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/a9f558c6c273ccb8f26433e8554a5e1aa8a2dc8d) | [検証済み：塊の回転が等時間で20勝](../problems/ahc028/conditioned_rotation/README.md) |
 | [AHC029](https://atcoder.jp/contests/ahc029/tasks/ahc029_a) | 293 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/94c34b158aa59b9a2d75153bd452ffa67faab2bd) | [検証済み：2手の取消評価は既定変更なし](../problems/ahc029/two_turn_replacement/README.md) |
 | [AHC030](https://atcoder.jp/contests/ahc030/tasks/ahc030_a) | 105 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/a285e872f70c776469b2fe2780c9664de40bcc2b) | [検証済み：厳密候補と回答順で費用削減](../problems/ahc030/exact_cost_terminal/README.md) · [再訪：油田を同時に列挙、本番3,000件で40位相当・首位未達](ahc030-finite-joint-posterior/README.md) |
-| [AHC031](https://atcoder.jp/contests/ahc031/tasks/ahc031_a) | 823 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/fe55a2264364f3c6f25df1fe9b5e12ff314d4186) | [検証済み：連続日で列幅を共有し、費用削減](../problems/ahc031/width_regimes/README.md) |
+| [AHC031](https://atcoder.jp/contests/ahc031/tasks/ahc031_a) | 823 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/fe55a2264364f3c6f25df1fe9b5e12ff314d4186) | [検証済み：連続日で列幅を共有し、費用削減](../problems/ahc031/width_regimes/README.md) · [再訪：固定横壁と壁の軌道DP、本番+11.46%・134位相当](ahc031-temporal-spine/README.md) |
 | [AHC032](https://atcoder.jp/contests/ahc032/tasks/ahc032_a) | 147 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/890cee4f0a8b60a076d3c98d6d98d6bffed43099) | [検証済み：残り手数DPは小幅改善、既定維持](../problems/ahc032/modular_frontier/README.md) |
 | [AHC033](https://atcoder.jp/contests/ahc033/tasks/ahc033_a) | 117 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/81b3ab227a32818d6d4350351c5d4db5c9602b0f) | [検証済み：搬送イベント並列化で同時間の直列比46.59%短縮](../problems/ahc033/temporal_yard/README.md) |
 | [AHC034](https://atcoder.jp/contests/ahc034/tasks/ahc034_a) | 記載なし | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/5c08291e69e5a61ed806e8fb740108219f7401f9) | [検証済み：固定移動の仮置き・借土で+26.67%、統合を別seedで検証](../problems/ahc034/ground_loans/README.md) |
