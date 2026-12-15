@@ -1,0 +1,393 @@
+#pragma GCC optimize("O3")
+// engine.hpp
+#include <bits/stdc++.h>
+#ifndef AHC_HALF_SWAP_INTERVAL_HPP
+#define AHC_HALF_SWAP_INTERVAL_HPP
+#include <algorithm>
+#include <optional>
+#include <utility>
+
+// In usable half-open range [lo,hi), list all starts of length 2*|a-b|
+// intervals whose equal-half swap exchanges slots a and b. Return inclusive
+// endpoints of the contiguous start interval, or nullopt (including a==b).
+inline std::optional<std::pair<int,int>> half_swap_interval_starts(int lo,int hi,int a,int b){
+  if(a>b)std::swap(a,b);
+  if(a<lo||b>=hi||a==b)return std::nullopt;
+  const int delta=b-a;
+  const int first=std::max(lo,a-delta+1),last=std::min(a,hi-2*delta);
+  if(first>last)return std::nullopt;
+  return std::pair{first,last};
+}
+#endif
+
+using namespace std;
+#ifndef AHC068_STRIPS
+#define AHC068_STRIPS 1
+#endif
+#ifndef AHC068_WIDEN
+#define AHC068_WIDEN 2
+#endif
+namespace {
+using Clock=chrono::steady_clock;
+constexpr int N=20,V=N*N;
+using Board=array<int,V>;
+struct Op{char d;int r,c,h,w;};
+struct Problem{
+  Board initial;
+  array<string,N> east;
+  array<string,N-1> south;
+  array<vector<int>,V> adj;
+  vector<int> order;
+  array<int,V> tree_parent{};
+  bool adaptive=false;
+  void make_order(int root,uint32_t seed,bool adapt){
+      adaptive=adapt;order.clear();tree_parent.fill(-2);
+      tree_parent[root]=-1;order.push_back(root);
+      for(int j=0;j<int(order.size());++j){
+        int p=order[j];auto v=adj[p];
+        for(int t=v.size()-1;t>0;--t){
+          seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;
+          swap(v[t],v[seed%(t+1)]);
+        }
+        for(int q:v)if(tree_parent[q]==-2)tree_parent[q]=p,order.push_back(q);
+      }
+      assert(order.size()==V);
+      ranges::reverse(order);
+  }
+  array<array<uint8_t,V>,V> md{};
+  array<array<int16_t,V>,V> gd{};
+  mutable long long work=0,widened=0;
+  void graph_metric(){
+    for(int p=0;p<V;++p){
+      gd[p].fill(-1);
+      array<int,V> q{};q[0]=p;gd[p][p]=0;int end=1;
+      for(int i=0;i<end;++i){
+        const int v=q[i];
+        for(int u:adj[v])if(gd[p][u]<0){gd[p][u]=gd[p][v]+1;q[end++]=u;}
+      }
+    }
+  }
+  void read(){
+    int n;cin>>n;assert(n==N);
+    for(int& x:initial)cin>>x;
+    for(auto& s:east)cin>>s;
+    for(auto& s:south)cin>>s;
+    auto edge=[&](int a,int b){adj[a].push_back(b);adj[b].push_back(a);};
+    for(int y=0;y<N;++y)for(int x=0;x<N;++x){
+      if(x+1<N&&east[y][x]=='0')edge(N*y+x,N*y+x+1);
+      if(y+1<N&&south[y][x]=='0')edge(N*y+x,N*(y+1)+x);
+    }
+    for(int p=0;p<V;++p)for(int q=0;q<V;++q)
+      md[p][q]=abs(p/N-q/N)+abs(p%N-q%N);
+    array<bool,V> seen{};
+    const int root=(N/2)*N+N/2;
+    seen[root]=true;order.push_back(root);
+    for(int i=0;i<int(order.size());++i)for(int u:adj[order[i]])if(!seen[u]){
+      seen[u]=true;order.push_back(u);
+    }
+    assert(order.size()==V);ranges::reverse(order);
+  }
+  vector<Op> solve(bool strip,Clock::time_point deadline,int wide=0)const{
+    Board at=initial,pos{};
+    for(int p=0;p<V;++p)pos[at[p]]=p;
+    array<bool,V> active;active.fill(true);
+    vector<Op> out;
+    array<int,V> children{};
+    if(adaptive)for(int p:tree_parent)if(p>=0)++children[p];
+    for(int ii=0;ii<V;++ii){
+      int target=order[ii];
+      if(adaptive){
+        int key=-1;target=-1;
+        for(int p:order)if(active[p]&&!children[p]){
+           int q=pos[p],value=(q==p?4096:80-3*int(gd[p][q]));
+           if(q!=p){
+             // Prefer cheap leaves that are themselves holding a card with
+             // a difficult remaining trip; that card will ride the placement.
+             value+=min(22,int(gd[p][at[p]]));
+           }
+           if(value>key||target<0)key=value,target=p;
+        }
+        assert(target>=0);
+        const int p=tree_parent[target];if(p>=0)--children[p];
+      }
+      if(pos[target]==target){active[target]=false;continue;}
+      if(strip&&Clock::now()>=deadline)return {};
+      array<array<int,2>,V> lo,hi;
+      if(strip){
+        for(int p=0;p<V;++p){
+          int y=p/N,x=p%N;
+          lo[p][0]=x;lo[p][1]=y;
+          if(active[p]&&x&&active[p-1]&&east[y][x-1]=='0')lo[p][0]=lo[p-1][0];
+          if(active[p]&&y&&active[p-N]&&south[y-1][x]=='0')lo[p][1]=lo[p-N][1];
+        }
+        for(int p=V-1;p>=0;--p){
+          int y=p/N,x=p%N;
+          hi[p][0]=x+1;hi[p][1]=y+1;
+          if(active[p]&&x+1<N&&active[p+1]&&east[y][x]=='0')hi[p][0]=hi[p+1][0];
+          if(active[p]&&y+1<N&&active[p+N]&&south[y][x]=='0')hi[p][1]=hi[p+N][1];
+        }
+      }
+      const int source=pos[target];
+      array<int,V> parent,queue;
+      parent.fill(-1);parent[target]=target;queue[0]=target;
+      int count=1;
+      for(int head=0;head<count&&parent[source]<0;++head){
+        const int p=queue[head];
+        auto add=[&](int u){if(parent[u]<0&&active[u]){parent[u]=p;queue[count++]=u;}};
+        for(int u:adj[p])add(u);
+        if(strip)for(int d=0;d<2;++d){
+          const int coord=d?p/N:p%N,step=d?N:1,radius=(hi[p][d]-lo[p][d])/2;
+          for(int z=max(lo[p][d],coord-radius);z<min(hi[p][d],coord+radius+1);++z)
+            if(z!=coord)add(p+(z-coord)*step);
+        }
+      }
+      assert(parent[source]>=0);
+      for(int p=source;p!=target;p=parent[p]){
+        const int q=parent[p],d=(p/N!=q/N),step=d?N:1;
+        const int x=d?p/N:p%N,y=d?q/N:q%N,diff=abs(x-y);
+        const auto limits=half_swap_interval_starts(strip?lo[p][d]:min(x,y),
+            strip?hi[p][d]:max(x,y)+1,x,y);
+        assert(limits);
+        int pick=limits->first,score=INT_MIN,pick_left=0,pick_right=0;
+        const int orth=(d?p%N:p/N);
+        auto delta=[&](int a,int b){
+          if(wide)return int(gd[a][at[a]])+gd[b][at[b]]-gd[a][at[b]]-gd[b][at[a]];
+          return int(md[a][at[a]])+md[b][at[b]]-md[a][at[b]]-md[b][at[a]];
+        };
+        auto line=[&](int j,int l){
+          const int start=d?l*N+j:j*N+l;
+          int result=0;
+          for(int i=0;i<diff;++i){
+            const int a=start+i*step;
+            result+=delta(a,a+diff*step);
+          }
+          return result;
+        };
+        for(int l=limits->first;l<=limits->second;++l){
+          const int primary=line(orth,l);
+          int plus[2]{},chosen[2]{};
+          if(wide)for(int side=0;side<2;++side){
+            int total=0;
+            const int sign=side?1:-1;
+            for(int span=1;span<=3;++span){
+              int j=orth+sign*span;
+              if(j<0||j>=N)break;
+              int top=d?l*N+j:j*N+l;
+              if(!active[top]||lo[top][d]>l||hi[top][d]<l+2*diff)break;
+              bool cross=true;
+              for(int x=l;x<l+2*diff&&cross;++x)
+                cross=(d?east[x][j-(sign>0)]:south[j-(sign>0)][x])=='0';
+              if(!cross)break;
+              total+=line(j,l);++work;
+              if(total>plus[side]){plus[side]=total;chosen[side]=span;}
+            }
+          }
+          // Both variants score the identical feasible collateral ranges.
+          // The narrow control uses the same score only to rank its offset.
+          const int value=primary+plus[0]+plus[1];
+          if(value>score){
+            score=value;pick=l;
+            pick_left=wide==2?chosen[0]:0;pick_right=wide==2?chosen[1]:0;
+          }
+        }
+        const int cross0=orth-pick_left,cross1=orth+pick_right+1;
+        const int span=cross1-cross0;
+        widened+=span>1;
+        out.push_back({d?'V':'H',d?pick:cross0,d?cross0:pick,d?2*diff:span,d?span:2*diff});
+        for(int j=cross0;j<cross1;++j){
+          const int top=d?pick*N+j:j*N+pick;
+          for(int i=0;i<diff;++i){
+            int a=top+i*step,b=a+diff*step;
+            assert(active[a]&&active[b]);
+            swap(at[a],at[b]);pos[at[a]]=a;pos[at[b]]=b;
+          }
+        }
+        assert(pos[target]==q);
+      }
+      assert(at[target]==target);
+      active[target]=false;
+    }
+    for(int i=0;i<V;++i)assert(at[i]==i);
+    assert(out.size()<=100000);
+    return out;
+  }
+};
+}
+
+// sweep.hpp
+#ifndef AHC068_MS
+#define AHC068_MS 245
+#endif
+#ifndef AHC068_ARM
+#define AHC068_ARM 3
+#endif
+#ifndef AHC068_FIXED
+#define AHC068_FIXED 0
+#endif
+struct Random {uint32_t x=68121991;
+  uint32_t next(){x^=x<<13;x^=x>>17;x^=x<<5;return x;}
+};
+namespace {
+constexpr int D=N/2,P=N+1,S=P*P;
+struct Plans {
+  struct Move {Op op;uint8_t plane,pairs;uint16_t a,b,c,d;};
+  const Problem& p;
+  vector<Move> rect;
+  using Grid=array<int,S>;
+  using Planes=array<Grid,2*D>;
+  static int sub(const Grid& z,int r,int c,int y,int x){return z[y*P+x]+z[r*P+c]-z[y*P+c]-z[r*P+x];}
+  static void prefix(Grid& g){
+    for(int y=1;y<P;++y)for(int x=1;x<P;++x){int i=y*P+x;g[i]+=g[i-1]+g[i-P]-g[i-P-1];}
+  }
+  explicit Plans(const Problem& q):p(q){
+    Grid e{},s{};
+    for(int y=0;y<N;++y)for(int x=0;x<N;++x){
+       int i=(y+1)*P+x+1;
+       e[i]=(x<N-1&&p.east[y][x]=='1');
+       s[i]=(y<N-1&&p.south[y][x]=='1');
+    }
+    prefix(e);prefix(s);
+    for(int r=0;r<N;++r)for(int c=0;c<N;++c)
+      for(int y=r+1;y<=N;++y)for(int x=c+1;x<=N;++x){
+        int h=y-r,w=x-c;
+        if(((h|w)&1)&&((h&w)&1))continue;
+        if(sub(e,r,c,y,x-1)||sub(s,r,c,y-1,x))continue;
+        if(h%2==0)add({'V',r,c,h,w},0,h/2,r,c,r+h/2,x);
+        if(w%2==0)add({'H',r,c,h,w},1,w/2,r,c,y,c+w/2);
+      }
+  }
+  void add(Op a,int axis,int shift,int r,int c,int y,int x){
+     rect.push_back({a,uint8_t(axis*D+shift-1),uint8_t((y-r)*(x-c)),
+        uint16_t(y*P+x),uint16_t(r*P+c),uint16_t(y*P+c),uint16_t(r*P+x)});
+  }
+  void apply(Board& b,int i)const{
+    const auto a=rect[i].op;
+    int h=a.h,w=a.w,d=0;
+    if(a.d=='V')h/=2,d=h*N;else w/=2,d=w;
+    for(int j=0;j<h;++j)for(int k=0;k<w;++k){
+       int at=(a.r+j)*N+a.c+k;swap(b[at],b[at+d]);
+    }
+  }
+  Planes compute(const Board& b,int lambda,int prof)const{
+    Planes a{};
+    auto cost=[&](int p0,int card){
+       const int v=(prof==3?p.md[p0][card]:p.gd[p0][card]);
+       return v*(prof==1?7:10)+(v?lambda:0)+(prof==2?min(12,v)*3:0);
+    };
+    for(int axis=0;axis<2;++axis)for(int d=1;d<=D;++d){
+       auto& g=a[D*axis+d-1];
+       const int shift=axis?d:d*N, yr=N-(axis?0:d),xr=N-(axis?d:0);
+       for(int y=0;y<yr;++y)for(int x=0;x<xr;++x){
+          int u=y*N+x,v=u+shift,cu=b[u],cv=b[v];
+          g[(y+1)*P+x+1]=cost(u,cu)+cost(v,cv)-cost(u,cv)-cost(v,cu);
+       }
+       prefix(g);
+    }
+    return a;
+  }
+  pair<int,int> best(const Board& b,int lambda,int prof,int mode,uint32_t seed,
+                     int prev=-1,vector<pair<int,int>>* shortlist=nullptr)const{
+    auto a=compute(b,lambda,prof);
+    int at=-1,maxval=INT_MIN,raw=INT_MIN;
+    for(int i=0;i<int(rect.size());++i){
+       if(i==prev)continue;
+       auto& t=rect[i];
+       if(mode==1&&min(t.op.d=='V'?t.op.w:t.op.h,2)>1)continue;
+       auto& g=a[t.plane];
+       int v=g[t.a]+g[t.b]-g[t.c]-g[t.d];
+       const int rank=32*v+int(((i*0x9e3779b9u)^seed)&31);
+       if(rank>maxval)maxval=rank,at=i,raw=v;
+       if(shortlist&&v>=-60){
+           auto score=pair{rank,i};
+           if(shortlist->size()<7||score>shortlist->back()){
+             auto it=lower_bound(shortlist->begin(),shortlist->end(),score,greater<>());
+             shortlist->insert(it,score);
+             if(shortlist->size()>7)shortlist->pop_back();
+           }
+       }
+    }
+    return {raw,at};
+  }
+};
+struct Metrics{int warm=0,sweeps=0,finishes=0,escapes=0,chosen_prefix=0,good_before_route=0;};
+void emit(const vector<Op>& p){
+    for(auto [d,r,c,h,w]:p)cout<<d<<' '<<r<<' '<<c<<' '<<h<<' '<<w<<'\n';
+}
+}
+int main(){
+  auto begun=Clock::now();
+  auto stop=begun+chrono::milliseconds(AHC068_MS);
+  ios::sync_with_stdio(false);cin.tie(nullptr);
+  Problem p;p.read();
+  const Board initial=p.initial;
+  const auto oldstop=Clock::time_point::max();
+  auto best=p.solve(false,oldstop);
+  auto accept=[&](vector<Op>& q){if(!q.empty()&&q.size()<best.size())best=move(q);};
+  auto q=p.solve(true,oldstop);accept(q);
+  p.graph_metric();
+  q=p.solve(true,oldstop,2);accept(q);
+  Metrics m;m.warm=best.size();
+  if constexpr(AHC068_FIXED==1){
+      emit(best);cerr<<"turns="<<best.size()<<" warm="<<m.warm<<"\n";return 0;
+  }
+  Random r;
+  auto route=[&](const Board& b,const vector<int>& prefix,const Plans* sr,bool adapt,int round){
+    if(Clock::now()>=stop)return;
+    ++m.finishes;
+    p.initial=b;
+    if(round==0&&!adapt)p.make_order(210,12,false);
+    else p.make_order(round==0?210:r.next()%V,r.next(),adapt);
+    vector<Op> q;
+    int good=0;for(int i=0;i<V;++i)good+=(b[i]==i);
+    if(good<V)q=p.solve(true,stop,2);
+    if(q.empty()&&good<V)return;
+    if(prefix.size()+q.size()<best.size()){
+      vector<Op> ans;ans.reserve(prefix.size()+q.size());
+      if(sr)for(int i:prefix)ans.push_back(sr->rect[i].op);
+      ans.insert(ans.end(),q.begin(),q.end());
+      best=move(ans);m.chosen_prefix=prefix.size();m.good_before_route=good;
+    }
+  };
+  if constexpr(AHC068_ARM==0){
+      for(int i=0;Clock::now()<stop;++i)route(initial,{},nullptr,i%2==1,i+1);
+  }else{
+      Plans sr(p);
+      for(int i=0;Clock::now()<stop;++i){
+          Board b=initial;
+          vector<int> first;first.reserve(400);
+          int weight[]={18,28,12,6,32,14,7,40};
+          int profile=(i/2)%4;
+          int w=weight[i%8],target=0,last=-1;
+          const auto seed=r.next();
+          for(;Clock::now()<stop&&first.size()<best.size()&&first.size()<520;){
+              const bool escape=AHC068_ARM==3||AHC068_ARM==5;
+              vector<pair<int,int>> mark;
+              auto [v,id]=sr.best(b,w,profile,AHC068_ARM==1,seed,last,escape?&mark:nullptr);++m.sweeps;
+              if(id<0)break;
+              if(v>0){
+                sr.apply(b,id);first.push_back(id);last=id;
+              }else{
+                if(!escape||m.escapes>60)break;
+                int gain=0,a=-1,c=-1;
+                for(auto [val,x]:mark){
+                    if(Clock::now()>=stop)break;
+                    const auto pre=sr.compute(b,w,profile);
+                    const auto& mv=sr.rect[x];auto& z=pre[mv.plane];
+                    int v0=z[mv.a]+z[mv.b]-z[mv.c]-z[mv.d];
+                    auto trial=b;sr.apply(trial,x);
+                    auto [v1,y]=sr.best(trial,w,profile,0,seed,x);++m.sweeps;
+                    if(y>=0&&v0+v1>gain)gain=v0+v1,a=x,c=y;
+                }
+                if(a<0)break;
+                sr.apply(b,a);sr.apply(b,c);first.push_back(a);first.push_back(c);last=c;++m.escapes;
+              }
+              if(int(first.size())>=96+96*target){route(b,first,&sr,AHC068_ARM>=4,i+target);++target;}
+          }
+          route(b,first,&sr,AHC068_ARM>=4,i+target);
+      }
+  }
+  emit(best);
+  cerr<<"turns="<<best.size()<<" warm="<<m.warm<<" sweeps="<<m.sweeps<<" finishes="<<m.finishes
+      <<" escapes="<<m.escapes<<" prefix="<<m.chosen_prefix<<" exact_before="<<m.good_before_route<<"\n";
+}
+
