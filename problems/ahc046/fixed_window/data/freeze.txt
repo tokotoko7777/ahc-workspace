@@ -1,0 +1,10 @@
+Pre-holdout primary: 1,690 ms total, control spends all remaining on old beam widths, candidate reserves 170 ms for exact windows using its complete fallback. Both use identical seeded inputs, warm beam8 and fallback structure.
+Gate: 0.75% fewer total turns on 20 held-out cases, more wins than losses, max +8 turns per case, legal and within 2s.
+Outcomes measured before freeze: dev 8 case sets, same plan choices width 8, wide=1648 vs hybrid=1606, no tuning on holdout.
+b95790624634f49f75508b59132c91307e588b31bc25857619242f2af6389b8d  src/study.cpp
+f668c9dfc1d8a9ea0d665092bf2a322f07f56723ff28574b301a4e2f7c2faa2a  src/incumbent.cpp
+429e92634ef411718aa124ed37e8e8b26d8013e2a940fcfcb817e618be77766d  src/window_core.hpp
+185df018d3911a158d7be2ce63fc15394cc4db35250a3026fbcaee992876edf1  publication/benchmark.py
+617cb053a58f1cfac5108057b167103f1a21676f0e32b47f544af9bb8a503330  publication/dev-seeds.txt
+1b4a4efe2f2ed33f9c81fc31d7578fd099bf2d71502b638e7b37dd766dbcac3f  publication/holdout-seeds.txt
+e38f99490b798b29cadff569addd5ed1f93e4820e1dcdaba6a975f3135b80d74  publication/bare-seeds.txt

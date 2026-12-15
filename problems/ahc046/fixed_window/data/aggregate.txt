@@ -1,0 +1,32 @@
+[dev-results] 8 inputs, 32 exact outputs
+  patch: turns=1,684 score=11,436 meanTurns=210.5000 medianWall=0.2155579s maxWall=0.2325686s toggles=64 slides=514 checks=27,973 wideFull=0 searched=1180 accepted=27 expanded=599,912 workStops=0 clockStops=0 savedInPatches=51
+  reference: turns=1,735 score=11,385 meanTurns=216.8750 medianWall=0.5590097s maxWall=0.6700905s toggles=64 slides=484 checks=27,973 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  warm: turns=1,735 score=11,385 meanTurns=216.8750 medianWall=0.1385340s maxWall=0.1502984s toggles=64 slides=484 checks=27,973 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  wide: turns=1,648 score=11,472 meanTurns=206.0000 medianWall=1.6933953s maxWall=1.6950297s toggles=77 slides=488 checks=461,767 wideFull=14 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  byte-identical width8 / fixed effort speedup 4.18069x
+warm -> patch: 1,735 -> 1,684 (-2.93948%) 7W 1T 0L medianDiff=-8 minDiff=-12 maxDiff=0 worstCase=0001 seed=10577660973180141064
+warm -> wide: 1,735 -> 1,648 (-5.01441%) 7W 1T 0L medianDiff=-9 minDiff=-22 maxDiff=0 worstCase=0006 seed=17785627534450157209
+wide -> patch: 1,648 -> 1,684 (+2.18447%) 2W 2T 4L medianDiff=2 minDiff=-3 maxDiff=20 worstCase=0003 seed=18193961550274181716
+[hybrid-dev-results] 8 inputs, 16 exact outputs
+  hybrid: turns=1,606 score=11,514 meanTurns=200.7500 medianWall=1.5928587s maxWall=1.6184583s toggles=77 slides=511 checks=448,505 wideFull=14 searched=1113 accepted=26 expanded=643,302 workStops=0 clockStops=0 savedInPatches=42
+  wide: turns=1,648 score=11,472 meanTurns=206.0000 medianWall=1.6939443s maxWall=1.6943957s toggles=77 slides=488 checks=471,050 wideFull=14 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+wide -> hybrid: 1,648 -> 1,606 (-2.54854%) 8W 0T 0L medianDiff=-5 minDiff=-10 maxDiff=-2 worstCase=0004 seed=13658777420439566163
+[hold-results] 20 inputs, 100 exact outputs
+  hybrid: turns=4,059 score=28,741 meanTurns=202.9500 medianWall=1.5933083s maxWall=1.6316890s toggles=211 slides=1,295 checks=1,134,907 wideFull=38 searched=2839 accepted=64 expanded=1,557,211 workStops=4 clockStops=0 savedInPatches=159
+  patch: turns=4,216 score=28,584 meanTurns=210.8000 medianWall=0.2061553s maxWall=0.2529548s toggles=173 slides=1,285 checks=70,269 wideFull=0 searched=3022 accepted=83 expanded=1,749,764 workStops=1 clockStops=0 savedInPatches=233
+  reference: turns=4,449 score=28,351 meanTurns=222.4500 medianWall=0.5401660s maxWall=0.6855798s toggles=175 slides=1,204 checks=70,269 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  warm: turns=4,449 score=28,351 meanTurns=222.4500 medianWall=0.1361538s maxWall=0.1714317s toggles=175 slides=1,204 checks=70,269 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  wide: turns=4,218 score=28,582 meanTurns=210.9000 medianWall=1.6924003s maxWall=1.6938763s toggles=219 slides=1,266 checks=1,202,856 wideFull=38 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  byte-identical width8 / fixed effort speedup 3.98643x
+warm -> patch: 4,449 -> 4,216 (-5.23713%) 20W 0T 0L medianDiff=-10 minDiff=-24 maxDiff=-2 worstCase=0005 seed=12991299744846377181
+warm -> wide: 4,449 -> 4,218 (-5.19218%) 20W 0T 0L medianDiff=-11.5 minDiff=-29 maxDiff=-3 worstCase=0003 seed=5659146839804690393
+wide -> patch: 4,218 -> 4,216 (-0.04742%) 9W 0T 11L medianDiff=2 minDiff=-12 maxDiff=20 worstCase=0004 seed=4501771919409382995
+wide -> hybrid: 4,218 -> 4,059 (-3.76956%) 19W 1T 0L medianDiff=-7.5 minDiff=-18 maxDiff=0 worstCase=0008 seed=4762382112214445226
+warm -> hybrid: 4,449 -> 4,059 (-8.76601%) 20W 0T 0L medianDiff=-21 minDiff=-29 maxDiff=-6 worstCase=0005 seed=12991299744846377181
+[bare-results] 12 inputs, 36 exact outputs
+  hybrid: turns=2,369 score=17,311 meanTurns=197.4167 medianWall=1.6013787s maxWall=1.6406717s toggles=123 slides=730 checks=0 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  reference: turns=2,596 score=17,084 meanTurns=216.3333 medianWall=0.5852286s maxWall=0.6384321s toggles=106 slides=708 checks=0 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+  wide: turns=2,451 score=17,229 meanTurns=204.2500 medianWall=1.6939603s maxWall=1.6984469s toggles=135 slides=708 checks=0 wideFull=0 searched=0 accepted=0 expanded=0 workStops=0 clockStops=0 savedInPatches=0
+wide -> hybrid: 2,451 -> 2,369 (-3.34557%) 12W 0T 0L medianDiff=-7 minDiff=-14 maxDiff=-1 worstCase=0008 seed=15814890788216928491
+reference -> hybrid: 2,596 -> 2,369 (-8.74422%) 12W 0T 0L medianDiff=-17.5 minDiff=-30 maxDiff=-10 worstCase=0008 seed=15814890788216928491
+Total independently/officially verified outputs=184, maxTime=1.6984469s.
