@@ -1,0 +1,43 @@
+dev
+ cautious_3: n=12 points=11549 median_us=119836 max_us=152813 applied=190 flip_arms=918 vetoes=16 extra_flips=174 runs=0 used_look=360270 flips=767 commands=120000
+ diag_scan: n=12 points=11591 median_us=209157 max_us=282673 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=665 commands=120000
+ legacy_0: n=12 points=11591 median_us=120079 max_us=149212 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=665 commands=120000
+ old: n=12 points=11591 median_us=35470 max_us=41394 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=665 commands=120000
+ pool_4: n=12 points=11383 median_us=130702 max_us=211876 applied=297 flip_arms=883 vetoes=7 extra_flips=277 runs=0 used_look=1085510 flips=863 commands=120000
+ veto_2: n=12 points=11609 median_us=121651 max_us=144722 applied=20 flip_arms=884 vetoes=20 extra_flips=0 runs=0 used_look=190047 flips=658 commands=120000
+ old -> cautious_3: delta=-42 5W/0T/7L median=-3.5 worst=-41@60121510 best=+38@60121507
+ old -> pool_4: delta=-208 3W/1T/8L median=-17.5 worst=-68@60121510 best=+25@60121503
+ old -> veto_2: delta=+18 3W/4T/5L median=+0 worst=-6@60121504 best=+21@60121500
+ legacy_0 -> veto_2: delta=+18 3W/4T/5L median=+0 worst=-6@60121504 best=+21@60121500
+dev-equal
+ flip_6: n=12 points=11675 median_us=302733 max_us=309574 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=39 used_look=0 flips=663 commands=120000
+ legacy_0: n=12 points=11591 median_us=117092 max_us=165014 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=665 commands=120000
+ rep_5: n=12 points=11694 median_us=302643 max_us=303909 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=40 used_look=0 flips=665 commands=120000
+ veto_2: n=12 points=11609 median_us=126407 max_us=175695 applied=20 flip_arms=884 vetoes=20 extra_flips=0 runs=0 used_look=190047 flips=658 commands=120000
+ legacy_0 -> veto_2: delta=+18 3W/4T/5L median=+0 worst=-6@60121504 best=+21@60121500
+ rep_5 -> flip_6: delta=-19 2W/4T/6L median=-0.5 worst=-12@60121508 best=+13@60121500
+holdout
+ diag_scan: n=24 points=23302 median_us=200896 max_us=303024 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=1316 commands=240000
+ flip_6: n=24 points=23479 median_us=302824 max_us=303805 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=80 used_look=0 flips=1310 commands=240000
+ legacy_0: n=24 points=23302 median_us=115300 max_us=154672 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=1316 commands=240000
+ old: n=24 points=23302 median_us=34443.5 max_us=45582 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=1316 commands=240000
+ rep_5: n=24 points=23490 median_us=302696 max_us=305840 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=83 used_look=0 flips=1321 commands=240000
+ veto_2: n=24 points=23299 median_us=119492 max_us=158806 applied=30 flip_arms=1796 vetoes=30 extra_flips=0 runs=0 used_look=374023 flips=1303 commands=240000
+ old -> flip_6: delta=+177 12W/9T/3L median=+0.5 worst=-7@60121704 best=+74@60121709
+ old -> rep_5: delta=+188 12W/12T/0L median=+0.5 worst=+0@60121701 best=+74@60121709
+ old -> veto_2: delta=-3 7W/12T/5L median=+0 worst=-15@60121722 best=+13@60121700
+ legacy_0 -> veto_2: delta=-3 7W/12T/5L median=+0 worst=-15@60121722 best=+13@60121700
+ rep_5 -> flip_6: delta=-11 5W/12T/7L median=+0 worst=-13@60121704 best=+10@60121706
+alternate
+ legacy_0.500901: n=8 points=7799 median_us=124490 max_us=146903 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=426 commands=80000
+ veto_2.500901: n=8 points=7787 median_us=133258 max_us=144830 applied=10 flip_arms=614 vetoes=10 extra_flips=0 runs=0 used_look=130527 flips=425 commands=80000
+ legacy_0.500901 -> veto_2.500901: delta=-12 2W/5T/1L median=+0 worst=-15@60121706 best=+2@60121704
+bare
+ old: n=8 points=7726 median_us=29878.5 max_us=38937 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=456 commands=80000
+ plain: n=8 points=7726 median_us=102423 max_us=131772 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=456 commands=80000
+released
+ old: n=50 points=48510 median_us=30736 max_us=55544 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=2771 commands=500000
+ plain: n=50 points=48510 median_us=102262 max_us=197317 applied=0 flip_arms=0 vetoes=0 extra_flips=0 runs=0 used_look=0 flips=2771 commands=500000
+verified_outputs=396 distinct_input_hashes=94 max_us=309574
+diagnostic dev.diag 12 {'states_sampled': 2431, 'searchable': 2192, 'no_path': 239, 'established': 2431, 'cutoff': 2, 'width_pruned': 1029, 'any_fixed_miss': 0, 'miss_wide': 0, 'chosen_longer': 420, 'stall_help': 0, 'late': 542, 'flip_allowed': 1043, 'chosen_flip': 151, 'saves_flip': 111, 'necessary_flip': 2, 'oracle_checks': 448621, 'uncompressed_checks': 736183, 'frozen_checks': 1138616, 'wide_checks': 1529656, 'jump': 11864}
+diagnostic holdout.diag 24 {'states_sampled': 5547, 'searchable': 4386, 'no_path': 1161, 'established': 5547, 'cutoff': 7, 'width_pruned': 1927, 'any_fixed_miss': 1, 'miss_wide': 0, 'chosen_longer': 679, 'stall_help': 0, 'late': 1321, 'flip_allowed': 2380, 'chosen_flip': 296, 'saves_flip': 216, 'necessary_flip': 1, 'oracle_checks': 957756, 'uncompressed_checks': 1588735, 'frozen_checks': 2232801, 'wide_checks': 3221683, 'jump': 23323}
