@@ -1,0 +1,53 @@
+{
+  "cases": 2000,
+  "public_rows": 994,
+  "distinct_rank_rows": 804,
+  "ranked_users": 2706,
+  "nonzero_users": 938,
+  "winner": [
+    "bowwowforeach",
+    1993227663417
+  ],
+  "score_matrix_sha256": "c0b61e8778c144354d0dbfcd871d87dc856651ddeb1b3fad5686de9c5ac061fa",
+  "score_ranks_sha256": "b9d509d0abb853b26d99a2a568b8240e4571f8fabf5e0f0e698a74887a18edf9",
+  "archive_sha256": "d0df8fa1417278e9651668acc68d3e015497d1da6b5f2ebe599be27be07efa5d",
+  "official_tool_sha256": "a143383aef48481af19fe83d8bb2397feb641ca17bc6d5cb685ce085938c8ab7",
+  "official_seeds_sha256": "0522b6c3da4e413908209488368988ebce3b3809c0d9278dc9adaf804896fa23",
+  "public_tool_sources_equal": {
+    "Cargo.lock": true,
+    "src/bin/gen.rs": true,
+    "src/lib.rs": true
+  },
+  "ordered_inputs_sha256": "e6398933d84a0fab84310dde535f4083c1ff44ebd939a5620cebe15afbfaf410",
+  "official_first": 1993227663417,
+  "reconstructed_first": 1993227663417,
+  "new_minima": 0,
+  "arms": {
+    "incumbent": {
+      "fixed": 1633570111807,
+      "score": 1633570111807,
+      "absolute_total": 21225753676,
+      "rank": 42,
+      "ties": 0,
+      "all_days_connected": 2000,
+      "disconnected_days": 0,
+      "maximum_s": 2.67178781,
+      "median_s": 2.46733849,
+      "independent_overlaps": 49,
+      "gap": 359657551610
+    }
+  },
+  "pairwise": {
+    "incumbent_vs_incumbent": {
+      "absolute_change": 0,
+      "wtl": [
+        0,
+        2000,
+        0
+      ],
+      "best": 0,
+      "worst": 0
+    }
+  },
+  "highest_reconstructed_score": 1993227663417
+}
