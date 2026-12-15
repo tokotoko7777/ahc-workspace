@@ -1,0 +1,67 @@
+{
+  "legacy": {
+    "score": 14160,
+    "n": 4,
+    "perimeter": 1559994,
+    "max_p": 399998,
+    "max_vertices": 50,
+    "median_seconds": 0.0801355,
+    "max_seconds": 0.084435,
+    "tries": 0,
+    "valid": 0,
+    "accepted": 0,
+    "neither_monotone": 0
+  },
+  "mono": {
+    "score": 14349,
+    "n": 4,
+    "perimeter": 1562488,
+    "max_p": 399996,
+    "max_vertices": 106,
+    "median_seconds": 1.455105,
+    "max_seconds": 1.461387,
+    "tries": 72866816,
+    "valid": 1565363,
+    "accepted": 874053,
+    "neither_monotone": 0
+  },
+  "bare": {
+    "score": 14796,
+    "n": 4,
+    "perimeter": 1567496,
+    "max_p": 400000,
+    "max_vertices": 122,
+    "median_seconds": 1.454868,
+    "max_seconds": 1.460588,
+    "tries": 0,
+    "valid": 0,
+    "accepted": 0,
+    "neither_monotone": 0
+  },
+  "bare_vs_legacy": {
+    "delta": 636,
+    "relative": 0.044915254237288135,
+    "median": 150.0,
+    "wtl": [
+      4,
+      0,
+      0
+    ],
+    "best": 225,
+    "worst": 111,
+    "losses": []
+  },
+  "bare_vs_mono": {
+    "delta": 447,
+    "relative": 0.03115199665481915,
+    "median": 102.5,
+    "wtl": [
+      4,
+      0,
+      0
+    ],
+    "best": 177,
+    "worst": 65,
+    "losses": []
+  }
+}

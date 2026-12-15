@@ -1,0 +1,8 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Submission: g++ -std=c++23 only; in-source GCC optimize("O3").
+The historical comparison uses its recorded -O3 compiler flag; the
+same-initializer/equal-time alternatives and bare submission use the pragma only.
+The topology and interval-transform checks are standalone C++23.
+AMD EPYC 9V74 CPU 7 affinity, solver wall time excluding the separate vis.
+Rust 1.100.0, official gen/vis built with cargo --locked --release.
+Python 3.12.16; no third-party packages.

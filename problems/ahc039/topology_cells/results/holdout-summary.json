@@ -1,0 +1,132 @@
+{
+  "legacy": {
+    "score": 80347,
+    "n": 24,
+    "perimeter": 9190002,
+    "max_p": 400000,
+    "max_vertices": 58,
+    "median_seconds": 0.0783175,
+    "max_seconds": 0.085731,
+    "tries": 0,
+    "valid": 0,
+    "accepted": 0,
+    "neither_monotone": 0
+  },
+  "fine": {
+    "score": 81761,
+    "n": 24,
+    "perimeter": 9180002,
+    "max_p": 400000,
+    "max_vertices": 106,
+    "median_seconds": 0.7529275,
+    "max_seconds": 0.826717,
+    "tries": 0,
+    "valid": 0,
+    "accepted": 0,
+    "neither_monotone": 0
+  },
+  "mono": {
+    "score": 82076,
+    "n": 24,
+    "perimeter": 9315002,
+    "max_p": 400000,
+    "max_vertices": 130,
+    "median_seconds": 1.453891,
+    "max_seconds": 1.456442,
+    "tries": 455380480,
+    "valid": 9481039,
+    "accepted": 5291805,
+    "neither_monotone": 0
+  },
+  "mesh": {
+    "score": 85671,
+    "n": 24,
+    "perimeter": 9442432,
+    "max_p": 400000,
+    "max_vertices": 164,
+    "median_seconds": 1.4538375000000001,
+    "max_seconds": 1.457183,
+    "tries": 409587200,
+    "valid": 9840266,
+    "accepted": 5286840,
+    "neither_monotone": 24
+  },
+  "resource": {
+    "score": 82162,
+    "n": 24,
+    "perimeter": 9335002,
+    "max_p": 400000,
+    "max_vertices": 106,
+    "median_seconds": 1.4551145,
+    "max_seconds": 1.456704,
+    "tries": 162,
+    "valid": 0,
+    "accepted": 0,
+    "neither_monotone": 0
+  },
+  "fine_vs_legacy": {
+    "delta": 1414,
+    "relative": 0.017598665787148245,
+    "median": 54.5,
+    "wtl": [
+      22,
+      2,
+      0
+    ],
+    "best": 147,
+    "worst": 0,
+    "losses": []
+  },
+  "mono_vs_fine": {
+    "delta": 315,
+    "relative": 0.003852692604053277,
+    "median": 3.0,
+    "wtl": [
+      17,
+      7,
+      0
+    ],
+    "best": 70,
+    "worst": 0,
+    "losses": []
+  },
+  "mesh_vs_mono": {
+    "delta": 3595,
+    "relative": 0.043800867488669036,
+    "median": 156.0,
+    "wtl": [
+      24,
+      0,
+      0
+    ],
+    "best": 338,
+    "worst": 15,
+    "losses": []
+  },
+  "mesh_vs_resource": {
+    "delta": 3509,
+    "relative": 0.04270830797692364,
+    "median": 139.0,
+    "wtl": [
+      24,
+      0,
+      0
+    ],
+    "best": 338,
+    "worst": 15,
+    "losses": []
+  },
+  "mesh_vs_legacy": {
+    "delta": 5324,
+    "relative": 0.06626258603308151,
+    "median": 226.0,
+    "wtl": [
+      24,
+      0,
+      0
+    ],
+    "best": 386,
+    "worst": 79,
+    "losses": []
+  }
+}

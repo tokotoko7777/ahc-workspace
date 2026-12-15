@@ -1,0 +1,120 @@
+--- v1.cpp
++++ topology_cells.cpp
+@@ -342,6 +342,61 @@
+ const Table transitions;
+ bool better(const Answer& a,const Answer& b){return pair{a.gain,-a.perimeter}>pair{b.gain,-b.perimeter};}
+ 
++struct ShiftedOverlap {
++    const int n;
++    vector<int> lo,hi,mask,initial,frame,origin;
++    vector<long long> shifted;
++    ShiftedOverlap(const vector<int>& cut):n(cut.size()),lo(n*n),hi(n*n),mask(n*n),
++                                     initial(n*n),frame(n*n),origin(n*n),shifted(n*n){
++        for(int l=0;l<n;++l)for(int h=0;h<n;++h){
++            const int i=l*n+h;lo[i]=cut[l];hi[i]=cut[h];mask[i]=(l<h?i:-1);
++        }
++    }
++    void transform(const vector<long long>& original,int p,vector<long long>& val,vector<int>& src){
++        origin=src;
++        fill(src.begin(),src.end(),-1);
++        for(int i=0;i<n*n;++i)initial[i]=(origin[i]<0?-1:mask[i]);
++        val=original;
++        auto setup=[&](int a,int b){
++            frame=initial;
++            for(int i=0;i<n*n;++i)shifted[i]=original[i]+1LL*p*(a*lo[i]+b*hi[i]);
++        };
++        auto compare=[&](int& a,int b){if(b>=0&&(a<0||shifted[b]>shifted[a]))a=b;};
++        auto emit=[&](int i,int q){
++            if(mask[i]<0||q<0)return;
++            const auto v=original[q]-1LL*p*(abs(lo[i]-lo[q])+abs(hi[i]-hi[q]));
++            if(src[i]<0||v>val[i])src[i]=origin[q],val[i]=v;
++        };
++        setup(1,-1);
++        for(int l=0;l<n;++l)for(int h=n-1,i=l*n+h;h>=0;--h,--i){
++            auto &q=frame[i];
++            if(l)compare(q,frame[i-n]);
++            if(h+1<n)compare(q,frame[i+1]);
++            emit(i,q);
++        }
++        setup(1,1);
++        for(int l=0;l<n;++l){
++            const int row=l*n;
++            if(l)for(int h=0;h<n;++h)compare(frame[row+h],frame[row+h-n]);
++            int q=-1;
++            for(int h=l+1;h<n;++h){compare(q,frame[row+h]);emit(row+h,q);}
++        }
++        setup(-1,-1);
++        for(int h=n-1;h>=0;--h){
++            if(h+1<n)for(int i=h;i<n*n;i+=n)compare(frame[i],frame[i+1]);
++            int q=-1;
++            for(int l=h-1,i=l*n+h;l>=0;--l,i-=n){compare(q,frame[i]);emit(i,q);}
++        }
++        setup(-1,1);
++        for(int l=n-1;l>=0;--l)for(int h=0,i=l*n;h<n;++h,++i){
++            auto& q=frame[i];
++            if(l+1<n)compare(q,frame[i+n]);
++            if(h)compare(q,frame[i-1]);
++            emit(i,q);
++        }
++    }
++};
++
+ struct Fine{
+     vector<int> xs,ys,w;
+     int X()const{return int(xs.size())-1;}
+@@ -408,14 +463,14 @@
+         for(int i=0;i<X();++i)for(int j=0;j<Y();++j)sum[i*M+j+1]=sum[i*M+j]+w[i*Y()+j];
+         vector<int> par(Z*X()),raw(Z),per(Z),nraw(Z),np(Z),prev(Z);
+         vector<long long> val(Z),tmp(Z);
++        ShiftedOverlap transfer(ys);
+         for(int k:penalties){
+             for(int x=0;x<X();++x){
+                 if((x&3)==0&&Clock::now()>=stop)return;
+                 fill(prev.begin(),prev.end(),-1);
+                 if(x){
+                     for(int l=0;l<M;++l)for(int h=l+1;h<M;++h)prev[l*M+h]=l*M+h;
+-                    tmp=val;
+-                    overlapping_interval_max_transform(ys,1LL*k,tmp,prev);
++                    transfer.transform(val,k,tmp,prev);
+                 }
+                 const int width=xs[x+1]-xs[x];
+                 for(int l=0;l<M;++l)for(int h=l+1;h<M;++h){
+@@ -446,6 +501,7 @@
+     int tries=0,valid=0,accept=0,strict=0;
+     int start=0,start_perim=0,final_multi_x=0,final_multi_y=0;
+     int before=0,max_corners=0;
++    uint64_t initial_hash=0;
+ };
+ struct Shape{
+     const Fine* mesh;
+@@ -660,15 +716,18 @@
+     vector<Point> fish(2*n);
+     for(auto& [x,y]:fish)cin>>x>>y;
+     const Grid g(fish);
+-    auto answer=notch::coarse(g,begin+chrono::milliseconds(420));
++    auto answer=notch::coarse(g,deadline);
+     const int old=answer.gain;
+     notch::Summary stat;
+     if(AHC039_CELL_MODE>=1){
+         auto f=notch::Fine::build(g,fish);
+         const auto ft=f.transposed();
+-        constexpr array<int,6> first{0,1,2,4,7,11};
+-        notch::both(f,ft,answer,min(deadline,begin+chrono::milliseconds(720)),first);
++        constexpr array<int,3> first{0,3,8};
++        notch::both(f,ft,answer,min(deadline,begin+chrono::milliseconds(930)),first);
+         stat.start=answer.gain;stat.start_perim=answer.perimeter;
++        stat.initial_hash=14695981039346656037ULL;
++        for(auto [x,y]:answer.polygon)
++            stat.initial_hash=(stat.initial_hash^(uint64_t(x)<<32)^uint64_t(y))*1099511628211ULL;
+         if(AHC039_CELL_MODE==2||AHC039_CELL_MODE==3){
+             auto revised=notch::search(move(f),answer,AHC039_CELL_MODE==2,deadline,stat);
+             if(notch::better(revised,answer))answer=move(revised);
+@@ -688,7 +747,7 @@
+ #ifdef AHC039_CELL_STATS
+     cerr<<"Study = "<<old<<' '<<answer.gain<<' '<<answer.perimeter<<' '<<stat.start<<' '
+         <<stat.start_perim<<' '<<stat.tries<<' '<<stat.valid<<' '<<stat.accept<<' '
+-        <<stat.strict<<' '<<stat.final_multi_x<<' '<<stat.final_multi_y<<' '<<stat.before<<' '<<stat.max_corners<<'\n';
++        <<stat.strict<<' '<<stat.final_multi_x<<' '<<stat.final_multi_y<<' '<<stat.before<<' '<<stat.max_corners<<' '<<stat.initial_hash<<'\n';
+ #endif
+ }
+ #endif
