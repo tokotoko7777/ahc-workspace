@@ -1,0 +1,1907 @@
+{
+  "dev-closure": {
+    "arms": {
+      "prior": {
+        "sum_score": 383,
+        "sum_colors": 214,
+        "sum_states": 169,
+        "sum_rules": 4923,
+        "sum_steps": 7677,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.279977515,
+        "median_wall": 0.06333912
+      },
+      "routes": {
+        "sum_score": 379,
+        "sum_colors": 210,
+        "sum_states": 169,
+        "sum_rules": 4912,
+        "sum_steps": 7677,
+        "sum_routes": 385,
+        "sum_compiles": 5334,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.157263635,
+        "median_wall": 0.068557075
+      },
+      "strict": {
+        "sum_score": 383,
+        "sum_colors": 214,
+        "sum_states": 169,
+        "sum_rules": 4923,
+        "sum_steps": 7677,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 45530,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 33924,
+        "sum_sweeps": 87,
+        "sum_rule_visits": 13705777,
+        "count": 8,
+        "max_wall": 0.158519129,
+        "median_wall": 0.0473874075
+      },
+      "closure": {
+        "sum_score": 383,
+        "sum_colors": 214,
+        "sum_states": 169,
+        "sum_rules": 4923,
+        "sum_steps": 7677,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 45804,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 45804,
+        "sum_sweeps": 88,
+        "sum_rule_visits": 13939214,
+        "count": 8,
+        "max_wall": 0.157599168,
+        "median_wall": 0.0477106925
+      },
+      "hybrid": {
+        "sum_score": 381,
+        "sum_colors": 210,
+        "sum_states": 171,
+        "sum_rules": 4926,
+        "sum_steps": 7677,
+        "sum_routes": 157,
+        "sum_compiles": 2190,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 58097,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 58097,
+        "sum_sweeps": 163,
+        "sum_rule_visits": 12641753,
+        "count": 8,
+        "max_wall": 0.157983594,
+        "median_wall": 0.07070418649999999
+      }
+    },
+    "paired": {
+      "prior_vs_routes": {
+        "change": 0.01055408970976246,
+        "wins": 0,
+        "ties": 5,
+        "losses": 3,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "15493828697500289131",
+          52,
+          52
+        ]
+      },
+      "prior_vs_strict": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "prior_vs_closure": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "prior_vs_hybrid": {
+        "change": 0.005249343832020914,
+        "wins": 0,
+        "ties": 7,
+        "losses": 1,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "routes_vs_prior": {
+        "change": -0.010443864229765065,
+        "wins": 3,
+        "ties": 5,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      },
+      "routes_vs_strict": {
+        "change": -0.010443864229765065,
+        "wins": 3,
+        "ties": 5,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      },
+      "routes_vs_closure": {
+        "change": -0.010443864229765065,
+        "wins": 3,
+        "ties": 5,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      },
+      "routes_vs_hybrid": {
+        "change": -0.005249343832021025,
+        "wins": 2,
+        "ties": 6,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.03703703703703709,
+          "14029140032248764273",
+          26,
+          27
+        ]
+      },
+      "strict_vs_prior": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "strict_vs_routes": {
+        "change": 0.01055408970976246,
+        "wins": 0,
+        "ties": 5,
+        "losses": 3,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "15493828697500289131",
+          52,
+          52
+        ]
+      },
+      "strict_vs_closure": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "strict_vs_hybrid": {
+        "change": 0.005249343832020914,
+        "wins": 0,
+        "ties": 7,
+        "losses": 1,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "closure_vs_prior": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "closure_vs_routes": {
+        "change": 0.01055408970976246,
+        "wins": 0,
+        "ties": 5,
+        "losses": 3,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "15493828697500289131",
+          52,
+          52
+        ]
+      },
+      "closure_vs_strict": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "closure_vs_hybrid": {
+        "change": 0.005249343832020914,
+        "wins": 0,
+        "ties": 7,
+        "losses": 1,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "14029140032248764273",
+          27,
+          27
+        ]
+      },
+      "hybrid_vs_prior": {
+        "change": -0.005221932114882533,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      },
+      "hybrid_vs_routes": {
+        "change": 0.005277044854881341,
+        "wins": 0,
+        "ties": 6,
+        "losses": 2,
+        "largest_increase": [
+          0.03846153846153855,
+          "14029140032248764273",
+          27,
+          26
+        ],
+        "largest_reduction": [
+          0.0,
+          "15493828697500289131",
+          52,
+          52
+        ]
+      },
+      "hybrid_vs_strict": {
+        "change": -0.005221932114882533,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      },
+      "hybrid_vs_closure": {
+        "change": -0.005221932114882533,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      }
+    },
+    "checks": 40
+  },
+  "dev-final": {
+    "arms": {
+      "prior": {
+        "sum_score": 383,
+        "sum_colors": 214,
+        "sum_states": 169,
+        "sum_rules": 4923,
+        "sum_steps": 7677,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.28431845,
+        "median_wall": 0.061867303
+      },
+      "routes": {
+        "sum_score": 379,
+        "sum_colors": 210,
+        "sum_states": 169,
+        "sum_rules": 4912,
+        "sum_steps": 7677,
+        "sum_routes": 380,
+        "sum_compiles": 5290,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.159129896,
+        "median_wall": 0.0678341945
+      },
+      "lookahead": {
+        "sum_score": 288,
+        "sum_colors": 134,
+        "sum_states": 154,
+        "sum_rules": 2698,
+        "sum_steps": 7677,
+        "sum_routes": 0,
+        "sum_compiles": 790,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.160126734,
+        "median_wall": 0.059651388
+      },
+      "predictive_ties": {
+        "sum_score": 287,
+        "sum_colors": 139,
+        "sum_states": 148,
+        "sum_rules": 2716,
+        "sum_steps": 7677,
+        "sum_routes": 252,
+        "sum_compiles": 3894,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.157336439,
+        "median_wall": 0.0676249045
+      }
+    },
+    "paired": {
+      "prior_vs_routes": {
+        "change": 0.01055408970976246,
+        "wins": 0,
+        "ties": 5,
+        "losses": 3,
+        "largest_increase": [
+          0.06451612903225801,
+          "3754322816664352775",
+          33,
+          31
+        ],
+        "largest_reduction": [
+          0.0,
+          "15493828697500289131",
+          52,
+          52
+        ]
+      },
+      "prior_vs_lookahead": {
+        "change": 0.32986111111111116,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4137931034482758,
+          "3025986799918055028",
+          82,
+          58
+        ],
+        "largest_reduction": [
+          0.17391304347826098,
+          "14029140032248764273",
+          27,
+          23
+        ]
+      },
+      "prior_vs_predictive_ties": {
+        "change": 0.3344947735191637,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4137931034482758,
+          "3025986799918055028",
+          82,
+          58
+        ],
+        "largest_reduction": [
+          0.2272727272727273,
+          "14029140032248764273",
+          27,
+          22
+        ]
+      },
+      "routes_vs_prior": {
+        "change": -0.010443864229765065,
+        "wins": 3,
+        "ties": 5,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          46,
+          46
+        ],
+        "largest_reduction": [
+          -0.06060606060606055,
+          "3754322816664352775",
+          31,
+          33
+        ]
+      },
+      "routes_vs_lookahead": {
+        "change": 0.3159722222222223,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4137931034482758,
+          "3025986799918055028",
+          82,
+          58
+        ],
+        "largest_reduction": [
+          0.13043478260869557,
+          "14029140032248764273",
+          26,
+          23
+        ]
+      },
+      "routes_vs_predictive_ties": {
+        "change": 0.32055749128919864,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4137931034482758,
+          "3025986799918055028",
+          82,
+          58
+        ],
+        "largest_reduction": [
+          0.18181818181818188,
+          "14029140032248764273",
+          26,
+          22
+        ]
+      },
+      "lookahead_vs_prior": {
+        "change": -0.24804177545691908,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.14814814814814814,
+          "14029140032248764273",
+          23,
+          27
+        ],
+        "largest_reduction": [
+          -0.29268292682926833,
+          "3025986799918055028",
+          58,
+          82
+        ]
+      },
+      "lookahead_vs_routes": {
+        "change": -0.24010554089709768,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.11538461538461542,
+          "14029140032248764273",
+          23,
+          26
+        ],
+        "largest_reduction": [
+          -0.29268292682926833,
+          "3025986799918055028",
+          58,
+          82
+        ]
+      },
+      "lookahead_vs_predictive_ties": {
+        "change": 0.0034843205574912606,
+        "wins": 0,
+        "ties": 7,
+        "losses": 1,
+        "largest_increase": [
+          0.045454545454545414,
+          "14029140032248764273",
+          23,
+          22
+        ],
+        "largest_reduction": [
+          0.0,
+          "15493828697500289131",
+          38,
+          38
+        ]
+      },
+      "predictive_ties_vs_prior": {
+        "change": -0.25065274151436034,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.18518518518518523,
+          "14029140032248764273",
+          22,
+          27
+        ],
+        "largest_reduction": [
+          -0.29268292682926833,
+          "3025986799918055028",
+          58,
+          82
+        ]
+      },
+      "predictive_ties_vs_routes": {
+        "change": -0.24274406332453824,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.15384615384615385,
+          "14029140032248764273",
+          22,
+          26
+        ],
+        "largest_reduction": [
+          -0.29268292682926833,
+          "3025986799918055028",
+          58,
+          82
+        ]
+      },
+      "predictive_ties_vs_lookahead": {
+        "change": -0.00347222222222221,
+        "wins": 1,
+        "ties": 7,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9937173986861124290",
+          36,
+          36
+        ],
+        "largest_reduction": [
+          -0.04347826086956519,
+          "14029140032248764273",
+          22,
+          23
+        ]
+      }
+    },
+    "checks": 32
+  },
+  "primary": {
+    "arms": {
+      "prior": {
+        "sum_score": 1214,
+        "sum_colors": 638,
+        "sum_states": 576,
+        "sum_rules": 23684,
+        "sum_steps": 35084,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 20,
+        "max_wall": 1.362696271,
+        "median_wall": 0.102434361
+      },
+      "fast": {
+        "sum_score": 1212,
+        "sum_colors": 630,
+        "sum_states": 582,
+        "sum_rules": 23578,
+        "sum_steps": 35084,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 20,
+        "max_wall": 0.673431549,
+        "median_wall": 0.041313558
+      },
+      "routes": {
+        "sum_score": 1202,
+        "sum_colors": 620,
+        "sum_states": 582,
+        "sum_rules": 23355,
+        "sum_steps": 35084,
+        "sum_routes": 1019,
+        "sum_compiles": 14158,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 20,
+        "max_wall": 0.724474994,
+        "median_wall": 0.084348202
+      },
+      "closure": {
+        "sum_score": 1212,
+        "sum_colors": 630,
+        "sum_states": 582,
+        "sum_rules": 23578,
+        "sum_steps": 35084,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 107532,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 107532,
+        "sum_sweeps": 184,
+        "sum_rule_visits": 46660964,
+        "count": 20,
+        "max_wall": 0.710941949,
+        "median_wall": 0.07752108099999999
+      },
+      "lookahead": {
+        "sum_score": 899,
+        "sum_colors": 362,
+        "sum_states": 537,
+        "sum_rules": 11493,
+        "sum_steps": 35084,
+        "sum_routes": 0,
+        "sum_compiles": 1536,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 20,
+        "max_wall": 0.715099229,
+        "median_wall": 0.084421787
+      },
+      "predictive_ties": {
+        "sum_score": 883,
+        "sum_colors": 381,
+        "sum_states": 502,
+        "sum_rules": 11558,
+        "sum_steps": 35084,
+        "sum_routes": 709,
+        "sum_compiles": 10672,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 20,
+        "max_wall": 0.740555444,
+        "median_wall": 0.08393299700000001
+      }
+    },
+    "paired": {
+      "prior_vs_fast": {
+        "change": 0.0016501650165017256,
+        "wins": 0,
+        "ties": 19,
+        "losses": 1,
+        "largest_increase": [
+          0.014705882352941124,
+          "5318952725577256927",
+          138,
+          136
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "prior_vs_routes": {
+        "change": 0.009983361064891838,
+        "wins": 0,
+        "ties": 11,
+        "losses": 9,
+        "largest_increase": [
+          0.08695652173913038,
+          "14968817304751015459",
+          25,
+          23
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "prior_vs_closure": {
+        "change": 0.0016501650165017256,
+        "wins": 0,
+        "ties": 19,
+        "losses": 1,
+        "largest_increase": [
+          0.014705882352941124,
+          "5318952725577256927",
+          138,
+          136
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "prior_vs_lookahead": {
+        "change": 0.35038932146829804,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.41025641025641035,
+          "14851727753390561605",
+          110,
+          78
+        ],
+        "largest_reduction": [
+          0.125,
+          "16637228330277797041",
+          18,
+          16
+        ]
+      },
+      "prior_vs_predictive_ties": {
+        "change": 0.3748584371460928,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.4526315789473685,
+          "5318952725577256927",
+          138,
+          95
+        ],
+        "largest_reduction": [
+          0.19047619047619047,
+          "14968817304751015459",
+          25,
+          21
+        ]
+      },
+      "fast_vs_prior": {
+        "change": -0.0016474464579900872,
+        "wins": 1,
+        "ties": 19,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          -0.01449275362318836,
+          "5318952725577256927",
+          136,
+          138
+        ]
+      },
+      "fast_vs_routes": {
+        "change": 0.008319467554076532,
+        "wins": 0,
+        "ties": 12,
+        "losses": 8,
+        "largest_increase": [
+          0.08695652173913038,
+          "14968817304751015459",
+          25,
+          23
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "fast_vs_closure": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 20,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "fast_vs_lookahead": {
+        "change": 0.34816462736373754,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.41025641025641035,
+          "14851727753390561605",
+          110,
+          78
+        ],
+        "largest_reduction": [
+          0.125,
+          "16637228330277797041",
+          18,
+          16
+        ]
+      },
+      "fast_vs_predictive_ties": {
+        "change": 0.3725934314835788,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.43157894736842106,
+          "5318952725577256927",
+          136,
+          95
+        ],
+        "largest_reduction": [
+          0.19047619047619047,
+          "14968817304751015459",
+          25,
+          21
+        ]
+      },
+      "routes_vs_prior": {
+        "change": -0.009884678747940745,
+        "wins": 9,
+        "ties": 11,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          -0.07999999999999996,
+          "14968817304751015459",
+          23,
+          25
+        ]
+      },
+      "routes_vs_fast": {
+        "change": -0.008250825082508295,
+        "wins": 8,
+        "ties": 12,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          -0.07999999999999996,
+          "14968817304751015459",
+          23,
+          25
+        ]
+      },
+      "routes_vs_closure": {
+        "change": -0.008250825082508295,
+        "wins": 8,
+        "ties": 12,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          -0.07999999999999996,
+          "14968817304751015459",
+          23,
+          25
+        ]
+      },
+      "routes_vs_lookahead": {
+        "change": 0.3370411568409344,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.41025641025641035,
+          "14851727753390561605",
+          110,
+          78
+        ],
+        "largest_reduction": [
+          0.0625,
+          "16637228330277797041",
+          17,
+          16
+        ]
+      },
+      "routes_vs_predictive_ties": {
+        "change": 0.36126840317100783,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.43157894736842106,
+          "5318952725577256927",
+          136,
+          95
+        ],
+        "largest_reduction": [
+          0.09523809523809534,
+          "14968817304751015459",
+          23,
+          21
+        ]
+      },
+      "closure_vs_prior": {
+        "change": -0.0016474464579900872,
+        "wins": 1,
+        "ties": 19,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          -0.01449275362318836,
+          "5318952725577256927",
+          136,
+          138
+        ]
+      },
+      "closure_vs_fast": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 20,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "9266460566936566406",
+          32,
+          32
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "closure_vs_routes": {
+        "change": 0.008319467554076532,
+        "wins": 0,
+        "ties": 12,
+        "losses": 8,
+        "largest_increase": [
+          0.08695652173913038,
+          "14968817304751015459",
+          25,
+          23
+        ],
+        "largest_reduction": [
+          0.0,
+          "10842060715898885516",
+          127,
+          127
+        ]
+      },
+      "closure_vs_lookahead": {
+        "change": 0.34816462736373754,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.41025641025641035,
+          "14851727753390561605",
+          110,
+          78
+        ],
+        "largest_reduction": [
+          0.125,
+          "16637228330277797041",
+          18,
+          16
+        ]
+      },
+      "closure_vs_predictive_ties": {
+        "change": 0.3725934314835788,
+        "wins": 0,
+        "ties": 0,
+        "losses": 20,
+        "largest_increase": [
+          0.43157894736842106,
+          "5318952725577256927",
+          136,
+          95
+        ],
+        "largest_reduction": [
+          0.19047619047619047,
+          "14968817304751015459",
+          25,
+          21
+        ]
+      },
+      "lookahead_vs_prior": {
+        "change": -0.25947281713344317,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.11111111111111116,
+          "16637228330277797041",
+          16,
+          18
+        ],
+        "largest_reduction": [
+          -0.2909090909090909,
+          "14851727753390561605",
+          78,
+          110
+        ]
+      },
+      "lookahead_vs_fast": {
+        "change": -0.2582508250825083,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.11111111111111116,
+          "16637228330277797041",
+          16,
+          18
+        ],
+        "largest_reduction": [
+          -0.2909090909090909,
+          "14851727753390561605",
+          78,
+          110
+        ]
+      },
+      "lookahead_vs_routes": {
+        "change": -0.25207986688851913,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.05882352941176472,
+          "16637228330277797041",
+          16,
+          17
+        ],
+        "largest_reduction": [
+          -0.2909090909090909,
+          "14851727753390561605",
+          78,
+          110
+        ]
+      },
+      "lookahead_vs_closure": {
+        "change": -0.2582508250825083,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.11111111111111116,
+          "16637228330277797041",
+          16,
+          18
+        ],
+        "largest_reduction": [
+          -0.2909090909090909,
+          "14851727753390561605",
+          78,
+          110
+        ]
+      },
+      "lookahead_vs_predictive_ties": {
+        "change": 0.018120045300113352,
+        "wins": 1,
+        "ties": 5,
+        "losses": 14,
+        "largest_increase": [
+          0.06666666666666665,
+          "16637228330277797041",
+          16,
+          15
+        ],
+        "largest_reduction": [
+          -0.012658227848101222,
+          "14851727753390561605",
+          78,
+          79
+        ]
+      },
+      "predictive_ties_vs_prior": {
+        "change": -0.2726523887973641,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.16000000000000003,
+          "14968817304751015459",
+          21,
+          25
+        ],
+        "largest_reduction": [
+          -0.3115942028985508,
+          "5318952725577256927",
+          95,
+          138
+        ]
+      },
+      "predictive_ties_vs_fast": {
+        "change": -0.27145214521452143,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.16000000000000003,
+          "14968817304751015459",
+          21,
+          25
+        ],
+        "largest_reduction": [
+          -0.30147058823529416,
+          "5318952725577256927",
+          95,
+          136
+        ]
+      },
+      "predictive_ties_vs_routes": {
+        "change": -0.2653910149750416,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.08695652173913049,
+          "14968817304751015459",
+          21,
+          23
+        ],
+        "largest_reduction": [
+          -0.30147058823529416,
+          "5318952725577256927",
+          95,
+          136
+        ]
+      },
+      "predictive_ties_vs_closure": {
+        "change": -0.27145214521452143,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.16000000000000003,
+          "14968817304751015459",
+          21,
+          25
+        ],
+        "largest_reduction": [
+          -0.30147058823529416,
+          "5318952725577256927",
+          95,
+          136
+        ]
+      },
+      "predictive_ties_vs_lookahead": {
+        "change": -0.017797552836484987,
+        "wins": 14,
+        "ties": 5,
+        "losses": 1,
+        "largest_increase": [
+          0.012820512820512775,
+          "14851727753390561605",
+          79,
+          78
+        ],
+        "largest_reduction": [
+          -0.0625,
+          "16637228330277797041",
+          15,
+          16
+        ]
+      }
+    },
+    "checks": 120
+  },
+  "bare": {
+    "arms": {
+      "prior": {
+        "sum_score": 515,
+        "sum_colors": 278,
+        "sum_states": 237,
+        "sum_rules": 8815,
+        "sum_steps": 13117,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.55768888,
+        "median_wall": 0.15556906599999998
+      },
+      "fast": {
+        "sum_score": 515,
+        "sum_colors": 278,
+        "sum_states": 237,
+        "sum_rules": 8815,
+        "sum_steps": 13117,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.219315878,
+        "median_wall": 0.064016291
+      },
+      "routes": {
+        "sum_score": 515,
+        "sum_colors": 278,
+        "sum_states": 237,
+        "sum_rules": 8815,
+        "sum_steps": 13117,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.269181809,
+        "median_wall": 0.1075435485
+      },
+      "fixed": {
+        "sum_score": 378,
+        "sum_colors": 173,
+        "sum_states": 205,
+        "sum_rules": 4595,
+        "sum_steps": 13117,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.267076098,
+        "median_wall": 0.107727589
+      },
+      "new": {
+        "sum_score": 378,
+        "sum_colors": 171,
+        "sum_states": 207,
+        "sum_rules": 4529,
+        "sum_steps": 13117,
+        "sum_routes": 0,
+        "sum_compiles": 0,
+        "sum_unused_drop": 0,
+        "sum_merge_tries": 0,
+        "sum_merge_ok": 0,
+        "sum_cascade_ok": 0,
+        "sum_extra_unions": 0,
+        "sum_direction_conflicts": 0,
+        "sum_sweeps": 0,
+        "sum_rule_visits": 0,
+        "count": 8,
+        "max_wall": 0.261005942,
+        "median_wall": 0.107306764
+      }
+    },
+    "paired": {
+      "prior_vs_fast": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "6062993719253728611",
+          74,
+          74
+        ],
+        "largest_reduction": [
+          0.0,
+          "11027263527293206782",
+          50,
+          50
+        ]
+      },
+      "prior_vs_routes": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "6062993719253728611",
+          74,
+          74
+        ],
+        "largest_reduction": [
+          0.0,
+          "11027263527293206782",
+          50,
+          50
+        ]
+      },
+      "prior_vs_fixed": {
+        "change": 0.36243386243386233,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4285714285714286,
+          "17401451601320646373",
+          80,
+          56
+        ],
+        "largest_reduction": [
+          0.2666666666666666,
+          "17467869365903754632",
+          38,
+          30
+        ]
+      },
+      "prior_vs_new": {
+        "change": 0.36243386243386233,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.41428571428571437,
+          "13389692441618274184",
+          99,
+          70
+        ],
+        "largest_reduction": [
+          0.2666666666666666,
+          "17467869365903754632",
+          38,
+          30
+        ]
+      },
+      "fast_vs_prior": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "6062993719253728611",
+          74,
+          74
+        ],
+        "largest_reduction": [
+          0.0,
+          "11027263527293206782",
+          50,
+          50
+        ]
+      },
+      "fast_vs_routes": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "6062993719253728611",
+          74,
+          74
+        ],
+        "largest_reduction": [
+          0.0,
+          "11027263527293206782",
+          50,
+          50
+        ]
+      },
+      "fast_vs_fixed": {
+        "change": 0.36243386243386233,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4285714285714286,
+          "17401451601320646373",
+          80,
+          56
+        ],
+        "largest_reduction": [
+          0.2666666666666666,
+          "17467869365903754632",
+          38,
+          30
+        ]
+      },
+      "fast_vs_new": {
+        "change": 0.36243386243386233,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.41428571428571437,
+          "13389692441618274184",
+          99,
+          70
+        ],
+        "largest_reduction": [
+          0.2666666666666666,
+          "17467869365903754632",
+          38,
+          30
+        ]
+      },
+      "routes_vs_prior": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "6062993719253728611",
+          74,
+          74
+        ],
+        "largest_reduction": [
+          0.0,
+          "11027263527293206782",
+          50,
+          50
+        ]
+      },
+      "routes_vs_fast": {
+        "change": 0.0,
+        "wins": 0,
+        "ties": 8,
+        "losses": 0,
+        "largest_increase": [
+          0.0,
+          "6062993719253728611",
+          74,
+          74
+        ],
+        "largest_reduction": [
+          0.0,
+          "11027263527293206782",
+          50,
+          50
+        ]
+      },
+      "routes_vs_fixed": {
+        "change": 0.36243386243386233,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.4285714285714286,
+          "17401451601320646373",
+          80,
+          56
+        ],
+        "largest_reduction": [
+          0.2666666666666666,
+          "17467869365903754632",
+          38,
+          30
+        ]
+      },
+      "routes_vs_new": {
+        "change": 0.36243386243386233,
+        "wins": 0,
+        "ties": 0,
+        "losses": 8,
+        "largest_increase": [
+          0.41428571428571437,
+          "13389692441618274184",
+          99,
+          70
+        ],
+        "largest_reduction": [
+          0.2666666666666666,
+          "17467869365903754632",
+          38,
+          30
+        ]
+      },
+      "fixed_vs_prior": {
+        "change": -0.2660194174757281,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.21052631578947367,
+          "17467869365903754632",
+          30,
+          38
+        ],
+        "largest_reduction": [
+          -0.30000000000000004,
+          "17401451601320646373",
+          56,
+          80
+        ]
+      },
+      "fixed_vs_fast": {
+        "change": -0.2660194174757281,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.21052631578947367,
+          "17467869365903754632",
+          30,
+          38
+        ],
+        "largest_reduction": [
+          -0.30000000000000004,
+          "17401451601320646373",
+          56,
+          80
+        ]
+      },
+      "fixed_vs_routes": {
+        "change": -0.2660194174757281,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.21052631578947367,
+          "17467869365903754632",
+          30,
+          38
+        ],
+        "largest_reduction": [
+          -0.30000000000000004,
+          "17401451601320646373",
+          56,
+          80
+        ]
+      },
+      "fixed_vs_new": {
+        "change": 0.0,
+        "wins": 1,
+        "ties": 6,
+        "losses": 1,
+        "largest_increase": [
+          0.014285714285714235,
+          "13389692441618274184",
+          71,
+          70
+        ],
+        "largest_reduction": [
+          -0.01754385964912286,
+          "17401451601320646373",
+          56,
+          57
+        ]
+      },
+      "new_vs_prior": {
+        "change": -0.2660194174757281,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.21052631578947367,
+          "17467869365903754632",
+          30,
+          38
+        ],
+        "largest_reduction": [
+          -0.29292929292929293,
+          "13389692441618274184",
+          70,
+          99
+        ]
+      },
+      "new_vs_fast": {
+        "change": -0.2660194174757281,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.21052631578947367,
+          "17467869365903754632",
+          30,
+          38
+        ],
+        "largest_reduction": [
+          -0.29292929292929293,
+          "13389692441618274184",
+          70,
+          99
+        ]
+      },
+      "new_vs_routes": {
+        "change": -0.2660194174757281,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "largest_increase": [
+          -0.21052631578947367,
+          "17467869365903754632",
+          30,
+          38
+        ],
+        "largest_reduction": [
+          -0.29292929292929293,
+          "13389692441618274184",
+          70,
+          99
+        ]
+      },
+      "new_vs_fixed": {
+        "change": 0.0,
+        "wins": 1,
+        "ties": 6,
+        "losses": 1,
+        "largest_increase": [
+          0.017857142857142794,
+          "17401451601320646373",
+          57,
+          56
+        ],
+        "largest_reduction": [
+          -0.014084507042253502,
+          "13389692441618274184",
+          70,
+          71
+        ]
+      }
+    },
+    "checks": 40
+  },
+  "gate_passed": true
+}

@@ -1,0 +1,81 @@
+{
+  "ordered_case_sha256": "c9c9e337c35eccace0698af900acb9aedd89959462c2665a6e32d5cce9002427",
+  "cases": 2000,
+  "sources_sha256": {
+    "seeds": "c7a6f9526da67d83d1f8fed006e1b8f5edc8e4134444cf954e400a4dcd8bd130",
+    "inputs": "b28ae9fe0cc4042e2c8ab6de33107e238d956fd58f803c979d49f526604886c1",
+    "scores": "1d27cbb3f26e08ec3ec8f81c2c63dae7bc7ff0a2b66945d3412591a3185c0116",
+    "ranks": "0c0727689eba2e4ee5b033ff4bc37bfe5ce5e5729f3aa0a9d838b7a2f313058a"
+  },
+  "generator_sha256": "d4a6fbf64ec65d09d2e169966af01557e704e6f297882eef609af8719660c499",
+  "visualizer_sha256": "304a27c06ae0862ea20b3a27638668590770bdd31ec92f234d8c5783c94d6482",
+  "historical_winner": "saharan",
+  "historical_winner_points": 1899994171242,
+  "archived_rows": 1105,
+  "verified_metadata_fields": [
+    "file",
+    "seed",
+    "N",
+    "K",
+    "T",
+    "X"
+  ],
+  "arms": {
+    "baseline": {
+      "binary_sha256": "b565771d4ec7a59e048dccbd3ca8fca8acc4a3ac1f5dd0cd35634e63e055b314",
+      "source_sha256": "609ee4d430bfd41146b767f76a3c37702b1ce09c68e86886b35c9726eeaf1688",
+      "joined": 2000,
+      "absolute_raw_total": 136614,
+      "raw_mean": 68.307,
+      "max_wall": 1.375097932,
+      "median_wall": 0.0526198785,
+      "fixed_historical_minimum": 827852723727,
+      "shared_minimum_points": 827852723727,
+      "shared_rank_against_archived": 188,
+      "shared_ties": 0,
+      "beats_historical_first": false,
+      "independent_submission_points": 827852723727,
+      "independent_archived_max": 1899994171242,
+      "independent_rank": 188,
+      "new_minima": 0
+    },
+    "predictive": {
+      "binary_sha256": "01ccb13086bbd0de2a1d3cf2b8a64569cfcd581951d0062fef02ef8b30b8a1a8",
+      "source_sha256": "ffd64cbc383a2df7c364d1b33dc35ec050d9ca63f4e06e67600fc5d658dcf451",
+      "joined": 2000,
+      "absolute_raw_total": 99076,
+      "raw_mean": 49.538,
+      "max_wall": 1.372232833,
+      "median_wall": 0.09381969,
+      "fixed_historical_minimum": 1121658864983,
+      "shared_minimum_points": 1121658864983,
+      "shared_rank_against_archived": 66,
+      "shared_ties": 0,
+      "beats_historical_first": false,
+      "independent_submission_points": 1121658864983,
+      "independent_archived_max": 1899994171242,
+      "independent_rank": 66,
+      "new_minima": 0
+    }
+  },
+  "batch_seconds": 177.4601386659997,
+  "cores": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "winner_same_minimum": 1899994171242,
+  "strongest_archived": "saharan",
+  "strongest_archived_points": 1899994171242,
+  "joint_new_minima": 0,
+  "paired": {
+    "arms": [
+      "baseline",
+      "predictive"
+    ],
+    "first_better": 0,
+    "same": 7,
+    "second_better": 1993
+  }
+}

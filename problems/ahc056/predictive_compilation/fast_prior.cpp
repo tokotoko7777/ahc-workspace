@@ -1,0 +1,552 @@
+#pragma GCC optimize("O3")
+#include <bits/stdc++.h>
+// Inlined own library/graph-bfs.hpp.
+#include <algorithm>
+#include <cassert>
+#include <vector>
+// Pre-contest public source (created with generative AI):
+// https://github.com/tokotoko7777/ahc-precontest-kit/blob/main/library/graph-bfs.hpp
+
+struct GraphBfsResult {
+  int start;
+  std::vector<int> distance;
+  std::vector<int> parent;
+
+  bool reachable(int target) const {
+    assert(0 <= target && target < static_cast<int>(parent.size()));
+    return distance[target] != -1;
+  }
+
+  std::vector<int> path_to(int target) const {
+    if (!reachable(target)) return {};
+    std::vector<int> path;
+    for (int vertex = target;; vertex = parent[vertex]) {
+      path.push_back(vertex);
+      if (vertex == start) break;
+    }
+    std::reverse(path.begin(), path.end());
+    return path;
+  }
+};
+
+// 重みなしグラフの最短距離を O(頂点数 + 辺数) で求める。
+// graph[vertex] には、vertex から1辺で行ける頂点を入れる。
+// 使い方:
+// auto result = graph_bfs(graph, start);
+// int distance = result.distance[goal];
+// vector<int> path = result.path_to(goal);
+inline GraphBfsResult graph_bfs(const std::vector<std::vector<int>>& graph,
+                                int start) {
+  const int n = static_cast<int>(graph.size());
+  assert(0 <= start && start < n);
+
+  GraphBfsResult result{start, std::vector<int>(n, -1),
+                        std::vector<int>(n, -1)};
+  std::vector<int> queue;
+  queue.reserve(n);
+  result.distance[start] = 0;
+  result.parent[start] = start;
+  queue.push_back(start);
+
+  for (int head = 0; head < static_cast<int>(queue.size()); ++head) {
+    const int vertex = queue[head];
+    for (int next : graph[vertex]) {
+      assert(0 <= next && next < n);
+      if (result.distance[next] != -1) continue;
+      result.distance[next] = result.distance[vertex] + 1;
+      result.parent[next] = vertex;
+      queue.push_back(next);
+    }
+  }
+  return result;
+}
+
+using namespace std;
+#ifndef AHC056_ALLOCATE
+#define AHC056_ALLOCATE 1
+#endif
+#ifndef AHC056_ROUTE
+#define AHC056_ROUTE 2
+#endif
+namespace {
+using Clock=chrono::steady_clock;
+constexpr char letters[]="UDLR";
+struct Rule{int c,q,a,s,d;};
+struct Program{
+  int C=1,Q=1;
+  vector<int> initial;
+  vector<Rule> rules;
+  int cost()const{return C+Q;}
+};
+struct Problem{
+  int n,k,t;
+  vector<vector<int>> adj;
+  vector<int> stops,positions,dirs;
+  void read(){
+    cin>>n>>k>>t;
+    adj.resize(n*n);string s;
+    auto edge=[&](int a,int b){adj[a].push_back(b);adj[b].push_back(a);};
+    for(int y=0;y<n;++y){
+      cin>>s;
+      for(int x=0;x+1<n;++x)if(s[x]=='0')edge(y*n+x,y*n+x+1);
+    }
+    for(int y=0;y+1<n;++y){
+      cin>>s;
+      for(int x=0;x<n;++x)if(s[x]=='0')edge(y*n+x,(y+1)*n+x);
+    }
+    for(int i=0;i<k;++i){int y,x;cin>>y>>x;stops.push_back(y*n+x);}
+    for(int i=1;i<k;++i){
+      auto path=graph_bfs(adj,stops[i-1]).path_to(stops[i]);
+      assert(path.size()>=2);
+      for(int j=0;j+1<int(path.size());++j){
+        positions.push_back(path[j]);
+        int d=path[j+1]-path[j];
+        dirs.push_back(d==-n?0:d==n?1:d==-1?2:3);
+      }
+    }
+    assert(int(positions.size())<=t);
+  }
+  void reroute(const vector<vector<int>>& dist,int attempt,bool compressed){
+    positions.clear();dirs.clear();
+    vector<array<int,4>> reuse(n*n);
+    mt19937 rng(895600+attempt);
+    int last=4;
+    for(int i=1;i<k;++i){
+      const auto& reach=dist[i-1];
+      for(int v=stops[i-1];v!=stops[i];){
+        int next=-1,hd=-1,best=INT_MIN;
+        for(int u:adj[v])if(reach[u]+1==reach[v]){
+          const int diff=u-v,dir=diff==-n?0:diff==n?1:diff==-1?2:3;
+          int score=int(rng()%97);
+          if(compressed){
+            score+=(attempt%2?65:120)*(dir==last);
+            score+=(attempt%2?130:72)*int(reuse[v][dir]>0);
+            score+=8*min(3,reuse[v][dir]);
+          }
+          if(score>best){next=u;hd=dir;best=score;}
+        }
+        assert(next>=0);
+        ++reuse[v][hd];positions.push_back(v);dirs.push_back(hd);
+        v=next;last=hd;
+      }
+    }
+  }
+  Program compile(int Q,int mode)const{
+    Program out{1,Q,vector<int>(n*n),{}};
+    vector<int> load(Q);
+    unordered_map<uint64_t,pair<int,int>> intern;
+    intern.reserve(positions.size()*2+1);
+    const int len=positions.size();
+    int next_q=0;
+    auto phase=[&](int i){return mode==0?i*Q/len:i%Q;};
+    for(int i=len-1;i>=0;--i){
+      const int v=positions[i],dir=dirs[i],next_c=out.initial[v];
+      const uint64_t triple=(uint64_t(next_c)*Q+next_q)*4+dir;
+      int q=mode<2?phase(i):0;
+      const uint64_t key=mode<2?triple*Q+q:triple;
+      if(auto it=intern.find(key);it!=intern.end()){
+        out.initial[v]=it->second.second;
+        next_q=it->second.first;
+        continue;
+      }
+      if(mode>=2){
+        q=int(min_element(load.begin(),load.end())-load.begin());
+        if(mode==3&&load[next_q]<=load[q]+1)q=next_q;
+      }
+      const int c=load[q]++;
+      intern.emplace(key,pair{q,c});
+      out.rules.push_back({c,q,next_c,next_q,dir});
+      out.initial[v]=c;
+      next_q=q;
+    }
+    out.C=max(1,*max_element(load.begin(),load.end()));
+    auto map=[&](int q){return q==next_q?0:q==0?next_q:q;};
+    for(auto& r:out.rules){r.q=map(r.q);r.s=map(r.s);}
+    return out;
+  }
+  void print(const Program& best)const{
+    cout<<best.C<<' '<<best.Q<<' '<<best.rules.size()<<'\n';
+    for(int y=0;y<n;++y)for(int x=0;x<n;++x)
+      cout<<best.initial[y*n+x]<<(x+1==n?'\n':' ');
+    for(auto a:best.rules)cout<<a.c<<' '<<a.q<<' '<<a.a<<' '<<a.s<<' '<<letters[a.d]<<'\n';
+  }
+};
+}
+
+namespace {
+#ifndef AHC056_MODE
+#define AHC056_MODE -1  // 0: more ties, 1: strict, 2: closure, 3: ties+closure, 4: fixed predictive, 5: ties+predictive
+#endif
+#ifndef AHC056_TRACE
+#define AHC056_TRACE 0
+#endif
+#ifndef AHC056_EXTRA_MS
+#define AHC056_EXTRA_MS 42
+#endif
+
+// Flat interning for the *same* reverse compiler, with no use of unordered_map
+// iteration and no change to the collision-free logical signature.
+struct FlatCompile {
+    size_t mask;
+    vector<uint64_t> key;
+    vector<int> symbol,state;
+    vector<unsigned> stamp;
+    unsigned epoch=0;
+    explicit FlatCompile(size_t len){
+        size_t q=1;while(q<3*len+7)q*=2;
+        mask=q-1;key.resize(q);symbol.resize(q);state.resize(q);stamp.resize(q);
+    }
+    int find(uint64_t k) const {
+        uint64_t z=k;
+        z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;
+        z=(z^(z>>27))*0x94d049bb133111ebULL;
+        z^=z>>31;
+        size_t h=z&mask;
+        while(stamp[h]==epoch&&key[h]!=k)h=(h+1)&mask;
+        return h;
+    }
+    Program compile(const Problem& p,int Q,int mode) {
+        Program out{1,Q,vector<int>(p.n*p.n),{}};
+        vector<int> load(Q);
+        ++epoch;
+        if(!epoch){ranges::fill(stamp,0);++epoch;}
+        out.rules.reserve(p.positions.size());
+        int next_q=0;
+        const int len=p.positions.size();
+        vector<int> head,link;
+        if(mode>=4){head.assign((len+1)*4,-1);link.reserve(len);}
+        for(int i=len-1;i>=0;--i){
+            const int v=p.positions[i],d=p.dirs[i],a=out.initial[v];
+            const uint64_t tri=(uint64_t(a)*Q+next_q)*4+d;
+            int q=mode==0?i*Q/len:mode==1?i%Q:0;
+            const uint64_t k=mode<2?tri*Q+q:tri;
+            const int h=find(k);
+            if(stamp[h]==epoch) {
+                out.initial[v]=symbol[h];next_q=state[h];
+                continue;
+            }
+            if(mode>=2) {
+                q=mode==2?int(out.rules.size())%Q:int(min_element(load.begin(),load.end())-load.begin());
+                if((mode==3||mode==5)&&load[next_q]<=load[q]+1)q=next_q;
+                if(mode>=4&&i>0&&p.positions[i-1]!=v) {
+                    // The earlier chronological step will try to write q as
+                    // its next state. A present signature for that step gives
+                    // a real intern hit, not a heuristic color similarity.
+                    const int lo=*min_element(load.begin(),load.end());
+                    int best=INT_MIN;
+                    const int previous_group=out.initial[p.positions[i-1]]*4+p.dirs[i-1];
+                    for(int j=head[previous_group];j>=0;j=link[j]){
+                        const Rule& known=out.rules[j];int candidate=known.s;
+                        const int extra=load[candidate]-lo;
+                        if(extra>(mode==4?1:2))continue;
+                        int future=0;
+                        if(i>1&&p.positions[i-2]!=p.positions[i-1]) {
+                            int v2=p.positions[i-2], a2=v2==v?load[candidate]:out.initial[v2];
+                            uint64_t key2=(uint64_t(a2)*Q+known.q)*4+p.dirs[i-2];
+                            future=stamp[find(key2)]==epoch;
+                        }
+                        const int value=4*future-3*extra+(candidate==next_q);
+                        if(value>best||(value==best&&candidate<q)){best=value;q=candidate;}
+                    }
+                }
+            }
+            const int c=load[q]++;
+            stamp[h]=epoch;key[h]=k;symbol[h]=c;state[h]=q;
+            if(mode>=4) {
+                const int group=a*4+d;
+                link.push_back(head[group]);head[group]=int(out.rules.size());
+            }
+            out.rules.push_back({c,q,a,next_q,d});
+            out.initial[v]=c;next_q=q;
+        }
+        out.C=max(1,*max_element(load.begin(),load.end()));
+        auto map=[&](int q){return q==next_q?0:q==0?next_q:q;};
+        for(auto& r:out.rules){r.q=map(r.q);r.s=map(r.s);}
+        return out;
+    }
+};
+struct Stats056 {
+    int route=0,compiled=0,active_drop=0;
+    int candidates=0,accepted=0,forced_accepted=0,extra_unions=0,conflicts=0,sweeps=0;
+    int64_t scans=0;
+    uint64_t warm_trace=0, final_trace=0;
+};
+// Capture the exact pre-finish trace and drop unused labels/rows. This stage is
+// not attributed to closure. Unvisited initially colored cells may be set to 0.
+struct Trace {uint64_t digest=0; int length=0; Program active;};
+static Trace exercised(const Problem& p,const Program& prog,bool materialize,
+                       vector<int>* get_pos=nullptr,vector<int>* get_dir=nullptr) {
+    Trace ret;auto& a=ret.active;
+    vector<int> table(prog.C*prog.Q,-1);
+    for(int i=0;i<int(prog.rules.size());++i) {
+        const auto& r=prog.rules[i];int id=r.c*prog.Q+r.q;
+        assert(table[id]<0);table[id]=i;
+    }
+    vector<int> col=prog.initial;
+    vector<char> hit(p.n*p.n),used(prog.rules.size());
+    vector<int> cs(prog.C,-1),qs(prog.Q,-1);
+    int pos=p.stops[0],q=0,stop=1;
+    uint64_t hh=1469598103934665603ULL;
+    for(int i=0;i<p.t&&stop<p.k;++i) {
+        int id=table[col[pos]*prog.Q+q];
+        if(id<0)break;
+        const auto& r=prog.rules[id];
+        used[id]=1;hit[pos]=1;
+        if(get_pos)get_pos->push_back(pos);
+        if(get_dir)get_dir->push_back(r.d);
+        hh=(hh^uint64_t(1+pos*5+r.d))*1099511628211ULL;
+        ++ret.length;
+        col[pos]=r.a;q=r.s;
+        if(r.d<4){
+            const int d[]={-p.n,p.n,-1,1}, next=pos+d[r.d];
+            if(find(p.adj[pos].begin(),p.adj[pos].end(),next)!=p.adj[pos].end())pos=next;
+        }
+        if(pos==p.stops[stop])++stop;
+    }
+    assert(stop==p.k);
+    ret.digest=hh;
+    if(!materialize)return ret;
+    a.C=0;a.Q=1;qs[0]=0;
+    for(int id=0;id<int(prog.rules.size());++id)if(used[id]){
+        const auto& r=prog.rules[id];
+        if(cs[r.c]<0)cs[r.c]=a.C++;
+        if(cs[r.a]<0)cs[r.a]=a.C++;
+        if(qs[r.q]<0)qs[r.q]=a.Q++;
+        if(qs[r.s]<0)qs[r.s]=a.Q++;
+    }
+    a.initial.assign(p.n*p.n,0);
+    for(int v=0;v<p.n*p.n;++v)if(hit[v]){
+        assert(cs[prog.initial[v]]>=0);
+        a.initial[v]=cs[prog.initial[v]];
+    }
+    for(int i=0;i<int(prog.rules.size());++i)if(used[i]){
+        Rule r=prog.rules[i];
+        a.rules.push_back({cs[r.c],qs[r.q],cs[r.a],qs[r.s],r.d});
+    }
+    assert(a.C>=1&&a.cost()<=prog.cost());
+    return ret;
+}
+struct Parts056 {
+    vector<int> color,state;
+    int C,Q;
+    Parts056(int c,int q):color(c,-1),state(q,-1),C(c),Q(q){}
+    static int find(const vector<int>& a,int k){
+        while(a[k]>=0)k=a[k];return k;
+    }
+    static bool unite(vector<int>& a,int& classes,int u,int v){
+        u=find(a,u);v=find(a,v);if(u==v)return false;
+        if(a[u]>a[v])swap(u,v);
+        a[u]+=a[v];a[v]=u;--classes;
+        return true;
+    }
+    int score()const{return C+Q;}
+    bool seed(int sort,int a,int b){
+        return sort==0?unite(color,C,a,b):unite(state,Q,a,b);
+    }
+};
+struct Quotient056 {
+    const Program& a;
+    vector<unsigned> seen;
+    vector<int> first,cr,qr;
+    unsigned round=0;
+    explicit Quotient056(const Program& p):a(p),seen(p.C*p.Q),first(seen.size()),cr(a.C),qr(a.Q){}
+    // -1 = direction contradiction; -2 = equality needs closure in strict arm.
+    // For each set of equal inputs, equality of both outputs is necessary.
+    // Build the input keys from the parents at the start of the pass.
+    int close(Parts056& w,bool strict,int64_t& scans) {
+        int extra=0;
+        for(;;){
+            ++round;
+            if(!round){ranges::fill(seen,0);++round;}
+            for(int i=0;i<a.C;++i)cr[i]=Parts056::find(w.color,i);
+            for(int i=0;i<a.Q;++i)qr[i]=Parts056::find(w.state,i);
+            const int score=w.score();
+            for(int j=0;j<int(a.rules.size());++j){
+                const auto& r=a.rules[j];
+                const int key=cr[r.c]*a.Q+qr[r.q];++scans;
+                if(seen[key]!=round){seen[key]=round;first[key]=j;continue;}
+                const auto& s=a.rules[first[key]];
+                if(s.d!=r.d)return -1;
+                if(strict&&(cr[s.a]!=cr[r.a]||qr[s.s]!=qr[r.s]))return -2;
+                extra+=Parts056::unite(w.color,w.C,r.a,s.a);
+                extra+=Parts056::unite(w.state,w.Q,r.s,s.s);
+            }
+            if(w.score()==score)return extra;
+        }
+    }
+    Program emit(const Parts056& w) const {
+        Program out;
+        out.C=w.C;out.Q=w.Q;
+        vector<int> ci(a.C,-1),qi(a.Q,-1);
+        const int q0=Parts056::find(w.state,0);
+        qi[q0]=0;
+        int c=0,q=1;
+        for(int i=0;i<a.C;++i)if(w.color[i]<0)ci[i]=c++;
+        for(int i=0;i<a.Q;++i)if(w.state[i]<0&&i!=q0)qi[i]=q++;
+        assert(c==w.C&&q==w.Q);
+        for(int i=0;i<a.C;++i)if(w.color[i]>=0)ci[i]=ci[Parts056::find(w.color,i)];
+        for(int i=0;i<a.Q;++i)if(w.state[i]>=0)qi[i]=qi[Parts056::find(w.state,i)];
+        out.initial.reserve(a.initial.size());
+        for(int x:a.initial)out.initial.push_back(ci[x]);
+        vector<int> done(out.C*out.Q,-1);
+        for(const auto& r:a.rules){
+            Rule s{ci[r.c],qi[r.q],ci[r.a],qi[r.s],r.d};
+            const int k=s.c*out.Q+s.q;
+            if(done[k]>=0){
+                const auto& t=out.rules[done[k]];
+                assert(t.a==s.a&&t.s==s.s&&t.d==s.d);
+            } else {
+                done[k]=out.rules.size();out.rules.push_back(s);
+            }
+        }
+        return out;
+    }
+    Parts056 sweep(bool strict,int order,int limit,Clock::time_point deadline,Stats056& diag) {
+        struct Pair {int sort,i,j,weight;};
+        vector<Pair> pairs;
+        pairs.reserve((a.C*(a.C-1)+a.Q*(a.Q-1))/2);
+        vector<int> dc(a.C),dq(a.Q);
+        for(auto r:a.rules)++dc[r.c],++dq[r.q];
+        mt19937 rng(85638071u+order);
+        for(int k=0;k<2;++k){
+            const auto& d=k?dq:dc;
+            for(int i=0;i<int(d.size());++i)for(int j=0;j<i;++j){
+                int score=min(d[i],d[j]);
+                const int noise=rng()%97;
+                int w=order%4==0 ? score*128+noise : order%4==1 ? noise :
+                       order%4==2 ? -score*128+noise : (d[i]+d[j])*32+noise;
+                pairs.push_back({k,i,j,w});
+            }
+        }
+        sort(pairs.begin(),pairs.end(),[](auto a,auto b){
+            return tuple(a.weight,a.sort,a.i,a.j)<tuple(b.weight,b.sort,b.i,b.j);
+        });
+        Parts056 here(a.C,a.Q),trial=here;
+        int attempted=0;
+        ++diag.sweeps;
+        for(auto p:pairs) {
+            if((attempted&7)==0&&Clock::now()>=deadline)break;
+            if(attempted>=limit)break;
+            const auto& old=p.sort?here.state:here.color;
+            if(Parts056::find(old,p.i)==Parts056::find(old,p.j))continue;
+            trial=here;
+            trial.seed(p.sort,p.i,p.j);
+            ++attempted;++diag.candidates;
+            const int more=close(trial,strict,diag.scans);
+            if(more<0){diag.conflicts+=more==-1;continue;}
+            assert(here.score()-trial.score()==more+1);
+            ++diag.accepted;
+            diag.forced_accepted+=more>0;
+            diag.extra_unions+=more;
+            swap(trial,here);
+        }
+        return here;
+    }
+};
+static Program fixed_sweep(const Problem& p,const Program& initial,bool strict,int pass,
+                           int proposal_cap,Clock::time_point deadline,Stats056& diag) {
+    auto trace=exercised(p,initial,true);
+    const int drop=initial.cost()-trace.active.cost();
+    diag.active_drop+=drop;
+    Quotient056 quotient(trace.active);
+    auto parts=quotient.sweep(strict,pass,proposal_cap,deadline,diag);
+    auto result=quotient.emit(parts);
+    const auto checked=exercised(p,result,false);
+    assert(checked.digest==trace.digest&&checked.length==trace.length);
+    return result;
+}
+static int solve056(Clock::time_point begin) {
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    Problem p;p.read();
+    const int len=p.positions.size(),qmax=min(len,2+int(2*sqrt(double(len))));
+    const auto hard=begin+chrono::milliseconds(1350);
+    FlatCompile work(len);
+    auto best=work.compile(p,1,0);
+    auto compile_keep=[&](Program& dst,int q,int mode){
+        auto t=work.compile(p,q,mode);
+        if(t.cost()<dst.cost())dst=move(t);
+    };
+    for(int q=2;q<=qmax&&q+1<best.cost()&&Clock::now()<hard;++q)
+        for(int m=0;m<2;++m)compile_keep(best,q,m);
+    const int scheduled=best.cost();
+    for(int q=2;q<=qmax&&q+1<best.cost()&&Clock::now()<hard;++q)
+        for(int m=2;m<4;++m)compile_keep(best,q,m);
+    vector<vector<int>> dist;
+    for(int i=1;i<p.k;++i)dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+    const int anchor=best.Q;
+    auto route=[&](int id,Program& dst,Clock::time_point cap){
+        p.reroute(dist,id,true);
+        assert(int(p.positions.size())==len);
+        for(int dq=-6;dq<=6&&Clock::now()<cap;dq+=2){
+            const int q=anchor+dq;
+            if(q>1&&q<=qmax)for(int mode=2;mode<4;++mode)compile_keep(dst,q,mode);
+        }
+    };
+    for(int a=0;a<5&&Clock::now()<hard;++a)route(a,best,hard);
+    const auto frozen=best;
+    Stats056 z;
+    z.warm_trace=exercised(p,frozen,false).digest;
+    const auto start_extra=Clock::now();
+    const auto deadline=AHC056_MODE<0?start_extra:min(hard,start_extra+chrono::milliseconds(AHC056_EXTRA_MS));
+    auto retain=[&](Program other){if(other.cost()<best.cost())best=move(other);};
+    auto predictive_fixed=[&](Clock::time_point cap){
+        vector<int> pos,d;
+        exercised(p,frozen,false,&pos,&d);
+        p.positions.swap(pos);p.dirs.swap(d);
+        // Try the same route, first near the previous best Q. Preserve stage
+        // budget and check move trace equality whenever preserving this arm.
+        vector<char> did(qmax+1);
+        for(int delta=0;delta<=qmax&&Clock::now()<cap;++delta)
+            for(int q:{frozen.Q-delta,frozen.Q+delta}){
+                if(q<2||q>qmax||did[q]||Clock::now()>=cap)continue;
+                did[q]=1;
+                for(int m=4;m<6;++m){compile_keep(best,q,m);++z.compiled;}
+            }
+    };
+    if(AHC056_MODE==4) {
+        predictive_fixed(deadline);
+    } else if(AHC056_MODE==1||AHC056_MODE==2) {
+        // Each pass reruns the same frozen trace from the same rule table.
+        for(int order=0;order<12&&Clock::now()<deadline;++order)
+            retain(fixed_sweep(p,frozen,AHC056_MODE==1,order,120000,deadline,z));
+    } else {
+        if(AHC056_MODE==5&&Clock::now()<deadline)predictive_fixed(min(deadline,Clock::now()+chrono::milliseconds(10)));
+        if(AHC056_MODE==3&&Clock::now()<deadline)
+            retain(fixed_sweep(p,frozen,false,0,120000,
+                                min(deadline,Clock::now()+chrono::milliseconds(10)),z));
+        for(int id=5;id<1000000&&Clock::now()<deadline;++id){
+            Program arm;
+            arm.C=INT_MAX/4;
+            p.reroute(dist,id,true);assert(int(p.positions.size())==len);
+            ++z.route;
+            for(int dq=-6;dq<=6&&Clock::now()<deadline;dq+=2){
+                const int q=anchor+dq;
+                if(q>1&&q<=qmax)for(int m=0;m<2;++m) {
+                    // Same number of compiler variants per tie; replace the
+                    // state-preserving heuristic in the predictive arm.
+                    const int v=m==0?2:(AHC056_MODE==5?4:3);
+                    compile_keep(arm,q,v);++z.compiled;
+                }
+            }
+            if(arm.C>=INT_MAX/4)continue;
+            if(AHC056_MODE==3&&arm.cost()<=best.cost()+6&&Clock::now()<deadline) {
+                const auto t=min(deadline,Clock::now()+chrono::milliseconds(4));
+                auto merged=fixed_sweep(p,arm,false,id%4,120000,t,z);
+                retain(move(merged));
+            }
+            retain(move(arm));
+        }
+    }
+    if(AHC056_TRACE){
+        auto f=exercised(p,best,false);z.final_trace=f.digest;
+        cerr<<"Q "<<scheduled<<' '<<frozen.cost()<<' '<<best.cost()<<' '<<len<<' '
+            <<z.route<<' '<<z.compiled<<' '<<z.active_drop<<' '<<z.candidates<<' '<<z.accepted<<' '
+            <<z.forced_accepted<<' '<<z.extra_unions<<' '<<z.conflicts<<' '<<z.sweeps<<' '<<z.scans<<' '
+            <<z.warm_trace<<' '<<z.final_trace<<'\n';
+    }
+    p.print(best);
+    return 0;
+}
+
+}
+int main(){return solve056(Clock::now());}

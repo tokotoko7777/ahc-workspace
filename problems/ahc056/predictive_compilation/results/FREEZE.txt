@@ -1,0 +1,19 @@
+Frozen before unused primary20, bare8 and historical2,000 scores.
+Best on dev8: compressed old trace only via retrospective equality 383 (zero savings);
+extra route ties 379; predictive allocation fixed trace 288; with ties 287.
+Default AHC056_MODE=5. Same 42 ms extra cap, hard total 1350 ms, trace-only
+alternative frozen mode 4. Fast-prior mode -1 uses the old deterministic
+algorithm with exactly the same rule intern results, no extra budget.
+Gate: candidate at least 10% lower C+Q and 15 or more wins vs extra-route
+control on unused20, worst degradation at most 10%, all legal and
+standalone bare8 total better than equal time. Fixed path quantifies pure
+compile improvement. No treatment-specific adjustments on official cases.
+d1735119d77b7a62bc02552b9a5f466e1ecbc18f388299ea46f521f6e11bb7cf  publication/prior.cpp
+609ee4d430bfd41146b767f76a3c37702b1ce09c68e86886b35c9726eeaf1688  publication/fast_prior.cpp
+83e0e4b841d7ac73ac298583c928a57ae19cb0b61d53d6e9d76840a117e7e79a  publication/route_control.cpp
+43d17129225a32b49bdda35274751fec169f33d7ab24d713cc7d6ab02836e3ec  publication/fixed_lookahead.cpp
+ffd64cbc383a2df7c364d1b33dc35ec050d9ca63f4e06e67600fc5d658dcf451  publication/final_solver.cpp
+c4eeef6d7f75bc80aadbf474f3515caa04aa8ff499aabec4ae9fc578766385a7  bin/prior
+b565771d4ec7a59e048dccbd3ca8fca8acc4a3ac1f5dd0cd35634e63e055b314  bin/fast_prior
+2381486fdd6dcfb36fa6c117497a49eb7f563f00cda0f233eb49f8f19fb91369  bin/fixed_lookahead
+01ccb13086bbd0de2a1d3cf2b8a64569cfcd581951d0062fef02ef8b30b8a1a8  bin/final_solver
