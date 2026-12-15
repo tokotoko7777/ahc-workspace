@@ -1,0 +1,59 @@
+[fixed-dev-results] 10 inputs, 40 independent/official scores
+  int3: cost=6,727,018 tubeCost=16,385 E=671.06220140 pours=10,109 ops=21,069 maxOps=2,239 merges=480 splits=480 fractional=0 policies=10 dynPolicies=10 maxWall=0.1264306s medianWall=0.0188682s
+  saved: cost=6,698,423 tubeCost=24,916 E=667.34968628 pours=10,162 ops=20,162 maxOps=2,090 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=0.0727134s medianWall=0.0142067s
+  split3: cost=6,820,300 tubeCost=30,097 E=679.01918400 pours=10,139 ops=23,193 maxOps=2,572 merges=1,527 splits=1,527 fractional=1,419 policies=10 dynPolicies=10 maxWall=0.1170651s medianWall=0.0287137s
+  static3: cost=6,698,423 tubeCost=24,916 E=667.34968628 pours=10,162 ops=20,162 maxOps=2,090 merges=0 splits=0 fractional=0 policies=10 dynPolicies=0 maxWall=0.0973466s medianWall=0.0176426s
+  saved -> static3: 6,698,423 -> 6,698,423 (+0.00000%), 0W 10T 0L median Δ=0, extremes=+0/+0, max case=+0.00000% (seed 7391699034413658845, D=2839)
+  static3 -> int3: 6,698,423 -> 6,727,018 (+0.42689%), 3W 3T 4L median Δ=0, extremes=-7720/+17922, max case=+4.44394% (seed 9013205029136020078, D=559)
+  static3 -> split3: 6,698,423 -> 6,820,300 (+1.81949%), 2W 2T 6L median Δ=9991, extremes=-8860/+39521, max case=+13.45675% (seed 4065443124895646487, D=247)
+[time-dev-results] 10 inputs, 20 independent/official scores
+  timed_split: cost=2,168,452 tubeCost=160,630 E=200.78111663 pours=10,354 ops=25,256 maxOps=2,636 merges=2,451 splits=2,451 fractional=2,379 policies=1,320 dynPolicies=1,140 maxWall=2.3649000s medianWall=2.3559487s
+  timed_static: cost=2,117,274 tubeCost=76,479 E=204.07854570 pours=10,501 ops=20,501 maxOps=2,229 merges=0 splits=0 fractional=0 policies=2,331 dynPolicies=0 maxWall=2.3570639s medianWall=2.3530601s
+  timed_static -> timed_split: 2,117,274 -> 2,168,452 (+2.41716%), 5W 0T 5L median Δ=2664, extremes=-12064/+27018, max case=+12.16534% (seed 7391699034413658845, D=2839)
+    D<=600 (post-hoc)
+  timed_static -> timed_split: 884,780 -> 843,215 (-4.69778%), 5W 0T 0L median Δ=-10266, extremes=-12064/-3556, max case=-1.72738% (seed 4065443124895646487, D=247)
+    D>600 (post-hoc)
+  timed_static -> timed_split: 1,232,494 -> 1,325,237 (+7.52482%), 0W 0T 5L median Δ=16066, extremes=+8884/+27018, max case=+12.16534% (seed 7391699034413658845, D=2839)
+[sealed-dev-results] 10 inputs, 20 independent/official scores
+  timed_sealed: cost=2,091,472 tubeCost=76,479 E=201.49838483 pours=10,501 ops=20,642 maxOps=2,239 merges=141 splits=0 fractional=0 policies=2,302 dynPolicies=0 maxWall=2.3303386s medianWall=2.3247235s
+    in-plan sealed gains 25,802, links=141, pairsChecked=15,694, timesChecked=37,452
+  timed_static: cost=2,117,274 tubeCost=76,479 E=204.07854570 pours=10,501 ops=20,501 maxOps=2,229 merges=0 splits=0 fractional=0 policies=2,324 dynPolicies=0 maxWall=2.3586267s medianWall=2.3535654s
+  timed_static -> timed_sealed: 2,117,274 -> 2,091,472 (-1.21864%), 10W 0T 0L median Δ=-2516.5, extremes=-4147/-724, max case=-0.46715% (seed 9960630124102666465, D=91)
+[hold-results] 20 inputs, 140 independent/official scores
+  int3: cost=10,123,448 tubeCost=46,029 E=1007.74008058 pours=21,163 ops=43,135 maxOps=2,333 merges=986 splits=986 fractional=0 policies=20 dynPolicies=20 maxWall=0.1604723s medianWall=0.0405364s
+  saved: cost=10,084,760 tubeCost=53,380 E=1003.13566040 pours=21,298 ops=41,298 maxOps=2,233 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=0.1109710s medianWall=0.0286373s
+  split3: cost=10,211,958 tubeCost=47,237 E=1016.47006790 pours=20,679 ops=47,585 maxOps=2,631 merges=3,453 splits=3,453 fractional=3,222 policies=20 dynPolicies=20 maxWall=0.1780564s medianWall=0.0430840s
+  static3: cost=10,085,169 tubeCost=53,380 E=1003.17659191 pours=21,298 ops=41,298 maxOps=2,233 merges=0 splits=0 fractional=0 policies=20 dynPolicies=0 maxWall=0.1513968s medianWall=0.0399087s
+  timed_sealed: cost=4,022,763 tubeCost=137,936 E=388.48059387 pours=22,468 ops=42,757 maxOps=2,323 merges=289 splits=0 fractional=0 policies=3,984 dynPolicies=0 maxWall=2.3282213s medianWall=2.3236895s
+    in-plan sealed gains 39,444, links=289, pairsChecked=46,734, timesChecked=74,027
+  timed_split: cost=4,093,263 tubeCost=244,984 E=384.82599967 pours=21,880 ops=51,262 maxOps=2,656 merges=4,691 splits=4,691 fractional=4,471 policies=2,508 dynPolicies=2,148 maxWall=2.3599356s medianWall=2.3531742s
+  timed_static: cost=4,060,869 tubeCost=144,240 E=391.66064337 pours=22,500 ops=42,500 maxOps=2,308 merges=0 splits=0 fractional=0 policies=4,098 dynPolicies=0 maxWall=2.3543471s medianWall=2.3527879s
+  saved -> static3: 10,084,760 -> 10,085,169 (+0.00406%), 0W 19T 1L median Δ=0, extremes=+0/+409, max case=+0.04438% (seed 18232613207481049169, D=2874)
+  static3 -> int3: 10,085,169 -> 10,123,448 (+0.37956%), 7W 3T 10L median Δ=28, extremes=-14694/+29103, max case=+4.19009% (seed 7261305557087170341, D=727)
+  static3 -> split3: 10,085,169 -> 10,211,958 (+1.25718%), 6W 1T 13L median Δ=2026.5, extremes=-17146/+56695, max case=+16.09096% (seed 8169548516024482308, D=197)
+  saved -> timed_static: 10,084,760 -> 4,060,869 (-59.73262%), 20W 0T 0L median Δ=-103280, extremes=-1094225/-20970, max case=-15.65451% (seed 18348240464428968817, D=28)
+  timed_static -> timed_split: 4,060,869 -> 4,093,263 (+0.79771%), 12W 0T 8L median Δ=-8111.5, extremes=-26670/+48727, max case=+21.15879% (seed 12148138868325764140, D=2709)
+    D<=600 (post-hoc)
+  timed_static -> timed_split: 1,836,983 -> 1,700,936 (-7.40600%), 11W 0T 0L median Δ=-10752, extremes=-26670/-6244, max case=-4.59960% (seed 4423288949643041574, D=14)
+    D>600 (post-hoc)
+  timed_static -> timed_split: 2,223,886 -> 2,392,327 (+7.57417%), 1W 0T 8L median Δ=14644, extremes=-20233/+48727, max case=+21.15879% (seed 12148138868325764140, D=2709)
+  timed_static -> timed_sealed: 4,060,869 -> 4,022,763 (-0.93837%), 20W 0T 0L median Δ=-1217.5, extremes=-4800/-171, max case=-0.08115% (seed 15312795709292818348, D=3325)
+[bare-results] 10 inputs, 30 independent/official scores
+  saved: cost=2,979,503 tubeCost=36,199 E=294.32939031 pours=11,070 ops=21,070 maxOps=2,233 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=0.1368883s medianWall=0.0393796s
+  timed_sealed: cost=1,832,166 tubeCost=101,890 E=173.02665429 pours=11,926 ops=22,090 maxOps=2,323 merges=164 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=2.3324577s medianWall=2.3252936s
+  timed_static: cost=1,851,393 tubeCost=101,890 E=174.94933455 pours=11,926 ops=21,926 maxOps=2,312 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=2.3565889s medianWall=2.3549660s
+  saved -> timed_static: 2,979,503 -> 1,851,393 (-37.86235%), 10W 0T 0L median Δ=-64837, extremes=-459489/-18084, max case=-13.82157% (seed 13697278741713583510, D=14)
+  timed_static -> timed_sealed: 1,851,393 -> 1,832,166 (-1.03852%), 10W 0T 0L median Δ=-1741.5, extremes=-4646/-420, max case=-0.29576% (seed 5631353434130894613, D=37)
+[stress-low-results] 3 inputs, 9 independent/official scores
+  saved: cost=415,641 tubeCost=7,020 E=40.86183018 pours=3,702 ops=6,702 maxOps=2,235 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=0.1409518s medianWall=0.1396962s
+  timed_sealed: cost=335,087 tubeCost=9,050 E=32.60340162 pours=3,905 ops=6,948 maxOps=2,326 merges=43 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=2.3248211s medianWall=2.3246366s
+  timed_static: cost=337,307 tubeCost=9,050 E=32.82538898 pours=3,905 ops=6,905 maxOps=2,315 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=2.3562145s medianWall=2.3549229s
+  saved -> timed_static: 415,641 -> 337,307 (-18.84655%), 3W 0T 0L median Δ=-24521, extremes=-30352/-23461, max case=-17.76665% (seed 17835473869665227125, D=10)
+  timed_static -> timed_sealed: 337,307 -> 335,087 (-0.65815%), 3W 0T 0L median Δ=-703, extremes=-1062/-455, max case=-0.40090% (seed 17835473869665227125, D=10)
+[stress-high-results] 3 inputs, 9 independent/official scores
+  saved: cost=7,771,887 tubeCost=0 E=777.18833310 pours=3,000 ops=6,000 maxOps=2,000 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=0.0063927s medianWall=0.0054336s
+  timed_sealed: cost=1,057,822 tubeCost=0 E=105.78181086 pours=3,000 ops=6,029 maxOps=2,011 merges=29 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=1.0046509s medianWall=0.9768003s
+  timed_static: cost=1,066,055 tubeCost=0 E=106.60521140 pours=3,000 ops=6,000 maxOps=2,000 merges=0 splits=0 fractional=0 policies=0 dynPolicies=0 maxWall=0.9852978s medianWall=0.9391442s
+  saved -> timed_static: 7,771,887 -> 1,066,055 (-86.28319%), 3W 0T 0L median Δ=-2.38353e+06, extremes=-2544542/-1777759, max case=-85.07906% (seed 15289083297085876801, D=10000)
+  timed_static -> timed_sealed: 1,066,055 -> 1,057,822 (-0.77229%), 3W 0T 0L median Δ=-2713, extremes=-2938/-2582, max case=-0.57859% (seed 15289083297085876801, D=10000)
+All verified solver outputs=268, max wall=2.3649000s

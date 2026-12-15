@@ -1,0 +1,15 @@
+AHC048 primary frozen before generating holdout. Static-only vs static+sealed exact tails only. Common complete baseline + identical initial portfolio (cap 2--7), wall cap 2350ms; reserve final 30ms in tail arm. Separate early dyadic and integer arms; no D-dependent gating.
+Acceptance: >=0.30% lower summed cost vs equal-time static-only, wins >= losses and at least 10 wins, max +1% per-case regression, exact legal <3s. Follow actual pour cost, color error and dividers separately. Compare saved complete static plan and exact in-plan tail gain as separate levels.
+Dev: static 2117274, early dyadic timed 2168452, sealed tail 2091472, identical winning starting static plans and 141 accepted links.
+dbd362fc00ae3a040a2abd35d0ff7cdff8839a065acdba453423fad242e26880  src/study.cpp
+e62c7c0423209ee6be5ec470845ce9087451d50b1ce57dfe56b52da0861ab7f5  src/incumbent.cpp
+212e2eb887d9f446f050b260cba8046941436d60aade0de199f973d477b89067  src/greedy_split_study.cpp
+33ba10222cf25a37ab74c321199e51fa71a9feaf2265f952d476ea6c330c7111  src/split_reserve.hpp
+5a336d215fedc1931fc292628e36602331524052b2c7b12052d3ccfa018cb7c2  src/sealed_tails.hpp
+0cda90f2a02c063449357426b5900a24f215b364e826cc69f1fbb234faea68ea  publication/benchmark.py
+9f05fb3f4e1d43cdc96ed2ce361c53d530b4313244fdc94f44d6b9dd2960eb89  publication/unit_reserve.cpp
+33b4431c663d3a94a3532f0e7aca97eab6c3531b52b81d193225cf437acf5a20  publication/unit_sealed.cpp
+21647f48e22e53df6deec689ab8c6da67e37f83da3e62225656870f2abd8afe2  publication/dev-seeds.txt
+4cd0b61386883f6c997aaee72d39b0293588a0815ac3f17f51ae3e601aaea3b7  publication/holdout-seeds.txt
+b248f3da19127faf514544c675a8222d4b24a6289d5734e5f7e6568f8d109144  publication/bare-seeds.txt
+5b241edb04093d53e6c79e1682113a28b44e9de8833f951c2f2761940b13617d  publication/stress-seeds.txt
