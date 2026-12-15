@@ -1,0 +1,979 @@
+{
+  "cases": 3000,
+  "historical_rows": 1171,
+  "fixed": {
+    "history_top": [
+      [
+        2424667397941,
+        "cuthbert"
+      ],
+      [
+        2249438778682,
+        "eijirou"
+      ],
+      [
+        2243962068152,
+        "nikaj"
+      ]
+    ],
+    "cuthbert": 2424667397941,
+    "arms": {
+      "incumbent": 1638155360564,
+      "control": 1645548693946,
+      "prefix": 1609759269542,
+      "adaptive": 1670908966939,
+      "static": 1627255629615,
+      "candidate_revisit": 1726455257403
+    },
+    "relative_rank": {
+      "incumbent": 263,
+      "control": 262,
+      "prefix": 270,
+      "adaptive": 243,
+      "static": 265,
+      "candidate_revisit": 205
+    },
+    "ties": {
+      "incumbent": 0,
+      "control": 0,
+      "prefix": 0,
+      "adaptive": 0,
+      "static": 0,
+      "candidate_revisit": 0
+    }
+  },
+  "common": {
+    "history_top": [
+      [
+        2424026986327,
+        "cuthbert"
+      ],
+      [
+        2248819056244,
+        "eijirou"
+      ],
+      [
+        2243317821469,
+        "nikaj"
+      ]
+    ],
+    "cuthbert": 2424026986327,
+    "arms": {
+      "incumbent": 1637652195650,
+      "control": 1645015832728,
+      "prefix": 1609219269146,
+      "adaptive": 1670241455530,
+      "static": 1626782198049,
+      "candidate_revisit": 1725773248502
+    },
+    "relative_rank": {
+      "incumbent": 263,
+      "control": 262,
+      "prefix": 270,
+      "adaptive": 243,
+      "static": 265,
+      "candidate_revisit": 205
+    },
+    "ties": {
+      "incumbent": 0,
+      "control": 0,
+      "prefix": 0,
+      "adaptive": 0,
+      "static": 0,
+      "candidate_revisit": 0
+    }
+  },
+  "cases_updating_maximum": 18,
+  "incumbent": {
+    "raw": 513660036,
+    "wall_median": 0.36002650849695783,
+    "wall_max": 0.7738295339950128,
+    "versus_incumbent": [
+      0,
+      3000,
+      0
+    ],
+    "versus_control": [
+      1459,
+      12,
+      1529
+    ],
+    "versus_cuthbert": [
+      276,
+      0,
+      2724
+    ],
+    "cases_alone_updating_maximum": 2,
+    "individual_relative": 1638117186158,
+    "individual_rank": 263,
+    "individual_winner": 2424638432805
+  },
+  "control": {
+    "raw": 516564749,
+    "wall_median": 0.6800097945015295,
+    "wall_max": 0.7839953759976197,
+    "versus_incumbent": [
+      1529,
+      12,
+      1459
+    ],
+    "versus_control": [
+      0,
+      3000,
+      0
+    ],
+    "versus_cuthbert": [
+      303,
+      0,
+      2697
+    ],
+    "cases_alone_updating_maximum": 0,
+    "individual_relative": 1645548693946,
+    "individual_rank": 262,
+    "individual_winner": 2424667397941
+  },
+  "prefix": {
+    "raw": 504724394,
+    "wall_median": 0.611818946999847,
+    "wall_max": 0.8417806600045878,
+    "versus_incumbent": [
+      1448,
+      12,
+      1540
+    ],
+    "versus_control": [
+      1409,
+      4,
+      1587
+    ],
+    "versus_cuthbert": [
+      251,
+      0,
+      2749
+    ],
+    "cases_alone_updating_maximum": 2,
+    "individual_relative": 1609709888418,
+    "individual_rank": 270,
+    "individual_winner": 2424635152634
+  },
+  "adaptive": {
+    "raw": 523271896,
+    "wall_median": 0.5457114449964138,
+    "wall_max": 0.7741388909926172,
+    "versus_incumbent": [
+      1613,
+      4,
+      1383
+    ],
+    "versus_control": [
+      1577,
+      4,
+      1419
+    ],
+    "versus_cuthbert": [
+      311,
+      0,
+      2689
+    ],
+    "cases_alone_updating_maximum": 5,
+    "individual_relative": 1670641148109,
+    "individual_rank": 243,
+    "individual_winner": 2424469507968
+  },
+  "static": {
+    "raw": 509910181,
+    "wall_median": 0.6095162179990439,
+    "wall_max": 0.7845905909925932,
+    "versus_incumbent": [
+      1465,
+      11,
+      1524
+    ],
+    "versus_control": [
+      1427,
+      4,
+      1569
+    ],
+    "versus_cuthbert": [
+      273,
+      0,
+      2727
+    ],
+    "cases_alone_updating_maximum": 1,
+    "individual_relative": 1627218185714,
+    "individual_rank": 265,
+    "individual_winner": 2424633455702
+  },
+  "candidate_revisit": {
+    "raw": 557110773,
+    "wall_median": 0.638232279496151,
+    "wall_max": 0.8220962469931692,
+    "versus_incumbent": [
+      1653,
+      1,
+      1346
+    ],
+    "versus_control": [
+      1663,
+      1,
+      1336
+    ],
+    "versus_cuthbert": [
+      349,
+      0,
+      2651
+    ],
+    "cases_alone_updating_maximum": 8,
+    "individual_relative": 1726007402927,
+    "individual_rank": 205,
+    "individual_winner": 2424320028982
+  },
+  "M": {
+    "2": {
+      "incumbent": {
+        "cases": 465,
+        "raw": 107890309,
+        "relative": 190586413076,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          465,
+          0
+        ]
+      },
+      "control": {
+        "cases": 465,
+        "raw": 109538058,
+        "relative": 193518850380,
+        "win_tie_loss_vs_incumbent": [
+          233,
+          12,
+          220
+        ]
+      },
+      "prefix": {
+        "cases": 465,
+        "raw": 108115684,
+        "relative": 191097200786,
+        "win_tie_loss_vs_incumbent": [
+          241,
+          12,
+          212
+        ]
+      },
+      "adaptive": {
+        "cases": 465,
+        "raw": 110474699,
+        "relative": 195201141310,
+        "win_tie_loss_vs_incumbent": [
+          250,
+          4,
+          211
+        ]
+      },
+      "static": {
+        "cases": 465,
+        "raw": 107282217,
+        "relative": 189799022488,
+        "win_tie_loss_vs_incumbent": [
+          223,
+          10,
+          232
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 465,
+        "raw": 144082485,
+        "relative": 251290381451,
+        "win_tie_loss_vs_incumbent": [
+          348,
+          1,
+          116
+        ]
+      }
+    },
+    "3": {
+      "incumbent": {
+        "cases": 416,
+        "raw": 74069551,
+        "relative": 211416965599,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          416,
+          0
+        ]
+      },
+      "control": {
+        "cases": 416,
+        "raw": 76287556,
+        "relative": 216583453792,
+        "win_tie_loss_vs_incumbent": [
+          235,
+          0,
+          181
+        ]
+      },
+      "prefix": {
+        "cases": 416,
+        "raw": 73751351,
+        "relative": 210307202033,
+        "win_tie_loss_vs_incumbent": [
+          207,
+          0,
+          209
+        ]
+      },
+      "adaptive": {
+        "cases": 416,
+        "raw": 75766402,
+        "relative": 216618338370,
+        "win_tie_loss_vs_incumbent": [
+          222,
+          0,
+          194
+        ]
+      },
+      "static": {
+        "cases": 416,
+        "raw": 74087637,
+        "relative": 211718268580,
+        "win_tie_loss_vs_incumbent": [
+          222,
+          1,
+          193
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 416,
+        "raw": 79218689,
+        "relative": 224161759430,
+        "win_tie_loss_vs_incumbent": [
+          236,
+          0,
+          180
+        ]
+      }
+    },
+    "4": {
+      "incumbent": {
+        "cases": 416,
+        "raw": 71191245,
+        "relative": 237162754038,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          416,
+          0
+        ]
+      },
+      "control": {
+        "cases": 416,
+        "raw": 71774599,
+        "relative": 239867144297,
+        "win_tie_loss_vs_incumbent": [
+          222,
+          0,
+          194
+        ]
+      },
+      "prefix": {
+        "cases": 416,
+        "raw": 71025794,
+        "relative": 238505852597,
+        "win_tie_loss_vs_incumbent": [
+          212,
+          0,
+          204
+        ]
+      },
+      "adaptive": {
+        "cases": 416,
+        "raw": 71906704,
+        "relative": 241269450324,
+        "win_tie_loss_vs_incumbent": [
+          226,
+          0,
+          190
+        ]
+      },
+      "static": {
+        "cases": 416,
+        "raw": 70939912,
+        "relative": 237970907650,
+        "win_tie_loss_vs_incumbent": [
+          204,
+          0,
+          212
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 416,
+        "raw": 73446084,
+        "relative": 247415311390,
+        "win_tie_loss_vs_incumbent": [
+          225,
+          0,
+          191
+        ]
+      }
+    },
+    "5": {
+      "incumbent": {
+        "cases": 407,
+        "raw": 65199164,
+        "relative": 238436045742,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          407,
+          0
+        ]
+      },
+      "control": {
+        "cases": 407,
+        "raw": 64987143,
+        "relative": 237679401926,
+        "win_tie_loss_vs_incumbent": [
+          204,
+          0,
+          203
+        ]
+      },
+      "prefix": {
+        "cases": 407,
+        "raw": 63007338,
+        "relative": 232309714417,
+        "win_tie_loss_vs_incumbent": [
+          194,
+          0,
+          213
+        ]
+      },
+      "adaptive": {
+        "cases": 407,
+        "raw": 66071180,
+        "relative": 242773830564,
+        "win_tie_loss_vs_incumbent": [
+          210,
+          0,
+          197
+        ]
+      },
+      "static": {
+        "cases": 407,
+        "raw": 65193414,
+        "relative": 237257113377,
+        "win_tie_loss_vs_incumbent": [
+          197,
+          0,
+          210
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 407,
+        "raw": 65875229,
+        "relative": 241795133158,
+        "win_tie_loss_vs_incumbent": [
+          205,
+          0,
+          202
+        ]
+      }
+    },
+    "6": {
+      "incumbent": {
+        "cases": 432,
+        "raw": 66616227,
+        "relative": 255168587173,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          432,
+          0
+        ]
+      },
+      "control": {
+        "cases": 432,
+        "raw": 68003844,
+        "relative": 260618656545,
+        "win_tie_loss_vs_incumbent": [
+          230,
+          0,
+          202
+        ]
+      },
+      "prefix": {
+        "cases": 432,
+        "raw": 65495778,
+        "relative": 250684780027,
+        "win_tie_loss_vs_incumbent": [
+          205,
+          0,
+          227
+        ]
+      },
+      "adaptive": {
+        "cases": 432,
+        "raw": 68946205,
+        "relative": 263811179394,
+        "win_tie_loss_vs_incumbent": [
+          245,
+          0,
+          187
+        ]
+      },
+      "static": {
+        "cases": 432,
+        "raw": 67128950,
+        "relative": 255937301692,
+        "win_tie_loss_vs_incumbent": [
+          224,
+          0,
+          208
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 432,
+        "raw": 66880293,
+        "relative": 257307608139,
+        "win_tie_loss_vs_incumbent": [
+          224,
+          0,
+          208
+        ]
+      }
+    },
+    "7": {
+      "incumbent": {
+        "cases": 428,
+        "raw": 63647372,
+        "relative": 247710666499,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          428,
+          0
+        ]
+      },
+      "control": {
+        "cases": 428,
+        "raw": 62922720,
+        "relative": 246570911475,
+        "win_tie_loss_vs_incumbent": [
+          215,
+          0,
+          213
+        ]
+      },
+      "prefix": {
+        "cases": 428,
+        "raw": 62091689,
+        "relative": 243422738567,
+        "win_tie_loss_vs_incumbent": [
+          210,
+          0,
+          218
+        ]
+      },
+      "adaptive": {
+        "cases": 428,
+        "raw": 64622469,
+        "relative": 251240608524,
+        "win_tie_loss_vs_incumbent": [
+          232,
+          0,
+          196
+        ]
+      },
+      "static": {
+        "cases": 428,
+        "raw": 63744919,
+        "relative": 248597546470,
+        "win_tie_loss_vs_incumbent": [
+          214,
+          0,
+          214
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 428,
+        "raw": 63898558,
+        "relative": 250027797101,
+        "win_tie_loss_vs_incumbent": [
+          217,
+          0,
+          211
+        ]
+      }
+    },
+    "8": {
+      "incumbent": {
+        "cases": 436,
+        "raw": 65046168,
+        "relative": 257170763523,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          436,
+          0
+        ]
+      },
+      "control": {
+        "cases": 436,
+        "raw": 63050829,
+        "relative": 250177414313,
+        "win_tie_loss_vs_incumbent": [
+          190,
+          0,
+          246
+        ]
+      },
+      "prefix": {
+        "cases": 436,
+        "raw": 61236760,
+        "relative": 242891780719,
+        "win_tie_loss_vs_incumbent": [
+          179,
+          0,
+          257
+        ]
+      },
+      "adaptive": {
+        "cases": 436,
+        "raw": 65484237,
+        "relative": 259326907044,
+        "win_tie_loss_vs_incumbent": [
+          228,
+          0,
+          208
+        ]
+      },
+      "static": {
+        "cases": 436,
+        "raw": 61533132,
+        "relative": 245502037792,
+        "win_tie_loss_vs_incumbent": [
+          181,
+          0,
+          255
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 436,
+        "raw": 63709435,
+        "relative": 253775257833,
+        "win_tie_loss_vs_incumbent": [
+          198,
+          0,
+          238
+        ]
+      }
+    }
+  },
+  "U": {
+    "1": {
+      "incumbent": {
+        "cases": 617,
+        "raw": 164271055,
+        "relative": 377272540514,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          617,
+          0
+        ]
+      },
+      "control": {
+        "cases": 617,
+        "raw": 164093715,
+        "relative": 375960668299,
+        "win_tie_loss_vs_incumbent": [
+          300,
+          1,
+          316
+        ]
+      },
+      "prefix": {
+        "cases": 617,
+        "raw": 157893967,
+        "relative": 361640349677,
+        "win_tie_loss_vs_incumbent": [
+          282,
+          6,
+          329
+        ]
+      },
+      "adaptive": {
+        "cases": 617,
+        "raw": 166101581,
+        "relative": 381926045518,
+        "win_tie_loss_vs_incumbent": [
+          321,
+          2,
+          294
+        ]
+      },
+      "static": {
+        "cases": 617,
+        "raw": 162825129,
+        "relative": 373847369909,
+        "win_tie_loss_vs_incumbent": [
+          288,
+          6,
+          323
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 617,
+        "raw": 159067834,
+        "relative": 365270454465,
+        "win_tie_loss_vs_incumbent": [
+          253,
+          0,
+          364
+        ]
+      }
+    },
+    "2": {
+      "incumbent": {
+        "cases": 619,
+        "raw": 100881933,
+        "relative": 308993678715,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          619,
+          0
+        ]
+      },
+      "control": {
+        "cases": 619,
+        "raw": 101768779,
+        "relative": 310977301873,
+        "win_tie_loss_vs_incumbent": [
+          314,
+          2,
+          303
+        ]
+      },
+      "prefix": {
+        "cases": 619,
+        "raw": 100494596,
+        "relative": 306582194081,
+        "win_tie_loss_vs_incumbent": [
+          312,
+          0,
+          307
+        ]
+      },
+      "adaptive": {
+        "cases": 619,
+        "raw": 104049428,
+        "relative": 318891248407,
+        "win_tie_loss_vs_incumbent": [
+          349,
+          0,
+          270
+        ]
+      },
+      "static": {
+        "cases": 619,
+        "raw": 100238409,
+        "relative": 306512454910,
+        "win_tie_loss_vs_incumbent": [
+          307,
+          0,
+          312
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 619,
+        "raw": 116136504,
+        "relative": 339102884192,
+        "win_tie_loss_vs_incumbent": [
+          361,
+          0,
+          258
+        ]
+      }
+    },
+    "3": {
+      "incumbent": {
+        "cases": 578,
+        "raw": 87365716,
+        "relative": 307791759635,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          578,
+          0
+        ]
+      },
+      "control": {
+        "cases": 578,
+        "raw": 88402234,
+        "relative": 310683641419,
+        "win_tie_loss_vs_incumbent": [
+          300,
+          1,
+          277
+        ]
+      },
+      "prefix": {
+        "cases": 578,
+        "raw": 84809137,
+        "relative": 297741203237,
+        "win_tie_loss_vs_incumbent": [
+          260,
+          2,
+          316
+        ]
+      },
+      "adaptive": {
+        "cases": 578,
+        "raw": 88891694,
+        "relative": 311535583104,
+        "win_tie_loss_vs_incumbent": [
+          294,
+          0,
+          284
+        ]
+      },
+      "static": {
+        "cases": 578,
+        "raw": 85706868,
+        "relative": 302353642695,
+        "win_tie_loss_vs_incumbent": [
+          277,
+          0,
+          301
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 578,
+        "raw": 101098333,
+        "relative": 336671742007,
+        "win_tie_loss_vs_incumbent": [
+          355,
+          0,
+          223
+        ]
+      }
+    },
+    "4": {
+      "incumbent": {
+        "cases": 598,
+        "raw": 83414344,
+        "relative": 317438275064,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          598,
+          0
+        ]
+      },
+      "control": {
+        "cases": 598,
+        "raw": 83878112,
+        "relative": 318021592019,
+        "win_tie_loss_vs_incumbent": [
+          312,
+          3,
+          283
+        ]
+      },
+      "prefix": {
+        "cases": 598,
+        "raw": 83539510,
+        "relative": 317269186592,
+        "win_tie_loss_vs_incumbent": [
+          299,
+          3,
+          296
+        ]
+      },
+      "adaptive": {
+        "cases": 598,
+        "raw": 84912784,
+        "relative": 323605826039,
+        "win_tie_loss_vs_incumbent": [
+          321,
+          1,
+          276
+        ]
+      },
+      "static": {
+        "cases": 598,
+        "raw": 83531790,
+        "relative": 317980091855,
+        "win_tie_loss_vs_incumbent": [
+          309,
+          3,
+          286
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 598,
+        "raw": 94962356,
+        "relative": 339968792170,
+        "win_tie_loss_vs_incumbent": [
+          346,
+          1,
+          251
+        ]
+      }
+    },
+    "5": {
+      "incumbent": {
+        "cases": 588,
+        "raw": 77726988,
+        "relative": 326155941722,
+        "win_tie_loss_vs_incumbent": [
+          0,
+          588,
+          0
+        ]
+      },
+      "control": {
+        "cases": 588,
+        "raw": 78421909,
+        "relative": 329372629118,
+        "win_tie_loss_vs_incumbent": [
+          303,
+          5,
+          280
+        ]
+      },
+      "prefix": {
+        "cases": 588,
+        "raw": 77987184,
+        "relative": 325986335559,
+        "win_tie_loss_vs_incumbent": [
+          295,
+          1,
+          292
+        ]
+      },
+      "adaptive": {
+        "cases": 588,
+        "raw": 79316409,
+        "relative": 334282752462,
+        "win_tie_loss_vs_incumbent": [
+          328,
+          1,
+          259
+        ]
+      },
+      "static": {
+        "cases": 588,
+        "raw": 77607985,
+        "relative": 326088638680,
+        "win_tie_loss_vs_incumbent": [
+          284,
+          2,
+          302
+        ]
+      },
+      "candidate_revisit": {
+        "cases": 588,
+        "raw": 85845746,
+        "relative": 344759375668,
+        "win_tie_loss_vs_incumbent": [
+          338,
+          0,
+          250
+        ]
+      }
+    }
+  }
+}
