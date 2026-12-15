@@ -4,7 +4,7 @@
 
 66回すべてで新たな比較を実施。これは本番1位超えの件数ではない。[全回の比較台帳](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/AHC_REVIEW_COVERAGE.md)から、各回の作業コード・測定・採否・次の仮説を参照。成果は `research/ahc-playbook` に保存し、首位超え未確認の版は `main` に入れていない。
 
-再訪は本番2,000件が検証可能なAHC023から。公表された首位は1,782,120,500点（sugim48）、初回の改良版は未使用12件で旧版比+9.91%だが、本番同条件での得点は未判定。祖先・葉の改良版を凍結し、兄弟部分木の共通通路を使う複数日程をまとめて変更する案と比較する。[初回実験](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/problems/ahc023/ancestor_calendar/README.md)
+再訪AHC023：公式本番2,000件で前回V2の1,363,148,850→1,590,450,800点（+16.67%、全勝）。同じ条件の首位は1,782,120,500点（sugim48）、191,669,700点差で未達。候補・全件明細は [research/ahc-playbook](https://github.com/tokotoko7777/ahc-workspace/blob/93266260d1b4794461b5a1a0dbb2def18fe98f36/docs/ahc023-subtree-phase-access/README.md)。次は窓の外の通路を縮約し、複数区画の再配置で到達性を更新する。続く再訪対象は、本番3,000件の実データがあるAHC045。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 
