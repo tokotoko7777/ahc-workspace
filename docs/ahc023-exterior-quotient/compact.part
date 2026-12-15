@@ -1,0 +1,33 @@
+    pair<int,int> movePlantLater(Clock::time_point stop) {
+        int shifted=0, freed=0;
+        // A delayed planting deletes walls; added planting demand must itself
+        // be immediately reachable on that date, when this cell opens.
+        vector<int> cells(n);iota(cells.begin(),cells.end(),0);
+        for(int v:cells) {
+            if(Clock::now()>=stop)break;
+            for(auto& x:lanes[v]) {
+                const int p=x.p, latest=crops[x.id].start;
+                if(p==latest)continue;
+                int q=latest;
+                for(;q>p;--q){
+                    bool reached=v==root;
+                    for(int u:graph[v])reached|=live[0][q][u];
+                    if(reached)break;
+                }
+                if(q==p)continue;
+                assert(demand[0][p][v]&&!demand[0][q][v]);
+                demand[0][p][v]=0;demand[0][q][v]=1;
+                for(int d=p+1;d<=q;++d){
+                    assert(blocked[0][d][v]);blocked[0][d][v]=0;
+                }
+                for(int d=p;d<q;++d){
+                    assert(blocked[1][d][v]);blocked[1][d][v]=0;
+                }
+                x.p=q;
+                for(int d=p;d<=q;++d)phase(0,d);
+                for(int d=p;d<q;++d)phase(1,d);
+                ++shifted;freed+=q-p;
+            }
+        }
+        return {shifted,freed};
+    }

@@ -1,0 +1,110 @@
+// Exact cover of each shortest-path layer, allowing a hard node cap with
+// still-feasible greedy fallback. Uncovered target predecessor groups form
+// connected components; those components have disjoint parent candidates.
+static void exactLayerTree(const std::vector<std::vector<int>>& graph,const std::vector<int>& dist,
+                          const std::vector<std::vector<int>>& layers,
+                          std::vector<int>& parent,std::vector<std::vector<int>>& kids){
+    const int n=graph.size();
+    std::vector<int> size(n,1),dsu(n),load(n),idx(n,-1);
+    std::vector<unsigned char> selected(n);
+    int largest=0,cutoff=0,nodes=0;
+    auto find=[&](int v){while(dsu[v]!=v){dsu[v]=dsu[dsu[v]];v=dsu[v];}return v;};
+    for(int d=int(layers.size())-1;d>0;--d){
+        const auto& upper=layers[d-1];
+        const auto& targets=layers[d];
+        std::vector<std::vector<int>> prev(targets.size());
+        for(int i=0;i<int(targets.size());++i){
+            int u=targets[i];
+            for(int v:graph[u])if(dist[v]==d-1)prev[i].push_back(v);
+            assert(!prev[i].empty());
+            if(prev[i].size()==1)selected[prev[i].front()]=1;
+        }
+        for(int u:upper)dsu[u]=u;
+        std::vector<int> pending;
+        for(int i=0;i<int(targets.size());++i){
+            auto& p=prev[i];
+            if(std::any_of(p.begin(),p.end(),[&](int u){return selected[u];}))continue;
+            pending.push_back(i);
+            for(int v:p)dsu[find(v)]=find(p[0]);
+        }
+        std::vector<std::vector<int>> comp(n);
+        for(int i:pending)comp[find(prev[i][0])].push_back(i);
+        for(int i=0;i<int(targets.size());++i)
+            if(prev[i].size()==1)load[prev[i][0]]+=size[targets[i]];
+        for(auto& e:comp)if(!e.empty()){
+            std::vector<int> verts;
+            for(int i:e)for(int v:prev[i])if(idx[v]<0){idx[v]=verts.size();verts.push_back(v);}
+            largest=std::max(largest,int(verts.size()));
+            std::vector<unsigned char> covered(e.size());
+            std::vector<int> greedy;
+            for(int left=e.size();left;){
+                int best=-1,cnt=0;
+                for(int v:verts){
+                    int now=0;for(int j=0;j<int(e.size());++j)
+                        now+=!covered[j]&&std::find(prev[e[j]].begin(),prev[e[j]].end(),v)!=prev[e[j]].end();
+                    if(now>cnt)best=v,cnt=now;
+                }
+                assert(best>=0);
+                for(int j=0;j<int(e.size());++j)if(!covered[j]&&std::find(prev[e[j]].begin(),prev[e[j]].end(),best)!=prev[e[j]].end())covered[j]=1,--left;
+                greedy.push_back(best);
+            }
+            if(verts.size()<=63&&e.size()<=63){
+                using U=unsigned long long;
+                std::vector<U> contains(verts.size()),choices(e.size());
+                for(int j=0;j<int(e.size());++j)for(int v:prev[e[j]])contains[idx[v]]|=1ULL<<j,choices[j]|=1ULL<<idx[v];
+                U bestMask=0;
+                for(int v:greedy)bestMask|=1ULL<<idx[v];
+                int bestSize=greedy.size();
+                auto impact=[&](U mask){
+                    int sc[64]{};
+                    int sum=0;
+                    for(int j=0;j<int(e.size());++j){
+                        U q=choices[j]&mask;
+                        int use=-1;
+                        while(q){int k=std::countr_zero(q);q&=q-1;
+                            if(use<0||sc[k]<sc[use])use=k;}
+                        assert(use>=0);sc[use]+=size[targets[e[j]]];
+                    }
+                    for(int q:sc)sum+=q*q;
+                    return sum;
+                };
+                int bestImpact=impact(bestMask),visits=0;
+                constexpr int cap=10000;
+                auto scan=[&](auto&& self,U left,U used,int count)->void{
+                    if(++visits>cap||count>bestSize)return;
+                    if(!left){
+                        if(count<bestSize)bestSize=count,bestImpact=INT_MAX;
+                        if(int z=impact(used);z<bestImpact)bestImpact=z,bestMask=used;
+                        return;
+                    }
+                    if(count==bestSize)return;
+                    U q=choices[std::countr_zero(left)];
+                    while(q){
+                        int k=std::countr_zero(q);q&=q-1;
+                        self(self,left&~contains[k],used|(1ULL<<k),count+1);
+                        if(visits>cap)return;
+                    }
+                };
+                scan(scan,(1ULL<<e.size())-1,0,0);
+                nodes+=visits;cutoff+=visits>cap;
+                greedy.clear();
+                for(int i=0;i<int(verts.size());++i)if(bestMask>>i&1ULL)greedy.push_back(verts[i]);
+            }else ++cutoff;
+            for(int u:greedy)selected[u]=1;
+            for(int u:verts)idx[u]=-1;
+        }
+        std::vector<int> inds(targets.size()); std::iota(inds.begin(),inds.end(),0);
+        std::sort(inds.begin(),inds.end(),[&](int a,int b){return size[targets[a]]>size[targets[b]];});
+        for(int i:inds){
+            int u=targets[i],chosen=-1;
+            for(int v:prev[i])if(selected[v]&&(chosen<0||load[v]<load[chosen]))chosen=v;
+            assert(chosen>=0);
+            parent[u]=chosen;kids[chosen].push_back(u);size[chosen]+=size[u];
+            if(prev[i].size()>1)load[chosen]+=size[u];
+        }
+        for(int u:upper)selected[u]=0,load[u]=0;
+    }
+#ifdef AHC023_GATE_DIAGNOSTICS
+    std::cerr<<"LAYERCOVER "<<largest<<' '<<nodes<<' '<<cutoff<<'\n';
+#endif
+}

@@ -1,0 +1,133 @@
+    int regionMove(const vector<int>& cells,int a,int b,Rng& rng,LocalMeter& o,
+                   Clock::time_point stop,int arms=BOUNDARY_ARMS) {
+        ++o.tries;
+        const int m=cells.size();
+        if(m<2||m>20)return 0;
+        LocalCalendar seed(crops,types);
+        seed.a=a;seed.b=b;seed.used=used;
+        seed.lanes.resize(m);
+        vector<int> local(n,-1);
+        for(int i=0;i<m;++i)local[cells[i]]=i,seed.lanes[i]=lanes[cells[i]];
+        for(int k=0;k<2;++k)seed.f[k].resize(b-a+1);
+        if constexpr(BOUNDARY_SHARE){
+            seed.f[0][0].init(graph,root,cells,local,blocked[0][a],demand[0][a]);++o.frames;
+            int mapped[512];
+            for(int d=a;d<=b;++d){
+                auto& x=seed.f[1][d-a];
+                x.init(graph,root,cells,local,blocked[1][d],demand[1][d],mapped);++o.frames;
+                if(d<b){
+                    auto& y=seed.f[0][d+1-a];
+                    y=x;
+                    y.retarget(demand[0][d+1],mapped);
+                }
+            }
+        }else for(int k=0;k<2;++k)for(int d=a;d<=b;++d){
+            seed.f[k][d-a].init(graph,root,cells,local,blocked[k][d],demand[k][d]);
+            ++o.frames;
+        }
+        for(int i=0;i<m;++i){
+            auto& l=seed.lanes[i];
+            for(auto x:l)if(x.p>=a&&crops[x.id].end<=b){
+                seed.removed+=crops[x.id].end-crops[x.id].start+1;
+                ++seed.deleted;
+                seed.paint(i,x,0);
+            }
+            erase_if(l,[&](auto x){return x.p>=a&&crops[x.id].end<=b;});
+        }
+        seed.refresh(a,b);
+        if(!seed.valid()){++o.unsafe;return 0;}
+        vector<uint64_t> jitter(m);
+        vector<int> rank(m), oldPosition(m),balance(m);
+        iota(rank.begin(),rank.end(),0);
+        for(int i=0;i<m;++i){
+            jitter[i]=rng.next();
+            oldPosition[i]=seed.screen(i);
+            balance[i]=0;
+            for(auto x:lanes[cells[i]])if(x.p>=a&&crops[x.id].end<=b)
+                balance[i]+=crops[x.id].end-crops[x.id].start+1;
+        }
+        int win=seed.removed;
+        vector<vector<Slot>> best;
+        for(int mode=0;mode<arms&&Clock::now()<stop;++mode){
+            ++o.orders;
+            LocalCalendar q=seed;
+            sort(rank.begin(),rank.end(),[&](int u,int v){
+                if(mode==0)return pair{-oldPosition[u],jitter[u]}<pair{-oldPosition[v],jitter[v]};
+                if(mode==1)return pair{oldPosition[u],jitter[u]}<pair{oldPosition[v],jitter[v]};
+                return pair{-balance[u],jitter[u]}<pair{-balance[v],jitter[v]};
+            });
+            for(int i=0;i<m;++i){
+                if((i&3)==0&&Clock::now()>=stop)break;
+                int z=rank[i];
+                if(mode>=3&&i+1<m){
+                    // Compare the two most constrained remaining lanes on the same
+                    // live exterior. Re-evaluate after each actual placement.
+                    int y=rank[i+1];
+                    auto [p,ls]=q.propose(z,o);
+                    auto [r,rs]=q.propose(y,o);
+                    if(r>p){swap(rank[i],rank[i+1]);q.apply(y,rs,r);}
+                    else q.apply(z,ls,p);
+                }else{
+                    auto [value,pick]=q.propose(z,o);
+                    if(value)q.apply(z,pick,value);
+                }
+            }
+            if(q.gained>win&&q.valid()){
+                win=q.gained;best=move(q.lanes);
+            }
+        }
+        if(best.empty()){++o.rollback;return 0;}
+        // Remove all replaced slots before putting the newly assigned identities in place.
+        for(int i=0;i<m;++i){
+            int v=cells[i];
+            for(auto x:lanes[v])if(x.p>=a&&crops[x.id].end<=b)paint(v,x,0);
+        }
+        for(int i=0;i<m;++i){
+            int v=cells[i];
+            for(auto x:best[i])if(x.p>=a&&crops[x.id].end<=b)paint(v,x,1);
+            lanes[v]=move(best[i]);
+        }
+        for(int d=a;d<=b;++d){phase(0,d);phase(1,d);}
+        ++o.accepted;o.gain+=win-seed.removed;o.cleared+=seed.deleted;
+        return win-seed.removed;
+    }
+    int joint(vector<Task>& answer,const vector<int>& parents,Clock::time_point stop,LocalMeter& o,int fix=0) {
+        vector<pair<int,int>> jumps;
+        for(int u=0;u<n;++u)if(u!=root)for(int v:graph[u])
+            if(v!=root&&u<v&&parents[u]!=v&&parents[v]!=u)jumps.emplace_back(u,v);
+        Rng rng; rng.state^=0x52bd6719cb92f33aULL;
+        vector<int> seen(n);
+        for(int round=1;(fix?round<=fix:Clock::now()<stop);++round){
+            vector<int> selected;
+            int origin=-1;
+            if(!jumps.empty()&&round%4!=0){
+                const auto [u,v]=jumps[rng.index(jumps.size())];
+                selected={u,v};seen[u]=seen[v]=round;origin=rng.index(2)?v:u;
+                ++o.alternates;
+            }else{
+                origin=rng.index(n);
+                if(origin==root)origin=(origin+1)%n;
+                selected={origin};seen[origin]=round;
+            }
+            const int size=std::min(20,9+rng.index(BOUNDARY_SIZE));
+            for(int j=0;j<int(selected.size())&&int(selected.size())<size;++j){
+                const int u=selected[j];
+                const auto& next=graph[u];
+                if(next.empty())continue;
+                const int pivot=rng.index(next.size());
+                for(int i=0;i<int(next.size())&&int(selected.size())<size;++i){
+                    int v=next[(pivot+i)%next.size()];
+                    if(v!=root&&seen[v]!=round){seen[v]=round;selected.push_back(v);}
+                }
+            }
+            int m=1+rng.index(t);
+            if(!lanes[origin].empty()&&round%4==1){
+                auto s=lanes[origin][rng.index(lanes[origin].size())];
+                m=(s.p+crops[s.id].end)/2;
+            }
+            const int window=BOUNDARY_WINDOW+rng.index(14),a=max(1,min(t-window+1,m-window/3-rng.index(max(1,window/3))));
+            regionMove(selected,a,min(t,a+window-1),rng,o,stop);
+        }
+        answer=tasks();
+        return o.gain;
+    }

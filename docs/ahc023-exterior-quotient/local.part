@@ -1,0 +1,86 @@
+struct LocalMeter {
+    int tries=0,accepted=0,gain=0,frames=0,proposals=0,cleared=0,alternates=0,unsafe=0;
+    int scans=0,orders=0,rollback=0,legal_checks=0;
+};
+struct LocalCalendar {
+    const vector<Crop>& crop;
+    const vector<vector<pair<int,vector<int>>>>& types;
+    vector<boundary::Frame> f[2];
+    vector<vector<Slot>> lanes;
+    vector<unsigned char> used;
+    int a=0,b=0,removed=0,gained=0,deleted=0;
+    explicit LocalCalendar(const vector<Crop>& crop,const vector<vector<pair<int,vector<int>>>>& types)
+        :crop(crop),types(types){}
+    void paint(int v,Slot slot,int add){
+        const int e=crop[slot.id].end,p=slot.p;
+        const auto z=boundary::bit(v);
+        assert(a<=p&&e<=b&&used[slot.id]!=add);
+        used[slot.id]=add;
+        auto mark=[&](boundary::Bits& x){assert(bool(x&z)!=add);if(add)x|=z;else x&=~z;};
+        mark(f[0][p-a].demand);
+        mark(f[1][e-a].demand);
+        for(int d=p+1;d<=e;++d)mark(f[0][d-a].wall);
+        for(int d=p;d<e;++d)mark(f[1][d-a].wall);
+    }
+    void refresh(int l,int r){
+        if constexpr(BOUNDARY_SHARE){
+            if(l==a)f[0][0].refresh();
+            for(int d=max(a,l-1);d<=min(b-1,r);++d)f[1][d-a].refreshPair(f[0][d+1-a]);
+            if(r==b)f[1][b-a].refresh();
+        }else for(int k=0;k<2;++k)for(int d=l;d<=r;++d)f[k][d-a].refresh();
+    }
+    bool valid()const{
+        for(int k=0;k<2;++k)for(auto& frame:f[k])if(!frame.valid())return false;
+        return true;
+    }
+    pair<int,vector<Slot>> propose(int v,LocalMeter& o)const{
+        ++o.proposals;
+        int latest[LAST+1]{},dp[LAST+1]{},take[LAST+1],at[LAST+1],active[LAST+1]{};
+        const auto z=boundary::bit(v);
+        for(auto s:lanes[v]){
+            int l=max(a,s.p),r=min(b,crop[s.id].end);
+            if(l<=r)fill(active+l,active+r+1,1);
+        }
+        int firstAllowed=a,lastPlant=0,lastHarvest=0;
+        for(int d=a;d<=b;++d)
+            latest[d]=!active[d]&&(f[0][d-a].live&z)?d:latest[d-1];
+        for(int e=a;e<=b;++e){
+            dp[e]=dp[e-1];take[e]=-1;
+            if(active[e])firstAllowed=e+1;
+            if(f[0][e-a].bad&z)lastPlant=e;
+            const int need=max({firstAllowed,lastPlant,lastHarvest+1});
+            if(!active[e]&&(f[1][e-a].live&z)&&latest[e-1]>=need){
+                for(auto& [s,g]:types[e]){
+                    if(s<a)continue;
+                    int p=latest[s];
+                    if(p<need)continue;
+                    int value=dp[p-1]+e-s+1;
+                    if(value<=dp[e])continue;
+                    auto id=find_if(g.begin(),g.end(),[&](int u){return !used[u];});
+                    if(id!=g.end())dp[e]=value,take[e]=*id,at[e]=p;
+                }
+            }
+            if(f[1][e-a].bad&z)lastHarvest=e;
+        }
+        vector<Slot> plan;
+        for(int e=b;e>=a;){
+            if(take[e]<0){--e;continue;}
+            plan.push_back({take[e],at[e]});e=at[e]-1;
+        }
+        return {dp[b],move(plan)};
+    }
+    void apply(int v,const vector<Slot>& plan,int score){
+        for(auto x:plan){paint(v,x,1);lanes[v].push_back(x);}
+        for(auto x:plan)refresh(x.p,crop[x.id].end);
+        gained+=score;
+    }
+    int screen(int v)const{
+        const auto z=boundary::bit(v);
+        int n=0;
+        for(int d=a;d<=b;++d){
+            if((f[0][d-a].live&z)&&(f[1][d-a].live&z))n+=2;
+            if((f[0][d-a].bad&z)||(f[1][d-a].bad&z))--n;
+        }
+        return n;
+    }
+};

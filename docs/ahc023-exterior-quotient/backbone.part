@@ -1,0 +1,66 @@
+// Grow one connected dominating set. Attachment tree is built afterwards:
+// selected vertices connect through selected ones, all others are leaves.
+static std::tuple<std::vector<int>,std::vector<std::vector<int>>,std::vector<int>>
+dominatingTree(int root,const std::vector<std::vector<int>>& graph,const std::vector<int>& distance,
+               unsigned long long seed,int style){
+    const int n=int(graph.size());
+    gate_lns::Rng rng;rng.state^=seed;
+    std::vector<unsigned char> core(n),dom(n);
+    std::vector<int> tie(n);
+    for(auto& x:tie)x=int(rng.next()%63);
+    int filled=0;
+    auto take=[&](int u){
+        assert(!core[u]);core[u]=1;
+        if(!dom[u])dom[u]=1,++filled;
+        for(int v:graph[u])if(!dom[v])dom[v]=1,++filled;
+    };
+    take(root);
+    while(filled<n){
+        int best=-1,key=-1;
+        for(int u=0;u<n;++u)if(dom[u]&&!core[u]){
+            int gain=0;for(int v:graph[u])gain+=!dom[v];
+            if(!gain)continue;
+            int val=256*gain-distance[u]*style+tie[u]+600;
+            if(val>key)key=val,best=u;
+        }
+        assert(best>=0);take(best);
+    }
+    // Remove redundancies left by alternate newly-built connections.
+    std::vector<int> cover(n);
+    for(int u=0;u<n;++u)if(core[u])for(int v:graph[u])++cover[v];
+    std::vector<int> visit(n);int stamp=0;
+    std::vector<int> q;q.reserve(n);
+    for(int round=0;round<2;++round){
+        for(int ix=0;ix<n;++ix){
+            int u=(round?ix:n-1-ix);
+            if(!core[u]||u==root||!cover[u])continue;
+            bool essential=false;
+            for(int v:graph[u])if(!core[v]&&cover[v]==1){essential=true;break;}
+            if(essential)continue;
+            ++stamp;q.clear();q.push_back(root);visit[root]=stamp;
+            for(int i=0;i<int(q.size());++i)for(int v:graph[q[i]])
+                if(v!=u&&core[v]&&visit[v]!=stamp)visit[v]=stamp,q.push_back(v);
+            for(int v:graph[u])if(core[v]&&visit[v]!=stamp){essential=true;break;}
+            if(!essential){core[u]=0;for(int v:graph[u])--cover[v];}
+        }
+    }
+    std::vector<int> par(n,-1),order{root},depth(n,-1);
+    depth[root]=0;
+    std::vector<std::vector<int>> kids(n);
+    for(int i=0;i<int(order.size());++i){
+        int u=order[i];
+        for(int v:graph[u])if(core[v]&&depth[v]<0){
+            par[v]=u;depth[v]=depth[u]+1;order.push_back(v);kids[u].push_back(v);
+        }
+    }
+    std::vector<int> leafLoad(n);
+    int trunk=order.size();
+    for(int v=0;v<n;++v)if(!core[v]){
+        int u=-1;
+        for(int p:graph[v])if(core[p]&&(u<0||std::pair{depth[p],leafLoad[p]}<std::pair{depth[u],leafLoad[u]}))u=p;
+        assert(u>=0&&depth[u]>=0);
+        par[v]=u;depth[v]=depth[u]+1;++leafLoad[u];order.push_back(v);kids[u].push_back(v);
+    }
+    assert(int(order.size())==n&&trunk>0);
+    return {std::move(par),std::move(kids),std::move(order)};
+}
