@@ -1,0 +1,325 @@
+--- candidate.cpp
++++ historical-window-only.cpp
+@@ -573,16 +573,6 @@
+ int64_t cost(int D,int pours,int H,double e){return 1+1LL*D*(pours-H)+std::llround(1e4*e);}
+ struct Matrix {
+     int n,m;std::vector<double> c;
+-    bool sparse=false;
+-    std::vector<std::vector<int>> adj;
+-    void prepare(int mode=0){
+-        int arcs=0;for(double x:c)arcs+=x<INF/2;
+-        sparse=mode==2||(mode==0&&arcs*5<n*m*2);
+-        if(!sparse)return;
+-        adj.assign(n,{});
+-        for(int i=0;i<n;++i)for(int j=0;j<m;++j)if((*this)(i,j)<INF/2)
+-            adj[i].push_back(j+1);
+-    }
+     Matrix(int n_,int m_):n(n_),m(m_),c(std::size_t(n)*m,INF){}
+     double& operator()(int i,int j){return c[std::size_t(i)*m+j];}
+     double operator()(int i,int j)const{return c[std::size_t(i)*m+j];}
+@@ -593,35 +583,7 @@
+     std::vector<double> u,v;
+     std::vector<unsigned char> dead;
+     Matching(int n,int m):p(m+1),u(n+1),v(m+1),dead(m+1){}
+-    bool augment_sparse(int row,const Matrix& a,Clock::time_point stop){
+-        std::vector<double> lo(a.m+1,INF);
+-        std::vector<int> way(a.m+1),active,visited;
+-        std::vector<unsigned char> seen=dead;
+-        active.reserve(a.m);visited.reserve(a.m+1);
+-        p[0]=row;int j0=0,work=0;
+-        do{
+-            if((work++&7)==0&&Clock::now()>=stop)return false;
+-            seen[j0]=1;visited.push_back(j0);const int i=p[j0];
+-            const double* raw=a.c.data()+std::size_t(i-1)*a.m;
+-            for(int j:a.adj[i-1])if(!seen[j]){
+-                const double c=raw[j-1]-u[i]-v[j];
+-                if(c<lo[j]){
+-                    if(lo[j]>=INF/2)active.push_back(j);
+-                    lo[j]=c;way[j]=j0;
+-                }
+-            }
+-            double d=INF;int j1=0;
+-            for(int j:active)if(!seen[j]&&(lo[j]<d||(lo[j]==d&&j<j1)))d=lo[j],j1=j;
+-            if(j1==0||d>=INF/2)return false;
+-            for(int j:visited)u[p[j]]+=d,v[j]-=d;
+-            for(int j:active)if(!seen[j])lo[j]-=d;
+-            j0=j1;
+-        }while(p[j0]);
+-        do {int j1=way[j0];p[j0]=p[j1];j0=j1;}while(j0);
+-        return true;
+-    }
+     bool augment(int row,const Matrix& a,Clock::time_point stop){
+-        if(a.sparse)return augment_sparse(row,a,stop);
+         std::vector<double> lo(a.m+1,INF);
+         std::vector<int> way(a.m+1);
+         std::vector<unsigned char> seen=dead;
+@@ -692,7 +654,6 @@
+                 }
+                 old+=s(i,i);
+             }
+-            s.prepare();
+             Matching h(m,m);
+             if(!h.solve(s,stop))break;
+             ++c.windows;c.window_rows+=m;
+@@ -757,7 +718,6 @@
+             for(int j:bins[t.stages[e].well])a(i,j)=x;
+         }
+     }
+-    a.prepare();
+     Matching h(n,m);
+     if(!h.solve(a,stop))return skip;
+     int removed=0;
+@@ -839,207 +799,15 @@
+     return incumbent;
+ }
+ } // namespace terminal48
+-namespace refit48 {
+-using namespace split_reserve;
+-using terminal48::Layout;
+-struct Stat {int pours=0,parts=0,trials=0,changed=0,pairs=0,links=0;long long gain=0,us=0;};
+-struct Edge {int job;double weight;};
+-struct Model {
+-    std::vector<Color> made;
+-    std::vector<std::vector<Edge>> influence;
+-    std::vector<std::vector<int>> groups;
+-    explicit Model(int H,int N):made(H),influence(N){}
+-};
+-bool prepare(const Plan& p,int n,int H,const std::vector<Color>& pigment,Model& model,
+-                 Clock::time_point stop){
+-    for(const auto& a:p.events)if(a.type!=1&&a.type!=2)return false;
+-    Layout t(n,H,p.cells);const int N=t.bin*n;
+-    struct State {
+-        Color mix{};
+-        int mass=0;
+-        std::vector<std::pair<int,double>> members;
+-        std::vector<int> batch;
+-    };
+-    std::vector<State> v(N);int j=0;
+-    for(int i=0;i<int(p.events.size());++i){
+-        if((i&31)==0&&Clock::now()>=stop)return false;
+-        const auto& a=p.events[i];auto& w=v[t.label(a.a)];
+-        if(a.type==1){
+-            const double scale=double(w.mass)/(w.mass+1);
+-            int keep=0;
+-            for(auto [id,c]:w.members)if(c*scale>2e-12)w.members[keep++]={id,c*scale};
+-            w.members.resize(keep);w.members.push_back({i,1./(w.mass+1)});
+-            w.mix=combine(w.mix,pigment[a.tube],w.mass,1);++w.mass;w.batch.push_back(i);
+-        }else{
+-            assert(w.mass>0 && j<H);
+-            model.made[j]=w.mix;
+-            for(auto [id,c]:w.members)model.influence[id].push_back({j,c});
+-            if(!w.batch.empty()){model.groups.push_back(std::move(w.batch));w.batch.clear();}
+-            --w.mass;++j;
+-        }
+-    }
+-    assert(j==H);return true;
+-}
+-Color algebra(Color a,Color b){for(int d=0;d<3;++d)a[d]-=b[d];return a;}
+-Color sum(Color a,Color b){for(int d=0;d<3;++d)a[d]+=b[d];return a;}
+-double value(const std::vector<Edge>& v,const std::vector<Color>& residual,const Color& delta){
+-    double ans=0;
+-    for(auto [j,c]:v){
+-        double a=residual[j][0]+c*delta[0],b=residual[j][1]+c*delta[1],d=residual[j][2]+c*delta[2];
+-        ans+=std::sqrt(a*a+b*b+d*d);
+-    }
+-    return ans;
+-}
+-void apply(const std::vector<Edge>& v,std::vector<Color>& residual,const Color& delta){
+-    for(auto [j,c]:v)for(int k=0;k<3;++k)residual[j][k]+=c*delta[k];
+-}
+-Plan improve(const Plan& input,int n,int H,int D,const std::vector<Color>& tube,const std::vector<Color>& target,
+-             int mode,Clock::time_point stop,Stat& stat){
+-    const auto start=Clock::now();
+-    Model m(H,input.events.size());
+-    if(Clock::now()>=stop||!prepare(input,n,H,tube,m,stop))return input;
+-    for(int j=0;j<H;++j)m.made[j]=algebra(m.made[j],target[j]);
+-    std::vector<std::tuple<Color,int,int>> all_pairs;
+-    for(int i=0;i<int(tube.size());++i)for(int j=i;j<int(tube.size());++j)
+-        all_pairs.push_back({sum(tube[i],tube[j]),i,j});
+-    Plan out=input;bool finished=false;
+-    for(int pass=0;pass<3&&!finished;++pass){
+-        bool changed=false;
+-        const int w=m.groups.size();
+-        for(int k=0;k<w;++k){
+-            if((k&3)==0&&Clock::now()>=stop){finished=true;break;}
+-            const auto& group=m.groups[(pass&1)?k:w-1-k];
+-            const int g=group.size();
+-            ++stat.parts;
+-            auto attempt_single=[&](int i){
+-                const auto& v=m.influence[i];
+-                if(v.empty())return;
+-                auto& e=out.events[i];int prev=e.tube,best=prev;
+-                double a=value(v,m.made,{});
+-                for(int j=0;j<int(tube.size());++j)if(j!=prev){
+-                    double f=value(v,m.made,algebra(tube[j],tube[prev]));++stat.trials;
+-                    if(f+1e-12<a)a=f,best=j;
+-                }
+-                if(best==prev)return;
+-                apply(v,m.made,algebra(tube[best],tube[prev]));
+-                e.tube=best;changed=true;++stat.changed;
+-            };
+-            if(mode>=2&&g>=2&&pass<=1){
+-                for(int o=0;o+1<g;++o){
+-                    const int i=group[o],j=group[o+1];const auto& v=m.influence[i],&u=m.influence[j];
+-                    bool same=v.size()==u.size()&&!v.empty();
+-                    for(int z=0;z<int(v.size())&&same;++z)same=v[z].job==u[z].job&&std::abs(v[z].weight-u[z].weight)<1e-13;
+-                    if(!same)continue;
+-                    const int t=out.events[i].tube,s=out.events[j].tube;
+-                    const auto x=sum(tube[t],tube[s]);
+-                    double a=value(v,m.made,{});int b=t,c=s;Color delta{};
+-                    for(auto [q,ti,tj]:all_pairs) {
+-                        double f=value(v,m.made,algebra(q,x));++stat.trials;
+-                        if(f+1e-12<a)a=f,b=ti,c=tj,delta=algebra(q,x);
+-                    }
+-                    if(b==t&&c==s)continue;
+-                    apply(v,m.made,delta);out.events[i].tube=b;out.events[j].tube=c;
+-                    changed=true;++stat.pairs;
+-                }
+-            }
+-            for(int i:group)attempt_single(i);
+-        }
+-        if(!changed)break;
+-    }
+-    if(!stat.changed&&!stat.pairs)return input;
+-    Layout layout(n,H,out.cells);const bool ok=terminal48::collect(out,layout,tube);assert(ok);
+-    out.sum_error=terminal48::error(layout,target);out.absolute=terminal48::cost(D,out.pours,H,out.sum_error);
+-    stat.pours=input.pours;for(const auto& e:m.influence)stat.links+=e.size();
+-    stat.us=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
+-    if(out.absolute>=input.absolute)return input;
+-    stat.gain=input.absolute-out.absolute;
+-    return out;
+-}
+-} // namespace refit48
+-namespace remove48 {
+-using namespace split_reserve;
+-struct Stat {int tested=0,drops=0,W=0;long long gain=0,us=0;};
+-struct Event {int i,tube,desired;};
+-struct Outcome{bool ok;double error;int leftover;};
+-Outcome evaluate(const std::vector<Event>& events,int cap,const std::vector<Color>& tube,
+-                 const std::vector<Color>& target,const std::vector<unsigned char>& gone,int removed){
+-    int grams=0;Color c{};double e=0;
+-    for(auto [i,who,q]:events){
+-        if(gone[i]||i==removed)continue;
+-        if(q==-1){
+-            if(grams>=cap)return {false,e,grams};
+-            c=combine(c,tube[who],grams,1);++grams;
+-        } else {
+-            if(grams<=0)return {false,e,grams};
+-            --grams;e+=std::sqrt(norm_squared(c,target[q]));
+-        }
+-    }
+-    return {true,e,grams};
+-}
+-Plan prune(const Plan& original,int n,int H,int D,const std::vector<Color>& tube,
+-           const std::vector<Color>& target,Clock::time_point stop,Stat& stats){
+-    const auto start=Clock::now();
+-    terminal48::Layout layout(n,H,original.cells);
+-    std::vector<std::vector<Event>> well(n*layout.bin);
+-    std::vector<unsigned char> gone(original.events.size());
+-    int q=0;
+-    for(int i=0;i<int(original.events.size());++i){
+-        const auto a=original.events[i];if(a.type!=1&&a.type!=2)return original;
+-        well[layout.label(a.a)].push_back({i,a.tube,a.type==1?-1:q++});
+-    }
+-    assert(q==H);
+-    std::vector<Outcome> old;double sum=0.;
+-    for(const auto& t:well){
+-        Outcome z=evaluate(t,original.cells,tube,target,gone,-1);assert(z.ok);sum+=z.error;old.push_back(z);
+-    }
+-    int pours=original.pours;
+-    for(int w=0;w<int(well.size())&&Clock::now()<stop;++w){
+-        if(old[w].leftover<=0)continue;
+-        ++stats.W;const auto& x=well[w];
+-        while(old[w].leftover>0&&Clock::now()<stop){
+-            int live=0,last_dry=-1;
+-            for(int j=0;j<int(x.size());++j)if(!gone[x[j].i]){
+-                if(x[j].desired==-1)++live;
+-                else if(--live==0)last_dry=j;
+-            }
+-            int pick=-1;double err=old[w].error,after=0;
+-            auto best=terminal48::cost(D,pours,H,sum);
+-            for(int j=int(x.size())-1;j>last_dry;--j)if(x[j].desired==-1&&!gone[x[j].i]){
+-                if((stats.tested&15)==0&&Clock::now()>=stop)break;
+-                ++stats.tested;
+-                const auto t=evaluate(x,original.cells,tube,target,gone,x[j].i);assert(t.ok);
+-                auto v=terminal48::cost(D,pours-1,H,sum-old[w].error+t.error);
+-                if(v<best||(pick>=0&&v==best&&t.error<err)){
+-                    best=v;pick=x[j].i;err=t.error;after=t.leftover;
+-                }
+-            }
+-            if(pick<0)break;
+-            gone[pick]=1;--pours;++stats.drops;
+-            sum+=err-old[w].error;old[w]={true,err,int(after)};
+-        }
+-    }
+-    stats.us=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
+-    if(!stats.drops)return original;
+-    Plan out=original;out.events.clear();out.pours=pours;
+-    for(int i=0;i<int(original.events.size());++i)if(!gone[i])out.events.push_back(original.events[i]);
+-    terminal48::Layout result(n,H,out.cells);
+-    const bool ok=terminal48::collect(out,result,tube);assert(ok&&pours>=H);
+-    out.sum_error=terminal48::error(result,target);
+-    out.absolute=terminal48::cost(D,pours,H,out.sum_error);
+-    if(out.absolute>=original.absolute)return original;
+-    stats.gain=original.absolute-out.absolute;
+-    return out;
+-}
+-}
+ 
+ #ifndef AHC048_MS
+ #define AHC048_MS 2350
+ #endif
+ #ifndef AHC048_POST
+-#define AHC048_POST 115
++#define AHC048_POST 105
+ #endif
+ #ifndef AHC048_ARM
+-#define AHC048_ARM 17
++#define AHC048_ARM 6
+ #endif
+ #ifndef AHC048_UNIT
+ int main() {
+@@ -1069,7 +837,7 @@
+     long long before_finisher=best.absolute;
+     long long warm=base;
+     constexpr int arm=AHC048_ARM;
+-    terminal48::Stats terminal;refit48::Stat refit;remove48::Stat removal;
++    terminal48::Stats terminal;
+     constexpr int reserve=arm==6||arm==10?30:arm>6?AHC048_POST:0;
+     const auto schedule_end=deadline-std::chrono::milliseconds(reserve);
+     if(arm) {
+@@ -1108,20 +876,8 @@
+         }
+     }
+     before_finisher=best.absolute;
+-    if constexpr(arm>=16){
+-        constexpr int recipe=arm==16?2:arm==18?1:2;
+-        const auto now=Clock::now();
+-        const auto cap=deadline-std::chrono::milliseconds(arm==16?20:55);
+-        best=refit48::improve(best,s.n,s.h,s.d,s.tube,s.target,recipe,cap,refit);
+-        before_finisher=best.absolute;
+-    }
+-    if constexpr(arm>=19){
+-        const auto stop=deadline-std::chrono::milliseconds(arm==19?21:55);
+-        best=remove48::prune(best,s.n,s.h,s.d,s.tube,s.target,stop,removal);
+-        before_finisher=best.absolute;
+-    }
+-    if constexpr(arm>=7&&arm!=10&&arm!=16&&arm!=19){
+-        constexpr int win=arm==7||arm==11?0:arm==12?2:arm==13?3:arm==14||arm==15?4:1;
++    if constexpr(arm>=7&&arm!=10){
++        constexpr int win=arm==7||arm==11?0:arm==12?2:arm==13?3:arm>=14?4:1;
+         constexpr int tailmode=arm==8||arm==14?0:arm==11?1:2;
+         constexpr int merges=arm==11?0:21;
+         best=terminal48::finish(best,s.n,s.h,s.d,s.tube,s.target,win,tailmode,
+@@ -1136,11 +892,6 @@
+          <<terminal.drop_attempts<<' '<<terminal.drop_accepted<<' '<<terminal.pours_removed<<' '
+          <<terminal.gain_windows<<' '<<terminal.gain_tail<<' '<<terminal.window_us<<' '<<terminal.tail_us<<'\n';
+ #endif
+-#ifdef AHC048_TERMINAL_STATS
+-    std::cerr<<"DROP "<<removal.tested<<' '<<removal.drops<<' '<<removal.W<<' '<<removal.gain<<' '<<removal.us<<'\n';
+-    std::cerr<<"REFIT "<<refit.pours<<' '<<refit.parts<<' '<<refit.trials<<' '<<refit.changed<<' '
+-             <<refit.pairs<<' '<<refit.links<<' '<<refit.gain<<' '<<refit.us<<'\n';
+-#endif
+     const int bin=s.n/best.cells;
+     for(int i=0;i<s.n;++i)for(int j=0;j<s.n-1;++j)
+         std::cout<<((j+1)%best.cells==0||j+1>=best.cells*bin)<<(j+2==s.n?'\n':' ');

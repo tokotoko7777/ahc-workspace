@@ -1,0 +1,125 @@
+--- candidate.cpp
++++ with-pairs.cpp
+@@ -1,4 +1,7 @@
+ #pragma GCC optimize("O3")
++#ifndef AHC048_PAIRING
++#define AHC048_PAIRING 1
++#endif
+ // Public frozen baseline: https://github.com/tokotoko7777/ahc-workspace/blob/2264494b2ec7fa3fa9cc1161c9cc7d3891649bcb/problems/ahc048/main.cpp
+ #include <algorithm>
+ #include <array>
+@@ -401,6 +404,91 @@
+ 
+ 
+ 
++namespace pair48 {
++using namespace split_reserve;
++struct Stat {int edges=0,small=0,big=0,rewires=0,raw_links=0,cooked_links=0;double gain=0;long long us=0;};
++inline Stat stats;
++template<class Edges> std::vector<int> choose(const Edges& edges,int total,int cap,Clock::time_point stop,bool optimized){
++    const auto start=Clock::now();
++    stats.edges=edges.size();
++    std::vector<int> best,match(total,-1);
++    for(int i=0;i<int(edges.size())&&int(best.size())<cap;++i){
++        const auto& z=edges[i];
++        if(match[z.a]<0&&match[z.b]<0){match[z.a]=match[z.b]=i;best.push_back(i);}
++    }
++    stats.raw_links=stats.cooked_links=best.size();
++    if(!optimized || cap<total/2 || Clock::now()>=stop)return best;
++    double old=0.;for(int i:best)old+=edges[i].gain;
++    std::vector<int> ids(total*total,-1);
++    std::vector<std::vector<int>> adj(total);
++    for(int i=0;i<int(edges.size());++i){
++        const auto& z=edges[i];ids[z.a*total+z.b]=ids[z.b*total+z.a]=i;
++        adj[z.a].push_back(z.b);adj[z.b].push_back(z.a);
++    }
++    std::vector<int> comp(total,-1);int name=0;
++    std::vector<unsigned char> exact(total);
++    for(int v=0;v<total&&Clock::now()<stop;++v)if(comp[v]<0&&!adj[v].empty()){
++        std::vector<int> g{v};comp[v]=name;
++        for(int i=0;i<int(g.size());++i)for(int w:adj[g[i]])if(comp[w]<0)comp[w]=name,g.push_back(w);
++        ++name;
++        const int k=g.size();if(k>19){++stats.big;continue;}
++        const int mask=(1<<k)-1;
++        std::vector<double> dp(mask+1,-1.);std::vector<signed char> choice(mask+1,-1);dp[0]=0;
++        std::vector<int> edge(k*k,-1);
++        for(int i=0;i<k;++i)for(int j=0;j<k;++j)edge[i*k+j]=ids[g[i]*total+g[j]];
++        int calls=0;bool aborted=false;
++        auto visit=[&](auto&& self,int mask)->double{
++            if((++calls&1023)==0&&Clock::now()>=stop)aborted=true;
++            if(aborted)return 0;
++            if(dp[mask]>=0)return dp[mask];
++            const int a=__builtin_ctz(unsigned(mask)),rest=mask^(1<<a);
++            double best=self(self,rest);int ch=-1;
++            for(int todo=rest;todo;todo&=todo-1){
++                int b=__builtin_ctz(unsigned(todo));
++                int i=edge[a*k+b];if(i<0)continue;
++                double f=edges[i].gain+self(self,rest^(1<<b));
++                if(f>best)best=f,ch=b;
++            }
++            choice[mask]=ch;return dp[mask]=best;
++        };
++        const auto y=visit(visit,mask);if(aborted)continue;
++        double base=0;
++        for(int v:g)if(match[v]>=0)base+=edges[match[v]].gain*.5;
++        ++stats.small;
++        for(int v:g)exact[v]=1;
++        if(y<=base+1e-12)continue;
++        for(int v:g)match[v]=-1;
++        for(int state=mask;state;){
++            int a=__builtin_ctz(unsigned(state)),b=choice[state];state^=1<<a;
++            if(b>=0){state^=1<<b;match[g[a]]=match[g[b]]=edge[a*k+b];}
++        }
++    }
++    for(int pass=0;pass<3&&Clock::now()<stop;++pass){
++        bool changed=false;
++        for(int i=0;i<int(edges.size());++i){
++            if((i&31)==0&&Clock::now()>=stop)break;
++            auto [a,b,pos,w]=edges[i];
++            if(exact[a]||match[a]==i)continue;
++            const int A=match[a],B=match[b];
++            const int x=(A<0?-1:edges[A].a^edges[A].b^a),y=(B<0?-1:edges[B].a^edges[B].b^b);
++            const int alt=(x>=0&&y>=0)?ids[x*total+y]:-1;
++            const double u=(A<0?0:edges[A].gain)+(B<0?0:edges[B].gain);
++            const double v=w+(alt<0?0:edges[alt].gain);
++            if(v<=u+1e-12)continue;
++            if(x>=0)match[x]=alt;if(y>=0)match[y]=alt;
++            match[a]=match[b]=i;changed=true;++stats.rewires;
++        }
++        if(!changed)break;
++    }
++    std::vector<int> out;double val=0;
++    for(int i=0;i<int(edges.size());++i)if(match[edges[i].a]==i){out.push_back(i);val+=edges[i].gain;}
++    assert(val+1e-9>=old&&int(out.size())<=cap);
++    stats.cooked_links=out.size();stats.gain=val-old;
++    stats.us=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
++    return val>old+1e-12?out:best;
++}
++}
++
+ namespace split_reserve {
+ struct TailStats {
+     uint64_t candidates=0,positions=0;
+@@ -484,9 +572,9 @@
+     std::vector<std::pair<int,int>> at(original.events.size(),{-1,-1});
+     int count=0;
+     double error=E;
+-    for(auto [a,b,pos,gain]:picks) {
+-        if(int(original.events.size())+count==T)break;
+-        if(map[a]>=0||map[b]>=0)continue;
++    for(int i:pair48::choose(picks,total,T-int(original.events.size()),deadline-std::chrono::milliseconds(2),AHC048_PAIRING)){
++        const auto [a,b,pos,gain]=picks[i];
++        assert(map[a]<0&&map[b]<0);
+         // Each pair is placed vertically across rows 2r and 2r+1; the
+         // membership permutation is free because all initial wells are equal.
+         int u=2*(count/bins)*bins+count%bins,v=u+bins;
+@@ -1153,6 +1241,9 @@
+         std::cout<<'\n';
+     }
+ #ifdef AHC048_DIAGNOSTIC
++    const auto z=pair48::stats;
++    std::cerr<<"PAIR "<<z.edges<<' '<<z.small<<' '<<z.big<<' '<<z.rewires<<' '<<z.raw_links<<' '<<z.cooked_links<<' '
++     <<std::llround(1e4*z.gain)<<' '<<z.us<<'\n';
+     std::cerr<<"PAINT "<<best.absolute<<' '<<base<<' '<<warm<<' '<<done<<' '<<mixed<<' '
+              <<called<<' '<<new_mixed<<' '<<best.stage<<' '<<best.cells<<' '
+              <<best.pours<<' '<<best.pairs<<' '<<best.fractional<<' '<<best.fract_fusions<<' '
