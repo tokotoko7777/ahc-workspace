@@ -454,3 +454,14 @@
 | AHC023 | 作物の区間DP・グラフ到達性 | 作物を個別に試すと同じ区間を何度も採点。木に固定した通路は迂回を使えない。 | 同型の作物をまとめ、植付と収穫の実グラフを分ける。 | [測定と次の境界縮約案](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc023-subtree-phase-access/LIBRARY_FEEDBACK.md) |
 | AHC045 | 証明付きMST・サイズ固定の所属交換 | 所属を変えたときに既存質問の結果を使い回せない。独立な辺の推定は同じ都市の座標を共有できない。 | 所属を質問前に決め、同時に仮配置した都市座標で辺を評価。 | [固定仕事と改善案](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc045-group-before-query/LIBRARY_FEEDBACK.md) |
 | AHC056 | 状態機械の規則表 | もう読まれないセルの色を決め打ちすると同じ規則を共有しづらい。 | 観測する必要が出るまで塗り替え色を未確定にする。 | 公式相対点には寄与したが未使用で僅差悪化。[詳細](https://github.com/tokotoko7777/ahc-workspace/blob/e7c551e4491ac3079e9cea5b06c45589a0286459/docs/ahc056-wildcard-compiler/LIBRARY_FEEDBACK.md) |
+
+## 再訪の所感：AHC061・063・066・069・072・022（2026-12-15）
+
+| 問題 | 部品 | 不便 | 回避策・状態 |
+|---|---|---|---|
+| AHC061 | 相手モデル | 観測は同じでも、隠れたモデルを参照したり再計算が重複する。 | 観測からの更新と実際の勝ちやすさを別に測定。等尤度キャッシュは速くても方策は不採用。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc061-observation-prefix/LIBRARY_FEEDBACK.md) |
+| AHC063 | 経路の再生・環状配列 | 同じ頭位置だけでは後半の餌や胴体を再利用できない。 | 餌集合と最終餌の位置を固定し、厳密に後半を再生。一括再生索引は負担が上回った。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc063-inventory-locked-suffix/LIBRARY_FEEDBACK.md) |
+| AHC066 | 辞書マクロの姿勢グラフ | 初回の登録姿勢を毎回総当たりすると重い。 | 登録前後を多始点探索で接続。さらに同じ登録後姿勢をまとめる固定仕事を計測。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc066-delayed-first-registration/LIBRARY_FEEDBACK.md) |
+| AHC069 | 空き区画の幾何評価 | 退園後の複数盤面を、配置候補ごとに作り直すと重い。 | 新しい長方形に影響される置き位置だけ差分。愚直と固定仕事を照合。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc069-departure-shapes/LIBRARY_FEEDBACK.md) |
+| AHC072 | 塔状態と操作の再生 | 単独搬出を対照にすると混色の上積みを過大評価する。 | 同色グループ2本を対照に、各塔の順序まで揃う窓だけ変更。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc072-mixed-window-split/LIBRARY_FEEDBACK.md) |
+| AHC022 | 正規ノイズ・割当 | 端の丸め・クリップで、無限域の正規分布と識別の難しさが変わる。 | 端点の確率質量を含む尤度。識別に必要な測定と配置費の両方で振幅を選ぶ。 [実測・詳細](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc022-adaptive-thermal-budget/LIBRARY_FEEDBACK.md) |
