@@ -1,0 +1,6 @@
+GNU C++23, g++ (Debian 14.2.0-19) 14.2.0.
+Existing frozen v4 build follows its -O3 reproduction command.
+New fixed-isolation, geometry and submission builds use in-source GCC O3.
+AMD EPYC 9V74, solver wall time measured sequentially on pinned CPU7.
+Rust rustc 1.100.0 official gen/vis, cargo build --locked --release.
+Python 3.12.16 locally; Python 3.10+ without packages suffices.
