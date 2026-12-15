@@ -1,0 +1,43 @@
+[dev-results] 8 cases / 40 verified official+independent outputs
+  editor: turns=1,917 score=19,683 median wall=1.6523804s max wall=1.6582729s wall sum=13.2286938s
+   restarts=0, candidates=1,633,771, shortsteps=693,256,083, fullsuffix=2,108,083,880, dirty=558,517,780, accepted=80,665, deletes=48, repaired=2,390, repairs_offered=515,282, complete_improved=75
+  greedy: turns=2,107 score=19,493 median wall=0.7862761s max wall=0.9218761s wall sum=6.4492935s
+   restarts=0, candidates=3,449, shortsteps=1,434,195, fullsuffix=4,546,610, dirty=1,159,749, accepted=9, deletes=9, repaired=0, repairs_offered=0, complete_improved=0
+  incumbent: turns=2,116 score=19,484 median wall=0.7593936s max wall=0.8835942s wall sum=6.2294033s
+   restarts=0, candidates=0, shortsteps=0, fullsuffix=0, dirty=0, accepted=0, deletes=0, repaired=0, repairs_offered=0, complete_improved=0
+  legacy: turns=2,335 score=19,265 median wall=0.1790369s max wall=0.1896921s wall sum=1.4014395s
+  restart: turns=2,095 score=19,505 median wall=1.6520799s max wall=1.6597889s wall sum=13.2335563s
+   restarts=220, candidates=0, shortsteps=0, fullsuffix=0, dirty=0, accepted=0, deletes=0, repaired=0, repairs_offered=0, complete_improved=0
+  legacy -> incumbent: 2,335 -> 2,116 turns (-9.37901%), 8W 0T 0L, median -22, best/worst -51/-11, worst -3.92857% seed=11145597859104374192
+  incumbent -> greedy: 2,116 -> 2,107 turns (-0.42533%), 4W 4T 0L, median -0.5, best/worst -4/+0, worst +0.00000% seed=1377354873839284704
+  incumbent -> restart: 2,116 -> 2,095 turns (-0.99244%), 2W 6T 0L, median +0, best/worst -13/+0, worst +0.00000% seed=11657335243194542905
+  incumbent -> editor: 2,116 -> 1,917 turns (-9.40454%), 8W 0T 0L, median -22.5, best/worst -51/-3, worst -1.13636% seed=5419603078741255351
+  restart -> editor: 2,095 -> 1,917 turns (-8.49642%), 8W 0T 0L, median -22.5, best/worst -51/-3, worst -1.13636% seed=5419603078741255351
+  greedy -> editor: 2,107 -> 1,917 turns (-9.01756%), 8W 0T 0L, median -22, best/worst -49/-3, worst -1.13636% seed=5419603078741255351
+[holdout-results] 20 cases / 100 verified official+independent outputs
+  editor: turns=4,931 score=49,069 median wall=1.6534800s max wall=1.6605142s wall sum=33.0758989s
+   restarts=0, candidates=3,970,972, shortsteps=1,677,183,708, fullsuffix=5,194,634,260, dirty=1,315,601,523, accepted=202,565, deletes=78, repaired=6,309, repairs_offered=1,234,728, complete_improved=199
+  greedy: turns=5,367 score=48,633 median wall=0.8315672s max wall=1.0267666s wall sum=16.6635897s
+   restarts=0, candidates=10,847, shortsteps=4,456,669, fullsuffix=14,657,240, dirty=3,616,697, accepted=33, deletes=33, repaired=0, repairs_offered=0, complete_improved=0
+  incumbent: turns=5,400 score=48,600 median wall=0.7913828s max wall=1.0053603s wall sum=16.0975832s
+   restarts=0, candidates=0, shortsteps=0, fullsuffix=0, dirty=0, accepted=0, deletes=0, repaired=0, repairs_offered=0, complete_improved=0
+  legacy: turns=5,854 score=48,146 median wall=0.1684487s max wall=0.2277627s wall sum=3.4955751s
+  restart: turns=5,326 score=48,674 median wall=1.6523123s max wall=1.6554728s wall sum=33.0587321s
+   restarts=528, candidates=0, shortsteps=0, fullsuffix=0, dirty=0, accepted=0, deletes=0, repaired=0, repairs_offered=0, complete_improved=0
+  legacy -> incumbent: 5,854 -> 5,400 turns (-7.75538%), 14W 6T 0L, median -16.5, best/worst -73/+0, worst +0.00000% seed=4293575255752000450
+  incumbent -> greedy: 5,400 -> 5,367 turns (-0.61111%), 11W 9T 0L, median -1, best/worst -6/+0, worst +0.00000% seed=9211357493135242389
+  incumbent -> restart: 5,400 -> 5,326 turns (-1.37037%), 8W 12T 0L, median +0, best/worst -16/+0, worst +0.00000% seed=16966939786530456070
+  incumbent -> editor: 5,400 -> 4,931 turns (-8.68519%), 20W 0T 0L, median -25, best/worst -38/-2, worst -0.76628% seed=4776861590398044544
+  restart -> editor: 5,326 -> 4,931 turns (-7.41645%), 19W 1T 0L, median -22.5, best/worst -33/+0, worst +0.00000% seed=15327649710665467315
+  greedy -> editor: 5,367 -> 4,931 turns (-8.12372%), 19W 1T 0L, median -24, best/worst -35/+0, worst +0.00000% seed=4776861590398044544
+[bare-results] 8 cases / 32 verified official+independent outputs
+  editor: turns=2,018 score=19,582 median wall=1.6522606s max wall=1.6531013s wall sum=13.2187783s
+  incumbent: turns=2,131 score=19,469 median wall=0.7795479s max wall=0.8352890s wall sum=6.2457398s
+   restarts=0, candidates=0, shortsteps=0, fullsuffix=0, dirty=0, accepted=0, deletes=0, repaired=0, repairs_offered=0, complete_improved=0
+  legacy: turns=2,316 score=19,284 median wall=0.1667242s max wall=0.1828399s wall sum=1.3620150s
+  restart: turns=2,072 score=19,528 median wall=1.6523323s max wall=1.6531708s wall sum=13.2196676s
+  legacy -> incumbent: 2,316 -> 2,131 turns (-7.98791%), 7W 1T 0L, median -26.5, best/worst -37/+0, worst +0.00000% seed=13578544563254688176
+  incumbent -> restart: 2,131 -> 2,072 turns (-2.76865%), 4W 4T 0L, median -1.5, best/worst -31/+0, worst +0.00000% seed=1260053271630953093
+  incumbent -> editor: 2,131 -> 2,018 turns (-5.30267%), 8W 0T 0L, median -13, best/worst -29/-3, worst -1.10294% seed=6355132792266478255
+  restart -> editor: 2,072 -> 2,018 turns (-2.60618%), 6W 1T 1L, median -6, best/worst -29/+16, worst +6.55738% seed=12450761836336143144
+All verified solver outputs=172, max wall=1.66051416s

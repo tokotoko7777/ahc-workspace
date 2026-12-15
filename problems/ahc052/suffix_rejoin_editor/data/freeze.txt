@@ -1,0 +1,21 @@
+Frozen before generation of new holdout cases. Shared 28 old builder runs
+(8 old defaults plus 20 more individual layouts, same RNG and beam).
+Control spends remaining total 1650 ms on further independent layouts;
+candidate spends it on exact word-edit search starting from the shared
+top-three layouts and a final best-so-far restart. Greedy legal single
+deletion is a separate diagnostic. The input must be fully cleaned and
+legal; compare actual moves and the aggregate absolute official value.
+Gate: at least 4% fewer total moves than the time-matched restart, at
+least 14 wins in 20, no deterioration over 8%, and total wall <2.0s each.
+No tune after viewing holdout. The development comparison of 8 cases
+was 2095 -> 1917 moves, eight wins. An independent full replay against
+160000 fixed proposals agreed with the incremental output trace and
+acceptance; see fixed-work.txt.
+a7c8fea96b824b45fda1a6fc60f31fa894aaad0acad5153a46f7659407e6bcc7  publication/incumbent.cpp
+c3f90351f1bc8967402f32fe7849ee32681667005754cb228282e6d4087085c5  publication/final_solver.cpp
+2bd5e36e4b3a9bdc82860b22d759463ad67ba07190a3bbfc084ccc32f95d17f0  publication/route_editor.hpp
+cb8883d1846c74ab08888f10e145aa8807bdf6ddbda60f12974d0e6c81f3fc6b  publication/unit_editor.cpp
+d757f71cb52eef8ca64a0b06432f0e5daf4581e97bf7ae97993ab3549b7a6d12  publication/fixed_work.cpp
+2805fde827ca2f42a82b5f26d72eda93ad4b4542094306bf9262802c2f890a16  publication/dev-seeds.txt
+08b642f9aa12e4b56c9ec8ae8623982bf66512b79fe2d190785048ad6cebf59b  publication/holdout-seeds.txt
+1f56d9835624e47d73cc0033adb8765381bb2eb83a3609c673620c70f68b5446  publication/bare-seeds.txt

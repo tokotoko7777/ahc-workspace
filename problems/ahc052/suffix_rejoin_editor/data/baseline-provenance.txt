@@ -1,0 +1,12 @@
+Public main 9fb81532ac1f2092309b1e2887756e6c590c9c4d had no AHC052
+solver. Relevant branches: codex/ahc052-adaptive-keys-20261121
+(blob 041d5e55e59d3fbf0c7085a8efae209419885962) and
+codex/ahc052-individual-keys-20261121 (blob
+d39f5bb14d4adca966b09c7a5e23af67cdbe60d0). No matching PRs.
+The bundled legacy source is the advanced branch's default, with
+the earlier rejected adaptive options inactive. The matched control
+extends past the earlier fixed eight extra independent trials: after
+28 shared completed runs it gets all remaining wall time for restarts.
+No seed overlap with the official 100 demos or the own previous study.
+Official demo seed list SHA-256:
+6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0.
