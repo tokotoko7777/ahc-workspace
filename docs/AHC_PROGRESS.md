@@ -13,7 +13,9 @@
 - **再訪AHC069**：公式本番2,000件・同時間上限の無予測対照1,446,254,877,057→**1,461,766,259,085点（520位相当）**。首位 asi1024 1,981,252,894,878点に未達。改善の約93%は既知退園後の空き予測。次は重ならず同時に置ける小集合で空き形状を評価。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/8eb78ed3c16de37ded751da3cf9258ea5f0d1ec5/docs/ahc069-departure-shapes/README.md)
 - **再訪AHC072**：本番2,000件・同760msの同色対照697,531→686,563手、公式相対点 **1,108,544,497,657→1,129,052,611,075（470位相当）**。首位mech_39 1,995,670,086,683点に未達。次は最初の巣に着いた後、残った色の旧ルートに合流。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc072-mixed-window-split/README.md)
 - **再訪AHC022**：本番3,000件・共通基準で **333,349,395,089→440,340,629,353点（206位相当）**。首位Jirotech 2,808,216,532,758点に未達。次は識別に効くセルだけ温度差を残す。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/0e58ad68ea05997a2143042322ba77d2f0837b8e/docs/ahc022-adaptive-thermal-budget/README.md)
-- **再訪中：AHC025**。本番同条件の数値比較に使える公式記録を確認し、質問結果が分割の選択を変える箇所を優先して測る。
+- **再訪AHC025**：公式本番5,000件・同じrank_min集計で360,516,298,336→**373,537,799,245点（254位相当）**。首位 eijirou 492,836,832,577点に未達。高質問数で伸び、低中は同じ出力。次は複数候補列の境界を共有。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/2e8006a50069538e4b93a85599faa0720ed31c7b/docs/ahc025-monotone-crossing/README.md)
+- **再訪AHC030**：公式本番3,000件・ケース基準3件を全員に反映し、365,428,262,949→**686,012,826,122点（40位相当）**。首位 terry_u16 2,140,787,627,196点に未達。次は大きい場合の成分分布の畳み込みと掘削への切替。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/731ae499fa0f9249fc010940834e688e2c77a5a6/docs/ahc030-finite-joint-posterior/README.md)
+- **再訪中：AHC031**。日をまたいで境界を共有する配置を、既存の可変幅案および本番ケースと比較する。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 
