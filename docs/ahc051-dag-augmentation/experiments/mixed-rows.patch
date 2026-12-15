@@ -1,0 +1,59 @@
+--- majority_solver.cpp
++++ mixed.cpp
+@@ -757,10 +757,13 @@
+ #ifndef AHC051_POST_ROUNDS
+ #define AHC051_POST_ROUNDS 64
+ #endif
++#ifndef AHC051_MIXED
++#define AHC051_MIXED 0
++#endif
+ namespace majority51 {
+ struct Meter{int calls=0,positive=0,fit=0,triples=0,commits=0;double gain=0.,headroom=0.;};
+ struct Proposal{int source,a,b,type,z[3];bool complement;double gain;};
+-template<class P> bool apply(P& x,Clock::time_point deadline,Meter& count){
++template<class P> bool apply(P& x,Clock::time_point deadline,Meter& count,bool mixed=AHC051_MIXED){
+   ++count.calls;
+   const outlets::Context<P> c(x);const auto whole=c.whole();
+   vector<Proposal> proposals;
+@@ -825,11 +828,38 @@
+       for(int j=0;j<8&&valid;++j)for(int i=0;i<j&&valid;++i)if(x.crosses(es[i],es[j]))valid=false;
+       if(!valid)continue;
+       ++count.fit;
+-      auto node=[&](int aa,int bb){return p.complement?Node{bb,aa,p.type}:Node{aa,bb,p.type};};
+       const auto old=x.g[p.source];
+-      x.g[p.source]=node(a,b);x.g[a]=node(p.a,u);x.g[b]=node(u,p.b);x.g[u]=node(p.a,p.b);
++      std::array<int,4> rows;rows.fill(p.type);
++      std::array<bool,4> flip;flip.fill(p.complement);
++      auto eval=[](const auto& q){return q[0]*(q[1]+(1.-q[1])*q[3])+(1.-q[0])*q[2]*q[3];};
++      auto probabilities=[&](int j) {
++        std::array<double,4> q;
++        for(int l=0;l<4;++l)q[l]=flip[l]?1.-x.p[rows[l]][j]:x.p[rows[l]][j];
++        return q;
++      };
++      if(mixed)for(int pass=0;pass<4&&Clock::now()<deadline;++pass){
++        bool changed=false;
++        for(int l=3;l>=0;--l){
++          Mass gradient{};
++          for(int j=0;j<x.n;++j){
++            auto q=probabilities(j);q[l]=0.;const double z=eval(q);q[l]=1.;
++            gradient[j]=c.flow[p.source][j]*(c.value[p.a][j]-c.value[p.b][j])*(eval(q)-z);
++          }
++          const auto fit=best_binary_split(x.p,gradient);
++          double old=0.;for(int j=0;j<x.n;++j)old+=gradient[j]*(probabilities(j)[l]-.5);
++          if(fit.centered_value>old+outlets::eps){
++            rows[l]=int(fit.row);flip[l]=fit.complement;changed=true;
++          }
++        }
++        if(!changed)break;
++      }
++      double predicted=0.;
++      for(int j=0;j<x.n;++j)predicted+=c.flow[p.source][j]*(c.value[p.a][j]-c.value[p.b][j])*(eval(probabilities(j))-x.p[old.k][j]);
++      if(mixed)assert(predicted+1e-10>=p.gain);
++      auto node=[&](int i,int aa,int bb){return flip[i]?Node{bb,aa,rows[i]}:Node{aa,bb,rows[i]};};
++      x.g[p.source]=node(0,a,b);x.g[a]=node(1,p.a,u);x.g[b]=node(2,u,p.b);x.g[u]=node(3,p.a,p.b);
+       const outlets::Context<P> exact(x);const double gain=exact.whole()-whole;
+-      assert(abs(gain-p.gain)<1e-9);
++      assert(abs(gain-predicted)<1e-9);
+       if(gain<=outlets::eps){x.g[p.source]=old;x.g[a]=x.g[b]=x.g[u]=Node{};continue;}
+       ++count.commits;count.gain+=gain;x.reorder();return true;
+     }

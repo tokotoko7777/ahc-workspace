@@ -4,7 +4,7 @@
 
 AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc-research-progress/docs/AHC_PROGRESS.md) にある既存記録を索引化したもの。この読み物を始めてから74回を再計測したのではありません。条件や点数の詳細は元ログを優先します。075は今回別に実装。以降は点数の羅列ではなく、比較できる知見から読み物へ反映します。
 
-**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。AHC066も本番2,000件で首位未達。AHC069も本番2,000件で首位未達。AHC072は本番2,000件で改善し首位未達。AHC022の再監査は本番3,000件で首位未達。AHC025は本番5,000件で改善し首位未達。AHC030は本番3,000件で改善し首位未達。AHC031は本番2,000件で改善し首位未達。AHC048は本番2,000件で改善し首位未達。次はAHC051を再検証する。
+**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。AHC066も本番2,000件で首位未達。AHC069も本番2,000件で首位未達。AHC072は本番2,000件で改善し首位未達。AHC022の再監査は本番3,000件で首位未達。AHC025は本番5,000件で改善し首位未達。AHC030は本番3,000件で改善し首位未達。AHC031は本番2,000件で改善し首位未達。AHC048は本番2,000件で改善し首位未達。AHC051は本番2,000件で改善し首位未達。次はAHC054を再検証する。
 
 既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
 
@@ -62,7 +62,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC048](https://atcoder.jp/contests/ahc048/tasks/ahc048_a) | 442 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/bd0d1fd309af7f9ba834e6688b8391a6afa2c3af) | [検証済み：最後の注入後に合流、等時間で20勝](../problems/ahc048/sealed_paint_tails/README.md) · [再訪：分数の顔料を量り出し、本番費用−11.47%・首位未達](ahc048-fractional-valves/README.md) |
 | [AHC049](https://atcoder.jp/contests/ahc049/tasks/ahc049_a) | 94 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/508d161add61b6185f17ab86fd2ce819d164009c) | [検証済み：2便再分割で等時間−1.66%](../problems/ahc049/reverse_trip_partition/README.md) |
 | [AHC050](https://atcoder.jp/contests/ahc050/tasks/ahc050_a) | 220 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/369761882afe4a63f254cb9752a8563ce55f1697) | [検証済み：同値高速化で等時間+1.26%、4手案は見送り](../problems/ahc050/suffix_window/README.md) |
-| [AHC051](https://atcoder.jp/contests/ahc051/tasks/ahc051_a) | 284 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f5ac7efb491be927e38eaae17aeb4620a3c8a964) | [検証済み：出口2本の再配線で等時間−6.60%](../problems/ahc051/joint_outlets/README.md) |
+| [AHC051](https://atcoder.jp/contests/ahc051/tasks/ahc051_a) | 284 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f5ac7efb491be927e38eaae17aeb4620a3c8a964) | [検証済み：出口2本の再配線で等時間−6.60%](../problems/ahc051/joint_outlets/README.md) · [再訪：分別三回の多数決、本番+19.07%・76位相当](ahc051-dag-augmentation/README.md) |
 | [AHC052](https://atcoder.jp/contests/ahc052/tasks/ahc052_a) | 33 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/227a790ee8ddad8e2cd9f7af15cdea5fe6fc0612) | [検証済み：完成軌道の再合流で同時間−7.42%](../problems/ahc052/suffix_rejoin_editor/README.md) |
 | [AHC053](https://atcoder.jp/contests/ahc053/tasks/ahc053_a) | 238 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/2f27c9a55ccab9756b345063427fc7d0899fa92b) | [検証済み：再検証：2段を同時に選び誤差−97.24%、本番未判定](../problems/ahc053/cross_scale_2plus2/README.md) |
 | [AHC054](https://atcoder.jp/contests/ahc054/tasks/ahc054_a) | 62 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f1e7725908d680be15c2dafaa5117f8eed29a688) | [検証済み：公式本番3,000件で523,712,642,212点、首位未達](../problems/ahc054/branch_geometry/README.md) |
