@@ -4,7 +4,9 @@
 
 AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc-research-progress/docs/AHC_PROGRESS.md) にある既存記録を索引化したもの。この読み物を始めてから74回を再計測したのではありません。条件や点数の詳細は元ログを優先します。075は今回別に実装。以降は点数の羅列ではなく、比較できる知見から読み物へ反映します。
 
-**今回の通し検証（AHC010〜075、計66回）**：既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
+**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪は本番同条件で測れるAHC023から始め、未達・未判定の回を一問ずつ改善する。
+
+既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
 
 **検証済みと目標達成は別。** AHC010〜075の各回の目標は、本番最終1位を同じケース・採点基準・集計・丸めで厳密に上回ること。別seedでの改善は研究結果、同点は同点、比較条件を揃えられない回は未判定。初回比較で止めず、一周したら未達・未判定の回を再訪する。既定版・再現コマンド・次に試す仮説を保存し、他の参加者の提出コードや解説は参照しない。
 
@@ -83,5 +85,5 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC071](https://atcoder.jp/contests/ahc071/tasks/ahc071_a) | 135 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/58746cd7d8ae2eefb5147984a11c211581cd72cd) | [検証済み：支持費一括計算、1.70秒で全件同点・探索+16.3%](ahc071-column-marginals/README.md) |
 | [AHC072](https://atcoder.jp/contests/ahc072/tasks/ahc072_a) | 96 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/1962da2e33e2d5f72feef3e1b881fc7879690073) · [混乗の比較](AHC_PLAYBOOK.md#ahc072-mixed) | [検証済み：同色キャラバン再構成、本番2,000件495位相当・首位未達](ahc072-packet-retiming/README.md) |
 | [AHC073](https://atcoder.jp/contests/ahc073/tasks/ahc073_a) | 133 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/3468c6eddc918ad794084cb891015db9e20524f7) | [検証済み：陣の全行程座標DPと出口不変の再利用、未使用12件で+24.23%](ahc073-token-coordinate/README.md) |
-| [AHC074](https://atcoder.jp/contests/ahc074/tasks/ahc074_a) | 39 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/96edf8020f4615c7d24c1bff857f1369614f6260) | 比較を準備中 |
+| [AHC074](https://atcoder.jp/contests/ahc074/tasks/ahc074_a) | 39 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/96edf8020f4615c7d24c1bff857f1369614f6260) | [検証済み：5窓を6枚で表し、公式配布100件で−10.13%](ahc074-tree-overlays/README.md) |
 | [AHC075](https://atcoder.jp/contests/ahc075/tasks/ahc075_a) | 262 | 小ブロックの全域を有限検証。公式配布100＋生成180＋境界74で完全一致、本番順位比較は未判定 | [厳密構成・採点](../problems/ahc075/exact_layers/README.md) | [検証済み](../problems/ahc075/ordered_tail/README.md) |
