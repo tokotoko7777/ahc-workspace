@@ -1,0 +1,48 @@
+dev
+ buffer: n=10, official=4671524287, initial=4657564502, median_ms=1210.156, max_ms=1213.881, trial=2678784, trial3=0, final3=0
+ clone: n=10, official=4671611010, initial=4657564502, median_ms=899.971, max_ms=962.471, trial=2800000, trial3=0, final3=0
+ combo: n=10, official=4779047869, initial=4777932778, median_ms=1210.966, max_ms=1213.034, trial=2143744, trial3=0, final3=0
+ eight: n=10, official=4726783598, initial=4726101654, median_ms=1210.888, max_ms=1214.481, trial=2854912, trial3=0, final3=0
+ five: n=10, official=4779337821, initial=4778445907, median_ms=1210.588, max_ms=1256.988, trial=1253376, trial3=0, final3=0
+ four: n=10, official=4773435118, initial=4771283038, median_ms=1210.969, max_ms=1213.864, trial=3287040, trial3=0, final3=0
+ old: n=10, official=4671611010, initial=4657564502, median_ms=291.491, max_ms=309.433, trial=2800000, trial3=0, final3=0
+ ten: n=10, official=4688671631, initial=4687302161, median_ms=1209.649, max_ms=1219.023, trial=1998848, trial3=0, final3=0
+ two: n=10, official=4672645391, initial=4657564502, median_ms=1209.594, max_ms=1213.132, trial=3960832, trial3=0, final3=0
+ identical work: 10 speed 0.3241813928332236
+ old->clone: delta=+0 (+0.00000%), 0W/10T/0L, median=+0, worst=+0@62121500, best=+0@62121500
+ two->four: delta=+100789727 (+2.15702%), 10W/0T/0L, median=+1.00721e+07, worst=+9231840@62121501, best=+10624417@62121503
+ four->five: delta=+5902703 (+0.12366%), 10W/0T/0L, median=+620480, worst=+230608@62121500, best=+983514@62121501
+ five->eight: delta=-52554223 (-1.09961%), 0W/0T/10L, median=-5.19638e+06, worst=-5783088@62121501, best=-4890034@62121504
+ five->ten: delta=-90666190 (-1.89705%), 0W/0T/10L, median=-9.06876e+06, worst=-9806587@62121503, best=-8439764@62121509
+ two->buffer: delta=-1121104 (-0.02399%), 0W/0T/10L, median=-58786.5, worst=-430314@62121500, best=-35244@62121508
+ five->combo: delta=-289952 (-0.00607%), 6W/0T/4L, median=+14186, worst=-203219@62121503, best=+66572@62121502
+dev2
+ clone: n=8, official=3737200354, initial=3726316006, median_ms=891.847, max_ms=945.889, trial=2240000, trial3=0, final3=0
+ filter: n=8, official=3737200354, initial=3726316006, median_ms=706.493, max_ms=785.791, trial=2240000, trial3=0, final3=0
+ five_3opt: n=8, official=3824686424, initial=3821948776, median_ms=1609.644, max_ms=1612.231, trial=3513344, trial3=262835, final3=897
+ five_clean: n=8, official=3823178274, initial=3821948776, median_ms=1609.844, max_ms=1614.195, trial=4211712, trial3=0, final3=0
+ two_fast: n=8, official=3739201688, initial=3726316006, median_ms=1609.781, max_ms=1613.463, trial=5239296, trial3=0, final3=0
+ identical work: 8 speed 1.229755914777751
+ clone->filter: delta=+0 (+0.00000%), 0W/8T/0L, median=+0, worst=+0@62121500, best=+0@62121500
+ two_fast->five_clean: delta=+83976586 (+2.24584%), 8W/0T/0L, median=+1.05356e+07, worst=+9964707@62121501, best=+11137652@62121503
+ five_clean->five_3opt: delta=+1508150 (+0.03945%), 8W/0T/0L, median=+189280, worst=+92889@62121501, best=+276830@62121506
+dev3
+ buffer2: n=4, official=1868447599, initial=1862682398, median_ms=1611.190, max_ms=1612.672, trial=1984000, trial3=0, final3=0
+ six: n=4, official=1904551693, initial=1904113451, median_ms=1609.224, max_ms=1609.852, trial=1541120, trial3=0, final3=0
+holdout
+ candidate: n=20, official=9567665666, initial=9558683788, median_ms=2359.730, max_ms=2361.583, trial=14389248, trial3=1075455, final3=3025
+ five_clean: n=20, official=9561660921, initial=9558683788, median_ms=2359.255, max_ms=2366.244, trial=17715712, trial3=0, final3=0
+ old: n=20, official=9344605076, initial=9315594540, median_ms=277.346, max_ms=349.671, trial=5600000, trial3=0, final3=0
+ old_equal: n=20, official=9356216310, initial=9315594540, median_ms=2359.266, max_ms=2369.830, trial=20569088, trial3=0, final3=0
+ old->candidate: delta=+223060590 (+2.38705%), 20W/0T/0L, median=+1.11831e+07, worst=+10367039@62121715, best=+11799262@62121719
+ old_equal->candidate: delta=+211449356 (+2.25999%), 20W/0T/0L, median=+1.06528e+07, worst=+9920885@62121709, best=+11174311@62121706
+ five_clean->candidate: delta=+6004745 (+0.06280%), 20W/0T/0L, median=+295356, worst=+178630@62121709, best=+430329@62121712
+bare
+ candidate: n=8, official=3825622919, initial=3822540033, median_ms=2360.355, max_ms=2365.897, trial=5521408, trial3=412525, final3=1097
+ old: n=8, official=3737152222, initial=3726018514, median_ms=304.149, max_ms=365.066, trial=2240000, trial3=0, final3=0
+ old->candidate: delta=+88470697 (+2.36733%), 8W/0T/0L, median=+1.12505e+07, worst=+10113436@62122103, best=+11372309@62122104
+distributed
+ candidate: n=50, official=23915747037, initial=23892943660, median_ms=2359.456, max_ms=2364.126, trial=35985920, trial3=2688957, final3=7577
+ old: n=50, official=23362956886, initial=23287364751, median_ms=283.074, max_ms=337.521, trial=14000000, trial3=0, final3=0
+ old->candidate: delta=+552790151 (+2.36610%), 50W/0T/0L, median=+1.10768e+07, worst=+10426667@41, best=+11819727@35
+verified=334, distinct=88, max_ms=2369.830

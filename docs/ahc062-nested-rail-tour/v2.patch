@@ -1,0 +1,28 @@
+--- solver.cpp
++++ v2.cpp
+@@ -367,2 +367,2 @@
+-    if((n%L&&L!=6)||L>10||n<=3*L)return {-1,{}};
+-    const int bands=n/L,W=n-2*L,skip=n%L;
++    if(n%L||L>10||n<=3*L)return {-1,{}};
++    const int bands=n/L,W=n-2*L;
+@@ -371 +371 @@
+-    auto orient_raw=[&](int r,int c){
++    auto orient=[&](int r,int c){
+@@ -377 +376,0 @@
+-    auto orient=[&](int r,int c){return orient_raw(r+skip,c);};
+@@ -393 +391,0 @@
+-    for(int r=0;r<skip;++r)for(int x=0;x<n;++x)route.push_back(orient_raw(r,((skip-r)&1)?n-1-x:x));
+@@ -411 +409 @@
+-    const bool exact=L<=6;
++    const bool exact=L<=5;
+@@ -441 +439 @@
+-        vector<uint16_t> pre(W*P);
++        vector<uint8_t> pre(W*P);
+@@ -692 +689,0 @@
+-      else if(mode==106||mode==107)options={{6,0},{6,4},{5,2}};
+@@ -709 +706 @@
+-      if((mode==103||mode==107)&&seed%5==0){
++      if(mode==103&&seed%5==0){
+@@ -745 +742 @@
+-  int mode=103,width=32,total=2350,budget=1200;
++  int mode=100,width=32,total=2350,budget=1200;

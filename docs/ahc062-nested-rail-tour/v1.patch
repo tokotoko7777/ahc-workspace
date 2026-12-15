@@ -1,0 +1,122 @@
+--- solver.cpp
++++ v1.cpp
+@@ -110,42 +109,0 @@
+-  struct Summary{
+-    int size=0;std::int64_t mass=0,moment=0;
+-  };
+-  static Summary combine(Summary a,Summary b){
+-    return {a.size+b.size,a.mass+b.mass,a.moment+b.moment+a.size*b.mass};
+-  }
+-  Summary range(int t,int l,int r){
+-    if(l==r)return {};
+-    if(l==0&&r==count(t))return {count(t),sum(t),moment(t)};
+-    push(t);
+-    auto& x=nodes[t];int k=count(x.child[0]);
+-    if(r<=k)return range(x.child[0],l,r);
+-    if(l>k)return range(x.child[1],l-k-1,r-k-1);
+-    Summary a=l<k?range(x.child[0],l,k):Summary{};
+-    a=combine(a,{1,x.weight,0});
+-    if(r>k+1)a=combine(a,range(x.child[1],0,r-k-1));
+-    return a;
+-  }
+-  bool reverse_positive(int l,int r){
+-    if(r-l<=1)return false;
+-    const auto x=range(root,l,r);
+-    if((x.size-1)*x.mass<=2*x.moment)return false;
+-    return try_reverse(l,r,[](auto d){return d>0;});
+-  }
+-  struct Exchange{int l,m,r;bool rx,ry;};
+-  bool replace_positive(Exchange cut){
+-    const auto [l,m,r,rx,ry]=cut;
+-    const auto x=range(root,l,m),y=range(root,m,r);
+-    const auto flip=[](const Summary& a,bool yes){return yes?(a.size-1)*a.mass-a.moment:a.moment;};
+-    const auto before=x.moment+y.moment+x.size*y.mass;
+-    const auto after=flip(y,ry)+flip(x,rx)+y.size*x.mass;
+-    if(after<=before)return false;
+-    int a,b,c,d;
+-    split(root,l,a,b);
+-    split(b,m-l,b,c);
+-    split(c,r-m,c,d);
+-    if(rx)reverse_subtree(b);
+-    if(ry)reverse_subtree(c);
+-    root=join(join(a,c),join(b,d));
+-    return true;
+-  }
+-
+@@ -367,2 +325,2 @@
+-    if((n%L&&L!=6)||L>10||n<=3*L)return {-1,{}};
+-    const int bands=n/L,W=n-2*L,skip=n%L;
++    if(n%L||L>10||n<3*L)return {-1,{}};
++    const int bands=n/L,W=n-2*L;
+@@ -371 +329 @@
+-    auto orient_raw=[&](int r,int c){
++    auto orient=[&](int r,int c){
+@@ -377 +334,0 @@
+-    auto orient=[&](int r,int c){return orient_raw(r+skip,c);};
+@@ -393 +349,0 @@
+-    for(int r=0;r<skip;++r)for(int x=0;x<n;++x)route.push_back(orient_raw(r,((skip-r)&1)?n-1-x:x));
+@@ -411 +367 @@
+-    const bool exact=L<=6;
++    const bool exact=L<=5;
+@@ -441 +397 @@
+-        vector<uint16_t> pre(W*P);
++        vector<uint8_t> pre(W*P);
+@@ -650,32 +605,0 @@
+-  long long proposals3=0,taken3=0;
+-  bool redirect(WeightedSequenceTreap& path,int a,uint32_t select){
+-    const int i=path.rank(a);
+-    if(i+3>=v)return false;
+-    int g=near[a][gen()%near[a].size()];
+-    int j=path.rank(g);
+-    if(j<i+2||j>=v-1)return false;
+-    const int x=path.at(i+1),y=path.at(j-1);
+-    ++proposals3;
+-    if(select&1){
+-      // Original ... a X Y tail; new ... a reverse(Y) X tail.
+-      const int tail=path.at(j+1);
+-      for(int g2:near[x]){
+-        const int k=path.rank(g2);
+-        if(k<=i+1||k>=j)continue;
+-        if(adjacent(path.at(k-1),tail)&&path.replace_positive({i+1,k,j+1,false,true})){
+-          ++taken3;return true;
+-        }
+-      }
+-    }else{
+-      // First edge a -> Y is set. Candidate final edges are native king moves.
+-      const bool rx=(select>>1)&1;
+-      for(int g2:near[rx?y:x]){
+-        const int k=path.rank(g2);
+-        if(k<j||k>=v-1)continue;
+-        if(adjacent(rx?x:y,path.at(k+1))&&path.replace_positive({i+1,j,k+1,rx,false})){
+-          ++taken3;return true;
+-        }
+-      }
+-    }
+-    return false;
+-  }
+@@ -686,2 +610 @@
+-    long long built_best=0;
+-    if(mode>=2&&mode!=104){
++    if(mode>=2){
+@@ -691,2 +613,0 @@
+-      else if(mode==102||mode==103)options={{5,0},{5,4},{5,2}};
+-      else if(mode==106||mode==107)options={{6,0},{6,4},{5,2}};
+@@ -698 +618,0 @@
+-        built_best=max(built_best,v2);
+@@ -704 +624 @@
+-    const int max_trials=(mode==0||mode==104)?280000:INT_MAX;
++    const int max_trials=mode==0?280000:INT_MAX;
+@@ -709,4 +628,0 @@
+-      if((mode==103||mode==107)&&seed%5==0){
+-        accepted+=redirect(route,gen()%v,seed>>7);
+-        continue;
+-      }
+@@ -728 +644 @@
+-      if(l<r && (mode==0 ? route.try_reverse(l,r,[](long long d){return d>0;}) : route.reverse_positive(l,r))){
++      if(l<r && route.try_reverse(l,r,[](long long d){return d>0;})){
+@@ -735 +651 @@
+-    cerr<<"base="<<base<<" lanes="<<chosen_lanes<<" flags="<<chosen_flags<<" built="<<built_best<<" states="<<build_nodes<<" trials3="<<proposals3<<" moves3="<<taken3<<' ';
++    cerr<<"base="<<base<<" lanes="<<chosen_lanes<<" flags="<<chosen_flags<<" states="<<build_nodes<<' ';
+@@ -745 +661 @@
+-  int mode=103,width=32,total=2350,budget=1200;
++  int mode=100,width=32,total=2350,budget=1200;
