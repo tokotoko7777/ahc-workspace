@@ -1,0 +1,45 @@
+[dev-results] 8 cases / 48 official+independent outputs
+  hybrid: moves=33,638 score=97,562 trips=708 minMargin=1 maxCommands=4,733 maxWall=1.1712422s medianWall=1.0157752s probes=30,976,170 widened=40 rescans=44,468 complete=44,468 cuts=0 reorder=0 pairChanges=1,084 withinSaved=4,210 labels=8,373,477 transitions=8,676,874 dominated=549,644 partition_ops=825,868,923
+  pairs: moves=33,678 score=97,522 trips=709 minMargin=1 maxCommands=4,733 maxWall=0.9283715s medianWall=0.7872147s probes=1,458,917 widened=0 rescans=44,796 complete=44,796 cuts=0 reorder=0 pairChanges=1,081 withinSaved=4,186 labels=8,426,384 transitions=8,753,862 dominated=571,288 partition_ops=826,897,689
+  reorder: moves=37,864 score=93,336 trips=772 minMargin=1 maxCommands=5,389 maxWall=0.0228922s medianWall=0.0197926s probes=1,458,917 widened=0 rescans=723 complete=723 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=28,225 transitions=27,282 dominated=2,181 partition_ops=0
+  saved: moves=37,864 score=93,336 trips=772 minMargin=1 maxCommands=5,389 maxWall=0.0217349s medianWall=0.0189168s probes=0 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  warm: moves=37,864 score=93,336 trips=772 minMargin=1 maxCommands=5,389 maxWall=0.0204777s medianWall=0.0192092s probes=1,458,917 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  wide: moves=37,848 score=93,352 trips=770 minMargin=1 maxCommands=5,389 maxWall=0.2612396s medianWall=0.2344528s probes=30,976,170 widened=40 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  warm -> reorder: 37,864 -> 37,864 (+0.00000%), 0W 8T 0L, medianΔ=0, extremes=+0/+0, maxRelΔ=+0.00000% seed=2011696587136974429
+  warm -> pairs: 37,864 -> 33,678 (-11.05536%), 8W 0T 0L, medianΔ=-513, extremes=-656/-388, maxRelΔ=-8.50877% seed=17082928063762302
+  warm -> wide: 37,864 -> 37,848 (-0.04226%), 1W 7T 0L, medianΔ=0, extremes=-16/+0, maxRelΔ=+0.00000% seed=2011696587136974429
+  wide -> hybrid: 37,848 -> 33,638 (-11.12344%), 8W 0T 0L, medianΔ=-513, extremes=-656/-412, maxRelΔ=-8.96088% seed=5117764100172814795
+  saved -> hybrid: 37,864 -> 33,638 (-11.16100%), 8W 0T 0L, medianΔ=-513, extremes=-656/-426, maxRelΔ=-8.96088% seed=5117764100172814795
+[local-dev-results] 8 cases / 16 official+independent outputs
+  hybrid: moves=33,638 score=97,562 trips=708 minMargin=1 maxCommands=4,733 maxWall=1.2085871s medianWall=1.0062944s probes=30,976,170 widened=40 rescans=44,468 complete=44,468 cuts=0 reorder=0 pairChanges=1,084 withinSaved=4,210 labels=8,373,477 transitions=8,676,874 dominated=549,644 partition_ops=825,868,923
+  move_swap: moves=34,444 score=96,756 trips=718 minMargin=1 maxCommands=4,897 maxWall=0.3852150s medianWall=0.3421580s probes=30,976,170 widened=40 rescans=42,542 complete=42,542 cuts=0 reorder=0 pairChanges=871 withinSaved=3,404 labels=29,276 transitions=2,517,960 dominated=2,213 partition_ops=0
+  equal before-polish move counts:  8 / 8
+  move_swap -> hybrid: 34,444 -> 33,638 (-2.34003%), 8W 0T 0L, medianΔ=-97, extremes=-164/-28, maxRelΔ=-0.66954% seed=2011696587136974429
+[hold-results] 20 cases / 140 official+independent outputs
+  hybrid: moves=86,396 score=241,604 trips=1,821 minMargin=1 maxCommands=4,923 maxWall=1.1581632s medianWall=0.9662118s probes=74,120,731 widened=100 rescans=118,067 complete=118,067 cuts=0 reorder=1 pairChanges=2,778 withinSaved=10,538 labels=20,831,643 transitions=21,482,805 dominated=1,337,137 partition_ops=1,977,440,845
+  move_swap: moves=87,850 score=240,150 trips=1,835 minMargin=1 maxCommands=5,007 maxWall=0.3521330s medianWall=0.3248836s probes=74,120,731 widened=100 rescans=117,414 complete=117,414 cuts=0 reorder=1 pairChanges=2,356 withinSaved=9,084 labels=66,643 transitions=6,826,982 dominated=5,013 partition_ops=0
+  pairs: moves=86,558 score=241,442 trips=1,827 minMargin=1 maxCommands=4,923 maxWall=0.9234058s medianWall=0.7384275s probes=3,570,928 widened=0 rescans=117,741 complete=117,741 cuts=0 reorder=3 pairChanges=2,758 withinSaved=10,656 labels=20,717,426 transitions=21,368,099 dominated=1,333,029 partition_ops=1,951,325,817
+  reorder: moves=97,208 score=230,792 trips=1,970 minMargin=1 maxCommands=5,447 maxWall=0.0225587s medianWall=0.0198956s probes=3,570,928 widened=0 rescans=1,833 complete=1,833 cuts=0 reorder=3 pairChanges=0 withinSaved=6 labels=64,884 transitions=61,900 dominated=4,829 partition_ops=0
+  saved: moves=97,214 score=230,786 trips=1,970 minMargin=1 maxCommands=5,447 maxWall=0.0230166s medianWall=0.0183020s probes=0 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  warm: moves=97,214 score=230,786 trips=1,970 minMargin=1 maxCommands=5,447 maxWall=0.0232837s medianWall=0.0185508s probes=3,570,928 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  wide: moves=96,934 score=231,066 trips=1,961 minMargin=1 maxCommands=5,447 maxWall=0.2491359s medianWall=0.2227529s probes=74,120,731 widened=100 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  equal before-polish move counts:  20 / 20
+  warm -> reorder: 97,214 -> 97,208 (-0.00617%), 3W 17T 0L, medianΔ=0, extremes=-2/+0, maxRelΔ=+0.00000% seed=6794801976208109545
+  warm -> pairs: 97,214 -> 86,558 (-10.96138%), 20W 0T 0L, medianΔ=-535, extremes=-620/-408, maxRelΔ=-8.70307% seed=1624024179320427328
+  warm -> wide: 97,214 -> 96,934 (-0.28802%), 5W 15T 0L, medianΔ=0, extremes=-106/+0, maxRelΔ=+0.00000% seed=6794801976208109545
+  wide -> hybrid: 96,934 -> 86,396 (-10.87131%), 20W 0T 0L, medianΔ=-527, extremes=-630/-408, maxRelΔ=-8.70307% seed=1624024179320427328
+  saved -> hybrid: 97,214 -> 86,396 (-11.12803%), 20W 0T 0L, medianΔ=-540, extremes=-650/-408, maxRelΔ=-8.70307% seed=1624024179320427328
+  move_swap -> hybrid: 87,850 -> 86,396 (-1.65509%), 18W 0T 2L, medianΔ=-81, extremes=-144/+20, maxRelΔ=+0.45830% seed=1649114134078547318
+[speed-hold-results] 20 cases / 40 official+independent outputs
+  filtered: moves=86,396 score=241,604 trips=1,821 minMargin=1 maxCommands=4,923 maxWall=1.4378203s medianWall=1.2021996s probes=74,120,731 widened=100 rescans=118,067 complete=118,067 cuts=0 reorder=1 pairChanges=2,778 withinSaved=10,538 labels=20,831,643 transitions=21,482,805 dominated=1,337,137 partition_ops=1,589,035,436
+  old_dp: moves=86,396 score=241,604 trips=1,821 minMargin=1 maxCommands=4,923 maxWall=1.1661699s medianWall=0.9629680s probes=74,120,731 widened=100 rescans=118,067 complete=118,067 cuts=0 reorder=1 pairChanges=2,778 withinSaved=10,538 labels=20,831,643 transitions=21,482,805 dominated=1,337,137 partition_ops=1,977,440,845
+[transpose-hold-results] 20 cases / 40 official+independent outputs
+  old_dp: moves=86,396 score=241,604 trips=1,821 minMargin=1 maxCommands=4,923 maxWall=1.1564123s medianWall=0.9887447s probes=74,120,731 widened=100 rescans=118,067 complete=118,067 cuts=0 reorder=1 pairChanges=2,778 withinSaved=10,538 labels=20,831,643 transitions=21,482,805 dominated=1,337,137 partition_ops=1,977,440,845
+  transposed: moves=86,396 score=241,604 trips=1,821 minMargin=1 maxCommands=4,923 maxWall=1.0019185s medianWall=0.8526556s probes=74,120,731 widened=100 rescans=118,067 complete=118,067 cuts=0 reorder=1 pairChanges=2,778 withinSaved=10,538 labels=20,831,643 transitions=21,482,805 dominated=1,337,137 partition_ops=958,658,777
+[bare-results] 10 cases / 30 official+independent outputs
+  hybrid: moves=42,598 score=121,402 trips=899 minMargin=1 maxCommands=4,809 maxWall=1.5480060s medianWall=1.3517528s probes=0 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  move_swap: moves=43,230 score=120,770 trips=901 minMargin=1 maxCommands=4,841 maxWall=0.4030547s medianWall=0.3523278s probes=0 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  saved: moves=48,166 score=115,834 trips=973 minMargin=1 maxCommands=5,505 maxWall=0.0219819s medianWall=0.0195654s probes=0 widened=0 rescans=0 complete=0 cuts=0 reorder=0 pairChanges=0 withinSaved=0 labels=0 transitions=0 dominated=0 partition_ops=0
+  saved -> hybrid: 48,166 -> 42,598 (-11.56002%), 10W 0T 0L, medianΔ=-594, extremes=-884/-342, maxRelΔ=-7.25806% seed=12215721087799065274
+  move_swap -> hybrid: 43,230 -> 42,598 (-1.46195%), 10W 0T 0L, medianΔ=-62, extremes=-118/-22, maxRelΔ=-0.49774% seed=3009179836649570170
+All verified solver outputs=314, max wall=1.5480060s

@@ -1,0 +1,12 @@
+Frozen primary (before new official generation): common old warm + exact same widened starts under deadline minus 320ms. Then one-box relocate/swap vs exact reverse partition over union of two trips, under same 1680ms clock. Same seed, maximum local union 11, same geometric eligibility. No putdowns.
+Gate: at least 0.50% fewer total moves than simple relocate/swap, more wins than losses, no case >3% regression, complete legal and under 2 seconds. Separate reorder-only and widened-only from both whole-solution controls.
+Dev fixed warm 37864, reorder 37864, width only 37848, pair-only 33678, one-box after widened 34444, exact after widened 33638 (8W).
+4f0248b0b5c4dc6537ca1062cdd84f871ee39d4ef85beb4b269749ba544692cc  src/study.cpp
+8d475ffc97824192bb06880c3ce9b65dbf170ac8dc203f490593b98064cf7bad  src/incumbent.cpp
+7309dd21373fe8018386bc85d608d08dff4552b700768d80c88bbc289f685f4b  src/pairs_first_study.cpp
+b528f954d9e0a72796ccf266b91fc497558410b76cf1fa87021d26742043aa7f  src/reverse_trips.hpp
+df24e91005d5a2c5c1e5ddb41c42f39bd58065762a9f40fd9fc211e45e875913  publication/benchmark.py
+d6ce562469abdbb38604d7955293ee734aedbe7cabec58465c337c89a11d2308  publication/unit_reverse.cpp
+e27718e54ef4d0b89eb717bae8bf390db87c586ce0182f0cce998c42a27def0d  publication/dev-seeds.txt
+9d1fecaa8fc791fcc09df5874e7fe1b2be0b461b01c4fd3dd6e3bfec90f64c28  publication/holdout-seeds.txt
+48f62793e9e9f4c4487af08f336d6eff8ee77087a1cb8c04c110710cf778a83d  publication/bare-seeds.txt
