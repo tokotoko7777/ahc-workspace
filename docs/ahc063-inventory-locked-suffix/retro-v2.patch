@@ -1,0 +1,91 @@
+--- a/retro-v1.cpp
++++ b/retro-v2.cpp
+@@ -649,6 +649,75 @@
+             return true;
+         }
+ 
++
++        std::vector<Route> planned_sheds(const FState& start,int retain,Clock::time_point deadline,int rotation) {
++            struct Link { int16_t prev; uint8_t at,dep,dir; };
++            constexpr int max_depth=11, nodes=4400;
++            std::array<Link,nodes> q;
++            std::array<uint8_t,(max_depth+1)*1024> seen{};
++            auto rel=release_time(start);
++            auto root_head=start.head();
++            q[0]={-1,uint8_t(root_head),0,0};
++            std::vector<Route> out;
++            std::unordered_set<uint64_t> unique;
++            int size=1;
++            for(int i=0;i<size&&size<nodes-4;++i) {
++                auto a=q[i];
++                int t=a.dep+1;
++                if(t>max_depth||out.size()>=5)break;
++                if(!(i&127)&&Clock::now()>=deadline)break;
++                for(int j=0;j<4;++j){
++                    const int d=(rotation+j)&3,x=z.adj[a.at][d];
++                    if(x<0||start.food[x]||(!i?x==start.at(1):d==(a.dir^1)))continue;
++                    int key=t*1024+x*4+d;
++                    if(seen[key])continue;
++                    seen[key]=1;
++                    const int was=rel[x] ? start.k-rel[x] : -1;
++                    if(rel[x]>t){
++                        const int cut=was+t+1;
++                        if(cut>=retain-3&&cut<=retain&&cut<start.k&&cut>=5){
++                            std::string op(1,char(d));
++                            for(int k=i;k>0;k=q[k].prev)op.push_back(q[k].dir);
++                            std::reverse(op.begin(),op.end());
++                            FState b=start;bool ok=true;
++                            for(unsigned k=0;k<op.size();++k) {
++                                if(!apply(b,op[k]) || b.k != (k+1==op.size()?cut:start.k)){ok=false;break;}
++                            }
++                            if(ok&&unique.insert(seal(b)).second)out.push_back({b,std::move(op),rank(b,rotation)});
++                        }
++                        continue;
++                    }
++                    q[size++]={int16_t(i),uint8_t(x),uint8_t(t),uint8_t(d)};
++                }
++            }
++            return out;
++        }
++        bool shed(RNG& rng,int width,Clock::time_point end,int milliseconds) {
++            auto p=timeline(best);
++            if(!p.final.e)return false;
++            std::vector<int> err;
++            for(int i=5;i<p.final.k;++i)if(p.final.col[i]!=z.goal[i])err.push_back(i);
++            bool found=false;
++            for(int off:{5,10,17,24,35}) for(int ei:{0,1,3}) {
++                if(Clock::now()>=end)return found;
++                if(ei>=int(err.size()))continue;
++                const int b=err[ei],a=std::min(int(p.final.k)-1,b+off);
++                if(a-b<3)continue;
++                auto& h=p.meal[a].s;
++                auto targets=planned_sheds(h,b,end,rng.next()%4);
++                for(const auto& k:targets) {
++                    if(Clock::now()>=end)return found;
++                    found=true;++rollbacks;
++                    Pivot v={k.s,p.path.substr(0,h.time)+k.op};
++                    int val=incumbent;
++                    auto sub=std::min(end,Clock::now()+std::chrono::milliseconds(milliseconds));
++                    beam(width,5,9,sub,rng,&v);
++                    rollback_kept+=(incumbent<val);
++                }
++            }
++            return found;
++        }
++
+         void beam(int width,int strategy,int repair_depth,Clock::time_point deadline,RNG& rng,const Pivot* from=nullptr,const Plan* plan=nullptr,int replay_mode=0){
+             ++passes;
+             ledger.clear();
+@@ -775,7 +844,11 @@
+             auto sub=deadline;
+             if(!substantial)sub=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)*2/3));
+             const int qms=std::max(15,(ms-base_ms)/11);
+-            if(arm==4) {
++            if(arm>=6){
++                const auto fork=arm==6?sub:std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)/2));
++                engine.shed(random,28,fork,qms);
++                if(arm>=7)engine.retro(random,26,2,qms,sub);
++            } else if(arm==4) {
+                 engine.retro(random,24,2,qms,sub);
+                 if(Clock::now()<sub)engine.retro(random,37,2,qms,sub);
+             } else {

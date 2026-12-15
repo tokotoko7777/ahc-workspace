@@ -1,0 +1,103 @@
+--- a/retro-v3.cpp
++++ b/retro-v4.cpp
+@@ -849,6 +849,51 @@
+             return any;
+         }
+ 
++
++        bool inventory_priority(RNG& rng,Clock::time_point end) {
++            auto p=timeline(best);
++            if(p.final.e==0)return false;
++            struct Trial {int i,j,gain,pre;double priority;};
++            std::vector<Trial> tests;
++            const int last=p.final.k;
++            std::vector<int> bites(p.before.size()+1,0);
++            for(int t=1;t<int(p.before.size());++t)
++                bites[t+1]=bites[t]+(p.before[t].k<p.before[t-1].k);
++            auto good_after=[&](int k){
++                int v=0;for(int i=k;i<std::min(last,k+18);++i)v+=p.final.col[i]==z.goal[i];return v;
++            };
++            for(int a=5;a<last-2;++a) {
++                std::array<int,8> has{},need{};
++                int e=0,x=p.meal[a].s.time;
++                for(int b=a;b<std::min(last,a+8);++b) {
++                    const int g=p.final.col[b],want=z.goal[b];
++                    int zt=p.meal[b].s.time;
++                    if(bites[zt+1]>bites[x+1])break;
++                    if(b>=a+2&&e>0){
++                        int err=b-a;
++                        for(int c=1;c<=z.c;++c)err-=std::min(need[c],has[c]);
++                        if(e>err){
++                            int gain=e-err;
++                            double v=9*gain-2.5*(b-a)+.15*good_after(b+1)-.02*(zt-x);
++                            tests.push_back({a,b,gain,x,v});
++                        }
++                    }
++                    ++has[g];++need[want];e+=g!=want;
++                }
++            }
++            std::sort(tests.begin(),tests.end(),[](const Trial& a,const Trial& b){
++                if(a.priority!=b.priority)return a.priority>b.priority;
++                return std::pair(a.i,a.j)<std::pair(b.i,b.j);
++            });
++            bool any=false;
++            int st=0;for(auto t:tests){
++                if(Clock::now()>=end||st++>=36)break;
++                const auto lim=std::min(end,Clock::now()+std::chrono::milliseconds(21));
++                any|=window_reorder(p,t.i,t.j,rng,lim,23);
++            }
++            return any;
++        }
++
+         void beam(int width,int strategy,int repair_depth,Clock::time_point deadline,RNG& rng,const Pivot* from=nullptr,const Plan* plan=nullptr,int replay_mode=0){
+             ++passes;
+             ledger.clear();
+@@ -965,17 +1010,27 @@
+     std::pair<int,std::string> continue_solve(int arm,int ms,int width,uint32_t seed,int base_ms) const {
+         const auto start=Clock::now();
+         const auto deadline=start+std::chrono::milliseconds(ms);
+-        auto [value,ops]=solve(arm==5?5:7,arm==5?ms:base_ms,width,9,seed);
++        auto [value,ops]=solve((arm==5||arm==11)?5:7,arm==5?ms:base_ms,width,9,seed);
+         if(arm==5 || arm==0 || Clock::now()>=deadline)return {value,std::move(ops)};
+         CompactSearch engine(*this,value,std::move(ops));
+         RNG random{seed^43759127};
+         const bool substantial=5*m>=3*n*n;
+-        const bool opportunity=arm!=1 && (arm==4 || substantial || 2*m>=n*n);
++        const bool opportunity=arm!=1 && arm!=11 && (arm==4 || substantial || 2*m>=n*n);
+         if(opportunity) {
+             auto sub=deadline;
+             if(!substantial)sub=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)*2/3));
+             const int qms=std::max(15,(ms-base_ms)/11);
+-            if(arm>=8){
++            if(arm>=13){
++                RNG independent{seed^67920121};
++                const auto patch_deadline=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)/4));
++                if(arm==13)engine.inventory_priority(independent,patch_deadline);
++                else {
++                    const auto p=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)/5));
++                    const bool got=engine.inventory_priority(independent,p);
++                    if(got&&Clock::now()<p)engine.inventory_priority(independent,p);
++                    if(arm==14 && Clock::now()<patch_deadline)engine.retro(independent,30,2,qms,patch_deadline);
++                }
++            } else if(arm>=8){
+                 const auto patch_deadline=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)*(arm==8?1:3)/4));
+                 const auto before=engine.incumbent;
+                 engine.inventory_patch(random,patch_deadline,arm>=9);
+@@ -995,7 +1050,7 @@
+         }
+         for(int j=0;j<800&&Clock::now()<deadline;++j) {
+             auto starts=engine.pivots(engine.best,true);
+-            if(j%4 && !starts.empty()){
++            if(arm!=11 && j%4 && !starts.empty()){
+                 int id=int(starts.size())-1-j%starts.size();
+                 engine.beam(j%3==2?width/2+1:width,5,9,deadline,random,&starts[id]);
+             } else engine.beam(j%3==2?width/2+1:width,5,9,deadline,random);
+@@ -1013,7 +1068,7 @@
+     Problem p;
+     if(!p.read()) return 0;
+     #ifndef DEFAULT_ARM
+-#define DEFAULT_ARM 3
++#define DEFAULT_ARM 13
+ #endif
+     int mode=DEFAULT_ARM,ms=1500,width=48,base=850;
+     uint32_t seed=83915227;

@@ -1,0 +1,156 @@
+--- a/retro-v2.cpp
++++ b/retro-v3.cpp
+@@ -718,6 +718,137 @@
+             return found;
+         }
+ 
++
++        void same_inventory_targets(const FState& start,const std::array<uint8_t,256>& allowed,
++              int left,int anchor,int rotate,std::vector<Route>& out,Clock::time_point cap) {
++            auto rel=release_time(start);
++            for(int timed:{0,1}){
++                struct Node {int16_t prev;uint8_t at,dep,dir;};
++                constexpr int horizon=15;
++                constexpr int nodes=(horizon+1)*1024;
++                std::array<Node,nodes> q;
++                std::array<uint8_t,nodes> seen;
++                std::fill_n(seen.begin(),timed?nodes:1024,0);
++                q[0]={-1,start.at(0),0,0};
++                int size=1,cutoff=horizon;
++                for(int i=0;i<size&&out.size()<11;++i){
++                    if(!(i&127)&&Clock::now()>=cap)return;
++                    auto a=q[i];int t=a.dep+1;
++                    if(t>cutoff)break;
++                    for(int j=0;j<4;++j){
++                        const int d=(rotate+j)&3,x=z.adj[a.at][d];
++                        if(x<0||rel[x]>(timed?t:1)||(!i?x==start.at(1):d==(a.dir^1)))continue;
++                        const int f=start.food[x];
++                        if(f && (!allowed[x] || ((x==anchor)!=(left==1))))continue;
++                        int key=(timed?t*1024:0)+x*4+d;
++                        if(seen[key])continue;
++                        seen[key]=1;
++                        if(!f){q[size++]={int16_t(i),uint8_t(x),uint8_t(t),uint8_t(d)};continue;}
++                        std::string op(1,char(d));
++                        for(int k=i;k>0;k=q[k].prev)op.push_back(q[k].dir);
++                        std::reverse(op.begin(),op.end());
++                        FState b=start;bool ok=true;
++                        for(int p=0;p<(int)op.size();++p) {
++                            if(!apply(b,op[p])||b.k!=start.k+(p+1==int(op.size()))){ok=false;break;}
++                        }
++                        if(ok){ 
++                            out.push_back({b,std::move(op),double(b.time)+41.*b.e});
++                            cutoff=std::min(cutoff,t+5);
++                        }
++                    }
++                }
++                if(out.size()>=3||Clock::now()>=cap)return;
++            }
++        }
++        bool window_reorder(const Plan& p,int a,int b,RNG& rng,Clock::time_point end,int width) {
++            if(b>=p.final.k || a+1>=b || Clock::now()>=end)return false;
++            const auto& start=p.meal[a].s;
++            int t1=p.meal[b].s.time+1;
++            if(start.time>=t1 || t1>int(p.path.size()))return false;
++            // Only a bite-free original window. It must eat exactly this set
++            // of cells, preserving food outside the window at the join.
++            std::array<uint8_t,256> bag{};
++            int anchor=-1;
++            for(int k=a;k<=b;++k){
++                auto const &s=p.meal[k].s;
++                const int x=z.adj[s.head()][p.path[s.time]];
++                if(x<0||bag[x]++||!start.food[x])return false;
++                anchor=x;
++            }
++            for(int i=start.time+1;i<t1;++i)if(p.before[i].k<p.before[i-1].k)return false;
++            const int basecost=incumbent;
++            ledger.clear();
++            ledger.push_back({-1,p.path.substr(0,start.time)});
++            std::vector<Child> band{{start,0,0,seal(start)}},next;
++            ++rollbacks;
++            const int rot=rng.next()&3;
++            for(int layer=a;layer<=b;++layer){
++                next.clear();
++                std::unordered_set<uint64_t> unique;
++                int ix=0;
++                for(auto& c:band){
++                    if(Clock::now()>=end)return false;
++                    std::vector<Route> out;
++                    same_inventory_targets(c.s,bag,b-layer+1,anchor,(rot+(ix++>>2))&3,out,end);
++                    for(auto &r:out){
++                        auto h=seal(r.s);
++                        if(!unique.insert(h).second)continue;
++                        const int id=ledger.size();
++                        ledger.push_back({c.trace,std::move(r.op)});
++                        if(layer==b){
++                            ++crossed;
++                            FState s=r.s;
++                            assert(s.head()==anchor);
++                            std::string suffix;
++                            const int curr=incumbent;
++                            ++replay_probes;
++                            record(s,id,suffix);
++                            for(int i=t1;i<int(p.path.size());++i) {
++                                if(!apply(s,p.path[i]))break;
++                                suffix+=p.path[i];
++                                record(s,id,suffix);
++                            }
++                            replay_kept+=incumbent<curr;
++                        }else {
++                            if(r.s.k<z.m)r.q+=rank(r.s,rot)*.16;
++                            next.push_back({r.s,id,r.q,h});
++                        }
++                    }
++                }
++                if(next.empty())break;
++                auto f=[](const Child& u,const Child& v){return std::pair(u.value,u.seal)<std::pair(v.value,v.seal);};
++                if(int(next.size())>width){
++                    std::nth_element(next.begin(),next.begin()+width,next.end(),f);next.resize(width);
++                }
++                std::sort(next.begin(),next.end(),f);
++                band.swap(next);
++            }
++            rollback_kept+=incumbent<basecost;
++            return incumbent<basecost;
++        }
++        bool inventory_patch(RNG& rng,Clock::time_point end,bool every) {
++            auto p=timeline(best);
++            if(!p.final.e)return false;
++            std::vector<std::pair<int,int>> q;
++            for(int i=5;i<p.final.k-2;++i)if(p.final.col[i]!=z.goal[i]){
++                for(int j=i+1;j<std::min(i+7,int(p.final.k)-1);++j) {
++                    if(p.final.col[j]!=z.goal[i])continue;
++                    if(p.final.col[i]!=z.goal[j] && p.final.col[j]==z.goal[j])continue;
++                    q.push_back({i,j+1});
++                    if(j-i<=3&&i>6)q.push_back({i-1,j+1});
++                }
++            }
++            // A smaller edit preserves the incumbent geometry for longer.
++            std::stable_sort(q.begin(),q.end(),[](const auto& u,const auto& v){return u.second-u.first<v.second-v.first;});
++            int st=0;bool any=false;
++            for(auto [i,j]:q){
++                if(Clock::now()>=end||(!every&&st>=20))break;
++                ++st;
++                any|=window_reorder(p,i,j,rng,end,every?31:19);
++            }
++            return any;
++        }
++
+         void beam(int width,int strategy,int repair_depth,Clock::time_point deadline,RNG& rng,const Pivot* from=nullptr,const Plan* plan=nullptr,int replay_mode=0){
+             ++passes;
+             ledger.clear();
+@@ -844,7 +975,14 @@
+             auto sub=deadline;
+             if(!substantial)sub=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)*2/3));
+             const int qms=std::max(15,(ms-base_ms)/11);
+-            if(arm>=6){
++            if(arm>=8){
++                const auto patch_deadline=std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)*(arm==8?1:3)/4));
++                const auto before=engine.incumbent;
++                engine.inventory_patch(random,patch_deadline,arm>=9);
++                if(engine.incumbent<before && Clock::now()<patch_deadline)
++                    engine.inventory_patch(random,patch_deadline,arm>=9);
++                if(arm==10 && Clock::now()<sub)engine.retro(random,26,2,qms,sub);
++            } else if(arm>=6){
+                 const auto fork=arm==6?sub:std::min(sub,Clock::now()+std::chrono::milliseconds((ms-base_ms)/2));
+                 engine.shed(random,28,fork,qms);
+                 if(arm>=7)engine.retro(random,26,2,qms,sub);

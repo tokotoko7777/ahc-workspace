@@ -4,7 +4,7 @@
 
 AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ](https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc-research-progress/docs/AHC_PROGRESS.md) にある既存記録を索引化したもの。この読み物を始めてから74回を再計測したのではありません。条件や点数の詳細は元ログを優先します。075は今回別に実装。以降は点数の羅列ではなく、比較できる知見から読み物へ反映します。
 
-**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。次は本番2,000件で比較できるAHC063。
+**今回の通し検証（AHC010〜075、計66回）**：2026-12-15に66回すべての初回比較を完了。これは首位超えの件数ではない。再訪：AHC023で本番2,000件を再計測し同条件で首位未達。AHC045は本番3,000件で改良し首位未達。AHC056を本番2,000件で再検証し首位未達。AHC061を本番3,000件で再検証し首位未達。AHC063は本番2,000件で改善し首位未達。次は本番2,000件で比較できるAHC066。
 
 既存の研究記録は出発点。右端はこの取り組みでの新たな比較検証だけを示す。未着手は、既存コードや測定が存在しないという意味ではない。公式本番順位の判定は別。
 
@@ -74,7 +74,7 @@ AHC001〜074の実装・測定は [過去問研究の進捗と実験ブランチ
 | [AHC060](https://atcoder.jp/contests/ahc060/tasks/ahc060_a) | 339 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/b0a4bc8d0ba51540d7f457511cb406a67f8e423b) | [検証済み：最短の取りこぼしは1/5,547、既定維持](../problems/ahc060/trie_flip_study/README.md) |
 | [AHC061](https://atcoder.jp/contests/ahc061/tasks/ahc061_a) | 99 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f119f0ff3e0268f477468ab09112488312198e7b) | [検証済み：公式本番3,000件で+35.83%、共通分母でも首位未達](../problems/ahc061/correlated_territory/README.md) · [再訪：実観測の48仮説更新、本番+1.53%・243位相当、別seedで不採用](ahc061-observation-prefix/README.md) |
 | [AHC062](https://atcoder.jp/contests/ahc062/tasks/ahc062_a) | 67 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/083860ab332b39fa278b1736e3ca1e0561dc6765) | [検証済み：入れ子の5レーン、未使用20件で+2.26%](ahc062-nested-rail-tour/README.md) |
-| [AHC063](https://atcoder.jp/contests/ahc063/tasks/ahc063_a) | 91 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f7cb5923521b00e317025fa5eb2e1e1d2622a75a) | [検証済み：誤色を許すビーム、本番2,000件で316位相当・首位未達](ahc063-mixed-prefix-beam/README.md) |
+| [AHC063](https://atcoder.jp/contests/ahc063/tasks/ahc063_a) | 91 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f7cb5923521b00e317025fa5eb2e1e1d2622a75a) | [検証済み：誤色を許すビーム、本番2,000件で316位相当・首位未達](ahc063-mixed-prefix-beam/README.md) · [再訪：餌集合を固定した経路差し替え、本番274位相当・首位未達](ahc063-inventory-locked-suffix/README.md) |
 | [AHC064](https://atcoder.jp/contests/ahc064/tasks/ahc064_a) | 380 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/ab9244e54098611bbb35a322da00472d9bb95527) | [検証済み：必須窓の下界と局所詰め直し、未使用24件で−10.55%](ahc064-window-packing/README.md) |
 | [AHC065](https://atcoder.jp/contests/ahc065/tasks/ahc065_a) | 105 | 着手・本番未判定 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/f531373eb2eaaee30443e6c6df6296f5a83da40a) | [検証済み：400マス蛇行ベルトと搬出ビーム、同形状の未使用24件で−9.52%](ahc065-joined-conveyor-beam/README.md) |
 | [AHC066](https://atcoder.jp/contests/ahc066/tasks/ahc066_a) | 44 | 凍結版：本番未達 | [研究記録の入口](https://github.com/tokotoko7777/ahc-workspace/tree/588082c3b7a07866a338ac201e65b2ac1887bab6) | [検証済み：配送順ビーム、本番2,000件で355位相当・首位未達](ahc066-delivery-order-beam/README.md) |
