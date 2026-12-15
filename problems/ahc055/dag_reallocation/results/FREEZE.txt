@@ -1,0 +1,11 @@
+Frozen before unused primary, bare and bundled samples. AHC055_ARM=3:
+select minimum true cost among the single mandatory-bundle cuts, then check
+actual tentative DAG and keep best legal. 1620ms shared internal deadline.
+Dev 8 attacks: prior 35257, matched 25173, pure DAG 20125, single-cut DAG 18883.
+Arm3 vs pure DAG 8/8, -6.17%; pure DAG kept as independent fallback.
+Gate: on disjoint 20 at least 3% and 12 wins vs pure DAG, worst loss <=12% of
+attacks, full legality/timing, and lower bare8 total than both strong controls.
+Original always kept; released tool inputs are outside any tuning.
+d6fa3e65b50ba7c33ed026730224f29cb3b9c57222980748b806a284274511bb  publication/final_solver.cpp
+27971c1360efb3f1f3bf0ea901b955ebb084b1d7f3f60c7f189f9b531f04fda7  bin/frozen
+f8d4d00a230a9346d642984ab6bc2783fb979a648ce6a4096445f84c4c530d7d  bin/bare_dag

@@ -1,0 +1,1480 @@
+{
+  "dev-initial": {
+    "n": 8,
+    "checked": 32,
+    "arms": {
+      "prior": {
+        "sum_score": 445481,
+        "sum_attacks": 35257,
+        "sum_hands": 29728,
+        "sum_weapon_hits": 5529,
+        "sum_unlock_depth": 351,
+        "sum_early_hands": 1776,
+        "sum_spent_weapons": 1591,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 0.18356726,
+        "median_wall": 0.17569214449999998,
+        "count": 8
+      },
+      "matched": {
+        "sum_score": 455530,
+        "sum_attacks": 25208,
+        "sum_hands": 19679,
+        "sum_weapon_hits": 5529,
+        "sum_unlock_depth": 384,
+        "sum_early_hands": 2306,
+        "sum_spent_weapons": 1590,
+        "sum_proposals": 22941952,
+        "sum_scored": 17101321,
+        "sum_adjacent": 2445956,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 91,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.650048252,
+        "median_wall": 1.626528939,
+        "count": 8
+      },
+      "dag": {
+        "sum_score": 460601,
+        "sum_attacks": 20137,
+        "sum_hands": 14621,
+        "sum_weapon_hits": 5516,
+        "sum_unlock_depth": 634,
+        "sum_early_hands": 1975,
+        "sum_spent_weapons": 1591,
+        "sum_proposals": 21987072,
+        "sum_scored": 17489830,
+        "sum_adjacent": 2046441,
+        "sum_backward": 2445513,
+        "sum_cycle": 50691,
+        "sum_rebased": 910,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 1220877,
+        "sum_reheats": 88,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.62896415,
+        "median_wall": 1.6255932155,
+        "count": 8
+      },
+      "repaired": {
+        "sum_score": 461094,
+        "sum_attacks": 19644,
+        "sum_hands": 14123,
+        "sum_weapon_hits": 5521,
+        "sum_unlock_depth": 597,
+        "sum_early_hands": 2079,
+        "sum_spent_weapons": 1590,
+        "sum_proposals": 22796800,
+        "sum_scored": 18143528,
+        "sum_adjacent": 2126516,
+        "sum_backward": 2540655,
+        "sum_cycle": 53816,
+        "sum_rebased": 941,
+        "sum_repairs": 52237,
+        "sum_repair_accept": 3,
+        "sum_visits": 1286770,
+        "sum_reheats": 91,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.630191286,
+        "median_wall": 1.6255895455,
+        "count": 8
+      }
+    },
+    "pairs": {
+      "dag_vs_prior": {
+        "attack_rate_change": -0.42885100831040646,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -1913.5,
+        "worst": [
+          [
+            -0.3404429860541427,
+            "360184690590164821",
+            6095,
+            4020
+          ],
+          [
+            -0.3759152215799615,
+            "14910015183689024719",
+            5190,
+            3239
+          ],
+          [
+            -0.37870129870129865,
+            "2939050660773935175",
+            1925,
+            1196
+          ]
+        ],
+        "best": [
+          [
+            -0.5855181023720349,
+            "6708256150339972657",
+            3204,
+            1328
+          ],
+          [
+            -0.5041425020712511,
+            "12554770994514444537",
+            2414,
+            1197
+          ],
+          [
+            -0.45339925834363415,
+            "1600846705966649909",
+            4045,
+            2211
+          ]
+        ]
+      },
+      "dag_vs_matched": {
+        "attack_rate_change": -0.20116629641383688,
+        "wins": 7,
+        "ties": 0,
+        "losses": 1,
+        "median_attack_delta": -649.0,
+        "worst": [
+          [
+            0.008720024914356861,
+            "14910015183689024719",
+            3211,
+            3239
+          ],
+          [
+            -0.13844834976425202,
+            "360184690590164821",
+            4666,
+            4020
+          ],
+          [
+            -0.19634174577448482,
+            "961392912850737565",
+            4319,
+            3471
+          ]
+        ],
+        "best": [
+          [
+            -0.3292929292929293,
+            "6708256150339972657",
+            1980,
+            1328
+          ],
+          [
+            -0.297696038803557,
+            "9175521855736729815",
+            4948,
+            3475
+          ],
+          [
+            -0.25790452572845635,
+            "12554770994514444537",
+            1613,
+            1197
+          ]
+        ]
+      },
+      "repaired_vs_prior": {
+        "attack_rate_change": -0.4428340471395751,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -2067.0,
+        "worst": [
+          [
+            -0.37637407711238724,
+            "360184690590164821",
+            6095,
+            3801
+          ],
+          [
+            -0.39582664526484757,
+            "9175521855736729815",
+            6230,
+            3764
+          ],
+          [
+            -0.4084778420038536,
+            "14910015183689024719",
+            5190,
+            3070
+          ]
+        ],
+        "best": [
+          [
+            -0.6142322097378277,
+            "6708256150339972657",
+            3204,
+            1236
+          ],
+          [
+            -0.49789864029666253,
+            "1600846705966649909",
+            4045,
+            2031
+          ],
+          [
+            -0.4892294946147473,
+            "12554770994514444537",
+            2414,
+            1233
+          ]
+        ]
+      },
+      "repaired_vs_matched": {
+        "attack_rate_change": -0.2207235798159315,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -804.5,
+        "worst": [
+          [
+            -0.0439115540330115,
+            "14910015183689024719",
+            3211,
+            3070
+          ],
+          [
+            -0.18538362623231885,
+            "360184690590164821",
+            4666,
+            3801
+          ],
+          [
+            -0.2157906922898819,
+            "961392912850737565",
+            4319,
+            3387
+          ]
+        ],
+        "best": [
+          [
+            -0.37575757575757573,
+            "6708256150339972657",
+            1980,
+            1236
+          ],
+          [
+            -0.3039753255654558,
+            "1600846705966649909",
+            2918,
+            2031
+          ],
+          [
+            -0.27752736638763686,
+            "2939050660773935175",
+            1553,
+            1122
+          ]
+        ]
+      },
+      "repaired_vs_dag": {
+        "attack_rate_change": -0.024482296270546766,
+        "wins": 6,
+        "ties": 0,
+        "losses": 2,
+        "median_attack_delta": -88.0,
+        "worst": [
+          [
+            0.08316546762589927,
+            "9175521855736729815",
+            3475,
+            3764
+          ],
+          [
+            0.03007518796992481,
+            "12554770994514444537",
+            1197,
+            1233
+          ],
+          [
+            -0.02420051858254102,
+            "961392912850737565",
+            3471,
+            3387
+          ]
+        ],
+        "best": [
+          [
+            -0.08141112618724555,
+            "1600846705966649909",
+            2211,
+            2031
+          ],
+          [
+            -0.06927710843373491,
+            "6708256150339972657",
+            1328,
+            1236
+          ],
+          [
+            -0.061872909698996614,
+            "2939050660773935175",
+            1196,
+            1122
+          ]
+        ]
+      }
+    }
+  },
+  "dev-final": {
+    "n": 8,
+    "checked": 32,
+    "arms": {
+      "prior": {
+        "sum_score": 445481,
+        "sum_attacks": 35257,
+        "sum_hands": 29728,
+        "sum_weapon_hits": 5529,
+        "sum_unlock_depth": 351,
+        "sum_early_hands": 1776,
+        "sum_spent_weapons": 1591,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 0.189049883,
+        "median_wall": 0.173883357,
+        "count": 8
+      },
+      "matched": {
+        "sum_score": 455565,
+        "sum_attacks": 25173,
+        "sum_hands": 19646,
+        "sum_weapon_hits": 5527,
+        "sum_unlock_depth": 385,
+        "sum_early_hands": 2185,
+        "sum_spent_weapons": 1590,
+        "sum_proposals": 23256320,
+        "sum_scored": 17337965,
+        "sum_adjacent": 2478847,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 94,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.651526729,
+        "median_wall": 1.626741607,
+        "count": 8
+      },
+      "dag": {
+        "sum_score": 460613,
+        "sum_attacks": 20125,
+        "sum_hands": 14609,
+        "sum_weapon_hits": 5516,
+        "sum_unlock_depth": 637,
+        "sum_early_hands": 1973,
+        "sum_spent_weapons": 1591,
+        "sum_proposals": 22949120,
+        "sum_scored": 18257170,
+        "sum_adjacent": 2135118,
+        "sum_backward": 2551870,
+        "sum_cycle": 52937,
+        "sum_rebased": 919,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 1278063,
+        "sum_reheats": 92,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.629581229,
+        "median_wall": 1.627123448,
+        "count": 8
+      },
+      "cut": {
+        "sum_score": 461855,
+        "sum_attacks": 18883,
+        "sum_hands": 13371,
+        "sum_weapon_hits": 5512,
+        "sum_unlock_depth": 645,
+        "sum_early_hands": 1609,
+        "sum_spent_weapons": 1591,
+        "sum_proposals": 22214656,
+        "sum_scored": 17767306,
+        "sum_adjacent": 2012835,
+        "sum_backward": 2480263,
+        "sum_cycle": 50397,
+        "sum_rebased": 1022,
+        "sum_repairs": 0,
+        "sum_repair_accept": 67,
+        "sum_visits": 1259314,
+        "sum_reheats": 88,
+        "sum_cut_searches": 31110,
+        "sum_cut_options": 71262,
+        "sum_cut_gain": 1164,
+        "max_wall": 1.629611334,
+        "median_wall": 1.6269885245,
+        "count": 8
+      }
+    },
+    "pairs": {
+      "dag_vs_prior": {
+        "attack_rate_change": -0.42919136625350995,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -1914.0,
+        "worst": [
+          [
+            -0.3404429860541427,
+            "360184690590164821",
+            6095,
+            4020
+          ],
+          [
+            -0.37610789980732173,
+            "14910015183689024719",
+            5190,
+            3238
+          ],
+          [
+            -0.37870129870129865,
+            "2939050660773935175",
+            1925,
+            1196
+          ]
+        ],
+        "best": [
+          [
+            -0.5855181023720349,
+            "6708256150339972657",
+            3204,
+            1328
+          ],
+          [
+            -0.5086992543496272,
+            "12554770994514444537",
+            2414,
+            1186
+          ],
+          [
+            -0.45339925834363415,
+            "1600846705966649909",
+            4045,
+            2211
+          ]
+        ]
+      },
+      "dag_vs_matched": {
+        "attack_rate_change": -0.20053231637071467,
+        "wins": 7,
+        "ties": 0,
+        "losses": 1,
+        "median_attack_delta": -649.0,
+        "worst": [
+          [
+            0.012191309784307602,
+            "14910015183689024719",
+            3199,
+            3238
+          ],
+          [
+            -0.13844834976425202,
+            "360184690590164821",
+            4666,
+            4020
+          ],
+          [
+            -0.19634174577448482,
+            "961392912850737565",
+            4319,
+            3471
+          ]
+        ],
+        "best": [
+          [
+            -0.3292929292929293,
+            "6708256150339972657",
+            1980,
+            1328
+          ],
+          [
+            -0.297696038803557,
+            "9175521855736729815",
+            4948,
+            3475
+          ],
+          [
+            -0.25408805031446546,
+            "12554770994514444537",
+            1590,
+            1186
+          ]
+        ]
+      },
+      "cut_vs_prior": {
+        "attack_rate_change": -0.4644184133647219,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -2146.5,
+        "worst": [
+          [
+            -0.39868744872846595,
+            "360184690590164821",
+            6095,
+            3665
+          ],
+          [
+            -0.4062337662337663,
+            "2939050660773935175",
+            1925,
+            1143
+          ],
+          [
+            -0.45842696629213486,
+            "9175521855736729815",
+            6230,
+            3374
+          ]
+        ],
+        "best": [
+          [
+            -0.5898876404494382,
+            "6708256150339972657",
+            3204,
+            1314
+          ],
+          [
+            -0.5352112676056338,
+            "12554770994514444537",
+            2414,
+            1122
+          ],
+          [
+            -0.4679851668726823,
+            "1600846705966649909",
+            4045,
+            2152
+          ]
+        ]
+      },
+      "cut_vs_matched": {
+        "attack_rate_change": -0.24987089341755053,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -716.0,
+        "worst": [
+          [
+            -0.1278524538918412,
+            "14910015183689024719",
+            3199,
+            2790
+          ],
+          [
+            -0.21453064723531934,
+            "360184690590164821",
+            4666,
+            3665
+          ],
+          [
+            -0.230608937253994,
+            "961392912850737565",
+            4319,
+            3323
+          ]
+        ],
+        "best": [
+          [
+            -0.3363636363636363,
+            "6708256150339972657",
+            1980,
+            1314
+          ],
+          [
+            -0.3181083265966047,
+            "9175521855736729815",
+            4948,
+            3374
+          ],
+          [
+            -0.2943396226415095,
+            "12554770994514444537",
+            1590,
+            1122
+          ]
+        ]
+      },
+      "cut_vs_dag": {
+        "attack_rate_change": -0.06171428571428572,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -82.5,
+        "worst": [
+          [
+            -0.010542168674698815,
+            "6708256150339972657",
+            1328,
+            1314
+          ],
+          [
+            -0.0266847580280416,
+            "1600846705966649909",
+            2211,
+            2152
+          ],
+          [
+            -0.029064748201438895,
+            "9175521855736729815",
+            3475,
+            3374
+          ]
+        ],
+        "best": [
+          [
+            -0.1383570105003088,
+            "14910015183689024719",
+            3238,
+            2790
+          ],
+          [
+            -0.0883084577114428,
+            "360184690590164821",
+            4020,
+            3665
+          ],
+          [
+            -0.053962900505902245,
+            "12554770994514444537",
+            1186,
+            1122
+          ]
+        ]
+      }
+    }
+  },
+  "primary": {
+    "n": 20,
+    "checked": 80,
+    "arms": {
+      "prior": {
+        "sum_score": 1099282,
+        "sum_attacks": 96269,
+        "sum_hands": 82398,
+        "sum_weapon_hits": 13871,
+        "sum_unlock_depth": 920,
+        "sum_early_hands": 5269,
+        "sum_spent_weapons": 3979,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 0.209247956,
+        "median_wall": 0.16718363,
+        "count": 20
+      },
+      "matched": {
+        "sum_score": 1127085,
+        "sum_attacks": 68466,
+        "sum_hands": 54599,
+        "sum_weapon_hits": 13867,
+        "sum_unlock_depth": 971,
+        "sum_early_hands": 4781,
+        "sum_spent_weapons": 3977,
+        "sum_proposals": 58202112,
+        "sum_scored": 43499071,
+        "sum_adjacent": 6142852,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 232,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.630112452,
+        "median_wall": 1.6249287225,
+        "count": 20
+      },
+      "dag": {
+        "sum_score": 1141296,
+        "sum_attacks": 54255,
+        "sum_hands": 40400,
+        "sum_weapon_hits": 13855,
+        "sum_unlock_depth": 1513,
+        "sum_early_hands": 3973,
+        "sum_spent_weapons": 3977,
+        "sum_proposals": 57287680,
+        "sum_scored": 45615130,
+        "sum_adjacent": 5298727,
+        "sum_backward": 6326385,
+        "sum_cycle": 124776,
+        "sum_rebased": 2543,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 2965045,
+        "sum_reheats": 230,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.63464802,
+        "median_wall": 1.6251623645,
+        "count": 20
+      },
+      "cut": {
+        "sum_score": 1144569,
+        "sum_attacks": 50982,
+        "sum_hands": 37138,
+        "sum_weapon_hits": 13844,
+        "sum_unlock_depth": 1549,
+        "sum_early_hands": 4298,
+        "sum_spent_weapons": 3977,
+        "sum_proposals": 55789312,
+        "sum_scored": 44560636,
+        "sum_adjacent": 5114790,
+        "sum_backward": 6147396,
+        "sum_cycle": 99550,
+        "sum_rebased": 2314,
+        "sum_repairs": 0,
+        "sum_repair_accept": 179,
+        "sum_visits": 2486461,
+        "sum_reheats": 224,
+        "sum_cut_searches": 58757,
+        "sum_cut_options": 92093,
+        "sum_cut_gain": 3184,
+        "max_wall": 1.641176202,
+        "median_wall": 1.6248373245,
+        "count": 20
+      }
+    },
+    "pairs": {
+      "dag_vs_prior": {
+        "attack_rate_change": -0.43642293988719105,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -1936.0,
+        "worst": [
+          [
+            -0.2625876354365838,
+            "285808368105421686",
+            3138,
+            2314
+          ],
+          [
+            -0.32131661442006265,
+            "6991014730144345640",
+            5742,
+            3897
+          ],
+          [
+            -0.3520249221183801,
+            "438826929232566980",
+            7704,
+            4992
+          ]
+        ],
+        "best": [
+          [
+            -0.597261567516525,
+            "18372469270723687246",
+            2118,
+            853
+          ],
+          [
+            -0.5963696369636964,
+            "8102559317291345681",
+            3030,
+            1223
+          ],
+          [
+            -0.5530085959885387,
+            "10064673672119173374",
+            2094,
+            936
+          ]
+        ]
+      },
+      "dag_vs_matched": {
+        "attack_rate_change": -0.20756287792480943,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -641.0,
+        "worst": [
+          [
+            -0.06881287726358154,
+            "285808368105421686",
+            2485,
+            2314
+          ],
+          [
+            -0.08571428571428574,
+            "438826929232566980",
+            5460,
+            4992
+          ],
+          [
+            -0.13805104408352664,
+            "10686696047386928966",
+            1724,
+            1486
+          ]
+        ],
+        "best": [
+          [
+            -0.3636602682093084,
+            "12688549437889183175",
+            3803,
+            2420
+          ],
+          [
+            -0.3431793770139635,
+            "8102559317291345681",
+            1862,
+            1223
+          ],
+          [
+            -0.2727272727272727,
+            "10064673672119173374",
+            1287,
+            936
+          ]
+        ]
+      },
+      "cut_vs_prior": {
+        "attack_rate_change": -0.4704214233034518,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -2150.5,
+        "worst": [
+          [
+            -0.32090503505417467,
+            "285808368105421686",
+            3138,
+            2131
+          ],
+          [
+            -0.3836642284918147,
+            "6991014730144345640",
+            5742,
+            3539
+          ],
+          [
+            -0.3897344559585493,
+            "9982712234526326715",
+            6176,
+            3769
+          ]
+        ],
+        "best": [
+          [
+            -0.6924092409240924,
+            "8102559317291345681",
+            3030,
+            932
+          ],
+          [
+            -0.5724619605886755,
+            "16900248366771897585",
+            4009,
+            1714
+          ],
+          [
+            -0.5711556829035339,
+            "10064673672119173374",
+            2094,
+            898
+          ]
+        ]
+      },
+      "cut_vs_matched": {
+        "attack_rate_change": -0.2553676277276312,
+        "wins": 20,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -895.0,
+        "worst": [
+          [
+            -0.11851211072664358,
+            "18372469270723687246",
+            1156,
+            1019
+          ],
+          [
+            -0.14245472837022133,
+            "285808368105421686",
+            2485,
+            2131
+          ],
+          [
+            -0.1597069597069597,
+            "438826929232566980",
+            5460,
+            4588
+          ]
+        ],
+        "best": [
+          [
+            -0.4994629430719656,
+            "8102559317291345681",
+            1862,
+            932
+          ],
+          [
+            -0.3481462003681304,
+            "12688549437889183175",
+            3803,
+            2479
+          ],
+          [
+            -0.34152900499423744,
+            "16900248366771897585",
+            2603,
+            1714
+          ]
+        ]
+      },
+      "cut_vs_dag": {
+        "attack_rate_change": -0.060326237213160105,
+        "wins": 16,
+        "ties": 0,
+        "losses": 4,
+        "median_attack_delta": -148.0,
+        "worst": [
+          [
+            0.19460726846424392,
+            "18372469270723687246",
+            853,
+            1019
+          ],
+          [
+            0.035155177149134964,
+            "9982712234526326715",
+            3641,
+            3769
+          ],
+          [
+            0.024380165289256128,
+            "12688549437889183175",
+            2420,
+            2479
+          ]
+        ],
+        "best": [
+          [
+            -0.23793949304987738,
+            "8102559317291345681",
+            1223,
+            932
+          ],
+          [
+            -0.16218034993270525,
+            "10686696047386928966",
+            1486,
+            1245
+          ],
+          [
+            -0.1562375448385811,
+            "4450142870403843990",
+            2509,
+            2117
+          ]
+        ]
+      }
+    }
+  },
+  "bare": {
+    "n": 8,
+    "checked": 32,
+    "arms": {
+      "prior": {
+        "sum_score": 445134,
+        "sum_attacks": 34866,
+        "sum_hands": 29304,
+        "sum_weapon_hits": 5562,
+        "sum_unlock_depth": 361,
+        "sum_early_hands": 2208,
+        "sum_spent_weapons": 1592,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 0.191326346,
+        "median_wall": 0.172315637,
+        "count": 8
+      },
+      "matched": {
+        "sum_score": 454857,
+        "sum_attacks": 25143,
+        "sum_hands": 19584,
+        "sum_weapon_hits": 5559,
+        "sum_unlock_depth": 370,
+        "sum_early_hands": 2423,
+        "sum_spent_weapons": 1591,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.626657617,
+        "median_wall": 1.6240451605000001,
+        "count": 8
+      },
+      "dag": {
+        "sum_score": 459554,
+        "sum_attacks": 20446,
+        "sum_hands": 14896,
+        "sum_weapon_hits": 5550,
+        "sum_unlock_depth": 566,
+        "sum_early_hands": 2347,
+        "sum_spent_weapons": 1590,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.626410306,
+        "median_wall": 1.624110473,
+        "count": 8
+      },
+      "frozen": {
+        "sum_score": 461003,
+        "sum_attacks": 18997,
+        "sum_hands": 13433,
+        "sum_weapon_hits": 5564,
+        "sum_unlock_depth": 602,
+        "sum_early_hands": 2188,
+        "sum_spent_weapons": 1592,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.635141104,
+        "median_wall": 1.6244407365,
+        "count": 8
+      }
+    },
+    "pairs": {
+      "dag_vs_prior": {
+        "attack_rate_change": -0.41358343371766193,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -1738.0,
+        "worst": [
+          [
+            -0.2937281589111642,
+            "4960292371485937361",
+            5437,
+            3840
+          ],
+          [
+            -0.34401768444321634,
+            "11697635436932412881",
+            3619,
+            2374
+          ],
+          [
+            -0.3595614765473216,
+            "12325664619037318997",
+            7206,
+            4615
+          ]
+        ],
+        "best": [
+          [
+            -0.5811111111111111,
+            "4332119597132310082",
+            3600,
+            1508
+          ],
+          [
+            -0.5548662272198527,
+            "8317278209999291670",
+            2579,
+            1148
+          ],
+          [
+            -0.5028129395218003,
+            "11740968068608357927",
+            2844,
+            1414
+          ]
+        ]
+      },
+      "dag_vs_matched": {
+        "attack_rate_change": -0.18681143857137172,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -522.0,
+        "worst": [
+          [
+            -0.0033585222502099388,
+            "11697635436932412881",
+            2382,
+            2374
+          ],
+          [
+            -0.10581395348837208,
+            "10567680857036463121",
+            3440,
+            3076
+          ],
+          [
+            -0.1481810115350488,
+            "4960292371485937361",
+            4508,
+            3840
+          ]
+        ],
+        "best": [
+          [
+            -0.2944068838352797,
+            "8317278209999291670",
+            1627,
+            1148
+          ],
+          [
+            -0.28549772612430524,
+            "11740968068608357927",
+            1979,
+            1414
+          ],
+          [
+            -0.2764275256222548,
+            "16512938890163481509",
+            3415,
+            2471
+          ]
+        ]
+      },
+      "frozen_vs_prior": {
+        "attack_rate_change": -0.45514254574657265,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -1900.0,
+        "worst": [
+          [
+            -0.35644656979952183,
+            "4960292371485937361",
+            5437,
+            3499
+          ],
+          [
+            -0.4108869853550705,
+            "11697635436932412881",
+            3619,
+            2132
+          ],
+          [
+            -0.42804597701149427,
+            "16512938890163481509",
+            4350,
+            2488
+          ]
+        ],
+        "best": [
+          [
+            -0.5746413338503296,
+            "8317278209999291670",
+            2579,
+            1097
+          ],
+          [
+            -0.5639943741209563,
+            "11740968068608357927",
+            2844,
+            1240
+          ],
+          [
+            -0.5622222222222222,
+            "4332119597132310082",
+            3600,
+            1576
+          ]
+        ]
+      },
+      "frozen_vs_matched": {
+        "attack_rate_change": -0.2444417929443583,
+        "wins": 8,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -634.5,
+        "worst": [
+          [
+            -0.10495382031905964,
+            "11697635436932412881",
+            2382,
+            2132
+          ],
+          [
+            -0.14331395348837206,
+            "10567680857036463121",
+            3440,
+            2947
+          ],
+          [
+            -0.1585691404164442,
+            "4332119597132310082",
+            1873,
+            1576
+          ]
+        ],
+        "best": [
+          [
+            -0.3734209196563921,
+            "11740968068608357927",
+            1979,
+            1240
+          ],
+          [
+            -0.3257529194837123,
+            "8317278209999291670",
+            1627,
+            1097
+          ],
+          [
+            -0.32116911640479806,
+            "12325664619037318997",
+            5919,
+            4018
+          ]
+        ]
+      },
+      "frozen_vs_dag": {
+        "attack_rate_change": -0.07086960774723661,
+        "wins": 6,
+        "ties": 0,
+        "losses": 2,
+        "median_attack_delta": -151.5,
+        "worst": [
+          [
+            0.04509283819628651,
+            "4332119597132310082",
+            1508,
+            1576
+          ],
+          [
+            0.0068798057466612494,
+            "16512938890163481509",
+            2471,
+            2488
+          ],
+          [
+            -0.041937581274382296,
+            "10567680857036463121",
+            3076,
+            2947
+          ]
+        ],
+        "best": [
+          [
+            -0.1293607800650054,
+            "12325664619037318997",
+            4615,
+            4018
+          ],
+          [
+            -0.12305516265912309,
+            "11740968068608357927",
+            1414,
+            1240
+          ],
+          [
+            -0.10193765796124687,
+            "11697635436932412881",
+            2374,
+            2132
+          ]
+        ]
+      }
+    }
+  },
+  "sample": {
+    "n": 50,
+    "checked": 100,
+    "arms": {
+      "prior": {
+        "sum_score": 2788766,
+        "sum_attacks": 214956,
+        "sum_hands": 180341,
+        "sum_weapon_hits": 34615,
+        "sum_unlock_depth": 2234,
+        "sum_early_hands": 13245,
+        "sum_spent_weapons": 9943,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 0.241164353,
+        "median_wall": 0.17407151799999998,
+        "count": 50
+      },
+      "frozen": {
+        "sum_score": 2883833,
+        "sum_attacks": 119889,
+        "sum_hands": 85328,
+        "sum_weapon_hits": 34561,
+        "sum_unlock_depth": 3615,
+        "sum_early_hands": 10545,
+        "sum_spent_weapons": 9940,
+        "sum_proposals": 0,
+        "sum_scored": 0,
+        "sum_adjacent": 0,
+        "sum_backward": 0,
+        "sum_cycle": 0,
+        "sum_rebased": 0,
+        "sum_repairs": 0,
+        "sum_repair_accept": 0,
+        "sum_visits": 0,
+        "sum_reheats": 0,
+        "sum_cut_searches": 0,
+        "sum_cut_options": 0,
+        "sum_cut_gain": 0,
+        "max_wall": 1.633621706,
+        "median_wall": 1.6245970695,
+        "count": 50
+      }
+    },
+    "pairs": {
+      "frozen_vs_prior": {
+        "attack_rate_change": -0.4422626025791325,
+        "wins": 50,
+        "ties": 0,
+        "losses": 0,
+        "median_attack_delta": -1988.0,
+        "worst": [
+          [
+            -0.13605442176870752,
+            "40",
+            882,
+            762
+          ],
+          [
+            -0.26789328426862924,
+            "26",
+            5435,
+            3979
+          ],
+          [
+            -0.29965156794425085,
+            "23",
+            2870,
+            2010
+          ]
+        ],
+        "best": [
+          [
+            -0.6871135295572595,
+            "25",
+            4043,
+            1265
+          ],
+          [
+            -0.618439226519337,
+            "33",
+            2896,
+            1105
+          ],
+          [
+            -0.5732364659011016,
+            "13",
+            4267,
+            1821
+          ]
+        ]
+      }
+    }
+  },
+  "adoption_gate_passed": false
+}
