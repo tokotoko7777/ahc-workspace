@@ -1,0 +1,2 @@
+# ソース
+mainの対象は [.gitkeepのみ](https://github.com/tokotoko7777/ahc-workspace/tree/main/problems/ahc025)。関連PR0件、既存枝4件（budgeted-balancer、group-information、low-query-allocation、official-audit）。研究枝の[単調列版](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc025-monotone-crossing/candidate.cpp)を凍結（Git blob 7699c46f6f6ca9ed0f000489b2502b5a06552648）。外部は公式問題・質問・生成器・テスタ・順位数値のみ。他参加者のコード・提出・解説、Git書き込み、外部提出なし。
