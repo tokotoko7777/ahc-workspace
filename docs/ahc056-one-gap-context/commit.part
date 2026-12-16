@@ -1,0 +1,43 @@
+            if(road&&gapmode&&i>=2&&i%GAP56_PERIOD==0){
+                gap56::Search local{p,a,*road,load,map,by_signature,open,all_next,gap,Q};
+                local.preserve=(gapmode==4);
+                auto plan=local.run(i,road->loc(i+1),next);
+                if((gapmode==2||gapmode==3||gapmode==4)&&plan.n>0){
+                    assert(plan.gap>0&&plan.gap+1<plan.n);
+                    ++gap.takes;
+                    const int dest=road->loc(i+1);
+                    int to=dest;
+                    const int use=gapmode==3?1:plan.n;
+                    for(int j=0;j<use;++j){
+                        const auto st=plan.rows[j];
+                        const int at=i-j, color=a.initial[st.pos],f=next*4+st.dir;
+                        assert(st.s==next&&st.a==color);
+                        assert(find(p.adj[to].begin(),p.adj[to].end(),st.pos)!=p.adj[to].end());
+                        assert(road->dir(st.pos,to)==st.dir);
+                        to=st.pos;
+                        if(st.id<0){
+                            assert(j==plan.gap&&st.c==load[st.q]);
+                            const int id=a.rules.size();
+                            ++load[st.q];++entries;++gap.slots;
+                            a.rules.push_back({st.c,st.q,-1,next,st.dir});
+                            all_next.push_back(by_signature[f]);by_signature[f]=id;
+                            bound_next.push_back(-1);
+                            if(color>=0){
+                                const int hold=open[f];
+                                open[f]=id;set(id,color);open[f]=hold;
+                            }else if(open[f]<0)open[f]=id;
+                        }else{
+                            const Rule r=a.rules[st.id];
+                            assert(r.s==next&&r.d==st.dir&&r.c==st.c&&r.q==st.q);
+                            if(color>=0&&r.a<0){set(st.id,color);++bound;}
+                            else assert(color<0||r.a==color);
+                            ++reused;
+                        }
+                        route_delta+=p.positions[at]!=st.pos;
+                        p.positions[at]=st.pos;p.dirs[at]=st.dir;
+                        a.initial[st.pos]=st.c;next=st.q;
+                    }
+                    i-=use-1;
+                    continue;
+                }
+            }

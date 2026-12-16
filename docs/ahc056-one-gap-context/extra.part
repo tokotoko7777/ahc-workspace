@@ -1,0 +1,20 @@
+        if constexpr(GAP56_ACTIVE>=0) {
+            const auto trailing=min(begin+chrono::milliseconds(1740),Clock::now()+chrono::milliseconds(80));
+            const int trailing_base=best.cost(), near=best.Q;
+            auto before=w.attempts;
+            vector<int> xs,ds1;
+            exercised(p,best,false,&xs,&ds1);p.positions.swap(xs);p.dirs.swap(ds1);
+            auto test=[&](int q){
+                if(q<2||q>qmax||q+1>=best.cost()||Clock::now()>=trailing)return;
+                retain(w.compile(p,q,WILD_STYLE,&road,GAP56_ACTIVE));
+            };
+            for(int off:{0,-1,1,-2,2,-3,3,-5,5})test(near+off);
+            for(int r=0;Clock::now()<trailing;++r){
+                p.reroute(dist,1020838+r,true);
+                for(int off:{0,-1,1,-2,2,-3,3,-5,5})test(near+off);
+            }
+            if(AHC056_TRACE){
+                cerr<<"TRAIL "<<trailing_base<<' '<<best.cost()<<' '<<w.attempts-before<<'\n';
+                w.gap.print();
+            }
+        }

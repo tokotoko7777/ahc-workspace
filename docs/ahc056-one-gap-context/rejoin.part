@@ -1,0 +1,295 @@
+namespace join56 {
+struct Sample {
+    vector<int> pos,q,next_goal,rule,color,last;
+    int length=0;
+};
+struct Meter {
+    long long eligible=0,trial=0,rejoined=0,full=0,better=0,examined=0,removed=0,changed=0;
+    void print()const{
+        cerr<<"JOIN "<<examined<<' '<<eligible<<' '<<trial<<' '<<rejoined<<' '
+            <<full<<' '<<better<<' '<<removed<<' '<<changed<<'\n';
+    }
+};
+struct Indices {
+    vector<int> tab,first,last;
+    explicit Indices(const Program& p):tab(p.C*p.Q,-1),first(p.rules.size(),INT_MAX),last(p.rules.size(),-1){
+        for(int i=0;i<int(p.rules.size());++i){
+            auto r=p.rules[i];
+            assert(tab[r.c*p.Q+r.q]<0);
+            tab[r.c*p.Q+r.q]=i;
+        }
+    }
+};
+int step(const Problem& p,int v,int d) {
+    if(d==4)return v;
+    const int s[]={-p.n,p.n,-1,1},u=v+s[d];
+    return find(p.adj[v].begin(),p.adj[v].end(),u)==p.adj[v].end()?v:u;
+}
+Sample decode(const Problem& p,const Program& a,Indices& idx){
+    Sample f;f.last.resize(p.n*p.n,-1);
+    int v=p.stops[0],q=0,n=1;
+    vector<int> board=a.initial;
+    for(int i=0;i<p.t&&n<p.k;++i){
+        const int id=idx.tab[board[v]*a.Q+q];assert(id>=0);
+        const auto r=a.rules[id];
+        f.rule.push_back(id);f.pos.push_back(v);f.q.push_back(q);f.next_goal.push_back(n);f.color.push_back(board[v]);
+        f.last[v]=i;idx.first[id]=min(idx.first[id],i);idx.last[id]=i;
+        q=r.s;board[v]=r.a;v=step(p,v,r.d);
+        if(v==p.stops[n])++n;
+    }
+    assert(n==p.k);
+    f.length=f.rule.size();f.pos.push_back(v);f.q.push_back(q);f.next_goal.push_back(n);
+    return f;
+}
+Program compact(const Problem& p,const Program& a) {
+    Indices ind(a);
+    const Sample f=decode(p,a,ind);
+    Program c=a;
+    vector<uint8_t> paint(a.rules.size()),phase(a.rules.size());
+    for(int j=0;j<f.length;++j){
+        paint[f.rule[j]]|=f.last[f.pos[j]]>j;
+        phase[f.rule[j]]|=j+1<f.length;
+    }
+    for(int id=0;id<int(a.rules.size());++id){
+        if(!paint[id])c.rules[id].a=0;
+        if(!phase[id])c.rules[id].s=0;
+    }
+    auto d=exercised(p,c,true);
+    assert(d.length==f.length);
+    return move(d.active);
+}
+struct Lift {
+    const Problem& p;
+    const Program& prog;
+    const Sample& f;
+    const Indices& idx;
+    const vector<vector<int>>& dist;
+    Meter& meter;
+    vector<int>& board;
+    const int l,r;
+    array<pair<int,int>,12> expected{};
+    int ne=0;
+    Lift(const Problem& a,const Program& b,const Sample& c,const Indices& d,const vector<vector<int>>& ds,
+         Meter& met,vector<int>& what,int j,int k):
+         p(a),prog(b),f(c),idx(d),dist(ds),meter(met),board(what),l(j),r(k){
+       assert(r-l<=12);
+       for(int i=r-1;i>=l;--i){
+          const int v=f.pos[i];
+          if(find_if(expected.begin(),expected.begin()+ne,[&](auto x){return x.first==v;})==expected.begin()+ne)
+            expected[ne++]={v,c.rule.empty()?-1:b.rules[c.rule[i]].a};
+       }
+    }
+    int want(int v)const{
+        for(int j=0;j<ne;++j)if(expected[j].first==v)return expected[j].second;
+        return board[v];
+    }
+    bool can_step(int v,int u,int goal)const{
+        if(goal>=p.k||v==u)return false;
+        const auto& d=dist[goal-1];
+        return d[u]+1==d[v];
+    }
+    bool matches(int id,Rule alt){
+        ++meter.trial;
+        int v=f.pos[l],q=f.q[l],n=f.next_goal[l],nu=0;
+        array<pair<int,int>,12> undo{};
+        bool ok=false;
+        array<int,12> extra_v{},extra_color{};
+        int extra=0;
+        for(int i=l;i<r;++i){
+            const int x=idx.tab[board[v]*prog.Q+q];
+            if(x<0||n==p.k)goto done;
+            const Rule got=x==id?alt:prog.rules[x];
+            if(f.last[v]>=r&&find(extra_v.begin(),extra_v.begin()+extra,v)==extra_v.begin()+extra){
+                extra_v[extra]=v;extra_color[extra++]=want(v);
+            }
+            undo[nu++]={v,board[v]};board[v]=got.a;q=got.s;
+            const int u=step(p,v,got.d);
+            if(!can_step(v,u,n))goto done;
+            v=u;if(v==p.stops[n])++n;
+        }
+        if(v!=f.pos[r]||n!=f.next_goal[r]||(r<f.length&&q!=f.q[r]))goto done;
+        for(int k=0;k<ne;++k){
+            const auto [v,w]=expected[k];if(f.last[v]>=r&&board[v]!=w)goto done;
+        }
+        for(int k=0;k<extra;++k)if(board[extra_v[k]]!=extra_color[k])goto done;
+        ok=true;
+        done:
+        while(nu){auto [v,c]=undo[--nu];board[v]=c;}
+        meter.rejoined+=ok;
+        return ok;
+    }
+};
+struct Uses {
+    vector<int> c,q;
+    int size()const{return int(count_if(c.begin(),c.end(),[](int t){return t>0;})+
+                         count_if(q.begin(),q.end(),[](int t){return t>0;}));}
+    int of(int kind,int label)const{return kind?q[label]:c[label];}
+};
+Uses active(const Problem& p,const Program& a){
+    Indices idx(a);const Sample f=decode(p,a,idx);
+    Uses out{vector<int>(a.C),vector<int>(a.Q)};
+    vector<uint8_t> paint(a.rules.size()),phase(a.rules.size());
+    for(int j=0;j<f.length;++j){
+        const int id=f.rule[j];
+        paint[id]|=f.last[f.pos[j]]>j;
+        phase[id]|=j+1<f.length;
+    }
+    for(int j=0;j<int(a.rules.size());++j)if(idx.last[j]>=0){
+        auto r=a.rules[j];
+        ++out.c[r.c];++out.q[r.q];
+        if(paint[j])++out.c[r.a];
+        if(phase[j])++out.q[r.s];
+    }
+    return out;
+}
+struct Aim{
+    int kind,label,upper,potential;
+};
+static optional<Program> once(const Problem& p,const Program& a,const vector<vector<int>>& dist,
+                              Clock::time_point stop,Meter& meter,bool all=false,bool paintonly=false,const Aim* aim=nullptr){
+    Indices idx(a);const Sample f=decode(p,a,idx);
+    vector<int> board=a.initial;const int L=f.length;
+    vector<int> firstC(a.C,INT_MAX),lastC(a.C,-1),firstQ(a.Q,INT_MAX),lastQ(a.Q,-1);
+    auto mark=[&](int i,int x,vector<int>& start,vector<int>& end){start[x]=min(start[x],i);end[x]=i;};
+    vector<int> seenWrite(a.rules.size(),0),seenFirst(a.rules.size(),INT_MAX),seenLast(a.rules.size(),-1);
+    // A write's relevant reader can be after the proposed rejoin, even
+    // though the rule that performs the write is inside the patch.
+    for(int i=0;i<L;++i){
+        const auto r=a.rules[f.rule[i]];
+        mark(i,r.c,firstC,lastC);mark(i,r.q,firstQ,lastQ);
+        if(f.last[f.pos[i]]>i){
+            mark(i,r.a,firstC,lastC);
+            ++seenWrite[f.rule[i]];seenFirst[f.rule[i]]=min(seenFirst[f.rule[i]],i);seenLast[f.rule[i]]=i;
+        }
+        if(i+1<L)mark(i,r.s,firstQ,lastQ);
+    }
+    for(int i=0;i+2<L;++i){
+        if(Clock::now()>=stop)return nullopt;
+        ++meter.examined;
+        const int id=f.rule[i],v=f.pos[i],goal=f.next_goal[i];
+        const Rule orig=a.rules[id];
+        const bool regular=idx.first[id]==i&&idx.last[id]<i+9;
+        const bool isolatedpaint=paintonly&&idx.first[id]==i&&seenWrite[id]&&seenFirst[id]==i&&seenLast[id]<i+9;
+        if(regular||isolatedpaint){
+            bool legal_fork=false;
+            for(int u:p.adj[v])if(dist[goal-1][u]+1==dist[goal-1][v]&&u!=f.pos[i+1])legal_fork=true;
+            if(legal_fork||isolatedpaint)for(int depth:{4,6,9}){
+                const int end=min(i+depth,L);
+                if(end-i<3)continue;
+                const bool fork=regular&&idx.last[id]<end&&legal_fork;
+                // The same physical key may be used after the patch (never before it), but
+                // keeping direction/state means those visits are unchanged
+                // when their writes are provably never read again.
+                const bool paint=isolatedpaint&&seenLast[id]<end;
+                if(!fork&&!paint)continue;
+                bool hope=all;
+                if(aim){
+                    for(int h=i+1;h<end&&!hope;++h){
+                        const int j=f.rule[h];
+                        if(idx.first[j]<i||idx.last[j]>=end)continue;
+                        const auto son=a.rules[j];
+                        hope=aim->kind?(son.q==aim->label||son.s==aim->label)
+                                      :(son.c==aim->label||son.a==aim->label);
+                    }
+                }else{
+                    for(int q=1;q<a.Q&&!hope;++q)hope=firstQ[q]>=i&&lastQ[q]<end&&lastQ[q]>=0;
+                    for(int c=1;c<a.C&&!hope;++c)hope=firstC[c]>=i&&lastC[c]<end&&lastC[c]>=0;
+                }
+                if(!hope)continue;
+                ++meter.eligible;
+                Lift s(p,a,f,idx,dist,meter,board,i,end);
+                const int nc=s.want(v);
+                array<int,4> colors{nc,orig.a,board[v],0};
+                for(int d=0;d<4;++d){
+                    const int u=step(p,v,d);
+                    if((d!=orig.d&&!fork)||(d==orig.d&&!paint)||!s.can_step(v,u,goal))continue;
+                    for(int q=0;q<a.Q;++q){
+                        if(Clock::now()>=stop)return nullopt;
+                        if(d==orig.d&&q!=orig.s)continue;
+                        if(idx.tab[board[u]*a.Q+q]<0)continue;
+                        for(int k=0;k<int(colors.size());++k){
+                            if(find(colors.begin(),colors.begin()+k,colors[k])!=colors.begin()+k)continue;
+                            if(d==orig.d&&colors[k]==orig.a)continue;
+                            const Rule alt{orig.c,orig.q,colors[k],q,d};
+                            if(!s.matches(id,alt))continue;
+                            Program p2=a;p2.rules[id]=alt;
+                            ++meter.full;
+                            if(aim){
+                                const Uses used=active(p,p2);
+                                if(used.size()<=aim->upper&&used.of(aim->kind,aim->label)<aim->potential)
+                                    return p2;
+                                continue;
+                            }
+                            auto done=compact(p,p2);
+                            auto check=exercised(p,done,false);
+                            assert(check.length==L);
+                            if(done.cost()<a.cost()){
+                                ++meter.better;meter.changed+=a.cost()-done.cost();
+                                return done;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        board[v]=orig.a;
+    }
+    return nullopt;
+}
+void deplete(const Problem& p,Program& a,const vector<vector<int>>& dist,Clock::time_point end){
+    Meter m;
+    const int old=a.cost();
+    auto start=compact(p,a);
+    m.removed=old-start.cost();
+    a=move(start);
+    int accepted=0,retained=0,attempts=0;
+    while(Clock::now()<end&&attempts<8){
+        const auto base=active(p,a);
+        vector<pair<int,int>> targets;
+        for(int c=1;c<a.C;++c)if(base.c[c]>0)targets.emplace_back(2*base.c[c],c+1);
+        for(int q=1;q<a.Q;++q)if(base.q[q]>0)targets.emplace_back(2*base.q[q]+1,-q-1);
+        sort(targets.begin(),targets.end());
+        if(attempts>=int(targets.size()))break;
+        const int id=targets[attempts++].second,kind=id<0,label=abs(id)-1;
+        Aim aim{kind,label,base.size(),base.of(kind,label)};
+        auto copy=a;
+        const auto slice=min(end,Clock::now()+chrono::milliseconds(14));
+        while(Clock::now()<slice){
+            auto b=once(p,copy,dist,slice,m,false,true,&aim);
+            if(!b)break;
+            auto us=active(p,*b);
+            assert(us.of(kind,label)<aim.potential&&us.size()<=aim.upper);
+            copy=move(*b);aim.potential=us.of(kind,label);
+            ++accepted;
+            if(aim.potential==0){
+                auto z=compact(p,copy);
+                if(z.cost()<a.cost()){
+                    assert(exercised(p,z,false).length==exercised(p,a,false).length);
+                    m.changed+=a.cost()-z.cost();++m.better;
+                    a=move(z);attempts=0;++retained;
+                }
+                break;
+            }
+        }
+    }
+    if(AHC056_TRACE){
+        cerr<<"JOINC "<<old<<' '<<a.cost()<<'\n';
+        cerr<<"DEPLETE "<<accepted<<' '<<retained<<' '<<attempts<<'\n';m.print();
+    }
+}
+void repair(const Problem& p,Program& a,const vector<vector<int>>& dist,Clock::time_point stop,int apply){
+    Meter m;
+    if(Clock::now()>=stop)return;
+    const int old=a.cost();
+    auto b=compact(p,a);
+    m.removed=old-b.cost();
+    assert(b.cost()<=old);
+    a=move(b);
+    if(apply)while(Clock::now()<stop){
+        auto w=once(p,a,dist,stop,m,false,apply==2);
+        if(!w)break;
+        a=move(*w);
+    }
+    if(AHC056_TRACE){cerr<<"JOINC "<<old<<' '<<a.cost()<<'\n';m.print();}
+}
+}

@@ -1,0 +1,117 @@
+static bool same(const Program& a,const Program& b){
+    if(a.C!=b.C||a.Q!=b.Q||a.initial!=b.initial||a.rules.size()!=b.rules.size())return false;
+    for(int i=0;i<int(a.rules.size());++i){
+        auto u=a.rules[i],v=b.rules[i];
+        if(tie(u.c,u.q,u.a,u.s,u.d)!=tie(v.c,v.q,v.a,v.s,v.d))return false;
+    }
+    return true;
+}
+static uint64_t fingerprint(const Program& x,uint64_t h=1469598103934665603ULL){
+    auto feed=[&](unsigned n){h=(h^n)*1099511628211ULL;};
+    feed(x.C);feed(x.Q);
+    for(int c:x.initial)feed(c);
+    for(auto r:x.rules){feed(r.c);feed(r.q);feed(r.a);feed(r.s);feed(r.d);}
+    return h;
+}
+static void unit(){
+    { // Deliberately absent middle rule on a six-cell corridor.
+        Problem p;p.n=6;p.k=2;p.t=5;p.adj.resize(36);p.stops={0,5};
+        for(int i=0;i<5;++i){p.adj[i].push_back(i+1);p.adj[i+1].push_back(i);p.positions.push_back(i);p.dirs.push_back(3);}
+        Road056 d(p);
+        Program a{6,1,vector<int>(36,0),{}};
+        for(int i=0;i<5;++i)a.initial[i]=i+1;
+        vector<int> head(4,-1),open(4,-1),chain,load(1,0);
+        FlatCompile map(32);map.epoch=1;
+        for(int c:{1,2,4,5}){
+            const int id=a.rules.size();a.rules.push_back({id,0,c,0,3});++load[0];
+            chain.push_back(head[3]);head[3]=id;
+            int j=map.find(c*4+3);map.key[j]=c*4+3;map.stamp[j]=map.epoch;map.symbol[j]=id;
+        }
+        gap56::Meter m;auto snap=a;
+        gap56::Search z{p,a,d,load,map,head,open,chain,m,1};
+        const auto g=z.run(4,5,0);
+        assert(g.n==5&&g.gap==2&&g.rows[2].a==3&&g.rows[2].c==4&&g.reuse()==4);
+        assert(same(a,snap));
+    }
+    mt19937 rng(56879604);
+    long long visited=0,witness=0,commit=0,n0=0,n1=0;
+    for(int it=0;it<424;++it){
+        Problem p;p.n=3+int(rng()%4);p.adj.resize(p.n*p.n);
+        const int cells=p.n*p.n;
+        auto edge=[&](int u,int v){p.adj[u].push_back(v);p.adj[v].push_back(u);};
+        for(int y=0;y<p.n;++y)for(int x=0;x<p.n;++x){
+            const int u=y*p.n+x;
+            if(x&&rng()%6)edge(u,u-1);
+            if(y)edge(u,u-p.n);
+        }
+        for(int y=1;y<p.n;++y){
+            const int u=y*p.n,v=u+1;
+            if(find(p.adj[u].begin(),p.adj[u].end(),v)==p.adj[u].end())edge(u,v);
+            for(int x=2;x<p.n;++x)if(find(p.adj[u+x].begin(),p.adj[u+x].end(),u+x-1)==p.adj[u+x].end())edge(u+x,u+x-1);
+        }
+        p.k=4+rng()%(min(cells,16)-3);vector<int> goal(cells);
+        iota(goal.begin(),goal.end(),0);shuffle(goal.begin(),goal.end(),rng);
+        p.stops.assign(goal.begin(),goal.begin()+p.k);
+        vector<vector<int>> dist;
+        int L=0;
+        for(int i=1;i<p.k;++i){
+            dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+            auto& a=dist.back();
+            L+=a[p.stops[i-1]];
+        }
+        p.t=L;p.reroute(dist,851+it,true);
+        for(int Q:{2,3,5}){
+            auto p0=p,p1=p,p2=p;
+            Road056 rr0(p0),rr1(p1),rr2(p2);
+            WildCompile w0(L),w1(L),w2(L);
+            auto a=w0.compile(p0,Q,WILD_STYLE,&rr0,0);
+            auto b=w1.compile(p1,Q,WILD_STYLE,&rr1,1);
+            auto c=w2.compile(p2,Q,WILD_STYLE,&rr2,2);
+            assert(same(a,b));
+            assert(p0.positions==p1.positions&&p0.dirs==p1.dirs);
+            auto q0=exercised(p0,a,false),q2=exercised(p2,c,false);
+            assert(q0.length==L&&q2.length==L&&w2.gap.takes==w2.gap.slots);
+            visited+=w2.gap.calls;witness+=w2.gap.witness;commit+=w2.gap.takes;
+            n0+=w2.gap.nodes0;n1+=w2.gap.nodes1;
+        }
+    }
+    assert(commit>0);
+    cout<<"1272 synthetic compiles, shadow byte/route identical, "<<visited<<" gap checks, "<<witness
+        <<" witnesses, "<<commit<<" committed one-row paths, "<<n0<<"/"<<n1<<" inspected nodes\n";
+}
+int main(int argc,char**argv){
+    if(argc==1){unit();return 0;}
+    const int mode=atoi(argv[1]);
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    Problem p;p.read();
+    vector<vector<int>> dist;
+    for(int i=1;i<p.k;++i)dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+    const int len=p.positions.size(), qmax=min(len,2+int(2*sqrt(double(len))));
+    FlatCompile work(len);
+    Program best=work.compile(p,1,0);
+    for(int q=2;q<=qmax&&q+1<best.cost();++q)
+        for(int m=0;m<4;++m){
+            auto a=work.compile(p,q,m);
+            if(a.cost()<best.cost())best=move(a);
+        }
+    const int near=best.Q;
+    const int base=best.cost();
+    WildCompile w(p.t);Road056 d(p);
+    uint64_t hash=1234577;long long accum=0,rules=0;
+    auto t=Clock::now();
+    for(int seed=0;seed<4;++seed)for(int off:{0,-1,1,-3,3,-5,5}){
+        int q=near+off;
+        if(q<2||q>qmax)continue;
+        p.reroute(dist,1020838+seed,true);
+        auto c=w.compile(p,q,WILD_STYLE,&d,mode);
+        auto rt=exercised(p,c,false);assert(rt.length==len);
+        hash=fingerprint(c,hash^rt.digest);
+        accum+=c.cost();rules+=c.rules.size();
+        if(c.cost()<best.cost())best=move(c);
+    }
+    const double secs=chrono::duration<double>(Clock::now()-t).count();
+    cerr<<"FW "<<base<<' '<<best.cost()<<' '<<w.attempts<<' '<<accum<<' '<<rules<<' '<<hash
+        <<' '<<w.nodes<<' '<<w.reused<<' '<<secs<<'\n';
+    w.gap.print();
+    p.print(best);
+}

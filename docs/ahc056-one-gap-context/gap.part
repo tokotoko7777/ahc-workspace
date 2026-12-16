@@ -1,0 +1,185 @@
+#ifndef GAP56_ACTIVE
+#define GAP56_ACTIVE 0
+#endif
+#ifndef GAP56_PERIOD
+#define GAP56_PERIOD 4
+#endif
+#ifndef GAP56_DEPTH
+#define GAP56_DEPTH 5
+#endif
+#ifndef GAP56_ZERO
+#define GAP56_ZERO 40
+#endif
+#ifndef GAP56_NODES
+#define GAP56_NODES 40
+#endif
+#ifndef GAP56_STATES
+#define GAP56_STATES 3
+#endif
+#ifndef GAP56_SCORE
+#define GAP56_SCORE 0
+#endif
+namespace gap56 {
+struct Step {
+    int pos=-1,dir=-1,id=-1,c=-1,q=-1,a=-1,s=-1;
+};
+struct Plan {
+    array<Step,7> rows{};
+    int n=0, gap=-1;
+    int reuse()const{return n-int(gap>=0);}
+};
+struct Meter {
+    long long calls=0, zero=0, plus=0, nodes0=0,nodes1=0, fresh=0,witness=0, better=0, takes=0,
+        saves=0,slots=0,states=0,rollback=0;
+    void print()const{
+        cerr<<"GAP "<<calls<<' '<<zero<<' '<<plus<<' '<<nodes0<<' '<<nodes1
+            <<' '<<fresh<<' '<<witness<<' '<<better<<' '<<takes<<' '<<saves<<' '
+            <<slots<<' '<<states<<' '<<rollback<<'\n';
+    }
+};
+struct Search {
+    const Problem& p;
+    Program& a;
+    const Road056& road;
+    const vector<int>& load;
+    const FlatCompile& map;
+    const vector<int>& head;
+    const vector<int>& open;
+    const vector<int>& list;
+    Meter& meter;
+    int Q;
+    int budget=0,used=0,least=-1,palette=-1;
+    bool preserve=false;
+    Plan partial,best0,best1;
+    array<pair<int,int>,7> binds{};
+    int nbind=0;
+    uint64_t key(int c,int q,int d)const{return (uint64_t(c)*Q+q)*4+d;}
+    int required(int id)const{
+        for(int k=nbind-1;k>=0;--k)if(binds[k].first==id)return binds[k].second;
+        return a.rules[id].a;
+    }
+    int legal_existing(int color,int state,int d)const{
+        const int f=state*4+d;
+        if(color<0)return head[f];
+        if(partial.gap>=0){
+            const Step& t=partial.rows[partial.gap];
+            // A known virtual output occupies this reverse slot exactly as
+            // it would after insertion; don't bind a second owner or count
+            // the fresh row as an existing hit.
+            if(t.a==color&&t.s==state&&t.dir==d)return -2;
+        }
+        const int h=map.find(key(color,state,d));
+        if(map.stamp[h]==map.epoch)return map.symbol[h];
+        const int id=open[f];
+        if(id<0)return -1;
+        const int expected=required(id);
+        return expected<0||expected==color?id:-1;
+    }
+    int candidates(int i,int pos,int needed,array<int,GAP56_STATES>& out){
+        int n=0;
+        auto offer=[&](int q){
+            if(n==GAP56_STATES||q<0||load[q]>load[least]+2||(preserve&&load[q]>=palette))return;
+            if(find(out.begin(),out.begin()+n,q)==out.begin()+n)out[n++]=q;
+        };
+        // Derive promising incoming states from a legal predecessor. For a
+        // known required color this state is only offered by a compatible row
+        // (or by a compatible still-unbound row), not an arbitrary color.
+        road.from(i-1,pos,[&](int v,int d){
+            int color=a.initial[v];
+            if(color<0){
+                for(int q=0;q<Q&&n+1<GAP56_STATES;++q)if(head[q*4+d]>=0)offer(q);
+            }else{
+                for(int q=0;q<Q&&n+1<GAP56_STATES;++q)
+                    if(legal_existing(color,q,d)>=0)offer(q);
+            }
+        });
+        offer(least);offer(needed);
+        return n;
+    }
+    void note(){
+        if(partial.gap<0){
+            if(partial.n>best0.n)best0=partial;
+        }else if(partial.n>=partial.gap+2){
+            // Accept only a reused rule on each side. The current partial path
+            // is a certificate, not a promise to find fresh work later.
+            if(partial.n>best1.n||(partial.n==best1.n&&partial.gap>best1.gap))best1=partial;
+        }
+    }
+    void dfs(int i,int dest,int state,bool allow){
+        if(i<0||partial.n==GAP56_DEPTH||used>=budget)return;
+        if(allow&&best1.n==GAP56_DEPTH)return;
+        if(!allow&&best0.n==GAP56_DEPTH)return;
+        // All branches share the same graph layer and exact suffix state.
+        auto edge=[&](int v,int d){
+            if(used>=budget||(allow?best1.n:best0.n)==GAP56_DEPTH)return;
+            ++used;
+            const int color=a.initial[v];
+            const int id=legal_existing(color,state,d);
+            auto old=[&](int j){
+                if(used>=budget)return;
+                ++used;
+                const Rule r=a.rules[j];
+                const int have=required(j);
+                if(color>=0&&have>=0&&have!=color)return;
+                const bool bind=color>=0&&have<0;
+                if(bind)binds[nbind++]={j,color};
+                a.initial[v]=r.c;
+                const int saved=partial.n;
+                partial.rows[partial.n++]={v,d,j,r.c,r.q,color,r.s};
+                note();
+                dfs(i-1,v,r.q,allow);
+                partial.n=saved;
+                a.initial[v]=color;
+                if(bind)--nbind;
+            };
+            if(id>=0){
+              if(color>=0)old(id);
+              else for(int j=id,k=0;j>=0&&k++<PROBE_FAN&&used<budget;j=list[j]){
+                 old(j);
+                 if((allow?best1.n:best0.n)==GAP56_DEPTH)break;
+              }
+            }else if(id==-1&&allow&&partial.gap<0&&partial.n>0&&i>0&&partial.n+1<GAP56_DEPTH
+                     &&used<budget){
+                // Only bridge an unavailable reverse transition. A new input
+                // color is the exact next free slot of the selected input state.
+                if(least<0)least=int(min_element(load.begin(),load.end())-load.begin());
+                array<int,GAP56_STATES> opts;const int n=candidates(i,v,state,opts);
+                for(int k=0;k<n&&used<budget&&best1.n<GAP56_DEPTH;++k){
+                    ++used;++meter.fresh;
+                    const int q=opts[k],at=partial.n;
+                    partial.gap=at;
+                    partial.rows[partial.n++]={v,d,-1,load[q],q,color,state};
+                    a.initial[v]=load[q];
+                    dfs(i-1,v,q,true);
+                    a.initial[v]=color;
+                    partial.n=at;partial.gap=-1;
+                }
+            }
+        };
+        // The known parent edge is visited first, then all other edges in the
+        // official shortest-DAG adjacency order under the same node ceiling.
+        const int preferred=p.positions[i];
+        road.from(i,dest,[&](int v,int d){if(v==preferred)edge(v,d);});
+        road.from(i,dest,[&](int v,int d){if(v!=preferred)edge(v,d);});
+    }
+    Plan run(int i,int v,int s){
+        static_assert(GAP56_DEPTH>=3&&GAP56_DEPTH<=7);
+        ++meter.calls;
+        partial={};best0={};best1={};nbind=0;least=-1;
+        budget=GAP56_ZERO;used=0;
+        dfs(i,v,s,false);
+        meter.nodes0+=used;meter.zero+=best0.n;
+        if(best0.n<1||best0.n>=GAP56_DEPTH-1||i<2)return {};
+        if(preserve){palette=*max_element(load.begin(),load.end());if(palette==0)return {};}
+        budget=GAP56_NODES;used=0;
+        dfs(i,v,s,true);
+        meter.nodes1+=used;meter.plus+=best1.n;
+        assert(nbind==0&&partial.n==0&&partial.gap==-1);
+        meter.rollback++;
+        meter.witness+=best1.n>0;
+        if(best1.reuse()<=best0.n)return {};
+        ++meter.better;meter.saves+=best1.reuse()-best0.n;
+        return best1;
+    }
+};
+}

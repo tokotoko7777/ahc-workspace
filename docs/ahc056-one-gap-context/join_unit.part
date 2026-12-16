@@ -1,0 +1,67 @@
+int main(){
+    auto grid=[](int n){
+      Problem p;p.n=n;p.t=0;p.adj.resize(n*n);
+      for(int i=0;i<n*n;++i){
+         auto a=[&](int j){p.adj[i].push_back(j);p.adj[j].push_back(i);};
+         if(i/n)a(i-n);if(i%n)a(i-1);
+      }
+      return p;
+    };
+    {
+      auto p=grid(3);p.k=3;p.t=3;p.stops={0,4,5};p.positions={0,1,4};p.dirs={3,1,3};
+      Program q{3,2,vector<int>(9,2),{{0,0,0,1,3},{1,1,0,0,1},{2,0,2,0,3}}};
+      q.initial[0]=0;q.initial[1]=1;
+      vector<vector<int>> dist;
+      for(int z:{4,5})dist.push_back(graph_bfs(p.adj,z).distance);
+      join56::Meter m;
+      auto c=join56::once(p,q,dist,Clock::now()+chrono::seconds(1),m);
+      assert(c&&c->cost()==3&&m.better==1&&m.rejoined>=1);
+      auto z=exercised(p,*c,false);
+      assert(z.length==3&&z.digest!=exercised(p,q,false).digest);
+      join56::Indices idx(q);auto f=join56::decode(p,q,idx);auto a=q.initial;
+      join56::Lift x(p,q,f,idx,dist,m,a,0,2);
+      assert(x.matches(0,{0,0,0,0,1})&&a==q.initial);
+    }
+    mt19937 rn(1454602);
+    int count=0,agree=0,oldm=0;
+    for(int it=0;it<240;++it){
+        auto p=grid(4+rn()%3);
+        int n=p.n*p.n;
+        vector<int> g(n);iota(g.begin(),g.end(),0);shuffle(g.begin(),g.end(),rn);
+        p.k=8+rn()%min(n-7,10);p.stops.assign(g.begin(),g.begin()+p.k);
+        vector<vector<int>> dist;
+        for(int j=1;j<p.k;++j){dist.push_back(graph_bfs(p.adj,p.stops[j]).distance);p.t+=dist.back()[p.stops[j-1]];}
+        p.reroute(dist,405+it,true);Road056 road(p);WildCompile w(p.t);
+        auto a=w.compile(p,2+rn()%4,WILD_STYLE,&road);
+        auto b=join56::compact(p,a);
+        assert(exercised(p,b,false).digest==exercised(p,a,false).digest);
+        oldm+=a.cost()-b.cost();
+        join56::Indices idx(b);const auto f=join56::decode(p,b,idx);
+        auto board=b.initial;
+        for(int i=0;i+2<f.length;++i){
+            const int id=f.rule[i],r=min(i+5,f.length);
+            const auto base=b.rules[id];
+            if(idx.first[id]==i&&idx.last[id]<r){
+                join56::Meter m;join56::Lift x(p,b,f,idx,dist,m,board,i,r);
+                for(int j=0;j<18;++j){
+                    auto alt=base;
+                    if(j){
+                        alt.a=rn()%b.C;alt.s=rn()%b.Q;alt.d=rn()%4;
+                    }
+                    auto initial=board;
+                    const bool ok=x.matches(id,alt);
+                    assert(initial==board);++count;
+                    if(!ok)continue;
+                    auto z=b;z.rules[id]=alt;
+                    const auto r0=exercised(p,z,false);assert(r0.length==f.length);
+                    join56::Indices ix(z);const auto h=join56::decode(p,z,ix);
+                    for(int l=0;l<i;++l)assert(f.pos[l]==h.pos[l]&&f.q[l]==h.q[l]&&f.color[l]==h.color[l]);
+                    for(int l=r;l<f.length;++l)assert(f.pos[l]==h.pos[l]&&f.q[l]==h.q[l]&&f.color[l]==h.color[l]);
+                    ++agree;
+                }
+            }
+            board[f.pos[i]]=base.a;
+        }
+    }
+    cout<<"240 random robots, "<<count<<" candidate patches, "<<agree<<" exact rejoins independently replayed, "<<oldm<<" labels dropped by pure normalization\n";
+}

@@ -1,0 +1,243 @@
+constrained-natural
+base             28 score   1123 C/Q 522/601 rules 12126 cpu 10.5861 max 0.672987 ctx [] road [774343, 11441240] fixed [] gap [] join [] trail []
+ vs more          all     28 1120->1123 +0.27% trim=+4 geo=1.0022 1W23T4L worst=+1 cpu=12.8508->10.5861 moves-same=23 byte-same=23
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.1675->3.5739 moves-same=6 byte-same=6
+ vs more          Xle2000 21 698->700 +0.29% trim=+3 geo=1.0021 1W17T3L worst=+1 cpu=8.6833->7.0121 moves-same=17 byte-same=17
+more             28 score   1120 C/Q 515/605 rules 12059 cpu 12.8508 max 0.758833 ctx [] road [1027556, 15158863] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [1123, 1120, 3153]
+ vs base          all     28 1123->1120 -0.27% trim=-2 geo=0.9978 4W23T1L worst=+1 cpu=10.5861->12.8508 moves-same=23 byte-same=23
+ vs base          Xgt2000  7 423->422 -0.24% trim=+0 geo=0.9973 1W6T0L worst=+0 cpu=3.5739->4.1675 moves-same=6 byte-same=6
+ vs base          Xle2000 21 700->698 -0.29% trim=-1 geo=0.9980 3W17T1L worst=+1 cpu=7.0121->8.6833 moves-same=17 byte-same=17
+balanced         28 score   1121 C/Q 515/606 rules 12055 cpu 12.7284 max 0.734147 ctx [] road [1145759, 14539934] fixed [] gap [559195, 941921, 955103, 3288013, 4211076, 686004, 223022, 216719, 216719, 355442, 216719, 0, 253393] join [] trail [1121, 1121, 3197]
+ vs base          all     28 1123->1121 -0.18% trim=-1 geo=0.9981 2W26T0L worst=+0 cpu=10.5861->12.7284 moves-same=25 byte-same=25
+ vs base          Xgt2000  7 423->423 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5739->4.0955 moves-same=6 byte-same=6
+ vs base          Xle2000 21 700->698 -0.29% trim=-1 geo=0.9974 2W19T0L worst=+0 cpu=7.0121->8.6329 moves-same=19 byte-same=19
+ vs more          all     28 1120->1121 +0.09% trim=+2 geo=1.0003 1W25T2L worst=+1 cpu=12.8508->12.7284 moves-same=23 byte-same=23
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.1675->4.0955 moves-same=5 byte-same=5
+ vs more          Xle2000 21 698->698 +0.00% trim=+1 geo=0.9995 1W19T1L worst=+1 cpu=8.6833->8.6329 moves-same=18 byte-same=18
+deplete          28 score   1123 C/Q 517/606 rules 12112 cpu 10.7756 max 0.679465 ctx [] road [804364, 11879029] fixed [] gap [] join [335856, 6235, 276295, 6, 6, 0, 0, 0] trail []
+ vs base          all     28 1123->1123 +0.00% trim=+1 geo=1.0001 1W26T1L worst=+1 cpu=10.5861->10.7756 moves-same=26 byte-same=1
+ vs base          Xgt2000  7 423->423 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5739->3.6796 moves-same=7 byte-same=0
+ vs base          Xle2000 21 700->700 +0.00% trim=+1 geo=1.0001 1W19T1L worst=+1 cpu=7.0121->7.0959 moves-same=19 byte-same=1
+ vs more          all     28 1120->1123 +0.27% trim=+3 geo=1.0023 0W25T3L worst=+1 cpu=12.8508->10.7756 moves-same=25 byte-same=1
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.1675->3.6796 moves-same=6 byte-same=0
+ vs more          Xle2000 21 698->700 +0.29% trim=+2 geo=1.0021 0W19T2L worst=+1 cpu=8.6833->7.0959 moves-same=19 byte-same=1
+runs 112 maxwall (0.758833204, 'constrained-natural', 'more', '0019')
+constrained-stress
+base             16 score   1221 C/Q 527/694 rules 22575 cpu 12.3049 max 1.279891 ctx [] road [323374, 3632872] fixed [] gap [] join [] trail []
+ vs more          all     16 1214->1221 +0.58% trim=+7 geo=1.0057 0W9T7L worst=+1 cpu=13.5782->12.3049 moves-same=9 byte-same=9
+ vs more          Xgt2000 16 1214->1221 +0.58% trim=+7 geo=1.0057 0W9T7L worst=+1 cpu=13.5782->12.3049 moves-same=9 byte-same=9
+more             16 score   1214 C/Q 544/670 rules 22612 cpu 13.5782 max 1.363829 ctx [] road [441075, 4928543] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [1220, 1214, 286]
+ vs base          all     16 1221->1214 -0.57% trim=-6 geo=0.9944 7W9T0L worst=+0 cpu=12.3049->13.5782 moves-same=9 byte-same=9
+ vs base          Xgt2000 16 1221->1214 -0.57% trim=-6 geo=0.9944 7W9T0L worst=+0 cpu=12.3049->13.5782 moves-same=9 byte-same=9
+balanced         16 score   1220 C/Q 531/689 rules 22554 cpu 13.4527 max 1.336446 ctx [] road [487331, 4420740] fixed [] gap [243622, 341149, 480769, 1245720, 2189569, 357382, 113551, 111754, 111754, 178945, 111754, 0, 120080] join [] trail [1220, 1220, 282]
+ vs base          all     16 1221->1220 -0.08% trim=+0 geo=0.9993 1W15T0L worst=+0 cpu=12.3049->13.4527 moves-same=14 byte-same=14
+ vs base          Xgt2000 16 1221->1220 -0.08% trim=+0 geo=0.9993 1W15T0L worst=+0 cpu=12.3049->13.4527 moves-same=14 byte-same=14
+ vs more          all     16 1214->1220 +0.49% trim=+6 geo=1.0050 0W10T6L worst=+1 cpu=13.5782->13.4527 moves-same=9 byte-same=9
+ vs more          Xgt2000 16 1214->1220 +0.49% trim=+6 geo=1.0050 0W10T6L worst=+1 cpu=13.5782->13.4527 moves-same=9 byte-same=9
+deplete          16 score   1220 C/Q 529/691 rules 22589 cpu 12.3478 max 1.301778 ctx [] road [332230, 3735378] fixed [] gap [] join [592456, 5220, 395807, 4, 4, 0, 0, 0] trail []
+ vs base          all     16 1221->1220 -0.08% trim=+0 geo=0.9993 1W15T0L worst=+0 cpu=12.3049->12.3478 moves-same=15 byte-same=0
+ vs base          Xgt2000 16 1221->1220 -0.08% trim=+0 geo=0.9993 1W15T0L worst=+0 cpu=12.3049->12.3478 moves-same=15 byte-same=0
+ vs more          all     16 1214->1220 +0.49% trim=+6 geo=1.0050 0W10T6L worst=+1 cpu=13.5782->12.3478 moves-same=10 byte-same=0
+ vs more          Xgt2000 16 1214->1220 +0.49% trim=+6 geo=1.0050 0W10T6L worst=+1 cpu=13.5782->12.3478 moves-same=10 byte-same=0
+runs 64 maxwall (1.363828843, 'constrained-stress', 'more', '0010')
+fixed-rematch
+fixBase           8 score    399 C/Q 160/239 rules 5292 cpu 1.6498 max 0.610248 ctx [] road [] fixed [595, 399, 224, 11624, 149560, 75705332965567364599, 4080684, 362420, 0] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail []
+fixShadow         8 score    399 C/Q 160/239 rules 5292 cpu 1.7598 max 0.647891 ctx [] road [] fixed [595, 399, 224, 11624, 149560, 75705332965567364599, 4080684, 362420, 0] gap [127848, 227447, 282242, 795673, 1227009, 193909, 64878, 63816, 0, 107044, 0, 0, 68073] join [] trail []
+fixCommit         8 score    406 C/Q 177/229 rules 5631 cpu 1.6318 max 0.626692 ctx [] road [] fixed [595, 406, 224, 11845, 158533, 90188761412465995523, 2778368, 353447, 0] gap [103641, 164371, 201042, 587964, 885907, 141302, 46705, 45876, 45876, 76035, 45876, 0, 49197] join [] trail []
+fixHint           8 score    397 C/Q 165/232 rules 5231 cpu 1.7772 max 0.672590 ctx [] road [] fixed [595, 397, 224, 11635, 149831, 92131426990734454522, 3843187, 362149, 0] gap [127848, 227369, 280697, 795131, 1222343, 192932, 64554, 63470, 63470, 106205, 0, 0, 67716] join [] trail []
+fixBalanced       8 score    408 C/Q 167/241 rules 5640 cpu 1.6207 max 0.619819 ctx [] road [] fixed [595, 408, 224, 11818, 158444, 81383210223123399267, 2782739, 353536, 0] gap [103679, 165305, 199957, 590655, 882621, 140395, 46405, 45517, 45517, 75085, 45517, 0, 49437] join [] trail []
+runs 40 maxwall (0.672590076, 'fixed-rematch', 'fixHint', '0002')
+fixed
+fixBase           8 score    399 C/Q 160/239 rules 5292 cpu 1.5719 max 0.592357 ctx [] road [] fixed [595, 399, 224, 11624, 149560, 75705332965567364599, 4080684, 362420, 0] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail []
+fixShadow         8 score    399 C/Q 160/239 rules 5292 cpu 1.7074 max 0.651402 ctx [] road [] fixed [595, 399, 224, 11624, 149560, 75705332965567364599, 4080684, 362420, 0] gap [127848, 227447, 282242, 795673, 1227009, 193909, 64878, 63816, 0, 107044, 0, 0, 68073] join [] trail []
+fixCommit         8 score    406 C/Q 177/229 rules 5631 cpu 1.5353 max 0.588619 ctx [] road [] fixed [595, 406, 224, 11845, 158533, 90188761412465995523, 2778368, 353447, 0] gap [103641, 164371, 201042, 587964, 885907, 141302, 46705, 45876, 45876, 76035, 45876, 0, 49197] join [] trail []
+runs 24 maxwall (0.651402296, 'fixed', 'fixShadow', '0002')
+gap-natural
+base             28 score   1121 C/Q 522/599 rules 12067 cpu 10.5247 max 0.728132 ctx [] road [810040, 11917809] fixed [] gap [] join [] trail []
+ vs more          all     28 1117->1121 +0.36% trim=+4 geo=1.0029 0W24T4L worst=+1 cpu=12.7340->10.5247 moves-same=24 byte-same=24
+ vs more          Xgt2000  7 420->422 +0.48% trim=+2 geo=1.0049 0W5T2L worst=+1 cpu=4.0797->3.5751 moves-same=5 byte-same=5
+ vs more          Xle2000 21 697->699 +0.29% trim=+2 geo=1.0022 0W19T2L worst=+1 cpu=8.6543->6.9495 moves-same=19 byte-same=19
+more             28 score   1117 C/Q 523/594 rules 12045 cpu 12.7340 max 0.780266 ctx [] road [1085523, 15980442] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [1120, 1117, 3425]
+ vs base          all     28 1121->1117 -0.36% trim=-3 geo=0.9971 4W24T0L worst=+0 cpu=10.5247->12.7340 moves-same=24 byte-same=24
+ vs base          Xgt2000  7 422->420 -0.47% trim=-1 geo=0.9951 2W5T0L worst=+0 cpu=3.5751->4.0797 moves-same=5 byte-same=5
+ vs base          Xle2000 21 699->697 -0.29% trim=-1 geo=0.9978 2W19T0L worst=+0 cpu=6.9495->8.6543 moves-same=19 byte-same=19
+moreTiny         28 score   1120 C/Q 525/595 rules 12086 cpu 12.7668 max 0.770409 ctx [] road [1031801, 15223152] fixed [] gap [] join [] trail []
+ vs base          all     28 1121->1120 -0.09% trim=+0 geo=0.9991 1W27T0L worst=+0 cpu=10.5247->12.7668 moves-same=26 byte-same=26
+ vs base          Xgt2000  7 422->422 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5751->4.1298 moves-same=7 byte-same=7
+ vs base          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9989 1W20T0L worst=+0 cpu=6.9495->8.6370 moves-same=19 byte-same=19
+ vs more          all     28 1117->1120 +0.27% trim=+3 geo=1.0020 0W25T3L worst=+1 cpu=12.7340->12.7668 moves-same=24 byte-same=24
+ vs more          Xgt2000  7 420->422 +0.48% trim=+2 geo=1.0049 0W5T2L worst=+1 cpu=4.0797->4.1298 moves-same=5 byte-same=5
+ vs more          Xle2000 21 697->698 +0.14% trim=+1 geo=1.0010 0W20T1L worst=+1 cpu=8.6543->8.6370 moves-same=19 byte-same=19
+shadow           28 score   1120 C/Q 517/603 rules 12066 cpu 12.7686 max 0.760018 ctx [] road [1000838, 14784717] fixed [] gap [525925, 974225, 1027932, 3339688, 4437242, 719309, 237849, 232048, 0, 386406, 0, 0, 259719] join [] trail [1122, 1120, 2461]
+ vs base          all     28 1121->1120 -0.09% trim=+0 geo=0.9994 3W23T2L worst=+1 cpu=10.5247->12.7686 moves-same=23 byte-same=23
+ vs base          Xgt2000  7 422->422 +0.00% trim=+1 geo=0.9994 1W5T1L worst=+1 cpu=3.5751->4.0993 moves-same=5 byte-same=5
+ vs base          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9994 2W18T1L worst=+1 cpu=6.9495->8.6694 moves-same=18 byte-same=18
+ vs more          all     28 1117->1120 +0.27% trim=+3 geo=1.0023 0W26T2L worst=+2 cpu=12.7340->12.7686 moves-same=26 byte-same=26
+ vs more          Xgt2000  7 420->422 +0.48% trim=+2 geo=1.0043 0W6T1L worst=+2 cpu=4.0797->4.0993 moves-same=6 byte-same=6
+ vs more          Xle2000 21 697->698 +0.14% trim=+1 geo=1.0016 0W20T1L worst=+1 cpu=8.6543->8.6694 moves-same=20 byte-same=20
+commit           28 score   1120 C/Q 522/598 rules 12075 cpu 12.7902 max 0.785605 ctx [] road [1180591, 14807457] fixed [] gap [586257, 980189, 1030836, 3432096, 4503002, 734401, 240165, 233658, 233658, 386037, 233658, 0, 265816] join [] trail [1120, 1120, 3289]
+ vs base          all     28 1121->1120 -0.09% trim=+0 geo=0.9991 1W27T0L worst=+0 cpu=10.5247->12.7902 moves-same=27 byte-same=27
+ vs base          Xgt2000  7 422->422 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5751->4.1310 moves-same=7 byte-same=7
+ vs base          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9989 1W20T0L worst=+0 cpu=6.9495->8.6592 moves-same=20 byte-same=20
+ vs more          all     28 1117->1120 +0.27% trim=+3 geo=1.0020 0W25T3L worst=+1 cpu=12.7340->12.7902 moves-same=25 byte-same=25
+ vs more          Xgt2000  7 420->422 +0.48% trim=+2 geo=1.0049 0W5T2L worst=+1 cpu=4.0797->4.1310 moves-same=5 byte-same=5
+ vs more          Xle2000 21 697->698 +0.14% trim=+1 geo=1.0010 0W20T1L worst=+1 cpu=8.6543->8.6592 moves-same=20 byte-same=20
+runs 140 maxwall (0.785604936, 'gap-natural', 'commit', '0019')
+gap-probe
+base              8 score    353 C/Q 170/183 rules 4476 cpu 3.5393 max 1.021270 ctx [] road [195915, 2875767] fixed [] gap [] join [] trail []
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0765->3.5393 moves-same=6 byte-same=6
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0439->1.9100 moves-same=3 byte-same=3
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0326->1.6293 moves-same=3 byte-same=3
+more              8 score    352 C/Q 165/187 rules 4449 cpu 4.0765 max 0.991902 ctx [] road [275710, 4010156] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [353, 352, 999]
+ vs base          all      8 353->352 -0.28% trim=+0 geo=0.9968 1W7T0L worst=+0 cpu=3.5393->4.0765 moves-same=6 byte-same=6
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.9100->2.0439 moves-same=3 byte-same=3
+ vs base          Xle2000  5 156->155 -0.64% trim=+0 geo=0.9949 1W4T0L worst=+0 cpu=1.6293->2.0326 moves-same=3 byte-same=3
+moreTiny          8 score    353 C/Q 170/183 rules 4476 cpu 4.0702 max 1.000912 ctx [] road [258368, 3741892] fixed [] gap [] join [] trail []
+ vs base          all      8 353->353 +0.00% trim=+0 geo=1.0000 0W8T0L worst=+0 cpu=3.5393->4.0702 moves-same=8 byte-same=8
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.9100->2.0494 moves-same=3 byte-same=3
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6293->2.0208 moves-same=5 byte-same=5
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0765->4.0702 moves-same=6 byte-same=6
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0439->2.0494 moves-same=3 byte-same=3
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0326->2.0208 moves-same=3 byte-same=3
+shadow            8 score    353 C/Q 170/183 rules 4476 cpu 4.0710 max 1.006802 ctx [] road [259372, 3774260] fixed [] gap [158682, 265133, 312840, 920290, 1379342, 229867, 73553, 71511, 0, 117349, 0, 0, 80631] join [] trail [353, 353, 770]
+ vs base          all      8 353->353 +0.00% trim=+0 geo=1.0000 0W8T0L worst=+0 cpu=3.5393->4.0710 moves-same=8 byte-same=8
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.9100->2.0419 moves-same=3 byte-same=3
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6293->2.0291 moves-same=5 byte-same=5
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0765->4.0710 moves-same=6 byte-same=6
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0439->2.0419 moves-same=3 byte-same=3
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0326->2.0291 moves-same=3 byte-same=3
+commit            8 score    353 C/Q 170/183 rules 4476 cpu 4.1309 max 1.062173 ctx [] road [294579, 3672922] fixed [] gap [172528, 260129, 303113, 920844, 1347976, 227265, 71891, 69627, 69627, 113509, 69627, 0, 80175] join [] trail [353, 353, 987]
+ vs base          all      8 353->353 +0.00% trim=+0 geo=1.0000 0W8T0L worst=+0 cpu=3.5393->4.1309 moves-same=8 byte-same=8
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.9100->2.1033 moves-same=3 byte-same=3
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6293->2.0276 moves-same=5 byte-same=5
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0765->4.1309 moves-same=6 byte-same=6
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0439->2.1033 moves-same=3 byte-same=3
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0326->2.0276 moves-same=3 byte-same=3
+runs 40 maxwall (1.062173377, 'gap-probe', 'commit', '0007')
+gap-stress
+base             16 score   1219 C/Q 533/686 rules 22590 cpu 12.2205 max 1.273343 ctx [] road [330062, 3712807] fixed [] gap [] join [] trail []
+ vs more          all     16 1215->1219 +0.33% trim=+5 geo=1.0037 2W8T6L worst=+1 cpu=13.4697->12.2205 moves-same=7 byte-same=7
+ vs more          Xgt2000 16 1215->1219 +0.33% trim=+5 geo=1.0037 2W8T6L worst=+1 cpu=13.4697->12.2205 moves-same=7 byte-same=7
+more             16 score   1215 C/Q 541/674 rules 22607 cpu 13.4697 max 1.321166 ctx [] road [428759, 4804696] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [1222, 1215, 278]
+ vs base          all     16 1219->1215 -0.33% trim=-3 geo=0.9963 6W8T2L worst=+1 cpu=12.2205->13.4697 moves-same=7 byte-same=7
+ vs base          Xgt2000 16 1219->1215 -0.33% trim=-3 geo=0.9963 6W8T2L worst=+1 cpu=12.2205->13.4697 moves-same=7 byte-same=7
+moreTiny         16 score   1217 C/Q 537/680 rules 22595 cpu 13.5914 max 1.304550 ctx [] road [425756, 4788187] fixed [] gap [] join [] trail []
+ vs base          all     16 1219->1217 -0.16% trim=-1 geo=0.9986 2W14T0L worst=+0 cpu=12.2205->13.5914 moves-same=13 byte-same=13
+ vs base          Xgt2000 16 1219->1217 -0.16% trim=-1 geo=0.9986 2W14T0L worst=+0 cpu=12.2205->13.5914 moves-same=13 byte-same=13
+ vs more          all     16 1215->1217 +0.16% trim=+3 geo=1.0023 3W8T5L worst=+1 cpu=13.4697->13.5914 moves-same=5 byte-same=5
+ vs more          Xgt2000 16 1215->1217 +0.16% trim=+3 geo=1.0023 3W8T5L worst=+1 cpu=13.4697->13.5914 moves-same=5 byte-same=5
+shadow           16 score   1219 C/Q 530/689 rules 22541 cpu 13.7200 max 1.387179 ctx [] road [417418, 4673793] fixed [] gap [226826, 361307, 516232, 1283311, 2324022, 375391, 120583, 118713, 0, 193764, 0, 0, 125536] join [] trail [1222, 1219, 220]
+ vs base          all     16 1219->1219 +0.00% trim=+1 geo=0.9995 2W12T2L worst=+1 cpu=12.2205->13.7200 moves-same=11 byte-same=11
+ vs base          Xgt2000 16 1219->1219 +0.00% trim=+1 geo=0.9995 2W12T2L worst=+1 cpu=12.2205->13.7200 moves-same=11 byte-same=11
+ vs more          all     16 1215->1219 +0.33% trim=+5 geo=1.0032 1W10T5L worst=+1 cpu=13.4697->13.7200 moves-same=10 byte-same=10
+ vs more          Xgt2000 16 1215->1219 +0.33% trim=+5 geo=1.0032 1W10T5L worst=+1 cpu=13.4697->13.7200 moves-same=10 byte-same=10
+commit           16 score   1222 C/Q 525/697 rules 22579 cpu 13.4498 max 1.295178 ctx [] road [496927, 4405450] fixed [] gap [258654, 363591, 518597, 1329990, 2351219, 382277, 122083, 120097, 120097, 193597, 120097, 0, 128011] join [] trail [1222, 1222, 305]
+ vs base          all     16 1219->1222 +0.25% trim=+3 geo=1.0022 0W13T3L worst=+1 cpu=12.2205->13.4498 moves-same=13 byte-same=13
+ vs base          Xgt2000 16 1219->1222 +0.25% trim=+3 geo=1.0022 0W13T3L worst=+1 cpu=12.2205->13.4498 moves-same=13 byte-same=13
+ vs more          all     16 1215->1222 +0.58% trim=+8 geo=1.0059 1W7T8L worst=+1 cpu=13.4697->13.4498 moves-same=7 byte-same=7
+ vs more          Xgt2000 16 1215->1222 +0.58% trim=+8 geo=1.0059 1W7T8L worst=+1 cpu=13.4697->13.4498 moves-same=7 byte-same=7
+runs 80 maxwall (1.387178893, 'gap-stress', 'shadow', '0000')
+refine-natural
+base             28 score   1121 C/Q 521/600 rules 12098 cpu 10.5232 max 0.710703 ctx [] road [822000, 12112589] fixed [] gap [] join [] trail []
+ vs more          all     28 1121->1121 +0.00% trim=+1 geo=0.9994 2W24T2L worst=+1 cpu=12.9233->10.5232 moves-same=23 byte-same=23
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.2905->3.5882 moves-same=6 byte-same=6
+ vs more          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9983 2W18T1L worst=+1 cpu=8.6328->6.9351 moves-same=17 byte-same=17
+more             28 score   1121 C/Q 517/604 rules 12058 cpu 12.9233 max 0.830051 ctx [] road [1072746, 15800192] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [1123, 1121, 3320]
+ vs base          all     28 1121->1121 +0.00% trim=+1 geo=1.0006 2W24T2L worst=+1 cpu=10.5232->12.9233 moves-same=23 byte-same=23
+ vs base          Xgt2000  7 423->422 -0.24% trim=+0 geo=0.9973 1W6T0L worst=+0 cpu=3.5882->4.2905 moves-same=6 byte-same=6
+ vs base          Xle2000 21 698->699 +0.14% trim=+2 geo=1.0017 1W18T2L worst=+1 cpu=6.9351->8.6328 moves-same=17 byte-same=17
+hint             28 score   1121 C/Q 517/604 rules 12084 cpu 12.7843 max 0.779573 ctx [] road [1039493, 14795325] fixed [] gap [547867, 1012675, 1080316, 3475958, 4671910, 755626, 249831, 243787, 243787, 405923, 0, 0, 272326] join [] trail [1122, 1121, 2596]
+ vs base          all     28 1121->1121 +0.00% trim=+1 geo=1.0004 1W26T1L worst=+1 cpu=10.5232->12.7843 moves-same=25 byte-same=25
+ vs base          Xgt2000  7 423->423 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5882->4.1634 moves-same=7 byte-same=7
+ vs base          Xle2000 21 698->698 +0.00% trim=+1 geo=1.0005 1W19T1L worst=+1 cpu=6.9351->8.6210 moves-same=18 byte-same=18
+ vs more          all     28 1121->1121 +0.00% trim=+1 geo=0.9998 1W26T1L worst=+1 cpu=12.9233->12.7843 moves-same=25 byte-same=25
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.2905->4.1634 moves-same=6 byte-same=6
+ vs more          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9989 1W20T0L worst=+0 cpu=8.6328->8.6210 moves-same=19 byte-same=19
+compact          28 score   1121 C/Q 520/601 rules 12095 cpu 10.4983 max 0.718190 ctx [] road [811434, 11879352] fixed [] gap [] join [0, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all     28 1121->1121 +0.00% trim=+0 geo=1.0000 0W28T0L worst=+0 cpu=10.5232->10.4983 moves-same=27 byte-same=1
+ vs base          Xgt2000  7 423->423 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5882->3.5366 moves-same=7 byte-same=0
+ vs base          Xle2000 21 698->698 +0.00% trim=+0 geo=1.0000 0W21T0L worst=+0 cpu=6.9351->6.9617 moves-same=20 byte-same=1
+ vs more          all     28 1121->1121 +0.00% trim=+1 geo=0.9994 2W24T2L worst=+1 cpu=12.9233->10.4983 moves-same=24 byte-same=1
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.2905->3.5366 moves-same=6 byte-same=0
+ vs more          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9983 2W18T1L worst=+1 cpu=8.6328->6.9617 moves-same=18 byte-same=1
+rejoin           28 score   1122 C/Q 520/602 rules 12075 cpu 10.5065 max 0.666985 ctx [] road [813065, 11944703] fixed [] gap [] join [41982, 2, 108, 0, 0, 0, 0, 0] trail []
+ vs base          all     28 1121->1122 +0.09% trim=+1 geo=1.0009 0W27T1L worst=+1 cpu=10.5232->10.5065 moves-same=25 byte-same=1
+ vs base          Xgt2000  7 423->423 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5882->3.5378 moves-same=6 byte-same=0
+ vs base          Xle2000 21 698->699 +0.14% trim=+1 geo=1.0011 0W20T1L worst=+1 cpu=6.9351->6.9686 moves-same=19 byte-same=1
+ vs more          all     28 1121->1122 +0.09% trim=+2 geo=1.0003 1W25T2L worst=+1 cpu=12.9233->10.5065 moves-same=24 byte-same=1
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.2905->3.5378 moves-same=5 byte-same=0
+ vs more          Xle2000 21 699->699 +0.00% trim=+1 geo=0.9995 1W19T1L worst=+1 cpu=8.6328->6.9686 moves-same=19 byte-same=1
+rejoinPaint      28 score   1121 C/Q 520/601 rules 12095 cpu 10.5094 max 0.664916 ctx [] road [812792, 11965110] fixed [] gap [] join [41982, 5, 118, 0, 0, 0, 0, 0] trail []
+ vs base          all     28 1121->1121 +0.00% trim=+0 geo=1.0000 0W28T0L worst=+0 cpu=10.5232->10.5094 moves-same=27 byte-same=1
+ vs base          Xgt2000  7 423->423 +0.00% trim=+0 geo=1.0000 0W7T0L worst=+0 cpu=3.5882->3.5795 moves-same=7 byte-same=0
+ vs base          Xle2000 21 698->698 +0.00% trim=+0 geo=1.0000 0W21T0L worst=+0 cpu=6.9351->6.9300 moves-same=20 byte-same=1
+ vs more          all     28 1121->1121 +0.00% trim=+1 geo=0.9994 2W24T2L worst=+1 cpu=12.9233->10.5094 moves-same=24 byte-same=1
+ vs more          Xgt2000  7 422->423 +0.24% trim=+1 geo=1.0027 0W6T1L worst=+1 cpu=4.2905->3.5795 moves-same=6 byte-same=0
+ vs more          Xle2000 21 699->698 -0.14% trim=+0 geo=0.9983 2W18T1L worst=+1 cpu=8.6328->6.9300 moves-same=18 byte-same=1
+runs 168 maxwall (0.830051428, 'refine-natural', 'more', '0025')
+refine-probe
+base              8 score    353 C/Q 167/186 rules 4461 cpu 3.4132 max 0.912898 ctx [] road [202103, 2903933] fixed [] gap [] join [] trail []
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0815->3.4132 moves-same=5 byte-same=5
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0609->1.8042 moves-same=2 byte-same=2
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0206->1.6090 moves-same=3 byte-same=3
+more              8 score    352 C/Q 173/179 rules 4528 cpu 4.0815 max 0.995810 ctx [] road [267860, 3854998] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [353, 352, 935]
+ vs base          all      8 353->352 -0.28% trim=+0 geo=0.9968 1W7T0L worst=+0 cpu=3.4132->4.0815 moves-same=5 byte-same=5
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.8042->2.0609 moves-same=2 byte-same=2
+ vs base          Xle2000  5 156->155 -0.64% trim=+0 geo=0.9949 1W4T0L worst=+0 cpu=1.6090->2.0206 moves-same=3 byte-same=3
+hint              8 score    354 C/Q 170/184 rules 4476 cpu 4.0843 max 0.951120 ctx [] road [244135, 3381267] fixed [] gap [145186, 239534, 285202, 832262, 1257793, 210580, 67171, 65334, 65334, 106715, 0, 0, 73977] join [] trail [354, 354, 695]
+ vs base          all      8 353->354 +0.28% trim=+1 geo=1.0021 0W7T1L worst=+1 cpu=3.4132->4.0843 moves-same=6 byte-same=6
+ vs base          Xgt2000  3 197->198 +0.51% trim=+1 geo=1.0057 0W2T1L worst=+1 cpu=1.8042->2.0467 moves-same=2 byte-same=2
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6090->2.0375 moves-same=4 byte-same=4
+ vs more          all      8 352->354 +0.57% trim=+2 geo=1.0053 0W6T2L worst=+1 cpu=4.0815->4.0843 moves-same=5 byte-same=5
+ vs more          Xgt2000  3 197->198 +0.51% trim=+1 geo=1.0057 0W2T1L worst=+1 cpu=2.0609->2.0467 moves-same=1 byte-same=1
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0206->2.0375 moves-same=4 byte-same=4
+compact           8 score    353 C/Q 170/183 rules 4476 cpu 3.4239 max 0.936290 ctx [] road [197236, 2855416] fixed [] gap [] join [0, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all      8 353->353 +0.00% trim=+0 geo=1.0000 0W8T0L worst=+0 cpu=3.4132->3.4239 moves-same=7 byte-same=2
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.8042->1.7955 moves-same=3 byte-same=1
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6090->1.6284 moves-same=4 byte-same=1
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0815->3.4239 moves-same=6 byte-same=2
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0609->1.7955 moves-same=2 byte-same=1
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0206->1.6284 moves-same=4 byte-same=1
+rejoin            8 score    353 C/Q 167/186 rules 4461 cpu 3.3913 max 0.869524 ctx [] road [196703, 2850485] fixed [] gap [] join [14789, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all      8 353->353 +0.00% trim=+0 geo=1.0000 0W8T0L worst=+0 cpu=3.4132->3.3913 moves-same=8 byte-same=2
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.8042->1.7569 moves-same=3 byte-same=1
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6090->1.6344 moves-same=5 byte-same=1
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0815->3.3913 moves-same=5 byte-same=2
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0609->1.7569 moves-same=2 byte-same=1
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0206->1.6344 moves-same=3 byte-same=1
+rejoinPaint       8 score    353 C/Q 170/183 rules 4476 cpu 3.4303 max 0.917576 ctx [] road [197869, 2845347] fixed [] gap [] join [14789, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all      8 353->353 +0.00% trim=+0 geo=1.0000 0W8T0L worst=+0 cpu=3.4132->3.4303 moves-same=7 byte-same=2
+ vs base          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=1.8042->1.7809 moves-same=3 byte-same=1
+ vs base          Xle2000  5 156->156 +0.00% trim=+0 geo=1.0000 0W5T0L worst=+0 cpu=1.6090->1.6494 moves-same=4 byte-same=1
+ vs more          all      8 352->353 +0.28% trim=+1 geo=1.0032 0W7T1L worst=+1 cpu=4.0815->3.4303 moves-same=6 byte-same=2
+ vs more          Xgt2000  3 197->197 +0.00% trim=+0 geo=1.0000 0W3T0L worst=+0 cpu=2.0609->1.7809 moves-same=2 byte-same=1
+ vs more          Xle2000  5 155->156 +0.65% trim=+1 geo=1.0051 0W4T1L worst=+1 cpu=2.0206->1.6494 moves-same=4 byte-same=1
+runs 48 maxwall (0.995810198, 'refine-probe', 'more', '0007')
+refine-stress
+base             16 score   1221 C/Q 527/694 rules 22571 cpu 12.6159 max 1.316094 ctx [] road [301440, 3390839] fixed [] gap [] join [] trail []
+ vs more          all     16 1217->1221 +0.33% trim=+5 geo=1.0036 1W10T5L worst=+1 cpu=13.9895->12.6159 moves-same=8 byte-same=8
+ vs more          Xgt2000 16 1217->1221 +0.33% trim=+5 geo=1.0036 1W10T5L worst=+1 cpu=13.9895->12.6159 moves-same=8 byte-same=8
+more             16 score   1217 C/Q 534/683 rules 22571 cpu 13.9895 max 1.372790 ctx [] road [404438, 4523081] fixed [] gap [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] join [] trail [1221, 1217, 272]
+ vs base          all     16 1221->1217 -0.33% trim=-3 geo=0.9964 5W10T1L worst=+1 cpu=12.6159->13.9895 moves-same=8 byte-same=8
+ vs base          Xgt2000 16 1221->1217 -0.33% trim=-3 geo=0.9964 5W10T1L worst=+1 cpu=12.6159->13.9895 moves-same=8 byte-same=8
+hint             16 score   1218 C/Q 529/689 rules 22569 cpu 13.4520 max 1.332518 ctx [] road [420838, 4510007] fixed [] gap [238694, 381607, 544384, 1353022, 2447804, 395661, 127363, 125431, 125431, 204387, 0, 0, 132543] join [] trail [1221, 1218, 232]
+ vs base          all     16 1221->1218 -0.25% trim=-2 geo=0.9970 4W11T1L worst=+1 cpu=12.6159->13.4520 moves-same=10 byte-same=10
+ vs base          Xgt2000 16 1221->1218 -0.25% trim=-2 geo=0.9970 4W11T1L worst=+1 cpu=12.6159->13.4520 moves-same=10 byte-same=10
+ vs more          all     16 1217->1218 +0.08% trim=+2 geo=1.0006 3W9T4L worst=+1 cpu=13.9895->13.4520 moves-same=8 byte-same=8
+ vs more          Xgt2000 16 1217->1218 +0.08% trim=+2 geo=1.0006 3W9T4L worst=+1 cpu=13.9895->13.4520 moves-same=8 byte-same=8
+compact          16 score   1222 C/Q 525/697 rules 22557 cpu 12.3193 max 1.254033 ctx [] road [310292, 3474224] fixed [] gap [] join [0, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all     16 1221->1222 +0.08% trim=+2 geo=1.0006 1W13T2L worst=+1 cpu=12.6159->12.3193 moves-same=11 byte-same=0
+ vs base          Xgt2000 16 1221->1222 +0.08% trim=+2 geo=1.0006 1W13T2L worst=+1 cpu=12.6159->12.3193 moves-same=11 byte-same=0
+ vs more          all     16 1217->1222 +0.41% trim=+5 geo=1.0041 0W11T5L worst=+1 cpu=13.9895->12.3193 moves-same=11 byte-same=0
+ vs more          Xgt2000 16 1217->1222 +0.41% trim=+5 geo=1.0041 0W11T5L worst=+1 cpu=13.9895->12.3193 moves-same=11 byte-same=0
+rejoin           16 score   1220 C/Q 530/690 rules 22646 cpu 12.3376 max 1.319637 ctx [] road [305964, 3437549] fixed [] gap [] join [74057, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all     16 1221->1220 -0.08% trim=+0 geo=0.9991 2W13T1L worst=+1 cpu=12.6159->12.3376 moves-same=12 byte-same=0
+ vs base          Xgt2000 16 1221->1220 -0.08% trim=+0 geo=0.9991 2W13T1L worst=+1 cpu=12.6159->12.3376 moves-same=12 byte-same=0
+ vs more          all     16 1217->1220 +0.25% trim=+4 geo=1.0027 2W9T5L worst=+1 cpu=13.9895->12.3376 moves-same=9 byte-same=0
+ vs more          Xgt2000 16 1217->1220 +0.25% trim=+4 geo=1.0027 2W9T5L worst=+1 cpu=13.9895->12.3376 moves-same=9 byte-same=0
+rejoinPaint      16 score   1221 C/Q 527/694 rules 22575 cpu 12.2913 max 1.278866 ctx [] road [320651, 3608446] fixed [] gap [] join [74057, 0, 0, 0, 0, 0, 0, 0] trail []
+ vs base          all     16 1221->1221 +0.00% trim=+1 geo=0.9998 1W14T1L worst=+1 cpu=12.6159->12.2913 moves-same=13 byte-same=0
+ vs base          Xgt2000 16 1221->1221 +0.00% trim=+1 geo=0.9998 1W14T1L worst=+1 cpu=12.6159->12.2913 moves-same=13 byte-same=0
+ vs more          all     16 1217->1221 +0.33% trim=+5 geo=1.0033 1W10T5L worst=+1 cpu=13.9895->12.2913 moves-same=10 byte-same=0
+ vs more          Xgt2000 16 1217->1221 +0.33% trim=+5 geo=1.0033 1W10T5L worst=+1 cpu=13.9895->12.2913 moves-same=10 byte-same=0
+runs 96 maxwall (1.372790084, 'refine-stress', 'more', '0010')
