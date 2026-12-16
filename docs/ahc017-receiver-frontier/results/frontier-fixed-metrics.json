@@ -1,0 +1,3552 @@
+{
+  "frontier-fixed": {
+    "all": {
+      "base": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.374401,
+        "sum_wall_s": 10.41797286,
+        "max_wall_s": 1.09658641,
+        "counters": {
+          "greedy_selected": 12,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "oracle": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.586087,
+        "sum_wall_s": 10.64528759,
+        "max_wall_s": 1.06576238,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "skip": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.567853,
+        "sum_wall_s": 10.64605344,
+        "max_wall_s": 1.11489818,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 3941,
+          "frontier_roots": 36365,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "bound": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.40569,
+        "sum_wall_s": 10.43021394,
+        "max_wall_s": 1.1166553,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 2184,
+          "frontier_roots": 21168,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "conditional": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.927873,
+        "sum_wall_s": 11.06818236,
+        "max_wall_s": 1.13007186,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 3453,
+          "frontier_roots": 27042,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "verify1": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.654964,
+        "sum_wall_s": 10.68048061,
+        "max_wall_s": 1.14758049,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 3941,
+          "frontier_roots": 36365,
+          "frontier_oracle_checks": 84,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "verify2": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.716714,
+        "sum_wall_s": 10.76623349,
+        "max_wall_s": 1.24911309,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 2184,
+          "frontier_roots": 21168,
+          "frontier_oracle_checks": 84,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "verify3": {
+        "n": 12,
+        "absolute": 101667971,
+        "cpu_s": 10.985236,
+        "sum_wall_s": 11.07172087,
+        "max_wall_s": 1.16185945,
+        "counters": {
+          "greedy_selected": 12,
+          "frontier_exact": 3453,
+          "frontier_roots": 27042,
+          "frontier_oracle_checks": 84,
+          "receiver_live_eligible": 15,
+          "receiver_live_strict": 7,
+          "receiver_live_missing": 5,
+          "proposals": 168000,
+          "accepted": 5079
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      }
+    },
+    "D5-13": {
+      "base": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.256152,
+        "sum_wall_s": 3.25995582,
+        "max_wall_s": 0.88724679,
+        "counters": {
+          "greedy_selected": 4,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "oracle": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.480782,
+        "sum_wall_s": 3.5136351699999997,
+        "max_wall_s": 0.97523184,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "skip": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.542974,
+        "sum_wall_s": 3.58697382,
+        "max_wall_s": 1.01144511,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 848,
+          "frontier_roots": 6726,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "bound": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.32755,
+        "sum_wall_s": 3.33463627,
+        "max_wall_s": 0.89750416,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 444,
+          "frontier_roots": 3769,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "conditional": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.6553310000000003,
+        "sum_wall_s": 3.7333544499999998,
+        "max_wall_s": 0.99729993,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 728,
+          "frontier_roots": 5289,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify1": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.4170879999999997,
+        "sum_wall_s": 3.42150593,
+        "max_wall_s": 0.9530886,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 848,
+          "frontier_roots": 6726,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify2": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.406222,
+        "sum_wall_s": 3.43277079,
+        "max_wall_s": 0.89998659,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 444,
+          "frontier_roots": 3769,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify3": {
+        "n": 4,
+        "absolute": 49506815,
+        "cpu_s": 3.6845689999999998,
+        "sum_wall_s": 3.72673651,
+        "max_wall_s": 1.16185945,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 728,
+          "frontier_roots": 5289,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1386
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      }
+    },
+    "D14-22": {
+      "base": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.252612,
+        "sum_wall_s": 3.27941373,
+        "max_wall_s": 0.93722274,
+        "counters": {
+          "greedy_selected": 4,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "oracle": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.27387,
+        "sum_wall_s": 3.29802085,
+        "max_wall_s": 0.95940952,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "skip": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.113536,
+        "sum_wall_s": 3.12971822,
+        "max_wall_s": 0.86411258,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1141,
+          "frontier_roots": 11930,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "bound": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.049194,
+        "sum_wall_s": 3.0562731000000003,
+        "max_wall_s": 0.88886813,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 660,
+          "frontier_roots": 6921,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "conditional": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.19698,
+        "sum_wall_s": 3.2283095,
+        "max_wall_s": 0.90239326,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 968,
+          "frontier_roots": 8727,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify1": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.248237,
+        "sum_wall_s": 3.2573806,
+        "max_wall_s": 0.91583088,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1141,
+          "frontier_roots": 11930,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify2": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.116898,
+        "sum_wall_s": 3.1196775800000003,
+        "max_wall_s": 0.86794817,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 660,
+          "frontier_roots": 6921,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify3": {
+        "n": 4,
+        "absolute": 29451292,
+        "cpu_s": 3.232514,
+        "sum_wall_s": 3.25981312,
+        "max_wall_s": 0.9357481,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 968,
+          "frontier_roots": 8727,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 4,
+          "receiver_live_strict": 1,
+          "receiver_live_missing": 1,
+          "proposals": 56000,
+          "accepted": 1685
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      }
+    },
+    "D23-30": {
+      "base": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 3.865637,
+        "sum_wall_s": 3.87860331,
+        "max_wall_s": 1.09658641,
+        "counters": {
+          "greedy_selected": 4,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "oracle": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 3.831435,
+        "sum_wall_s": 3.83363157,
+        "max_wall_s": 1.06576238,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "skip": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 3.911343,
+        "sum_wall_s": 3.9293614000000003,
+        "max_wall_s": 1.11489818,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1952,
+          "frontier_roots": 17709,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "bound": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 4.028946,
+        "sum_wall_s": 4.03930457,
+        "max_wall_s": 1.1166553,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1080,
+          "frontier_roots": 10478,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "conditional": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 4.075562,
+        "sum_wall_s": 4.10651841,
+        "max_wall_s": 1.13007186,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1757,
+          "frontier_roots": 13026,
+          "frontier_oracle_checks": 0,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify1": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 3.989639,
+        "sum_wall_s": 4.00159408,
+        "max_wall_s": 1.14758049,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1952,
+          "frontier_roots": 17709,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify2": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 4.193594,
+        "sum_wall_s": 4.21378512,
+        "max_wall_s": 1.24911309,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1080,
+          "frontier_roots": 10478,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify3": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify3": {
+        "n": 4,
+        "absolute": 22709864,
+        "cpu_s": 4.068153,
+        "sum_wall_s": 4.08517124,
+        "max_wall_s": 1.15178065,
+        "counters": {
+          "greedy_selected": 4,
+          "frontier_exact": 1757,
+          "frontier_roots": 13026,
+          "frontier_oracle_checks": 28,
+          "receiver_live_eligible": 7,
+          "receiver_live_strict": 5,
+          "receiver_live_missing": 4,
+          "proposals": 56000,
+          "accepted": 2008
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "oracle": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "skip": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "bound": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "conditional": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify1": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify2": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      }
+    }
+  }
+}

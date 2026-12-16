@@ -1,0 +1,400 @@
+{
+  "frontier-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 96,
+    "max_wall": 1.24911309,
+    "binaries": {
+      "base": {
+        "measured_sha256": "7abe393ca57cabf28bab03dc760b169b3a3200fae50365ffcd073933828bf061",
+        "research_names": [
+          "receiver-compare"
+        ]
+      },
+      "oracle": {
+        "measured_sha256": "11745e97b947609062591b3c086c5f042daf91825bd07dce2c393895889c4a88",
+        "research_names": [
+          "frontier0"
+        ]
+      },
+      "skip": {
+        "measured_sha256": "2eb033aaf976a43fa4cf0b7faf83ee4bc3c9f7bdc22da198cd509b38ef40fcb2",
+        "research_names": [
+          "frontier1"
+        ]
+      },
+      "bound": {
+        "measured_sha256": "ab55e82cc67059f6a2325c9a2dca7254a8a2d41359caeeef123f420c65ebbe92",
+        "research_names": [
+          "frontier2"
+        ]
+      },
+      "conditional": {
+        "measured_sha256": "dec5a2a1385252c6a91ac927cad7a67950171f900c1280d7d15ceb3caecb0831",
+        "research_names": [
+          "frontier3"
+        ]
+      },
+      "verify1": {
+        "measured_sha256": "7e5ca7f711344d6b95a901b159b7925362ff3e6a0e6025b32622c4ef32abec1f",
+        "research_names": [
+          "frontier4"
+        ]
+      },
+      "verify2": {
+        "measured_sha256": "e9f7bfdbd904a9715bbd7555d5ebd32795ce9570c119fada5255f8fc9eae46c3",
+        "research_names": [
+          "frontier5"
+        ]
+      },
+      "verify3": {
+        "measured_sha256": "62781ec1b830c7d5c6d901ce863125a1bc8b5958f8d29c6c09f42ee22df9b81d",
+        "research_names": [
+          "frontier6"
+        ]
+      }
+    }
+  },
+  "frontier-pool-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 1.14291398,
+    "binaries": {
+      "two": {
+        "measured_sha256": "207651c8d4dfbd308d227e7ab4d0b079eee3b8439a34626077e05e331ff8856a",
+        "research_names": [
+          "neutral0"
+        ]
+      },
+      "union": {
+        "measured_sha256": "d48ebb42d6fa0d2205648340db3a31ff5e8103d81ad65c2a51efaa43dde02e84",
+        "research_names": [
+          "frontier-pool1"
+        ]
+      },
+      "mask2": {
+        "measured_sha256": "388e67c72b30ca8c2088c1d279873a8231da491d801990085ae6b2c8e3323f79",
+        "research_names": [
+          "frontier-pool2"
+        ]
+      },
+      "mask4": {
+        "measured_sha256": "9f1d4f252d04792b7d39a52699cf7497850fa41e925d5b29e3fcdf63461a9750",
+        "research_names": [
+          "frontier-pool3"
+        ]
+      }
+    }
+  },
+  "frontier-speed-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 84,
+    "max_wall": 1.23438239,
+    "binaries": {
+      "two": {
+        "measured_sha256": "207651c8d4dfbd308d227e7ab4d0b079eee3b8439a34626077e05e331ff8856a",
+        "research_names": [
+          "neutral0"
+        ]
+      },
+      "oracle": {
+        "measured_sha256": "11745e97b947609062591b3c086c5f042daf91825bd07dce2c393895889c4a88",
+        "research_names": [
+          "frontier0"
+        ]
+      },
+      "base": {
+        "measured_sha256": "6ad7fcb15f5db664cc0a32e6e2797cd5e01df14633f3db6fcaa2e40baba86c33",
+        "research_names": [
+          "frontier-speed0"
+        ]
+      },
+      "edges": {
+        "measured_sha256": "925651272921c5d9fec1f730a2c9a202e82e0d48c43376704d30c8666ae035fe",
+        "research_names": [
+          "frontier-speed1"
+        ]
+      },
+      "tree": {
+        "measured_sha256": "0d8856d4fc6367324e2145c6accc2bdbdb1915202ffe4a3822868744dba9c079",
+        "research_names": [
+          "frontier-speed2"
+        ]
+      },
+      "both": {
+        "measured_sha256": "4623e9c38c38e9794aa5c461b237d3cb7f9b5bde831796a7c020d5811d25400a",
+        "research_names": [
+          "frontier-speed3"
+        ]
+      },
+      "verify": {
+        "measured_sha256": "0a60b4c32ecefb941fcd4696c87c09c33780bc8761406bf9b6654e67a9196716",
+        "research_names": [
+          "frontier-speed-verify"
+        ]
+      }
+    }
+  },
+  "frontier-develop": {
+    "cohort": "frontierdev",
+    "cases": 18,
+    "rows": 126,
+    "max_wall": 4.35740684,
+    "binaries": {
+      "old": {
+        "measured_sha256": "0b0867deab30bb79324c6b8320dc3c73355538ad05b4c24b9418ddf165f00730",
+        "research_names": [
+          "frozen14"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "path": {
+        "measured_sha256": "c031084d971c5441f57123b8989e21226d1b835c5c6827b7402d93eff96305da",
+        "research_names": [
+          "path-live-base"
+        ]
+      },
+      "full": {
+        "measured_sha256": "31d6d5feb21caf45e63fb38cf2e60054dcc70e58b16ea2afac75940d1d996eaa",
+        "research_names": [
+          "frontier-full"
+        ]
+      },
+      "union": {
+        "measured_sha256": "049e4fa4b442ce59d6bcb39518e81d5bd515c0ce033f76f19d5ab1131cf34332",
+        "research_names": [
+          "frontier-union"
+        ]
+      },
+      "union_restart": {
+        "measured_sha256": "d025638036985ddc59f86d0ae74876d93af6ed2a3b5f284428f9ba8d8ccb1efb",
+        "research_names": [
+          "frontier-union-restart"
+        ]
+      }
+    }
+  },
+  "frontier-develop-reuse": {
+    "cohort": "frontierdev2",
+    "cases": 12,
+    "rows": 72,
+    "max_wall": 3.5827629,
+    "binaries": {
+      "old": {
+        "measured_sha256": "0b0867deab30bb79324c6b8320dc3c73355538ad05b4c24b9418ddf165f00730",
+        "research_names": [
+          "frozen14"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "path": {
+        "measured_sha256": "c031084d971c5441f57123b8989e21226d1b835c5c6827b7402d93eff96305da",
+        "research_names": [
+          "path-live-base"
+        ]
+      },
+      "union": {
+        "measured_sha256": "049e4fa4b442ce59d6bcb39518e81d5bd515c0ce033f76f19d5ab1131cf34332",
+        "research_names": [
+          "frontier-union"
+        ]
+      },
+      "reuse": {
+        "measured_sha256": "68a3af195b550f16fb8362976c0745ee6722831e2ec6b8d6e0aeeed191926fcb",
+        "research_names": [
+          "frontier-union-reuse"
+        ]
+      },
+      "reuse_restart": {
+        "measured_sha256": "bfa767d1841ec0e1f8bb34e8088f2879acd4b6281eb835d818b019ebdcc1e849",
+        "research_names": [
+          "frontier-union-reuse-restart"
+        ]
+      }
+    }
+  },
+  "frontier-develop-factorial": {
+    "cohort": "frontierfactor",
+    "cases": 12,
+    "rows": 72,
+    "max_wall": 3.5985589,
+    "binaries": {
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "path": {
+        "measured_sha256": "c031084d971c5441f57123b8989e21226d1b835c5c6827b7402d93eff96305da",
+        "research_names": [
+          "path-live-base"
+        ]
+      },
+      "path_restart": {
+        "measured_sha256": "4d81b039811aea2c9064e3aaf643a2da29a717563a20eabc740dcd9485051a31",
+        "research_names": [
+          "path-live-restart"
+        ]
+      },
+      "full_restart": {
+        "measured_sha256": "b3b30140494afa70907ea942be6c4e963c3c2cb757101049dcfaecf55b9b11d9",
+        "research_names": [
+          "frontier-full-restart"
+        ]
+      },
+      "union_restart": {
+        "measured_sha256": "d025638036985ddc59f86d0ae74876d93af6ed2a3b5f284428f9ba8d8ccb1efb",
+        "research_names": [
+          "frontier-union-restart"
+        ]
+      },
+      "reuse_restart": {
+        "measured_sha256": "bfa767d1841ec0e1f8bb34e8088f2879acd4b6281eb835d818b019ebdcc1e849",
+        "research_names": [
+          "frontier-union-reuse-restart"
+        ]
+      }
+    }
+  },
+  "frontier-factorial-core": {
+    "cohort": "frontierfactor",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 3.58808221,
+    "binaries": {
+      "two": {
+        "measured_sha256": "c031084d971c5441f57123b8989e21226d1b835c5c6827b7402d93eff96305da",
+        "research_names": [
+          "path-live-base"
+        ]
+      },
+      "two_restart": {
+        "measured_sha256": "4d81b039811aea2c9064e3aaf643a2da29a717563a20eabc740dcd9485051a31",
+        "research_names": [
+          "path-live-restart"
+        ]
+      },
+      "union": {
+        "measured_sha256": "049e4fa4b442ce59d6bcb39518e81d5bd515c0ce033f76f19d5ab1131cf34332",
+        "research_names": [
+          "frontier-union"
+        ]
+      },
+      "union_restart": {
+        "measured_sha256": "d025638036985ddc59f86d0ae74876d93af6ed2a3b5f284428f9ba8d8ccb1efb",
+        "research_names": [
+          "frontier-union-restart"
+        ]
+      }
+    }
+  },
+  "frontier-active-fixed": {
+    "cohort": "frontierfixedlive",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 1.36105804,
+    "binaries": {
+      "two": {
+        "measured_sha256": "9d2508bcef909f89ee320d653051df628a290b07d315399b74cf7998f1fb67bb",
+        "research_names": [
+          "path-live-base-fixed"
+        ]
+      },
+      "full": {
+        "measured_sha256": "536f782e1db50cce77a9089f80df5427b948e66e6369c25eba478c69b997eba5",
+        "research_names": [
+          "frontier-full-fixed"
+        ]
+      },
+      "union": {
+        "measured_sha256": "1ff076475078fc6298e92a0d8ed7b48f6e1e89fb33e2d2e3ff4ebc78abd0066e",
+        "research_names": [
+          "frontier-union-fixed"
+        ]
+      }
+    }
+  },
+  "frontier-reuse-fixed": {
+    "cohort": "frontierfixedlive",
+    "cases": 12,
+    "rows": 60,
+    "max_wall": 1.47759423,
+    "binaries": {
+      "two": {
+        "measured_sha256": "9d2508bcef909f89ee320d653051df628a290b07d315399b74cf7998f1fb67bb",
+        "research_names": [
+          "path-live-base-fixed"
+        ]
+      },
+      "base": {
+        "measured_sha256": "19ab1d7c0fb44a79ec2a940b3b189ea226a886eee43c98d9eb43a20ec6f15fe5",
+        "research_names": [
+          "frontier-reuse0"
+        ]
+      },
+      "source": {
+        "measured_sha256": "45538d6ac332e5690bbdfdaa15ed0086782d47de023998e77dfee8c270874c3d",
+        "research_names": [
+          "frontier-reuse1"
+        ]
+      },
+      "rows": {
+        "measured_sha256": "a5b3a160ac66dda2d12f3961403f838219afe7134638e09f983a0ad141a3a1d1",
+        "research_names": [
+          "frontier-reuse2"
+        ]
+      },
+      "both": {
+        "measured_sha256": "4e3572f8e7d808487a68d2da9d1edde4c91ef720fb93ce0a50dd06ff967414d7",
+        "research_names": [
+          "frontier-reuse3"
+        ]
+      }
+    }
+  },
+  "frontier-regret-init": {
+    "cohort": "regretdev",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.28619221,
+    "binaries": {
+      "base": {
+        "measured_sha256": "4deb0b45ce4184239b425474777d57ac328ff199e900101ff5352013fa774676",
+        "research_names": [
+          "regret-init0"
+        ]
+      },
+      "absolute": {
+        "measured_sha256": "5d28ab2e9b531a1f75b07588f45f89ef17b23f1154e16b6e9453c1c8b8a135cf",
+        "research_names": [
+          "regret-init1"
+        ]
+      },
+      "rare": {
+        "measured_sha256": "c32156dcde4f813998cd6f9ebe0f5f5e3ac231c787212e02696fac5eb89a02ac",
+        "research_names": [
+          "regret-init2"
+        ]
+      }
+    }
+  }
+}

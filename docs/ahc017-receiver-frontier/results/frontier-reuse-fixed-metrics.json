@@ -1,0 +1,1724 @@
+{
+  "frontier-reuse-fixed": {
+    "all": {
+      "two": {
+        "n": 12,
+        "absolute": 129710735,
+        "cpu_s": 11.029838,
+        "sum_wall_s": 11.08513894,
+        "max_wall_s": 1.21974306,
+        "counters": {
+          "greedy_selected": 12,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 168000,
+          "accepted": 5116
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.001313712131975,
+            "geomean": 1.0009402725734942,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 260853,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.001313712131975,
+            "geomean": 1.0009402725734942,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 260853,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "rows": {
+            "ratio": 1.001313712131975,
+            "geomean": 1.0009402725734942,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 260853,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "both": {
+            "ratio": 1.001313712131975,
+            "geomean": 1.0009402725734942,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 260853,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "base": {
+        "n": 12,
+        "absolute": 129540556,
+        "cpu_s": 11.722223,
+        "sum_wall_s": 11.76125671,
+        "max_wall_s": 1.42892769,
+        "counters": {
+          "greedy_selected": 12,
+          "restart_accepted": 0,
+          "frontier_live_tries": 598,
+          "frontier_live_committed": 72,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 91578,
+          "frontier_live_ns": 354602966,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 7437,
+          "frontier_roots": 79618,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 339977549,
+          "frontier_pool_rows": 15528,
+          "frontier_pool_before": 35438,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 168000,
+          "accepted": 5216
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986880114433089,
+            "geomean": 0.9990606107084925,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 2960,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "source": {
+        "n": 12,
+        "absolute": 129540556,
+        "cpu_s": 11.733843,
+        "sum_wall_s": 11.80150504,
+        "max_wall_s": 1.3939931,
+        "counters": {
+          "greedy_selected": 12,
+          "restart_accepted": 0,
+          "frontier_live_tries": 598,
+          "frontier_live_committed": 72,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 82538,
+          "frontier_live_ns": 349539834,
+          "frontier_live_source_reused": 452,
+          "frontier_exact": 7437,
+          "frontier_roots": 79618,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 344510850,
+          "frontier_pool_rows": 15528,
+          "frontier_pool_before": 35438,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 168000,
+          "accepted": 5216
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986880114433089,
+            "geomean": 0.9990606107084925,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 2960,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "rows": {
+        "n": 12,
+        "absolute": 129540556,
+        "cpu_s": 11.631731,
+        "sum_wall_s": 11.70723446,
+        "max_wall_s": 1.47759423,
+        "counters": {
+          "greedy_selected": 12,
+          "restart_accepted": 0,
+          "frontier_live_tries": 598,
+          "frontier_live_committed": 72,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 71512,
+          "frontier_live_ns": 292120817,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 5632,
+          "frontier_roots": 59552,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 275678044,
+          "frontier_pool_rows": 15528,
+          "frontier_pool_before": 35438,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 3720,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 168000,
+          "accepted": 5216
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986880114433089,
+            "geomean": 0.9990606107084925,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 2960,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "both": {
+        "n": 12,
+        "absolute": 129540556,
+        "cpu_s": 11.411864,
+        "sum_wall_s": 11.4766648,
+        "max_wall_s": 1.25123124,
+        "counters": {
+          "greedy_selected": 12,
+          "restart_accepted": 0,
+          "frontier_live_tries": 598,
+          "frontier_live_committed": 72,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 62472,
+          "frontier_live_ns": 270482676,
+          "frontier_live_source_reused": 452,
+          "frontier_exact": 5632,
+          "frontier_roots": 59552,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 265661303,
+          "frontier_pool_rows": 15528,
+          "frontier_pool_before": 35438,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 3720,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 168000,
+          "accepted": 5216
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986880114433089,
+            "geomean": 0.9990606107084925,
+            "paired": [
+              6,
+              0,
+              6
+            ],
+            "drop_best": 2960,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      }
+    },
+    "D5-13": {
+      "two": {
+        "n": 4,
+        "absolute": 78846914,
+        "cpu_s": 3.016776,
+        "sum_wall_s": 3.03432791,
+        "max_wall_s": 0.92213667,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1280
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0013611678860594,
+            "geomean": 1.002324286572914,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 197852,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0013611678860594,
+            "geomean": 1.002324286572914,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 197852,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "rows": {
+            "ratio": 1.0013611678860594,
+            "geomean": 1.002324286572914,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 197852,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "both": {
+            "ratio": 1.0013611678860594,
+            "geomean": 1.002324286572914,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 197852,
+            "worst_relative": 1.0111025076973834,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "base": {
+        "n": 4,
+        "absolute": 78739736,
+        "cpu_s": 3.213527,
+        "sum_wall_s": 3.2267421499999998,
+        "max_wall_s": 1.0069011,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 194,
+          "frontier_live_committed": 16,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 28382,
+          "frontier_live_ns": 109526522,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 2164,
+          "frontier_roots": 24502,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 104322201,
+          "frontier_pool_rows": 4591,
+          "frontier_pool_before": 6479,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1321
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986406823734407,
+            "geomean": 0.997681103207764,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 65961,
+            "worst_relative": 1.003434437651836,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "source": {
+        "n": 4,
+        "absolute": 78739736,
+        "cpu_s": 3.335219,
+        "sum_wall_s": 3.37192123,
+        "max_wall_s": 1.05240621,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 194,
+          "frontier_live_committed": 16,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 25342,
+          "frontier_live_ns": 112874419,
+          "frontier_live_source_reused": 152,
+          "frontier_exact": 2164,
+          "frontier_roots": 24502,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 110991252,
+          "frontier_pool_rows": 4591,
+          "frontier_pool_before": 6479,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1321
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986406823734407,
+            "geomean": 0.997681103207764,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 65961,
+            "worst_relative": 1.003434437651836,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "rows": {
+        "n": 4,
+        "absolute": 78739736,
+        "cpu_s": 3.310535,
+        "sum_wall_s": 3.33636889,
+        "max_wall_s": 0.95686914,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 194,
+          "frontier_live_committed": 16,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 20937,
+          "frontier_live_ns": 86785986,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 1551,
+          "frontier_roots": 17057,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 80888450,
+          "frontier_pool_rows": 4591,
+          "frontier_pool_before": 6479,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 1309,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1321
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986406823734407,
+            "geomean": 0.997681103207764,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 65961,
+            "worst_relative": 1.003434437651836,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "both": {
+        "n": 4,
+        "absolute": 78739736,
+        "cpu_s": 3.265511,
+        "sum_wall_s": 3.29622599,
+        "max_wall_s": 0.99726678,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 194,
+          "frontier_live_committed": 16,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 17897,
+          "frontier_live_ns": 80682576,
+          "frontier_live_source_reused": 152,
+          "frontier_exact": 1551,
+          "frontier_roots": 17057,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 78969885,
+          "frontier_pool_rows": 4591,
+          "frontier_pool_before": 6479,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 1309,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1321
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9986406823734407,
+            "geomean": 0.997681103207764,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 65961,
+            "worst_relative": 1.003434437651836,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      }
+    },
+    "D14-22": {
+      "two": {
+        "n": 4,
+        "absolute": 32458186,
+        "cpu_s": 3.946393,
+        "sum_wall_s": 3.97146903,
+        "max_wall_s": 1.21974306,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1814
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0001163170084955,
+            "geomean": 0.9996371045777174,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 40313,
+            "worst_relative": 1.0037980514161764,
+            "worst_case": "0012",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0001163170084955,
+            "geomean": 0.9996371045777174,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 40313,
+            "worst_relative": 1.0037980514161764,
+            "worst_case": "0012",
+            "identical_outputs": 0
+          },
+          "rows": {
+            "ratio": 1.0001163170084955,
+            "geomean": 0.9996371045777174,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 40313,
+            "worst_relative": 1.0037980514161764,
+            "worst_case": "0012",
+            "identical_outputs": 0
+          },
+          "both": {
+            "ratio": 1.0001163170084955,
+            "geomean": 0.9996371045777174,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 40313,
+            "worst_relative": 1.0037980514161764,
+            "worst_case": "0012",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "base": {
+        "n": 4,
+        "absolute": 32454411,
+        "cpu_s": 4.327741,
+        "sum_wall_s": 4.35115187,
+        "max_wall_s": 1.42892769,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 200,
+          "frontier_live_committed": 19,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 29416,
+          "frontier_live_ns": 129541600,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 2445,
+          "frontier_roots": 25416,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 124074024,
+          "frontier_pool_rows": 5503,
+          "frontier_pool_before": 11467,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1847
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9998836965195775,
+            "geomean": 1.0003630271631785,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 32291,
+            "worst_relative": 1.0041815505704055,
+            "worst_case": "0011",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "source": {
+        "n": 4,
+        "absolute": 32454411,
+        "cpu_s": 4.326418,
+        "sum_wall_s": 4.34949494,
+        "max_wall_s": 1.3939931,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 200,
+          "frontier_live_committed": 19,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 26356,
+          "frontier_live_ns": 120411937,
+          "frontier_live_source_reused": 153,
+          "frontier_exact": 2445,
+          "frontier_roots": 25416,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 118683848,
+          "frontier_pool_rows": 5503,
+          "frontier_pool_before": 11467,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1847
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9998836965195775,
+            "geomean": 1.0003630271631785,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 32291,
+            "worst_relative": 1.0041815505704055,
+            "worst_case": "0011",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "rows": {
+        "n": 4,
+        "absolute": 32454411,
+        "cpu_s": 4.330315,
+        "sum_wall_s": 4.36597145,
+        "max_wall_s": 1.47759423,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 200,
+          "frontier_live_committed": 19,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 23814,
+          "frontier_live_ns": 116405991,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 1921,
+          "frontier_roots": 19814,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 109870498,
+          "frontier_pool_rows": 5503,
+          "frontier_pool_before": 11467,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 1164,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1847
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9998836965195775,
+            "geomean": 1.0003630271631785,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 32291,
+            "worst_relative": 1.0041815505704055,
+            "worst_case": "0011",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "both": {
+        "n": 4,
+        "absolute": 32454411,
+        "cpu_s": 4.031171,
+        "sum_wall_s": 4.06338735,
+        "max_wall_s": 1.25123124,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 200,
+          "frontier_live_committed": 19,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 20754,
+          "frontier_live_ns": 100321317,
+          "frontier_live_source_reused": 153,
+          "frontier_exact": 1921,
+          "frontier_roots": 19814,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 98720396,
+          "frontier_pool_rows": 5503,
+          "frontier_pool_before": 11467,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 1164,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 1847
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9998836965195775,
+            "geomean": 1.0003630271631785,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 32291,
+            "worst_relative": 1.0041815505704055,
+            "worst_case": "0011",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0011",
+            "identical_outputs": 4
+          }
+        }
+      }
+    },
+    "D23-30": {
+      "two": {
+        "n": 4,
+        "absolute": 18405635,
+        "cpu_s": 4.066669,
+        "sum_wall_s": 4.0793420000000005,
+        "max_wall_s": 1.15759066,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 2022
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 1.0032282066752136,
+            "geomean": 1.0008612347199226,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 76583,
+            "worst_relative": 1.008720034933126,
+            "worst_case": "0027",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0032282066752136,
+            "geomean": 1.0008612347199226,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 76583,
+            "worst_relative": 1.008720034933126,
+            "worst_case": "0027",
+            "identical_outputs": 0
+          },
+          "rows": {
+            "ratio": 1.0032282066752136,
+            "geomean": 1.0008612347199226,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 76583,
+            "worst_relative": 1.008720034933126,
+            "worst_case": "0027",
+            "identical_outputs": 0
+          },
+          "both": {
+            "ratio": 1.0032282066752136,
+            "geomean": 1.0008612347199226,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 76583,
+            "worst_relative": 1.008720034933126,
+            "worst_case": "0027",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "base": {
+        "n": 4,
+        "absolute": 18346409,
+        "cpu_s": 4.180955,
+        "sum_wall_s": 4.18336269,
+        "max_wall_s": 1.2033228,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 204,
+          "frontier_live_committed": 37,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 33780,
+          "frontier_live_ns": 115534844,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 2828,
+          "frontier_roots": 29700,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 111581324,
+          "frontier_pool_rows": 5434,
+          "frontier_pool_before": 17492,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 2048
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9967821811092092,
+            "geomean": 0.9991395063670704,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 14502,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0001",
+            "identical_outputs": 0
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "source": {
+        "n": 4,
+        "absolute": 18346409,
+        "cpu_s": 4.0722059999999995,
+        "sum_wall_s": 4.08008887,
+        "max_wall_s": 1.27431809,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 204,
+          "frontier_live_committed": 37,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 30840,
+          "frontier_live_ns": 116253478,
+          "frontier_live_source_reused": 147,
+          "frontier_exact": 2828,
+          "frontier_roots": 29700,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 114835750,
+          "frontier_pool_rows": 5434,
+          "frontier_pool_before": 17492,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 2048
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9967821811092092,
+            "geomean": 0.9991395063670704,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 14502,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0001",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "rows": {
+        "n": 4,
+        "absolute": 18346409,
+        "cpu_s": 3.990881,
+        "sum_wall_s": 4.00489412,
+        "max_wall_s": 1.16107193,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 204,
+          "frontier_live_committed": 37,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 26761,
+          "frontier_live_ns": 88928840,
+          "frontier_live_source_reused": 0,
+          "frontier_exact": 2160,
+          "frontier_roots": 22681,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 84919096,
+          "frontier_pool_rows": 5434,
+          "frontier_pool_before": 17492,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 1247,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 2048
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9967821811092092,
+            "geomean": 0.9991395063670704,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 14502,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0001",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "both": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "both": {
+        "n": 4,
+        "absolute": 18346409,
+        "cpu_s": 4.115182,
+        "sum_wall_s": 4.11705146,
+        "max_wall_s": 1.22674847,
+        "counters": {
+          "greedy_selected": 4,
+          "restart_accepted": 0,
+          "frontier_live_tries": 204,
+          "frontier_live_committed": 37,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 23821,
+          "frontier_live_ns": 89478783,
+          "frontier_live_source_reused": 147,
+          "frontier_exact": 2160,
+          "frontier_roots": 22681,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 87971022,
+          "frontier_pool_rows": 5434,
+          "frontier_pool_before": 17492,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "frontier_rows_reused": 1247,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 56000,
+          "accepted": 2048
+        },
+        "comparisons": {
+          "two": {
+            "ratio": 0.9967821811092092,
+            "geomean": 0.9991395063670704,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 14502,
+            "worst_relative": 1.0069391832976653,
+            "worst_case": "0001",
+            "identical_outputs": 0
+          },
+          "base": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "source": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "rows": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      }
+    }
+  }
+}
