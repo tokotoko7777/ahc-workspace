@@ -1,0 +1,194 @@
+{
+  "cases": 3000,
+  "entrants": 1132,
+  "archive_winner": [
+    "terry_u16",
+    2140937483257
+  ],
+  "joint_winner": [
+    "terry_u16",
+    2140787627196
+  ],
+  "history_winner_on_joint": 2140787627196,
+  "changed_minima": 3,
+  "source_hashes": {
+    "seeds": "45933552af3c557ff53d4e1397ef9fe10cedea89f10fe8140ceb489569dacea2",
+    "inputs": "57f4e664d458d14dc1feab9f24f5fc43e522eab3dab763066f5d47b8be075752",
+    "scores": "2ba001dcd7955e7f3607e9eb5e53737dbfa5d61e3e35d34c984ed9e4ba01f252",
+    "ranks": "a85d5353c64a1b930d424129e74b0d577e3962a11ffbdeda57a5d4eea8ff7b38",
+    "all_cases": "f834e7ca41ecd1b0b2a1c8a2731361bf261c51f69605d9f58832a1edbc391351"
+  },
+  "arms": {
+    "prior_control": {
+      "absolute": 183622490725,
+      "fixed": 365465748556,
+      "common": 365428262949,
+      "solo": 365465748556,
+      "terry_solo": 2140937483257,
+      "rank": 131,
+      "ties": 0,
+      "max_time": 0.116314,
+      "median_time": 0.00987,
+      "max_operations": 255,
+      "wtl": [
+        67,
+        570,
+        2363
+      ],
+      "changed_minima_solo": 0,
+      "drills": 182837,
+      "surveys": 1152,
+      "guesses": 3596,
+      "wrong": 596,
+      "ops": 187585
+    },
+    "prior": {
+      "absolute": 159556852013,
+      "fixed": 686297067047,
+      "common": 686012826122,
+      "solo": 686012826122,
+      "terry_solo": 2140787627196,
+      "rank": 40,
+      "ties": 0,
+      "max_time": 0.285704,
+      "median_time": 0.031408500000000006,
+      "max_operations": 255,
+      "wtl": [
+        0,
+        3000,
+        0
+      ],
+      "changed_minima_solo": 3,
+      "drills": 156135,
+      "surveys": 14375,
+      "guesses": 3281,
+      "wrong": 281,
+      "ops": 173791
+    },
+    "candidate": {
+      "absolute": 142592675552,
+      "fixed": 755296184955,
+      "common": 755011944030,
+      "solo": 755011944030,
+      "terry_solo": 2140787627196,
+      "rank": 35,
+      "ties": 0,
+      "max_time": 1.541651,
+      "median_time": 0.15984900000000002,
+      "max_operations": 255,
+      "wtl": [
+        1753,
+        862,
+        385
+      ],
+      "changed_minima_solo": 3,
+      "drills": 137666,
+      "surveys": 20643,
+      "guesses": 3293,
+      "wrong": 293,
+      "ops": 161602
+    }
+  },
+  "slices": {
+    "M2": {
+      "prior_control": {
+        "n": 369,
+        "absolute": 2862575621,
+        "fixed": 32983804118,
+        "common": 32967012083
+      },
+      "prior": {
+        "n": 369,
+        "absolute": 519332125,
+        "fixed": 188074624474,
+        "common": 187910301294
+      },
+      "candidate": {
+        "n": 369,
+        "absolute": 519332125,
+        "fixed": 188074624474,
+        "common": 187910301294
+      }
+    },
+    "M3": {
+      "prior_control": {
+        "n": 354,
+        "absolute": 5193028030,
+        "fixed": 37768723028,
+        "common": 37748029456
+      },
+      "prior": {
+        "n": 354,
+        "absolute": 1901664760,
+        "fixed": 115118538945,
+        "common": 114998621200
+      },
+      "candidate": {
+        "n": 354,
+        "absolute": 1918608781,
+        "fixed": 114500283399,
+        "common": 114380365654
+      }
+    },
+    "M4plus": {
+      "prior_control": {
+        "n": 2277,
+        "absolute": 175566887074,
+        "fixed": 294713221410,
+        "common": 294713221410
+      },
+      "prior": {
+        "n": 2277,
+        "absolute": 157135855128,
+        "fixed": 383103903628,
+        "common": 383103903628
+      },
+      "candidate": {
+        "n": 2277,
+        "absolute": 140154734646,
+        "fixed": 452721277082,
+        "common": 452721277082
+      }
+    },
+    "eps<=.08": {
+      "prior_control": {
+        "n": 1207,
+        "absolute": 72097327529,
+        "fixed": 78445100219,
+        "common": 78445100219
+      },
+      "prior": {
+        "n": 1207,
+        "absolute": 61956725276,
+        "fixed": 202016129624,
+        "common": 202016129624
+      },
+      "candidate": {
+        "n": 1207,
+        "absolute": 54925317905,
+        "fixed": 219738997171,
+        "common": 219738997171
+      }
+    },
+    "eps>.15": {
+      "prior_control": {
+        "n": 728,
+        "absolute": 43705943706,
+        "fixed": 148912717968,
+        "common": 148907238906
+      },
+      "prior": {
+        "n": 728,
+        "absolute": 38030487440,
+        "fixed": 233765202250,
+        "common": 233730118614
+      },
+      "candidate": {
+        "n": 728,
+        "absolute": 34097758249,
+        "fixed": 259281955952,
+        "common": 259246872316
+      }
+    }
+  }
+}
