@@ -1,0 +1,62 @@
+int main(int argc,char** argv){
+ using namespace joint56;
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ assert(argc==4);
+ Problem p;p.read();
+ Program base;ifstream io(argv[1]);int m;
+ io>>base.C>>base.Q>>m;base.initial.resize(p.n*p.n);for(int& x:base.initial)io>>x;
+ while(m--){Rule r;char c;io>>r.c>>r.q>>r.a>>r.s>>c;r.d=string_view(letters).find(c);base.rules.push_back(r);}
+ assert(io);
+ int mode=stoi(argv[2]),limit=stoi(argv[3]);
+ Road056 rd(p);WildCompile wa(p.t),wb(p.t);
+ vector<vector<int>> dist;
+ for(int i=1;i<p.k;++i)dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+ Route rt(p,rd,dist);Readout b(rt,base);Scratch dp(rt.to.size());
+ vector<char> none(p.k-1);
+ const int qm=min(int(p.positions.size()),2+int(2*sqrt(double(p.positions.size()))));
+ const int cap0=base.cost()-1;
+ I works=0,same=0,failed=0,inc=0,total=0,edits=0,byted=0;
+ uint64_t digest=0,trace_digest=0;
+ Program best=base;
+ for(int i=0;i<limit;++i){
+    int q=clamp(base.Q+(i%7==0?0: (i%7&1)?-(i%7+1)/2:(i%7)/2),1,qm);
+    if(cap0<=q)continue;
+    p.reroute(dist,1275081+i,true);
+    Path x{p.positions,p.dirs};auto locked=none;
+    Tape k(b,b.draw(i));
+    if(!k.f.leg.empty()&&(i%3!=0)){
+       Candidates c(b,k,dp,i,true);
+       for(int l:k.f.leg)rt.copy_leg(x,c.multi,l),++edits;
+       locked=k.chosen;
+    }
+    if(mode==3){
+       auto z=revised(p,rd,wa,x,q,locked);
+       auto p0=p.positions,d0=p.dirs;
+       auto g=revised(p,rd,wb,x,q,locked,cap0-q,1);
+       assert((z.C>cap0-q)==(g.C>=INT_MAX/4));
+       if(g.C<INT_MAX/4){
+          assert(z.C==g.C&&z.Q==g.Q&&z.initial==g.initial&&z.rules.size()==g.rules.size()&&p0==p.positions&&d0==p.dirs);
+          for(size_t j=0;j<z.rules.size();++j){
+             auto a=z.rules[j],s=g.rules[j];assert(tie(a.c,a.q,a.a,a.s,a.d)==tie(s.c,s.q,s.a,s.s,s.d));
+          }
+          ++same;
+       }
+       auto alt=revised(p,rd,wb,x,q,locked,cap0-q,2);
+       if(alt.C<INT_MAX/4){auto rr=exercised(p,alt,false);assert(rr.length==int(rd.leg.size()));assert(alt.C<=cap0-q);}
+       if(g.C>=INT_MAX/4)++failed;
+       ++works;continue;
+    }
+    Program z=revised(p,rd,wa,x,q,locked,cap0-q,mode);
+    ++works;
+    if(z.C>=INT_MAX/4){++failed;continue;}
+    const auto score=z.cost();
+    if(score>cap0)continue;
+    auto rr=exercised(p,z,false);
+    assert(rr.length==int(rd.leg.size()));
+    digest=mix(digest^score^z.rules.size());trace_digest=mix(trace_digest^rr.digest);total+=score;
+    ++same;if(z.cost()<best.cost())best=move(z),++inc;
+ }
+ cerr<<"FIXAD "<<works<<' '<<failed<<' '<<same<<' '<<inc<<' '<<total<<' '<<digest<<' '<<trace_digest<<' '
+     <<edits<<' '<<wa.guard_redirect<<' '<<wa.guard_visits<<' '<<wa.entries<<'\n';
+ p.print(best);
+}

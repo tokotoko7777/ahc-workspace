@@ -1,0 +1,66 @@
+static bool exactly(const Program& a,const Program& b){
+ if(a.C!=b.C||a.Q!=b.Q||a.initial!=b.initial||a.rules.size()!=b.rules.size())return false;
+ for(int i=0;i<int(a.rules.size());++i){const auto r=a.rules[i],s=b.rules[i];
+  if(tie(r.c,r.q,r.a,r.s,r.d)!=tie(s.c,s.q,s.a,s.s,s.d))return false;
+ }
+ return true;
+}
+int main(){
+ using namespace joint56;
+ mt19937 random(8786043);
+ int plans=0,nlegs=0,prunes=0,agree=0,renews=0,nonempty=0;
+ for(int sample=0;sample<128;++sample){
+  Problem p;p.n=2+random()%8;int n=p.n*p.n;p.adj.resize(n);
+  auto edge=[&](int a,int b){p.adj[a].push_back(b);p.adj[b].push_back(a);};
+  // Connected comb with random additional vertical edges, also open grids.
+  for(int i=0;i<n;++i){
+   if(i%p.n+1<p.n)edge(i,i+1);
+   if(i+p.n<n&&(i%p.n==0||sample%4==0||random()%3))edge(i,i+p.n);
+  }
+  vector<int> v(n);iota(v.begin(),v.end(),0);shuffle(v.begin(),v.end(),random);
+  p.k=min(n,6+int(random()%19));p.stops.assign(v.begin(),v.begin()+p.k);p.t=0;
+  vector<vector<int>> dist;
+  for(int j=0;j<p.k-1;++j){
+   auto from=graph_bfs(p.adj,p.stops[j]);auto path=from.path_to(p.stops[j+1]);
+   int s=path.size()-1;p.t+=s;
+   for(int i=0;i<s;++i){int k=path[i+1]-path[i];p.positions.push_back(path[i]);p.dirs.push_back(k==p.n?1:k==-p.n?0:k==1?3:2);}
+   dist.push_back(graph_bfs(p.adj,p.stops[j+1]).distance);
+  }
+  FlatCompile fw(p.t);auto base=fw.compile(p,clamp(3+sample%7,1,p.t),4);
+  Road056 rd(p);Route r(p,rd,dist);Readout b(r,base);Scratch dp(r.to.size());WildCompile w(p.t);
+  vector<char> pin(p.k-1);
+  nonempty+=!b.pool.empty();
+  for(int i=0;i<12;++i){
+   int q=1+random()%min(p.t,13);
+   Tape k(b,b.draw(i));
+   Path x=b.path;pin.assign(p.k-1,0);
+   if(!k.f.leg.empty()){
+    Candidates c(b,k,dp,i,true);x=c.multi;pin=k.chosen;++plans;
+    for(int l=0;l<p.k-1;++l){
+     bool changed=!r.same(b.path,x,l);
+     assert(changed==bool(pin[l]));nlegs+=changed;
+    }
+    for(int id:{k.f.a,k.f.b})if(id>=0){
+     assert(k.vanish[id]&&b.a.rules[id].q==k.f.state);
+     for(int sec:b.legs[id])assert(pin[sec]);
+    }
+    r.check(c.solo);r.check(c.unknown);
+   }
+   r.check(x);
+   auto a=revised(p,rd,w,x,q,pin);
+   vector<int> pos,dir;auto rr=exercised(p,a,false,&pos,&dir);assert(rr.length==p.t);r.check({pos,dir});
+   for(int sec=0;sec<p.k-1;++sec)if(pin[sec])assert(r.same(x,{pos,dir},sec));
+   auto bad=revised(p,rd,w,x,q,pin,a.C-1,1);assert(bad.C>=INT_MAX/4);++prunes;
+   auto good=revised(p,rd,w,x,q,pin,a.C,1);assert(exactly(a,good)&&p.positions==pos&&p.dirs==dir);++agree;
+   for(int mode : {2,3}){
+    auto retry=revised(p,rd,w,x,q,pin,a.C-1,mode);
+    if(retry.C>=INT_MAX/4)continue;
+    assert(retry.C<a.C&&exercised(p,retry,false).length==p.t);++renews;
+   }
+  }
+ }
+ assert(plans>200&&prunes==1536&&agree==1536);
+ cerr<<nonempty<<" flexible independent tiny boards; "<<plans<<" common-label plans; "<<nlegs
+     <<" checked leg edits. "<<prunes<<" exact prunes and "<<agree<<" byte-identical rule tables; "
+     <<renews<<" capped alternatives independently replayed\n";
+}

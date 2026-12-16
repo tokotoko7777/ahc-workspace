@@ -1,0 +1,726 @@
+adapt-probe 80 (0.678012769, 'adaptShadow', '0004')
+more255 8 282 133 149 3136 cpu 3.569047 joint [] cap [] fixed []
+ vs more all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs more short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+more 8 283 137 146 3147 cpu 3.632348 joint [] cap [] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptStatic 8 283 137 146 3147 cpu 3.586225 joint [1516, 2674, 0, 0, 283, 283, 137, 146, 3147, 2423, 1302, 3250, 0, 0, 0, 0, 668, 13900] cap [0, 0, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptShadow 8 283 137 146 3147 cpu 3.619277 joint [1002, 1804, 0, 0, 283, 283, 137, 146, 3147, 1687, 818, 2162, 0, 0, 0, 0, 668, 13900] cap [0, 0, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptSingle 8 283 139 144 3161 cpu 3.589867 joint [1012, 1842, 1842, 1, 284, 283, 141, 143, 3163, 1587, 883, 2208, 0, 0, 0, 0, 668, 14341] cap [0, 1842, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptJoint 8 283 137 146 3147 cpu 3.564318 joint [942, 1718, 1710, 0, 283, 283, 137, 146, 3147, 1633, 758, 2048, 0, 0, 0, 0, 668, 13900] cap [0, 788, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptIndep 8 283 134 149 3139 cpu 3.596931 joint [1118, 2008, 1998, 0, 283, 283, 134, 149, 3139, 1838, 926, 2406, 0, 0, 0, 0, 668, 13593] cap [0, 929, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptCap 8 282 136 146 3148 cpu 3.541673 joint [2720, 4708, 0, 1, 283, 282, 137, 146, 3147, 4235, 2383, 5787, 0, 0, 0, 0, 668, 13900] cap [4707, 0, 10145, 203815] fixed []
+ vs more255 all 8 1 6 1 delta 0 max (1, '0006') trim 1
+ vs more255 short 7 1 5 1 delta 0 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs more short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptPrune 8 283 137 146 3147 cpu 3.583661 joint [2880, 4954, 0, 0, 283, 283, 137, 146, 3147, 4413, 2560, 6126, 0, 0, 0, 0, 668, 13900] cap [4954, 0, 0, 194641] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+adaptJointCap 8 280 131 149 3150 cpu 3.552237 joint [1507, 2672, 2662, 3, 283, 280, 134, 149, 3139, 2479, 1275, 3243, 0, 0, 0, 0, 668, 13593] cap [2669, 2, 6717, 143216] fixed []
+ vs more255 all 8 2 6 0 delta -2 max (0, '0007') trim -1
+ vs more255 short 7 2 5 0 delta -2 max (0, '0007') trim -1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 3 5 0 delta -3 max (0, '0007') trim -2
+ vs more short 7 3 4 0 delta -3 max (0, '0007') trim -2
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+afixed 32 (1.508773611, 'check', '0006')
+resume 8 375 162 213 5495 cpu 1.245505 joint [] cap [] fixed [288, 0, 25, 4, 2649, 29378152194637206531, 21959389462086486650, 473, 0, 0, 205417]
+prune 8 375 162 213 5495 cpu 1.140434 joint [] cap [] fixed [288, 263, 25, 4, 2649, 29378152194637206531, 21959389462086486650, 473, 0, 194165, 193902]
+ vs resume all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs resume short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs resume long 3 0 3 0 delta 0 max (0, '0007') trim 0
+capacity 8 373 166 207 5495 cpu 1.17617 joint [] cap [] fixed [288, 250, 38, 6, 3785, 49765281943550707809, 28940362233641781277, 473, 2082, 198965, 198715]
+ vs resume all 8 2 6 0 delta -2 max (0, '0007') trim -1
+ vs resume short 5 2 3 0 delta -2 max (0, '0003') trim -1
+ vs resume long 3 0 3 0 delta 0 max (0, '0007') trim 0
+check 8 379 167 212 5635 cpu 2.675369 joint [] cap [] fixed [288, 263, 25, 0, 0, 0, 0, 473, 0, 0, 205417]
+ vs resume all 8 0 6 2 delta 4 max (3, '0006') trim 4
+ vs resume short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs resume long 3 0 1 2 delta 4 max (3, '0006') trim 4
+capture 8 (1.62418275, 'base', '0006')
+base 8 379 167 212 5635 cpu 4.238938 joint [] cap [] fixed []
+fixed 56 (1.646181738, 'detail', '0006')
+route 8 379 167 212 5635 cpu 1.144345 joint [144, 342, 0, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 0, 0, 0, 0, 972, 29332] cap [] fixed []
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs single long 3 0 3 0 delta 0 max (0, '0007') trim 0
+shadow 8 379 167 212 5635 cpu 1.18378 joint [144, 342, 0, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 0, 0, 0, 0, 972, 29332] cap [] fixed []
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs single long 3 0 3 0 delta 0 max (0, '0007') trim 0
+single 8 379 167 212 5635 cpu 1.188554 joint [144, 342, 342, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 0, 0, 0, 0, 972, 29332] cap [] fixed []
+simul 8 379 167 212 5635 cpu 1.199109 joint [144, 342, 342, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 0, 0, 0, 0, 972, 29332] cap [] fixed []
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs single long 3 0 3 0 delta 0 max (0, '0007') trim 0
+pressure 8 379 167 212 5635 cpu 1.162014 joint [144, 342, 342, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 0, 0, 0, 0, 972, 29332] cap [] fixed []
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs single long 3 0 3 0 delta 0 max (0, '0007') trim 0
+joint 8 379 167 212 5635 cpu 1.225201 joint [144, 342, 342, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 0, 0, 0, 0, 972, 29332] cap [] fixed []
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs single long 3 0 3 0 delta 0 max (0, '0007') trim 0
+detail 8 379 167 212 5635 cpu 3.041071 joint [144, 918, 0, 0, 379, 379, 167, 212, 5635, 280, 71, 342, 32, 28, 10, 0, 972, 29332] cap [] fixed []
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 5 0 5 0 delta 0 max (0, '0005') trim 0
+ vs single long 3 0 3 0 delta 0 max (0, '0007') trim 0
+held-rep-stress 120 (1.730852114, 'chooseJoint', '0017')
+base 24 1752 767 985 31542 cpu 16.772384 joint [] cap [] fixed []
+ vs more255 all 24 0 22 2 delta 2 max (1, '0022') trim 2
+ vs more255 long 24 0 22 2 delta 2 max (1, '0022') trim 2
+ vs more all 24 0 16 8 delta 8 max (1, '0022') trim 8
+ vs more long 24 0 16 8 delta 8 max (1, '0022') trim 8
+more 24 1744 779 965 31537 cpu 18.76464 joint [] cap [] fixed []
+ vs base all 24 8 16 0 delta -8 max (0, '0023') trim -7
+ vs base long 24 8 16 0 delta -8 max (0, '0023') trim -7
+ vs more255 all 24 7 16 1 delta -6 max (1, '0006') trim -5
+ vs more255 long 24 7 16 1 delta -6 max (1, '0006') trim -5
+more255 24 1750 768 982 31556 cpu 18.83259 joint [] cap [] fixed []
+ vs base all 24 2 22 0 delta -2 max (0, '0023') trim -1
+ vs base long 24 2 22 0 delta -2 max (0, '0023') trim -1
+ vs more all 24 1 16 7 delta 6 max (1, '0018') trim 7
+ vs more long 24 1 16 7 delta 6 max (1, '0018') trim 7
+chooseJoint 24 1728 772 956 31386 cpu 18.9062 joint [184, 417, 420, 23, 1751, 1728, 766, 985, 31543, 384, 88, 444, 0, 0, 0, 0, 4765, 180474] cap [394, 5, 0, 431392] fixed []
+ vs base all 24 19 5 0 delta -24 max (0, '0014') trim -22
+ vs base long 24 19 5 0 delta -24 max (0, '0014') trim -22
+ vs more255 all 24 18 6 0 delta -22 max (0, '0014') trim -20
+ vs more255 long 24 18 6 0 delta -22 max (0, '0014') trim -20
+ vs more all 24 15 9 0 delta -16 max (0, '0017') trim -14
+ vs more long 24 15 9 0 delta -16 max (0, '0017') trim -14
+chooseCap 24 1727 766 961 31324 cpu 18.928269 joint [191, 432, 0, 24, 1751, 1727, 767, 984, 31578, 404, 88, 457, 0, 0, 0, 0, 4765, 181405] cap [408, 0, 0, 448309] fixed []
+ vs base all 24 20 4 0 delta -25 max (0, '0014') trim -23
+ vs base long 24 20 4 0 delta -25 max (0, '0014') trim -23
+ vs more255 all 24 19 5 0 delta -23 max (0, '0014') trim -21
+ vs more255 long 24 19 5 0 delta -23 max (0, '0014') trim -21
+ vs more all 24 16 8 0 delta -17 max (0, '0017') trim -15
+ vs more long 24 16 8 0 delta -17 max (0, '0017') trim -15
+held-rep 260 (1.286887839, 'chooseJoint', '0011')
+base 52 2155 989 1166 26784 cpu 21.940324 joint [] cap [] fixed []
+ vs more255 all 52 0 49 3 delta 3 max (1, '0029') trim 3
+ vs more255 short 38 0 35 3 delta 3 max (1, '0029') trim 3
+ vs more255 long 14 0 14 0 delta 0 max (0, '0051') trim 0
+ vs more all 52 1 41 10 delta 9 max (1, '0051') trim 10
+ vs more short 38 1 34 3 delta 2 max (1, '0049') trim 3
+ vs more long 14 0 7 7 delta 7 max (1, '0051') trim 7
+more 52 2146 991 1155 26677 cpu 26.10168 joint [] cap [] fixed []
+ vs base all 52 10 41 1 delta -9 max (1, '0003') trim -8
+ vs base short 38 3 34 1 delta -2 max (1, '0003') trim -1
+ vs base long 14 7 7 0 delta -7 max (0, '0050') trim -6
+ vs more255 all 52 9 40 3 delta -6 max (1, '0029') trim -5
+ vs more255 short 38 2 33 3 delta 1 max (1, '0029') trim 2
+ vs more255 long 14 7 7 0 delta -7 max (0, '0050') trim -6
+more255 52 2152 992 1160 26751 cpu 25.915074 joint [] cap [] fixed []
+ vs base all 52 3 49 0 delta -3 max (0, '0051') trim -2
+ vs base short 38 3 35 0 delta -3 max (0, '0049') trim -2
+ vs base long 14 0 14 0 delta 0 max (0, '0051') trim 0
+ vs more all 52 3 40 9 delta 6 max (1, '0051') trim 7
+ vs more short 38 3 33 2 delta -1 max (1, '0049') trim 0
+ vs more long 14 0 7 7 delta 7 max (1, '0051') trim 7
+chooseJoint 52 2134 987 1147 26588 cpu 25.922079 joint [4836, 9733, 9667, 22, 2156, 2134, 990, 1166, 26793, 9274, 2572, 11353, 0, 0, 0, 0, 5315, 124151] cap [9711, 6, 0, 1147554] fixed []
+ vs base all 52 19 33 0 delta -21 max (0, '0051') trim -19
+ vs base short 38 9 29 0 delta -9 max (0, '0049') trim -8
+ vs base long 14 10 4 0 delta -12 max (0, '0051') trim -10
+ vs more255 all 52 18 32 2 delta -18 max (1, '0029') trim -16
+ vs more255 short 38 8 28 2 delta -6 max (1, '0029') trim -5
+ vs more255 long 14 10 4 0 delta -12 max (0, '0051') trim -10
+ vs more all 52 14 35 3 delta -12 max (1, '0051') trim -10
+ vs more short 38 9 27 2 delta -7 max (1, '0049') trim -6
+ vs more long 14 5 8 1 delta -5 max (1, '0051') trim -3
+chooseCap 52 2133 994 1139 26632 cpu 25.865356 joint [6755, 13168, 0, 22, 2155, 2133, 993, 1162, 26784, 12762, 3611, 15899, 0, 0, 0, 0, 5315, 124359] cap [13146, 0, 0, 1259308] fixed []
+ vs base all 52 20 32 0 delta -22 max (0, '0051') trim -20
+ vs base short 38 10 28 0 delta -10 max (0, '0049') trim -9
+ vs base long 14 10 4 0 delta -12 max (0, '0051') trim -10
+ vs more255 all 52 19 31 2 delta -19 max (1, '0029') trim -17
+ vs more255 short 38 9 27 2 delta -7 max (1, '0029') trim -6
+ vs more255 long 14 10 4 0 delta -12 max (0, '0051') trim -10
+ vs more all 52 15 34 3 delta -13 max (1, '0051') trim -11
+ vs more short 38 10 26 2 delta -8 max (1, '0049') trim -7
+ vs more long 14 5 8 1 delta -5 max (1, '0051') trim -3
+natural 280 (1.735814861, 'varShadow', '0026')
+more255 28 1271 586 685 18341 cpu 15.989209 joint [] cap [] fixed []
+ vs more all 28 1 25 2 delta 1 max (1, '0027') trim 2
+ vs more short 17 0 16 1 delta 1 max (1, '0027') trim 1
+ vs more long 11 1 9 1 delta 0 max (1, '0016') trim 1
+ vs varSingle all 28 1 23 4 delta 3 max (1, '0027') trim 4
+ vs varSingle short 17 1 15 1 delta 0 max (1, '0027') trim 1
+ vs varSingle long 11 0 8 3 delta 3 max (1, '0019') trim 3
+ vs varStatic all 28 2 22 4 delta 2 max (1, '0027') trim 3
+ vs varStatic short 17 1 14 2 delta 1 max (1, '0027') trim 2
+ vs varStatic long 11 1 8 2 delta 1 max (1, '0023') trim 2
+more 28 1270 586 684 18307 cpu 15.96893 joint [] cap [] fixed []
+ vs more255 all 28 2 25 1 delta -1 max (1, '0015') trim 0
+ vs more255 short 17 1 16 0 delta -1 max (0, '0025') trim 0
+ vs more255 long 11 1 9 1 delta 0 max (1, '0015') trim 1
+ vs varSingle all 28 1 24 3 delta 2 max (1, '0019') trim 3
+ vs varSingle short 17 1 16 0 delta -1 max (0, '0027') trim 0
+ vs varSingle long 11 0 8 3 delta 3 max (1, '0019') trim 3
+ vs varStatic all 28 3 21 4 delta 1 max (1, '0023') trim 2
+ vs varStatic short 17 1 15 1 delta 0 max (1, '0014') trim 1
+ vs varStatic long 11 2 6 3 delta 1 max (1, '0023') trim 2
+varStatic 28 1269 580 689 18220 cpu 15.790112 joint [1547, 3534, 0, 5, 1274, 1269, 579, 695, 18297, 3154, 996, 3619, 0, 0, 0, 0, 3288, 99339] cap [0, 0, 0, 0] fixed []
+ vs more255 all 28 4 22 2 delta -2 max (1, '0026') trim -1
+ vs more255 short 17 2 14 1 delta -1 max (1, '0021') trim 0
+ vs more255 long 11 2 8 1 delta -1 max (1, '0026') trim 0
+ vs more all 28 4 21 3 delta -1 max (1, '0026') trim 0
+ vs more short 17 1 15 1 delta 0 max (1, '0021') trim 1
+ vs more long 11 3 6 2 delta -1 max (1, '0026') trim 0
+ vs varSingle all 28 2 23 3 delta 1 max (1, '0026') trim 2
+ vs varSingle short 17 1 16 0 delta -1 max (0, '0027') trim 0
+ vs varSingle long 11 1 7 3 delta 2 max (1, '0026') trim 3
+varShadow 28 1269 580 689 18220 cpu 15.802851 joint [1379, 3160, 0, 5, 1274, 1269, 579, 695, 18297, 2836, 895, 3239, 0, 0, 0, 0, 3288, 99339] cap [0, 0, 0, 0] fixed []
+ vs more255 all 28 4 22 2 delta -2 max (1, '0026') trim -1
+ vs more255 short 17 2 14 1 delta -1 max (1, '0021') trim 0
+ vs more255 long 11 2 8 1 delta -1 max (1, '0026') trim 0
+ vs more all 28 4 21 3 delta -1 max (1, '0026') trim 0
+ vs more short 17 1 15 1 delta 0 max (1, '0021') trim 1
+ vs more long 11 3 6 2 delta -1 max (1, '0026') trim 0
+ vs varSingle all 28 2 23 3 delta 1 max (1, '0026') trim 2
+ vs varSingle short 17 1 16 0 delta -1 max (0, '0027') trim 0
+ vs varSingle long 11 1 7 3 delta 2 max (1, '0026') trim 3
+ vs varStatic all 28 0 28 0 delta 0 max (0, '0027') trim 0
+ vs varStatic short 17 0 17 0 delta 0 max (0, '0027') trim 0
+ vs varStatic long 11 0 11 0 delta 0 max (0, '0026') trim 0
+varSingle 28 1268 579 689 18223 cpu 15.800961 joint [1328, 3040, 3040, 6, 1274, 1268, 582, 692, 18306, 2738, 859, 3116, 0, 0, 0, 0, 3288, 99712] cap [0, 3040, 0, 0] fixed []
+ vs more255 all 28 4 23 1 delta -3 max (1, '0021') trim -2
+ vs more255 short 17 1 15 1 delta 0 max (1, '0021') trim 1
+ vs more255 long 11 3 8 0 delta -3 max (0, '0026') trim -2
+ vs more all 28 3 24 1 delta -2 max (1, '0021') trim -1
+ vs more short 17 0 16 1 delta 1 max (1, '0021') trim 1
+ vs more long 11 3 8 0 delta -3 max (0, '0026') trim -2
+ vs varStatic all 28 3 23 2 delta -1 max (1, '0023') trim 0
+ vs varStatic short 17 0 16 1 delta 1 max (1, '0014') trim 1
+ vs varStatic long 11 3 7 1 delta -2 max (1, '0023') trim -1
+varJoint 28 1268 578 690 18160 cpu 15.915789 joint [1367, 3112, 3125, 6, 1274, 1268, 584, 690, 18315, 2847, 860, 3200, 0, 0, 0, 0, 3288, 99882] cap [0, 1333, 0, 0] fixed []
+ vs more255 all 28 5 21 2 delta -3 max (1, '0026') trim -2
+ vs more255 short 17 2 14 1 delta -1 max (1, '0021') trim 0
+ vs more255 long 11 3 7 1 delta -2 max (1, '0026') trim -1
+ vs more all 28 6 18 4 delta -2 max (1, '0027') trim -1
+ vs more short 17 2 13 2 delta 0 max (1, '0027') trim 1
+ vs more long 11 4 5 2 delta -2 max (1, '0026') trim -1
+ vs varSingle all 28 4 20 4 delta 0 max (1, '0027') trim 1
+ vs varSingle short 17 2 14 1 delta -1 max (1, '0027') trim 0
+ vs varSingle long 11 2 6 3 delta 1 max (1, '0026') trim 2
+ vs varStatic all 28 2 25 1 delta -1 max (1, '0027') trim 0
+ vs varStatic short 17 1 15 1 delta 0 max (1, '0027') trim 1
+ vs varStatic long 11 1 10 0 delta -1 max (0, '0026') trim 0
+varIndep 28 1266 581 685 18192 cpu 16.018484 joint [1416, 3233, 3246, 6, 1272, 1266, 585, 687, 18347, 2924, 909, 3319, 0, 0, 0, 0, 3288, 103235] cap [0, 1383, 0, 0] fixed []
+ vs more255 all 28 5 22 1 delta -5 max (1, '0021') trim -3
+ vs more255 short 17 2 14 1 delta -1 max (1, '0021') trim 0
+ vs more255 long 11 3 8 0 delta -4 max (0, '0017') trim -2
+ vs more all 28 6 19 3 delta -4 max (1, '0027') trim -2
+ vs more short 17 2 13 2 delta 0 max (1, '0027') trim 1
+ vs more long 11 4 6 1 delta -4 max (1, '0016') trim -2
+ vs varSingle all 28 4 21 3 delta -2 max (1, '0027') trim 0
+ vs varSingle short 17 2 14 1 delta -1 max (1, '0027') trim 0
+ vs varSingle long 11 2 7 2 delta -1 max (1, '0016') trim 1
+ vs varStatic all 28 2 25 1 delta -3 max (1, '0027') trim 0
+ vs varStatic short 17 1 15 1 delta 0 max (1, '0027') trim 1
+ vs varStatic long 11 1 10 0 delta -3 max (0, '0023') trim 0
+varCap 28 1258 580 678 18375 cpu 15.861101 joint [2397, 5386, 0, 14, 1272, 1258, 583, 689, 18344, 4977, 1540, 5575, 0, 0, 0, 0, 3288, 102938] cap [5372, 0, 21286, 639941] fixed []
+ vs more255 all 28 12 16 0 delta -13 max (0, '0025') trim -11
+ vs more255 short 17 4 13 0 delta -4 max (0, '0025') trim -3
+ vs more255 long 11 8 3 0 delta -9 max (0, '0015') trim -7
+ vs more all 28 11 17 0 delta -12 max (0, '0027') trim -10
+ vs more short 17 3 14 0 delta -3 max (0, '0027') trim -2
+ vs more long 11 8 3 0 delta -9 max (0, '0016') trim -7
+ vs varSingle all 28 9 19 0 delta -10 max (0, '0027') trim -8
+ vs varSingle short 17 4 13 0 delta -4 max (0, '0027') trim -3
+ vs varSingle long 11 5 6 0 delta -6 max (0, '0019') trim -4
+ vs varStatic all 28 9 19 0 delta -11 max (0, '0027') trim -8
+ vs varStatic short 17 3 14 0 delta -3 max (0, '0027') trim -2
+ vs varStatic long 11 6 5 0 delta -8 max (0, '0023') trim -5
+varPrune 28 1267 580 687 18230 cpu 15.844596 joint [2565, 5785, 0, 4, 1271, 1267, 581, 690, 18310, 5262, 1672, 5980, 0, 0, 0, 0, 3288, 102542] cap [5781, 0, 0, 627408] fixed []
+ vs more255 all 28 4 23 1 delta -4 max (1, '0021') trim -2
+ vs more255 short 17 2 14 1 delta -1 max (1, '0021') trim 0
+ vs more255 long 11 2 9 0 delta -3 max (0, '0023') trim -1
+ vs more all 28 4 22 2 delta -3 max (1, '0021') trim -1
+ vs more short 17 1 15 1 delta 0 max (1, '0021') trim 1
+ vs more long 11 3 7 1 delta -3 max (1, '0016') trim -1
+ vs varSingle all 28 2 24 2 delta -1 max (1, '0016') trim 1
+ vs varSingle short 17 1 16 0 delta -1 max (0, '0027') trim 0
+ vs varSingle long 11 1 8 2 delta 0 max (1, '0016') trim 2
+ vs varStatic all 28 1 26 1 delta -2 max (1, '0023') trim 1
+ vs varStatic short 17 0 17 0 delta 0 max (0, '0027') trim 0
+ vs varStatic long 11 1 9 1 delta -2 max (1, '0023') trim 1
+varJointCap 28 1258 581 677 18346 cpu 15.891935 joint [1818, 4131, 4141, 16, 1274, 1258, 583, 691, 18315, 3749, 1181, 4257, 0, 0, 0, 0, 3288, 99801] cap [4115, 2, 17765, 586336] fixed []
+ vs more255 all 28 13 15 0 delta -13 max (0, '0026') trim -12
+ vs more255 short 17 5 12 0 delta -5 max (0, '0025') trim -4
+ vs more255 long 11 8 3 0 delta -8 max (0, '0026') trim -7
+ vs more all 28 12 16 0 delta -12 max (0, '0027') trim -11
+ vs more short 17 4 13 0 delta -4 max (0, '0027') trim -3
+ vs more long 11 8 3 0 delta -8 max (0, '0026') trim -7
+ vs varSingle all 28 9 19 0 delta -10 max (0, '0027') trim -8
+ vs varSingle short 17 4 13 0 delta -5 max (0, '0027') trim -3
+ vs varSingle long 11 5 6 0 delta -5 max (0, '0026') trim -4
+ vs varStatic all 28 10 18 0 delta -11 max (0, '0027') trim -9
+ vs varStatic short 17 3 14 0 delta -4 max (0, '0027') trim -2
+ vs varStatic long 11 7 4 0 delta -7 max (0, '0023') trim -6
+probe 64 (0.667926791, 'simul', '0004')
+base 8 283 137 146 3147 cpu 2.890621 joint [] cap [] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+more 8 283 137 146 3147 cpu 3.575664 joint [] cap [] fixed []
+ vs base all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs base short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+more255 8 282 133 149 3136 cpu 3.564579 joint [] cap [] fixed []
+ vs base all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs base short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs more short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs single short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+shadow 8 283 137 146 3147 cpu 3.561723 joint [859, 1705, 0, 0, 283, 283, 137, 146, 3147, 1457, 688, 1857, 0, 0, 0, 0, 668, 13900] cap [] fixed []
+ vs base all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs base short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+single 8 283 137 146 3147 cpu 3.591763 joint [944, 1863, 1863, 0, 283, 283, 137, 146, 3147, 1562, 783, 2041, 0, 0, 0, 0, 668, 13900] cap [] fixed []
+ vs base all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs base short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+simul 8 283 137 146 3142 cpu 3.606006 joint [945, 1863, 1860, 0, 283, 283, 137, 146, 3142, 1579, 769, 2040, 0, 0, 0, 0, 668, 13839] cap [] fixed []
+ vs base all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs base short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+joint 8 283 137 146 3147 cpu 3.557201 joint [882, 1749, 1744, 0, 283, 283, 137, 146, 3147, 1488, 714, 1908, 0, 0, 0, 0, 668, 13900] cap [] fixed []
+ vs base all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs base short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+pressure 8 283 137 146 3147 cpu 3.571034 joint [964, 1913, 1908, 0, 283, 283, 137, 146, 3147, 1630, 786, 2086, 0, 0, 0, 0, 668, 13900] cap [] fixed []
+ vs base all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs base short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs base long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs single all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs single short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs single long 1 0 1 0 delta 0 max (0, '0004') trim 0
+refine-stress 220 (1.31576412, 'chooseSolo', '0017')
+more255 20 1487 654 833 26720 cpu 15.724827 joint [] cap [] fixed []
+ vs more all 20 0 13 7 delta 7 max (1, '0018') trim 7
+ vs more long 20 0 13 7 delta 7 max (1, '0018') trim 7
+more 20 1480 665 815 26645 cpu 15.850571 joint [] cap [] fixed []
+ vs more255 all 20 7 13 0 delta -7 max (0, '0019') trim -6
+ vs more255 long 20 7 13 0 delta -7 max (0, '0019') trim -6
+varCap 20 1471 659 812 26513 cpu 15.62957 joint [132, 302, 0, 15, 1486, 1471, 659, 827, 26730, 271, 56, 322, 0, 0, 0, 0, 3987, 160797] cap [287, 0, 4346, 368416] fixed []
+ vs more255 all 20 13 7 0 delta -16 max (0, '0016') trim -14
+ vs more255 long 20 13 7 0 delta -16 max (0, '0016') trim -14
+ vs more all 20 8 12 0 delta -9 max (0, '0018') trim -7
+ vs more long 20 8 12 0 delta -9 max (0, '0018') trim -7
+varJointCap 20 1472 654 818 26517 cpu 15.671291 joint [131, 299, 299, 15, 1487, 1472, 654, 833, 26703, 268, 57, 319, 0, 0, 0, 0, 3987, 158046] cap [284, 4, 4431, 361273] fixed []
+ vs more255 all 20 13 7 0 delta -15 max (0, '0016') trim -13
+ vs more255 long 20 13 7 0 delta -15 max (0, '0016') trim -13
+ vs more all 20 7 13 0 delta -8 max (0, '0018') trim -6
+ vs more long 20 7 13 0 delta -8 max (0, '0018') trim -6
+chooseCap 20 1471 652 819 26479 cpu 15.96352 joint [132, 306, 0, 16, 1487, 1471, 655, 832, 26730, 271, 54, 320, 0, 0, 0, 0, 3987, 160090] cap [290, 0, 0, 365846] fixed []
+ vs more255 all 20 13 7 0 delta -16 max (0, '0016') trim -14
+ vs more255 long 20 13 7 0 delta -16 max (0, '0016') trim -14
+ vs more all 20 7 13 0 delta -9 max (0, '0018') trim -7
+ vs more long 20 7 13 0 delta -9 max (0, '0018') trim -7
+chooseJoint 20 1469 665 804 26556 cpu 15.505988 joint [134, 310, 306, 16, 1485, 1469, 662, 823, 26768, 276, 59, 328, 0, 0, 0, 0, 3987, 163309] cap [294, 4, 0, 374806] fixed []
+ vs more255 all 20 14 6 0 delta -18 max (0, '0016') trim -16
+ vs more255 long 20 14 6 0 delta -18 max (0, '0016') trim -16
+ vs more all 20 9 11 0 delta -11 max (0, '0018') trim -9
+ vs more long 20 9 11 0 delta -11 max (0, '0018') trim -9
+chooseIndep 20 1469 661 808 26514 cpu 15.689697 joint [134, 304, 308, 16, 1485, 1469, 661, 824, 26741, 276, 60, 329, 0, 0, 0, 0, 3987, 161265] cap [288, 4, 0, 368232] fixed []
+ vs more255 all 20 15 5 0 delta -18 max (0, '0016') trim -16
+ vs more255 long 20 15 5 0 delta -18 max (0, '0016') trim -16
+ vs more all 20 10 10 0 delta -11 max (0, '0018') trim -9
+ vs more long 20 10 10 0 delta -11 max (0, '0018') trim -9
+chooseSolo 20 1472 656 816 26467 cpu 15.655625 joint [131, 300, 300, 14, 1486, 1472, 656, 830, 26710, 269, 60, 320, 0, 0, 0, 0, 3987, 158751] cap [286, 14, 0, 362297] fixed []
+ vs more255 all 20 13 7 0 delta -15 max (0, '0016') trim -13
+ vs more255 long 20 13 7 0 delta -15 max (0, '0016') trim -13
+ vs more all 20 8 12 0 delta -8 max (0, '0018') trim -7
+ vs more long 20 8 12 0 delta -8 max (0, '0018') trim -7
+choosePressure 20 1470 658 812 26505 cpu 15.580072 joint [132, 307, 309, 16, 1486, 1470, 661, 825, 26775, 274, 63, 328, 0, 0, 0, 0, 3987, 161639] cap [291, 6, 0, 374732] fixed []
+ vs more255 all 20 15 5 0 delta -17 max (0, '0016') trim -15
+ vs more255 long 20 15 5 0 delta -17 max (0, '0016') trim -15
+ vs more all 20 10 10 0 delta -10 max (0, '0018') trim -9
+ vs more long 20 10 10 0 delta -10 max (0, '0018') trim -9
+refreshCap 20 1469 661 808 26523 cpu 15.427761 joint [132, 300, 0, 17, 1486, 1469, 656, 830, 26710, 269, 54, 317, 0, 0, 0, 0, 3987, 158751] cap [283, 0, 0, 358878, 16] fixed []
+ vs more255 all 20 14 6 0 delta -18 max (0, '0016') trim -16
+ vs more255 long 20 14 6 0 delta -18 max (0, '0016') trim -16
+ vs more all 20 11 9 0 delta -11 max (0, '0018') trim -10
+ vs more long 20 11 9 0 delta -11 max (0, '0018') trim -10
+refreshJoint 20 1469 667 802 26580 cpu 15.653201 joint [127, 286, 279, 16, 1485, 1469, 661, 824, 26741, 258, 54, 306, 0, 0, 0, 0, 3987, 161265] cap [270, 3, 0, 345689, 15] fixed []
+ vs more255 all 20 14 6 0 delta -18 max (0, '0016') trim -16
+ vs more255 long 20 14 6 0 delta -18 max (0, '0016') trim -16
+ vs more all 20 11 9 0 delta -11 max (0, '0018') trim -10
+ vs more long 20 11 9 0 delta -11 max (0, '0018') trim -10
+refine 352 (1.70443511, 'varCap', '0000')
+more255 32 1528 700 828 20826 cpu 17.650858 joint [] cap [] fixed []
+ vs more all 32 0 29 3 delta 3 max (1, '0023') trim 3
+ vs more short 21 0 18 3 delta 3 max (1, '0023') trim 3
+ vs more long 11 0 11 0 delta 0 max (0, '0029') trim 0
+more 32 1525 709 816 20844 cpu 17.817812 joint [] cap [] fixed []
+ vs more255 all 32 3 29 0 delta -3 max (0, '0031') trim -2
+ vs more255 short 21 3 18 0 delta -3 max (0, '0031') trim -2
+ vs more255 long 11 0 11 0 delta 0 max (0, '0029') trim 0
+varCap 32 1508 697 811 20699 cpu 17.62292 joint [1292, 2982, 0, 22, 1530, 1508, 698, 832, 20849, 2629, 815, 3013, 0, 0, 0, 0, 3884, 108397] cap [2960, 0, 18630, 712305] fixed []
+ vs more255 all 32 17 15 0 delta -20 max (0, '0030') trim -18
+ vs more255 short 21 11 10 0 delta -12 max (0, '0030') trim -10
+ vs more255 long 11 6 5 0 delta -8 max (0, '0029') trim -6
+ vs more all 32 16 15 1 delta -17 max (1, '0006') trim -15
+ vs more short 21 10 10 1 delta -9 max (1, '0006') trim -8
+ vs more long 11 6 5 0 delta -8 max (0, '0029') trim -6
+varJointCap 32 1507 700 807 20744 cpu 17.46865 joint [1281, 2937, 2935, 22, 1529, 1507, 700, 829, 20826, 2605, 807, 2980, 0, 0, 0, 0, 3884, 108278] cap [2915, 7, 18239, 696497] fixed []
+ vs more255 all 32 19 13 0 delta -21 max (0, '0030') trim -19
+ vs more255 short 21 12 9 0 delta -12 max (0, '0030') trim -11
+ vs more255 long 11 7 4 0 delta -9 max (0, '0027') trim -7
+ vs more all 32 16 16 0 delta -18 max (0, '0030') trim -16
+ vs more short 21 9 12 0 delta -9 max (0, '0030') trim -8
+ vs more long 11 7 4 0 delta -9 max (0, '0027') trim -7
+chooseCap 32 1508 698 810 20718 cpu 17.580566 joint [1529, 3520, 0, 21, 1529, 1508, 700, 829, 20826, 3117, 992, 3554, 0, 0, 0, 0, 3884, 108278] cap [3499, 0, 0, 760859] fixed []
+ vs more255 all 32 17 15 0 delta -20 max (0, '0030') trim -18
+ vs more255 short 21 11 10 0 delta -12 max (0, '0030') trim -10
+ vs more255 long 11 6 5 0 delta -8 max (0, '0029') trim -6
+ vs more all 32 16 15 1 delta -17 max (1, '0006') trim -15
+ vs more short 21 10 10 1 delta -9 max (1, '0006') trim -8
+ vs more long 11 6 5 0 delta -8 max (0, '0029') trim -6
+chooseJoint 32 1508 699 809 20767 cpu 17.533091 joint [1304, 2979, 2972, 23, 1531, 1508, 700, 831, 20853, 2662, 801, 3018, 0, 0, 0, 0, 3884, 106910] cap [2956, 8, 0, 705061] fixed []
+ vs more255 all 32 19 13 0 delta -20 max (0, '0030') trim -18
+ vs more255 short 21 12 9 0 delta -12 max (0, '0030') trim -11
+ vs more255 long 11 7 4 0 delta -8 max (0, '0027') trim -6
+ vs more all 32 16 16 0 delta -17 max (0, '0030') trim -15
+ vs more short 21 9 12 0 delta -9 max (0, '0030') trim -8
+ vs more long 11 7 4 0 delta -8 max (0, '0027') trim -6
+chooseIndep 32 1509 695 814 20784 cpu 17.549599 joint [1375, 3158, 3160, 20, 1529, 1509, 700, 829, 20826, 2797, 859, 3189, 0, 0, 0, 0, 3884, 108278] cap [3138, 3, 0, 722430] fixed []
+ vs more255 all 32 18 14 0 delta -19 max (0, '0030') trim -17
+ vs more255 short 21 12 9 0 delta -12 max (0, '0030') trim -11
+ vs more255 long 11 6 5 0 delta -7 max (0, '0029') trim -5
+ vs more all 32 15 17 0 delta -16 max (0, '0030') trim -14
+ vs more short 21 9 12 0 delta -9 max (0, '0030') trim -8
+ vs more long 11 6 5 0 delta -7 max (0, '0029') trim -5
+chooseSolo 32 1507 697 810 20753 cpu 17.589556 joint [1304, 2994, 2994, 22, 1529, 1507, 700, 829, 20826, 2645, 826, 3031, 0, 0, 0, 0, 3884, 108278] cap [2972, 22, 0, 689744] fixed []
+ vs more255 all 32 19 13 0 delta -21 max (0, '0030') trim -19
+ vs more255 short 21 12 9 0 delta -13 max (0, '0030') trim -11
+ vs more255 long 11 7 4 0 delta -8 max (0, '0029') trim -6
+ vs more all 32 18 13 1 delta -18 max (1, '0006') trim -16
+ vs more short 21 11 9 1 delta -10 max (1, '0006') trim -9
+ vs more long 11 7 4 0 delta -8 max (0, '0029') trim -6
+choosePressure 32 1509 701 808 20781 cpu 17.662201 joint [1318, 3028, 3028, 19, 1528, 1509, 700, 828, 20826, 2693, 841, 3075, 0, 0, 0, 0, 3884, 108370] cap [3009, 4, 0, 687491] fixed []
+ vs more255 all 32 18 14 0 delta -19 max (0, '0030') trim -17
+ vs more255 short 21 12 9 0 delta -12 max (0, '0030') trim -11
+ vs more255 long 11 6 5 0 delta -7 max (0, '0029') trim -5
+ vs more all 32 15 17 0 delta -16 max (0, '0030') trim -14
+ vs more short 21 9 12 0 delta -9 max (0, '0030') trim -8
+ vs more long 11 6 5 0 delta -7 max (0, '0029') trim -5
+refreshCap 32 1511 701 810 20816 cpu 17.543379 joint [1553, 3529, 0, 18, 1529, 1511, 705, 824, 20856, 3180, 918, 3558, 0, 0, 0, 0, 3884, 109494] cap [3511, 0, 0, 764004, 16] fixed []
+ vs more255 all 32 17 15 0 delta -17 max (0, '0030') trim -16
+ vs more255 short 21 11 10 0 delta -11 max (0, '0030') trim -10
+ vs more255 long 11 6 5 0 delta -6 max (0, '0029') trim -5
+ vs more all 32 15 16 1 delta -14 max (1, '0006') trim -13
+ vs more short 21 9 11 1 delta -8 max (1, '0006') trim -7
+ vs more long 11 6 5 0 delta -6 max (0, '0029') trim -5
+refreshJoint 32 1509 700 809 20764 cpu 17.591496 joint [1268, 2900, 2898, 20, 1529, 1509, 703, 826, 20834, 2590, 772, 2943, 0, 0, 0, 0, 3884, 108453] cap [2880, 6, 0, 691389, 20] fixed []
+ vs more255 all 32 18 14 0 delta -19 max (0, '0030') trim -17
+ vs more255 short 21 12 9 0 delta -12 max (0, '0030') trim -11
+ vs more255 long 11 6 5 0 delta -7 max (0, '0029') trim -5
+ vs more all 32 15 17 0 delta -16 max (0, '0030') trim -14
+ vs more short 21 9 12 0 delta -9 max (0, '0030') trim -8
+ vs more long 11 6 5 0 delta -7 max (0, '0029') trim -5
+stress 160 (1.208292721, 'more255', '0003')
+more255 16 1194 536 658 21503 cpu 12.804708 joint [] cap [] fixed []
+ vs more all 16 1 14 1 delta 0 max (1, '0006') trim 1
+ vs more long 16 1 14 1 delta 0 max (1, '0006') trim 1
+ vs varSingle all 16 0 10 6 delta 6 max (1, '0015') trim 6
+ vs varSingle long 16 0 10 6 delta 6 max (1, '0015') trim 6
+ vs varStatic all 16 0 10 6 delta 6 max (1, '0015') trim 6
+ vs varStatic long 16 0 10 6 delta 6 max (1, '0015') trim 6
+more 16 1194 531 663 21445 cpu 12.707385 joint [] cap [] fixed []
+ vs more255 all 16 1 14 1 delta 0 max (1, '0005') trim 1
+ vs more255 long 16 1 14 1 delta 0 max (1, '0005') trim 1
+ vs varSingle all 16 0 10 6 delta 6 max (1, '0015') trim 6
+ vs varSingle long 16 0 10 6 delta 6 max (1, '0015') trim 6
+ vs varStatic all 16 0 10 6 delta 6 max (1, '0015') trim 6
+ vs varStatic long 16 0 10 6 delta 6 max (1, '0015') trim 6
+varStatic 16 1188 530 658 21352 cpu 12.384443 joint [100, 226, 0, 8, 1196, 1188, 529, 667, 21471, 203, 42, 240, 0, 0, 0, 0, 3693, 123609] cap [0, 0, 0, 0] fixed []
+ vs more255 all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more255 long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs varSingle all 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varSingle long 16 0 16 0 delta 0 max (0, '0015') trim 0
+varShadow 16 1187 537 650 21350 cpu 12.435638 joint [98, 228, 0, 8, 1195, 1187, 536, 659, 21469, 203, 40, 238, 0, 0, 0, 0, 3693, 125859] cap [0, 0, 0, 0] fixed []
+ vs more255 all 16 7 9 0 delta -7 max (0, '0014') trim -6
+ vs more255 long 16 7 9 0 delta -7 max (0, '0014') trim -6
+ vs more all 16 7 9 0 delta -7 max (0, '0014') trim -6
+ vs more long 16 7 9 0 delta -7 max (0, '0014') trim -6
+ vs varSingle all 16 1 15 0 delta -1 max (0, '0015') trim 0
+ vs varSingle long 16 1 15 0 delta -1 max (0, '0015') trim 0
+ vs varStatic all 16 1 15 0 delta -1 max (0, '0015') trim 0
+ vs varStatic long 16 1 15 0 delta -1 max (0, '0015') trim 0
+varSingle 16 1188 536 652 21348 cpu 12.45283 joint [96, 218, 218, 9, 1197, 1188, 530, 667, 21471, 198, 38, 233, 0, 0, 0, 0, 3693, 124262] cap [0, 218, 0, 0] fixed []
+ vs more255 all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more255 long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs varStatic all 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varStatic long 16 0 16 0 delta 0 max (0, '0015') trim 0
+varJoint 16 1188 534 654 21364 cpu 12.479362 joint [99, 226, 228, 9, 1197, 1188, 529, 668, 21516, 199, 43, 239, 0, 0, 0, 0, 3693, 125694] cap [0, 95, 0, 0] fixed []
+ vs more255 all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more255 long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs varSingle all 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varSingle long 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varStatic all 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varStatic long 16 0 16 0 delta 0 max (0, '0015') trim 0
+varIndep 16 1188 533 655 21372 cpu 12.317126 joint [99, 220, 222, 8, 1196, 1188, 529, 667, 21471, 201, 43, 240, 0, 0, 0, 0, 3693, 123609] cap [0, 93, 0, 0] fixed []
+ vs more255 all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more255 long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more all 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs more long 16 6 10 0 delta -6 max (0, '0014') trim -5
+ vs varSingle all 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varSingle long 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varStatic all 16 0 16 0 delta 0 max (0, '0015') trim 0
+ vs varStatic long 16 0 16 0 delta 0 max (0, '0015') trim 0
+varCap 16 1181 526 655 21406 cpu 12.53207 joint [89, 208, 0, 15, 1196, 1181, 529, 667, 21471, 181, 42, 218, 0, 0, 0, 0, 3693, 123609] cap [193, 0, 3240, 265587] fixed []
+ vs more255 all 16 12 4 0 delta -13 max (0, '0011') trim -11
+ vs more255 long 16 12 4 0 delta -13 max (0, '0011') trim -11
+ vs more all 16 12 4 0 delta -13 max (0, '0011') trim -11
+ vs more long 16 12 4 0 delta -13 max (0, '0011') trim -11
+ vs varSingle all 16 7 9 0 delta -7 max (0, '0015') trim -6
+ vs varSingle long 16 7 9 0 delta -7 max (0, '0015') trim -6
+ vs varStatic all 16 7 9 0 delta -7 max (0, '0015') trim -6
+ vs varStatic long 16 7 9 0 delta -7 max (0, '0015') trim -6
+varPrune 16 1189 528 661 21356 cpu 12.452114 joint [102, 230, 0, 7, 1196, 1189, 529, 667, 21471, 207, 43, 246, 0, 0, 0, 0, 3693, 123609] cap [223, 0, 0, 285929] fixed []
+ vs more255 all 16 5 11 0 delta -5 max (0, '0014') trim -4
+ vs more255 long 16 5 11 0 delta -5 max (0, '0014') trim -4
+ vs more all 16 6 9 1 delta -5 max (1, '0006') trim -4
+ vs more long 16 6 9 1 delta -5 max (1, '0006') trim -4
+ vs varSingle all 16 0 15 1 delta 1 max (1, '0006') trim 1
+ vs varSingle long 16 0 15 1 delta 1 max (1, '0006') trim 1
+ vs varStatic all 16 0 15 1 delta 1 max (1, '0006') trim 1
+ vs varStatic long 16 0 15 1 delta 1 max (1, '0006') trim 1
+varJointCap 16 1181 537 644 21517 cpu 12.442082 joint [101, 221, 218, 15, 1196, 1181, 529, 667, 21471, 206, 43, 246, 0, 0, 0, 0, 3693, 123609] cap [206, 2, 3502, 280602] fixed []
+ vs more255 all 16 13 3 0 delta -13 max (0, '0011') trim -12
+ vs more255 long 16 13 3 0 delta -13 max (0, '0011') trim -12
+ vs more all 16 13 3 0 delta -13 max (0, '0011') trim -12
+ vs more long 16 13 3 0 delta -13 max (0, '0011') trim -12
+ vs varSingle all 16 7 9 0 delta -7 max (0, '0015') trim -6
+ vs varSingle long 16 7 9 0 delta -7 max (0, '0015') trim -6
+ vs varStatic all 16 7 9 0 delta -7 max (0, '0015') trim -6
+ vs varStatic long 16 7 9 0 delta -7 max (0, '0015') trim -6
+var-probe 80 (0.625253083, 'varShadow', '0004')
+more255 8 282 133 149 3136 cpu 3.574375 joint [] cap [] fixed []
+ vs more all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs more short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs varSingle short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 1 7 0 delta -1 max (0, '0007') trim 0
+ vs varStatic short 7 1 6 0 delta -1 max (0, '0007') trim 0
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+more 8 283 137 146 3147 cpu 3.620866 joint [] cap [] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varSingle short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varStatic short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varStatic 8 283 137 146 3147 cpu 3.594387 joint [1201, 2143, 0, 0, 283, 283, 137, 146, 3147, 1950, 1007, 2581, 0, 0, 0, 0, 668, 13900] cap [0, 0, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varSingle short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varShadow 8 283 134 149 3139 cpu 3.576403 joint [943, 1703, 0, 0, 283, 283, 134, 149, 3139, 1582, 769, 2036, 0, 0, 0, 0, 668, 13593] cap [0, 0, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varSingle short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varStatic short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varSingle 8 283 137 146 3147 cpu 3.55885 joint [943, 1702, 1702, 0, 283, 283, 137, 146, 3147, 1594, 770, 2043, 0, 0, 0, 0, 668, 13900] cap [0, 1702, 0, 0] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varStatic short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varJoint 8 284 138 146 3148 cpu 3.559795 joint [926, 1701, 1696, 0, 284, 284, 138, 146, 3148, 1478, 812, 2033, 0, 0, 0, 0, 668, 13912] cap [0, 771, 0, 0] fixed []
+ vs more255 all 8 0 6 2 delta 2 max (1, '0006') trim 2
+ vs more255 short 7 0 5 2 delta 2 max (1, '0006') trim 2
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 7 1 delta 1 max (1, '0005') trim 1
+ vs more short 7 0 6 1 delta 1 max (1, '0005') trim 1
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 0 7 1 delta 1 max (1, '0005') trim 1
+ vs varSingle short 7 0 6 1 delta 1 max (1, '0005') trim 1
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 0 7 1 delta 1 max (1, '0005') trim 1
+ vs varStatic short 7 0 6 1 delta 1 max (1, '0005') trim 1
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varIndep 8 284 138 146 3148 cpu 3.576141 joint [1023, 1866, 1859, 0, 284, 284, 138, 146, 3148, 1603, 899, 2233, 0, 0, 0, 0, 668, 13912] cap [0, 850, 0, 0] fixed []
+ vs more255 all 8 0 6 2 delta 2 max (1, '0006') trim 2
+ vs more255 short 7 0 5 2 delta 2 max (1, '0006') trim 2
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 7 1 delta 1 max (1, '0005') trim 1
+ vs more short 7 0 6 1 delta 1 max (1, '0005') trim 1
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 0 7 1 delta 1 max (1, '0005') trim 1
+ vs varSingle short 7 0 6 1 delta 1 max (1, '0005') trim 1
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 0 7 1 delta 1 max (1, '0005') trim 1
+ vs varStatic short 7 0 6 1 delta 1 max (1, '0005') trim 1
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varCap 8 281 138 143 3136 cpu 3.564195 joint [2126, 3700, 0, 3, 284, 281, 138, 146, 3148, 3102, 1951, 4561, 0, 0, 0, 0, 668, 13912] cap [3697, 0, 8468, 180947] fixed []
+ vs more255 all 8 3 3 2 delta -1 max (1, '0006') trim 0
+ vs more255 short 7 2 3 2 delta 0 max (1, '0006') trim 1
+ vs more255 long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+ vs more all 8 3 4 1 delta -2 max (1, '0005') trim -1
+ vs more short 7 2 4 1 delta -1 max (1, '0005') trim 0
+ vs more long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+ vs varSingle all 8 3 4 1 delta -2 max (1, '0005') trim -1
+ vs varSingle short 7 2 4 1 delta -1 max (1, '0005') trim 0
+ vs varSingle long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+ vs varStatic all 8 3 4 1 delta -2 max (1, '0005') trim -1
+ vs varStatic short 7 2 4 1 delta -1 max (1, '0005') trim 0
+ vs varStatic long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+varPrune 8 283 137 146 3147 cpu 3.557399 joint [2495, 4324, 0, 0, 283, 283, 137, 146, 3147, 3856, 2194, 5318, 0, 0, 0, 0, 668, 13900] cap [4324, 0, 0, 179445] fixed []
+ vs more255 all 8 0 7 1 delta 1 max (1, '0006') trim 1
+ vs more255 short 7 0 6 1 delta 1 max (1, '0006') trim 1
+ vs more255 long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs more all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs more short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs more long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varSingle all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varSingle short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varSingle long 1 0 1 0 delta 0 max (0, '0004') trim 0
+ vs varStatic all 8 0 8 0 delta 0 max (0, '0007') trim 0
+ vs varStatic short 7 0 7 0 delta 0 max (0, '0007') trim 0
+ vs varStatic long 1 0 1 0 delta 0 max (0, '0004') trim 0
+varJointCap 8 281 140 141 3144 cpu 3.5663 joint [1281, 2311, 2302, 3, 284, 281, 138, 146, 3148, 1988, 1133, 2790, 0, 0, 0, 0, 668, 13912] cap [2308, 1, 6031, 161462] fixed []
+ vs more255 all 8 3 3 2 delta -1 max (1, '0006') trim 0
+ vs more255 short 7 2 3 2 delta 0 max (1, '0006') trim 1
+ vs more255 long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+ vs more all 8 3 4 1 delta -2 max (1, '0005') trim -1
+ vs more short 7 2 4 1 delta -1 max (1, '0005') trim 0
+ vs more long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+ vs varSingle all 8 3 4 1 delta -2 max (1, '0005') trim -1
+ vs varSingle short 7 2 4 1 delta -1 max (1, '0005') trim 0
+ vs varSingle long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+ vs varStatic all 8 3 4 1 delta -2 max (1, '0005') trim -1
+ vs varStatic short 7 2 4 1 delta -1 max (1, '0005') trim 0
+ vs varStatic long 1 1 0 0 delta -1 max (-1, '0004') trim 0
+paired plans 144 leg counts {2: 113, 3: 8, 4: 23}
+potential hot row culls 280 multi-leg rows 71
+column order captured, same-route compile, best singleton, independent group, pressure group, shared group
+C+Q sums 6822 7336 7308 7345 7335 7337
+X<recompile 32 26 27 28
+X<incumbent 0 0 0 0
+shared beats single and recompile 10
+shared beats independent 28
+shared has less rules 60

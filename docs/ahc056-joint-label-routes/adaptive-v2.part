@@ -1,0 +1,55 @@
+namespace joint56 {
+static Program revised(Problem& p,Road056& rd,WildCompile& w,const Path& x,int q,
+                       const vector<char>& pin,int cap=INT_MAX,int guard=0) {
+ p.positions=x.pos;p.dirs=x.dir;
+ rd.fixed=&x.pos;rd.pin=&pin;
+ Program y=w.compile(p,q,2,&rd,cap,guard);
+ rd.fixed=nullptr;rd.pin=nullptr;return y;
+}
+static void adapt(Problem& p,Program& incumbent,const vector<vector<int>>& dist,int qmax,
+                  Clock::time_point until,int mode,WildCompile& w,Road056& road) {
+ // 0 old reroute from exact same tape/Q (no extra construction), 1 shadow,
+ // 2 individual pins, 3 shared pins, 4 shared pins+capacity, 5 no pins+capacity,
+ // 6 shared pins+safe abort only, 7 no pins+safe abort, 8 independent pins.
+ Program anchor=incumbent;
+ Signals z;z.initial=anchor.cost();z.baseC=anchor.C;z.baseQ=anchor.Q;z.baseR=anchor.rules.size();
+ Route rt(p,road,dist);Readout b(rt,anchor);Scratch dp(rt.to.size());z.flex=b.flexibility;z.pressure=b.pool.size();
+ vector<char> none(p.k-1);
+ I failed=0;int usedPri=0;
+ for(int i=0;Clock::now()<until;++i){
+  Tape k(b,b.draw(i));
+  optional<Candidates> cand;
+  if(!k.f.leg.empty()&&mode!=0&&mode!=5&&mode!=7&&mode!=9)
+   cand.emplace(b,k,dp,i,mode!=8&&mode!=11&&mode!=13);
+  ++z.plans;z.drop+=k.drop;z.cross+=k.cross;z.nHot+=k.f.leg.size();
+  int m=max(1,int(k.f.leg.size()));
+  Path baseRoute=b.path;
+  if(i){
+   p.reroute(dist,1275081+i,true);baseRoute={p.positions,p.dirs};
+  }
+  for(int j=0;j<m&&Clock::now()<until;++j){
+   static constexpr int near[]={0,-1,1,-2,2,-3,3,-4,4};
+   int q=anchor.Q+near[(i+j)%9];if(q<1||q>qmax||q>=incumbent.cost()-1)continue;
+   Path chosen=baseRoute;auto locked=none;
+   if(cand&&(mode==2||mode==12)){
+    rt.copy_leg(chosen,cand->solo,k.f.leg[j]);++z.edits;locked[k.f.leg[j]]=1;
+   }
+   if(cand&&(mode==3||mode==4||mode==6||mode==8||mode==10||mode==11||mode==13)&&j==i%m){
+      const Path& templ=mode==8||mode==11?cand->unknown:mode==13?cand->solo:cand->multi;
+      for(int l:k.f.leg)rt.copy_leg(chosen,templ,l);
+      z.edits+=k.f.leg.size();locked=k.chosen;
+   }
+   int cap=incumbent.cost()-q-1;
+   // Pass 1 is pure early pruning on the unchanged compiler. Pass 2 may
+   // select a different existing column if the preferred one was full.
+   int guard=mode>=9?3:mode==4||mode==5?2:mode==6||mode==7?1:0;
+   Program x=revised(p,road,w,chosen,q,locked,cap,guard);
+   ++z.compiled;if(x.C>=INT_MAX/4){++failed;continue;}
+   usedPri+=ranges::count(locked,1)>0;
+   keep(incumbent,move(x),z);
+  }
+ }
+ z.final=incumbent.cost();z.print();
+ cerr<<"CAP "<<failed<<' '<<usedPri<<' '<<w.guard_redirect<<' '<<w.guard_visits<<'\n';
+}
+}

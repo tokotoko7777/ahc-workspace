@@ -1,0 +1,69 @@
+int main(int argc,char** argv){
+ using namespace joint56;
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ assert(argc==4);
+ Problem p;p.read();int full=p.positions.size();
+ string fn(argv[1]);ifstream io(fn);int m;Program base;
+ io>>base.C>>base.Q>>m;base.initial.resize(p.n*p.n);
+ for(int& x:base.initial)io>>x;
+ while(m--){Rule r;char c;io>>r.c>>r.q>>r.a>>r.s>>c;r.d=string_view(letters).find(c);base.rules.push_back(r);}
+ assert(io);
+ int mode=stoi(argv[2]),limit=stoi(argv[3]);
+ const int qm=min(full,2+int(2*sqrt(double(full))));
+ Road056 rd(p);
+ vector<vector<int>> dist;
+ for(int i=1;i<p.k;++i)dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+ Route env(p,rd,dist);Readout seen(env,base);Scratch dp(env.to.size());WildCompile w(p.t);
+ Signals z;z.initial=base.cost();z.baseC=base.C;z.baseQ=base.Q;z.baseR=base.rules.size();z.flex=seen.flexibility;z.pressure=seen.pool.size();
+ Program best=base;
+ static constexpr int qq[]={0,-1,1,-2,2,-3,3};
+ uint64_t hash=0;I sum=0,flags=0;
+ enum Arm{Base,Shadow,Single,Simul,Pressure,Joint,Detail};
+ const Path& saved=seen.path;
+ auto audit=[&](const Path& candidate,int q){
+  if(mode==Detail)env.check(candidate);
+  Program a=compileOn(p,rd,w,candidate,q);
+  if(mode==Detail){
+   vector<int> pos,ds;
+   auto b=exercised(p,a,false,&pos,&ds);
+   assert(b.length==full&&pos==candidate.pos&&ds==candidate.dir);
+  }
+  ++z.compiled;sum+=a.cost();hash=mix(hash^uint64_t(a.C*21901+a.Q*43+a.rules.size()));
+  keep(best,a,z);
+  return a;
+ };
+ if(!seen.pool.empty())for(int i=0;i<limit;++i){
+   Tape k(seen,seen.draw(i));++z.plans;z.drop+=k.drop;z.cross+=k.cross;z.nHot+=k.f.leg.size();
+   int count=k.f.leg.size(), q=clamp(base.Q+qq[i%7],1,qm);
+   if(mode==Detail){
+    Candidates c(seen,k,dp,i,true);
+    auto a=audit(saved,q);
+    int aBest=INT_MAX;
+    for(int l:k.f.leg){Path x=saved;env.copy_leg(x,c.solo,l);aBest=min(aBest,audit(x,q).cost());}
+    Program u=audit(c.unknown,q),g=audit(c.solo,q),j0=audit(c.multi,q);
+    ++flags;
+    z.samples+=aBest<a.cost();z.good+=j0.cost()<a.cost();
+    z.compound+=j0.cost()<min(a.cost(),aBest);
+    z.strict+=j0.cost()<min(base.cost(),aBest);
+    cerr<<"PAIR "<<i<<' '<<count<<' '<<k.f.state<<' '<<seen.column[k.f.state]<<' '<<k.drop<<' '<<k.cross<<' '<<q<<' '
+        <<base.cost()<<' '<<a.cost()<<' '<<aBest<<' '<<u.cost()<<' '<<g.cost()<<' '<<j0.cost()<<' '
+        <<a.C<<' '<<a.rules.size()<<' '<<j0.C<<' '<<j0.rules.size()<<'\n';
+   } else{
+    optional<Candidates> cand;
+    if(mode>0)cand.emplace(seen,k,dp,i,mode==Shadow||mode==Joint);
+    for(int j=0;j<count;++j){
+     Path x=saved;
+     if(mode==Single)env.copy_leg(x,cand->solo,k.f.leg[j]),++z.edits;
+     if(mode>=Simul&&j==i%count){
+      x=mode==Simul?cand->unknown:mode==Pressure?cand->solo:cand->multi;
+      z.edits+=count;
+     }
+     audit(x,clamp(base.Q+qq[(i+j)%7],1,qm));
+    }
+   }
+ }
+ z.final=best.cost();z.print();
+ cerr<<"FIX "<<hash<<' '<<z.compiled<<' '<<sum<<' '<<flags<<'\n';
+ p.print(best);
+ return 0;
+}

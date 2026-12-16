@@ -1,0 +1,281 @@
+namespace joint56 {
+using I=long long;
+uint64_t mix(uint64_t z){
+ z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;return z^(z>>31);
+}
+struct Path { vector<int> pos,dir; };
+struct Step {int v,d,q,c,id;};
+struct Route {
+ const Problem& p;
+ const Road056& rd;
+ const vector<vector<int>>& goal_dist;
+ vector<int> end, dirs_deg;
+ vector<vector<vector<int>>> layer;
+ vector<array<int,4>> to;
+ Route(const Problem& prob,const Road056& r,const vector<vector<int>>& gd):p(prob),rd(r),goal_dist(gd){
+  const int n=p.n*p.n;to.resize(n);
+  for(int v=0;v<n;++v){to[v].fill(-1);for(int u:p.adj[v])to[v][rd.dir(v,u)]=u;}
+  for(int j=0;j<p.k-1;++j){
+   const auto& d=rd.ds[j];const auto& e=goal_dist[j];const int ln=d[p.stops[j+1]];
+   end.push_back(rd.start[j]+ln);
+   auto& bins=layer.emplace_back(ln+1);for(int v=0;v<n;++v)if(d[v]>=0&&d[v]+e[v]==ln)bins[d[v]].push_back(v);
+  }
+ }
+ bool alternate(int l)const{return ranges::any_of(layer[l],[](const auto& a){return a.size()>1;});}
+ bool same(const Path& a,const Path& b,int l)const {
+   for(int i=rd.start[l];i<end[l];++i)if(a.pos[i]!=b.pos[i]||a.dir[i]!=b.dir[i])return false;
+   return true;
+ }
+ void copy_leg(Path& out,const Path& from,int l) const {
+   for(int i=rd.start[l];i<end[l];++i)out.pos[i]=from.pos[i],out.dir[i]=from.dir[i];
+ }
+ void check(const Path& v) const {
+   assert(v.pos.size()==rd.leg.size()&&v.dir.size()==v.pos.size());
+   for(int j=0;j<p.k-1;++j)
+    for(int i=rd.start[j];i<end[j];++i){
+     int x=v.pos[i],d=v.dir[i];assert(rd.ds[j][x]==i-rd.start[j]);
+     assert(goal_dist[j][x]==end[j]-i);assert(d>=0&&d<4);
+     if(i==rd.start[j])assert(x==p.stops[j]);
+     assert(to[x][d]==(i+1==end[j]?p.stops[j+1]:v.pos[i+1]));
+    }
+ }
+};
+struct Force{int a=-1,b=-1,c=-1,state=-1;vector<int> leg;};
+struct Readout {
+ const Route& r;
+ const Program& a;
+ Path path;
+ vector<Step> t;
+ vector<vector<int>> legs,visits;
+ vector<int> column;
+ vector<Force> pool;
+ int flexibility=0,peak=0,with_multi=0,freed_cross=0;
+ explicit Readout(const Route& route,const Program& prog):r(route),a(prog),legs(a.rules.size()),visits(r.to.size()),column(a.Q){
+  vector<int> ix(a.C*a.Q,-1),paint=a.initial;
+  for(int id=0;id<int(a.rules.size());++id){auto z=a.rules[id];assert(ix[z.c*a.Q+z.q]<0);ix[z.c*a.Q+z.q]=id;}
+  int v=r.p.stops[0],q=0,goal=1;
+  for(int i=0;goal<r.p.k&&i<int(r.rd.leg.size());++i){
+   const int k=ix[paint[v]*a.Q+q];assert(k>=0);auto z=a.rules[k];
+   t.push_back({v,z.d,q,paint[v],k});path.pos.push_back(v);path.dir.push_back(z.d);visits[v].push_back(i);
+   const int j=goal-1;assert(j==r.rd.leg[i]);
+   if(legs[k].empty()||legs[k].back()!=j)legs[k].push_back(j);
+   assert(z.d>=0&&z.d<4);paint[v]=z.a;q=z.s;v=r.to[v][z.d];assert(v>=0);
+   if(v==r.p.stops[goal])++goal;
+  }
+  assert(goal==r.p.k);r.check(path);
+  for(int id=0;id<int(legs.size());++id)if(!legs[id].empty())++column[a.rules[id].q];
+  peak=*max_element(column.begin(),column.end());
+  vector<char> able(r.p.k-1);
+  for(int l=0;l<r.p.k-1;++l)if((able[l]=r.alternate(l)))++flexibility;
+  vector<vector<int>> by_q(a.Q);
+  for(int k=0;k<int(legs.size());++k) if(!legs[k].empty()&&legs[k].size()<=4&&ranges::all_of(legs[k],[&](int l){return able[l];})){
+    by_q[a.rules[k].q].push_back(k);with_multi+=legs[k].size()>=2;
+  }
+  for(int q=0;q<a.Q;++q){
+    if(column[q]+2<peak)continue;
+    auto& rr=by_q[q];
+    for(size_t i=0;i<rr.size();++i){
+      const int j=rr[i];const auto& one=legs[j];
+      if(one.size()>1){pool.push_back({j,-1,-1,q,one});++freed_cross;}
+      for(size_t j0=0;j0<i;++j0){
+        const int k=rr[j0];vector<int> group;
+        ranges::set_union(one,legs[k],back_inserter(group));
+        if(group.size()<2||group.size()>4)continue;
+        pool.push_back({j,k,-1,q,move(group)});
+      }
+    }
+  }
+ }
+ Force draw(int serial)const {
+   if(pool.empty())return {};
+   // Most records are combinations of two single-leg rows; deliberately
+   // interleave rows with genuinely shared users, without selecting witnesses
+   // from later observed scores.
+   uint64_t v=mix(0x6894f221ULL+serial);const Force* choice=nullptr;
+   auto prefer=[&](const Force& x){
+      return int(x.leg.size()==2)*512+column[x.state]*16+int(x.b>=0)*3+int(legs[x.a].size()>1);
+   };
+   for(int z=0;z<4;++z){
+      const auto& cc=pool[v%pool.size()];if(!choice||prefer(cc)>prefer(*choice))choice=&cc;v=mix(v+1);
+   }
+   return *choice;
+ }
+};
+struct Tape {
+ Force f;
+ vector<char> chosen,vanish;
+ vector<short> kept;
+ vector<vector<int>> future;
+ vector<int> near_dir;
+ vector<uint64_t> surviving;
+ vector<int> wild;
+ int drop=0,cross=0;
+ Tape(const Readout& b,Force f0):f(move(f0)),chosen(b.r.p.k-1),vanish(b.a.rules.size()),kept(b.r.to.size()*4),
+       future(b.r.to.size()),near_dir(b.a.Q*4),wild(b.a.Q*4){
+  for(int j:f.leg)chosen[j]=1;
+  for(int i=0;i<int(b.a.rules.size());++i)if(!b.legs[i].empty()){
+   bool removed=ranges::all_of(b.legs[i],[&](int l){return chosen[l];});vanish[i]=removed;
+   const auto z=b.a.rules[i];
+   if(removed&&z.q==f.state){++drop;cross+=b.legs[i].size()>1;}
+   if(!removed){
+    surviving.push_back((uint64_t(z.a)*b.a.Q+z.s)*4+z.d);
+    ++wild[z.s*4+z.d];++near_dir[z.q*4+z.d];
+   }
+  }
+  ranges::sort(surviving);surviving.erase(unique(surviving.begin(),surviving.end()),surviving.end());
+  for(int i=0;i<int(b.t.size());++i)if(!chosen[b.r.rd.leg[i]]){
+   const auto z=b.t[i];++kept[z.v*4+z.d];future[z.v].push_back(i);
+  }
+ }
+};
+struct KeyGrid{
+ vector<short> count;
+ KeyGrid(const Readout& b):count(b.r.to.size()*4){}
+ void add(const Path& x,const Route& r,int leg,int delta) {
+   for(int i=r.rd.start[leg];i<r.end[leg];++i)count[x.pos[i]*4+x.dir[i]]+=delta;
+ }
+};
+struct Scratch {
+ vector<array<int,5>> cost;
+ vector<array<signed char,5>> best;
+ explicit Scratch(int n):cost(n),best(n){}
+ void change(const Readout& b,const Tape& k,int leg,int serial,int mode,const KeyGrid& sharing,Path& out) {
+   const auto& r=b.r;
+   const auto& bin=r.layer[leg];
+   const int start=r.rd.start[leg],last=r.end[leg],len=last-start,n=r.to.size();
+   assert(bin.size()==size_t(len+1)&&int(cost.size())==n);
+   const uint64_t tape=mix(0xddbc03821ULL+serial*128+leg);
+   // At least the chosen branch must differ even when the proxy likes the
+   // old whole route. Find an old step whose source has an alternate DAG arc.
+   vector<int> fork;
+   for(int i=start;i<last;++i) {
+    int v=b.t[i].v,d0=b.t[i].d;
+    for(int d=0;d<4;++d){
+     int u=r.to[v][d];
+     if(d!=d0&&u>=0&&r.goal_dist[leg][u]==last-i-1){
+      fork.push_back(i);break;
+     }
+    }
+   }
+   assert(!fork.empty());
+   int when=fork[mix(tape+1)%fork.size()];
+   if(mode>=1)for(int k0=0;k0<3;++k0){
+    auto alt=fork[mix(tape+4+k0)%fork.size()];
+    auto rank=[&](int i){const auto z=b.t[i];return 2*int(k.vanish[z.id]&&z.q==k.f.state)+int(z.id==k.f.a||z.id==k.f.b);};
+    if(rank(alt)>rank(when))when=alt;
+   }
+   auto make=[&](bool impose){
+    cost[bin.back().front()].fill(0);
+    for(int j=len-1;j>=0;--j){
+     int i=start+j;auto old=b.t[i];auto row=b.a.rules[old.id];
+     for(int v:bin[j]){
+      cost[v].fill(INT_MIN/4);best[v].fill(-1);
+      int prior=0;
+      const auto& occ=k.future[v];
+      auto it=lower_bound(occ.begin(),occ.end(),i+1);
+      if(it!=occ.end())prior=1+b.t[*it].c;
+      for(int d=0;d<4;++d){
+       int u=r.to[v][d];if(u<0||r.goal_dist[leg][u]!=len-j-1)continue;
+       if(impose&&i==when&&v==b.t[i].v&&d==b.t[i].d)continue;
+       int w=int(mix(tape+v*13+d+i*4139)%23);
+       // Compare against same route construction with directed reuse but
+       // no chosen-column debt or shared changes.
+       w+=3*min(3,int(k.kept[v*4+d]));
+       if(mode>=1){
+        int sig= prior ? ranges::binary_search(k.surviving,(uint64_t(prior-1)*b.a.Q+row.s)*4+d) : k.wild[row.s*4+d]>0;
+        w+=8*sig+2*min(3,k.near_dir[old.q*4+d]);
+        if(k.vanish[old.id]&&old.q==k.f.state)
+         w-=int(d==old.d)*(4+4*int(old.id==k.f.a||old.id==k.f.b));
+       }
+       if(mode>=2)w+=6*min(3,int(sharing.count[v*4+d]));
+       int val=w+cost[u][d];
+       for(int last_dir=0;last_dir<5;++last_dir){
+        int q=val+5*(last_dir==d);
+        if(q>cost[v][last_dir])cost[v][last_dir]=q,best[v][last_dir]=d;
+       }
+      }
+     }
+    }
+    int v=r.p.stops[leg],d0=4;
+    for(int i=start;i<last;++i){
+     int d=best[v][d0];assert(d>=0);
+     out.pos[i]=v;out.dir[i]=d;v=r.to[v][d];d0=d;
+    }
+    assert(v==r.p.stops[leg+1]);
+   };
+   make(false);if(r.same(b.path,out,leg))make(true);
+   assert(!r.same(b.path,out,leg));
+ }
+};
+struct Signals{
+ I plans=0,compiled=0,edits=0,inc=0,initial=0,final=0,baseC=0,baseQ=0,baseR=0,drop=0,cross=0,nHot=0;
+ I samples=0,good=0,compound=0,strict=0,flex=0,pressure=0;
+ void print()const{
+  cerr<<"JOINT "<<plans<<' '<<compiled<<' '<<edits<<' '<<inc<<' '<<initial<<' '<<final<<' '
+      <<baseC<<' '<<baseQ<<' '<<baseR<<' '<<drop<<' '<<cross<<' '<<nHot<<' '<<samples<<' '<<good<<' '
+      <<compound<<' '<<strict<<' '<<flex<<' '<<pressure<<'\n';
+ }
+};
+struct Candidates{
+ Path solo,multi,unknown;
+ Candidates(const Readout& b,const Tape& k,Scratch& dp,int id,int mode):solo(b.path),multi(b.path),unknown(b.path){
+   KeyGrid sharing(b);vector<int> gg=k.f.leg;
+   if(id&1)reverse(gg.begin(),gg.end());
+   for(int l:gg){
+     dp.change(b,k,l,id,0,sharing,unknown);
+     dp.change(b,k,l,id,1,sharing,solo);
+   }
+   multi=solo;
+   if(mode) {
+    for(int l:gg)sharing.add(multi,b.r,l,1);
+    for(int l:gg){
+     sharing.add(multi,b.r,l,-1);dp.change(b,k,l,id,2,sharing,multi);sharing.add(multi,b.r,l,1);
+    }
+   }
+ }
+};
+static Program compileOn(Problem& p,Road056& rd,WildCompile& w,const Path& x,int q,int style=2) {
+ p.positions=x.pos;p.dirs=x.dir;
+ rd.fixed=&x.pos;
+ Program y=w.compile(p,q,style,&rd);
+ rd.fixed=nullptr;
+ assert(x.pos==p.positions&&x.dir==p.dirs);
+ return y;
+}
+static pair<int,int> key(const Program& a){return {a.cost(),a.rules.size()};}
+static void keep(Program& h,Program t,Signals& z){
+ if(t.cost()<h.cost()){h=move(t);++z.inc;}
+}
+static void apply(Problem& p,Program& incumbent,const vector<vector<int>>& dist,int qmax,
+                  Clock::time_point cap,int mode,WildCompile& w,Road056& road) {
+ // 1 shadow; 2 same-count singleton; 3 independent simultaneous arm;
+ // 4 pressure + cell sharing; 5 pressure-only simultaneous arm.
+ const Program anchor=incumbent;
+ Signals z;z.initial=anchor.cost();z.baseC=anchor.C;z.baseQ=anchor.Q;z.baseR=anchor.rules.size();
+ Route rt(p,road,dist);Readout b(rt,anchor);Scratch dp(rt.to.size());z.flex=b.flexibility;z.pressure=b.pool.size();
+ int serial=0;
+ for(int i=0;Clock::now()<cap&&!b.pool.empty();++i){
+  int id=serial++;
+  Tape k(b,b.draw(i));if(k.f.leg.empty())break;
+  Candidates cand(b,k,dp,id,mode==1||mode==4);
+  ++z.plans;z.drop+=k.drop;z.cross+=k.cross;z.nHot+=k.f.leg.size();
+  int m=k.f.leg.size();
+  for(int j=0;j<m&&Clock::now()<cap;++j){
+   static constexpr int near[]={0,-1,1,-2,2,-3,3,-4,4};
+   int q=anchor.Q+near[(i+j)%9];if(q<1||q>qmax)continue;
+   Path chosen=b.path;
+   if(mode==2){rt.copy_leg(chosen,cand.solo,k.f.leg[j]);++z.edits;}
+   if(mode>=3&&j==i%m){
+      chosen=mode==3?cand.unknown:mode==4?cand.multi:cand.solo;
+      z.edits+=k.f.leg.size();
+   }
+   // Same tape, Q and compiler calls as singleton/compound in fixed-work
+   // instrumentation, but preserve the exact incumbent in the time shadow.
+   Program x=compileOn(p,road,w,chosen,q);
+   ++z.compiled;
+   if(mode!=1)keep(incumbent,move(x),z);
+  }
+ }
+ z.final=incumbent.cost();z.print();
+}
+}
