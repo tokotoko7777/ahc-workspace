@@ -1,0 +1,195 @@
+{
+  "check": {
+    "natural_old": true,
+    "natural_shadow": true,
+    "natural_more": true,
+    "stress_totals": true,
+    "stress_no_gross_group_reversal": true,
+    "no_gross_single_regression": true,
+    "max_wall": true,
+    "certification": true
+  },
+  "pass_gate": true,
+  "natural": {
+    "old": {
+      "ds": -73198,
+      "percent": -0.5962132419809775,
+      "count": 56,
+      "wins": 38,
+      "losses": 18,
+      "ties": 0,
+      "trimmed": -65301,
+      "worst": 2.1112194089291307
+    },
+    "more": {
+      "ds": -37614,
+      "percent": -0.30726458467286094,
+      "count": 56,
+      "wins": 38,
+      "losses": 18,
+      "ties": 0,
+      "trimmed": -31576,
+      "worst": 0.796121917685246
+    },
+    "shadow": {
+      "ds": -49642,
+      "percent": -0.40512192544310466,
+      "count": 56,
+      "wins": 40,
+      "losses": 13,
+      "ties": 3,
+      "trimmed": -43788,
+      "worst": 0.782356927246966
+    },
+    "greedy": {
+      "ds": -11471,
+      "percent": -0.09390586851508388,
+      "count": 56,
+      "wins": 19,
+      "losses": 16,
+      "ties": 21,
+      "trimmed": -7897,
+      "worst": 0.8156514342422381
+    }
+  },
+  "stress": {
+    "hold_150": {
+      "old": {
+        "ds": -13761,
+        "percent": -0.6275543848544188,
+        "count": 12,
+        "wins": 11,
+        "losses": 1,
+        "ties": 0,
+        "trimmed": -11149,
+        "worst": 0.16785161239276147
+      },
+      "more": {
+        "ds": 510,
+        "percent": 0.02341031348245856,
+        "count": 12,
+        "wins": 5,
+        "losses": 7,
+        "ties": 0,
+        "trimmed": 1009,
+        "worst": 0.30680885972108285
+      },
+      "shadow": {
+        "ds": -394,
+        "percent": -0.018078113048772822,
+        "count": 12,
+        "wins": 5,
+        "losses": 2,
+        "ties": 5,
+        "trimmed": -100,
+        "worst": 0.13408526245218283
+      },
+      "greedy": {
+        "ds": 218,
+        "percent": 0.010005420367639533,
+        "count": 12,
+        "wins": 2,
+        "losses": 2,
+        "ties": 8,
+        "trimmed": 285,
+        "worst": 0.11189589860594085
+      }
+    },
+    "hold_300": {
+      "old": {
+        "ds": -52581,
+        "percent": -2.34102753036978,
+        "count": 12,
+        "wins": 12,
+        "losses": 0,
+        "ties": 0,
+        "trimmed": -44658,
+        "worst": -0.4082729799362993
+      },
+      "more": {
+        "ds": -42033,
+        "percent": -1.880236204868941,
+        "count": 12,
+        "wins": 12,
+        "losses": 0,
+        "ties": 0,
+        "trimmed": -36739,
+        "worst": -0.7355097006399692
+      },
+      "shadow": {
+        "ds": -42033,
+        "percent": -1.880236204868941,
+        "count": 12,
+        "wins": 12,
+        "losses": 0,
+        "ties": 0,
+        "trimmed": -36739,
+        "worst": -0.7355097006399692
+      },
+      "greedy": {
+        "ds": 0,
+        "percent": 0.0,
+        "count": 12,
+        "wins": 0,
+        "losses": 0,
+        "ties": 12,
+        "trimmed": 0,
+        "worst": 0.0
+      }
+    },
+    "hold_375": {
+      "old": {
+        "ds": -75667,
+        "percent": -3.1168504845170792,
+        "count": 12,
+        "wins": 11,
+        "losses": 1,
+        "ties": 0,
+        "trimmed": -63997,
+        "worst": 0.8335131016693211
+      },
+      "more": {
+        "ds": -55869,
+        "percent": -2.3202597142628134,
+        "count": 12,
+        "wins": 12,
+        "losses": 0,
+        "ties": 0,
+        "trimmed": -48901,
+        "worst": -1.4108604399048466
+      },
+      "shadow": {
+        "ds": -55869,
+        "percent": -2.3202597142628134,
+        "count": 12,
+        "wins": 12,
+        "losses": 0,
+        "ties": 0,
+        "trimmed": -48901,
+        "worst": -1.4108604399048466
+      },
+      "greedy": {
+        "ds": 0,
+        "percent": 0.0,
+        "count": 12,
+        "wins": 0,
+        "losses": 0,
+        "ties": 12,
+        "trimmed": 0,
+        "worst": 0.0
+      }
+    }
+  },
+  "wall": 1.6599354,
+  "adverse": {
+    "old": 2.1112194089291307,
+    "more": 0.796121917685246,
+    "shadow": 0.782356927246966
+  },
+  "late": {
+    "late_gain": 138875,
+    "late_actions": 432,
+    "late_ties": 1,
+    "late_larger": 260
+  }
+}

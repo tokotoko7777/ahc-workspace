@@ -1,0 +1,6 @@
+- Repository: tokotoko7777/ahc-workspace.
+- main の確認時 HEAD: 9fb81532ac1f2092309b1e2887756e6c590c9c4d。research/ahc-playbook の確認時 HEAD: 8e9bc40db101e1d5e65415618a1518ecf0feb063。
+- 基準ソース: 上記研究枝 docs/ahc045-boundary-swap/candidate.cpp、保存の SHA-256 9a7bf963077e83c202547ddc1e3151746713c44e2686844435c8d107ce096f1c を照合。公式順位2,047,149,121,330、201位相当。
+- 以前の研究: problems/ahc045/certified_mst の固定群証明交換、公式再現 8d199405dc9bbdc8821997230ee282b8b4af168a、docs/ahc045-multi-cut-value の共同切断・途中更新、docs/ahc045-boundary-swap の小群境界交換。
+- 関連枝確認: codex/ahc045-balanced-swaps-20261120 f594e37f013614a169ff675440bfcfec1e63d219、codex/ahc045-official-audit-20261120 8d199405dc9bbdc8821997230ee282b8b4af168a、codex/ahc045-ordinal-projection-20261120 ef908953cb79d12f7f5f71ef4aaef53d45fc4c04。GitHubでAHC045の関連PRなし。Gitへの書込・AtCoderへの提出なし。
+- 本番・過去のシードは除外にだけ使用。新規ケースのSHAまで保存。第三者コード・提出・解説・個別AIログは未参照。
