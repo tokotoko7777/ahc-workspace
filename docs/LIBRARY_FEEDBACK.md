@@ -560,3 +560,7 @@
 - 受入日検証の[正確な日別部分集合DP](https://github.com/tokotoko7777/ahc-workspace/tree/9430d670a09ce35777915146e3c3b5919857f176/docs/ahc017-receiver-frontier/README.md)では、同日に割り振る部分集合にだけ費用が依存する場合を独立全探索54,000件と照合。行更新用の畳み込み木は56,000件正しいが、この実測では遅く標準にしない。
 
 - 開放辺の保護による一括割当は全体容量が律速になり得る。[AHC017の検証](https://github.com/tokotoko7777/ahc-workspace/tree/f7c7b1f01b1cd14ad9478cac1c404e0782bf194a/docs/ahc017-deep-initial-construction/LIBRARY_FEEDBACK.md)では、各要素に少なくとも一つ合法日があっても容量で詰まる784件について、不正な割当が返らないことを確認。汎用割当のフォールバック設計に使える。
+
+## AHC023: 制約追加後も有効な上界の再利用
+
+- 単一レーンDPの不改善を捨てる判定は、以前より選択肢が減る、または制約が増える場合だけ過去の厳密上界を再利用できる。[ヘッダ、利用例、ランダム検証](https://github.com/tokotoko7777/ahc-workspace/tree/bc4b5e33abe473dfbc17537b65ef841982aac3d0/docs/ahc023-joint-temporal-routes/LIBRARY_PROPOSAL.md)を提案として保存。重複数や同点規則の変更をそのまま扱えない。
