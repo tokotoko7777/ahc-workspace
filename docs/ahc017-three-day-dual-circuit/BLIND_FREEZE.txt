@@ -1,0 +1,7 @@
+Selection made after devwide completed at 2026-12-15T23:12:05Z, before any new held-out solve.
+A within-arm best: A0; B within-arm best: B0; anonymous comparison winner: B0.
+Basis: all 24 matched scores in dev-round1.csv with identical internal wall budget. Retain the 3700ms cache-only control and 4450ms older-more-time sensitivity.
+Freeze B0 source exactly as below; do not use independent held-out cases to reorder within-arm variants.
+8fc05643573a919ae60ba79a037a95b0b5db4d7f9e3c35b8f536b0cf188822d8  publication/arm-A0.cpp
+db79be4860e73050bdaf7035506c7a9b541fff42b966455b26ea4979e640e167  publication/arm-B0.cpp
+c537ede22a8f8c6e58745dd6a1e7c2c3fe05ef58deae11f4e67e4bab7c5a0549  run/Bfrozen

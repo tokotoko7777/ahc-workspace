@@ -1,0 +1,154 @@
+{
+  "total_moves": 78,
+  "cases": 6,
+  "baseline_true_delta": -862720936,
+  "diagnostics_only": true,
+  "columns": [
+    "kept_exact_delta",
+    "rejected_bad",
+    "rejected_good"
+  ],
+  "conditions": [
+    {
+      "mode": "uniform",
+      "size": 6,
+      "replicates": 240,
+      "means": [
+        -1096236946.2833333,
+        10.866666666666667,
+        8.0625
+      ],
+      "medians": [
+        -1126922684.0,
+        11.0,
+        8.0
+      ],
+      "true_delta_interval": [
+        -1323707118,
+        -794708530
+      ]
+    },
+    {
+      "mode": "morton",
+      "size": 6,
+      "replicates": 240,
+      "means": [
+        -1142130929.1666667,
+        11.183333333333334,
+        7.279166666666667
+      ],
+      "medians": [
+        -1158679501.0,
+        11.0,
+        7.0
+      ],
+      "true_delta_interval": [
+        -1362365220,
+        -865725716
+      ]
+    },
+    {
+      "mode": "deterministic_voronoi_FPF",
+      "size": 6,
+      "totals": [
+        -1275578960,
+        12,
+        12
+      ]
+    },
+    {
+      "mode": "uniform",
+      "size": 12,
+      "replicates": 240,
+      "means": [
+        -1146515555.6833334,
+        11.35,
+        6.541666666666667
+      ],
+      "medians": [
+        -1148788693.0,
+        11.0,
+        7.0
+      ],
+      "true_delta_interval": [
+        -1359219256,
+        -871480950
+      ]
+    },
+    {
+      "mode": "morton",
+      "size": 12,
+      "replicates": 240,
+      "means": [
+        -1170887640.9166667,
+        11.333333333333334,
+        6.083333333333333
+      ],
+      "medians": [
+        -1180201234.0,
+        11.0,
+        6.0
+      ],
+      "true_delta_interval": [
+        -1371817020,
+        -916101390
+      ]
+    },
+    {
+      "mode": "deterministic_voronoi_FPF",
+      "size": 12,
+      "totals": [
+        -950183296,
+        8,
+        12
+      ]
+    },
+    {
+      "mode": "uniform",
+      "size": 20,
+      "replicates": 240,
+      "means": [
+        -1197324461.125,
+        11.720833333333333,
+        5.5625
+      ],
+      "medians": [
+        -1210952866.0,
+        12.0,
+        5.0
+      ],
+      "true_delta_interval": [
+        -1353299356,
+        -995810872
+      ]
+    },
+    {
+      "mode": "morton",
+      "size": 20,
+      "replicates": 240,
+      "means": [
+        -1205208489.1166666,
+        12.020833333333334,
+        5.320833333333334
+      ],
+      "medians": [
+        -1228101111.0,
+        12.0,
+        5.0
+      ],
+      "true_delta_interval": [
+        -1380024382,
+        -948421434
+      ]
+    },
+    {
+      "mode": "deterministic_voronoi_FPF",
+      "size": 20,
+      "totals": [
+        -1135944360,
+        12,
+        8
+      ]
+    }
+  ]
+}

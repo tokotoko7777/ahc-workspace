@@ -1,0 +1,128 @@
+{
+  "holdout": {
+    "roster": [
+      "B0",
+      "cache",
+      "challenger",
+      "extra",
+      "old"
+    ],
+    "cohort_cases": 36,
+    "local_not_historical": true,
+    "scores": {
+      "B0": {
+        "points": 35861186985,
+        "delta_from_reference": -6024556,
+        "mean_case_delta": -167348.77777777778,
+        "bootstrap_mean_ci95": [
+          -1427250.8055555555,
+          1139743.7777777778
+        ],
+        "measured_after_most_improved": -16455768
+      },
+      "cache": {
+        "points": 35893634067,
+        "delta_from_reference": 26422526,
+        "mean_case_delta": 733959.0555555555,
+        "bootstrap_mean_ci95": [
+          472263.1666666667,
+          1032657.3333333334
+        ],
+        "measured_after_most_improved": 22851829
+      },
+      "challenger": {
+        "points": 35919459571,
+        "delta_from_reference": 52248030,
+        "mean_case_delta": 1451334.1666666667,
+        "bootstrap_mean_ci95": [
+          667846.8888888889,
+          2381267.027777778
+        ],
+        "measured_after_most_improved": 39620371
+      },
+      "extra": {
+        "points": 35970886478,
+        "delta_from_reference": 103674937,
+        "mean_case_delta": 2879859.361111111,
+        "bootstrap_mean_ci95": [
+          2137958.8055555555,
+          3689907.1944444445
+        ],
+        "measured_after_most_improved": 94250930
+      },
+      "old": {
+        "points": 35867211541,
+        "delta_from_reference": 0,
+        "mean_case_delta": 0,
+        "bootstrap_mean_ci95": [
+          0.0,
+          0.0
+        ],
+        "measured_after_most_improved": 0
+      }
+    }
+  },
+  "stress": {
+    "roster": [
+      "B0",
+      "cache",
+      "challenger",
+      "extra",
+      "old"
+    ],
+    "cohort_cases": 18,
+    "local_not_historical": true,
+    "scores": {
+      "B0": {
+        "points": 17933110630,
+        "delta_from_reference": 12664001,
+        "mean_case_delta": 703555.6111111111,
+        "bootstrap_mean_ci95": [
+          -1416003.7777777778,
+          2558502.611111111
+        ],
+        "measured_after_most_improved": 6107399
+      },
+      "cache": {
+        "points": 17941662821,
+        "delta_from_reference": 21216192,
+        "mean_case_delta": 1178677.3333333333,
+        "bootstrap_mean_ci95": [
+          600061.1111111111,
+          1866770.388888889
+        ],
+        "measured_after_most_improved": 16069000
+      },
+      "challenger": {
+        "points": 17946369555,
+        "delta_from_reference": 25922926,
+        "mean_case_delta": 1440162.5555555555,
+        "bootstrap_mean_ci95": [
+          773519.3333333334,
+          2129294.4444444445
+        ],
+        "measured_after_most_improved": 22066253
+      },
+      "extra": {
+        "points": 17984818406,
+        "delta_from_reference": 64371777,
+        "mean_case_delta": 3576209.8333333335,
+        "bootstrap_mean_ci95": [
+          2424765.4444444445,
+          4831482.722222222
+        ],
+        "measured_after_most_improved": 55165083
+      },
+      "old": {
+        "points": 17920446629,
+        "delta_from_reference": 0,
+        "mean_case_delta": 0,
+        "bootstrap_mean_ci95": [
+          0.0,
+          0.0
+        ],
+        "measured_after_most_improved": 0
+      }
+    }
+  }
+}

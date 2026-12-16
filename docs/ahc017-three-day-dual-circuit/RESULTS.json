@@ -1,0 +1,213 @@
+{
+  "model": "Astra 6.3 Ultra (reasoning max)",
+  "coverage": {
+    "holdout": 36,
+    "stress": 18,
+    "all_output_records": 270,
+    "independently_verified_unique_outputs": 264,
+    "all_legal_connected": true
+  },
+  "formal": {
+    "used": false,
+    "decision": "held-out promotion gate not met",
+    "retained_rank_equivalent": 21,
+    "retained_score": 1765773274132,
+    "original_first": 1993227663417,
+    "gap": 227454389285,
+    "winner": "bowwowforeach"
+  },
+  "arms": {
+    "B0": {
+      "old": {
+        "case_count": 54,
+        "abs": [
+          368450518,
+          368618066
+        ],
+        "improvement": -167548,
+        "wtl": [
+          27,
+          0,
+          27
+        ],
+        "max_abs_regression": 89654,
+        "without_best": -206735
+      },
+      "cache": {
+        "case_count": 54,
+        "abs": [
+          368232015,
+          368618066
+        ],
+        "improvement": -386051,
+        "wtl": [
+          21,
+          0,
+          33
+        ],
+        "max_abs_regression": 89140,
+        "without_best": -420879
+      },
+      "extra": {
+        "case_count": 54,
+        "abs": [
+          367652871,
+          368618066
+        ],
+        "improvement": -965195,
+        "wtl": [
+          11,
+          0,
+          43
+        ],
+        "max_abs_regression": 103531,
+        "without_best": -993228
+      }
+    },
+    "challenger": {
+      "old": {
+        "case_count": 54,
+        "abs": [
+          368450518,
+          367913442
+        ],
+        "improvement": 537076,
+        "wtl": [
+          47,
+          1,
+          6
+        ],
+        "max_abs_regression": 51556,
+        "without_best": 457151
+      },
+      "cache": {
+        "case_count": 54,
+        "abs": [
+          368232015,
+          367913442
+        ],
+        "improvement": 318573,
+        "wtl": [
+          29,
+          3,
+          22
+        ],
+        "max_abs_regression": 51042,
+        "without_best": 239782
+      },
+      "extra": {
+        "case_count": 54,
+        "abs": [
+          367652871,
+          367913442
+        ],
+        "improvement": -260571,
+        "wtl": [
+          9,
+          0,
+          45
+        ],
+        "max_abs_regression": 78521,
+        "without_best": -328524
+      }
+    }
+  },
+  "day_groups": {
+    "5-13": {
+      "cache": {
+        "case_count": 18,
+        "abs": [
+          202257697,
+          202089250
+        ],
+        "improvement": 168447,
+        "wtl": [
+          11,
+          1,
+          6
+        ],
+        "max_abs_regression": 51042,
+        "without_best": 89656
+      },
+      "extra": {
+        "case_count": 18,
+        "abs": [
+          202049511,
+          202089250
+        ],
+        "improvement": -39739,
+        "wtl": [
+          4,
+          0,
+          14
+        ],
+        "max_abs_regression": 78521,
+        "without_best": -107692
+      }
+    },
+    "14-22": {
+      "cache": {
+        "case_count": 18,
+        "abs": [
+          101373862,
+          101278842
+        ],
+        "improvement": 95020,
+        "wtl": [
+          9,
+          2,
+          7
+        ],
+        "max_abs_regression": 14341,
+        "without_best": 49248
+      },
+      "extra": {
+        "case_count": 18,
+        "abs": [
+          101203918,
+          101278842
+        ],
+        "improvement": -74924,
+        "wtl": [
+          4,
+          0,
+          14
+        ],
+        "max_abs_regression": 27821,
+        "without_best": -115807
+      }
+    },
+    "23-30": {
+      "cache": {
+        "case_count": 18,
+        "abs": [
+          64600456,
+          64545350
+        ],
+        "improvement": 55106,
+        "wtl": [
+          9,
+          0,
+          9
+        ],
+        "max_abs_regression": 16087,
+        "without_best": -8887
+      },
+      "extra": {
+        "case_count": 18,
+        "abs": [
+          64399442,
+          64545350
+        ],
+        "improvement": -145908,
+        "wtl": [
+          1,
+          0,
+          17
+        ],
+        "max_abs_regression": 36411,
+        "without_best": -202543
+      }
+    }
+  }
+}
