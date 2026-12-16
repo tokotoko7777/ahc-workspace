@@ -1,0 +1,168 @@
+
+    struct Witness {
+        int par[400],start[400],end[400],tour[400],cover[400];
+        int posDemand[2][400]{};
+        int usedSpace=0;
+        void rebuild(const vector<vector<int>>& g,int root,const vector<unsigned char>& off,
+                     const vector<unsigned char>* a,const vector<unsigned char>* b,uint32_t key) {
+            const int n=g.size();
+            int q[400],sz=1;q[0]=root;fill_n(par,n,-1);par[root]=-2;
+            auto neighbors=[&](int u,auto fn) {
+                const int s=g[u].size();if(!s)return;
+                uint32_t mix=(key^(uint32_t(u)*1877359363u));
+                mix^=mix>>15;
+                const int rotate=(key?mix%s:0);
+                const int dc=(key&&(mix&2))?-1:1;
+                for(int i=0;i<s;++i)fn(g[u][(rotate+i*dc+s)%s]);
+            };
+            if(!off[root])for(int i=0;i<sz;++i)neighbors(q[i],[&](int w){
+                if(par[w]<0&&w!=root&&!off[w])par[w]=q[i],q[sz++]=w;
+            });
+            for(int i=0;i<sz;++i)neighbors(q[i],[&](int w){
+                if(par[w]<0&&w!=root)par[w]=q[i],q[sz++]=w;
+            });
+            assert(sz==n);usedSpace=0;
+            auto path=[&](auto self,int v,int force)->void{
+                start[v]=usedSpace;tour[usedSpace++]=v;
+                cover[v]=force+off[v];
+                posDemand[0][v]=a?(*a)[v]:0;
+                posDemand[1][v]=b?(*b)[v]:0;
+                for(int w:g[v])if(par[w]==v){
+                    self(self,w,cover[v]);
+                    posDemand[0][v]+=posDemand[0][w];
+                    posDemand[1][v]+=posDemand[1][w];
+                }
+                end[v]=usedSpace;
+            };
+            path(path,root,0);assert(usedSpace==n);
+        }
+        void block(int v,int z) {
+            for(int j=start[v];j<end[v];++j)cover[tour[j]]+=z;
+        }
+        void require(int v,int who,int z) {
+            for(;v>=0;v=par[v]){
+                posDemand[who][v]+=z;
+                assert(posDemand[who][v]>=0);
+            }
+        }
+        bool reachable(int v)const{return cover[v]==0;}
+        bool canBlock(int v)const{return posDemand[0][v]==0&&posDemand[1][v]==0;}
+    };
+    int witnessGain=0,witnessTrials=0,witnessKept=0,witnessRefresh=0,witnessReleased=0,witnessBatches=0;
+    vector<Witness> witness;
+    void buildWitness(Rng& rng,int mode,int epoch){
+        if(witness.empty())witness.resize(t+1);
+        const unsigned z=rng.next();
+        for(int d=0;d<=t;++d) {
+            const vector<unsigned char>* a=d<t?&demand[0][d+1]:nullptr;
+            const vector<unsigned char>* b=d?&demand[1][d]:nullptr;
+            const uint32_t key=mode&1?z+uint32_t((d+(epoch%9))/14)*7965467u:0;
+            witness[d].rebuild(graph,root,blocked[1][d],a,b,key);
+        }
+        ++witnessRefresh;
+    }
+    void witnessPaint(int v,Slot x,int sign) {
+        paint(v,x,sign>0);
+        const int e=crops[x.id].end;
+        for(int d=x.p;d<e;++d)witness[d].block(v,sign);
+        witness[x.p-1].require(v,0,sign);
+        witness[e].require(v,1,sign);
+    }
+    Plan witnessProposal(int v,int low=1,int high=LAST,int rent=0) {
+        high=min(high,t);
+        int anchor[LAST+1]{},dp[LAST+1]{},job[LAST+1],when[LAST+1],occ[LAST+1]{},price[LAST+1]{};
+        for(auto x:lanes[v])fill(occ+x.p,occ+crops[x.id].end+1,1);
+        int p=0,lo=low;
+        for(int d=1;d<=high;++d){
+            if(!occ[d]&&witness[d-1].reachable(v))p=d;
+            anchor[d]=p;
+            const auto& snap=witness[d-1];
+            const int traffic=rent?min(20,snap.end[v]-snap.start[v]-1):0;
+            price[d]=price[d-1]+traffic;
+        }
+        for(int e=1;e<=high;++e){
+            dp[e]=dp[e-1];job[e]=-1;
+            if(occ[e])lo=max(lo,e+1);
+            if(!witness[e-1].canBlock(v))lo=max(lo,e);
+            if(e<=lo||!witness[e].reachable(v))continue;
+            for(auto& [s,g]:types[e]){
+                const int d=anchor[s];if(d<lo)continue;
+                const int w=(e-s+1)*100-rent*(price[e]-price[d]);
+                const int value=dp[d-1]+w;
+                if(value<=dp[e])continue;
+                auto q=find_if(g.begin(),g.end(),[&](int i){return !used[i];});
+                if(q!=g.end())dp[e]=value,job[e]=*q,when[e]=d;
+            }
+        }
+        int score=0;vector<Slot> list;
+        for(int e=high;e>0;)if(job[e]<0)--e;else{
+            score+=reward(job[e]);list.push_back({job[e],when[e]});e=when[e]-1;
+        }
+        return {score,move(list)};
+    }
+    int witnessMove(int a,int b,int lo,int hi,bool reverseOrder,int rent=false) {
+        vector<pair<int,vector<Slot>>> saved(1+(b>=0));
+        saved[0].first=a;if(b>=0)saved[1].first=b;
+        bool changed=false;
+        int loss=0,earned=0;
+        for(auto& [v,prior]:saved){
+            prior=lanes[v];auto k=lanes[v].begin();
+            for(auto x:prior){
+                if(x.p>=lo&&crops[x.id].end<=hi){witnessPaint(v,x,-1);changed=true;loss+=reward(x.id);}
+                else *k++=x;
+            }
+            lanes[v].erase(k,lanes[v].end());
+        }
+        if(reverseOrder)reverse(saved.begin(),saved.end());
+        vector<pair<int,Slot>> added;
+        for(auto& [v,prior]:saved){
+            auto [z,plan]=witnessProposal(v,lo,hi,rent);
+            if(!z)continue;
+            earned+=z;
+            for(auto x:plan){witnessPaint(v,x,1);lanes[v].push_back(x);added.push_back({v,x});}
+        }
+        if(earned>loss){witnessGain+=earned-loss;++witnessKept;witnessReleased+=loss;witnessBatches+=b>=0;return earned-loss;}
+        for(auto i=added.rbegin();i!=added.rend();++i){
+            assert(lanes[i->first].back().id==i->second.id);lanes[i->first].pop_back();witnessPaint(i->first,i->second,-1);
+        }
+        if(changed)for(auto& [v,prior]:saved){
+            for(auto x:prior)if(x.p>=lo&&crops[x.id].end<=hi)witnessPaint(v,x,1);
+            lanes[v].swap(prior);
+        }
+        return 0;
+    }
+    void suggestWitness(Clock::time_point stop,int style,int level,int fixed=0,int rent=0) {
+        Rng rng;int epoch=0,fit=0;
+        vector<int> cells(n-1);for(int i=0,j=0;i<n;++i)if(i!=root)cells[j++]=i;
+        for(int i=0;fixed?i<fixed:Clock::now()<stop;++i){
+            if(i==0||((style&4)&&i%140==0)){
+                buildWitness(rng,style,epoch++);
+                if(style&8)stable_sort(cells.begin(),cells.end(),[&](int a,int b){
+                    if(i>0) return pair(lanes[a].size(),a)<pair(lanes[b].size(),b);
+                    int x=0,y=0;
+                    for(int d:{4,16,32,48,64,80,94})if(d<t){x+=witness[d].end[a]-witness[d].start[a];y+=witness[d].end[b]-witness[d].start[b];}
+                    return pair(x,a)<pair(y,b);
+                });
+            }
+            ++witnessTrials;
+            const int v=(style&8)&&i<int(cells.size())?cells[i]:cells[rng.index(cells.size())];
+            int u=-1,lo=1,hi=t;
+            if((style&2)&&i%3==0){
+                if(!graph[v].empty()){
+                    u=graph[v][rng.index(graph[v].size())];
+                    if(u==root)u=-1;
+                }
+                if((style&16)&&u>=0&&!graph[u].empty()){
+                    const int w=graph[u][rng.index(graph[u].size())];
+                    if(w!=v&&w!=root)u=w;
+                }
+                if(u>=0&&i%4&& !lanes[v].empty()){
+                    auto x=lanes[v][rng.index(lanes[v].size())];
+                    lo=max(1,x.p-level);hi=min(t,crops[x.id].end+level);
+                }
+            }
+            int y=witnessMove(v,u,lo,hi,(i&1)&&u>=0,rent);
+            if(!y)++fit;else fit=0;
+        }
+        actualNet+=witnessGain;
+    }

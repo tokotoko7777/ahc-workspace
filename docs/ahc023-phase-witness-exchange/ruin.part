@@ -1,0 +1,82 @@
+
+    int ruinTries=0,ruinKept=0,ruinTrueGain=0,ruinCrops=0,ruinCircuit=0;
+    int regionalWitness(int center,Rng& rng,int strategy,double temp) {
+        ++ruinTries;
+        const int ncap=strategy==2?10:7;
+        vector<int> cells{center};
+        bitset<400> on;on.set(center);
+        for(int i=0;i<int(cells.size())&&int(cells.size())<ncap;++i){
+            const int v=cells[i];
+            const auto& w=graph[v];
+            int begin=w.empty()?0:rng.index(w.size());
+            for(int j=0;j<int(w.size())&&int(cells.size())<ncap;++j){
+                const int u=w[(begin+j)%int(w.size())];
+                if(u==root||on.test(u))continue;
+                on.set(u);cells.push_back(u);
+            }
+        }
+        if(cells.size()<2)return 0;
+        // Select a window from a deficit, not from a known case index.
+        const int sample=1+rng.index(t), span=4+rng.index(10);
+        int lo=max(1,sample-span),hi=min(t,sample+span);
+        int longest=-1,witnessCell=-1,witnessLength=0;
+        for(int v:cells)for(auto a:lanes[v]){
+            const int last=crops[a.id].end;
+            if(a.p>sample||last<sample)continue;
+            const int length=last-a.p+1,foot=witness[sample].end[v]-witness[sample].start[v];
+            if(foot*3+length>witnessLength)witnessLength=foot*3+length,longest=a.id,witnessCell=v;
+        }
+        vector<pair<int,vector<Slot>>> snapshots;
+        snapshots.reserve(cells.size());
+        int paid=0,removed=0;
+        for(int v:cells){
+            snapshots.push_back({v,lanes[v]});
+            auto i=lanes[v].begin();
+            for(auto a:snapshots.back().second){
+                const int d=crops[a.id].end;
+                const bool spanning=a.id==longest&&(strategy>=1);
+                if((a.p>=lo&&d<=hi)||spanning){
+                    ++removed;paid+=reward(a.id);witnessPaint(v,a,-1);
+                    if(spanning&&(a.p<lo||d>hi))++ruinCircuit;
+                }else *i++=a;
+            }
+            lanes[v].erase(i,lanes[v].end());
+        }
+        ruinCrops+=removed;
+        const int f=max(1,lo-3),e=min(t,hi+3);
+        vector<Plan> plans(cells.size());
+        vector<pair<int,Slot>> added;
+        int nNew=0;
+        const int limit=int(cells.size());
+        for(int l=0;l<limit&&!cells.empty();++l){
+            int i=-1,value=0;vector<Slot> jobs;
+            if(strategy==3) {
+                for(int x=0;x<int(cells.size());++x){
+                    const int w=cells[x];
+                    auto a=witnessProposal(w,w==witnessCell?max(1,lo-6):f,w==witnessCell?min(t,hi+6):e);
+                    if(a.first>value)i=x,value=a.first,jobs=move(a.second);
+                }
+            }else{
+                i=int(cells.size())-1;
+                const int w=cells[i];
+                auto a=witnessProposal(w,w==witnessCell?max(1,lo-6):f,w==witnessCell?min(t,hi+6):e);
+                value=a.first;jobs=move(a.second);
+            }
+            if(i<0)break;
+            const int v=cells[i];swap(cells[i],cells.back());cells.pop_back();
+            for(auto q:jobs){witnessPaint(v,q,1);lanes[v].push_back(q);added.push_back({v,q});}
+            nNew+=value;
+        }
+        if((removed||!added.empty())&&annealTry(nNew-paid,temp,&rng,center,-2)){
+            ++ruinKept;ruinTrueGain+=nNew-paid;witnessGain+=nNew-paid;++witnessKept;witnessReleased+=paid;return nNew-paid;
+        }
+        for(auto i=added.rbegin();i!=added.rend();++i){
+            assert(lanes[i->first].back().id==i->second.id);
+            lanes[i->first].pop_back();witnessPaint(i->first,i->second,-1);
+        }
+        for(auto& [v,old]:snapshots){
+            for(auto q:old)if((q.p>=lo&&crops[q.id].end<=hi)||q.id==longest)witnessPaint(v,q,1);
+            lanes[v].swap(old);
+        }
+        return 0;
+    }

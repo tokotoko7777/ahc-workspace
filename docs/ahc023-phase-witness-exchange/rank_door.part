@@ -1,0 +1,102 @@
+
+    std::pair<int,int> rankDoor(vector<Cross>& proposals,int maxTypes) const {
+        vector<int> num(crops.size(),-1);
+        vector<int> pref(crops.size());
+        vector<int> full(crops.size());
+        vector<int> costWeight(crops.size());
+        for(int i=0;i<int(proposals.size());++i)num[proposals[i].id]=i;
+        for(int i=0;i<int(crops.size());++i)costWeight[i]=crops[i].end-crops[i].start+1;
+        vector<vector<int>> cells(t+1,vector<int>(n,-1));
+        vector<Mask> fillDays(n);
+        for(int v=0;v<n;++v)for(auto a:lanes[v]){
+            for(int d=a.p;d<crops[a.id].end;++d)cells[d][v]=a.id;
+            for(int d=a.p;d<=crops[a.id].end;++d)fillDays[v].set(d);
+        }
+        vector<one_gate::Atlas> idx;idx.reserve(t+1);
+        for(int d=0;d<=t;++d)idx.emplace_back(graph,root,cells[d]);
+        struct CropType{int a,b,count,rank;};
+        vector<CropType> types;
+        for(int e=2;e<=t;++e)for(auto& [s,g]:this->types[e]){
+            int w=0;
+            for(auto q:g)w+=!used[q];
+            if(w)types.push_back({s,e,w,0});
+        }
+        // Spread sampled types over dates instead of restricting to one end
+        // of the season. Value is a tie-breaker, not an accessibility claim.
+        Rng gen;
+        for(auto& g:types)g.rank=(g.b-g.a+1)*18+int(gen.index(2048));
+        stable_sort(types.begin(),types.end(),[](auto a,auto b){return a.rank>b.rank;});
+        if(int(types.size())>maxTypes)types.resize(maxTypes);
+        vector<int> score(proposals.size());
+        vector<int> count(proposals.size());
+        int endpointAny=0,real=0;
+        vector<uint64_t> events;
+        for(auto [s,e,c,z]:types){
+            Mask needed{};
+            for(int d=s;d<=e;++d)needed.set(d);
+            auto const& pre=idx[s-1];auto const& post=idx[e];
+            for(int v=0;v<n;++v)if(v!=root){
+                int ps=pre.group[v],qs=post.group[v];
+                if(ps==1||qs==1)continue;
+                if(ps>0&&pre.ids[ps].empty())continue;
+                if(qs>0&&post.ids[qs].empty())continue;
+                const bool overlap=(fillDays[v].a&needed.a)||(fillDays[v].b&needed.b);
+                int who=-1;
+                if(overlap){
+                    for(auto a:lanes[v])if(a.p<=e&&crops[a.id].end>=s){
+                        if(who>=0){who=-2;break;}
+                        who=a.id;
+                    }
+                    assert(who!=-1);
+                }
+                if(who==-2)continue;
+                if(!ps&&!qs&&!overlap){++endpointAny;continue;}
+                auto candidate=[&](int g) {
+                    const int j=num[g];if(j<0)return;
+                    ++real;++count[j];
+                    const int len=e-s+1;
+                    // Existing crop value must be subtracted by the rollout,
+                    // not by counting a newly accessible empty cell as yield.
+                    score[j]+=min(28,len)*min(3,c);
+                    if(ps&&qs)score[j]+=min(14,len/2);
+                    if constexpr(A23_GATE_RANK==5)events.push_back((uint64_t(j*n+v)<<16)|(uint64_t(e)<<8)|s);
+                };
+                if(who>=0){
+                    if(pre.supports(v,who)&&post.supports(v,who))candidate(who);
+                }else pre.common(v,post,candidate);
+            }
+        }
+        if constexpr(A23_GATE_RANK==5){
+            sort(events.begin(),events.end());
+            vector<array<int,3>> best(proposals.size());
+            for(size_t k=0;k<events.size();){
+                const auto key=events[k]>>16;
+                size_t e=k;
+                while(e<events.size()&&(events[e]>>16)==key)++e;
+                int dp[LAST+1]{};
+                size_t z=k;
+                for(int d=1;d<=t;++d){
+                    dp[d]=dp[d-1];
+                    while(z<e&&int((events[z]>>8)&255)==d){
+                        int l=events[z++]&255;
+                        dp[d]=max(dp[d],dp[l-1]+d-l+1);
+                    }
+                }
+                assert(z==e);
+                auto& q=best[key/n];
+                const int v=dp[t];
+                if(v>q[0])q={v,q[0],q[1]};
+                else if(v>q[1])q[2]=q[1],q[1]=v;
+                else q[2]=max(q[2],v);
+                k=e;
+            }
+            for(int i=0;i<int(proposals.size());++i)
+                score[i]=best[i][0]*5+best[i][1]*4+3*best[i][2];
+        }
+        for(int i=0;i<int(proposals.size());++i){
+            proposals[i].quick=score[i];
+            // Day gate is retained in area for separately reporting release.
+            proposals[i].daycount=count[i];
+        }
+        return {real,endpointAny};
+    }

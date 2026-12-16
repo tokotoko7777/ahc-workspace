@@ -1,0 +1,77 @@
+
+    int exactPairTried=0,exactPairOk=0,exactPairSaved=0,exactPairTotal=0;
+    bool witnessIndependent(int a,int b,int lo,int hi)const{
+        for(int day=lo-1;day<=hi;++day){
+            const auto& w=witness[day];
+            if((w.start[a]<=w.start[b]&&w.start[b]<w.end[a])||
+               (w.start[b]<=w.start[a]&&w.start[a]<w.end[b]))return false;
+        }
+        return true;
+    }
+    using CandidateList=vector<vector<Slot>>;
+    CandidateList allIntervals(int v,int lo,int hi) const {
+        int latest[LAST+1]{},busy[LAST+1]{};
+        for(auto a:lanes[v])fill(busy+a.p,busy+crops[a.id].end+1,1);
+        for(int d=lo;d<=hi;++d){
+            latest[d]=!busy[d]&&witness[d-1].reachable(v)?d:latest[d-1];
+        }
+        CandidateList candidates(hi-lo+2);
+        int need=lo;
+        for(int e=lo;e<=hi;++e){
+            if(busy[e])need=e+1;
+            if(!witness[e-1].canBlock(v))need=max(need,e);
+            if(e<=need||!witness[e].reachable(v))continue;
+            for(auto& [s,g]:types[e]){
+                int p=latest[s];if(p<need)continue;
+                int taken=0;
+                for(int id:g)if(!used[id]){
+                    candidates[e-lo+1].push_back({id,p});
+                    if(++taken==2)break;
+                }
+            }
+        }
+        return candidates;
+    }
+    struct DualPlan{int value;vector<Slot> a,b;};
+    DualPlan pairedCalendar(int a,int b,int lo,int hi) const {
+        constexpr int D=25;
+        const int K=hi-lo+1;
+        assert(K<D);
+        auto jobsA=allIntervals(a,lo,hi),jobsB=allIntervals(b,lo,hi);
+        struct Node {int val=-1000000;int8_t i=-1,j=-1;Slot a{-1,0},b{-1,0};};
+        Node best[D][D]{};
+        int mm[D][D],col[D][D],row[D][D];
+        best[0][0].val=0;
+        const auto value=[&](int z){return best[z/D][z%D].val;};
+        auto combine=[&](int a,int b){return value(a)>=value(b)?a:b;};
+        auto relax=[&](int i,int j,int past,Slot a,Slot b){
+            const int add=(a.id>=0?reward(a.id):0)+(b.id>=0?reward(b.id):0);
+            if(value(past)<0)return;
+            auto& r=best[i][j];const int v=value(past)+add;
+            if(r.val<v)r={v,int8_t(past/D),int8_t(past%D),a,b};
+        };
+        for(int e=1;e<=K;++e){
+            if(jobsA[e].empty()&&jobsB[e].empty())continue;
+            for(int i=0;i<e;++i)for(int j=0;j<e;++j){
+                const int z=i*D+j;
+                col[i][j]=i?combine(z,col[i-1][j]):z;
+                row[i][j]=j?combine(z,row[i][j-1]):z;
+                mm[i][j]=j?combine(col[i][j],mm[i][j-1]):col[i][j];
+            }
+            for(int j=0;j<e;++j)for(auto x:jobsA[e])relax(e,j,col[x.p-lo][j],x,{-1,0});
+            for(int i=0;i<e;++i)for(auto x:jobsB[e])relax(i,e,row[i][x.p-lo],{-1,0},x);
+            for(auto x:jobsA[e])for(auto y:jobsB[e])if(x.id!=y.id)
+                relax(e,e,mm[x.p-lo][y.p-lo],x,y);
+        }
+        int i=0,j=0;
+        for(int x=0;x<=K;++x)for(int y=0;y<=K;++y)
+            if(best[x][y].val>best[i][j].val)i=x,j=y;
+        DualPlan out{best[i][j].val,{},{}};
+        while(i||j){
+            const auto d=best[i][j];assert(d.i>=0&&d.j>=0);
+            if(d.a.id>=0)out.a.push_back(d.a);
+            if(d.b.id>=0)out.b.push_back(d.b);
+            i=d.i;j=d.j;
+        }
+        return out;
+    }

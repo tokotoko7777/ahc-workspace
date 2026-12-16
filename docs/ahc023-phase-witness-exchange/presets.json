@@ -1,0 +1,127 @@
+{
+  "anneal": [
+    "cutoff-anneal-cached",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 155,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1
+    }
+  ],
+  "regional": [
+    "cutoff-regional-witness",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 155,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_RUIN": 3,
+      "A23_RUIN_EVERY": 18
+    }
+  ],
+  "cert_greedy": [
+    "certificate",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 152,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_ANNEAL": 0
+    }
+  ],
+  "cert_hot": [
+    "certificate",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 155,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_CERT_EVERY": 14
+    }
+  ],
+  "adaptive": [
+    "adaptive",
+    {
+      "A23_ARM": 4,
+      "A23_CHANGE": 180,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1
+    }
+  ],
+  "adaptive_regional": [
+    "adaptive-regional",
+    {
+      "A23_ARM": 4,
+      "A23_CHANGE": 190,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_RUIN": 2
+    }
+  ],
+  "sparse": [
+    "cutoff-steiner",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 155,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1
+    }
+  ],
+  "late": [
+    "cutoff-cached",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 95,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1
+    }
+  ],
+  "neutral": [
+    "cutoff-anneal-cached",
+    {
+      "A23_ARM": 3,
+      "A23_CHANGE": 155,
+      "A23_STYLE": 31,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_ANNEAL": 2,
+      "A23_WCACHE": 0,
+      "A23_CROPMASK": 0
+    }
+  ],
+  "speed": [
+    "cutoff-cached",
+    {
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_WCACHE": 0,
+      "A23_CROPMASK": 1
+    }
+  ],
+  "extra": [
+    "cutoff-cached",
+    {
+      "A23_TOTAL": 1820,
+      "A23_FLAT": 1,
+      "A23_DIRTY": 1,
+      "A23_WCACHE": 0,
+      "A23_CROPMASK": 1
+    }
+  ],
+  "old": [
+    "incumbent",
+    {}
+  ],
+  "hot": [
+    "hot_phase",
+    {}
+  ]
+}

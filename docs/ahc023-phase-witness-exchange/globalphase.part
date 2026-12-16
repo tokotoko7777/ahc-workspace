@@ -1,0 +1,29 @@
+    array<int,2> dfs2(int v,int parent,const vector<unsigned char>& wall,
+                      const vector<unsigned char>& a,const vector<unsigned char>& b,
+                      vector<unsigned char>& reach,vector<unsigned char>& ka,vector<unsigned char>& kb) {
+        seen[v]=low[v]=++stamp;reach[v]=1;
+        int c=a[v], d=b[v];
+        ka[v]=c;kb[v]=d;
+        for(int u:graph[v]){
+            if(u==parent||wall[u])continue;
+            if(seen[u]){low[v]=min(low[v],seen[u]);continue;}
+            const auto z=dfs2(u,v,wall,a,b,reach,ka,kb);
+            low[v]=min(low[v],low[u]);c+=z[0];d+=z[1];
+            if(low[u]>=seen[v]){ka[v]|=z[0]>0;kb[v]|=z[1]>0;}
+        }
+        return {c,d};
+    }
+    void phasePair(int d){
+        auto& reach=live[1][d];auto& a=unsafe[1][d];auto& b=unsafe[0][d+1];
+        fill(reach.begin(),reach.end(),0);fill(a.begin(),a.end(),0);fill(b.begin(),b.end(),0);
+        fill(seen.begin(),seen.end(),0);stamp=0;
+        if(!blocked[1][d][root])dfs2(root,-1,blocked[1][d],demand[1][d],demand[0][d+1],reach,a,b);
+        copy(reach.begin(),reach.end(),live[0][d+1].begin());
+    }
+    void phaseRange(int l,int r) {
+        if constexpr(GLOBAL_PHASE_SHARE){
+            if(l==1)phase(0,1);
+            for(int d=max(1,l-1);d<=min(t-1,r);++d)phasePair(d);
+            if(r==t)phase(1,t);
+        }else for(int d=l;d<=r;++d){phase(0,d);phase(1,d);}
+    }

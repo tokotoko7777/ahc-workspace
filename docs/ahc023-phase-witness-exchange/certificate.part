@@ -1,0 +1,108 @@
+
+    int certificateTrials=0,certificateKept=0,certificateGain=0,certificateBfs=0,certificateLanes=0,certificateUp=0;
+    bool reachableQuestion(int v,int d,bool avoiding) {
+        ++certificateBfs;
+        const auto& off=blocked[1][d];
+        if(avoiding){
+            if((d>0&&demand[1][d][v])||(d<t&&demand[0][d+1][v]))return false;
+        }
+        if(root==v&&avoiding)return !witness[d].posDemand[0][root]&&!witness[d].posDemand[1][root];
+        if(off[root])return false;
+        const int desired=witness[d].posDemand[0][root]+witness[d].posDemand[1][root];
+        int met=0,q[400],tail=1;q[0]=root;
+        bool seen[400]{};seen[root]=true;
+        for(int j=0;j<tail;++j){
+            int x=q[j];
+            if(!avoiding&&x==v)return true;
+            if(avoiding){
+                met+=(d>0?demand[1][d][x]:0)+(d<t?demand[0][d+1][x]:0);
+                if(met==desired)return true;
+            }
+            for(int u:graph[x])if(!seen[u]&&!off[u]&&(!avoiding||u!=v))seen[u]=true,q[tail++]=u;
+        }
+        return avoiding&&met==desired;
+    }
+    Plan certificatePlan(int v,int low,int high,int idBias=-1) {
+        int occ[LAST+1]{},safe[LAST+1]{},live[LAST+1]{};
+        for(auto s:lanes[v])for(int d=s.p;d<=crops[s.id].end;++d)occ[d]=1;
+        // Build exact queries only where the fixed path cannot already certify
+        // reachability or the absence of existing work downstream.
+        for(int d=low-1;d<=high;++d){
+            if(witPass(v,d))live[d]=1;
+            else if(!blocked[1][d][v])live[d]=reachableQuestion(v,d,false);
+            if(d<high){
+                if(witSafe(v,d))safe[d]=1;
+                else if(!blocked[1][d][v])safe[d]=reachableQuestion(v,d,true);
+            }
+        }
+        int last=0,latest[LAST+1]{},dp[LAST+1]{},take[LAST+1],when[LAST+1];
+        for(int d=low;d<=high;++d){
+            if(!occ[d]&&live[d-1])last=d;
+            latest[d]=last;
+        }
+        int threshold=low;
+        for(int d=low;d<=high;++d){
+            dp[d]=dp[d-1];take[d]=-1;
+            if(occ[d])threshold=d+1;
+            if(!safe[d-1])threshold=max(threshold,d);
+            if(d<=threshold||!live[d])continue;
+            for(auto const& [s,g]:types[d]){
+                const int p=latest[s];if(p<threshold)continue;
+                const int score=dp[p-1]+d-s+1;
+                if(score<dp[d])continue;
+                if(score==dp[d]&&dp[d]&&idBias<0)continue;
+                const int id=bestUnused(g);
+                if(id<0)continue;
+                if(score>dp[d]||(id==idBias&&take[d]!=idBias)){
+                    dp[d]=score;take[d]=id;when[d]=p;
+                }
+            }
+        }
+        vector<Slot> ans;
+        for(int d=high;d>=low;)if(take[d]<0)--d;else{
+            const int x=take[d];ans.push_back({x,when[d]});d=when[d]-1;
+        }
+        return {dp[high],move(ans)};
+    }
+    void recertify(int d,uint32_t key) {
+        const vector<unsigned char>* a=d<t?&demand[0][d+1]:nullptr;
+        const vector<unsigned char>* b=d?&demand[1][d]:nullptr;
+        witness[d].rebuild(graph,root,blocked[1][d],a,b,key);
+        if constexpr(A23_WCACHE)for(int v=0;v<n;++v){
+            setFlag(blockedWitness[v],d,!witness[d].reachable(v));
+            setFlag(neededWitness[v],d,!witness[d].canBlock(v));
+        }
+    }
+    int certificateMove(int v,Rng& rng,int style) {
+        ++certificateTrials;
+        if(lanes[v].empty())return 0;
+        vector<Slot> prior=lanes[v];
+        const int i=rng.index(prior.size());
+        int low=max(1,prior[i].p-3),high=min(t,crops[prior[i].id].end+3);
+        if(style>1){low=max(1,low-4);high=min(t,high+4);}
+        int paid=0;
+        auto o=lanes[v].begin();
+        for(auto q:prior){
+            if(q.p>=low&&crops[q.id].end<=high){witnessPaint(v,q,-1);paid+=reward(q.id);}
+            else *o++=q;
+        }
+        lanes[v].erase(o,lanes[v].end());
+        auto [score,places]=certificatePlan(v,low,high);
+        if(score<=paid){
+            for(auto q:prior)if(q.p>=low&&crops[q.id].end<=high)witnessPaint(v,q,1);
+            lanes[v].swap(prior);
+            return 0;
+        }
+        Mask dirty{};
+        for(auto q:places){
+            int d=crops[q.id].end;
+            if(!witPass(v,q.p-1))dirty.set(q.p-1);
+            if(!witPass(v,d))dirty.set(d);
+            for(int z=q.p;z<d;++z)if(!witSafe(v,z))dirty.set(z);
+            witnessPaint(v,q,1);lanes[v].push_back(q);
+        }
+        for(int d=low-1;d<=high;++d)if(dirty.has(d)){recertify(d,rng.next());++certificateUp;}
+        const int gain=score-paid;
+        witnessGain+=gain;++witnessKept;++certificateKept;certificateGain+=gain;witnessReleased+=paid;
+        return gain;
+    }

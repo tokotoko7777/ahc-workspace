@@ -1,0 +1,110 @@
+
+struct LeafAlignStats {int released=0,objective0=0,objective=0,tried=0,kept=0,leaves=0;};
+LeafAlignStats alignLeafCalendars(const vector<int>& order,const vector<int>& par,
+                 const vector<vector<int>>& children,const vector<Crop>& crops,int root,int t,
+                 vector<Task>& ans,Clock::time_point stop,int mode,int fixed=0){
+    const int n=children.size();
+    vector<int> leaves,where(n,-1);
+    for(int v:order)if(v!=root&&children[v].empty()){
+        where[v]=leaves.size();leaves.push_back(v);
+    }
+    LeafAlignStats stat;stat.leaves=leaves.size();
+    if(leaves.size()<2)return stat;
+    vector<vector<int>> jobs(leaves.size());
+    vector<int> owner(crops.size(),-1);
+    for(int j=0;j<int(ans.size());++j){
+        const auto x=ans[j];assert(where[x.cell]>=0);
+        jobs[where[x.cell]].push_back(j);owner[x.crop]=x.cell;
+    }
+    vector<array<uint16_t,LAST+1>> plant(n),harvest(n);
+    vector<int> count(n),peak(n),rank(n);
+    vector<vector<int>> reach(n);
+    for(int k=0;k<int(leaves.size());++k)
+        for(int v=par[leaves[k]];v>=0;v=par[v]){++count[v];reach[v].push_back(k);}
+    vector<vector<int>> startsAt(t+1);
+    for(int i=0;i<int(crops.size());++i)if(owner[i]<0)startsAt[crops[i].end].push_back(crops[i].start);
+    for(auto& row:startsAt){sort(row.begin(),row.end());row.erase(unique(row.begin(),row.end()),row.end());}
+    auto install=[&](int ancestor,int schedule,int sign){
+        if(sign<0){
+            for(int i:jobs[schedule]){
+                const auto q=ans[i];
+                assert(plant[ancestor][q.start]>0&&harvest[ancestor][crops[q.crop].end]>0);
+                --plant[ancestor][q.start];--harvest[ancestor][crops[q.crop].end];
+            }
+        }else{
+            for(int i:jobs[schedule]){
+                const auto q=ans[i];++plant[ancestor][q.start];++harvest[ancestor][crops[q.crop].end];
+            }
+        }
+    };
+    auto merit=[&](int ancestor){
+        if(mode==1){
+            int z=0;for(int d=1;d<=t;++d)z+=int(plant[ancestor][d]>0)+int(harvest[ancestor][d]>0);
+            return 2*t-z;
+        }
+        int dp[LAST+1]{};
+        int lastp=0,lasth=0;
+        for(int d=1;d<=t;++d){
+            dp[d]=dp[d-1];
+            if(plant[ancestor][d])lastp=d;
+            const int threshold=max(lastp,lasth+1);
+            const auto& g=startsAt[d];
+            // dp[s-1] can grow by at most one per day extension only if
+            // job weights fixed length? It can jump when a long interval
+            // ends, so retain all eligible starts, not just the smallest.
+            for(auto it=lower_bound(g.begin(),g.end(),threshold);it!=g.end();++it)
+                 dp[d]=max(dp[d],dp[*it-1]+d-*it+1);
+            if(harvest[ancestor][d])lasth=d;
+        }
+        return dp[t];
+    };
+    vector<int> current(leaves.size());iota(current.begin(),current.end(),0);
+    for(int i=0;i<int(leaves.size());++i){for(int v=par[leaves[i]];v>=0;v=par[v])install(v,i,1);}
+    vector<int> start;
+    for(int v=0;v<n;++v)if(v!=root&&count[v]>1){peak[v]=merit(v);stat.objective0+=peak[v];start.push_back(v);}
+    stat.objective=stat.objective0;
+    if(start.empty())return stat;
+    Rng rng;
+    for(int it=0;fixed?it<fixed:Clock::now()<stop;++it){
+        int a,b;
+        if(it%4){
+            int p=start[rng.index(start.size())];
+            a=reach[p][rng.index(reach[p].size())];
+            b=(it%9)?rng.index(leaves.size()):reach[p][rng.index(reach[p].size())];
+        }else{
+            a=rng.index(leaves.size());b=rng.index(leaves.size());
+        }
+        if(a==b||par[leaves[a]]==par[leaves[b]])continue;
+        vector<pair<int,int>> path;
+        int u=par[leaves[a]],v=par[leaves[b]];
+        vector<int> aa,bb;
+        for(int x=u;x>=0;x=par[x])aa.push_back(x);
+        for(int x=v;x>=0;x=par[x])bb.push_back(x);
+        while(!aa.empty()&&!bb.empty()&&aa.back()==bb.back())aa.pop_back(),bb.pop_back();
+        for(int x:aa)if(x!=root&&count[x]>1)path.push_back({x,0});
+        for(int x:bb)if(x!=root&&count[x]>1)path.push_back({x,1});
+        if(path.empty())continue;
+        ++stat.tried;
+        int altered=0;
+        vector<int> newer;
+        for(auto [x,who]:path){
+            install(x,current[who?b:a],-1);install(x,current[who?a:b],1);
+            const int y=merit(x);altered+=y-peak[x];newer.push_back(y);
+        }
+        bool accept=altered>0;
+        if(mode>=3&&altered==0){
+            int singles=0;
+            for(size_t j=0;j<path.size();++j)singles+=(newer[j]-peak[path[j].first])>0;
+            accept=singles>0&&(rng.next()&8);
+        }
+        if(accept){
+            swap(current[a],current[b]);++stat.kept;stat.objective+=altered;
+            for(size_t j=0;j<path.size();++j)peak[path[j].first]=newer[j];
+        }else for(auto [x,who]:path){
+            install(x,current[who?a:b],-1);install(x,current[who?b:a],1);
+        }
+    }
+    for(int j=0;j<int(leaves.size());++j)for(int k:jobs[current[j]])ans[k].cell=leaves[j];
+    if(mode>=2)stat.released=stat.objective-stat.objective0;
+    return stat;
+}
