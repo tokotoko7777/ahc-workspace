@@ -1,0 +1,48 @@
+int main(){
+ using namespace slack56;
+ mt19937 rng(319317);
+ long long queries=0,leaves=0,none=0;
+ for(int k=0;k<96;++k){
+  Problem p;p.n=2+rng()%3;const int n=p.n*p.n;
+  p.adj.resize(n);
+  auto edge=[&](int a,int b){p.adj[a].push_back(b);p.adj[b].push_back(a);};
+  for(int i=0;i<n;++i){
+   if(i%p.n+1<p.n)edge(i,i+1);
+   if(i+p.n<n&&(i%p.n==0||rng()%3))edge(i,i+p.n);
+  }
+  vector<int> q(n);iota(q.begin(),q.end(),0);shuffle(q.begin(),q.end(),rng);p.k=min(n,6);p.stops.assign(q.begin(),q.begin()+p.k);
+  vector<vector<int>> dist;
+  for(int j=0;j<p.k-1;++j){
+   auto x=graph_bfs(p.adj,p.stops[j]).path_to(p.stops[j+1]);dist.push_back(graph_bfs(p.adj,p.stops[j+1]).distance);
+   for(int i=0;i+1<int(x.size());++i){
+     p.positions.push_back(x[i]);int d=x[i+1]-x[i];p.dirs.push_back(d==-p.n?0:d==p.n?1:d==-1?2:3);
+   }
+  }
+  p.t=int(p.dirs.size())+4;
+  Road056 core(p);FlatCompile f(p.t);Program b=f.compile(p,2,4);LocalView vw(p,core,b);PriceView pv(vw,dist);
+  for(int j=0;j<p.k-1;++j)for(int ext:{0,2}){
+   const int D=vw.shortest[j]+ext;
+   if(D>9)continue;
+   const int s=p.stops[j],g=p.stops[j+1];
+   vector<array<int,4>> own(n);
+   for(int i=core.start[j];i<core.start[j]+vw.shortest[j];++i)++own[vw.base.pos[i]][vw.base.dir[i]];
+   Uses brute;bool found=false;
+   auto dfs=[&](auto&& self,int v,int t,int last,Uses cost)->void{
+    if(t==D){if(v==g){++leaves;found=true;if(cost<brute)brute=cost;}return;}
+    if(v==g||dist[j][v]>D-t)return;
+    for(int u:p.adj[v]){
+     int d=core.dir(v,u),rep=vw.freq[v][d]-own[v][d];auto next=cost;next.unseen+=(rep==0);
+     next.reversal+=last<4&&(last^1)==d;next.repeat-=min(16,rep);
+     self(self,u,t+1,d,next);
+    }
+   };
+   dfs(dfs,s,0,4,{0,0,0});
+   const auto& exact=pv.get(j,ext);
+   assert(found==exact.feasible);if(found)assert(exact.cost.key()==brute.key()&&int(exact.path.pos.size())==D);
+   else ++none;
+   ++queries;
+  }
+ }
+ assert(queries>600&&leaves>1000);
+ cout<<queries<<" priced earliest-arrival path optima, "<<leaves<<" brute completions, "<<none<<" infeasible durations exactly matched\n";
+}

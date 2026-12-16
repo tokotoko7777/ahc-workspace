@@ -1,0 +1,134 @@
+namespace slack56 {
+struct Uses{
+ int unseen=INT_MAX/4, reversal=0, repeat=0;
+ auto key()const{return tuple(unseen,reversal,repeat);}
+ friend bool operator<(Uses a,Uses b){return a.key()<b.key();}
+};
+struct FlowPath{
+ Path path;
+ Uses cost;
+ bool feasible=false;
+};
+struct PriceView{
+ const LocalView& b;
+ const vector<vector<int>>& goal_dist;
+ vector<array<FlowPath,2>> memo;
+ vector<array<char,2>> seen;
+ explicit PriceView(const LocalView& q,const vector<vector<int>>& g):b(q),goal_dist(g),memo(q.p.k-1),seen(q.p.k-1){}
+ const FlowPath& get(int j,int extra){
+  int idx=extra/2;assert(idx>=0&&idx<2);
+  if(seen[j][idx])return memo[j][idx];
+  seen[j][idx]=1;auto& result=memo[j][idx];
+  const int n=b.p.adj.size(),s=b.p.stops[j],g=b.p.stops[j+1],need=b.shortest[j]+extra;
+  const auto& ds=b.core.ds[j];const auto& gt=goal_dist[j];
+  vector<array<int,4>> own(n);
+  for(int i=b.core.start[j];i<b.core.start[j]+b.shortest[j];++i)++own[b.base.pos[i]][b.base.dir[i]];
+  vector<vector<int>> bins(need+1);
+  auto okay=[&](int v,int t){
+    if(v==g)return t==need;
+    if(t==need||ds[v]<0||gt[v]<0||ds[v]>t||gt[v]>need-t)return false;
+    return ((t-ds[v])&1)==0;
+  };
+  for(int v=0;v<n;++v)if(ds[v]>=0&&gt[v]>=0){
+   for(int t=ds[v];t<=need-gt[v];t+=2)if(okay(v,t))bins[t].push_back(v);
+  }
+  assert(bins[need].size()==1&&bins[need].front()==g);
+  auto id=[&](int v,int t){int delta=(t-ds[v])/2;assert(delta>=0&&delta<=idx);return v*(idx+1)+delta;};
+  vector<array<Uses,5>> dp(n*(idx+1));vector<array<signed char,5>> next(dp.size());
+  for(auto& row:next)row.fill(-1);
+  dp[id(g,need)].fill({0,0,0});
+  for(int t=need-1;t>=0;--t)for(int v:bins[t]){
+   int k=id(v,t);
+   for(int u:b.p.adj[v])if(okay(u,t+1)){
+    int d=b.core.dir(v,u);auto q=dp[id(u,t+1)][d];
+    if(q.unseen>=INT_MAX/4)continue;
+    const int repeats=b.freq[v][d]-own[v][d];assert(repeats>=0);
+    q.unseen+=repeats==0;q.repeat-=min(16,repeats);
+    for(int heading=0;heading<5;++heading){
+     auto z=q;z.reversal+=heading<4&&(heading^1)==d;
+     if(z<dp[k][heading])dp[k][heading]=z,next[k][heading]=d;
+    }
+   }
+  }
+  result.cost=dp[id(s,0)][4];
+  if(result.cost.unseen>=INT_MAX/4)return result;
+  result.feasible=true;
+  int v=s,last=4;
+  for(int t=0;t<need;++t){
+   assert(v!=g);
+   int d=next[id(v,t)][last];assert(d>=0);
+   result.path.pos.push_back(v);result.path.dir.push_back(d);
+   int move[]={-b.p.n,b.p.n,-1,1};v+=move[d];last=d;
+  }
+  assert(v==g);
+  return result;
+ }
+ int select(int serial,int different=-1){
+  int result=-1;tuple<int,int,int,int> rank;
+  for(int k=0;k<2;++k){
+   int id=b.draw(serial+16691*k,0);if(id<0)continue;
+   int j=b.detours[id].leg;if(j==different)continue;
+   const auto& a=get(j,0);const auto& q=get(j,2);assert(a.feasible&&q.feasible);
+   auto z=tuple(a.cost.unseen-q.cost.unseen,a.cost.reversal-q.cost.reversal,
+                a.cost.repeat-q.cost.repeat,-b.shortest[j]);
+   if(result<0||z>rank)result=j,rank=z;
+  }
+  return result;
+ }
+ pair<Path,vector<int>> insert(int a,int extra,int b1=-1){
+  Path z;auto lens=b.shortest;
+  for(int j=0;j<b.p.k-1;++j){
+   if(j==a||j==b1){
+    const auto& x=get(j,extra);assert(x.feasible);
+    z.pos.insert(z.pos.end(),x.path.pos.begin(),x.path.pos.end());
+    z.dir.insert(z.dir.end(),x.path.dir.begin(),x.path.dir.end());
+    lens[j]+=extra;
+   }else{
+    int q=b.core.start[j],t=q+b.shortest[j];
+    z.pos.insert(z.pos.end(),b.base.pos.begin()+q,b.base.pos.begin()+t);
+    z.dir.insert(z.dir.end(),b.base.dir.begin()+q,b.base.dir.begin()+t);
+   }
+  }
+  assert(z.pos.size()<=size_t(b.p.t));
+  return {move(z),move(lens)};
+ }
+};
+static void applyPriced(Problem& p,Program& best,vector<vector<int>>& dist,Road056& core,WildCompile& w,int qmax,Clock::time_point cap,int mode){
+ // 9 same corridor DP with no slack; 10 priced +2; 11 priced +2 plus shortest;
+ // 12 priced two-leg +4, portfolio short and +2.
+ if(Clock::now()>=cap)return;
+ const Program anchor=best;
+ LocalView vw(p,core,anchor);ExpandedRoad xr(p,core);PriceView pv(vw,dist);
+ Stats t;t.entry=anchor.cost();t.fixed=vw.smallest;t.finalSteps=t.fixed;t.spare=p.t-t.fixed;
+ t.detours=vw.detours.size();t.squares=vw.square.size();t.warmRules=anchor.rules.size();
+ constexpr int near[]={0,-1,1,-2,2,-3,3,-4,4};
+ for(int i=0;Clock::now()<cap;++i){
+  int q=anchor.Q+near[i%9];
+  if(q<1||q>qmax||q+1>=best.cost())continue;
+  int use=mode==9?0:2;
+  bool dyn=(mode>=11&&i%3==1)||(use>0&&t.spare<2);
+  int j=!dyn?pv.select(i):-1,j2=-1;
+  if(mode==12&&j>=0&&t.spare>=4&&i%3==0)j2=pv.select(i+2950,j);
+  Program z;
+  if(j>=0){
+   auto [x,lens]=pv.insert(j,use,j2);
+   p.positions=move(x.pos);p.dirs=move(x.dir);
+   if(use){xr.set(lens);z=w.compile(p,q,2,&xr,best.cost()-q-1,3);}
+   else z=w.compile(p,q,2,&core,best.cost()-q-1,3);
+   t.extended+=use>0;
+  }else{
+   if(i==0)p.positions=vw.base.pos,p.dirs=vw.base.dir;
+   else p.reroute(dist,1935839+i,true);
+   z=w.compile(p,q,2,&core,best.cost()-q-1,3);
+  }
+  ++t.probes;t.attemptedMoves+=p.positions.size();
+  if(z.C>=INT_MAX/4){++t.failedCap;continue;}
+  if(z.cost()>=best.cost())continue;
+  int good=valid(p,z,p.positions.size(),&p.positions,&p.dirs);
+  if(good<0){++t.bad;continue;}
+  ++t.legal;++t.improved;t.finalSteps=good;t.selected+=j>=0&&use>0;
+  t.acceptedC=z.C;t.acceptedQ=z.Q;best=move(z);
+ }
+ t.final=best.cost();t.finalRules=best.rules.size();t.log(mode);
+}
+}

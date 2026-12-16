@@ -1,0 +1,193 @@
+namespace slack56 {
+using joint56::Path;
+using joint56::mix;
+
+struct Excursion { int i,leg,a,b,rank; bool loop; };
+struct LocalView{
+ const Problem& p; const Road056& core;
+ Path base; int smallest=0;
+ vector<int> shortest,exactQ;
+ vector<Excursion> detours;
+ vector<int> square;
+ vector<array<int,4>> freq;
+ explicit LocalView(const Problem& pr,const Road056& rd,const Program& anchor):p(pr),core(rd),freq(p.adj.size()){
+  auto x=exercised(p,anchor,false,&base.pos,&base.dir);
+  smallest=core.leg.size();assert(x.length==smallest);
+  for(int j=0;j<p.k-1;++j)shortest.push_back(core.ds[j][p.stops[j+1]]);
+  vector<int> visit(p.adj.size());
+  for(int i=0;i<smallest;++i){++visit[base.pos[i]];++freq[base.pos[i]][base.dir[i]];}
+  for(int i=0;i<smallest;++i){
+   int u=base.pos[i],v=i+1<smallest?base.pos[i+1]:p.stops.back();
+   const int j=core.leg[i],target=p.stops[j+1];
+   for(int a:p.adj[u])if(a!=target)
+    for(int b:p.adj[a])if(b!=target&&find(p.adj[b].begin(),p.adj[b].end(),v)!=p.adj[b].end()){
+      int d1=core.dir(u,a),d2=core.dir(a,b),d3=core.dir(b,v);
+      bool loop=(a==v||b==u);
+      int rank=4*(freq[u][d1]>0)+4*(freq[a][d2]>0)+4*(freq[b][d3]>0)
+               +2*loop+int(d1==d2)+int(d2==d3)-2*(freq[u][base.dir[i]]>1);
+      rank+=2*(visit[a]==0)+2*(visit[b]==0);
+      if(!loop)square.push_back(detours.size());
+      detours.push_back({i,j,a,b,rank,loop});
+    }
+  }
+ }
+ bool any(int lane)const{return lane!=1?!detours.empty():!square.empty();}
+ int draw(int serial,int lane,int skip=-1)const{
+  if(!any(lane))return -1;
+  uint64_t seed=mix(0x95801d2bcad995f2ULL+serial);
+  int best=-1;int val=INT_MIN;
+  for(int round=0;round<6;++round){
+   int id=lane==1?square[seed%square.size()]:seed%detours.size();
+   auto x=detours[id];
+   if(x.i!=skip){
+    int q=serial%4==0?int(seed%47):int(seed%13)+4*x.rank;
+    if(q>val)val=q,best=id;
+   }
+   seed=mix(seed+0x9e3779b97f4a7c15ULL);
+  }
+  if(best<0&&skip<0)best=lane==1?square.front():0;
+  return best;
+ }
+ pair<Path,vector<int>> route(int id,int another=-1)const{
+   Path q;auto lengths=shortest;
+   int extra=2+(another>=0)*2;
+   q.pos.reserve(smallest+extra);q.dir.reserve(smallest+extra);
+   int one=detours[id].i,two=another<0?-1:detours[another].i;
+   assert(one!=two);
+   auto append=[&](int u,int v){q.pos.push_back(u);q.dir.push_back(core.dir(u,v));};
+   for(int i=0;i<smallest;++i){
+    int edit=one==i?id:two==i?another:-1;
+    if(edit<0){q.pos.push_back(base.pos[i]);q.dir.push_back(base.dir[i]);continue;}
+    const auto x=detours[edit];
+    int u=base.pos[i],v=i+1<smallest?base.pos[i+1]:p.stops.back();
+    append(u,x.a);append(x.a,x.b);append(x.b,v);lengths[x.leg]+=2;
+   }
+   assert(q.pos.size()==size_t(smallest+extra)&&q.pos.size()<=size_t(p.t));
+   return {move(q),move(lengths)};
+ }
+};
+struct ExpandedRoad {
+ const Problem& p;const Road056& core;
+ vector<vector<int>> avoid;
+ vector<char> canWait;
+ vector<int> lengths,starts,leg;
+ explicit ExpandedRoad(const Problem& a,const Road056& b):p(a),core(b),avoid(a.k-1),canWait(a.k-1){}
+ void ensure(int j){
+  if(!avoid[j].empty())return;
+  int target=p.stops[j+1],src=p.stops[j];
+  auto& d=avoid[j];d.assign(p.adj.size(),-1);
+  vector<int> q;q.reserve(d.size());d[src]=0;q.push_back(src);
+  for(size_t i=0;i<q.size();++i)for(int v:p.adj[q[i]])if(v!=target&&d[v]<0){
+    d[v]=d[q[i]]+1;q.push_back(v);
+  }
+  canWait[j]=q.size()>1;
+ }
+ void set(const vector<int>& dt){
+  lengths=dt;starts.clear();leg.clear();
+  for(int j=0;j<p.k-1;++j){
+   starts.push_back(leg.size());
+   leg.insert(leg.end(),lengths[j],j);
+   if(lengths[j]!=core.ds[j][p.stops[j+1]])ensure(j);
+  }
+  assert(leg.size()==p.positions.size());
+ }
+ int loc(int j)const{return j<int(p.positions.size())?p.positions[j]:p.stops.back();}
+ bool possible(int j,int v,int t)const{
+   int d=avoid[j][v];
+   return d>=0&&d<=t&&(((t-d)&1)==0)&&(t==d||canWait[j]);
+ }
+ template<class F>void from(int i,int dest,F f)const{
+  if(i<0)return;
+  int j=leg[i],t=i-starts[j],end=p.stops[j+1];
+  if(lengths[j]==core.ds[j][end]){
+   core.from(core.start[j]+t,dest,f);return;
+  }
+  if(t+1==lengths[j]){
+   if(dest!=end)return;
+  }else if(dest==end||!possible(j,dest,t+1))return;
+  for(int u:p.adj[dest])if(possible(j,u,t))f(u,core.dir(u,dest));
+ }
+};
+static int valid(const Problem& p,const Program& a,int expected,const vector<int>* route=nullptr,const vector<int>* dirs=nullptr){
+ if(a.C<1||a.Q<1||a.initial.size()!=p.adj.size()||a.rules.size()>size_t(p.t)||expected>p.t)return -1;
+ vector<int> table(a.C*a.Q,-1);
+ for(int i=0;i<int(a.rules.size());++i){
+  auto r=a.rules[i];
+  if(r.c<0||r.c>=a.C||r.a<0||r.a>=a.C||r.q<0||r.q>=a.Q||r.s<0||r.s>=a.Q||r.d<0||r.d>=4)return -1;
+  int& v=table[r.c*a.Q+r.q];if(v!=-1)return -1;v=i;
+ }
+ vector<int> colors=a.initial;
+ for(int c:colors)if(c<0||c>=a.C)return -1;
+ int v=p.stops.front(),q=0,goal=1;
+ for(int i=0;i<expected&&goal<p.k;++i){
+  int id=table[colors[v]*a.Q+q];if(id<0)return -1;
+  const auto r=a.rules[id];int d0[]={-p.n,p.n,-1,1};
+  int u=v+d0[r.d];if(find(p.adj[v].begin(),p.adj[v].end(),u)==p.adj[v].end())return -1;
+  if(route&&((*route)[i]!=v||(*dirs)[i]!=r.d))return -1;
+  colors[v]=r.a;q=r.s;v=u;
+  if(p.stops[goal]==v)++goal;
+  if(goal==p.k)return i+1==expected?i+1:-1;
+ }
+ return -1;
+}
+struct Stats{
+ int entry=0,final=0,fixed=0,finalSteps=0,spare=0,probes=0,legal=0,improved=0,extended=0,selected=0;
+ int detours=0,squares=0,loopsConsidered=0,loopsWon=0,bad=0,warmRules=0,finalRules=0,failedCap=0;
+ int acceptedC=0,acceptedQ=0,attemptedMoves=0;
+ void log(int m)const{
+  cerr<<"SLACK "<<m<<' '<<entry<<' '<<final<<' '<<fixed<<' '<<finalSteps<<' '<<spare<<' '<<detours<<' '<<squares<<' '
+      <<probes<<' '<<failedCap<<' '<<legal<<' '<<bad<<' '<<improved<<' '<<extended<<' '<<selected<<' '
+      <<loopsConsidered<<' '<<loopsWon<<' '<<warmRules<<' '<<finalRules<<' '<<acceptedC<<' '<<acceptedQ<<' '<<attemptedMoves<<'\n';
+ }
+};
+static void apply(Problem& p,Program& best,vector<vector<int>>& dist,Road056& core,WildCompile& w,int qmax,Clock::time_point cap,int mode){
+ // 1 stronger shortest extra search, 2 fixed-short route, 3 square detours,
+ // 4 local arbitrary +2, 5 exact +2 layers, 6 exact layers but discard,
+ // 7 diversified layers/shortest, 8 local +2/+4 small portfolio.
+ if(Clock::now()>=cap)return;
+ Program anchor=best;
+ LocalView vw(p,core,anchor);
+ ExpandedRoad xr(p,core);
+ Stats t;t.entry=anchor.cost();t.fixed=vw.smallest;t.finalSteps=t.fixed;t.spare=p.t-t.fixed;
+ t.detours=vw.detours.size();t.squares=vw.square.size();t.warmRules=anchor.rules.size();
+ constexpr int near[]={0,-1,1,-2,2,-3,3,-4,4};
+ for(int trial=0;Clock::now()<cap;++trial){
+  const int q=anchor.Q+near[trial%9];
+  if(q<1||q>qmax||q+1>=best.cost())continue;
+  const bool dyn=mode==1||(mode==7&&trial%3==1);
+  bool local=mode>=3&&!dyn&&t.spare>=2&&vw.any(mode==3?1:0);
+  bool layered=local&&(mode==5||mode==6||mode==7);
+  int did=-1;bool loop=false;
+  Program x;
+  if(local){
+   int id=vw.draw(trial,mode==3?1:0);assert(id>=0);
+   loop=vw.detours[id].loop;t.loopsConsidered+=loop;
+   int extra=-1;
+   if(mode==8&&trial%3==0&&t.spare>=4)extra=vw.draw(trial+1612,0,vw.detours[id].i);
+   auto [path,legs]=vw.route(id,extra);
+   p.positions=move(path.pos);p.dirs=move(path.dir);
+   if(layered){xr.set(legs);x=w.compile(p,q,2,&xr,best.cost()-q-1,3);}
+   else x=w.compile<Road056>(p,q,2,nullptr,best.cost()-q-1,3);
+   did=id;
+  }else if(dyn||mode>=3){
+   if(trial==0){p.positions=vw.base.pos;p.dirs=vw.base.dir;}
+   else p.reroute(dist,1935839+trial,true);
+   x=w.compile(p,q,2,&core,best.cost()-q-1,3);
+  }else{
+   if(trial/9==0){p.positions=vw.base.pos;p.dirs=vw.base.dir;}
+   else p.reroute(dist,1935839+trial,true);
+   x=w.compile<Road056>(p,q,2,nullptr,best.cost()-q-1,3);
+  }
+  ++t.probes;t.attemptedMoves+=p.positions.size();t.extended+=did>=0;
+  if(x.C>=INT_MAX/4){++t.failedCap;continue;}
+  if(x.cost()>=best.cost())continue;
+  int mm=valid(p,x,p.positions.size(),&p.positions,&p.dirs);
+  if(mm<0){++t.bad;continue;}
+  ++t.legal;++t.improved;t.finalSteps=mm;t.loopsWon+=loop;t.selected+=did>=0;
+  t.acceptedC=x.C;t.acceptedQ=x.Q;
+  best=move(x);
+ }
+ t.final=best.cost();t.finalRules=best.rules.size();t.log(mode);
+ if(mode==6)best=move(anchor);
+}
+}

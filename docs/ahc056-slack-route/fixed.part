@@ -1,0 +1,41 @@
+int main(int argc,char**argv){
+ using namespace slack56;
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ assert(argc==4);
+ Problem p;p.read();Road056 core(p);WildCompile w(p.t);
+ Program base;int m;ifstream in(argv[1]);in>>base.C>>base.Q>>m;base.initial.resize(p.n*p.n);
+ for(int& x:base.initial)in>>x;
+ while(m--){Rule r;char d;in>>r.c>>r.q>>r.a>>r.s>>d;r.d=string_view(letters).find(d);base.rules.push_back(r);}
+ assert(in);
+ int mode=stoi(argv[2]),calls=stoi(argv[3]);
+ LocalView vw(p,core,base);ExpandedRoad xr(p,core);
+ int mincost=INT_MAX,execs=0,moved=0,upd=0,sum=0,minus=0,retainedlen=vw.smallest,squares=0;
+ uint64_t checksum=0;Program best=base;
+ int qm=min(vw.smallest,2+int(2*sqrt(double(vw.smallest))));
+ static constexpr int around[]={0,-1,1,-2,2,-3,3};
+ vector<vector<int>> dist;for(int i=1;i<p.k;++i)dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+ for(int i=0;i<calls;++i){
+   int q=clamp(base.Q+around[i%7],1,qm);
+   p.positions=vw.base.pos;p.dirs=vw.base.dir;
+   vector<int> lens=vw.shortest;
+   bool slide=false;
+   if(mode>=2&&p.t-vw.smallest>=2&&vw.any(mode==4?1:0)){
+    int k=vw.draw(i,mode==4?1:0);
+    auto [a,b]=vw.route(k);p.positions=move(a.pos);p.dirs=move(a.dir);lens=move(b);slide=true;
+    squares+=!vw.detours[k].loop;
+   }
+   if(mode==0&&i/7>0)p.reroute(dist,1935839+i,true);
+   Program x;
+   if((mode==3||mode==5)&&slide){xr.set(lens);x=w.compile(p,q,2,&xr);}
+   else if(mode==0)x=w.compile(p,q,2,&core);
+   else x=w.compile<Road056>(p,q,2,nullptr);
+   int n=valid(p,x,p.positions.size(),&p.positions,&p.dirs);assert(n>0);
+   execs++;moved+=n;sum+=x.cost();mincost=min(mincost,x.cost());minus+=x.cost()<base.cost();
+   checksum=mix(checksum^uint64_t(x.C*31333+x.Q*97+x.rules.size()));
+   if(x.cost()<best.cost()){best=move(x);++upd;retainedlen=n;}
+ }
+ cerr<<"FIXSLACK "<<base.cost()<<' '<<best.cost()<<' '<<vw.smallest<<' '<<retainedlen<<' '<<execs<<' '<<moved<<' '<<sum<<' '<<minus<<' '<<upd<<' '
+     <<mincost<<' '<<checksum<<' '<<vw.detours.size()<<' '<<vw.square.size()<<' '<<squares<<'\n';
+ if(mode==5)best=move(base);
+ p.print(best);
+}

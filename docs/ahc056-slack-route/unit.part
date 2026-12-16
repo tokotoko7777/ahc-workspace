@@ -1,0 +1,56 @@
+int main(){
+ using namespace slack56;
+ mt19937 gen(298491);
+ long long expanded=0,calls=0,arcs=0,solvers=0,loops=0,detour2=0,detour4=0;
+ for(int z=0;z<100;++z){
+  Problem p;p.n=2+(gen()%6);int n=p.n*p.n;p.adj.resize(n);
+  auto edge=[&](int a,int b){p.adj[a].push_back(b);p.adj[b].push_back(a);};
+  for(int v=0;v<n;++v){
+   if(v%p.n+1<p.n)edge(v,v+1);
+   if(v+p.n<n&&(v%p.n==0||(gen()%4)>1))edge(v,v+p.n);
+  }
+  vector<int> ids(n);iota(ids.begin(),ids.end(),0);shuffle(ids.begin(),ids.end(),gen);
+  p.k=min(n,4+int(gen()%11));p.stops.assign(ids.begin(),ids.begin()+p.k);
+  for(int j=0;j<p.k-1;++j){
+   auto u=graph_bfs(p.adj,p.stops[j]).path_to(p.stops[j+1]);
+   for(int i=0;i+1<int(u.size());++i){
+    p.positions.push_back(u[i]);int d=u[i+1]-u[i];
+    p.dirs.push_back(d==-p.n?0:d==p.n?1:d==-1?2:3);
+   }
+  }
+  p.t=int(p.positions.size())+8;
+  Road056 core(p);FlatCompile f(p.t);
+  auto b=f.compile(p,1+gen()%min(p.t,6),4);LocalView vw(p,core,b);ExpandedRoad xr(p,core);WildCompile w(p.t);
+  if(!vw.any(0))continue;
+  for(int j=0;j<10;++j){
+   int id=vw.draw(j,0);int other=j%2?vw.draw(30000+j,0,vw.detours[id].i):-1;
+   auto [path,lens]=vw.route(id,other);
+   auto count=path.pos.size();detour2+=count==vw.base.pos.size()+2;detour4+=count==vw.base.pos.size()+4;
+   loops+=vw.detours[id].loop;
+   p.positions=path.pos;p.dirs=path.dir;xr.set(lens);
+   for(int k=0;k<p.k-1;++k)if(lens[k]!=vw.shortest[k]){
+    ++expanded;const int goal=p.stops[k+1],src=p.stops[k],maxT=lens[k];
+    vector<vector<char>> reach(maxT+1,vector<char>(n));reach[0][src]=true;
+    for(int i=0;i<maxT;++i)for(int v=0;v<n;++v)if(reach[i][v])for(int u:p.adj[v]){
+      if(i+1==maxT?u==goal:u!=goal)reach[i+1][u]=true;
+    }
+    assert(reach[maxT][goal]);
+    for(int i=0;i<maxT;++i)for(int v=0;v<n;++v){
+      vector<int> want,have;
+      if(reach[i+1][v])for(int u:p.adj[v])if(reach[i][u])want.push_back(u);
+      xr.from(xr.starts[k]+i,v,[&](int u,int d){assert(core.dir(u,v)==d);have.push_back(u);});
+      assert(want==have);++calls;arcs+=have.size();
+    }
+   }
+   const int q=min<int>(count,1+gen()%12);
+   auto q0=w.compile(p,q,2,&xr);
+   assert(valid(p,q0,count,&p.positions,&p.dirs)==int(count));++solvers;
+   p.positions=path.pos;p.dirs=path.dir;
+   auto q1=w.compile<Road056>(p,q,2,nullptr);
+   assert(valid(p,q1,count,&p.positions,&p.dirs)==int(count));++solvers;
+  }
+ }
+ assert(calls>1000&&arcs>100&&solvers>200&&loops>10&&detour2>5&&detour4>5);
+ cout<<expanded<<" expanded target legs, "<<calls<<" all-layer brute predecessor comparisons, "<<arcs
+     <<" checked arcs, "<<solvers<<" exact solver trace replays, "<<detour2<<" plus-two and "<<detour4<<" plus-four plans\n";
+}

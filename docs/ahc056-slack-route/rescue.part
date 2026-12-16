@@ -1,0 +1,63 @@
+namespace slack56 {
+static void applyRescue(Problem& p,Program& best,vector<vector<int>>& dist,Road056& core,WildCompile& w,int qmax,Clock::time_point cap,int mode){
+ // 13: choose the blocked compiler's leg; 14: the same two-compilation
+ // experiment with a random admissible leg; 15: try a nearby earlier leg.
+ if(Clock::now()>=cap)return;
+ const Program anchor=best;
+ LocalView vw(p,core,anchor);ExpandedRoad xr(p,core);PriceView pv(vw,dist);
+ Stats t;t.entry=anchor.cost();t.fixed=vw.smallest;t.finalSteps=t.fixed;t.spare=p.t-t.fixed;
+ t.detours=vw.detours.size();t.squares=vw.square.size();t.warmRules=anchor.rules.size();
+ int blocked=0,target=0,attempts=0,saves=0,failedBeforeDetour=0;
+ long long abort_sum=0;
+ constexpr int near[]={0,-1,1,-2,2,-3,3,-4,4};
+ auto keep=[&](Program z,int longer){
+   if(z.C>=INT_MAX/4){++t.failedCap;return;}
+   if(z.cost()>=best.cost())return;
+   int good=valid(p,z,p.positions.size(),&p.positions,&p.dirs);
+   if(good<0){++t.bad;return;}
+   ++t.legal;++t.improved;t.finalSteps=good;t.selected+=longer;saves+=longer;
+   t.acceptedC=z.C;t.acceptedQ=z.Q;best=move(z);
+ };
+ for(int i=0;Clock::now()<cap;++i){
+   int q=anchor.Q+near[i%9];if(q<1||q>qmax||q+1>=best.cost())continue;
+   if(i==0)p.positions=vw.base.pos,p.dirs=vw.base.dir;
+   else p.reroute(dist,1935839+i,true);
+   Path common{p.positions,p.dirs};
+   Program z=w.compile(p,q,2,&core,best.cost()-q-1,3);
+   ++t.probes;t.attemptedMoves+=p.positions.size();
+   if(z.C<INT_MAX/4){keep(move(z),0);continue;}
+   ++t.failedCap;++blocked;
+   int where=w.cap_failure_index;
+   assert(where>=0&&where<vw.smallest);
+   abort_sum+=where;
+   if(t.spare<2||Clock::now()>=cap)continue;
+   int src=core.leg[where],j=-1;
+   if(mode!=14){
+    int want=src-(mode==15&&i%2==0);
+    if(want>=0&&pv.get(want,2).feasible)j=want,++target;
+    for(int k=1;j<0&&k<=3;++k)for(int a:{want+k,want-k})
+     if(j<0&&a>=0&&a<p.k-1&&pv.get(a,2).feasible)j=a;
+   }
+   if(j<0){
+    int id=vw.draw(i,0);
+    if(id>=0)j=vw.detours[id].leg;
+   }
+   if(j<0){++failedBeforeDetour;continue;}
+   const auto& f=pv.get(j,2);assert(f.feasible);
+   auto lens=vw.shortest;lens[j]+=2;
+   const int start=core.start[j],stop=start+vw.shortest[j];
+   p.positions.clear();p.dirs.clear();p.positions.reserve(vw.smallest+2);p.dirs.reserve(vw.smallest+2);
+   auto splice=[&](vector<int>& out,const vector<int>& org,const vector<int>& part){
+    out.insert(out.end(),org.begin(),org.begin()+start);out.insert(out.end(),part.begin(),part.end());out.insert(out.end(),org.begin()+stop,org.end());
+   };
+   splice(p.positions,common.pos,f.path.pos);splice(p.dirs,common.dir,f.path.dir);
+   assert(p.positions.size()==size_t(vw.smallest+2));
+   xr.set(lens);
+   ++attempts;++t.probes;++t.extended;t.attemptedMoves+=p.positions.size();
+   auto y=w.compile(p,q,2,&xr,best.cost()-q-1,3);
+   keep(move(y),1);
+ }
+ t.final=best.cost();t.finalRules=best.rules.size();t.log(mode);
+ cerr<<"RESCUE "<<blocked<<' '<<target<<' '<<attempts<<' '<<saves<<' '<<abort_sum<<' '<<failedBeforeDetour<<'\n';
+}
+}

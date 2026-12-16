@@ -1,0 +1,44 @@
+int main(int argc,char**argv){
+ using namespace slack56;
+ ios::sync_with_stdio(false);cin.tie(nullptr);assert(argc==3);
+ Problem p;p.read();Road056 core(p);
+ Program base;int m;ifstream in(argv[1]);in>>base.C>>base.Q>>m;
+ base.initial.resize(p.n*p.n);for(int& x:base.initial)in>>x;
+ while(m--){Rule r;char d;in>>r.c>>r.q>>r.a>>r.s>>d;r.d=string_view(letters).find(d);base.rules.push_back(r);}
+ assert(in);
+ LocalView vw(p,core,base);ExpandedRoad xr(p,core);WildCompile w(p.t);
+ constexpr int near[]={0,-1,1,-2,2,-3,3};
+ int qm=min(vw.smallest,2+int(2*sqrt(double(vw.smallest))));
+ int yes=0,no=0,eq=0,up=0,own=0,fc=0;long long oldsum=0,newsum=0,cc0=0,cc1=0;
+ double oldSec=0,newSec=0;Program best=base;
+ for(int i=0;i<stoi(argv[2]);++i){
+  if(p.t-vw.smallest<2||!vw.any(0))break;
+  int q=clamp(base.Q+near[i%7],1,qm);
+  int who=vw.draw(i,0);auto [seed,lens]=vw.route(who);fc+=!vw.detours[who].loop;
+  auto old=[&](){
+   p.positions=vw.base.pos;p.dirs=vw.base.dir;
+   auto t=Clock::now();Program a=w.compile(p,q,2,&core);
+   oldSec+=chrono::duration<double>(Clock::now()-t).count();
+   assert(valid(p,a,vw.smallest,&p.positions,&p.dirs)==vw.smallest);
+   return a;
+  };
+  auto next=[&](){
+   p.positions=seed.pos;p.dirs=seed.dir;xr.set(lens);
+   auto t=Clock::now();Program b=w.compile(p,q,2,&xr);
+   newSec+=chrono::duration<double>(Clock::now()-t).count();
+   assert(valid(p,b,vw.smallest+2,&p.positions,&p.dirs)==vw.smallest+2);
+   return b;
+  };
+  Program a,b;
+  if(i%2==0)a=old(),b=next();else b=next(),a=old();
+  int U=a.cost(),V=b.cost();
+  yes+=V<U;no+=V>U;eq+=V==U;up+=V<base.cost();own+=U<base.cost();
+  oldsum+=U;newsum+=V;cc0+=a.rules.size();cc1+=b.rules.size();
+  cerr<<"PAIRSLACK "<<i<<' '<<q<<' '<<vw.detours[who].leg<<' '<<vw.detours[who].loop<<' '<<base.cost()<<' '<<U<<' '<<V<<' '
+     <<a.C<<' '<<b.C<<' '<<a.rules.size()<<' '<<b.rules.size()<<'\n';
+  if(b.cost()<best.cost())best=move(b);
+ }
+ cerr<<"PSUM "<<yes<<' '<<eq<<' '<<no<<' '<<up<<' '<<own<<' '<<oldsum<<' '<<newsum<<' '<<cc0<<' '<<cc1<<' '<<fc<<' '
+  <<oldSec<<' '<<newSec<<'\n';
+ p.print(best);
+}
