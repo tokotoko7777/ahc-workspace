@@ -1,0 +1,63 @@
+static bool sameProg(const Program& a,const Program& b){
+ if(a.C!=b.C||a.Q!=b.Q||a.initial!=b.initial||a.rules.size()!=b.rules.size())return false;
+ for(int i=0;i<int(a.rules.size());++i){
+   auto r=a.rules[i],s=b.rules[i];
+   if(tie(r.c,r.q,r.a,r.s,r.d)!=tie(s.c,s.q,s.a,s.s,s.d))return false;
+ }
+ return true;
+}
+int main(){
+ using namespace stay56;
+ mt19937 r(823873);
+ int equality=0,one=0,two=0,shared=0,checks=0;
+ for(int z=0;z<100;++z){
+  Problem p;p.n=2+r()%6;int n=p.n*p.n;p.adj.resize(n);
+  auto edge=[&](int a,int b){p.adj[a].push_back(b);p.adj[b].push_back(a);};
+  for(int i=0;i<n;++i){
+   if(i%p.n+1<p.n)edge(i,i+1);
+   if(i+p.n<n&&(i%p.n==0||r()%3>0))edge(i,i+p.n);
+  }
+  vector<int> ids(n);iota(ids.begin(),ids.end(),0);shuffle(ids.begin(),ids.end(),r);p.k=min(n,6+int(r()%12));p.stops.assign(ids.begin(),ids.begin()+p.k);
+  for(int j=0;j<p.k-1;++j){
+   auto v=graph_bfs(p.adj,p.stops[j]).path_to(p.stops[j+1]);
+   for(int i=0;i+1<int(v.size());++i){
+    p.positions.push_back(v[i]);int d=v[i+1]-v[i];p.dirs.push_back(d==-p.n?0:d==p.n?1:d==-1?2:3);
+   }
+  }
+  p.t=int(p.positions.size())+4;
+  Road056 core(p);FlatCompile f(p.t);auto ref=f.compile(p,2,4);Profile a(p,ref);WildCompile w(p.t);StayRoad road{p,a};
+  for(int k=0;k<8;++k){
+   int q=1+r()%min(9,a.X),selected=r()%a.X;
+   p.positions=a.base.pos;p.dirs=a.base.dir;
+   Program v=w.compile<Road056,4>(p,q,2,nullptr),u=w.compile<Road056,5>(p,q,2,nullptr);
+   assert(sameProg(v,u));++equality;
+   assert(valid(p,v,a,a.X,0,true).steps==a.X);
+   road.lo=max(0,selected-3);road.hi=min(a.X-1,selected+3);
+   vector<set<pair<int,int>>> expected((a.X+1)*n);
+   for(int t=road.lo;t<=road.hi;++t){
+    a.seed(p,t);
+    for(int i=0;i<=a.X;++i){
+      int to=i+1<=a.X?p.positions[i+1]:p.stops.back();
+      expected[i*n+to].insert({p.positions[i],p.dirs[i]});
+    }
+   }
+   for(int i=0;i<=a.X;++i)for(int to=0;to<n;++to){
+     set<pair<int,int>> got;
+     road.from(i,to,[&](int v,int d){got.insert({v,d});});
+     assert(got==expected[i*n+to]);++checks;
+   }
+   a.seed(p,selected);auto b=w.compile<StayRoad,5>(p,q,2,&road);
+   auto c=valid(p,b,a,a.X+1,1,true);assert(c.steps==a.X+1&&c.unique==1);++one;
+   if(a.X>=2){
+    int j=a.partner(selected,k);
+    if(j<0)j=(selected+1)%a.X;
+    a.seed(p,selected,j);auto f0=w.compile<Road056,5>(p,q,2,nullptr);
+    auto f1=valid(p,f0,a,a.X+2,2,true);assert(f1.steps==a.X+2&&f1.unique>=1&&f1.unique<=2);
+    ++two;shared+=f1.unique==1;
+   }
+  }
+ }
+ assert(checks>10000&&equality==800&&one==800&&two==800);
+ cout<<checks<<" exact window predecessors, "<<equality<<" no-stop direction-table identities, "
+    <<one<<" one-stop / "<<two<<" two-stop trace replays, "<<shared<<" synthetic shared S-rule executions\n";
+}

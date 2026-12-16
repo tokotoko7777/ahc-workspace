@@ -1,0 +1,174 @@
+namespace stay56 {
+using joint56::Path;
+using joint56::mix;
+struct Profile{
+ const Problem& p;
+ Path base;
+ vector<int> q,c,rid,priority;
+ vector<vector<int>> slot;
+ int X=0;
+ Profile(const Problem& pr,const Program& a):p(pr),slot(a.Q*4){
+   X=exercised(p,a,false,&base.pos,&base.dir).length;
+   vector<int> tab(a.C*a.Q,-1),load(a.Q),paint=a.initial;
+   vector<array<int,4>> vfreq(p.adj.size());
+   for(int i=0;i<int(a.rules.size());++i){
+     auto r=a.rules[i];tab[r.c*a.Q+r.q]=i;++load[r.q];
+   }
+   int state=0;
+   for(int i=0;i<X;++i){
+     int v=base.pos[i],cl=paint[v],r=tab[cl*a.Q+state];assert(r>=0);
+     q.push_back(state);c.push_back(cl);rid.push_back(r);
+     assert(base.dir[i]>=0&&base.dir[i]<4);
+     ++vfreq[v][base.dir[i]];slot[state*4+base.dir[i]].push_back(i);
+     const auto s=a.rules[r];state=s.s;paint[v]=s.a;
+   }
+   for(int i=0;i<X;++i){
+      int v=base.pos[i],d=base.dir[i];
+      priority.push_back(3*min(vfreq[v][d],5)+min(4,load[q[i]])+int(i&&q[i]!=q[i-1])*2);
+   }
+ }
+ int random(int serial)const{return mix(0x6da8ceac91574ee1ULL+serial)%X;}
+ int draw(int serial)const{
+  int best=random(serial);int val=-1;
+  for(int k=0;k<4;++k){
+    uint64_t seed=mix(0x7d530b95ULL+serial*4261ULL+k);
+    int x=seed%X;int r=8*priority[x]+int(seed%19);
+    if(r>val)val=r,best=x;
+  }
+  return best;
+ }
+ int partner(int i,int serial)const{
+    const auto& v=slot[q[i]*4+base.dir[i]];
+    if(v.size()<2)return -1;
+    int best=-1, high=-1;
+    for(int ii=0;ii<6;++ii){
+      uint64_t seed=mix(0x91743e8ab8ULL+serial*71ULL+ii);
+      int j=v[seed%v.size()];
+      if(i==j)continue;
+      int z=7*(c[i]!=c[j])+int(seed%13);
+      if(z>high)high=z,best=j;
+    }
+    return best;
+ }
+ void seed(Problem& a,int i,int j=-1)const{
+   assert(i>=0&&i<X&&j<X&&j!=i);
+   a.positions.clear();a.dirs.clear();
+   a.positions.reserve(X+2);a.dirs.reserve(X+2);
+   for(int k=0;k<X;++k){
+     if(k==i||k==j){a.positions.push_back(base.pos[k]);a.dirs.push_back(4);}
+     a.positions.push_back(base.pos[k]);a.dirs.push_back(base.dir[k]);
+   }
+ }
+ int vertex(int i)const{return i<X?base.pos[i]:p.stops.back();}
+};
+struct StayRoad{
+ const Problem& p;const Profile& a;
+ int lo=0,hi=-1;
+ int loc(int t)const{return t<int(p.positions.size())?p.positions[t]:p.stops.back();}
+ template<class F>void from(int i,int dest,F f)const{
+  if(i<0)return;
+  // Time i+1 is either at original index i+1 (no S yet) or i
+  // (one S was consumed). The two positions are adjacent and distinct.
+  int t=i+1,L=a.X;
+  if(t<=L&&t<=hi&&dest==a.vertex(t))f(a.vertex(i),a.base.dir[i]);
+  if(i<=L&&i>=lo&&dest==a.vertex(i)){
+    if(i<=hi&&i<L)f(a.vertex(i),4);
+    if(i>lo&&i>0)f(a.vertex(i-1),a.base.dir[i-1]);
+  }
+ }
+};
+struct Witness {int steps=-1,stays=0,unique=0;};
+static Witness valid(const Problem& p,const Program& pr,const Profile& prof,int expected,int stopcount,bool geom){
+ if(pr.C<=0||pr.Q<=0||expected>p.t||pr.rules.size()>size_t(p.t)||pr.initial.size()!=p.adj.size())return {};
+ vector<int> tab(pr.C*pr.Q,-1);vector<char> used(pr.rules.size());
+ for(int i=0;i<int(pr.rules.size());++i){
+  auto r=pr.rules[i];
+  if(r.c<0||r.c>=pr.C||r.q<0||r.q>=pr.Q||r.a<0||r.a>=pr.C||r.s<0||r.s>=pr.Q||r.d<0||r.d>4)return {};
+  auto& x=tab[r.c*pr.Q+r.q];if(x>=0)return {};x=i;
+ }
+ vector<int> col=pr.initial;
+ for(int x:col)if(x<0||x>=pr.C)return {};
+ int state=0,v=p.stops[0],g=1,moves=0;
+ Witness w;int delta[]={-p.n,p.n,-1,1};
+ for(int i=0;i<expected&&g<p.k;++i){
+  int id=tab[col[v]*pr.Q+state];if(id<0)return {};
+  auto r=pr.rules[id];col[v]=r.a;state=r.s;
+  if(r.d==4){
+     ++w.stays;if(!used[id])used[id]=1,++w.unique;
+  }else{
+     if(geom&&(moves>=prof.X||v!=prof.base.pos[moves]||r.d!=prof.base.dir[moves]))return {};
+     const int u=v+delta[r.d];if(find(p.adj[v].begin(),p.adj[v].end(),u)==p.adj[v].end())return {};
+     v=u;++moves;
+  }
+  if(v==p.stops[g])++g;
+  if(g==p.k){
+   if(i+1!=expected||moves!=prof.X||w.stays!=stopcount)return {};
+   w.steps=i+1;return w;
+  }
+ }
+ return {};
+}
+struct Stats{
+ int in=0,out=0,X=0,len=0,spare=0,count=0,tryS=0,tryTwo=0,capFail=0,improve=0,acceptS=0,accept2=0,acceptShared=0,
+     bestS=0,uniqueS=0,baseM=0,finalM=0,bad=0,nearquota=0;
+ void log(int mode)const{
+  cerr<<"STAY "<<mode<<' '<<in<<' '<<out<<' '<<X<<' '<<len<<' '<<spare<<' '<<count<<' '<<tryS<<' '<<tryTwo<<' '
+   <<capFail<<' '<<improve<<' '<<acceptS<<' '<<accept2<<' '<<acceptShared<<' '<<bestS<<' '<<uniqueS<<' '
+   <<baseM<<' '<<finalM<<' '<<bad<<' '<<nearquota<<'\n';
+ }
+};
+static void apply(Problem& p,Program& best,const vector<vector<int>>& dist,Road056& core,WildCompile& w,int qmax,
+                  Clock::time_point until,int mode){
+ // 1 more shortest, 2 random fixed S, 3 pressure fixed S, 4 window S,
+ // 5 two fixed contextual S, 6 shadow of 4, 7 shortest-failure S rescue.
+ if(Clock::now()>=until)return;
+ Program anchor=best;
+ Profile prof(p,anchor);StayRoad road{p,prof};
+ Stats t;t.in=best.cost();t.X=t.len=prof.X;t.spare=p.t-prof.X;t.baseM=best.rules.size();
+ const auto safeQ=[&](int i){
+   static constexpr int jump[]={0,-1,1,-2,2,-3,3,-4,4};
+   return anchor.Q+jump[i%9];
+ };
+ auto take=[&](Program x,int stops){
+   ++t.count;
+   if(x.C>=INT_MAX/4){++t.capFail;return;}
+   if(x.cost()>=best.cost())return;
+   auto cert=valid(p,x,prof,prof.X+stops,stops,stops>0);
+   if(cert.steps<0){++t.bad;return;}
+   ++t.improve;t.acceptS+=stops>0;t.accept2+=stops>1;t.acceptShared+=stops>1&&cert.unique==1;
+   t.len=cert.steps;t.bestS=cert.stays;t.uniqueS=cert.unique;best=move(x);
+ };
+ for(int i=0;Clock::now()<until;++i){
+  int q=safeQ(i);
+  if(q<1||q>qmax||q+1>=best.cost())continue;
+  bool old=mode==1||mode==7||t.spare<1;
+  if(old){
+    if(i==0){p.positions=prof.base.pos;p.dirs=prof.base.dir;}
+    else p.reroute(dist,2446712+i,true);
+    Program z=w.compile(p,q,2,&core,best.cost()-q-1,3);
+    int failure=w.stay_failure;
+    take(move(z),0);
+    if(mode!=7||failure<0||t.spare<1||Clock::now()>=until)continue;
+    ++t.nearquota;
+    const int pos=clamp(failure,0,prof.X-1);road.lo=max(0,pos-4);road.hi=min(prof.X-1,pos+4);
+    prof.seed(p,pos);
+    ++t.tryS;
+    auto zz=w.compile<StayRoad,5>(p,q,2,&road,best.cost()-q-1,3);
+    take(move(zz),1);
+    continue;
+  }
+  int pos=mode==2?prof.random(i):prof.draw(i), other=-1;
+  if(mode==5&&t.spare>=2)other=prof.partner(pos,i);
+  prof.seed(p,pos,other);++t.tryS;t.tryTwo+=other>=0;
+  const int cnt=1+(other>=0);
+  Program z;
+  if(mode==4||mode==6){
+     road.lo=max(0,pos-4);road.hi=min(prof.X-1,pos+4);
+     z=w.compile<StayRoad,5>(p,q,2,&road,best.cost()-q-1,3);
+  }else z=w.compile<Road056,5>(p,q,2,nullptr,best.cost()-q-1,3);
+  take(move(z),cnt);
+ }
+ t.out=best.cost();t.finalM=best.rules.size();t.log(mode);
+ if(mode==6)best=move(anchor);
+}
+}

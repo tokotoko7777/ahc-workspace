@@ -1,0 +1,40 @@
+int main(int argc,char**argv){
+ using namespace stay56;
+ ios::sync_with_stdio(false);cin.tie(nullptr);assert(argc==4);
+ Problem p;p.read();Road056 core(p);WildCompile w(p.t);
+ Program base;ifstream in(argv[1]);int m;in>>base.C>>base.Q>>m;
+ base.initial.resize(p.n*p.n);for(int& x:base.initial)in>>x;
+ for(int i=0;i<m;++i){Rule r;char d;in>>r.c>>r.q>>r.a>>r.s>>d;r.d=string_view(letters).find(d);base.rules.push_back(r);}
+ assert(in);
+ Profile a(p,base);StayRoad road{p,a};Program best=base;
+ int mode=stoi(argv[2]),loops=stoi(argv[3]);
+ constexpr int near[]={0,-1,1,-2,2,-3,3};
+ int qm=min(a.X,2+int(2*sqrt(double(a.X))));
+ int success=0,number=0,sum=0,acts=0,sumOldRules=0,sumMoveRules=0,sumS=0,sameS=0,chosen=0,step=a.X;
+ uint64_t stamp=0;
+ for(int i=0;i<loops;++i){
+  p.positions=a.base.pos;p.dirs=a.base.dir;
+  int q=clamp(base.Q+near[i%7],1,qm);
+  int pos=mode==1?a.random(i):a.draw(i),j=-1,stops=0;
+  if(p.t>a.X&&mode>=1&&mode<=5){
+    if(mode==4&&p.t>=a.X+2)j=a.partner(pos,i);
+    a.seed(p,pos,j);stops=1+(j>=0);
+  }
+  Program x;
+  if(mode==0)x=w.compile<Road056,4>(p,q,2,nullptr);
+  else if((mode==3||mode==5)&&stops){
+    road.lo=max(0,pos-4);road.hi=min(a.X-1,pos+4);x=w.compile<StayRoad,5>(p,q,2,&road);
+  }else x=w.compile<Road056,5>(p,q,2,nullptr);
+  auto z=valid(p,x,a,a.X+stops,stops,true);assert(z.steps>0);
+  success+=x.cost()<base.cost();
+  ++number;sum+=x.cost();acts+=z.steps;sumOldRules+=x.rules.size();
+  sumMoveRules+=x.rules.size()-z.unique;sumS+=z.unique;sameS+=stops>1&&z.unique==1;
+  stamp=mix(stamp^uint64_t(x.C*13487+x.Q*313+x.rules.size()));
+  cerr<<"STR "<<i<<' '<<q<<' '<<x.cost()<<' '<<x.C<<' '<<x.Q<<' '<<x.rules.size()<<' '<<z.stays<<' '<<z.unique<<'\n';
+  if(x.cost()<best.cost()){best=move(x);++chosen;step=z.steps;}
+ }
+ cerr<<"FIXSTAY "<<base.cost()<<' '<<best.cost()<<' '<<a.X<<' '<<step<<' '<<number<<' '<<sum<<' '<<acts<<' '
+     <<sumOldRules<<' '<<sumMoveRules<<' '<<sumS<<' '<<sameS<<' '<<success<<' '<<chosen<<' '<<stamp<<'\n';
+ if(mode==5)best=move(base);
+ p.print(best);
+}
