@@ -1,0 +1,42 @@
+            if(road){
+                const int dest=road->loc(i+1),old=p.positions[i];
+                int nv=-1,nd=-1,bx=INT_MIN,bdepth=0;
+                int least=-1;
+                road->from(i,dest,[&](int v,int d){
+                    const int color=a.initial[v],f=next*4+d;
+                    int id=-1,dep=0;
+                    if(color>=0){
+                        int m=map.find(key(color,next,d));
+                        if(map.stamp[m]==map.epoch)id=map.symbol[m];
+                        else if(open[f]>=0)id=open[f];
+                        if constexpr(ROAD56_MODE>=2)if(id>=0)dep=probe.node_edge(i,v,a.rules[id].q,a.rules[id].c);
+                    }else{
+                        id=by_signature[f];
+                        if constexpr(ROAD56_MODE>=2){
+                            for(int j=id,jj=0;j>=0&&jj++<3;j=all_next[j]){
+                                dep=max(dep,probe.node_edge(i,v,a.rules[j].q,a.rules[j].c));
+                                if(dep==PROBE_DEPTH)break;
+                            }
+                        }
+                    }
+                    if constexpr(ROAD56_MODE>=2)if(id<0){
+                        if(least<0)least=int(min_element(load.begin(),load.end())-load.begin());
+                        dep=probe.node_edge(i,v,least,load[least]);
+                    }
+                    const int score=128*(int(id>=0)+dep)+16*(id>=0)+4*(d==p.dirs[i])+int(v==old);
+                    if(score>bx)nv=v,nd=d,bx=score,bdepth=dep;
+                });
+                assert(nv>=0);
+                route_delta+=(nv!=old);
+                used_depth+=bdepth;
+                p.positions[i]=nv;p.dirs[i]=nd;
+                if(i>0) {
+                    const int before=p.positions[i-1];
+                    int back=-1,bd=-1;
+                    road->from(i-1,nv,[&](int u,int d){
+                        if(back<0||u==before)back=u,bd=d;
+                    });
+                    assert(back>=0);
+                    p.positions[i-1]=back;p.dirs[i-1]=bd;
+                }
+            }

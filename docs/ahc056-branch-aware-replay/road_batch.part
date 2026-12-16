@@ -1,0 +1,45 @@
+    struct Item{int v,d,id;};
+    struct Chunk{array<Item,PROBE_DEPTH> s{};int n=0;};
+    int chain(int i,int dest,int state,Chunk& sofar,Chunk& best){
+        if(i<0||left<=0||sofar.n==PROBE_DEPTH)return best.n;
+        auto visit=[&](int v,int d){
+            if(left<=0||best.n==PROBE_DEPTH)return;
+            const int color=a.initial[v],f=state*4+d;
+            auto use=[&](int id) {
+                if(left<=0||best.n==PROBE_DEPTH)return;
+                --left;++nodes;
+                const int exp=requirement(id);
+                if(color>=0&&exp>=0&&exp!=color)return;
+                const bool bind=color>=0&&exp<0;
+                if(bind)taken[n_taken++]={id,color};
+                const Rule& r=a.rules[id];a.initial[v]=r.c;
+                sofar.s[sofar.n++]={v,d,id};
+                if(sofar.n>best.n)best=sofar;
+                chain(i-1,v,r.q,sofar,best);
+                --sofar.n;a.initial[v]=color;
+                if(bind)--n_taken;
+            };
+            if(color>=0){
+                const uint64_t key=(uint64_t(color)*Q+state)*4+d;
+                int j=map.find(key);
+                if(map.stamp[j]==map.epoch)use(map.symbol[j]);
+                else if(open[f]>=0)use(open[f]);
+            }else{
+                for(int j=head[f],count=0;j>=0&&count++<PROBE_FAN&&left>0;j=next_rule[j])use(j);
+            }
+        };
+        // Put the current canonical predecessor first when legal without a sort.
+        int bv=-1,bd=-1;
+        const int preferred=p.positions[i];
+        road->from(i,dest,[&](int v,int d){if(v==preferred)bv=v,bd=d;});
+        if(bv>=0)visit(bv,bd);
+        road->from(i,dest,[&](int v,int d){if(v!=bv)visit(v,d);});
+        return best.n;
+    }
+    Chunk batch(int i,int dest,int state){
+        ++tests;left=PROBE_NODES;
+        Chunk partial,best;
+        chain(i,dest,state,partial,best);
+        assert(n_taken==0&&partial.n==0);
+        return best;
+    }

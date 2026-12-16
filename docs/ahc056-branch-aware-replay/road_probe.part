@@ -1,0 +1,43 @@
+    const Road056* road=nullptr;
+    int seek(int i,int dest,int state,int depth){
+        if(depth<=0||i<0||left<=0)return 0;
+        int best=0;
+        road->from(i,dest,[&](int v,int d){
+            if(left<=0||best==depth)return;
+            --left;++nodes;
+            const int color=a.initial[v],f=state*4+d;
+            if(color>=0){
+                const auto key=(uint64_t(color)*Q+state)*4+d;
+                int h=map.find(key),id=-1;
+                if(map.stamp[h]==map.epoch)id=map.symbol[h];
+                else if(open[f]>=0){
+                    id=open[f];
+                    if(int expected=requirement(id);expected>=0&&expected!=color)return;
+                }
+                if(id<0)return;
+                const bool bind=requirement(id)<0;
+                if(bind)taken[n_taken++]={id,color};
+                a.initial[v]=a.rules[id].c;
+                best=max(best,1+seek(i-1,v,a.rules[id].q,depth-1));
+                a.initial[v]=color;
+                if(bind)--n_taken;
+            }else{
+                for(int id=head[f],seen=0;id>=0&&seen++<PROBE_FAN&&left>0;id=next_rule[id]){
+                    a.initial[v]=a.rules[id].c;
+                    best=max(best,1+seek(i-1,v,a.rules[id].q,depth-1));
+                    if(best==depth)break;
+                }
+                a.initial[v]=color;
+            }
+        });
+        return best;
+    }
+    int node_edge(int i,int v,int q,int c){
+        ++tests;left=PROBE_NODES;
+        const int old=a.initial[v];
+        a.initial[v]=c;
+        const int fit=seek(i-1,v,q,PROBE_DEPTH);
+        a.initial[v]=old;
+        assert(n_taken==0);
+        return fit;
+    }

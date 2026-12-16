@@ -1,0 +1,18 @@
+            if constexpr(ROAD56_MODE==3||ROAD56_MODE==4)if(road){
+                const auto batch=probe.batch(i,road->loc(i+1),next);
+                if(batch.n>=2){
+                    for(int k=0;k<batch.n;++k){
+                        const auto [v,d,id]=batch.s[k];
+                        const int actual=i-k,color=a.initial[v];
+                        const auto r=a.rules[id];
+                        assert(r.s==next&&r.d==d);
+                        if(color>=0&&r.a<0){set(id,color);++bound;}
+                        else assert(color<0||r.a==color);
+                        route_delta+=(p.positions[actual]!=v);
+                        p.positions[actual]=v;p.dirs[actual]=d;
+                        a.initial[v]=r.c;next=r.q;++reused;
+                    }
+                    ++macros;committed+=batch.n;
+                    i-=batch.n-1;continue;
+                }
+            }

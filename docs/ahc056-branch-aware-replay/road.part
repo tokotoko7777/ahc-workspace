@@ -1,0 +1,41 @@
+#ifndef ROAD56_MODE
+#define ROAD56_MODE 0
+#endif
+#ifndef ROAD56_CACHE
+#define ROAD56_CACHE 0
+#endif
+struct Road056{
+    const Problem& p;
+    vector<vector<int>> ds;
+    vector<int> leg,start;
+    mutable vector<array<uint16_t,5>> cache;
+    explicit Road056(const Problem& a):p(a){
+        for(int j=0;j+1<int(p.stops.size());++j){
+            ds.push_back(graph_bfs(p.adj,p.stops[j]).distance);
+            start.push_back(leg.size());
+            int m=ds.back()[p.stops[j+1]];
+            leg.insert(leg.end(),m,j);
+        }
+        assert(leg.size()==p.positions.size());
+        if constexpr(ROAD56_CACHE)cache.resize(ds.size()*p.adj.size());
+    }
+    int loc(int j)const{return j<int(p.positions.size())?p.positions[j]:p.stops.back();}
+    int dir(int u,int v)const{
+        int dif=v-u;
+        return dif==-p.n?0:dif==p.n?1:dif==-1?2:3;
+    }
+    template<class F>void from(int i,int dest,F visit)const{
+        if(i<0)return;
+        int j=leg[i],need=i-start[j];
+        if(ds[j][dest]!=need+1)return;
+        if constexpr(ROAD56_CACHE){
+            auto& row=cache[j*p.adj.size()+dest];
+            if(!row[0]){
+                int k=1;
+                for(int u:p.adj[dest])if(ds[j][u]==need)row[k++]=(u<<2)|dir(u,dest);
+                row[0]=k;
+            }
+            for(int k=1;k<row[0];++k)visit(row[k]>>2,row[k]&3);
+        }else for(int u:p.adj[dest])if(ds[j][u]==need)visit(u,dir(u,dest));
+    }
+};

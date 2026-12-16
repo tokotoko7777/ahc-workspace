@@ -1,0 +1,60 @@
+enum class Found {none,solved,bounded};
+struct Search {
+    Graph& g;
+    const vector<int>& pending;
+    Clock::time_point until;
+    int nodes=0,cap=0;
+    Found go(){
+        if(++nodes>cap||Clock::now()>=until)return Found::bounded;
+        int opt=-1;
+        vector<int> best;
+        for(int u:pending){
+            if(g.val(u)>=0)continue;
+            vector<int> legal;
+            for(int v=0;v<g.radix(u);++v){
+                g.assign(u,v);
+                if(!g.bad)legal.push_back(v);
+                g.assign(u,-1);
+                if(best.size()&&legal.size()>=best.size())break;
+            }
+            if(Clock::now()>=until)return Found::bounded;
+            if(legal.empty())return Found::none;
+            if(opt<0||legal.size()<best.size())opt=u,best=move(legal);
+            if(best.size()==1)break;
+        }
+        if(opt<0)return Found::solved;
+        for(int a:best){
+            g.assign(opt,a);
+            const Found r=go();
+            if(r==Found::solved)return r;
+            g.assign(opt,-1);
+            if(r==Found::bounded)return r;
+        }
+        return Found::none;
+    }
+};
+optional<Program> exact_target(const Foot& f,const Program& old,int which,Clock::time_point stop,Stats& stats){
+    const bool state=which%2==0;const int size=state?old.Q:old.C;
+    if(size<2)return nullopt;
+    vector<int> v(size);for(int c:state?f.x:f.y)++v[c];
+    vector<int> order;for(int i=int(state);i<size;++i)order.push_back(i);
+    stable_sort(order.begin(),order.end(),[&](int a,int b){return v[a]<v[b];});
+    const int r=(which/2)%order.size(),remove=order[r];
+    if(v[remove]>24){++stats.exact_skip;return nullopt;}
+    const auto until=min(stop,Clock::now()+chrono::milliseconds(6));
+    vector<int> y=f.y,x=f.x,pend;
+    auto& s=state?x:y;
+    for(int i=0;i<int(s.size());++i){
+        if(s[i]==remove){s[i]=-1;pend.push_back((state?0:x.size())+i);}
+        else s[i]-=s[i]>remove;
+    }
+    Graph g(f,old.C-!state,old.Q-state,move(x),move(y));
+    assert(!g.bad); // Patched values are unknown; assigned entries are unchanged up to relabeling.
+    ++stats.exact_calls;
+    Search try_this{g,pend,until,0,360};
+    const auto found=try_this.go();
+    stats.exact_nodes+=try_this.nodes;stats.nodes+=g.scans;
+    if(found==Found::bounded){++stats.exact_bounded;return nullopt;}
+    if(found==Found::none){++stats.exact_dead;return nullopt;}
+    ++stats.win;return g.emit();
+}

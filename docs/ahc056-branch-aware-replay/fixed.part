@@ -1,0 +1,144 @@
+static long long slow(const ctx56::Foot& f,const vector<int>& x,const vector<int>& y){
+    int L=x.size();long long bad=0;
+    for(int i=0;i<L;++i)if(x[i]>=0&&y[i]>=0)for(int j=0;j<i;++j)if(x[i]==x[j]&&y[i]==y[j]){
+        if(f.d[i]!=f.d[j]){++bad;continue;}
+        const int u=i+1<L?x[i+1]:-1,v=j+1<L?x[j+1]:-1;
+        if(u>=0&&v>=0&&u!=v){++bad;continue;}
+        const int a=f.next[i]>=0?y[f.next[i]]:-1,b=f.next[j]>=0?y[f.next[j]]:-1;
+        if(a>=0&&b>=0&&a!=b)++bad;
+    }
+    return bad;
+}
+static void units(){
+    ctx56::Rand r;
+    int moved=0,batches=0,pruned=0,brute=0;
+    for(int it=0;it<1200;++it){
+        ctx56::Foot a;a.n=4+r.pick(7);
+        vector<int> latest(a.n,-1);
+        int n=6+r.pick(64),C=2+r.pick(6),Q=2+r.pick(8);
+        for(int i=0;i<n;++i){
+            int v=r.pick(a.n);
+            a.pos.push_back(v);a.d.push_back(r.pick(5));a.x.push_back(i?r.pick(Q):0);a.y.push_back(r.pick(C));
+            a.previous.push_back(latest[v]);a.next.push_back(-1);
+            if(latest[v]>=0)a.next[latest[v]]=i;
+            latest[v]=i;
+        }
+        ctx56::Graph g(a,C,Q,a.x,a.y);
+        assert(g.bad==slow(a,g.x,g.y));
+        for(int k=0;k<128;++k){
+            int u=1+r.pick(2*n-1),v=(k&1)?-1:1+r.pick(2*n-1);
+            if(u==v)v=-1;
+            int p=g.val(u),q=v>=0?g.val(v):-1;
+            g.assign(u,r.pick(g.radix(u)+1)-1,v,v>=0?r.pick(g.radix(v)+1)-1:0);
+            assert(g.bad==slow(a,g.x,g.y));
+            if(g.bad) {
+                auto [i,j]=g.witness(r);assert(g.clash(i,j)&&g.key[i]==g.key[j]);
+            }
+            ++moved;
+            if(k%3==0){g.assign(u,p,v,q);++moved;assert(g.bad==slow(a,g.x,g.y));}
+        }
+    }
+    for(int it=0;it<600;++it){
+        ctx56::Foot a;a.n=8;
+        int n=22+r.pick(40),C=4,Q=4;
+        vector<int> last(a.n,-1);
+        for(int i=0;i<n;++i){
+            int v=r.pick(a.n);
+            a.pos.push_back(v);a.d.push_back(r.pick(5));a.x.push_back(i?r.pick(Q):0);a.y.push_back(r.pick(C));
+            a.previous.push_back(last[v]);a.next.push_back(-1);
+            if(last[v]>=0)a.next[last[v]]=i;last[v]=i;
+        }
+        ctx56::Graph g(a,C,Q,a.x,a.y);
+        for(int z=0;z<50;++z){
+            vector<pair<int,int>> ch,undo;
+            unsigned want=2+r.pick(11);
+            while(ch.size()<want){
+                int u=1+r.pick(2*n-1);
+                if(find_if(ch.begin(),ch.end(),[&](auto p){return p.first==u;})!=ch.end())continue;
+                undo.emplace_back(u,g.val(u));
+                ch.emplace_back(u,r.pick(g.radix(u)+1)-1);
+            }
+            g.together(ch);++batches;assert(g.bad==slow(a,g.x,g.y));
+            if(z%3){g.together(undo);++batches;assert(g.bad==slow(a,g.x,g.y));}
+        }
+    }
+    for(int it=0;it<800;++it){
+        ctx56::Foot a;a.n=3;vector<int> latest(a.n,-1);
+        int n=8+r.pick(5),C=2+r.pick(2),Q=2+r.pick(2);
+        for(int i=0;i<n;++i){
+            int v=r.pick(a.n);
+            a.pos.push_back(v);a.d.push_back(r.pick(4));a.x.push_back(i?r.pick(Q):0);a.y.push_back(r.pick(C));
+            a.previous.push_back(latest[v]);a.next.push_back(-1);
+            if(latest[v]>=0)a.next[latest[v]]=i;
+            latest[v]=i;
+        }
+        ctx56::Graph g(a,C,Q,a.x,a.y);
+        vector<int> u;
+        while(u.size()<4){
+            int k=1+r.pick(2*n-1);
+            if(find(u.begin(),u.end(),k)==u.end())u.push_back(k),g.assign(k,-1);
+        }
+        auto x=g.x,y=g.y;
+        bool yes=false;
+        auto ref=[&](auto&& self,int i)->void{
+            if(i==int(u.size())){yes|=slow(a,x,y)==0;++brute;return;}
+            const int k=u[i];
+            auto& a=k<n?x[k]:y[k-n];
+            for(int v=0;v<(k<n?Q:C);++v){a=v;self(self,i+1);}
+            a=-1;
+        };
+        ref(ref,0);
+        ctx56::Search exact{g,u,Clock::now()+chrono::seconds(1),0,10000};
+        const auto got=exact.go();
+        assert(got!=ctx56::Found::bounded&& (got==ctx56::Found::solved)==yes);
+        if(got==ctx56::Found::solved){assert(!slow(a,g.x,g.y));g.emit();}
+        ++pruned;
+    }
+    cout<<moved<<" reversible occurrence assignments and "<<batches<<" batch updates, "<<pruned<<" partial exact CSPs, "<<brute<<" exhaustive assignments\n";
+}
+int main(int argc,char**argv){
+    if(argc==1){units();return 0;}
+    assert(argc==3);
+    const string arm=argv[1];
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    Problem p;p.read();
+    Program a;
+    ifstream in(argv[2]);int M;in>>a.C>>a.Q>>M;
+    a.initial.resize(p.n*p.n);for(int& z:a.initial)in>>z;
+    for(int i=0;i<M;++i){
+        int c,q,x,s;char d;in>>c>>q>>x>>s>>d;
+        int v=string("UDLRS").find(d);
+        assert(in&&v>=0&&v<=4);
+        a.rules.push_back({c,q,x,s,v});
+    }
+    auto base=exercised(p,a,false);
+    const auto f=ctx56::extract(p,a);
+    p.positions=f.pos;p.dirs=f.d;
+    auto best=a;
+    ctx56::Stats stat;
+    const auto t0=Clock::now(),limit=t0+chrono::seconds(20);
+    if(arm=="old"){
+        WildCompile w(p.t);
+        for(int off:{0,-1,1,-2,2,-3,3,-4,4}){
+            int q=a.Q+off;
+            if(q>=2&&q<=int(f.pos.size())){
+                auto b=w.compile(p,q,WILD_STYLE);
+                if(b.cost()<best.cost())best=move(b);
+            }
+        }
+        cerr<<"WORK "<<w.attempts<<' '<<w.nodes<<' '<<w.reused<<"\n";
+    }else for(int z=0;z<12;++z){
+        int c=a.C,q=a.Q;
+        switch(z%4){case 0:--q;break;case 1:--c;break;case 2:q-=2;++c;break;case 3:c-=2;++q;break;}
+        if(c<1||q<1)continue;
+        uint64_t seed=823482399ULL+13893249ULL*(z+1)+uint64_t(a.cost())*3141923u;
+        auto r=arm=="exact"?ctx56::exact_target(f,a,z,limit,stat):ctx56::repair(f,a,c,q,4608,seed,limit,arm=="single"?1:arm=="group"?4:2,stat);
+        if(r&&r->cost()<best.cost())best=move(*r);
+    }
+    double sec=chrono::duration<double>(Clock::now()-t0).count();
+    auto x=exercised(p,best,false);
+    assert(base.digest==x.digest&&base.length==x.length);
+    cerr<<"FIX "<<a.cost()<<' '<<best.cost()<<' '<<stat.starts<<' '<<stat.steps<<' '<<stat.pairs<<' '<<stat.win
+        <<' '<<stat.exact_calls<<' '<<stat.exact_nodes<<' '<<stat.exact_dead<<' '<<stat.exact_bounded<<' '<<stat.nodes<<' '<<sec<<'\n';
+    p.print(best);
+}

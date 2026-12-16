@@ -1,0 +1,38 @@
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    auto t0=Clock::now();
+    Problem p;p.read();
+    vector<vector<int>> dist;
+    for(int i=1;i<p.k;++i)dist.push_back(graph_bfs(p.adj,p.stops[i]).distance);
+    const int len=p.positions.size(),qmax=min(len,2+int(2*sqrt(double(len))));
+    FlatCompile base(len);
+    auto best=base.compile(p,1,0);
+    for(int q=2;q<=qmax&&q+1<best.cost();++q)
+        for(int m=0;m<4;++m){
+            auto z=base.compile(p,q,m);
+            if(z.cost()<best.cost())best=move(z);
+        }
+    const int current=best.Q;
+    Road056 road(p);WildCompile w(p.t);
+    uint64_t digest=0;
+    const auto s=Clock::now();
+    for(int route=0;route<6;++route) {
+        p.reroute(dist,873029+route,true);
+        for(int dq:{0,-1,1,-2,2,-3,3,-5,5}) {
+            int q=current+dq;
+            if(q<2||q>qmax)continue;
+            auto r=w.compile(p,q,WILD_STYLE,&road);
+            auto x=exercised(p,r,false);
+            assert(x.length==len);
+            digest=digest*999998727ULL+x.digest;
+            digest=digest*999998727ULL+r.cost();
+            for(const auto& t:r.rules){
+                digest=digest*999998727ULL+(t.c*499+ t.q*109+t.a*47+t.s*13+t.d);
+            }
+            if(r.cost()<best.cost())best=move(r);
+        }
+    }
+    const auto secs=chrono::duration<double>(Clock::now()-s).count();
+    cerr<<"RW "<<w.attempts<<' '<<w.nodes<<' '<<w.route_delta<<' '<<w.used_depth<<' '<<digest<<' '<<secs<<'\n';
+    p.print(best);
+}
