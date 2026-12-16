@@ -546,3 +546,9 @@
 | 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
 |---|---|---|---|---|
 | AHC025 | ビット集合と包含での証拠抽出 | 候補ごとに同じ「対象集合外の過去比較」を走査していた | 共通する和集合で先にフィルタし、必要な元順序を保存 | [汎用ヘッダ・使用例・900,000照合](https://github.com/tokotoko7777/ahc-workspace/tree/55b67d89999b74e18a72b003be12c61916f260d0/docs/ahc025-contained-witness-filter/library_proposal)。固定仕事17.43%減、本番対話同一。main未収録。 |
+
+## AHC017：小さな割当を全体で解く（2026-12-16 JST）
+
+| 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
+|---|---|---|---|---|
+| AHC017 | 少数タスクの割当・部分集合DP | 異日強制の割当では同じ日に入れる相互作用を表現できず、1件ずつ試すだけでも良い組を見逃す | 別資源への割当と同じ資源への複数割当を分けて試す | [汎用案と独立全探索テスト](https://github.com/tokotoko7777/ahc-workspace/tree/f9b5b68eca0e70cb77b380d86f866e6ef13da20a/docs/ahc017-monotone-closure-construction/library-proposal)。本番最良版の採用とは区別。 |
