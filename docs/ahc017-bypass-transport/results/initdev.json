@@ -1,0 +1,1895 @@
+{
+  "initdev": {
+    "reference": "old-init",
+    "cohorts": {
+      "all": {
+        "old-init": {
+          "n": 12,
+          "raw": 108847468,
+          "ref": 108847468,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            12,
+            0
+          ],
+          "max_wall": 0.26575141,
+          "sum_wall": 2.23904908,
+          "sum_cpu": 2.208362,
+          "unchanged": 12,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 12,
+          "raw": 108847468,
+          "ref": 108847468,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            12,
+            0
+          ],
+          "max_wall": 0.34330383,
+          "sum_wall": 2.40107984,
+          "sum_cpu": 2.388889,
+          "unchanged": 12,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 12,
+          "raw": 223830305,
+          "ref": 108847468,
+          "geo": 2.00420658331342,
+          "median_ratio": 2.0628484660190525,
+          "WTL": [
+            0,
+            0,
+            12
+          ],
+          "max_wall": 0.62096567,
+          "sum_wall": 4.7013777,
+          "sum_cpu": 4.657574,
+          "unchanged": 0,
+          "drop_top": 114982837,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0002",
+            45845898
+          ],
+          "scaled_inverse": 0.5011186532096193,
+          "counters": {
+            "bypass_parents": 20475,
+            "bypass_ties": 0,
+            "bypass_members": 48548,
+            "bypass_mandatory": 48548,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 20475,
+            "bypass_fail": 0,
+            "bypass_places": 20475,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 55819,
+            "bypass_req": 12,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 54100000
+          }
+        },
+        "multiple-init": {
+          "n": 12,
+          "raw": 226849621,
+          "ref": 108847468,
+          "geo": 2.0099267647863956,
+          "median_ratio": 2.0628484660190525,
+          "WTL": [
+            0,
+            0,
+            12
+          ],
+          "max_wall": 0.65427106,
+          "sum_wall": 5.0152921,
+          "sum_cpu": 4.965184,
+          "unchanged": 0,
+          "drop_top": 118002153,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0002",
+            48865214
+          ],
+          "scaled_inverse": 0.49979698721946586,
+          "counters": {
+            "bypass_parents": 20475,
+            "bypass_ties": 0,
+            "bypass_members": 48548,
+            "bypass_mandatory": 48548,
+            "bypass_dijkstra": 14191,
+            "bypass_alts": 6468,
+            "bypass_placed": 20475,
+            "bypass_fail": 0,
+            "bypass_places": 20475,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 191137,
+            "bypass_construct_us": 59974,
+            "bypass_req": 12,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 43728732
+          }
+        },
+        "partial-init": {
+          "n": 12,
+          "raw": 160732160,
+          "ref": 108847468,
+          "geo": 1.4543425551240037,
+          "median_ratio": 1.4685267460780436,
+          "WTL": [
+            0,
+            0,
+            12
+          ],
+          "max_wall": 0.79302518,
+          "sum_wall": 5.00814365,
+          "sum_cpu": 4.972975,
+          "unchanged": 0,
+          "drop_top": 51884692,
+          "best": [
+            "0001",
+            834948
+          ],
+          "worst": [
+            "0002",
+            19668121
+          ],
+          "scaled_inverse": 0.6888262469545423,
+          "counters": {
+            "bypass_parents": 20475,
+            "bypass_ties": 0,
+            "bypass_members": 48548,
+            "bypass_mandatory": 48548,
+            "bypass_dijkstra": 14191,
+            "bypass_alts": 6468,
+            "bypass_placed": 5114,
+            "bypass_fail": 0,
+            "bypass_places": 5114,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 200681,
+            "bypass_construct_us": 19422,
+            "bypass_req": 12,
+            "bypass_capfail": 0,
+            "bypass_before": 9558795106,
+            "bypass_after": 40653395
+          }
+        },
+        "random-init": {
+          "n": 12,
+          "raw": 147122949,
+          "ref": 108847468,
+          "geo": 1.3369519066954234,
+          "median_ratio": 1.3530652311717188,
+          "WTL": [
+            0,
+            0,
+            12
+          ],
+          "max_wall": 0.59264781,
+          "sum_wall": 4.88192774,
+          "sum_cpu": 4.858945,
+          "unchanged": 0,
+          "drop_top": 38275481,
+          "best": [
+            "0001",
+            709232
+          ],
+          "worst": [
+            "0002",
+            15260041
+          ],
+          "scaled_inverse": 0.7489792344607901,
+          "counters": {
+            "bypass_parents": 20475,
+            "bypass_ties": 0,
+            "bypass_members": 48548,
+            "bypass_mandatory": 48548,
+            "bypass_dijkstra": 14191,
+            "bypass_alts": 6468,
+            "bypass_placed": 5114,
+            "bypass_fail": 0,
+            "bypass_places": 5114,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 193950,
+            "bypass_construct_us": 17448,
+            "bypass_req": 12,
+            "bypass_capfail": 0,
+            "bypass_before": 9558795106,
+            "bypass_after": 5827854200
+          }
+        }
+      },
+      "D5-13": {
+        "old-init": {
+          "n": 4,
+          "raw": 59881418,
+          "ref": 59881418,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.22048465,
+          "sum_wall": 0.69373917,
+          "sum_cpu": 0.692088,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0006",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 4,
+          "raw": 59881418,
+          "ref": 59881418,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.24331511,
+          "sum_wall": 0.75653456,
+          "sum_cpu": 0.748502,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0006",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 4,
+          "raw": 128539371,
+          "ref": 59881418,
+          "geo": 2.1892142597097344,
+          "median_ratio": 2.190510201318857,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.54914302,
+          "sum_wall": 1.5728707,
+          "sum_cpu": 1.566006,
+          "unchanged": 0,
+          "drop_top": 68657953,
+          "best": [
+            "0006",
+            4886811
+          ],
+          "worst": [
+            "0002",
+            45845898
+          ],
+          "scaled_inverse": 0.4574065664235576,
+          "counters": {
+            "bypass_parents": 7770,
+            "bypass_ties": 0,
+            "bypass_members": 17580,
+            "bypass_mandatory": 17580,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 7770,
+            "bypass_fail": 0,
+            "bypass_places": 7770,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 14893,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 54100000
+          }
+        },
+        "multiple-init": {
+          "n": 4,
+          "raw": 131558687,
+          "ref": 59881418,
+          "geo": 2.2080124382739053,
+          "median_ratio": 2.227388295490351,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.65427106,
+          "sum_wall": 1.7419959299999999,
+          "sum_cpu": 1.720024,
+          "unchanged": 0,
+          "drop_top": 71677269,
+          "best": [
+            "0006",
+            4886811
+          ],
+          "worst": [
+            "0002",
+            48865214
+          ],
+          "scaled_inverse": 0.4534415684530972,
+          "counters": {
+            "bypass_parents": 7770,
+            "bypass_ties": 0,
+            "bypass_members": 17580,
+            "bypass_mandatory": 17580,
+            "bypass_dijkstra": 4705,
+            "bypass_alts": 2307,
+            "bypass_placed": 7770,
+            "bypass_fail": 0,
+            "bypass_places": 7770,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 62225,
+            "bypass_construct_us": 16364,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 43728732
+          }
+        },
+        "partial-init": {
+          "n": 4,
+          "raw": 89571356,
+          "ref": 59881418,
+          "geo": 1.514518072520318,
+          "median_ratio": 1.509490165388542,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.79302518,
+          "sum_wall": 1.90526861,
+          "sum_cpu": 1.875356,
+          "unchanged": 0,
+          "drop_top": 29689938,
+          "best": [
+            "0006",
+            1971671
+          ],
+          "worst": [
+            "0002",
+            19668121
+          ],
+          "scaled_inverse": 0.6603915771675317,
+          "counters": {
+            "bypass_parents": 7770,
+            "bypass_ties": 0,
+            "bypass_members": 17580,
+            "bypass_mandatory": 17580,
+            "bypass_dijkstra": 4705,
+            "bypass_alts": 2307,
+            "bypass_placed": 1941,
+            "bypass_fail": 0,
+            "bypass_places": 1941,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 66966,
+            "bypass_construct_us": 4728,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 3636736678,
+            "bypass_after": 40585931
+          }
+        },
+        "random-init": {
+          "n": 4,
+          "raw": 82582638,
+          "ref": 59881418,
+          "geo": 1.3951288810060447,
+          "median_ratio": 1.386055828831747,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.52978962,
+          "sum_wall": 1.6922039,
+          "sum_cpu": 1.685269,
+          "unchanged": 0,
+          "drop_top": 22701220,
+          "best": [
+            "0006",
+            1761985
+          ],
+          "worst": [
+            "0002",
+            15260041
+          ],
+          "scaled_inverse": 0.7170328078440957,
+          "counters": {
+            "bypass_parents": 7770,
+            "bypass_ties": 0,
+            "bypass_members": 17580,
+            "bypass_mandatory": 17580,
+            "bypass_dijkstra": 4705,
+            "bypass_alts": 2307,
+            "bypass_placed": 1941,
+            "bypass_fail": 0,
+            "bypass_places": 1941,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 66901,
+            "bypass_construct_us": 5055,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 3636736678,
+            "bypass_after": 2352567462
+          }
+        }
+      },
+      "D14-22": {
+        "old-init": {
+          "n": 4,
+          "raw": 33126595,
+          "ref": 33126595,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.22935813,
+          "sum_wall": 0.72887999,
+          "sum_cpu": 0.714953,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0010",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 4,
+          "raw": 33126595,
+          "ref": 33126595,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.22683982,
+          "sum_wall": 0.72762441,
+          "sum_cpu": 0.725955,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0010",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 4,
+          "raw": 66692940,
+          "ref": 33126595,
+          "geo": 2.0056430359619895,
+          "median_ratio": 2.0121216757301994,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.49790478,
+          "sum_wall": 1.40818592,
+          "sum_cpu": 1.40369,
+          "unchanged": 0,
+          "drop_top": 33566345,
+          "best": [
+            "0013",
+            6751396
+          ],
+          "worst": [
+            "0021",
+            11221345
+          ],
+          "scaled_inverse": 0.4989476371481827,
+          "counters": {
+            "bypass_parents": 5954,
+            "bypass_ties": 0,
+            "bypass_members": 15519,
+            "bypass_mandatory": 15519,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 5954,
+            "bypass_fail": 0,
+            "bypass_places": 5954,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 14772,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "multiple-init": {
+          "n": 4,
+          "raw": 66692940,
+          "ref": 33126595,
+          "geo": 2.0056430359619895,
+          "median_ratio": 2.0121216757301994,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.61733936,
+          "sum_wall": 1.62395201,
+          "sum_cpu": 1.597684,
+          "unchanged": 0,
+          "drop_top": 33566345,
+          "best": [
+            "0013",
+            6751396
+          ],
+          "worst": [
+            "0021",
+            11221345
+          ],
+          "scaled_inverse": 0.4989476371481827,
+          "counters": {
+            "bypass_parents": 5954,
+            "bypass_ties": 0,
+            "bypass_members": 15519,
+            "bypass_mandatory": 15519,
+            "bypass_dijkstra": 4800,
+            "bypass_alts": 1927,
+            "bypass_placed": 5954,
+            "bypass_fail": 0,
+            "bypass_places": 5954,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 71975,
+            "bypass_construct_us": 16703,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "partial-init": {
+          "n": 4,
+          "raw": 49434773,
+          "ref": 33126595,
+          "geo": 1.484350446301019,
+          "median_ratio": 1.4720993912609721,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.51770318,
+          "sum_wall": 1.46456656,
+          "sum_cpu": 1.462336,
+          "unchanged": 0,
+          "drop_top": 16308178,
+          "best": [
+            "0013",
+            3199459
+          ],
+          "worst": [
+            "0021",
+            5896116
+          ],
+          "scaled_inverse": 0.6741663794837449,
+          "counters": {
+            "bypass_parents": 5954,
+            "bypass_ties": 0,
+            "bypass_members": 15519,
+            "bypass_mandatory": 15519,
+            "bypass_dijkstra": 4800,
+            "bypass_alts": 1927,
+            "bypass_placed": 1487,
+            "bypass_fail": 0,
+            "bypass_places": 1487,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 69040,
+            "bypass_construct_us": 5661,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 3350545903,
+            "bypass_after": 67464
+          }
+        },
+        "random-init": {
+          "n": 4,
+          "raw": 44632932,
+          "ref": 33126595,
+          "geo": 1.349216614881195,
+          "median_ratio": 1.3379611933726445,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.4975377,
+          "sum_wall": 1.50195976,
+          "sum_cpu": 1.500121,
+          "unchanged": 0,
+          "drop_top": 11506337,
+          "best": [
+            "0010",
+            2480401
+          ],
+          "worst": [
+            "0021",
+            3390727
+          ],
+          "scaled_inverse": 0.741393608768462,
+          "counters": {
+            "bypass_parents": 5954,
+            "bypass_ties": 0,
+            "bypass_members": 15519,
+            "bypass_mandatory": 15519,
+            "bypass_dijkstra": 4800,
+            "bypass_alts": 1927,
+            "bypass_placed": 1487,
+            "bypass_fail": 0,
+            "bypass_places": 1487,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 68706,
+            "bypass_construct_us": 4907,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 3350545903,
+            "bypass_after": 1937650521
+          }
+        }
+      },
+      "D23-30": {
+        "old-init": {
+          "n": 4,
+          "raw": 15839455,
+          "ref": 15839455,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.26575141,
+          "sum_wall": 0.81642992,
+          "sum_cpu": 0.8013210000000001,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0001",
+            0
+          ],
+          "worst": [
+            "0017",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 4,
+          "raw": 15839455,
+          "ref": 15839455,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.34330383,
+          "sum_wall": 0.91692087,
+          "sum_cpu": 0.9144319999999999,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0001",
+            0
+          ],
+          "worst": [
+            "0017",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 4,
+          "raw": 28597994,
+          "ref": 15839455,
+          "geo": 1.8335195492434706,
+          "median_ratio": 1.7853229050190937,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.62096567,
+          "sum_wall": 1.72032108,
+          "sum_cpu": 1.687878,
+          "unchanged": 0,
+          "drop_top": 12758539,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0005",
+            5163783
+          ],
+          "scaled_inverse": 0.5470017560571178,
+          "counters": {
+            "bypass_parents": 6751,
+            "bypass_ties": 0,
+            "bypass_members": 15449,
+            "bypass_mandatory": 15449,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 6751,
+            "bypass_fail": 0,
+            "bypass_places": 6751,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 26154,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "multiple-init": {
+          "n": 4,
+          "raw": 28597994,
+          "ref": 15839455,
+          "geo": 1.8335195492434706,
+          "median_ratio": 1.7853229050190937,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.57064172,
+          "sum_wall": 1.64934416,
+          "sum_cpu": 1.647476,
+          "unchanged": 0,
+          "drop_top": 12758539,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0005",
+            5163783
+          ],
+          "scaled_inverse": 0.5470017560571178,
+          "counters": {
+            "bypass_parents": 6751,
+            "bypass_ties": 0,
+            "bypass_members": 15449,
+            "bypass_mandatory": 15449,
+            "bypass_dijkstra": 4686,
+            "bypass_alts": 2234,
+            "bypass_placed": 6751,
+            "bypass_fail": 0,
+            "bypass_places": 6751,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 56937,
+            "bypass_construct_us": 26907,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "partial-init": {
+          "n": 4,
+          "raw": 21726031,
+          "ref": 15839455,
+          "geo": 1.368324895898014,
+          "median_ratio": 1.384503257368075,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.59948429,
+          "sum_wall": 1.63830848,
+          "sum_cpu": 1.635283,
+          "unchanged": 0,
+          "drop_top": 5886576,
+          "best": [
+            "0001",
+            834948
+          ],
+          "worst": [
+            "0005",
+            2720370
+          ],
+          "scaled_inverse": 0.7319207842123503,
+          "counters": {
+            "bypass_parents": 6751,
+            "bypass_ties": 0,
+            "bypass_members": 15449,
+            "bypass_mandatory": 15449,
+            "bypass_dijkstra": 4686,
+            "bypass_alts": 2234,
+            "bypass_placed": 1686,
+            "bypass_fail": 0,
+            "bypass_places": 1686,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 64675,
+            "bypass_construct_us": 9033,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 2571512525,
+            "bypass_after": 0
+          }
+        },
+        "random-init": {
+          "n": 4,
+          "raw": 19907379,
+          "ref": 15839455,
+          "geo": 1.2695544874891962,
+          "median_ratio": 1.2468882761457287,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.59264781,
+          "sum_wall": 1.68776408,
+          "sum_cpu": 1.6735550000000001,
+          "unchanged": 0,
+          "drop_top": 4067924,
+          "best": [
+            "0001",
+            709232
+          ],
+          "worst": [
+            "0005",
+            1617614
+          ],
+          "scaled_inverse": 0.7885112867698123,
+          "counters": {
+            "bypass_parents": 6751,
+            "bypass_ties": 0,
+            "bypass_members": 15449,
+            "bypass_mandatory": 15449,
+            "bypass_dijkstra": 4686,
+            "bypass_alts": 2234,
+            "bypass_placed": 1686,
+            "bypass_fail": 0,
+            "bypass_places": 1686,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 58343,
+            "bypass_construct_us": 7486,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 2571512525,
+            "bypass_after": 1537636217
+          }
+        }
+      },
+      "tight": {
+        "old-init": {
+          "n": 6,
+          "raw": 39741072,
+          "ref": 39741072,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            6,
+            0
+          ],
+          "max_wall": 0.25880648,
+          "sum_wall": 1.1953363399999999,
+          "sum_cpu": 1.179463,
+          "unchanged": 6,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 6,
+          "raw": 39741072,
+          "ref": 39741072,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            6,
+            0
+          ],
+          "max_wall": 0.2407821,
+          "sum_wall": 1.25515001,
+          "sum_cpu": 1.251812,
+          "unchanged": 6,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 6,
+          "raw": 80848893,
+          "ref": 39741072,
+          "geo": 1.9707228766235196,
+          "median_ratio": 1.9830531663984057,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.49790478,
+          "sum_wall": 2.47983268,
+          "sum_cpu": 2.473759,
+          "unchanged": 0,
+          "drop_top": 41107821,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0021",
+            11221345
+          ],
+          "scaled_inverse": 0.5101171411081102,
+          "counters": {
+            "bypass_parents": 10612,
+            "bypass_ties": 0,
+            "bypass_members": 25591,
+            "bypass_mandatory": 25591,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 10612,
+            "bypass_fail": 0,
+            "bypass_places": 10612,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 28947,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "multiple-init": {
+          "n": 6,
+          "raw": 80848893,
+          "ref": 39741072,
+          "geo": 1.9707228766235196,
+          "median_ratio": 1.9830531663984057,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.61733936,
+          "sum_wall": 2.7331596400000002,
+          "sum_cpu": 2.706052,
+          "unchanged": 0,
+          "drop_top": 41107821,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0021",
+            11221345
+          ],
+          "scaled_inverse": 0.5101171411081102,
+          "counters": {
+            "bypass_parents": 10612,
+            "bypass_ties": 0,
+            "bypass_members": 25591,
+            "bypass_mandatory": 25591,
+            "bypass_dijkstra": 7200,
+            "bypass_alts": 3282,
+            "bypass_placed": 10612,
+            "bypass_fail": 0,
+            "bypass_places": 10612,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 98320,
+            "bypass_construct_us": 31424,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "partial-init": {
+          "n": 6,
+          "raw": 59050265,
+          "ref": 39741072,
+          "geo": 1.4443113713575857,
+          "median_ratio": 1.4725066086869636,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.79302518,
+          "sum_wall": 2.81034835,
+          "sum_cpu": 2.779042,
+          "unchanged": 0,
+          "drop_top": 19309193,
+          "best": [
+            "0001",
+            834948
+          ],
+          "worst": [
+            "0021",
+            5896116
+          ],
+          "scaled_inverse": 0.694553979602779,
+          "counters": {
+            "bypass_parents": 10612,
+            "bypass_ties": 0,
+            "bypass_members": 25591,
+            "bypass_mandatory": 25591,
+            "bypass_dijkstra": 7200,
+            "bypass_alts": 3282,
+            "bypass_placed": 2652,
+            "bypass_fail": 0,
+            "bypass_places": 2652,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 101493,
+            "bypass_construct_us": 9730,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 4847609916,
+            "bypass_after": 3883558
+          }
+        },
+        "random-init": {
+          "n": 6,
+          "raw": 53021159,
+          "ref": 39741072,
+          "geo": 1.315540242055368,
+          "median_ratio": 1.3379611933726445,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.52407098,
+          "sum_wall": 2.6872601,
+          "sum_cpu": 2.666864,
+          "unchanged": 0,
+          "drop_top": 13280087,
+          "best": [
+            "0001",
+            709232
+          ],
+          "worst": [
+            "0021",
+            3390727
+          ],
+          "scaled_inverse": 0.7610235628166727,
+          "counters": {
+            "bypass_parents": 10612,
+            "bypass_ties": 0,
+            "bypass_members": 25591,
+            "bypass_mandatory": 25591,
+            "bypass_dijkstra": 7200,
+            "bypass_alts": 3282,
+            "bypass_placed": 2652,
+            "bypass_fail": 0,
+            "bypass_places": 2652,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 101556,
+            "bypass_construct_us": 9131,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 4847609916,
+            "bypass_after": 3027135207
+          }
+        }
+      },
+      "loose": {
+        "old-init": {
+          "n": 6,
+          "raw": 69106396,
+          "ref": 69106396,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            6,
+            0
+          ],
+          "max_wall": 0.26575141,
+          "sum_wall": 1.04371274,
+          "sum_cpu": 1.028899,
+          "unchanged": 6,
+          "drop_top": 0,
+          "best": [
+            "0002",
+            0
+          ],
+          "worst": [
+            "0017",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 6,
+          "raw": 69106396,
+          "ref": 69106396,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            6,
+            0
+          ],
+          "max_wall": 0.34330383,
+          "sum_wall": 1.14592983,
+          "sum_cpu": 1.137077,
+          "unchanged": 6,
+          "drop_top": 0,
+          "best": [
+            "0002",
+            0
+          ],
+          "worst": [
+            "0017",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 6,
+          "raw": 142981412,
+          "ref": 69106396,
+          "geo": 2.0382591972946478,
+          "median_ratio": 2.0862070031597626,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.62096567,
+          "sum_wall": 2.22154502,
+          "sum_cpu": 2.183815,
+          "unchanged": 0,
+          "drop_top": 73875016,
+          "best": [
+            "0017",
+            2384920
+          ],
+          "worst": [
+            "0002",
+            45845898
+          ],
+          "scaled_inverse": 0.49212016531112845,
+          "counters": {
+            "bypass_parents": 9863,
+            "bypass_ties": 0,
+            "bypass_members": 22957,
+            "bypass_mandatory": 22957,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 9863,
+            "bypass_fail": 0,
+            "bypass_places": 9863,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 26872,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 54100000
+          }
+        },
+        "multiple-init": {
+          "n": 6,
+          "raw": 146000728,
+          "ref": 69106396,
+          "geo": 2.0499105418242207,
+          "median_ratio": 2.0862070031597626,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.65427106,
+          "sum_wall": 2.28213246,
+          "sum_cpu": 2.259132,
+          "unchanged": 0,
+          "drop_top": 76894332,
+          "best": [
+            "0017",
+            2384920
+          ],
+          "worst": [
+            "0002",
+            48865214
+          ],
+          "scaled_inverse": 0.48947683333082154,
+          "counters": {
+            "bypass_parents": 9863,
+            "bypass_ties": 0,
+            "bypass_members": 22957,
+            "bypass_mandatory": 22957,
+            "bypass_dijkstra": 6991,
+            "bypass_alts": 3186,
+            "bypass_placed": 9863,
+            "bypass_fail": 0,
+            "bypass_places": 9863,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 92817,
+            "bypass_construct_us": 28550,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 43728732
+          }
+        },
+        "partial-init": {
+          "n": 6,
+          "raw": 101681895,
+          "ref": 69106396,
+          "geo": 1.4644434085265896,
+          "median_ratio": 1.4685267460780436,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.59948429,
+          "sum_wall": 2.1977953,
+          "sum_cpu": 2.193933,
+          "unchanged": 0,
+          "drop_top": 32575499,
+          "best": [
+            "0017",
+            1002734
+          ],
+          "worst": [
+            "0002",
+            19668121
+          ],
+          "scaled_inverse": 0.6830985143063056,
+          "counters": {
+            "bypass_parents": 9863,
+            "bypass_ties": 0,
+            "bypass_members": 22957,
+            "bypass_mandatory": 22957,
+            "bypass_dijkstra": 6991,
+            "bypass_alts": 3186,
+            "bypass_placed": 2462,
+            "bypass_fail": 0,
+            "bypass_places": 2462,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 99188,
+            "bypass_construct_us": 9692,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 4711185190,
+            "bypass_after": 36769837
+          }
+        },
+        "random-init": {
+          "n": 6,
+          "raw": 94101790,
+          "ref": 69106396,
+          "geo": 1.3587120664768684,
+          "median_ratio": 1.372748836563043,
+          "WTL": [
+            0,
+            0,
+            6
+          ],
+          "max_wall": 0.59264781,
+          "sum_wall": 2.19466764,
+          "sum_cpu": 2.192081,
+          "unchanged": 0,
+          "drop_top": 24995394,
+          "best": [
+            "0017",
+            818537
+          ],
+          "worst": [
+            "0002",
+            15260041
+          ],
+          "scaled_inverse": 0.7369349061049073,
+          "counters": {
+            "bypass_parents": 9863,
+            "bypass_ties": 0,
+            "bypass_members": 22957,
+            "bypass_mandatory": 22957,
+            "bypass_dijkstra": 6991,
+            "bypass_alts": 3186,
+            "bypass_placed": 2462,
+            "bypass_fail": 0,
+            "bypass_places": 2462,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 92394,
+            "bypass_construct_us": 8317,
+            "bypass_req": 6,
+            "bypass_capfail": 0,
+            "bypass_before": 4711185190,
+            "bypass_after": 2800718993
+          }
+        }
+      },
+      "sparse": {
+        "old-init": {
+          "n": 8,
+          "raw": 92205132,
+          "ref": 92205132,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            8,
+            0
+          ],
+          "max_wall": 0.25880648,
+          "sum_wall": 1.42930101,
+          "sum_cpu": 1.400192,
+          "unchanged": 8,
+          "drop_top": 0,
+          "best": [
+            "0002",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 8,
+          "raw": 92205132,
+          "ref": 92205132,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            8,
+            0
+          ],
+          "max_wall": 0.2407821,
+          "sum_wall": 1.45750939,
+          "sum_cpu": 1.448207,
+          "unchanged": 8,
+          "drop_top": 0,
+          "best": [
+            "0002",
+            0
+          ],
+          "worst": [
+            "0021",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 8,
+          "raw": 187845671,
+          "ref": 92205132,
+          "geo": 1.9668409705777576,
+          "median_ratio": 1.9977881689647075,
+          "WTL": [
+            0,
+            0,
+            8
+          ],
+          "max_wall": 0.49790478,
+          "sum_wall": 2.85816212,
+          "sum_cpu": 2.839047,
+          "unchanged": 0,
+          "drop_top": 95640539,
+          "best": [
+            "0003",
+            2924624
+          ],
+          "worst": [
+            "0002",
+            45845898
+          ],
+          "scaled_inverse": 0.5095061559940252,
+          "counters": {
+            "bypass_parents": 11744,
+            "bypass_ties": 0,
+            "bypass_members": 30163,
+            "bypass_mandatory": 30163,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 11744,
+            "bypass_fail": 0,
+            "bypass_places": 11744,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 33102,
+            "bypass_req": 8,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 54100000
+          }
+        },
+        "multiple-init": {
+          "n": 8,
+          "raw": 190864987,
+          "ref": 92205132,
+          "geo": 1.9752672808979823,
+          "median_ratio": 1.9977881689647075,
+          "WTL": [
+            0,
+            0,
+            8
+          ],
+          "max_wall": 0.61733936,
+          "sum_wall": 3.0706035,
+          "sum_cpu": 3.042522,
+          "unchanged": 0,
+          "drop_top": 98659855,
+          "best": [
+            "0003",
+            2924624
+          ],
+          "worst": [
+            "0002",
+            48865214
+          ],
+          "scaled_inverse": 0.507523657008795,
+          "counters": {
+            "bypass_parents": 11744,
+            "bypass_ties": 0,
+            "bypass_members": 30163,
+            "bypass_mandatory": 30163,
+            "bypass_dijkstra": 9391,
+            "bypass_alts": 3841,
+            "bypass_placed": 11744,
+            "bypass_fail": 0,
+            "bypass_places": 11744,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 134634,
+            "bypass_construct_us": 34992,
+            "bypass_req": 8,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 43728732
+          }
+        },
+        "partial-init": {
+          "n": 8,
+          "raw": 136190908,
+          "ref": 92205132,
+          "geo": 1.461367636869695,
+          "median_ratio": 1.4576489306325389,
+          "WTL": [
+            0,
+            0,
+            8
+          ],
+          "max_wall": 0.79302518,
+          "sum_wall": 3.16382304,
+          "sum_cpu": 3.133666,
+          "unchanged": 0,
+          "drop_top": 43985776,
+          "best": [
+            "0003",
+            1328524
+          ],
+          "worst": [
+            "0002",
+            19668121
+          ],
+          "scaled_inverse": 0.6848918547632754,
+          "counters": {
+            "bypass_parents": 11744,
+            "bypass_ties": 0,
+            "bypass_members": 30163,
+            "bypass_mandatory": 30163,
+            "bypass_dijkstra": 9391,
+            "bypass_alts": 3841,
+            "bypass_placed": 2933,
+            "bypass_fail": 0,
+            "bypass_places": 2933,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 136173,
+            "bypass_construct_us": 11135,
+            "bypass_req": 8,
+            "bypass_capfail": 0,
+            "bypass_before": 6281148754,
+            "bypass_after": 36680733
+          }
+        },
+        "random-init": {
+          "n": 8,
+          "raw": 124273036,
+          "ref": 92205132,
+          "geo": 1.3265272508884327,
+          "median_ratio": 1.3379611933726445,
+          "WTL": [
+            0,
+            0,
+            8
+          ],
+          "max_wall": 0.52407098,
+          "sum_wall": 2.9420466,
+          "sum_cpu": 2.937589,
+          "unchanged": 0,
+          "drop_top": 32067904,
+          "best": [
+            "0003",
+            922541
+          ],
+          "worst": [
+            "0002",
+            15260041
+          ],
+          "scaled_inverse": 0.7544624634974718,
+          "counters": {
+            "bypass_parents": 11744,
+            "bypass_ties": 0,
+            "bypass_members": 30163,
+            "bypass_mandatory": 30163,
+            "bypass_dijkstra": 9391,
+            "bypass_alts": 3841,
+            "bypass_placed": 2933,
+            "bypass_fail": 0,
+            "bypass_places": 2933,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 135666,
+            "bypass_construct_us": 10204,
+            "bypass_req": 8,
+            "bypass_capfail": 0,
+            "bypass_before": 6281148754,
+            "bypass_after": 3727965239
+          }
+        }
+      },
+      "dense": {
+        "old-init": {
+          "n": 4,
+          "raw": 16642336,
+          "ref": 16642336,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.26575141,
+          "sum_wall": 0.80974807,
+          "sum_cpu": 0.80817,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0017",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "archived": {
+          "n": 4,
+          "raw": 16642336,
+          "ref": 16642336,
+          "geo": 1.0,
+          "median_ratio": 1.0,
+          "WTL": [
+            0,
+            4,
+            0
+          ],
+          "max_wall": 0.34330383,
+          "sum_wall": 0.94357045,
+          "sum_cpu": 0.940682,
+          "unchanged": 4,
+          "drop_top": 0,
+          "best": [
+            "0000",
+            0
+          ],
+          "worst": [
+            "0017",
+            0
+          ],
+          "scaled_inverse": 1.0,
+          "counters": {}
+        },
+        "one-init": {
+          "n": 4,
+          "raw": 35984634,
+          "ref": 16642336,
+          "geo": 2.0810808857292575,
+          "median_ratio": 2.173536678532749,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.62096567,
+          "sum_wall": 1.84321558,
+          "sum_cpu": 1.818527,
+          "unchanged": 0,
+          "drop_top": 19342298,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0000",
+            9785355
+          ],
+          "scaled_inverse": 0.4843436476408077,
+          "counters": {
+            "bypass_parents": 8731,
+            "bypass_ties": 0,
+            "bypass_members": 18385,
+            "bypass_mandatory": 18385,
+            "bypass_dijkstra": 0,
+            "bypass_alts": 0,
+            "bypass_placed": 8731,
+            "bypass_fail": 0,
+            "bypass_places": 8731,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 0,
+            "bypass_construct_us": 22717,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "multiple-init": {
+          "n": 4,
+          "raw": 35984634,
+          "ref": 16642336,
+          "geo": 2.0810808857292575,
+          "median_ratio": 2.173536678532749,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.65427106,
+          "sum_wall": 1.9446886,
+          "sum_cpu": 1.922662,
+          "unchanged": 0,
+          "drop_top": 19342298,
+          "best": [
+            "0001",
+            2285212
+          ],
+          "worst": [
+            "0000",
+            9785355
+          ],
+          "scaled_inverse": 0.4843436476408077,
+          "counters": {
+            "bypass_parents": 8731,
+            "bypass_ties": 0,
+            "bypass_members": 18385,
+            "bypass_mandatory": 18385,
+            "bypass_dijkstra": 4800,
+            "bypass_alts": 2627,
+            "bypass_placed": 8731,
+            "bypass_fail": 0,
+            "bypass_places": 8731,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 56503,
+            "bypass_construct_us": 24982,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 0,
+            "bypass_after": 0
+          }
+        },
+        "partial-init": {
+          "n": 4,
+          "raw": 24541252,
+          "ref": 16642336,
+          "geo": 1.4403935421393015,
+          "median_ratio": 1.4827041777542962,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.59948429,
+          "sum_wall": 1.84432061,
+          "sum_cpu": 1.8393089999999999,
+          "unchanged": 0,
+          "drop_top": 7898916,
+          "best": [
+            "0001",
+            834948
+          ],
+          "worst": [
+            "0000",
+            4089563
+          ],
+          "scaled_inverse": 0.6966950313370763,
+          "counters": {
+            "bypass_parents": 8731,
+            "bypass_ties": 0,
+            "bypass_members": 18385,
+            "bypass_mandatory": 18385,
+            "bypass_dijkstra": 4800,
+            "bypass_alts": 2627,
+            "bypass_placed": 2181,
+            "bypass_fail": 0,
+            "bypass_places": 2181,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 64508,
+            "bypass_construct_us": 8287,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 3277646352,
+            "bypass_after": 3972662
+          }
+        },
+        "random-init": {
+          "n": 4,
+          "raw": 22849913,
+          "ref": 16642336,
+          "geo": 1.358047631918884,
+          "median_ratio": 1.3860306801220585,
+          "WTL": [
+            0,
+            0,
+            4
+          ],
+          "max_wall": 0.59264781,
+          "sum_wall": 1.93988114,
+          "sum_cpu": 1.921356,
+          "unchanged": 0,
+          "drop_top": 6207577,
+          "best": [
+            "0001",
+            709232
+          ],
+          "worst": [
+            "0000",
+            2917823
+          ],
+          "scaled_inverse": 0.7380127763874266,
+          "counters": {
+            "bypass_parents": 8731,
+            "bypass_ties": 0,
+            "bypass_members": 18385,
+            "bypass_mandatory": 18385,
+            "bypass_dijkstra": 4800,
+            "bypass_alts": 2627,
+            "bypass_placed": 2181,
+            "bypass_fail": 0,
+            "bypass_places": 2181,
+            "bypass_accept": 0,
+            "bypass_roots": 0,
+            "bypass_init_us": 58284,
+            "bypass_construct_us": 7244,
+            "bypass_req": 4,
+            "bypass_capfail": 0,
+            "bypass_before": 3277646352,
+            "bypass_after": 2099888961
+          }
+        }
+      }
+    }
+  }
+}
