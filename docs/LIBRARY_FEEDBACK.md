@@ -504,3 +504,9 @@
 | 問題番号 | 使った部品 | やりたかったこと・困った点 | 実際の回避策 | 改善案・対応状況 |
 |---|---|---|---|---|
 | AHC072 | ビームの訪問集合・小さな順序付きスタック | 全消去と塔の反転が短い窓で頻発 | 世代付き集合と4bit×8個のスタックで更新 | [汎用部品の提案・使用例・差分テスト](https://github.com/tokotoko7777/ahc-workspace/tree/96a8fce23ff197fcd22645f9a6352cb6094f802d/docs/ahc072-ordered-window-rejoin/reusable/README.md)。共通ライブラリ未統合。 |
+
+## AHC017：3日交換の差分計算（2026-12-16 JST）
+
+| 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
+|---|---|---|---|---|
+| AHC017 | グラフ連結と試行・巻き戻し | 変更日をまたぐ容量・採否を個別に確定できない | 双対の閉路上で交換先を選び、日別評価後に一括確定 | [汎用部品案・合成検証](https://github.com/tokotoko7777/ahc-workspace/tree/5e3fe5d5d9ec76326db12dc3b027768b8503fc01/docs/ahc017-three-day-dual-circuit/LIBRARY_FEEDBACK.md)。品質ゲート未達で最良版は維持。 |
