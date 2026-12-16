@@ -564,3 +564,5 @@
 ## AHC023: 制約追加後も有効な上界の再利用
 
 - 単一レーンDPの不改善を捨てる判定は、以前より選択肢が減る、または制約が増える場合だけ過去の厳密上界を再利用できる。[ヘッダ、利用例、ランダム検証](https://github.com/tokotoko7777/ahc-workspace/tree/bc4b5e33abe473dfbc17537b65ef841982aac3d0/docs/ahc023-joint-temporal-routes/LIBRARY_PROPOSAL.md)を提案として保存。重複数や同点規則の変更をそのまま扱えない。
+
+- AHC023の[二頂点を開く到達性索引](https://github.com/tokotoko7777/ahc-workspace/tree/abd6b2cc38360d57a95f26a14d59f5abdee7220c/docs/ahc023-two-id-harvest-batches/LIBRARY_PROPOSAL.md)は、固定位相の削除で有効な候補だけを先に見つける部品。全期間の合法性は別検証で、この問題では頻度と時間の釣り合いが悪く探索に入れなかった。
