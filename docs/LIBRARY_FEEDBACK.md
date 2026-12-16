@@ -516,3 +516,9 @@
 | 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
 |---|---|---|---|---|
 | AHC068 | BFSの候補区間・訪問集合 | 既に確定した位置を毎回走査し、同じ区間を調べ直す | 飛び先が有効な連続区間と未訪問ビット集合を共有 | [ActiveStripIndex提案・使用例・独立テスト](https://github.com/tokotoko7777/ahc-workspace/tree/dc1a4acac9d37d17f089ad9791983ed265cffa58/docs/ahc068-two-sided-rides/library-proposal/README.md)。共通ライブラリ未統合。 |
+
+## AHC023：2局面に共通の閉塞点（2026-12-16 JST）
+
+| 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
+|---|---|---|---|---|
+| AHC023 | 空き連結成分・単一削除後の到達 | 植付と収穫で別の作物を外せば到達する場合、独立な真偽値では誤判定 | 両局面で必要な削除IDの集合を交差 | [提案・使用例・独立全削除試験](https://github.com/tokotoko7777/ahc-workspace/tree/61b047ac6046590198f5af71603d5f7da3e256b3/docs/ahc023-phase-witness-exchange/LIBRARY_FEEDBACK.md)。複数追加の正当性は別検証。 |
