@@ -1,0 +1,7128 @@
+{
+  "dev1": {
+    "inputs": 16,
+    "outputs": 112,
+    "file_sha": "4b1d01a92db84a20d5ee65b79fd54834a0b59c75646c5932bbd1b16d36c4c966",
+    "arms": {
+      "incumbent": {
+        "n": 16,
+        "score": 12807600,
+        "ref": 12858850,
+        "delta": -51250,
+        "WTL": [
+          2,
+          0,
+          14
+        ],
+        "drop_max": -52325,
+        "max_wall": 1.72626782,
+        "cpu": 27.249955,
+        "worst": [
+          "0014",
+          836150,
+          844825,
+          -1.0268398780812649
+        ],
+        "geometric": 0.9959732728720538,
+        "counters": {
+          "tree_area": 497677,
+          "append_pts": 3323,
+          "repack_pts": 5099,
+          "append_complete": 16,
+          "prepare_us": 45425,
+          "append_us": 56647,
+          "repack_us": 3180102,
+          "repack_trials": 6802,
+          "witness_trials": 44728,
+          "witness_kept": 39926,
+          "witness_refresh": 331,
+          "witness_pair": 13039,
+          "witness_regrown": 2981830,
+          "witness_gain": 6205,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 36815,
+          "uphill": 97,
+          "resets": 0,
+          "record_updates": 2928,
+          "certificate_trial": 3191,
+          "certificate_kept": 35,
+          "certificate_bfs": 34606,
+          "certificate_gain": 46,
+          "refreshed_days": 11,
+          "area": 512304
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3166950,
+            "ref": 3175700,
+            "delta": -8750,
+            "WTL": [
+              0,
+              0,
+              4
+            ],
+            "drop_max": -8750,
+            "max_wall": 1.70921247,
+            "cpu": 6.78874,
+            "worst": [
+              "0008",
+              758800,
+              761375,
+              -0.33820390740436634
+            ],
+            "geometric": 0.997231737300019
+          },
+          "2": {
+            "n": 4,
+            "score": 3094850,
+            "ref": 3109700,
+            "delta": -14850,
+            "WTL": [
+              0,
+              0,
+              4
+            ],
+            "drop_max": -14850,
+            "max_wall": 1.710224,
+            "cpu": 6.818213,
+            "worst": [
+              "0009",
+              789075,
+              794875,
+              -0.7296744771190466
+            ],
+            "geometric": 0.995209003949073
+          },
+          "3": {
+            "n": 4,
+            "score": 3261775,
+            "ref": 3283100,
+            "delta": -21325,
+            "WTL": [
+              0,
+              0,
+              4
+            ],
+            "drop_max": -21325,
+            "max_wall": 1.71191672,
+            "cpu": 6.825012,
+            "worst": [
+              "0014",
+              836150,
+              844825,
+              -1.0268398780812649
+            ],
+            "geometric": 0.9935307665671191
+          },
+          "4": {
+            "n": 4,
+            "score": 3284025,
+            "ref": 3290350,
+            "delta": -6325,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -7400,
+            "max_wall": 1.72626782,
+            "cpu": 6.81799,
+            "worst": [
+              "0015",
+              749700,
+              754525,
+              -0.6394751664954734
+            ],
+            "geometric": 0.9979275862258223
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 16,
+            "score": 12807600,
+            "ref": 12848025,
+            "delta": -40425,
+            "WTL": [
+              2,
+              0,
+              14
+            ],
+            "drop_max": -44275,
+            "max_wall": 1.72626782,
+            "cpu": 27.249955,
+            "worst": [
+              "0015",
+              749700,
+              755650,
+              -0.7874015748031482
+            ],
+            "geometric": 0.9967958979996139
+          },
+          "graph-lazy": {
+            "n": 16,
+            "score": 12807600,
+            "ref": 12858850,
+            "delta": -51250,
+            "WTL": [
+              2,
+              0,
+              14
+            ],
+            "drop_max": -52325,
+            "max_wall": 1.72626782,
+            "cpu": 27.249955,
+            "worst": [
+              "0014",
+              836150,
+              844825,
+              -1.0268398780812649
+            ],
+            "geometric": 0.9959732728720538
+          },
+          "early-dual": {
+            "n": 16,
+            "score": 12807600,
+            "ref": 12863625,
+            "delta": -56025,
+            "WTL": [
+              0,
+              0,
+              16
+            ],
+            "drop_max": -56025,
+            "max_wall": 1.72626782,
+            "cpu": 27.249955,
+            "worst": [
+              "0007",
+              820950,
+              828900,
+              -0.9591024249004709
+            ],
+            "geometric": 0.9956381703243988
+          },
+          "early-keepone": {
+            "n": 16,
+            "score": 12807600,
+            "ref": 12859125,
+            "delta": -51525,
+            "WTL": [
+              0,
+              0,
+              16
+            ],
+            "drop_max": -51525,
+            "max_wall": 1.72626782,
+            "cpu": 27.249955,
+            "worst": [
+              "0002",
+              826850,
+              836375,
+              -1.1388432222388278
+            ],
+            "geometric": 0.9959591334256926
+          },
+          "early-shadow": {
+            "n": 16,
+            "score": 12807600,
+            "ref": 12852200,
+            "delta": -44600,
+            "WTL": [
+              1,
+              0,
+              15
+            ],
+            "drop_max": -44675,
+            "max_wall": 1.72626782,
+            "cpu": 27.249955,
+            "worst": [
+              "0002",
+              826850,
+              833875,
+              -0.8424524059361449
+            ],
+            "geometric": 0.9964947046556838
+          },
+          "late-dual": {
+            "n": 16,
+            "score": 12807600,
+            "ref": 12818375,
+            "delta": -10775,
+            "WTL": [
+              4,
+              0,
+              12
+            ],
+            "drop_max": -15850,
+            "max_wall": 1.72626782,
+            "cpu": 27.249955,
+            "worst": [
+              "0005",
+              748725,
+              752775,
+              -0.5380093653482132
+            ],
+            "geometric": 0.9991061065821275
+          }
+        }
+      },
+      "longtail": {
+        "n": 16,
+        "score": 12848025,
+        "ref": 12858850,
+        "delta": -10825,
+        "WTL": [
+          8,
+          0,
+          8
+        ],
+        "drop_max": -13975,
+        "max_wall": 1.71434061,
+        "cpu": 27.191285,
+        "worst": [
+          "0006",
+          800900,
+          806400,
+          -0.6820436507936511
+        ],
+        "geometric": 0.9991747306251852,
+        "counters": {
+          "cache_hit": 15346,
+          "cache_queries": 151700,
+          "cache_records": 124767,
+          "tree_area": 496371,
+          "append_pts": 3348,
+          "repack_pts": 6073,
+          "append_complete": 16,
+          "prepare_us": 43721,
+          "append_us": 55992,
+          "repack_us": 4591010,
+          "repack_trials": 10139,
+          "witness_trials": 134814,
+          "witness_kept": 119474,
+          "witness_refresh": 976,
+          "virtual_n": 83545,
+          "virtual_same": 69733,
+          "virtual_preserved": 1065456,
+          "witness_pair": 39064,
+          "witness_regrown": 8903989,
+          "witness_gain": 8129,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 115017,
+          "uphill": 259,
+          "resets": 3,
+          "record_updates": 3968,
+          "certificate_trial": 9626,
+          "certificate_kept": 54,
+          "certificate_bfs": 104545,
+          "certificate_gain": 67,
+          "refreshed_days": 26,
+          "area": 513921
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3175425,
+            "ref": 3175700,
+            "delta": -275,
+            "WTL": [
+              1,
+              0,
+              3
+            ],
+            "drop_max": -1450,
+            "max_wall": 1.71232249,
+            "cpu": 6.815023,
+            "worst": [
+              "0000",
+              800225,
+              801375,
+              -0.14350335361098532
+            ],
+            "geometric": 0.9999112405004738
+          },
+          "2": {
+            "n": 4,
+            "score": 3110150,
+            "ref": 3109700,
+            "delta": 450,
+            "WTL": [
+              3,
+              0,
+              1
+            ],
+            "drop_max": -950,
+            "max_wall": 1.7113744,
+            "cpu": 6.792286,
+            "worst": [
+              "0009",
+              792875,
+              794875,
+              -0.2516118886617402
+            ],
+            "geometric": 1.0001543004102278
+          },
+          "3": {
+            "n": 4,
+            "score": 3270200,
+            "ref": 3283100,
+            "delta": -12900,
+            "WTL": [
+              1,
+              0,
+              3
+            ],
+            "drop_max": -13025,
+            "max_wall": 1.71212234,
+            "cpu": 6.790121,
+            "worst": [
+              "0006",
+              800900,
+              806400,
+              -0.6820436507936511
+            ],
+            "geometric": 0.9960589705937154
+          },
+          "4": {
+            "n": 4,
+            "score": 3292250,
+            "ref": 3290350,
+            "delta": 1900,
+            "WTL": [
+              3,
+              0,
+              1
+            ],
+            "drop_max": -1250,
+            "max_wall": 1.71434061,
+            "cpu": 6.793855,
+            "worst": [
+              "0003",
+              843550,
+              846325,
+              -0.3278882226095181
+            ],
+            "geometric": 1.0005810189965185
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 16,
+            "score": 12848025,
+            "ref": 12807600,
+            "delta": 40425,
+            "WTL": [
+              14,
+              0,
+              2
+            ],
+            "drop_max": 34475,
+            "max_wall": 1.71434061,
+            "cpu": 27.191285,
+            "worst": [
+              "0003",
+              843550,
+              847400,
+              -0.45433089450082065
+            ],
+            "geometric": 1.0032144012699251
+          },
+          "graph-lazy": {
+            "n": 16,
+            "score": 12848025,
+            "ref": 12858850,
+            "delta": -10825,
+            "WTL": [
+              8,
+              0,
+              8
+            ],
+            "drop_max": -13975,
+            "max_wall": 1.71434061,
+            "cpu": 27.191285,
+            "worst": [
+              "0006",
+              800900,
+              806400,
+              -0.6820436507936511
+            ],
+            "geometric": 0.9991747306251852
+          },
+          "early-dual": {
+            "n": 16,
+            "score": 12848025,
+            "ref": 12863625,
+            "delta": -15600,
+            "WTL": [
+              6,
+              1,
+              9
+            ],
+            "drop_max": -17675,
+            "max_wall": 1.71434061,
+            "cpu": 27.191285,
+            "worst": [
+              "0006",
+              800900,
+              807150,
+              -0.7743294307130055
+            ],
+            "geometric": 0.9988385509234755
+          },
+          "early-keepone": {
+            "n": 16,
+            "score": 12848025,
+            "ref": 12859125,
+            "delta": -11100,
+            "WTL": [
+              6,
+              0,
+              10
+            ],
+            "drop_max": -14025,
+            "max_wall": 1.71434061,
+            "cpu": 27.191285,
+            "worst": [
+              "0002",
+              830500,
+              836375,
+              -0.7024361082050512
+            ],
+            "geometric": 0.9991605457289697
+          },
+          "early-shadow": {
+            "n": 16,
+            "score": 12848025,
+            "ref": 12852200,
+            "delta": -4175,
+            "WTL": [
+              7,
+              0,
+              9
+            ],
+            "drop_max": -6475,
+            "max_wall": 1.71434061,
+            "cpu": 27.191285,
+            "worst": [
+              "0003",
+              843550,
+              847325,
+              -0.44551972383678473
+            ],
+            "geometric": 0.9996978384998026
+          },
+          "late-dual": {
+            "n": 16,
+            "score": 12848025,
+            "ref": 12818375,
+            "delta": 29650,
+            "WTL": [
+              15,
+              0,
+              1
+            ],
+            "drop_max": 24250,
+            "max_wall": 1.71434061,
+            "cpu": 27.191285,
+            "worst": [
+              "0006",
+              800900,
+              801625,
+              -0.09044129112739663
+            ],
+            "geometric": 1.002317634519915
+          }
+        }
+      },
+      "graph-lazy": {
+        "n": 16,
+        "score": 12858850,
+        "ref": 12858850,
+        "delta": 0,
+        "WTL": [
+          0,
+          16,
+          0
+        ],
+        "drop_max": 0,
+        "max_wall": 1.74470389,
+        "cpu": 27.216483,
+        "worst": [
+          "0000",
+          801375,
+          801375,
+          0.0
+        ],
+        "geometric": 1.0,
+        "counters": {
+          "cache_hit": 15332,
+          "cache_queries": 150231,
+          "cache_records": 123319,
+          "early_batch_n": 4986,
+          "early_batch_kept": 547,
+          "early_batch_points": 2137,
+          "early_batch_sync": 1320,
+          "early_follow_n": 0,
+          "early_follow_kept": 0,
+          "early_follow_gain": 0,
+          "early_batch_stop": 0,
+          "early_batch_us": 1376655,
+          "tree_area": 498449,
+          "append_pts": 2494,
+          "repack_pts": 4852,
+          "append_complete": 16,
+          "prepare_us": 44232,
+          "append_us": 63622,
+          "repack_us": 3201264,
+          "repack_trials": 7044,
+          "witness_trials": 141883,
+          "witness_kept": 126041,
+          "witness_refresh": 1107,
+          "virtual_n": 87935,
+          "virtual_same": 73845,
+          "virtual_preserved": 1118662,
+          "batch_try": 4986,
+          "batch_built": 4542,
+          "batch_dp": 12199,
+          "batch_kept": 547,
+          "batch_gain": 2137,
+          "batch_jobs": 3110,
+          "batch_island": 585,
+          "batch_gate": 475,
+          "batch_sync": 1320,
+          "batch_states": 0,
+          "batch_steps": 237424,
+          "batch_paid": 21647,
+          "batch_skips": 0,
+          "batch_counterfactual": 0,
+          "batch_counter_win": 0,
+          "batch_counter_loss": 0,
+          "batch_counter_delta": 0,
+          "q_stage": 72805,
+          "q_masks": 319390,
+          "q_matched": 3060,
+          "q_kept": 386,
+          "q_gain": 1630,
+          "q_cert": 1632,
+          "split_offered": 3033,
+          "split_raw_positive": 114,
+          "split_direct": 114,
+          "split_recover": 272,
+          "split_new_route": 220,
+          "split_primary_net": -3067,
+          "split_secondary": 4697,
+          "split_shadow": 0,
+          "split_primary_delta": 0,
+          "split_combined_delta": 0,
+          "split_shadow_win": 0,
+          "split_shadow_loss": 0,
+          "split_shadow_us": 0,
+          "witness_pair": 41228,
+          "witness_regrown": 9392165,
+          "witness_gain": 8559,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 121299,
+          "uphill": 284,
+          "resets": 7,
+          "record_updates": 4190,
+          "certificate_trial": 10132,
+          "certificate_kept": 73,
+          "certificate_bfs": 109415,
+          "certificate_gain": 95,
+          "refreshed_days": 26,
+          "area": 514354
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3175700,
+            "ref": 3175700,
+            "delta": 0,
+            "WTL": [
+              0,
+              4,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.74470389,
+            "cpu": 6.8238780000000006,
+            "worst": [
+              "0000",
+              801375,
+              801375,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "2": {
+            "n": 4,
+            "score": 3109700,
+            "ref": 3109700,
+            "delta": 0,
+            "WTL": [
+              0,
+              4,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.71109445,
+            "cpu": 6.8104119999999995,
+            "worst": [
+              "0001",
+              789600,
+              789600,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "3": {
+            "n": 4,
+            "score": 3283100,
+            "ref": 3283100,
+            "delta": 0,
+            "WTL": [
+              0,
+              4,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.7181752,
+            "cpu": 6.797846,
+            "worst": [
+              "0002",
+              830375,
+              830375,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "4": {
+            "n": 4,
+            "score": 3290350,
+            "ref": 3290350,
+            "delta": 0,
+            "WTL": [
+              0,
+              4,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.72055051,
+            "cpu": 6.784347,
+            "worst": [
+              "0003",
+              846325,
+              846325,
+              0.0
+            ],
+            "geometric": 1.0
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 16,
+            "score": 12858850,
+            "ref": 12807600,
+            "delta": 51250,
+            "WTL": [
+              14,
+              0,
+              2
+            ],
+            "drop_max": 42575,
+            "max_wall": 1.74470389,
+            "cpu": 27.216483,
+            "worst": [
+              "0003",
+              846325,
+              847400,
+              -0.1268586263865945
+            ],
+            "geometric": 1.0040430072147764
+          },
+          "longtail": {
+            "n": 16,
+            "score": 12858850,
+            "ref": 12848025,
+            "delta": 10825,
+            "WTL": [
+              8,
+              0,
+              8
+            ],
+            "drop_max": 5325,
+            "max_wall": 1.74470389,
+            "cpu": 27.216483,
+            "worst": [
+              "0011",
+              865625,
+              868775,
+              -0.36257949411527823
+            ],
+            "geometric": 1.0008259510068858
+          },
+          "early-dual": {
+            "n": 16,
+            "score": 12858850,
+            "ref": 12863625,
+            "delta": -4775,
+            "WTL": [
+              7,
+              0,
+              9
+            ],
+            "drop_max": -10350,
+            "max_wall": 1.74470389,
+            "cpu": 27.216483,
+            "worst": [
+              "0007",
+              823875,
+              828900,
+              -0.6062251176257694
+            ],
+            "geometric": 0.9996635426303271
+          },
+          "early-keepone": {
+            "n": 16,
+            "score": 12858850,
+            "ref": 12859125,
+            "delta": -275,
+            "WTL": [
+              7,
+              0,
+              9
+            ],
+            "drop_max": -8025,
+            "max_wall": 1.74470389,
+            "cpu": 27.216483,
+            "worst": [
+              "0002",
+              830375,
+              836375,
+              -0.7173815573157993
+            ],
+            "geometric": 0.9999858033877552
+          },
+          "early-shadow": {
+            "n": 16,
+            "score": 12858850,
+            "ref": 12852200,
+            "delta": 6650,
+            "WTL": [
+              9,
+              0,
+              7
+            ],
+            "drop_max": 50,
+            "max_wall": 1.74470389,
+            "cpu": 27.216483,
+            "worst": [
+              "0002",
+              830375,
+              833875,
+              -0.41972717733472775
+            ],
+            "geometric": 1.0005235399360932
+          },
+          "late-dual": {
+            "n": 16,
+            "score": 12858850,
+            "ref": 12818375,
+            "delta": 40475,
+            "WTL": [
+              15,
+              0,
+              1
+            ],
+            "drop_max": 33700,
+            "max_wall": 1.74470389,
+            "cpu": 27.216483,
+            "worst": [
+              "0011",
+              865625,
+              866375,
+              -0.08656759486365129
+            ],
+            "geometric": 1.003145499779366
+          }
+        }
+      },
+      "early-dual": {
+        "n": 16,
+        "score": 12863625,
+        "ref": 12858850,
+        "delta": 4775,
+        "WTL": [
+          9,
+          0,
+          7
+        ],
+        "drop_max": -250,
+        "max_wall": 1.72438673,
+        "cpu": 27.217019,
+        "worst": [
+          "0014",
+          839250,
+          844825,
+          -0.6598999792856497
+        ],
+        "geometric": 1.0003365706113354,
+        "counters": {
+          "cache_hit": 15563,
+          "cache_queries": 151885,
+          "cache_records": 124707,
+          "turn_rings": 83431,
+          "turn_patch": 1209,
+          "turn_valid": 622,
+          "turn_bfs": 237442,
+          "turn_reuse": 231571,
+          "turn_hard": 583,
+          "turn_checks": 17472954,
+          "turn_admits": 1377553,
+          "turn_switch": 23219,
+          "turn_forcedBoth": 606,
+          "turn_proposed": 57,
+          "turn_cert": 57,
+          "turn_gain": 1078,
+          "turn_cert_gain": 1078,
+          "turn_removed": 285133,
+          "turn_adaptive_offers": 1078,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 624488,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 289052,
+          "turn_proof_us": 1632752,
+          "turn_pick_us": 448250,
+          "turn_timeout": 9,
+          "tree_area": 497491,
+          "append_pts": 2835,
+          "repack_pts": 4698,
+          "append_complete": 16,
+          "prepare_us": 38326,
+          "append_us": 60455,
+          "repack_us": 2047782,
+          "repack_trials": 4712,
+          "witness_trials": 129529,
+          "witness_kept": 114988,
+          "witness_refresh": 938,
+          "virtual_n": 80296,
+          "virtual_same": 65926,
+          "virtual_preserved": 1023678,
+          "witness_pair": 37640,
+          "witness_regrown": 8593015,
+          "witness_gain": 9521,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 109931,
+          "uphill": 250,
+          "resets": 0,
+          "record_updates": 4570,
+          "certificate_trial": 9248,
+          "certificate_kept": 70,
+          "certificate_bfs": 101437,
+          "certificate_gain": 100,
+          "refreshed_days": 26,
+          "area": 514545
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3175375,
+            "ref": 3175700,
+            "delta": -325,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -1200,
+            "max_wall": 1.71382055,
+            "cpu": 6.805784,
+            "worst": [
+              "0000",
+              800300,
+              801375,
+              -0.13414443924504305
+            ],
+            "geometric": 0.9999051308487976
+          },
+          "2": {
+            "n": 4,
+            "score": 3107625,
+            "ref": 3109700,
+            "delta": -2075,
+            "WTL": [
+              1,
+              0,
+              3
+            ],
+            "drop_max": -3575,
+            "max_wall": 1.72438673,
+            "cpu": 6.807284,
+            "worst": [
+              "0009",
+              792875,
+              794875,
+              -0.2516118886617402
+            ],
+            "geometric": 0.9993230076951859
+          },
+          "3": {
+            "n": 4,
+            "score": 3278800,
+            "ref": 3283100,
+            "delta": -4300,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -8075,
+            "max_wall": 1.71187052,
+            "cpu": 6.7962240000000005,
+            "worst": [
+              "0014",
+              839250,
+              844825,
+              -0.6598999792856497
+            ],
+            "geometric": 0.9986962140910641
+          },
+          "4": {
+            "n": 4,
+            "score": 3301825,
+            "ref": 3290350,
+            "delta": 11475,
+            "WTL": [
+              4,
+              0,
+              0
+            ],
+            "drop_max": 6450,
+            "max_wall": 1.71421858,
+            "cpu": 6.807727,
+            "worst": [
+              "0015",
+              755225,
+              754525,
+              0.09277359928432372
+            ],
+            "geometric": 1.0034286521599372
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 16,
+            "score": 12863625,
+            "ref": 12807600,
+            "delta": 56025,
+            "WTL": [
+              16,
+              0,
+              0
+            ],
+            "drop_max": 48075,
+            "max_wall": 1.72438673,
+            "cpu": 27.217019,
+            "worst": [
+              "0003",
+              848325,
+              847400,
+              0.10915742270474205
+            ],
+            "geometric": 1.0043809385835218
+          },
+          "longtail": {
+            "n": 16,
+            "score": 12863625,
+            "ref": 12848025,
+            "delta": 15600,
+            "WTL": [
+              9,
+              1,
+              6
+            ],
+            "drop_max": 9350,
+            "max_wall": 1.72438673,
+            "cpu": 27.217019,
+            "worst": [
+              "0012",
+              797400,
+              799475,
+              -0.2595453266205916
+            ],
+            "geometric": 1.0011627996090566
+          },
+          "graph-lazy": {
+            "n": 16,
+            "score": 12863625,
+            "ref": 12858850,
+            "delta": 4775,
+            "WTL": [
+              9,
+              0,
+              7
+            ],
+            "drop_max": -250,
+            "max_wall": 1.72438673,
+            "cpu": 27.217019,
+            "worst": [
+              "0014",
+              839250,
+              844825,
+              -0.6598999792856497
+            ],
+            "geometric": 1.0003365706113354
+          },
+          "early-keepone": {
+            "n": 16,
+            "score": 12863625,
+            "ref": 12859125,
+            "delta": 4500,
+            "WTL": [
+              8,
+              0,
+              8
+            ],
+            "drop_max": -1300,
+            "max_wall": 1.72438673,
+            "cpu": 27.217019,
+            "worst": [
+              "0010",
+              798250,
+              801825,
+              -0.44585788669597726
+            ],
+            "geometric": 1.0003223692209282
+          },
+          "early-shadow": {
+            "n": 16,
+            "score": 12863625,
+            "ref": 12852200,
+            "delta": 11425,
+            "WTL": [
+              10,
+              1,
+              5
+            ],
+            "drop_max": 5275,
+            "max_wall": 1.72438673,
+            "cpu": 27.217019,
+            "worst": [
+              "0013",
+              771300,
+              773600,
+              -0.2973112719751758
+            ],
+            "geometric": 1.000860286755585
+          },
+          "late-dual": {
+            "n": 16,
+            "score": 12863625,
+            "ref": 12818375,
+            "delta": 45250,
+            "WTL": [
+              15,
+              0,
+              1
+            ],
+            "drop_max": 38375,
+            "max_wall": 1.72438673,
+            "cpu": 27.217019,
+            "worst": [
+              "0005",
+              752350,
+              752775,
+              -0.056457772906914894
+            ],
+            "geometric": 1.0034831290734854
+          }
+        }
+      },
+      "early-keepone": {
+        "n": 16,
+        "score": 12859125,
+        "ref": 12858850,
+        "delta": 275,
+        "WTL": [
+          9,
+          0,
+          7
+        ],
+        "drop_max": -5725,
+        "max_wall": 1.72061756,
+        "cpu": 27.243543,
+        "worst": [
+          "0014",
+          837075,
+          844825,
+          -0.9173497469890268
+        ],
+        "geometric": 1.0000141968137914,
+        "counters": {
+          "cache_hit": 15385,
+          "cache_queries": 152664,
+          "cache_records": 125634,
+          "turn_rings": 83431,
+          "turn_patch": 1250,
+          "turn_valid": 647,
+          "turn_bfs": 244520,
+          "turn_reuse": 238493,
+          "turn_hard": 601,
+          "turn_checks": 2117617,
+          "turn_admits": 523526,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 33,
+          "turn_cert": 33,
+          "turn_gain": 681,
+          "turn_cert_gain": 681,
+          "turn_removed": 296405,
+          "turn_adaptive_offers": 0,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 681,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 89351,
+          "turn_two_upper": 0,
+          "turn_geom_us": 301413,
+          "turn_proof_us": 1703275,
+          "turn_pick_us": 102843,
+          "turn_timeout": 4,
+          "tree_area": 497284,
+          "append_pts": 2795,
+          "repack_pts": 4801,
+          "append_complete": 16,
+          "prepare_us": 36055,
+          "append_us": 53906,
+          "repack_us": 2351912,
+          "repack_trials": 5308,
+          "witness_trials": 132712,
+          "witness_kept": 117633,
+          "witness_refresh": 960,
+          "virtual_n": 82267,
+          "virtual_same": 67753,
+          "virtual_preserved": 1045450,
+          "witness_pair": 38484,
+          "witness_regrown": 8782554,
+          "witness_gain": 9485,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 112618,
+          "uphill": 246,
+          "resets": 1,
+          "record_updates": 4552,
+          "certificate_trial": 9476,
+          "certificate_kept": 55,
+          "certificate_bfs": 101750,
+          "certificate_gain": 85,
+          "refreshed_days": 24,
+          "area": 514365
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3175800,
+            "ref": 3175700,
+            "delta": 100,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -525,
+            "max_wall": 1.71001256,
+            "cpu": 6.816854,
+            "worst": [
+              "0000",
+              800425,
+              801375,
+              -0.11854624863515406
+            ],
+            "geometric": 1.0000369385385803
+          },
+          "2": {
+            "n": 4,
+            "score": 3110375,
+            "ref": 3109700,
+            "delta": 675,
+            "WTL": [
+              3,
+              0,
+              1
+            ],
+            "drop_max": -275,
+            "max_wall": 1.71243143,
+            "cpu": 6.813,
+            "worst": [
+              "0009",
+              793675,
+              794875,
+              -0.15096713319704413
+            ],
+            "geometric": 1.0002303029976032
+          },
+          "3": {
+            "n": 4,
+            "score": 3279325,
+            "ref": 3283100,
+            "delta": -3775,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -9775,
+            "max_wall": 1.7093004,
+            "cpu": 6.819042,
+            "worst": [
+              "0014",
+              837075,
+              844825,
+              -0.9173497469890268
+            ],
+            "geometric": 0.9988683419363055
+          },
+          "4": {
+            "n": 4,
+            "score": 3293625,
+            "ref": 3290350,
+            "delta": 3275,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": 750,
+            "max_wall": 1.72061756,
+            "cpu": 6.794647,
+            "worst": [
+              "0007",
+              823100,
+              823875,
+              -0.0940676680321606
+            ],
+            "geometric": 1.000922296439971
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 16,
+            "score": 12859125,
+            "ref": 12807600,
+            "delta": 51525,
+            "WTL": [
+              16,
+              0,
+              0
+            ],
+            "drop_max": 42000,
+            "max_wall": 1.72061756,
+            "cpu": 27.243543,
+            "worst": [
+              "0014",
+              837075,
+              836150,
+              0.11062608383662909
+            ],
+            "geometric": 1.0040572614263885
+          },
+          "longtail": {
+            "n": 16,
+            "score": 12859125,
+            "ref": 12848025,
+            "delta": 11100,
+            "WTL": [
+              10,
+              0,
+              6
+            ],
+            "drop_max": 5225,
+            "max_wall": 1.72061756,
+            "cpu": 27.243543,
+            "worst": [
+              "0014",
+              837075,
+              840000,
+              -0.3482142857142878
+            ],
+            "geometric": 1.00084015954655
+          },
+          "graph-lazy": {
+            "n": 16,
+            "score": 12859125,
+            "ref": 12858850,
+            "delta": 275,
+            "WTL": [
+              9,
+              0,
+              7
+            ],
+            "drop_max": -5725,
+            "max_wall": 1.72061756,
+            "cpu": 27.243543,
+            "worst": [
+              "0014",
+              837075,
+              844825,
+              -0.9173497469890268
+            ],
+            "geometric": 1.0000141968137914
+          },
+          "early-dual": {
+            "n": 16,
+            "score": 12859125,
+            "ref": 12863625,
+            "delta": -4500,
+            "WTL": [
+              8,
+              0,
+              8
+            ],
+            "drop_max": -8075,
+            "max_wall": 1.72061756,
+            "cpu": 27.243543,
+            "worst": [
+              "0007",
+              823100,
+              828900,
+              -0.6997225238267624
+            ],
+            "geometric": 0.999677734667496
+          },
+          "early-shadow": {
+            "n": 16,
+            "score": 12859125,
+            "ref": 12852200,
+            "delta": 6925,
+            "WTL": [
+              12,
+              0,
+              4
+            ],
+            "drop_max": 4275,
+            "max_wall": 1.72061756,
+            "cpu": 27.243543,
+            "worst": [
+              "0001",
+              790025,
+              792425,
+              -0.3028677792851098
+            ],
+            "geometric": 1.0005377441824836
+          },
+          "late-dual": {
+            "n": 16,
+            "score": 12859125,
+            "ref": 12818375,
+            "delta": 40750,
+            "WTL": [
+              15,
+              0,
+              1
+            ],
+            "drop_max": 32975,
+            "max_wall": 1.72061756,
+            "cpu": 27.243543,
+            "worst": [
+              "0014",
+              837075,
+              838050,
+              -0.11634150706998359
+            ],
+            "geometric": 1.0031597412492324
+          }
+        }
+      },
+      "early-shadow": {
+        "n": 16,
+        "score": 12852200,
+        "ref": 12858850,
+        "delta": -6650,
+        "WTL": [
+          7,
+          0,
+          9
+        ],
+        "drop_max": -10150,
+        "max_wall": 1.71805239,
+        "cpu": 27.195616,
+        "worst": [
+          "0014",
+          838225,
+          844825,
+          -0.7812268813067846
+        ],
+        "geometric": 0.9994767340145474,
+        "counters": {
+          "cache_hit": 15338,
+          "cache_queries": 150227,
+          "cache_records": 123303,
+          "turn_rings": 83431,
+          "turn_patch": 1193,
+          "turn_valid": 626,
+          "turn_bfs": 237417,
+          "turn_reuse": 231592,
+          "turn_hard": 563,
+          "turn_checks": 17835873,
+          "turn_admits": 1452431,
+          "turn_switch": 23251,
+          "turn_forcedBoth": 609,
+          "turn_proposed": 67,
+          "turn_cert": 67,
+          "turn_gain": 0,
+          "turn_cert_gain": 1428,
+          "turn_removed": 286918,
+          "turn_adaptive_offers": 1428,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 631804,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 308585,
+          "turn_proof_us": 1614988,
+          "turn_pick_us": 470372,
+          "turn_timeout": 11,
+          "tree_area": 496312,
+          "append_pts": 3404,
+          "repack_pts": 4399,
+          "append_complete": 16,
+          "prepare_us": 48629,
+          "append_us": 59959,
+          "repack_us": 2007870,
+          "repack_trials": 4425,
+          "witness_trials": 127556,
+          "witness_kept": 113374,
+          "witness_refresh": 923,
+          "virtual_n": 79048,
+          "virtual_same": 64949,
+          "virtual_preserved": 1007010,
+          "witness_pair": 37052,
+          "witness_regrown": 8446537,
+          "witness_gain": 9973,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 108215,
+          "uphill": 242,
+          "resets": 2,
+          "record_updates": 4682,
+          "certificate_trial": 9108,
+          "certificate_kept": 85,
+          "certificate_bfs": 98248,
+          "certificate_gain": 132,
+          "refreshed_days": 47,
+          "area": 514088
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3174100,
+            "ref": 3175700,
+            "delta": -1600,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -2375,
+            "max_wall": 1.71805239,
+            "cpu": 6.8065869999999995,
+            "worst": [
+              "0000",
+              799525,
+              801375,
+              -0.2308532210263614
+            ],
+            "geometric": 0.9995103838753939
+          },
+          "2": {
+            "n": 4,
+            "score": 3111325,
+            "ref": 3109700,
+            "delta": 1625,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -1200,
+            "max_wall": 1.71652165,
+            "cpu": 6.805243,
+            "worst": [
+              "0005",
+              751650,
+              753800,
+              -0.28522154417617296
+            ],
+            "geometric": 1.0004971895286785
+          },
+          "3": {
+            "n": 4,
+            "score": 3275175,
+            "ref": 3283100,
+            "delta": -7925,
+            "WTL": [
+              1,
+              0,
+              3
+            ],
+            "drop_max": -11425,
+            "max_wall": 1.71168017,
+            "cpu": 6.785956,
+            "worst": [
+              "0014",
+              838225,
+              844825,
+              -0.7812268813067846
+            ],
+            "geometric": 0.9975927338100029
+          },
+          "4": {
+            "n": 4,
+            "score": 3291600,
+            "ref": 3290350,
+            "delta": 1250,
+            "WTL": [
+              2,
+              0,
+              2
+            ],
+            "drop_max": -1075,
+            "max_wall": 1.71653633,
+            "cpu": 6.79783,
+            "worst": [
+              "0007",
+              822750,
+              823875,
+              -0.1365498406918575
+            ],
+            "geometric": 1.000309274436425
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 16,
+            "score": 12852200,
+            "ref": 12807600,
+            "delta": 44600,
+            "WTL": [
+              15,
+              0,
+              1
+            ],
+            "drop_max": 37575,
+            "max_wall": 1.71805239,
+            "cpu": 27.195616,
+            "worst": [
+              "0003",
+              847325,
+              847400,
+              -0.008850601840926231
+            ],
+            "geometric": 1.0035176256611693
+          },
+          "longtail": {
+            "n": 16,
+            "score": 12852200,
+            "ref": 12848025,
+            "delta": 4175,
+            "WTL": [
+              9,
+              0,
+              7
+            ],
+            "drop_max": 400,
+            "max_wall": 1.71805239,
+            "cpu": 27.195616,
+            "worst": [
+              "0005",
+              751650,
+              753950,
+              -0.30506001724251997
+            ],
+            "geometric": 1.0003022528293657
+          },
+          "graph-lazy": {
+            "n": 16,
+            "score": 12852200,
+            "ref": 12858850,
+            "delta": -6650,
+            "WTL": [
+              7,
+              0,
+              9
+            ],
+            "drop_max": -10150,
+            "max_wall": 1.71805239,
+            "cpu": 27.195616,
+            "worst": [
+              "0014",
+              838225,
+              844825,
+              -0.7812268813067846
+            ],
+            "geometric": 0.9994767340145474
+          },
+          "early-dual": {
+            "n": 16,
+            "score": 12852200,
+            "ref": 12863625,
+            "delta": -11425,
+            "WTL": [
+              5,
+              1,
+              10
+            ],
+            "drop_max": -13725,
+            "max_wall": 1.71805239,
+            "cpu": 27.195616,
+            "worst": [
+              "0007",
+              822750,
+              828900,
+              -0.74194715888527
+            ],
+            "geometric": 0.9991404527015716
+          },
+          "early-keepone": {
+            "n": 16,
+            "score": 12852200,
+            "ref": 12859125,
+            "delta": -6925,
+            "WTL": [
+              4,
+              0,
+              12
+            ],
+            "drop_max": -9325,
+            "max_wall": 1.71805239,
+            "cpu": 27.195616,
+            "worst": [
+              "0005",
+              751650,
+              754300,
+              -0.351319103804848
+            ],
+            "geometric": 0.9994625448309069
+          },
+          "late-dual": {
+            "n": 16,
+            "score": 12852200,
+            "ref": 12818375,
+            "delta": 33825,
+            "WTL": [
+              15,
+              0,
+              1
+            ],
+            "drop_max": 28550,
+            "max_wall": 1.71805239,
+            "cpu": 27.195616,
+            "worst": [
+              "0005",
+              751650,
+              752775,
+              -0.1494470459300623
+            ],
+            "geometric": 1.0026205878608718
+          }
+        }
+      },
+      "late-dual": {
+        "n": 16,
+        "score": 12818375,
+        "ref": 12858850,
+        "delta": -40475,
+        "WTL": [
+          1,
+          0,
+          15
+        ],
+        "drop_max": -41225,
+        "max_wall": 1.7337261,
+        "cpu": 26.712162,
+        "worst": [
+          "0014",
+          838050,
+          844825,
+          -0.8019412304323348
+        ],
+        "geometric": 0.9968643633649775,
+        "counters": {
+          "cache_hit": 12258,
+          "cache_queries": 126889,
+          "cache_records": 103504,
+          "tree_area": 494265,
+          "append_pts": 3488,
+          "repack_pts": 6252,
+          "append_complete": 16,
+          "prepare_us": 43677,
+          "append_us": 58316,
+          "repack_us": 4589702,
+          "repack_trials": 9987,
+          "witness_trials": 128632,
+          "witness_kept": 114058,
+          "witness_refresh": 933,
+          "virtual_n": 79717,
+          "virtual_same": 66034,
+          "virtual_preserved": 1016022,
+          "witness_pair": 37429,
+          "witness_regrown": 8496697,
+          "witness_gain": 8714,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 109547,
+          "uphill": 231,
+          "resets": 1,
+          "record_updates": 4073,
+          "certificate_trial": 9187,
+          "certificate_kept": 60,
+          "certificate_bfs": 98787,
+          "certificate_gain": 90,
+          "refreshed_days": 27,
+          "turn_rings": 83431,
+          "turn_patch": 1200,
+          "turn_valid": 606,
+          "turn_bfs": 233550,
+          "turn_reuse": 227762,
+          "turn_hard": 591,
+          "turn_checks": 17838095,
+          "turn_admits": 1127108,
+          "turn_switch": 23938,
+          "turn_forcedBoth": 616,
+          "turn_proposed": 8,
+          "turn_cert": 8,
+          "turn_gain": 16,
+          "turn_cert_gain": 16,
+          "turn_removed": 294932,
+          "turn_adaptive_offers": 16,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 606882,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 275982,
+          "turn_proof_us": 1553044,
+          "turn_pick_us": 439280,
+          "turn_timeout": 8,
+          "area": 512735
+        },
+        "by_d": {
+          "1": {
+            "n": 4,
+            "score": 3165625,
+            "ref": 3175700,
+            "delta": -10075,
+            "WTL": [
+              0,
+              0,
+              4
+            ],
+            "drop_max": -10075,
+            "max_wall": 1.66629022,
+            "cpu": 6.610545,
+            "worst": [
+              "0012",
+              794075,
+              798300,
+              -0.5292496555179715
+            ],
+            "geometric": 0.9968374721748395
+          },
+          "2": {
+            "n": 4,
+            "score": 3103925,
+            "ref": 3109700,
+            "delta": -5775,
+            "WTL": [
+              0,
+              0,
+              4
+            ],
+            "drop_max": -5775,
+            "max_wall": 1.69586288,
+            "cpu": 6.691136,
+            "worst": [
+              "0009",
+              790875,
+              794875,
+              -0.5032237773234804
+            ],
+            "geometric": 0.9981578861066924
+          },
+          "3": {
+            "n": 4,
+            "score": 3266175,
+            "ref": 3283100,
+            "delta": -16925,
+            "WTL": [
+              0,
+              0,
+              4
+            ],
+            "drop_max": -16925,
+            "max_wall": 1.69862014,
+            "cpu": 6.70818,
+            "worst": [
+              "0014",
+              838050,
+              844825,
+              -0.8019412304323348
+            ],
+            "geometric": 0.9948552068491261
+          },
+          "4": {
+            "n": 4,
+            "score": 3282650,
+            "ref": 3290350,
+            "delta": -7700,
+            "WTL": [
+              1,
+              0,
+              3
+            ],
+            "drop_max": -8450,
+            "max_wall": 1.7337261,
+            "cpu": 6.702301,
+            "worst": [
+              "0003",
+              842325,
+              846325,
+              -0.4726316722299395
+            ],
+            "geometric": 0.9976100333744242
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 16,
+            "score": 12818375,
+            "ref": 12807600,
+            "delta": 10775,
+            "WTL": [
+              12,
+              0,
+              4
+            ],
+            "drop_max": 6725,
+            "max_wall": 1.7337261,
+            "cpu": 26.712162,
+            "worst": [
+              "0003",
+              842325,
+              847400,
+              -0.5988907245692676
+            ],
+            "geometric": 1.0008946931782154
+          },
+          "longtail": {
+            "n": 16,
+            "score": 12818375,
+            "ref": 12848025,
+            "delta": -29650,
+            "WTL": [
+              1,
+              0,
+              15
+            ],
+            "drop_max": -30375,
+            "max_wall": 1.7337261,
+            "cpu": 26.712162,
+            "worst": [
+              "0012",
+              794075,
+              799475,
+              -0.6754432596391413
+            ],
+            "geometric": 0.9976877244896274
+          },
+          "graph-lazy": {
+            "n": 16,
+            "score": 12818375,
+            "ref": 12858850,
+            "delta": -40475,
+            "WTL": [
+              1,
+              0,
+              15
+            ],
+            "drop_max": -41225,
+            "max_wall": 1.7337261,
+            "cpu": 26.712162,
+            "worst": [
+              "0014",
+              838050,
+              844825,
+              -0.8019412304323348
+            ],
+            "geometric": 0.9968643633649775
+          },
+          "early-dual": {
+            "n": 16,
+            "score": 12818375,
+            "ref": 12863625,
+            "delta": -45250,
+            "WTL": [
+              1,
+              0,
+              15
+            ],
+            "drop_max": -45675,
+            "max_wall": 1.7337261,
+            "cpu": 26.712162,
+            "worst": [
+              "0007",
+              822025,
+              828900,
+              -0.8294124743636111
+            ],
+            "geometric": 0.9965289610033591
+          },
+          "early-keepone": {
+            "n": 16,
+            "score": 12818375,
+            "ref": 12859125,
+            "delta": -40750,
+            "WTL": [
+              1,
+              0,
+              15
+            ],
+            "drop_max": -41725,
+            "max_wall": 1.7337261,
+            "cpu": 26.712162,
+            "worst": [
+              "0002",
+              828600,
+              836375,
+              -0.9296069346883873
+            ],
+            "geometric": 0.9968502112681501
+          },
+          "early-shadow": {
+            "n": 16,
+            "score": 12818375,
+            "ref": 12852200,
+            "delta": -33825,
+            "WTL": [
+              1,
+              0,
+              15
+            ],
+            "drop_max": -34950,
+            "max_wall": 1.7337261,
+            "cpu": 26.712162,
+            "worst": [
+              "0002",
+              828600,
+              833875,
+              -0.6325888172687755
+            ],
+            "geometric": 0.9973862616700672
+          }
+        }
+      }
+    }
+  },
+  "dev2": {
+    "inputs": 24,
+    "outputs": 192,
+    "file_sha": "ff308d174907c0f1750d58433752089260bda2da3c360ba9aeded8564456be95",
+    "arms": {
+      "incumbent": {
+        "n": 24,
+        "score": 19137550,
+        "ref": 19218450,
+        "delta": -80900,
+        "WTL": [
+          1,
+          0,
+          23
+        ],
+        "drop_max": -81050,
+        "max_wall": 1.71188493,
+        "cpu": 40.841857,
+        "worst": [
+          "0003",
+          809800,
+          816350,
+          -0.8023519323819395
+        ],
+        "geometric": 0.9958127459236392,
+        "counters": {
+          "tree_area": 743304,
+          "append_pts": 4766,
+          "repack_pts": 7558,
+          "append_complete": 24,
+          "prepare_us": 67043,
+          "append_us": 83254,
+          "repack_us": 4773159,
+          "repack_trials": 10322,
+          "witness_trials": 70629,
+          "witness_kept": 62701,
+          "witness_refresh": 524,
+          "witness_pair": 20477,
+          "witness_regrown": 4687188,
+          "witness_gain": 9874,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 57992,
+          "uphill": 146,
+          "resets": 0,
+          "record_updates": 4415,
+          "certificate_trial": 5040,
+          "certificate_kept": 78,
+          "certificate_bfs": 53557,
+          "certificate_gain": 117,
+          "refreshed_days": 33,
+          "area": 765502
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4600350,
+            "ref": 4611025,
+            "delta": -10675,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -10675,
+            "max_wall": 1.71042278,
+            "cpu": 10.208563,
+            "worst": [
+              "0016",
+              765550,
+              768475,
+              -0.3806239630436914
+            ],
+            "geometric": 0.9976991651378022
+          },
+          "2": {
+            "n": 6,
+            "score": 4775050,
+            "ref": 4798925,
+            "delta": -23875,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -23875,
+            "max_wall": 1.71072802,
+            "cpu": 10.221591,
+            "worst": [
+              "0021",
+              834200,
+              840775,
+              -0.7820165918349109
+            ],
+            "geometric": 0.9950585381978376
+          },
+          "3": {
+            "n": 6,
+            "score": 4911250,
+            "ref": 4934100,
+            "delta": -22850,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -22850,
+            "max_wall": 1.70947671,
+            "cpu": 10.212171999999999,
+            "worst": [
+              "0018",
+              810725,
+              816300,
+              -0.6829596961901219
+            ],
+            "geometric": 0.9953805165242221
+          },
+          "4": {
+            "n": 6,
+            "score": 4850900,
+            "ref": 4874400,
+            "delta": -23500,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -23650,
+            "max_wall": 1.71188493,
+            "cpu": 10.199531,
+            "worst": [
+              "0003",
+              809800,
+              816350,
+              -0.8023519323819395
+            ],
+            "geometric": 0.9951151723793408
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19191175,
+            "delta": -53625,
+            "WTL": [
+              1,
+              0,
+              23
+            ],
+            "drop_max": -53725,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0010",
+              838275,
+              844150,
+              -0.6959663566901586
+            ],
+            "geometric": 0.9971977385735525
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19218450,
+            "delta": -80900,
+            "WTL": [
+              1,
+              0,
+              23
+            ],
+            "drop_max": -81050,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0003",
+              809800,
+              816350,
+              -0.8023519323819395
+            ],
+            "geometric": 0.9958127459236392
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19213675,
+            "delta": -76125,
+            "WTL": [
+              2,
+              0,
+              22
+            ],
+            "drop_max": -77250,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0022",
+              832550,
+              845175,
+              -1.4937734788653234
+            ],
+            "geometric": 0.9960565546280971
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19183625,
+            "delta": -46075,
+            "WTL": [
+              2,
+              0,
+              22
+            ],
+            "drop_max": -48100,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0010",
+              838275,
+              843000,
+              -0.5604982206405706
+            ],
+            "geometric": 0.9975988448643776
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19187525,
+            "delta": -49975,
+            "WTL": [
+              3,
+              0,
+              21
+            ],
+            "drop_max": -52875,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0009",
+              782650,
+              787850,
+              -0.6600241162657894
+            ],
+            "geometric": 0.9973890932307112
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19195450,
+            "delta": -57900,
+            "WTL": [
+              1,
+              0,
+              23
+            ],
+            "drop_max": -59225,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0009",
+              782650,
+              787850,
+              -0.6600241162657894
+            ],
+            "geometric": 0.9969670399747502
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19137550,
+            "ref": 19184575,
+            "delta": -47025,
+            "WTL": [
+              2,
+              0,
+              22
+            ],
+            "drop_max": -49325,
+            "max_wall": 1.71188493,
+            "cpu": 40.841857,
+            "worst": [
+              "0007",
+              781700,
+              786575,
+              -0.6197756094460161
+            ],
+            "geometric": 0.9975380419615589
+          }
+        }
+      },
+      "longtail": {
+        "n": 24,
+        "score": 19191175,
+        "ref": 19218450,
+        "delta": -27275,
+        "WTL": [
+          7,
+          0,
+          17
+        ],
+        "drop_max": -30250,
+        "max_wall": 1.71421103,
+        "cpu": 40.854152,
+        "worst": [
+          "0009",
+          783175,
+          787775,
+          -0.583923074481929
+        ],
+        "geometric": 0.9986111153321562,
+        "counters": {
+          "cache_hit": 25932,
+          "cache_queries": 237898,
+          "cache_records": 195086,
+          "tree_area": 741633,
+          "append_pts": 5077,
+          "repack_pts": 8931,
+          "append_complete": 24,
+          "prepare_us": 67939,
+          "append_us": 87852,
+          "repack_us": 6879732,
+          "repack_trials": 15407,
+          "witness_trials": 206235,
+          "witness_kept": 182027,
+          "witness_refresh": 1492,
+          "virtual_n": 127796,
+          "virtual_same": 106431,
+          "virtual_preserved": 1625708,
+          "witness_pair": 59676,
+          "witness_regrown": 13572925,
+          "witness_gain": 12006,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 175505,
+          "uphill": 381,
+          "resets": 3,
+          "record_updates": 5771,
+          "certificate_trial": 14725,
+          "certificate_kept": 81,
+          "certificate_bfs": 158846,
+          "certificate_gain": 121,
+          "refreshed_days": 27,
+          "area": 767647
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4612450,
+            "ref": 4611025,
+            "delta": 1425,
+            "WTL": [
+              4,
+              0,
+              2
+            ],
+            "drop_max": 450,
+            "max_wall": 1.71197687,
+            "cpu": 10.224909,
+            "worst": [
+              "0000",
+              766250,
+              767025,
+              -0.10103973142987499
+            ],
+            "geometric": 1.00029974887521
+          },
+          "2": {
+            "n": 6,
+            "score": 4786250,
+            "ref": 4798925,
+            "delta": -12675,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -12725,
+            "max_wall": 1.7089454,
+            "cpu": 10.193923,
+            "worst": [
+              "0009",
+              783175,
+              787775,
+              -0.583923074481929
+            ],
+            "geometric": 0.9974006707336646
+          },
+          "3": {
+            "n": 6,
+            "score": 4927375,
+            "ref": 4934100,
+            "delta": -6725,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -9700,
+            "max_wall": 1.70959244,
+            "cpu": 10.210018,
+            "worst": [
+              "0018",
+              812450,
+              816300,
+              -0.47164032831067404
+            ],
+            "geometric": 0.9986326199038432
+          },
+          "4": {
+            "n": 6,
+            "score": 4865100,
+            "ref": 4874400,
+            "delta": -9300,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -9350,
+            "max_wall": 1.71421103,
+            "cpu": 10.225302,
+            "worst": [
+              "0003",
+              813175,
+              816350,
+              -0.38892631836834335
+            ],
+            "geometric": 0.99811370628595
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19137550,
+            "delta": 53625,
+            "WTL": [
+              23,
+              0,
+              1
+            ],
+            "drop_max": 47750,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0019",
+              833000,
+              833100,
+              -0.012003360941059693
+            ],
+            "geometric": 1.0028101361626192
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19218450,
+            "delta": -27275,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -30250,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0009",
+              783175,
+              787775,
+              -0.583923074481929
+            ],
+            "geometric": 0.9986111153321562
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19213675,
+            "delta": -22500,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -26125,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0022",
+              836550,
+              845175,
+              -1.0204987132842347
+            ],
+            "geometric": 0.9988556091722711
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19183625,
+            "delta": 7550,
+            "WTL": [
+              16,
+              0,
+              8
+            ],
+            "drop_max": 4000,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0019",
+              833000,
+              837425,
+              -0.5284055288533263
+            ],
+            "geometric": 1.000402233454118
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19187525,
+            "delta": 3650,
+            "WTL": [
+              14,
+              0,
+              10
+            ],
+            "drop_max": -1800,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0009",
+              783175,
+              787850,
+              -0.5933870660658758
+            ],
+            "geometric": 1.0001918923898006
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19195450,
+            "delta": -4275,
+            "WTL": [
+              9,
+              0,
+              15
+            ],
+            "drop_max": -7525,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0009",
+              783175,
+              787850,
+              -0.5933870660658758
+            ],
+            "geometric": 0.9997686531067226
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19191175,
+            "ref": 19184575,
+            "delta": 6600,
+            "WTL": [
+              15,
+              0,
+              9
+            ],
+            "drop_max": 3575,
+            "max_wall": 1.71421103,
+            "cpu": 40.854152,
+            "worst": [
+              "0009",
+              783175,
+              786225,
+              -0.38792966390028827
+            ],
+            "geometric": 1.0003412596868633
+          }
+        }
+      },
+      "graph-lazy": {
+        "n": 24,
+        "score": 19218450,
+        "ref": 19218450,
+        "delta": 0,
+        "WTL": [
+          0,
+          24,
+          0
+        ],
+        "drop_max": 0,
+        "max_wall": 1.71673761,
+        "cpu": 40.824944,
+        "worst": [
+          "0000",
+          767025,
+          767025,
+          0.0
+        ],
+        "geometric": 1.0,
+        "counters": {
+          "cache_hit": 25159,
+          "cache_queries": 233331,
+          "cache_records": 191383,
+          "early_batch_n": 7774,
+          "early_batch_kept": 847,
+          "early_batch_points": 3233,
+          "early_batch_sync": 1966,
+          "early_follow_n": 0,
+          "early_follow_kept": 0,
+          "early_follow_gain": 0,
+          "early_batch_stop": 0,
+          "early_batch_us": 2072061,
+          "tree_area": 744564,
+          "append_pts": 3717,
+          "repack_pts": 7498,
+          "append_complete": 24,
+          "prepare_us": 72985,
+          "append_us": 75372,
+          "repack_us": 4810631,
+          "repack_trials": 10691,
+          "witness_trials": 225010,
+          "witness_kept": 198792,
+          "witness_refresh": 1753,
+          "virtual_n": 139451,
+          "virtual_same": 117045,
+          "virtual_preserved": 1775170,
+          "batch_try": 7774,
+          "batch_built": 6969,
+          "batch_dp": 17680,
+          "batch_kept": 847,
+          "batch_gain": 3233,
+          "batch_jobs": 4698,
+          "batch_island": 1001,
+          "batch_gate": 727,
+          "batch_sync": 1966,
+          "batch_states": 0,
+          "batch_steps": 360088,
+          "batch_paid": 32917,
+          "batch_skips": 0,
+          "batch_counterfactual": 0,
+          "batch_counter_win": 0,
+          "batch_counter_loss": 0,
+          "batch_counter_delta": 0,
+          "q_stage": 110699,
+          "q_masks": 477470,
+          "q_matched": 4565,
+          "q_kept": 589,
+          "q_gain": 2352,
+          "q_cert": 2329,
+          "split_offered": 4524,
+          "split_raw_positive": 161,
+          "split_direct": 161,
+          "split_recover": 428,
+          "split_new_route": 363,
+          "split_primary_net": -4964,
+          "split_secondary": 7316,
+          "split_shadow": 0,
+          "split_primary_delta": 0,
+          "split_combined_delta": 0,
+          "split_shadow_win": 0,
+          "split_shadow_loss": 0,
+          "split_shadow_us": 0,
+          "witness_pair": 65143,
+          "witness_regrown": 14827792,
+          "witness_gain": 12959,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 191631,
+          "uphill": 445,
+          "resets": 6,
+          "record_updates": 6284,
+          "certificate_trial": 16070,
+          "certificate_kept": 110,
+          "certificate_bfs": 172601,
+          "certificate_gain": 162,
+          "refreshed_days": 46,
+          "area": 768738
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4611025,
+            "ref": 4611025,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.71673761,
+            "cpu": 10.193848,
+            "worst": [
+              "0000",
+              767025,
+              767025,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "2": {
+            "n": 6,
+            "score": 4798925,
+            "ref": 4798925,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.71009065,
+            "cpu": 10.211162,
+            "worst": [
+              "0001",
+              823725,
+              823725,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "3": {
+            "n": 6,
+            "score": 4934100,
+            "ref": 4934100,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.70981288,
+            "cpu": 10.217669,
+            "worst": [
+              "0002",
+              775650,
+              775650,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "4": {
+            "n": 6,
+            "score": 4874400,
+            "ref": 4874400,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.712141,
+            "cpu": 10.202265,
+            "worst": [
+              "0003",
+              816350,
+              816350,
+              0.0
+            ],
+            "geometric": 1.0
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19137550,
+            "delta": 80900,
+            "WTL": [
+              23,
+              0,
+              1
+            ],
+            "drop_max": 74325,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0019",
+              832950,
+              833100,
+              -0.01800504141159509
+            ],
+            "geometric": 1.0042048608972935
+          },
+          "longtail": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19191175,
+            "delta": 27275,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 22600,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0010",
+              841175,
+              844150,
+              -0.35242551679204315
+            ],
+            "geometric": 1.00139081635135
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19213675,
+            "delta": 4775,
+            "WTL": [
+              14,
+              1,
+              9
+            ],
+            "drop_max": 475,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0022",
+              836700,
+              845175,
+              -1.0027509095749454
+            ],
+            "geometric": 1.0002448338861456
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19183625,
+            "delta": 34825,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 29500,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0019",
+              832950,
+              837425,
+              -0.5343762127951734
+            ],
+            "geometric": 1.001793609238333
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19187525,
+            "delta": 30925,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 26850,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0008",
+              753200,
+              754550,
+              -0.17891458485189693
+            ],
+            "geometric": 1.0015829756282242
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19195450,
+            "delta": 23000,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": 18350,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0012",
+              812000,
+              813650,
+              -0.20278989737602116
+            ],
+            "geometric": 1.0011591476970305
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19218450,
+            "ref": 19184575,
+            "delta": 33875,
+            "WTL": [
+              21,
+              0,
+              3
+            ],
+            "drop_max": 29575,
+            "max_wall": 1.71673761,
+            "cpu": 40.824944,
+            "worst": [
+              "0011",
+              814950,
+              815875,
+              -0.11337521066340228
+            ],
+            "geometric": 1.0017325506677657
+          }
+        }
+      },
+      "early-dual": {
+        "n": 24,
+        "score": 19213675,
+        "ref": 19218450,
+        "delta": -4775,
+        "WTL": [
+          9,
+          1,
+          14
+        ],
+        "drop_max": -13250,
+        "max_wall": 1.71665611,
+        "cpu": 40.83122,
+        "worst": [
+          "0018",
+          812000,
+          816300,
+          -0.5267671199313928
+        ],
+        "geometric": 0.9997552260428135,
+        "counters": {
+          "cache_hit": 25535,
+          "cache_queries": 235743,
+          "cache_records": 193375,
+          "turn_rings": 124440,
+          "turn_patch": 1781,
+          "turn_valid": 944,
+          "turn_bfs": 359938,
+          "turn_reuse": 351153,
+          "turn_hard": 830,
+          "turn_checks": 25047619,
+          "turn_admits": 2383387,
+          "turn_switch": 34105,
+          "turn_forcedBoth": 852,
+          "turn_proposed": 78,
+          "turn_cert": 78,
+          "turn_gain": 1420,
+          "turn_cert_gain": 1420,
+          "turn_removed": 424290,
+          "turn_adaptive_offers": 1420,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 956750,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 474634,
+          "turn_proof_us": 2483227,
+          "turn_pick_us": 678680,
+          "turn_timeout": 16,
+          "tree_area": 742877,
+          "append_pts": 4144,
+          "repack_pts": 6912,
+          "append_complete": 24,
+          "prepare_us": 51917,
+          "append_us": 76061,
+          "repack_us": 3005800,
+          "repack_trials": 7001,
+          "witness_trials": 199755,
+          "witness_kept": 176341,
+          "witness_refresh": 1445,
+          "virtual_n": 123814,
+          "virtual_same": 101493,
+          "virtual_preserved": 1571658,
+          "witness_pair": 57732,
+          "witness_regrown": 13142177,
+          "witness_gain": 14614,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 168837,
+          "uphill": 350,
+          "resets": 5,
+          "record_updates": 6804,
+          "certificate_trial": 14264,
+          "certificate_kept": 126,
+          "certificate_bfs": 150625,
+          "certificate_gain": 185,
+          "refreshed_days": 50,
+          "area": 768547
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4609125,
+            "ref": 4611025,
+            "delta": -1900,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -2900,
+            "max_wall": 1.71437544,
+            "cpu": 10.206649,
+            "worst": [
+              "0000",
+              764575,
+              767025,
+              -0.3194159251654116
+            ],
+            "geometric": 0.999594908906855
+          },
+          "2": {
+            "n": 6,
+            "score": 4796200,
+            "ref": 4798925,
+            "delta": -2725,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -3850,
+            "max_wall": 1.71662587,
+            "cpu": 10.214532,
+            "worst": [
+              "0021",
+              836550,
+              840775,
+              -0.5025125628140725
+            ],
+            "geometric": 0.9994844763725304
+          },
+          "3": {
+            "n": 6,
+            "score": 4939150,
+            "ref": 4934100,
+            "delta": 5050,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -3425,
+            "max_wall": 1.71665611,
+            "cpu": 10.202977,
+            "worst": [
+              "0018",
+              812000,
+              816300,
+              -0.5267671199313928
+            ],
+            "geometric": 1.001010163038175
+          },
+          "4": {
+            "n": 6,
+            "score": 4869200,
+            "ref": 4874400,
+            "delta": -5200,
+            "WTL": [
+              1,
+              1,
+              4
+            ],
+            "drop_max": -8150,
+            "max_wall": 1.71107461,
+            "cpu": 10.207062,
+            "worst": [
+              "0015",
+              860575,
+              864525,
+              -0.45689829675255034
+            ],
+            "geometric": 0.998932531027238
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19137550,
+            "delta": 76125,
+            "WTL": [
+              22,
+              0,
+              2
+            ],
+            "drop_max": 63500,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0000",
+              764575,
+              765700,
+              -0.14692438291759036
+            ],
+            "geometric": 1.0039590576996658
+          },
+          "longtail": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19191175,
+            "delta": 22500,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": 13875,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0010",
+              840525,
+              844150,
+              -0.4294260498726499
+            ],
+            "geometric": 1.0011457019585415
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19218450,
+            "delta": -4775,
+            "WTL": [
+              9,
+              1,
+              14
+            ],
+            "drop_max": -13250,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0018",
+              812000,
+              816300,
+              -0.5267671199313928
+            ],
+            "geometric": 0.9997552260428135
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19183625,
+            "delta": 30050,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 20675,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0000",
+              764575,
+              767900,
+              -0.4329990884229695
+            ],
+            "geometric": 1.0015483962523157
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19187525,
+            "delta": 26150,
+            "WTL": [
+              13,
+              1,
+              10
+            ],
+            "drop_max": 17300,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0018",
+              812000,
+              814050,
+              -0.25182728333640325
+            ],
+            "geometric": 1.001337814199829
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19195450,
+            "delta": 18225,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": 8300,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0000",
+              764575,
+              767250,
+              -0.3486477680026079
+            ],
+            "geometric": 1.0009140900106752
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19213675,
+            "ref": 19184575,
+            "delta": 29100,
+            "WTL": [
+              17,
+              2,
+              5
+            ],
+            "drop_max": 20600,
+            "max_wall": 1.71665611,
+            "cpu": 40.83122,
+            "worst": [
+              "0000",
+              764575,
+              766550,
+              -0.2576479029417489
+            ],
+            "geometric": 1.0014873526272965
+          }
+        }
+      },
+      "early-keepone": {
+        "n": 24,
+        "score": 19183625,
+        "ref": 19218450,
+        "delta": -34825,
+        "WTL": [
+          6,
+          0,
+          18
+        ],
+        "drop_max": -39300,
+        "max_wall": 1.7229277,
+        "cpu": 40.861046,
+        "worst": [
+          "0015",
+          859200,
+          864525,
+          -0.6159451722043907
+        ],
+        "geometric": 0.9982096020359955,
+        "counters": {
+          "cache_hit": 25519,
+          "cache_queries": 236966,
+          "cache_records": 194581,
+          "turn_rings": 124440,
+          "turn_patch": 1894,
+          "turn_valid": 985,
+          "turn_bfs": 373088,
+          "turn_reuse": 363939,
+          "turn_hard": 908,
+          "turn_checks": 3459635,
+          "turn_admits": 956332,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 43,
+          "turn_cert": 43,
+          "turn_gain": 777,
+          "turn_cert_gain": 777,
+          "turn_removed": 443866,
+          "turn_adaptive_offers": 0,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 777,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 149542,
+          "turn_two_upper": 0,
+          "turn_geom_us": 445195,
+          "turn_proof_us": 2616202,
+          "turn_pick_us": 161415,
+          "turn_timeout": 2,
+          "tree_area": 742374,
+          "append_pts": 4150,
+          "repack_pts": 7103,
+          "append_complete": 24,
+          "prepare_us": 56531,
+          "append_us": 78358,
+          "repack_us": 3491513,
+          "repack_trials": 7944,
+          "witness_trials": 200165,
+          "witness_kept": 176715,
+          "witness_refresh": 1450,
+          "virtual_n": 124062,
+          "virtual_same": 102447,
+          "virtual_preserved": 1573818,
+          "witness_pair": 57900,
+          "witness_regrown": 13144155,
+          "witness_gain": 13718,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 169541,
+          "uphill": 361,
+          "resets": 4,
+          "record_updates": 6463,
+          "certificate_trial": 14293,
+          "certificate_kept": 107,
+          "certificate_bfs": 151399,
+          "certificate_gain": 161,
+          "refreshed_days": 31,
+          "area": 767345
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4611350,
+            "ref": 4611025,
+            "delta": 325,
+            "WTL": [
+              4,
+              0,
+              2
+            ],
+            "drop_max": -550,
+            "max_wall": 1.71894205,
+            "cpu": 10.221046,
+            "worst": [
+              "0016",
+              767500,
+              768475,
+              -0.12687465434789713
+            ],
+            "geometric": 1.0000623074139365
+          },
+          "2": {
+            "n": 6,
+            "score": 4784200,
+            "ref": 4798925,
+            "delta": -14725,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -14725,
+            "max_wall": 1.71604857,
+            "cpu": 10.2135,
+            "worst": [
+              "0021",
+              835700,
+              840775,
+              -0.603609764800328
+            ],
+            "geometric": 0.9969806042164238
+          },
+          "3": {
+            "n": 6,
+            "score": 4925375,
+            "ref": 4934100,
+            "delta": -8725,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -10550,
+            "max_wall": 1.7229277,
+            "cpu": 10.234785,
+            "worst": [
+              "0018",
+              813000,
+              816300,
+              -0.4042631385520079
+            ],
+            "geometric": 0.998213523956833
+          },
+          "4": {
+            "n": 6,
+            "score": 4862700,
+            "ref": 4874400,
+            "delta": -11700,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -16175,
+            "max_wall": 1.71134525,
+            "cpu": 10.191715,
+            "worst": [
+              "0015",
+              859200,
+              864525,
+              -0.6159451722043907
+            ],
+            "geometric": 0.997584642689942
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19137550,
+            "delta": 46075,
+            "WTL": [
+              22,
+              0,
+              2
+            ],
+            "drop_max": 41350,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0015",
+              859200,
+              861225,
+              -0.23513019245842148
+            ],
+            "geometric": 1.0024069345588995
+          },
+          "longtail": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19191175,
+            "delta": -7550,
+            "WTL": [
+              8,
+              0,
+              16
+            ],
+            "drop_max": -11975,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0017",
+              786775,
+              790325,
+              -0.44918229842153545
+            ],
+            "geometric": 0.9995979282725818
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19218450,
+            "delta": -34825,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -39300,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0015",
+              859200,
+              864525,
+              -0.6159451722043907
+            ],
+            "geometric": 0.9982096020359955
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19213675,
+            "delta": -30050,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -33375,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0022",
+              835800,
+              845175,
+              -1.1092377318306812
+            ],
+            "geometric": 0.9984539975720499
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19187525,
+            "delta": -3900,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -11125,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0001",
+              820625,
+              823900,
+              -0.39749969656511785
+            ],
+            "geometric": 0.9997897435078777
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19195450,
+            "delta": -11825,
+            "WTL": [
+              10,
+              0,
+              14
+            ],
+            "drop_max": -16100,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0017",
+              786775,
+              790875,
+              -0.5184131499920919
+            ],
+            "geometric": 0.9993666743973493
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19183625,
+            "ref": 19184575,
+            "delta": -950,
+            "WTL": [
+              9,
+              0,
+              15
+            ],
+            "drop_max": -7575,
+            "max_wall": 1.7229277,
+            "cpu": 40.861046,
+            "worst": [
+              "0017",
+              786775,
+              789350,
+              -0.32621777411794284
+            ],
+            "geometric": 0.9999390507485733
+          }
+        }
+      },
+      "early-preserve": {
+        "n": 24,
+        "score": 19187525,
+        "ref": 19218450,
+        "delta": -30925,
+        "WTL": [
+          6,
+          0,
+          18
+        ],
+        "drop_max": -32275,
+        "max_wall": 1.71593027,
+        "cpu": 40.889065,
+        "worst": [
+          "0021",
+          836700,
+          840775,
+          -0.4846718801106098
+        ],
+        "geometric": 0.9984195262232456,
+        "counters": {
+          "cache_hit": 25010,
+          "cache_queries": 233687,
+          "cache_records": 191855,
+          "turn_rings": 124440,
+          "turn_patch": 1191,
+          "turn_valid": 1174,
+          "turn_bfs": 402590,
+          "turn_reuse": 393208,
+          "turn_hard": 0,
+          "turn_stable_fit": 1174,
+          "turn_stable_trial": 9110,
+          "turn_checks": 12238704,
+          "turn_admits": 1754442,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 357,
+          "turn_cert": 357,
+          "turn_gain": 2428,
+          "turn_cert_gain": 2428,
+          "turn_removed": 380209,
+          "turn_adaptive_offers": 2428,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 418620,
+          "turn_proof_us": 2712687,
+          "turn_pick_us": 482407,
+          "turn_timeout": 41,
+          "tree_area": 743860,
+          "append_pts": 3450,
+          "repack_pts": 5978,
+          "append_complete": 24,
+          "prepare_us": 52577,
+          "append_us": 72738,
+          "repack_us": 2578032,
+          "repack_trials": 6317,
+          "witness_trials": 206625,
+          "witness_kept": 182239,
+          "witness_refresh": 1495,
+          "virtual_n": 128046,
+          "virtual_same": 105340,
+          "virtual_preserved": 1627510,
+          "witness_pair": 59611,
+          "witness_regrown": 13595639,
+          "witness_gain": 14213,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 174682,
+          "uphill": 420,
+          "resets": 1,
+          "record_updates": 6729,
+          "certificate_trial": 14755,
+          "certificate_kept": 109,
+          "certificate_bfs": 158555,
+          "certificate_gain": 161,
+          "refreshed_days": 40,
+          "area": 767501
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4610475,
+            "ref": 4611025,
+            "delta": -550,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -1900,
+            "max_wall": 1.71593027,
+            "cpu": 10.218468,
+            "worst": [
+              "0000",
+              766025,
+              767025,
+              -0.13037384700629318
+            ],
+            "geometric": 0.999880539177823
+          },
+          "2": {
+            "n": 6,
+            "score": 4790225,
+            "ref": 4798925,
+            "delta": -8700,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -8875,
+            "max_wall": 1.71253498,
+            "cpu": 10.229781000000001,
+            "worst": [
+              "0021",
+              836700,
+              840775,
+              -0.4846718801106098
+            ],
+            "geometric": 0.9982037609417458
+          },
+          "3": {
+            "n": 6,
+            "score": 4925950,
+            "ref": 4934100,
+            "delta": -8150,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -8150,
+            "max_wall": 1.71046368,
+            "cpu": 10.228371,
+            "worst": [
+              "0010",
+              838700,
+              841175,
+              -0.29423128362112694
+            ],
+            "geometric": 0.9983453399250398
+          },
+          "4": {
+            "n": 6,
+            "score": 4860875,
+            "ref": 4874400,
+            "delta": -13525,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -14075,
+            "max_wall": 1.70971135,
+            "cpu": 10.212445,
+            "worst": [
+              "0015",
+              860525,
+              864525,
+              -0.46268181949625786
+            ],
+            "geometric": 0.9972502440769736
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19137550,
+            "delta": 49975,
+            "WTL": [
+              21,
+              0,
+              3
+            ],
+            "drop_max": 44775,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0019",
+              830200,
+              833100,
+              -0.3480974672908421
+            ],
+            "geometric": 1.002617741448156
+          },
+          "longtail": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19191175,
+            "delta": -3650,
+            "WTL": [
+              10,
+              0,
+              14
+            ],
+            "drop_max": -8325,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0010",
+              838700,
+              844150,
+              -0.6456198542913016
+            ],
+            "geometric": 0.999808144425824
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19218450,
+            "delta": -30925,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -32275,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0021",
+              836700,
+              840775,
+              -0.4846718801106098
+            ],
+            "geometric": 0.9984195262232456
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19213675,
+            "delta": -26150,
+            "WTL": [
+              10,
+              1,
+              13
+            ],
+            "drop_max": -28200,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0022",
+              836325,
+              845175,
+              -1.0471204188481686
+            ],
+            "geometric": 0.9986639731558544
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19183625,
+            "delta": 3900,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 625,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0019",
+              830200,
+              837425,
+              -0.86276382959668
+            ],
+            "geometric": 1.0002103007092116
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19195450,
+            "delta": -7925,
+            "WTL": [
+              11,
+              1,
+              12
+            ],
+            "drop_max": -10550,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0017",
+              787750,
+              790875,
+              -0.39513197407934353
+            ],
+            "geometric": 0.9995768419177375
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19187525,
+            "ref": 19184575,
+            "delta": 2950,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -50,
+            "max_wall": 1.71593027,
+            "cpu": 40.889065,
+            "worst": [
+              "0010",
+              838700,
+              841125,
+              -0.2883043542874164
+            ],
+            "geometric": 1.0001493386401141
+          }
+        }
+      },
+      "early-oldfootprint": {
+        "n": 24,
+        "score": 19195450,
+        "ref": 19218450,
+        "delta": -23000,
+        "WTL": [
+          11,
+          0,
+          13
+        ],
+        "drop_max": -24650,
+        "max_wall": 1.71396495,
+        "cpu": 40.871366,
+        "worst": [
+          "0021",
+          836125,
+          840775,
+          -0.5530611638072003
+        ],
+        "geometric": 0.9988421943706983,
+        "counters": {
+          "cache_hit": 25963,
+          "cache_queries": 238337,
+          "cache_records": 195529,
+          "turn_rings": 124440,
+          "turn_patch": 1369,
+          "turn_valid": 1354,
+          "turn_bfs": 444905,
+          "turn_reuse": 434361,
+          "turn_hard": 0,
+          "turn_stable_fit": 1354,
+          "turn_stable_trial": 10462,
+          "turn_checks": 13570294,
+          "turn_admits": 1381660,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 164,
+          "turn_cert": 164,
+          "turn_gain": 700,
+          "turn_cert_gain": 700,
+          "turn_removed": 420116,
+          "turn_adaptive_offers": 700,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 432883,
+          "turn_proof_us": 3033768,
+          "turn_pick_us": 486669,
+          "turn_timeout": 36,
+          "tree_area": 742193,
+          "append_pts": 4829,
+          "repack_pts": 6130,
+          "append_complete": 24,
+          "prepare_us": 51572,
+          "append_us": 84129,
+          "repack_us": 2581961,
+          "repack_trials": 6074,
+          "witness_trials": 205018,
+          "witness_kept": 181163,
+          "witness_refresh": 1484,
+          "virtual_n": 127057,
+          "virtual_same": 104291,
+          "virtual_preserved": 1611928,
+          "witness_pair": 59265,
+          "witness_regrown": 13484491,
+          "witness_gain": 14666,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 173428,
+          "uphill": 409,
+          "resets": 2,
+          "record_updates": 6938,
+          "certificate_trial": 14641,
+          "certificate_kept": 126,
+          "certificate_bfs": 154409,
+          "certificate_gain": 206,
+          "refreshed_days": 58,
+          "area": 767818
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4615775,
+            "ref": 4611025,
+            "delta": 4750,
+            "WTL": [
+              5,
+              0,
+              1
+            ],
+            "drop_max": 3100,
+            "max_wall": 1.71103265,
+            "cpu": 10.223722,
+            "worst": [
+              "0004",
+              743400,
+              743700,
+              -0.04033884630899598
+            ],
+            "geometric": 1.0010153658130396
+          },
+          "2": {
+            "n": 6,
+            "score": 4791725,
+            "ref": 4798925,
+            "delta": -7200,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -7800,
+            "max_wall": 1.70967834,
+            "cpu": 10.207496,
+            "worst": [
+              "0021",
+              836125,
+              840775,
+              -0.5530611638072003
+            ],
+            "geometric": 0.9985512616025759
+          },
+          "3": {
+            "n": 6,
+            "score": 4921675,
+            "ref": 4934100,
+            "delta": -12425,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -13125,
+            "max_wall": 1.71155757,
+            "cpu": 10.213913,
+            "worst": [
+              "0002",
+              772150,
+              775650,
+              -0.4512344485270381
+            ],
+            "geometric": 0.9974590795279594
+          },
+          "4": {
+            "n": 6,
+            "score": 4866275,
+            "ref": 4874400,
+            "delta": -8125,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -8325,
+            "max_wall": 1.71396495,
+            "cpu": 10.226234999999999,
+            "worst": [
+              "0007",
+              784150,
+              787550,
+              -0.43171862103993375
+            ],
+            "geometric": 0.9983465550774524
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19137550,
+            "delta": 57900,
+            "WTL": [
+              23,
+              0,
+              1
+            ],
+            "drop_max": 52700,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0002",
+              772150,
+              773475,
+              -0.17130482562461857
+            ],
+            "geometric": 1.0030421868563744
+          },
+          "longtail": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19191175,
+            "delta": 4275,
+            "WTL": [
+              15,
+              0,
+              9
+            ],
+            "drop_max": -400,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0002",
+              772150,
+              775400,
+              -0.41913850915656914
+            ],
+            "geometric": 1.0002314004270474
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19218450,
+            "delta": -23000,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -24650,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0021",
+              836125,
+              840775,
+              -0.5530611638072003
+            ],
+            "geometric": 0.9988421943706983
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19213675,
+            "delta": -18225,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -20900,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0022",
+              835250,
+              845175,
+              -1.1743130120980827
+            ],
+            "geometric": 0.9990867447867923
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19183625,
+            "delta": 11825,
+            "WTL": [
+              14,
+              0,
+              10
+            ],
+            "drop_max": 7725,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0019",
+              833150,
+              837425,
+              -0.5104934770277958
+            ],
+            "geometric": 1.0006337269581584
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19187525,
+            "delta": 7925,
+            "WTL": [
+              12,
+              1,
+              11
+            ],
+            "drop_max": 4750,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0014",
+              863600,
+              866225,
+              -0.30303904874600107
+            ],
+            "geometric": 1.0004233372208289
+          },
+          "early-preserve-shadow": {
+            "n": 24,
+            "score": 19195450,
+            "ref": 19184575,
+            "delta": 10875,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 8275,
+            "max_wall": 1.71396495,
+            "cpu": 40.871366,
+            "worst": [
+              "0007",
+              784150,
+              786575,
+              -0.3082986364936646
+            ],
+            "geometric": 1.0005727390815478
+          }
+        }
+      },
+      "early-preserve-shadow": {
+        "n": 24,
+        "score": 19184575,
+        "ref": 19218450,
+        "delta": -33875,
+        "WTL": [
+          3,
+          0,
+          21
+        ],
+        "drop_max": -34800,
+        "max_wall": 1.7128526,
+        "cpu": 40.836553,
+        "worst": [
+          "0018",
+          812000,
+          816300,
+          -0.5267671199313928
+        ],
+        "geometric": 0.9982704458723929,
+        "counters": {
+          "cache_hit": 26007,
+          "cache_queries": 239576,
+          "cache_records": 196669,
+          "turn_rings": 124440,
+          "turn_patch": 1202,
+          "turn_valid": 1188,
+          "turn_bfs": 406782,
+          "turn_reuse": 397292,
+          "turn_hard": 0,
+          "turn_stable_fit": 1188,
+          "turn_stable_trial": 9164,
+          "turn_checks": 12346334,
+          "turn_admits": 1818525,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 412,
+          "turn_cert": 412,
+          "turn_gain": 0,
+          "turn_cert_gain": 3253,
+          "turn_removed": 382489,
+          "turn_adaptive_offers": 3253,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 431854,
+          "turn_proof_us": 2748804,
+          "turn_pick_us": 491214,
+          "turn_timeout": 38,
+          "tree_area": 741706,
+          "append_pts": 4999,
+          "repack_pts": 6417,
+          "append_complete": 24,
+          "prepare_us": 51515,
+          "append_us": 90169,
+          "repack_us": 2556517,
+          "repack_trials": 5948,
+          "witness_trials": 200662,
+          "witness_kept": 176917,
+          "witness_refresh": 1452,
+          "virtual_n": 124344,
+          "virtual_same": 102271,
+          "virtual_preserved": 1573104,
+          "witness_pair": 57917,
+          "witness_regrown": 13178520,
+          "witness_gain": 14261,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 169401,
+          "uphill": 392,
+          "resets": 6,
+          "record_updates": 6754,
+          "certificate_trial": 14330,
+          "certificate_kept": 93,
+          "certificate_bfs": 152842,
+          "certificate_gain": 158,
+          "refreshed_days": 44,
+          "area": 767383
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4609825,
+            "ref": 4611025,
+            "delta": -1200,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -1925,
+            "max_wall": 1.7128526,
+            "cpu": 10.196802,
+            "worst": [
+              "0016",
+              767475,
+              768475,
+              -0.1301278506132264
+            ],
+            "geometric": 0.9997297038795194
+          },
+          "2": {
+            "n": 6,
+            "score": 4789900,
+            "ref": 4798925,
+            "delta": -9025,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -9025,
+            "max_wall": 1.70979451,
+            "cpu": 10.212393,
+            "worst": [
+              "0021",
+              836475,
+              840775,
+              -0.5114329041657983
+            ],
+            "geometric": 0.9981590329790143
+          },
+          "3": {
+            "n": 6,
+            "score": 4922600,
+            "ref": 4934100,
+            "delta": -11500,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -11500,
+            "max_wall": 1.70978527,
+            "cpu": 10.212311,
+            "worst": [
+              "0018",
+              812000,
+              816300,
+              -0.5267671199313928
+            ],
+            "geometric": 0.9976734428206788
+          },
+          "4": {
+            "n": 6,
+            "score": 4862250,
+            "ref": 4874400,
+            "delta": -12150,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -13075,
+            "max_wall": 1.71161925,
+            "cpu": 10.215047,
+            "worst": [
+              "0015",
+              860575,
+              864525,
+              -0.45689829675255034
+            ],
+            "geometric": 0.9975211354978647
+          }
+        },
+        "comparators": {
+          "incumbent": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19137550,
+            "delta": 47025,
+            "WTL": [
+              22,
+              0,
+              2
+            ],
+            "drop_max": 42150,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0019",
+              830800,
+              833100,
+              -0.27607730164446176
+            ],
+            "geometric": 1.0024680342351655
+          },
+          "longtail": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19191175,
+            "delta": -6600,
+            "WTL": [
+              9,
+              0,
+              15
+            ],
+            "drop_max": -9650,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0010",
+              841125,
+              844150,
+              -0.35834863472131717
+            ],
+            "geometric": 0.9996588567315817
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19218450,
+            "delta": -33875,
+            "WTL": [
+              3,
+              0,
+              21
+            ],
+            "drop_max": -34800,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0018",
+              812000,
+              816300,
+              -0.5267671199313928
+            ],
+            "geometric": 0.9982704458723929
+          },
+          "early-dual": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19213675,
+            "delta": -29100,
+            "WTL": [
+              5,
+              2,
+              17
+            ],
+            "drop_max": -31075,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0022",
+              836675,
+              845175,
+              -1.0057088768598232
+            ],
+            "geometric": 0.9985148563050802
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19183625,
+            "delta": 950,
+            "WTL": [
+              15,
+              0,
+              9
+            ],
+            "drop_max": -1625,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0019",
+              830800,
+              837425,
+              -0.7911156222945359
+            ],
+            "geometric": 1.0000609529664644
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19187525,
+            "delta": -2950,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": -5375,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0014",
+              863225,
+              866225,
+              -0.3463303414239949
+            ],
+            "geometric": 0.9998506836585853
+          },
+          "early-oldfootprint": {
+            "n": 24,
+            "score": 19184575,
+            "ref": 19195450,
+            "delta": -10875,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -13300,
+            "max_wall": 1.7128526,
+            "cpu": 40.836553,
+            "worst": [
+              "0023",
+              755325,
+              757925,
+              -0.3430418577035965
+            ],
+            "geometric": 0.9994275887607396
+          }
+        }
+      }
+    }
+  },
+  "dev3": {
+    "inputs": 24,
+    "outputs": 192,
+    "file_sha": "3504694ec0553d7b78833be93a14129a05e16a19f8fb194ccf00d7f7c806bd89",
+    "arms": {
+      "longtail": {
+        "n": 24,
+        "score": 19444325,
+        "ref": 19474500,
+        "delta": -30175,
+        "WTL": [
+          5,
+          0,
+          19
+        ],
+        "drop_max": -31950,
+        "max_wall": 1.71072009,
+        "cpu": 40.824987,
+        "worst": [
+          "0008",
+          830925,
+          835100,
+          -0.49994012693090895
+        ],
+        "geometric": 0.9984308621475063,
+        "counters": {
+          "cache_hit": 23875,
+          "cache_queries": 230293,
+          "cache_records": 189160,
+          "tree_area": 752785,
+          "append_pts": 4058,
+          "repack_pts": 8898,
+          "append_complete": 24,
+          "prepare_us": 64430,
+          "append_us": 78396,
+          "repack_us": 6895906,
+          "repack_trials": 15532,
+          "witness_trials": 204273,
+          "witness_kept": 181636,
+          "witness_refresh": 1479,
+          "virtual_n": 126615,
+          "virtual_same": 105855,
+          "virtual_preserved": 1638490,
+          "witness_pair": 59267,
+          "witness_regrown": 13631293,
+          "witness_gain": 12032,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 175037,
+          "uphill": 416,
+          "resets": 2,
+          "record_updates": 5802,
+          "certificate_trial": 14586,
+          "certificate_kept": 90,
+          "certificate_bfs": 159924,
+          "certificate_gain": 118,
+          "refreshed_days": 38,
+          "area": 777773
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4806250,
+            "ref": 4814325,
+            "delta": -8075,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -8925,
+            "max_wall": 1.7097945,
+            "cpu": 10.222010000000001,
+            "worst": [
+              "0008",
+              830925,
+              835100,
+              -0.49994012693090895
+            ],
+            "geometric": 0.9983307306842821
+          },
+          "2": {
+            "n": 6,
+            "score": 4821000,
+            "ref": 4823475,
+            "delta": -2475,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -4250,
+            "max_wall": 1.71072009,
+            "cpu": 10.211597,
+            "worst": [
+              "0021",
+              760025,
+              763200,
+              -0.4160115303983192
+            ],
+            "geometric": 0.9994297884686666
+          },
+          "3": {
+            "n": 6,
+            "score": 4957925,
+            "ref": 4968925,
+            "delta": -11000,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -11000,
+            "max_wall": 1.71020545,
+            "cpu": 10.208764,
+            "worst": [
+              "0022",
+              810800,
+              813700,
+              -0.3563967064028506
+            ],
+            "geometric": 0.9977719266982223
+          },
+          "4": {
+            "n": 6,
+            "score": 4859150,
+            "ref": 4867775,
+            "delta": -8625,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -8725,
+            "max_wall": 1.71069965,
+            "cpu": 10.182616,
+            "worst": [
+              "0003",
+              777900,
+              780975,
+              -0.393738595985782
+            ],
+            "geometric": 0.998191753309069
+          }
+        },
+        "comparators": {
+          "graph-lazy": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19474500,
+            "delta": -30175,
+            "WTL": [
+              5,
+              0,
+              19
+            ],
+            "drop_max": -31950,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0008",
+              830925,
+              835100,
+              -0.49994012693090895
+            ],
+            "geometric": 0.9984308621475063
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19438225,
+            "delta": 6100,
+            "WTL": [
+              14,
+              1,
+              9
+            ],
+            "drop_max": 1600,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0020",
+              745275,
+              747950,
+              -0.35764422755532044
+            ],
+            "geometric": 1.0002907931345901
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19445875,
+            "delta": -1550,
+            "WTL": [
+              12,
+              0,
+              12
+            ],
+            "drop_max": -5050,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0010",
+              797025,
+              800850,
+              -0.4776175313729203
+            ],
+            "geometric": 0.9998897050014608
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19448650,
+            "delta": -4325,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -6350,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0020",
+              745275,
+              748000,
+              -0.36430481283422633
+            ],
+            "geometric": 0.999763793993789
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19430225,
+            "delta": 14100,
+            "WTL": [
+              15,
+              0,
+              9
+            ],
+            "drop_max": 11475,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0020",
+              745275,
+              747200,
+              -0.2576284796573902
+            ],
+            "geometric": 1.0007123182147504
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19436150,
+            "delta": 8175,
+            "WTL": [
+              15,
+              0,
+              9
+            ],
+            "drop_max": 3325,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0020",
+              745275,
+              747000,
+              -0.23092369477911712
+            ],
+            "geometric": 1.0004085667303935
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19444325,
+            "ref": 19464125,
+            "delta": -19800,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -21350,
+            "max_wall": 1.71072009,
+            "cpu": 40.824987,
+            "worst": [
+              "0010",
+              797025,
+              802325,
+              -0.6605801888262208
+            ],
+            "geometric": 0.9989704975675886
+          }
+        }
+      },
+      "graph-lazy": {
+        "n": 24,
+        "score": 19474500,
+        "ref": 19474500,
+        "delta": 0,
+        "WTL": [
+          0,
+          24,
+          0
+        ],
+        "drop_max": 0,
+        "max_wall": 1.71228987,
+        "cpu": 40.840936,
+        "worst": [
+          "0000",
+          791200,
+          791200,
+          0.0
+        ],
+        "geometric": 1.0,
+        "counters": {
+          "cache_hit": 23411,
+          "cache_queries": 228176,
+          "cache_records": 187535,
+          "early_batch_n": 7750,
+          "early_batch_kept": 816,
+          "early_batch_points": 2919,
+          "early_batch_sync": 1971,
+          "early_follow_n": 0,
+          "early_follow_kept": 0,
+          "early_follow_gain": 0,
+          "early_batch_stop": 0,
+          "early_batch_us": 2059455,
+          "tree_area": 755595,
+          "append_pts": 3469,
+          "repack_pts": 7276,
+          "append_complete": 24,
+          "prepare_us": 70773,
+          "append_us": 74714,
+          "repack_us": 4826552,
+          "repack_trials": 10878,
+          "witness_trials": 221165,
+          "witness_kept": 196325,
+          "witness_refresh": 1724,
+          "virtual_n": 137040,
+          "virtual_same": 114973,
+          "virtual_preserved": 1768754,
+          "batch_try": 7750,
+          "batch_built": 7059,
+          "batch_dp": 18395,
+          "batch_kept": 816,
+          "batch_gain": 2919,
+          "batch_jobs": 4795,
+          "batch_island": 997,
+          "batch_gate": 713,
+          "batch_sync": 1971,
+          "batch_states": 0,
+          "batch_steps": 412143,
+          "batch_paid": 33216,
+          "batch_skips": 0,
+          "batch_counterfactual": 0,
+          "batch_counter_win": 0,
+          "batch_counter_loss": 0,
+          "batch_counter_delta": 0,
+          "q_stage": 112234,
+          "q_masks": 507930,
+          "q_matched": 4780,
+          "q_kept": 570,
+          "q_gain": 2163,
+          "q_cert": 2162,
+          "split_offered": 4744,
+          "split_raw_positive": 136,
+          "split_direct": 136,
+          "split_recover": 434,
+          "split_new_route": 340,
+          "split_primary_net": -5767,
+          "split_secondary": 7930,
+          "split_shadow": 0,
+          "split_primary_delta": 0,
+          "split_combined_delta": 0,
+          "split_shadow_win": 0,
+          "split_shadow_loss": 0,
+          "split_shadow_us": 0,
+          "witness_pair": 64156,
+          "witness_regrown": 14751115,
+          "witness_gain": 12640,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 189218,
+          "uphill": 436,
+          "resets": 3,
+          "record_updates": 6271,
+          "certificate_trial": 15795,
+          "certificate_kept": 93,
+          "certificate_bfs": 173773,
+          "certificate_gain": 128,
+          "refreshed_days": 37,
+          "area": 778980
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4814325,
+            "ref": 4814325,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.71228987,
+            "cpu": 10.207775999999999,
+            "worst": [
+              "0000",
+              791200,
+              791200,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "2": {
+            "n": 6,
+            "score": 4823475,
+            "ref": 4823475,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.71148321,
+            "cpu": 10.211106000000001,
+            "worst": [
+              "0001",
+              811375,
+              811375,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "3": {
+            "n": 6,
+            "score": 4968925,
+            "ref": 4968925,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.70931256,
+            "cpu": 10.214186999999999,
+            "worst": [
+              "0002",
+              832550,
+              832550,
+              0.0
+            ],
+            "geometric": 1.0
+          },
+          "4": {
+            "n": 6,
+            "score": 4867775,
+            "ref": 4867775,
+            "delta": 0,
+            "WTL": [
+              0,
+              6,
+              0
+            ],
+            "drop_max": 0,
+            "max_wall": 1.71096409,
+            "cpu": 10.207867,
+            "worst": [
+              "0003",
+              780975,
+              780975,
+              0.0
+            ],
+            "geometric": 1.0
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19444325,
+            "delta": 30175,
+            "WTL": [
+              19,
+              0,
+              5
+            ],
+            "drop_max": 26000,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0009",
+              809425,
+              811200,
+              -0.21881163708086238
+            ],
+            "geometric": 1.001571603915687
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19438225,
+            "delta": 36275,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 31200,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0017",
+              823500,
+              825125,
+              -0.19693985759733357
+            ],
+            "geometric": 1.0018628540619061
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19445875,
+            "delta": 28625,
+            "WTL": [
+              16,
+              0,
+              8
+            ],
+            "drop_max": 24100,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0009",
+              809425,
+              811875,
+              -0.3017705927636616
+            ],
+            "geometric": 1.0014611355770962
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19448650,
+            "delta": 25850,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 21025,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0009",
+              809425,
+              811775,
+              -0.2894890825659857
+            ],
+            "geometric": 1.0013350266871917
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19430225,
+            "delta": 44275,
+            "WTL": [
+              20,
+              0,
+              4
+            ],
+            "drop_max": 39275,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0016",
+              818850,
+              819875,
+              -0.12501905778319333
+            ],
+            "geometric": 1.0022850416125328
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19436150,
+            "delta": 38350,
+            "WTL": [
+              19,
+              0,
+              5
+            ],
+            "drop_max": 30775,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0005",
+              829125,
+              830425,
+              -0.15654634675015267
+            ],
+            "geometric": 1.0019808127511536
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19474500,
+            "ref": 19464125,
+            "delta": 10375,
+            "WTL": [
+              14,
+              0,
+              10
+            ],
+            "drop_max": 5925,
+            "max_wall": 1.71228987,
+            "cpu": 40.840936,
+            "worst": [
+              "0010",
+              799200,
+              802325,
+              -0.3894930358645188
+            ],
+            "geometric": 1.0005404835132217
+          }
+        }
+      },
+      "early-preserve": {
+        "n": 24,
+        "score": 19438225,
+        "ref": 19474500,
+        "delta": -36275,
+        "WTL": [
+          7,
+          0,
+          17
+        ],
+        "drop_max": -37900,
+        "max_wall": 1.71414286,
+        "cpu": 40.84337,
+        "worst": [
+          "0021",
+          758300,
+          763200,
+          -0.6420335429769386
+        ],
+        "geometric": 0.9981406097108467,
+        "counters": {
+          "cache_hit": 23090,
+          "cache_queries": 224656,
+          "cache_records": 184437,
+          "turn_rings": 124069,
+          "turn_patch": 1116,
+          "turn_valid": 1100,
+          "turn_bfs": 391941,
+          "turn_reuse": 383045,
+          "turn_hard": 0,
+          "turn_stable_fit": 1100,
+          "turn_stable_trial": 8508,
+          "turn_checks": 13633144,
+          "turn_admits": 1939504,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 368,
+          "turn_cert": 368,
+          "turn_gain": 2339,
+          "turn_cert_gain": 2339,
+          "turn_removed": 376220,
+          "turn_adaptive_offers": 2339,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 466406,
+          "turn_proof_us": 2598153,
+          "turn_pick_us": 519319,
+          "turn_timeout": 40,
+          "tree_area": 754615,
+          "append_pts": 2763,
+          "repack_pts": 5888,
+          "append_complete": 24,
+          "prepare_us": 54216,
+          "append_us": 70526,
+          "repack_us": 2564913,
+          "repack_trials": 6066,
+          "witness_trials": 204070,
+          "witness_kept": 180837,
+          "witness_refresh": 1476,
+          "virtual_n": 126464,
+          "virtual_same": 104361,
+          "virtual_preserved": 1630018,
+          "witness_pair": 59038,
+          "witness_regrown": 13612228,
+          "witness_gain": 14263,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 173397,
+          "uphill": 409,
+          "resets": 3,
+          "record_updates": 6652,
+          "certificate_trial": 14574,
+          "certificate_kept": 104,
+          "certificate_bfs": 160022,
+          "certificate_gain": 157,
+          "refreshed_days": 43,
+          "area": 777529
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4807700,
+            "ref": 4814325,
+            "delta": -6625,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -7250,
+            "max_wall": 1.7114712,
+            "cpu": 10.212066,
+            "worst": [
+              "0004",
+              826000,
+              829450,
+              -0.4159382723491478
+            ],
+            "geometric": 0.9986786754671223
+          },
+          "2": {
+            "n": 6,
+            "score": 4820200,
+            "ref": 4823475,
+            "delta": -3275,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -4900,
+            "max_wall": 1.70787534,
+            "cpu": 10.20672,
+            "worst": [
+              "0021",
+              758300,
+              763200,
+              -0.6420335429769386
+            ],
+            "geometric": 0.9992591587183113
+          },
+          "3": {
+            "n": 6,
+            "score": 4956425,
+            "ref": 4968925,
+            "delta": -12500,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -13100,
+            "max_wall": 1.71414286,
+            "cpu": 10.205392,
+            "worst": [
+              "0022",
+              809050,
+              813700,
+              -0.5714636844045717
+            ],
+            "geometric": 0.9974925556958162
+          },
+          "4": {
+            "n": 6,
+            "score": 4853900,
+            "ref": 4867775,
+            "delta": -13875,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -13875,
+            "max_wall": 1.71055567,
+            "cpu": 10.219192,
+            "worst": [
+              "0019",
+              803350,
+              808425,
+              -0.6277638618300996
+            ],
+            "geometric": 0.9971335390620958
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19444325,
+            "delta": -6100,
+            "WTL": [
+              9,
+              1,
+              14
+            ],
+            "drop_max": -8875,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0019",
+              803350,
+              807850,
+              -0.5570341028656278
+            ],
+            "geometric": 0.9997092914014745
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19474500,
+            "delta": -36275,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -37900,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0021",
+              758300,
+              763200,
+              -0.6420335429769386
+            ],
+            "geometric": 0.9981406097108467
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19445875,
+            "delta": -7650,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -9625,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0019",
+              803350,
+              808800,
+              -0.6738377843719112
+            ],
+            "geometric": 0.9995990284666397
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19448650,
+            "delta": -10425,
+            "WTL": [
+              11,
+              0,
+              13
+            ],
+            "drop_max": -13050,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0019",
+              803350,
+              807725,
+              -0.5416447429508753
+            ],
+            "geometric": 0.9994731540623806
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19430225,
+            "delta": 8000,
+            "WTL": [
+              13,
+              1,
+              10
+            ],
+            "drop_max": 3400,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0019",
+              803350,
+              805800,
+              -0.3040456689004767
+            ],
+            "geometric": 1.0004214025391949
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19436150,
+            "delta": 2075,
+            "WTL": [
+              12,
+              0,
+              12
+            ],
+            "drop_max": -1750,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0019",
+              803350,
+              806975,
+              -0.4492084637070515
+            ],
+            "geometric": 1.0001177393580063
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19438225,
+            "ref": 19464125,
+            "delta": -25900,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -27950,
+            "max_wall": 1.71414286,
+            "cpu": 40.84337,
+            "worst": [
+              "0019",
+              803350,
+              810600,
+              -0.8943992104613829
+            ],
+            "geometric": 0.9986800882542723
+          }
+        }
+      },
+      "quotient-80": {
+        "n": 24,
+        "score": 19445875,
+        "ref": 19474500,
+        "delta": -28625,
+        "WTL": [
+          8,
+          0,
+          16
+        ],
+        "drop_max": -31075,
+        "max_wall": 1.72568823,
+        "cpu": 40.835131,
+        "worst": [
+          "0022",
+          809175,
+          813700,
+          -0.556101757404448
+        ],
+        "geometric": 0.9985409962252263,
+        "counters": {
+          "cache_hit": 22995,
+          "cache_queries": 225345,
+          "cache_records": 185159,
+          "turn_rings": 124069,
+          "turn_patch": 1722,
+          "turn_valid": 1720,
+          "turn_bfs": 527077,
+          "turn_reuse": 514343,
+          "turn_hard": 0,
+          "turn_stable_fit": 1720,
+          "turn_stable_trial": 13260,
+          "turn_checks": 18010354,
+          "turn_admits": 2495879,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 528,
+          "turn_cert": 528,
+          "turn_gain": 3182,
+          "turn_cert_gain": 3182,
+          "turn_removed": 518092,
+          "turn_adaptive_offers": 3182,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 463515,
+          "turn_proof_us": 1594736,
+          "turn_pick_us": 745548,
+          "turn_timeout": 11,
+          "tree_area": 755668,
+          "append_pts": 2221,
+          "repack_pts": 5704,
+          "append_complete": 24,
+          "prepare_us": 70441,
+          "append_us": 64185,
+          "repack_us": 3055470,
+          "repack_trials": 7137,
+          "witness_trials": 199527,
+          "witness_kept": 176679,
+          "witness_refresh": 1445,
+          "virtual_n": 123662,
+          "virtual_same": 101189,
+          "virtual_preserved": 1589726,
+          "witness_pair": 57806,
+          "witness_regrown": 13279928,
+          "witness_gain": 14242,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 169221,
+          "uphill": 385,
+          "resets": 4,
+          "record_updates": 6707,
+          "certificate_trial": 14247,
+          "certificate_kept": 98,
+          "certificate_bfs": 153966,
+          "certificate_gain": 144,
+          "refreshed_days": 42,
+          "area": 777835
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4807125,
+            "ref": 4814325,
+            "delta": -7200,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -7400,
+            "max_wall": 1.71655579,
+            "cpu": 10.190032,
+            "worst": [
+              "0004",
+              825500,
+              829450,
+              -0.4762191813852512
+            ],
+            "geometric": 0.9985442110219825
+          },
+          "2": {
+            "n": 6,
+            "score": 4823150,
+            "ref": 4823475,
+            "delta": -325,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -2775,
+            "max_wall": 1.71464968,
+            "cpu": 10.210584,
+            "worst": [
+              "0021",
+              759100,
+              763200,
+              -0.5372117400419318
+            ],
+            "geometric": 0.9998763133853693
+          },
+          "3": {
+            "n": 6,
+            "score": 4958175,
+            "ref": 4968925,
+            "delta": -10750,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -12400,
+            "max_wall": 1.72568823,
+            "cpu": 10.237716,
+            "worst": [
+              "0022",
+              809175,
+              813700,
+              -0.556101757404448
+            ],
+            "geometric": 0.9978507357059353
+          },
+          "4": {
+            "n": 6,
+            "score": 4857425,
+            "ref": 4867775,
+            "delta": -10350,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -11425,
+            "max_wall": 1.71096346,
+            "cpu": 10.196799,
+            "worst": [
+              "0015",
+              788850,
+              793025,
+              -0.526465117745345
+            ],
+            "geometric": 0.9978940651803154
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19444325,
+            "delta": 1550,
+            "WTL": [
+              12,
+              0,
+              12
+            ],
+            "drop_max": -2275,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0011",
+              844200,
+              847700,
+              -0.41288191577208977
+            ],
+            "geometric": 1.0001103071648678
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19474500,
+            "delta": -28625,
+            "WTL": [
+              8,
+              0,
+              16
+            ],
+            "drop_max": -31075,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0022",
+              809175,
+              813700,
+              -0.556101757404448
+            ],
+            "geometric": 0.9985409962252263
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19438225,
+            "delta": 7650,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": 2200,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0011",
+              844200,
+              846175,
+              -0.23340325582769106
+            ],
+            "geometric": 1.0004011323760242
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19448650,
+            "delta": -2775,
+            "WTL": [
+              14,
+              0,
+              10
+            ],
+            "drop_max": -6450,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0002",
+              830000,
+              833150,
+              -0.37808317829922666
+            ],
+            "geometric": 0.999874075103442
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19430225,
+            "delta": 15650,
+            "WTL": [
+              14,
+              1,
+              9
+            ],
+            "drop_max": 10000,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0011",
+              844200,
+              846175,
+              -0.23340325582769106
+            ],
+            "geometric": 1.000822703953421
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19436150,
+            "delta": 9725,
+            "WTL": [
+              14,
+              0,
+              10
+            ],
+            "drop_max": 5625,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0004",
+              825500,
+              828950,
+              -0.41618915495506004
+            ],
+            "geometric": 1.000518918963099
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19445875,
+            "ref": 19464125,
+            "delta": -18250,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -20400,
+            "max_wall": 1.72568823,
+            "cpu": 40.835131,
+            "worst": [
+              "0002",
+              830000,
+              832750,
+              -0.33023116181326584
+            ],
+            "geometric": 0.9990806911709619
+          }
+        }
+      },
+      "quotient-120": {
+        "n": 24,
+        "score": 19448650,
+        "ref": 19474500,
+        "delta": -25850,
+        "WTL": [
+          7,
+          0,
+          17
+        ],
+        "drop_max": -28200,
+        "max_wall": 1.73367176,
+        "cpu": 40.864354,
+        "worst": [
+          "0022",
+          808875,
+          813700,
+          -0.5929703822047383
+        ],
+        "geometric": 0.9986667532328231,
+        "counters": {
+          "cache_hit": 23185,
+          "cache_queries": 226821,
+          "cache_records": 186395,
+          "turn_rings": 124069,
+          "turn_patch": 1961,
+          "turn_valid": 1953,
+          "turn_bfs": 651549,
+          "turn_reuse": 636389,
+          "turn_hard": 0,
+          "turn_stable_fit": 1953,
+          "turn_stable_trial": 14860,
+          "turn_checks": 21693452,
+          "turn_admits": 3057259,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 582,
+          "turn_cert": 582,
+          "turn_gain": 3424,
+          "turn_cert_gain": 3424,
+          "turn_removed": 623165,
+          "turn_adaptive_offers": 3424,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 471161,
+          "turn_proof_us": 1888159,
+          "turn_pick_us": 835780,
+          "turn_timeout": 29,
+          "tree_area": 756120,
+          "append_pts": 2010,
+          "repack_pts": 5525,
+          "append_complete": 24,
+          "prepare_us": 52926,
+          "append_us": 66713,
+          "repack_us": 2600789,
+          "repack_trials": 6300,
+          "witness_trials": 203004,
+          "witness_kept": 179764,
+          "witness_refresh": 1469,
+          "virtual_n": 125787,
+          "virtual_same": 103227,
+          "virtual_preserved": 1616106,
+          "witness_pair": 58888,
+          "witness_regrown": 13546029,
+          "witness_gain": 14291,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 172327,
+          "uphill": 388,
+          "resets": 5,
+          "record_updates": 6693,
+          "certificate_trial": 14495,
+          "certificate_kept": 103,
+          "certificate_bfs": 158143,
+          "certificate_gain": 145,
+          "refreshed_days": 42,
+          "area": 777946
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4810625,
+            "ref": 4814325,
+            "delta": -3700,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -5550,
+            "max_wall": 1.70871358,
+            "cpu": 10.20849,
+            "worst": [
+              "0004",
+              827050,
+              829450,
+              -0.2893483633733207
+            ],
+            "geometric": 0.9992567922722606
+          },
+          "2": {
+            "n": 6,
+            "score": 4824725,
+            "ref": 4823475,
+            "delta": 1250,
+            "WTL": [
+              4,
+              0,
+              2
+            ],
+            "drop_max": -1100,
+            "max_wall": 1.71196971,
+            "cpu": 10.21844,
+            "worst": [
+              "0021",
+              760425,
+              763200,
+              -0.3636006289308158
+            ],
+            "geometric": 1.0002083655376088
+          },
+          "3": {
+            "n": 6,
+            "score": 4953950,
+            "ref": 4968925,
+            "delta": -14975,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -15575,
+            "max_wall": 1.73367176,
+            "cpu": 10.232029,
+            "worst": [
+              "0022",
+              808875,
+              813700,
+              -0.5929703822047383
+            ],
+            "geometric": 0.9969695345596866
+          },
+          "4": {
+            "n": 6,
+            "score": 4859350,
+            "ref": 4867775,
+            "delta": -8425,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -8425,
+            "max_wall": 1.71016066,
+            "cpu": 10.205395,
+            "worst": [
+              "0015",
+              788750,
+              793025,
+              -0.5390750606853456
+            ],
+            "geometric": 0.9982352205419842
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19444325,
+            "delta": 4325,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": 1600,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0018",
+              831075,
+              833100,
+              -0.24306805905653928
+            ],
+            "geometric": 1.0002362618126701
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19474500,
+            "delta": -25850,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -28200,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0022",
+              808875,
+              813700,
+              -0.5929703822047383
+            ],
+            "geometric": 0.9986667532328231
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19438225,
+            "delta": 10425,
+            "WTL": [
+              13,
+              0,
+              11
+            ],
+            "drop_max": 6050,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0010",
+              797175,
+              799800,
+              -0.32820705176294096
+            ],
+            "geometric": 1.0005271236505733
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19445875,
+            "delta": 2775,
+            "WTL": [
+              10,
+              0,
+              14
+            ],
+            "drop_max": -375,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0010",
+              797175,
+              800850,
+              -0.4588874321033942
+            ],
+            "geometric": 1.0001259407556347
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19430225,
+            "delta": 18425,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 14650,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0018",
+              831075,
+              833025,
+              -0.23408661204645798
+            ],
+            "geometric": 1.000948748321013
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19436150,
+            "delta": 12500,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 9200,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0018",
+              831075,
+              833275,
+              -0.264018481293693
+            ],
+            "geometric": 1.00064492507178
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19448650,
+            "ref": 19464125,
+            "delta": -15475,
+            "WTL": [
+              10,
+              0,
+              14
+            ],
+            "drop_max": -17650,
+            "max_wall": 1.73367176,
+            "cpu": 40.864354,
+            "worst": [
+              "0010",
+              797175,
+              802325,
+              -0.6418845231047299
+            ],
+            "geometric": 0.9992065161481479
+          }
+        }
+      },
+      "quotient-shadow-120": {
+        "n": 24,
+        "score": 19430225,
+        "ref": 19474500,
+        "delta": -44275,
+        "WTL": [
+          4,
+          0,
+          20
+        ],
+        "drop_max": -45300,
+        "max_wall": 1.73434557,
+        "cpu": 40.863172,
+        "worst": [
+          "0015",
+          788025,
+          793025,
+          -0.6304971470004084
+        ],
+        "geometric": 0.9977201678986883,
+        "counters": {
+          "cache_hit": 22859,
+          "cache_queries": 224238,
+          "cache_records": 184213,
+          "turn_rings": 124069,
+          "turn_patch": 1898,
+          "turn_valid": 1889,
+          "turn_bfs": 630578,
+          "turn_reuse": 615885,
+          "turn_hard": 0,
+          "turn_stable_fit": 1889,
+          "turn_stable_trial": 14376,
+          "turn_checks": 21469411,
+          "turn_admits": 3129732,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 675,
+          "turn_cert": 675,
+          "turn_gain": 0,
+          "turn_cert_gain": 5194,
+          "turn_removed": 597451,
+          "turn_adaptive_offers": 5194,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 449675,
+          "turn_proof_us": 1906646,
+          "turn_pick_us": 854893,
+          "turn_timeout": 28,
+          "tree_area": 752456,
+          "append_pts": 4078,
+          "repack_pts": 6545,
+          "append_complete": 24,
+          "prepare_us": 74663,
+          "append_us": 85155,
+          "repack_us": 2566821,
+          "repack_trials": 6058,
+          "witness_trials": 199822,
+          "witness_kept": 177512,
+          "witness_refresh": 1449,
+          "virtual_n": 123848,
+          "virtual_same": 102306,
+          "virtual_preserved": 1592516,
+          "witness_pair": 57971,
+          "witness_regrown": 13307530,
+          "witness_gain": 14130,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 170035,
+          "uphill": 397,
+          "resets": 2,
+          "record_updates": 6734,
+          "certificate_trial": 14270,
+          "certificate_kept": 98,
+          "certificate_bfs": 154393,
+          "certificate_gain": 139,
+          "refreshed_days": 32,
+          "area": 777209
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4805600,
+            "ref": 4814325,
+            "delta": -8725,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -9750,
+            "max_wall": 1.712294,
+            "cpu": 10.217276,
+            "worst": [
+              "0008",
+              830425,
+              835100,
+              -0.5598131960244279
+            ],
+            "geometric": 0.9982301758068941
+          },
+          "2": {
+            "n": 6,
+            "score": 4816375,
+            "ref": 4823475,
+            "delta": -7100,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -7975,
+            "max_wall": 1.73434557,
+            "cpu": 10.22734,
+            "worst": [
+              "0013",
+              783125,
+              786850,
+              -0.47340662133824596
+            ],
+            "geometric": 0.9984737732952433
+          },
+          "3": {
+            "n": 6,
+            "score": 4954250,
+            "ref": 4968925,
+            "delta": -14675,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -14675,
+            "max_wall": 1.71067748,
+            "cpu": 10.203904,
+            "worst": [
+              "0010",
+              795200,
+              799200,
+              -0.5005005005005003
+            ],
+            "geometric": 0.9970226186131264
+          },
+          "4": {
+            "n": 6,
+            "score": 4854000,
+            "ref": 4867775,
+            "delta": -13775,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -13875,
+            "max_wall": 1.71083231,
+            "cpu": 10.214652,
+            "worst": [
+              "0015",
+              788025,
+              793025,
+              -0.6304971470004084
+            ],
+            "geometric": 0.9971549227861667
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19444325,
+            "delta": -14100,
+            "WTL": [
+              9,
+              0,
+              15
+            ],
+            "drop_max": -16025,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0009",
+              808575,
+              811200,
+              -0.3235946745562157
+            ],
+            "geometric": 0.9992881888213178
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19474500,
+            "delta": -44275,
+            "WTL": [
+              4,
+              0,
+              20
+            ],
+            "drop_max": -45300,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0015",
+              788025,
+              793025,
+              -0.6304971470004084
+            ],
+            "geometric": 0.9977201678986883
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19438225,
+            "delta": -8000,
+            "WTL": [
+              10,
+              1,
+              13
+            ],
+            "drop_max": -10450,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0010",
+              795200,
+              799800,
+              -0.5751437859464859
+            ],
+            "geometric": 0.9995787749661039
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19445875,
+            "delta": -15650,
+            "WTL": [
+              9,
+              1,
+              14
+            ],
+            "drop_max": -17625,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0010",
+              795200,
+              800850,
+              -0.7055004058188152
+            ],
+            "geometric": 0.9991779723319915
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19448650,
+            "delta": -18425,
+            "WTL": [
+              6,
+              0,
+              18
+            ],
+            "drop_max": -20375,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0013",
+              783125,
+              786900,
+              -0.4797305883847969
+            ],
+            "geometric": 0.9990521509491824
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19436150,
+            "delta": -5925,
+            "WTL": [
+              12,
+              0,
+              12
+            ],
+            "drop_max": -8500,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0013",
+              783125,
+              786300,
+              -0.403789902073004
+            ],
+            "geometric": 0.9996964647293453
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19430225,
+            "ref": 19464125,
+            "delta": -33900,
+            "WTL": [
+              5,
+              0,
+              19
+            ],
+            "drop_max": -35075,
+            "max_wall": 1.73434557,
+            "cpu": 40.863172,
+            "worst": [
+              "0010",
+              795200,
+              802325,
+              -0.8880441217711033
+            ],
+            "geometric": 0.9982594192002462
+          }
+        }
+      },
+      "quotient-oldfootprint": {
+        "n": 24,
+        "score": 19436150,
+        "ref": 19474500,
+        "delta": -38350,
+        "WTL": [
+          5,
+          0,
+          19
+        ],
+        "drop_max": -39650,
+        "max_wall": 1.72224382,
+        "cpu": 40.871155,
+        "worst": [
+          "0015",
+          785450,
+          793025,
+          -0.9552031777056214
+        ],
+        "geometric": 0.998023103111411,
+        "counters": {
+          "cache_hit": 23432,
+          "cache_queries": 227360,
+          "cache_records": 186714,
+          "turn_rings": 124069,
+          "turn_patch": 1903,
+          "turn_valid": 1901,
+          "turn_bfs": 566144,
+          "turn_reuse": 552264,
+          "turn_hard": 0,
+          "turn_stable_fit": 1901,
+          "turn_stable_trial": 14786,
+          "turn_checks": 19447935,
+          "turn_admits": 1881481,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 207,
+          "turn_cert": 207,
+          "turn_gain": 716,
+          "turn_cert_gain": 716,
+          "turn_removed": 560469,
+          "turn_adaptive_offers": 716,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 0,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 0,
+          "turn_two_upper": 0,
+          "turn_geom_us": 437077,
+          "turn_proof_us": 1725711,
+          "turn_pick_us": 757926,
+          "turn_timeout": 5,
+          "tree_area": 753360,
+          "append_pts": 3955,
+          "repack_pts": 6581,
+          "append_complete": 24,
+          "prepare_us": 53299,
+          "append_us": 78474,
+          "repack_us": 3554039,
+          "repack_trials": 8225,
+          "witness_trials": 204335,
+          "witness_kept": 181595,
+          "witness_refresh": 1477,
+          "virtual_n": 126624,
+          "virtual_same": 104859,
+          "virtual_preserved": 1624684,
+          "witness_pair": 59356,
+          "witness_regrown": 13626517,
+          "witness_gain": 13550,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 174356,
+          "uphill": 415,
+          "resets": 7,
+          "record_updates": 6429,
+          "certificate_trial": 14591,
+          "certificate_kept": 101,
+          "certificate_bfs": 159565,
+          "certificate_gain": 152,
+          "refreshed_days": 39,
+          "area": 777446
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4809100,
+            "ref": 4814325,
+            "delta": -5225,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -5975,
+            "max_wall": 1.71271112,
+            "cpu": 10.206472999999999,
+            "worst": [
+              "0008",
+              830100,
+              835100,
+              -0.5987306909352119
+            ],
+            "geometric": 0.9989477655878971
+          },
+          "2": {
+            "n": 6,
+            "score": 4820575,
+            "ref": 4823475,
+            "delta": -2900,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -4200,
+            "max_wall": 1.7154381,
+            "cpu": 10.208582,
+            "worst": [
+              "0021",
+              760400,
+              763200,
+              -0.36687631027253476
+            ],
+            "geometric": 0.999356404463404
+          },
+          "3": {
+            "n": 6,
+            "score": 4955050,
+            "ref": 4968925,
+            "delta": -13875,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -13875,
+            "max_wall": 1.71547705,
+            "cpu": 10.218609,
+            "worst": [
+              "0022",
+              809925,
+              813700,
+              -0.4639301954037167
+            ],
+            "geometric": 0.9971979519967403
+          },
+          "4": {
+            "n": 6,
+            "score": 4851425,
+            "ref": 4867775,
+            "delta": -16350,
+            "WTL": [
+              0,
+              0,
+              6
+            ],
+            "drop_max": -16350,
+            "max_wall": 1.72224382,
+            "cpu": 10.237491,
+            "worst": [
+              "0015",
+              785450,
+              793025,
+              -0.9552031777056214
+            ],
+            "geometric": 0.9965929752329304
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19444325,
+            "delta": -8175,
+            "WTL": [
+              9,
+              0,
+              15
+            ],
+            "drop_max": -9900,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0015",
+              785450,
+              790300,
+              -0.6136910034164278
+            ],
+            "geometric": 0.9995916001282069
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19474500,
+            "delta": -38350,
+            "WTL": [
+              5,
+              0,
+              19
+            ],
+            "drop_max": -39650,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0015",
+              785450,
+              793025,
+              -0.9552031777056214
+            ],
+            "geometric": 0.998023103111411
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19438225,
+            "delta": -2075,
+            "WTL": [
+              12,
+              0,
+              12
+            ],
+            "drop_max": -5700,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0015",
+              785450,
+              789275,
+              -0.48462196319406514
+            ],
+            "geometric": 0.9998822745029181
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19445875,
+            "delta": -9725,
+            "WTL": [
+              10,
+              0,
+              14
+            ],
+            "drop_max": -13175,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0010",
+              796750,
+              800850,
+              -0.5119560467003792
+            ],
+            "geometric": 0.999481350174131
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19448650,
+            "delta": -12500,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -14700,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0015",
+              785450,
+              788750,
+              -0.4183835182250406
+            ],
+            "geometric": 0.9993554905884986
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19430225,
+            "delta": 5925,
+            "WTL": [
+              12,
+              0,
+              12
+            ],
+            "drop_max": 2750,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0015",
+              785450,
+              788025,
+              -0.3267662827955986
+            ],
+            "geometric": 1.0003036274322896
+          },
+          "early-keepone": {
+            "n": 24,
+            "score": 19436150,
+            "ref": 19464125,
+            "delta": -27975,
+            "WTL": [
+              7,
+              0,
+              17
+            ],
+            "drop_max": -29925,
+            "max_wall": 1.72224382,
+            "cpu": 40.871155,
+            "worst": [
+              "0010",
+              796750,
+              802325,
+              -0.6948555759823005
+            ],
+            "geometric": 0.998562518144457
+          }
+        }
+      },
+      "early-keepone": {
+        "n": 24,
+        "score": 19464125,
+        "ref": 19474500,
+        "delta": -10375,
+        "WTL": [
+          10,
+          0,
+          14
+        ],
+        "drop_max": -13500,
+        "max_wall": 1.71788708,
+        "cpu": 40.828104,
+        "worst": [
+          "0022",
+          809250,
+          813700,
+          -0.5468846012043782
+        ],
+        "geometric": 0.9994598084514045,
+        "counters": {
+          "cache_hit": 24134,
+          "cache_queries": 233336,
+          "cache_records": 191863,
+          "turn_rings": 124069,
+          "turn_patch": 1897,
+          "turn_valid": 1005,
+          "turn_bfs": 376831,
+          "turn_reuse": 367649,
+          "turn_hard": 890,
+          "turn_checks": 4738736,
+          "turn_admits": 1238327,
+          "turn_switch": 0,
+          "turn_forcedBoth": 0,
+          "turn_proposed": 46,
+          "turn_cert": 46,
+          "turn_gain": 793,
+          "turn_cert_gain": 793,
+          "turn_removed": 456520,
+          "turn_adaptive_offers": 0,
+          "turn_one_offers": 0,
+          "turn_two_offers": 0,
+          "turn_one_flex": 793,
+          "turn_above_flex_n": 0,
+          "turn_above_flex_area": 0,
+          "turn_adaptive_upper": 0,
+          "turn_one_upper": 169238,
+          "turn_two_upper": 0,
+          "turn_geom_us": 468645,
+          "turn_proof_us": 2518798,
+          "turn_pick_us": 209402,
+          "turn_timeout": 4,
+          "tree_area": 753970,
+          "append_pts": 3385,
+          "repack_pts": 6973,
+          "append_complete": 24,
+          "prepare_us": 52225,
+          "append_us": 71836,
+          "repack_us": 3537816,
+          "repack_trials": 8318,
+          "witness_trials": 201944,
+          "witness_kept": 179139,
+          "witness_refresh": 1460,
+          "virtual_n": 125147,
+          "virtual_same": 103360,
+          "virtual_preserved": 1608688,
+          "witness_pair": 58558,
+          "witness_regrown": 13478900,
+          "witness_gain": 14237,
+          "two_lane": 0,
+          "two_lane_exact": 0,
+          "two_lane_gains": 0,
+          "neutral": 171665,
+          "uphill": 406,
+          "resets": 4,
+          "record_updates": 6685,
+          "certificate_trial": 14421,
+          "certificate_kept": 119,
+          "certificate_bfs": 157309,
+          "certificate_gain": 178,
+          "refreshed_days": 59,
+          "area": 778565
+        },
+        "by_d": {
+          "1": {
+            "n": 6,
+            "score": 4811025,
+            "ref": 4814325,
+            "delta": -3300,
+            "WTL": [
+              2,
+              0,
+              4
+            ],
+            "drop_max": -4200,
+            "max_wall": 1.71634834,
+            "cpu": 10.211008,
+            "worst": [
+              "0004",
+              827000,
+              829450,
+              -0.29537645427692993
+            ],
+            "geometric": 0.9993253219306961
+          },
+          "2": {
+            "n": 6,
+            "score": 4823075,
+            "ref": 4823475,
+            "delta": -400,
+            "WTL": [
+              3,
+              0,
+              3
+            ],
+            "drop_max": -2475,
+            "max_wall": 1.71214068,
+            "cpu": 10.22637,
+            "worst": [
+              "0021",
+              761575,
+              763200,
+              -0.21291928721174358
+            ],
+            "geometric": 0.999876202516971
+          },
+          "3": {
+            "n": 6,
+            "score": 4967750,
+            "ref": 4968925,
+            "delta": -1175,
+            "WTL": [
+              4,
+              0,
+              2
+            ],
+            "drop_max": -4300,
+            "max_wall": 1.71291664,
+            "cpu": 10.191585,
+            "worst": [
+              "0022",
+              809250,
+              813700,
+              -0.5468846012043782
+            ],
+            "geometric": 0.9997641219287424
+          },
+          "4": {
+            "n": 6,
+            "score": 4862275,
+            "ref": 4867775,
+            "delta": -5500,
+            "WTL": [
+              1,
+              0,
+              5
+            ],
+            "drop_max": -7675,
+            "max_wall": 1.71788708,
+            "cpu": 10.199141000000001,
+            "worst": [
+              "0007",
+              837600,
+              839900,
+              -0.2738421240623845
+            ],
+            "geometric": 0.9988739013154744
+          }
+        },
+        "comparators": {
+          "longtail": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19444325,
+            "delta": 19800,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 14500,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0022",
+              809250,
+              810800,
+              -0.19116921558953726
+            ],
+            "geometric": 1.0010305633999383
+          },
+          "graph-lazy": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19474500,
+            "delta": -10375,
+            "WTL": [
+              10,
+              0,
+              14
+            ],
+            "drop_max": -13500,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0022",
+              809250,
+              813700,
+              -0.5468846012043782
+            ],
+            "geometric": 0.9994598084514045
+          },
+          "early-preserve": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19438225,
+            "delta": 25900,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 18650,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0013",
+              785325,
+              787375,
+              -0.2603587871090607
+            ],
+            "geometric": 1.00132165621529
+          },
+          "quotient-80": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19445875,
+            "delta": 18250,
+            "WTL": [
+              18,
+              0,
+              6
+            ],
+            "drop_max": 15500,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0023",
+              796775,
+              798925,
+              -0.26911161873768297
+            ],
+            "geometric": 1.0009201547354105
+          },
+          "quotient-120": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19448650,
+            "delta": 15475,
+            "WTL": [
+              14,
+              0,
+              10
+            ],
+            "drop_max": 10325,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0007",
+              837600,
+              839775,
+              -0.25899794587835867
+            ],
+            "geometric": 1.0007941139684626
+          },
+          "quotient-shadow-120": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19430225,
+            "delta": 33900,
+            "WTL": [
+              19,
+              0,
+              5
+            ],
+            "drop_max": 26775,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0023",
+              796775,
+              797950,
+              -0.14725233410615157
+            ],
+            "geometric": 1.00174361570377
+          },
+          "quotient-oldfootprint": {
+            "n": 24,
+            "score": 19464125,
+            "ref": 19436150,
+            "delta": 27975,
+            "WTL": [
+              17,
+              0,
+              7
+            ],
+            "drop_max": 22400,
+            "max_wall": 1.71788708,
+            "cpu": 40.828104,
+            "worst": [
+              "0004",
+              827000,
+              828950,
+              -0.2352373484528658
+            ],
+            "geometric": 1.0014395511842507
+          }
+        }
+      }
+    }
+  }
+}
