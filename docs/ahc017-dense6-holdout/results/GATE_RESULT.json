@@ -1,0 +1,603 @@
+{
+  "cases": 72,
+  "rows": 288,
+  "valid": true,
+  "wall_max": 3.6010896,
+  "natural": {
+    "old14": {
+      "all": {
+        "old": 484328797,
+        "new": 483619902,
+        "delta": -708895,
+        "n": 48,
+        "wtl": [
+          31,
+          0,
+          17
+        ],
+        "geo_ratio": 0.9970713872993691,
+        "without_max_gain": -272024,
+        "worst": [
+          "0018",
+          27352888,
+          28195268,
+          3.0796748043570465
+        ],
+        "exact_ge_0p20Improvement": false,
+        "wins_majority": true,
+        "at_most_2pct_regression": false,
+        "at_most_0p2pct_total_regression": true
+      },
+      "bands": {
+        "D5-13": {
+          "old": 301110605,
+          "new": 301070747,
+          "delta": -39858,
+          "n": 16,
+          "wtl": [
+            9,
+            0,
+            7
+          ],
+          "geo_ratio": 0.9977436796239951,
+          "without_max_gain": 397013,
+          "worst": [
+            "0018",
+            27352888,
+            28195268,
+            3.0796748043570465
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": true,
+          "at_most_2pct_regression": false,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D14-22": {
+          "old": 100627050,
+          "new": 100536551,
+          "delta": -90499,
+          "n": 16,
+          "wtl": [
+            10,
+            0,
+            6
+          ],
+          "geo_ratio": 0.9993274392963046,
+          "without_max_gain": 12573,
+          "worst": [
+            "0003",
+            1899423,
+            1918883,
+            1.024521657366484
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D23-30": {
+          "old": 82591142,
+          "new": 82012604,
+          "delta": -578538,
+          "n": 16,
+          "wtl": [
+            12,
+            0,
+            4
+          ],
+          "geo_ratio": 0.9941501058975258,
+          "without_max_gain": -302795,
+          "worst": [
+            "0061",
+            5279457,
+            5347130,
+            1.2818174293303342
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        }
+      }
+    },
+    "hard": {
+      "all": {
+        "old": 484535732,
+        "new": 483619902,
+        "delta": -915830,
+        "n": 48,
+        "wtl": [
+          19,
+          2,
+          27
+        ],
+        "geo_ratio": 0.9988138436198014,
+        "without_max_gain": -593548,
+        "worst": [
+          "0060",
+          2277029,
+          2310961,
+          1.490187432834622
+        ],
+        "exact_ge_0p20Improvement": false,
+        "wins_majority": false,
+        "at_most_2pct_regression": true,
+        "at_most_0p2pct_total_regression": true
+      },
+      "bands": {
+        "D5-13": {
+          "old": 301694783,
+          "new": 301070747,
+          "delta": -624036,
+          "n": 16,
+          "wtl": [
+            7,
+            1,
+            8
+          ],
+          "geo_ratio": 0.9981107426985267,
+          "without_max_gain": -301754,
+          "worst": [
+            "0069",
+            14789243,
+            14900229,
+            0.7504508513383579
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D14-22": {
+          "old": 100382737,
+          "new": 100536551,
+          "delta": 153814,
+          "n": 16,
+          "wtl": [
+            3,
+            1,
+            12
+          ],
+          "geo_ratio": 1.0019520585939716,
+          "without_max_gain": 169958,
+          "worst": [
+            "0003",
+            1907244,
+            1918883,
+            0.6102522802535981
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D23-30": {
+          "old": 82458212,
+          "new": 82012604,
+          "delta": -445608,
+          "n": 16,
+          "wtl": [
+            9,
+            0,
+            7
+          ],
+          "geo_ratio": 0.9963868503252362,
+          "without_max_gain": -231909,
+          "worst": [
+            "0060",
+            2277029,
+            2310961,
+            1.490187432834622
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        }
+      }
+    },
+    "shadow": {
+      "all": {
+        "old": 484813205,
+        "new": 483619902,
+        "delta": -1193303,
+        "n": 48,
+        "wtl": [
+          27,
+          0,
+          21
+        ],
+        "geo_ratio": 0.9974168669299011,
+        "without_max_gain": -872054,
+        "worst": [
+          "0069",
+          14781194,
+          14900229,
+          0.8053138332397181
+        ],
+        "exact_ge_0p20Improvement": true,
+        "wins_majority": true,
+        "at_most_2pct_regression": true,
+        "at_most_0p2pct_total_regression": true
+      },
+      "bands": {
+        "D5-13": {
+          "old": 301665272,
+          "new": 301070747,
+          "delta": -594525,
+          "n": 16,
+          "wtl": [
+            10,
+            0,
+            6
+          ],
+          "geo_ratio": 0.9981324080176728,
+          "without_max_gain": -273276,
+          "worst": [
+            "0069",
+            14781194,
+            14900229,
+            0.8053138332397181
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D14-22": {
+          "old": 100472121,
+          "new": 100536551,
+          "delta": 64430,
+          "n": 16,
+          "wtl": [
+            5,
+            0,
+            11
+          ],
+          "geo_ratio": 1.0008706121992486,
+          "without_max_gain": 88526,
+          "worst": [
+            "0013",
+            2647431,
+            2666347,
+            0.7145039851841339
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D23-30": {
+          "old": 82675812,
+          "new": 82012604,
+          "delta": -663208,
+          "n": 16,
+          "wtl": [
+            12,
+            0,
+            4
+          ],
+          "geo_ratio": 0.9932624788871665,
+          "without_max_gain": -449522,
+          "worst": [
+            "0017",
+            4076957,
+            4090775,
+            0.3389292553245049
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        }
+      }
+    }
+  },
+  "tight": {
+    "old14": {
+      "all": {
+        "old": 181391814,
+        "new": 181261706,
+        "delta": -130108,
+        "n": 24,
+        "wtl": [
+          15,
+          0,
+          9
+        ],
+        "geo_ratio": 0.9977575355527364,
+        "without_max_gain": 53748,
+        "worst": [
+          "0030",
+          7968528,
+          8189241,
+          2.7698089283240357
+        ],
+        "exact_ge_0p20Improvement": false,
+        "wins_majority": true,
+        "at_most_2pct_regression": false,
+        "at_most_0p2pct_total_regression": true
+      },
+      "bands": {
+        "D5-13": {
+          "old": 93065891,
+          "new": 93144010,
+          "delta": 78119,
+          "n": 8,
+          "wtl": [
+            4,
+            0,
+            4
+          ],
+          "geo_ratio": 0.9988324297996938,
+          "without_max_gain": 261975,
+          "worst": [
+            "0016",
+            15733538,
+            15943327,
+            1.3333873156819553
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D14-22": {
+          "old": 54200409,
+          "new": 54199832,
+          "delta": -577,
+          "n": 8,
+          "wtl": [
+            6,
+            0,
+            2
+          ],
+          "geo_ratio": 0.9982664730956988,
+          "without_max_gain": 144466,
+          "worst": [
+            "0030",
+            7968528,
+            8189241,
+            2.7698089283240357
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": true,
+          "at_most_2pct_regression": false,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D23-30": {
+          "old": 34125514,
+          "new": 33917864,
+          "delta": -207650,
+          "n": 8,
+          "wtl": [
+            5,
+            0,
+            3
+          ],
+          "geo_ratio": 0.9961756673925413,
+          "without_max_gain": -119455,
+          "worst": [
+            "0191",
+            2332476,
+            2356220,
+            1.0179740327445952
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        }
+      }
+    },
+    "hard": {
+      "all": {
+        "old": 181378099,
+        "new": 181261706,
+        "delta": -116393,
+        "n": 24,
+        "wtl": [
+          14,
+          0,
+          10
+        ],
+        "geo_ratio": 0.9990525469196464,
+        "without_max_gain": -7427,
+        "worst": [
+          "0280",
+          2522343,
+          2547946,
+          1.0150483102417063
+        ],
+        "exact_ge_0p20Improvement": false,
+        "wins_majority": true,
+        "at_most_2pct_regression": true,
+        "at_most_0p2pct_total_regression": true
+      },
+      "bands": {
+        "D5-13": {
+          "old": 93009416,
+          "new": 93144010,
+          "delta": 134594,
+          "n": 8,
+          "wtl": [
+            5,
+            0,
+            3
+          ],
+          "geo_ratio": 1.000547262336611,
+          "without_max_gain": 221615,
+          "worst": [
+            "0016",
+            15832454,
+            15943327,
+            0.7002894181786345
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D14-22": {
+          "old": 54422292,
+          "new": 54199832,
+          "delta": -222460,
+          "n": 8,
+          "wtl": [
+            5,
+            0,
+            3
+          ],
+          "geo_ratio": 0.997181616180012,
+          "without_max_gain": -113494,
+          "worst": [
+            "0280",
+            2522343,
+            2547946,
+            1.0150483102417063
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D23-30": {
+          "old": 33946391,
+          "new": 33917864,
+          "delta": -28527,
+          "n": 8,
+          "wtl": [
+            4,
+            0,
+            4
+          ],
+          "geo_ratio": 0.9994317052461923,
+          "without_max_gain": 30855,
+          "worst": [
+            "0191",
+            2339011,
+            2356220,
+            0.735738309909606
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        }
+      }
+    },
+    "shadow": {
+      "all": {
+        "old": 181477598,
+        "new": 181261706,
+        "delta": -215892,
+        "n": 24,
+        "wtl": [
+          13,
+          0,
+          11
+        ],
+        "geo_ratio": 0.9977014591882597,
+        "without_max_gain": -51051,
+        "worst": [
+          "0280",
+          2522353,
+          2547946,
+          1.0146478308151075
+        ],
+        "exact_ge_0p20Improvement": false,
+        "wins_majority": true,
+        "at_most_2pct_regression": true,
+        "at_most_0p2pct_total_regression": true
+      },
+      "bands": {
+        "D5-13": {
+          "old": 92925275,
+          "new": 93144010,
+          "delta": 218735,
+          "n": 8,
+          "wtl": [
+            3,
+            0,
+            5
+          ],
+          "geo_ratio": 1.0014400386796096,
+          "without_max_gain": 297850,
+          "worst": [
+            "0016",
+            15835772,
+            15943327,
+            0.6791901272637624
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": false
+        },
+        "D14-22": {
+          "old": 54577882,
+          "new": 54199832,
+          "delta": -378050,
+          "n": 8,
+          "wtl": [
+            6,
+            0,
+            2
+          ],
+          "geo_ratio": 0.9936872036351819,
+          "without_max_gain": -213209,
+          "worst": [
+            "0280",
+            2522353,
+            2547946,
+            1.0146478308151075
+          ],
+          "exact_ge_0p20Improvement": true,
+          "wins_majority": true,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        },
+        "D23-30": {
+          "old": 33974441,
+          "new": 33917864,
+          "delta": -56577,
+          "n": 8,
+          "wtl": [
+            4,
+            0,
+            4
+          ],
+          "geo_ratio": 0.9979922621750614,
+          "without_max_gain": 15554,
+          "worst": [
+            "0033",
+            7564982,
+            7605740,
+            0.5387719362716314
+          ],
+          "exact_ge_0p20Improvement": false,
+          "wins_majority": false,
+          "at_most_2pct_regression": true,
+          "at_most_0p2pct_total_regression": true
+        }
+      }
+    }
+  },
+  "verify": "all CSV rows require official and independent agreement in bench_resume",
+  "natural_checks": {
+    "old14": {
+      "delta": false,
+      "trim": true,
+      "win": true,
+      "max": false
+    },
+    "shadow": {
+      "delta": true,
+      "trim": true,
+      "win": true,
+      "max": true
+    }
+  },
+  "tight_check": true,
+  "pass": false
+}
