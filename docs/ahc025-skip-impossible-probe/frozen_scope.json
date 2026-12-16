@@ -1,0 +1,33 @@
+{
+  "tag": "low-mid-pre-held",
+  "scope": "mid-D2-D7",
+  "at_utc": "2026-12-16T04:30:51.498865+00:00",
+  "flags": {},
+  "wall_cap_ms": 1320,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "incumbent": {
+    "source": "incumbent.cpp",
+    "source_sha256": "b61ec5445e092b28d16ff380d472e7372e04f9a89981e0d1b16f514ab1c7d7ea",
+    "binary_sha256": "3992f6eb766b209e74773734bf52c1c2efdc890a99a4dd36c4db6c7466124c0f",
+    "build_options": []
+  },
+  "candidate": {
+    "source": "candidate.cpp",
+    "source_sha256": "77f0f12b7151c001d51f155fa690518385239529ba6c97fb3d5224c9fa6fef1f",
+    "binary_sha256": "4ee20356deee36eba56fde4d3a8709aed31b3c9e648ce474d217996ba07f2c79",
+    "build_options": []
+  },
+  "legacy_more": {
+    "source": "engine-probe1.cpp",
+    "source_sha256": "ea762f88d1b1c8330aefd3efde13ec7519b5ef051eea5777eede31b0fdf94f17",
+    "binary_sha256": "48d988bcaf3e076328c7972dcaaf2a24d3e627d8ea6cc4e688c71d9dbe2c3c84",
+    "build_options": [
+      "-DLM_EXTRA=250"
+    ]
+  },
+  "balanced-held_input_manifest": "aae74dfc91fef66155e70803200a5663ae01e93295afbc746e9d996810dee053",
+  "natural-held_input_manifest": "537b3ce0f92c22b23d53e0b20fc5959a71b8aef7c73af0e6479d074327cd7060",
+  "stress_input_manifest": "e881f237645ce9c2d82d3eeb1ddbdba678d4612624de4b29913156f6ff15955a",
+  "high-guard_input_manifest": "c20ef33f1cfbb4c8eee986cfdbda6d122c82e0b5c5b36a6abdac3c218901f526",
+  "timing_input_manifest": "50ad6d37120f73ee4ade742519c3c38a4182cd0e8a49a726fae0d310f6c9c082"
+}
