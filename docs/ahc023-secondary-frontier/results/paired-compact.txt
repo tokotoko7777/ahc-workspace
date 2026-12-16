@@ -1,0 +1,86 @@
+[fixed-shadow] n=12 basis=original
+  original total=9548375 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=1313.206 cpu=10.152835
+  shadow total=9548375 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=1775.805 cpu=14.983149
+  checked total=9543175 delta=-5200 trim=-6625 w/t/l=4/0/8 d=[-1000, 2500, -2350, -4350] min%=-0.3353 median%=-0.0569 same=0 msMax=1101.728 cpu=12.069763
+[fixed-arms] n=12 basis=original
+  original total=9548375 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=1005.122 cpu=9.824635
+  same3 total=9544675 delta=-3700 trim=-5225 w/t/l=4/0/8 d=[-1000, 1100, 75, -3875] min%=-0.2416 median%=-0.0569 same=0 msMax=957.884 cpu=9.998885
+  shape3 total=9543175 delta=-5200 trim=-6625 w/t/l=4/0/8 d=[-1000, 2500, -2350, -4350] min%=-0.3353 median%=-0.0569 same=0 msMax=1100.788 cpu=10.756046
+  repr1 total=9545200 delta=-3175 trim=-4700 w/t/l=4/0/8 d=[-1000, 1100, 75, -3350] min%=-0.1726 median%=-0.0569 same=0 msMax=1108.118 cpu=10.253758
+[cert-fixed] n=24 basis=original
+  original total=19088050 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=915.681 cpu=18.130939
+  loop total=19088050 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=896.453 cpu=18.576330
+  bits total=19088050 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=900.679 cpu=18.432350
+  checked total=19088050 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=868.649 cpu=18.096002
+[joint-fixed] n=12 basis=verify_order
+  verify_order total=9541600 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=1188.951 cpu=12.626664
+  verify_joint total=9542250 delta=+650 trim=-1100 w/t/l=5/3/4 d=[-750, -575, -1300, 3275] min%=-0.1629 median%=+0.0000 same=2 msMax=1158.912 cpu=12.558530
+[bound-fixed] n=12 basis=shape
+  same total=9544675 delta=+1500 trim=-1400 w/t/l=3/7/2 d=[0, -1400, 2425, 475] min%=-0.1917 median%=+0.0000 same=7 msMax=886.764 cpu=9.812047
+  same_bound total=9544675 delta=+1500 trim=-1400 w/t/l=3/7/2 d=[0, -1400, 2425, 475] min%=-0.1917 median%=+0.0000 same=7 msMax=961.761 cpu=10.108104
+  shape total=9543175 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=872.436 cpu=9.726426
+  shape_bound total=9543175 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=930.617 cpu=9.985875
+  shadow total=9543175 delta=+0 trim=+0 w/t/l=0/12/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=12 msMax=930.807 cpu=10.104753
+[dev1] n=24 basis=lazy
+  incumbent total=19414250 delta=-75450 trim=-76150 w/t/l=2/0/22 d=[-13075, -21450, -25800, -15125] min%=-0.9195 median%=-0.3826 same=0 msMax=1714.762 cpu=40.692136
+  longtail total=19474075 delta=-15625 trim=-17875 w/t/l=9/0/15 d=[3525, -3150, -8200, -7800] min%=-0.6522 median%=-0.0846 same=0 msMax=1732.704 cpu=40.802722
+  regraft total=19492975 delta=+3275 trim=-200 w/t/l=10/1/13 d=[500, -2650, 450, 4975] min%=-0.3652 median%=-0.0402 same=0 msMax=1716.953 cpu=40.824603
+  lazy total=19489700 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=1722.076 cpu=40.773149
+  backward total=19489125 delta=-575 trim=-4550 w/t/l=13/0/11 d=[1800, -3475, -1175, 2275] min%=-0.5804 median%=+0.0154 same=0 msMax=1717.356 cpu=40.820029
+  same3 total=19498000 delta=+8300 trim=+4200 w/t/l=14/0/10 d=[3925, -2675, 3725, 3325] min%=-0.4351 median%=+0.0579 same=0 msMax=1714.307 cpu=40.813658
+  shape3 total=19509025 delta=+19325 trim=+15775 w/t/l=17/0/7 d=[2350, 3875, 8275, 4825] min%=-0.2911 median%=+0.0803 same=0 msMax=1734.488 cpu=40.840479
+  repr1 total=19506625 delta=+16925 trim=+11375 w/t/l=16/0/8 d=[800, 9750, 3350, 3025] min%=-0.3871 median%=+0.0683 same=0 msMax=1721.255 cpu=40.814717
+[dev2] n=32 basis=lazy
+  incumbent total=25909500 delta=-102025 trim=-102750 w/t/l=2/0/30 d=[-15325, -14475, -26725, -45500] min%=-1.0878 median%=-0.3742 same=0 msMax=1713.917 cpu=54.484654
+  longtail total=25990950 delta=-20575 trim=-23625 w/t/l=12/0/20 d=[1975, -1675, 650, -21525] min%=-0.7179 median%=-0.0584 same=0 msMax=1713.769 cpu=54.455621
+  regraft total=26009925 delta=-1600 trim=-6550 w/t/l=16/0/16 d=[-25, 7125, -1400, -7300] min%=-0.6190 median%=+0.0077 same=0 msMax=1715.874 cpu=54.447329
+  lazy total=26011525 delta=+0 trim=+0 w/t/l=0/32/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=32 msMax=1716.146 cpu=54.516032
+  lazy_bits total=26016300 delta=+4775 trim=+700 w/t/l=15/0/17 d=[-1875, 875, 12375, -6600] min%=-0.3950 median%=-0.0214 same=0 msMax=1723.435 cpu=54.458591
+  same3 total=26011575 delta=+50 trim=-3250 w/t/l=15/0/17 d=[25, 8375, -4975, -3375] min%=-0.4775 median%=-0.0164 same=0 msMax=1716.229 cpu=54.484658
+  shape3 total=26015225 delta=+3700 trim=-1575 w/t/l=16/0/16 d=[-3425, 6550, 5925, -5350] min%=-0.5891 median%=-0.0047 same=0 msMax=1727.869 cpu=54.461384
+  repr1 total=26016750 delta=+5225 trim=-3250 w/t/l=17/1/14 d=[850, 7250, -5775, 2900] min%=-0.5448 median%=+0.0189 same=0 msMax=1711.390 cpu=54.472900
+  joint_order total=26018300 delta=+6775 trim=-375 w/t/l=14/0/18 d=[3100, 650, -3275, 6300] min%=-0.4019 median%=-0.0376 same=0 msMax=1714.279 cpu=54.517765
+  joint_group total=26017650 delta=+6125 trim=+1325 w/t/l=18/0/14 d=[1125, 5725, -2000, 1275] min%=-0.6081 median%=+0.0312 same=0 msMax=1715.828 cpu=54.439348
+[dev3] n=36 basis=lazy
+  incumbent total=28962075 delta=-106400 trim=-107225 w/t/l=2/1/33 d=[-11900, -25750, -42650, -26100] min%=-1.2577 median%=-0.3259 same=0 msMax=1712.576 cpu=61.230779
+  longtail total=29046900 delta=-21575 trim=-24125 w/t/l=16/3/17 d=[1250, -9025, -15175, 1375] min%=-0.6749 median%=+0.0000 same=0 msMax=1719.279 cpu=61.218649
+  regraft total=29073400 delta=+4925 trim=+1025 w/t/l=19/0/17 d=[3750, -4375, -4200, 9750] min%=-0.2968 median%=+0.0061 same=0 msMax=1714.895 cpu=61.288884
+  lazy total=29068475 delta=+0 trim=+0 w/t/l=0/36/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=36 msMax=1713.903 cpu=61.273750
+  lazy_bits total=29070975 delta=+2500 trim=-1525 w/t/l=18/0/18 d=[4175, -1425, 2725, -2975] min%=-0.3740 median%=-0.0033 same=0 msMax=1713.019 cpu=61.290195
+  same3 total=29077000 delta=+8525 trim=+4875 w/t/l=18/0/18 d=[1625, 4275, 3025, -400] min%=-0.4790 median%=+0.0077 same=0 msMax=1731.504 cpu=61.274762
+  shape3 total=29084500 delta=+16025 trim=+11475 w/t/l=17/1/18 d=[0, 2300, 4875, 8850] min%=-0.3214 median%=-0.0059 same=0 msMax=1730.657 cpu=61.257151
+  repr1 total=29096925 delta=+28450 trim=+22675 w/t/l=23/0/13 d=[8675, 2875, 2500, 14400] min%=-0.2218 median%=+0.0674 same=0 msMax=1716.500 cpu=61.230001
+  shape_exposure total=29095625 delta=+27150 trim=+20650 w/t/l=21/0/15 d=[5700, -1600, 12600, 10450] min%=-0.3889 median%=+0.0901 same=0 msMax=1716.571 cpu=61.254452
+  joint_order total=29077375 delta=+8900 trim=+5350 w/t/l=19/0/17 d=[950, 4175, 650, 3125] min%=-0.7259 median%=+0.0110 same=0 msMax=1718.045 cpu=61.247420
+  joint_group total=29071200 delta=+2725 trim=-2525 w/t/l=18/1/17 d=[-1500, -350, 4975, -400] min%=-0.6378 median%=+0.0061 same=0 msMax=1785.599 cpu=61.290505
+[dev4] n=24 basis=lazy
+  incumbent total=19445325 delta=-105725 trim=-105725 w/t/l=0/0/24 d=[-15775, -17575, -38450, -33925] min%=-1.3852 median%=-0.5106 same=0 msMax=1711.180 cpu=40.857702
+  longtail total=19517975 delta=-33075 trim=-34375 w/t/l=7/1/16 d=[-525, -4600, -15275, -12675] min%=-0.8968 median%=-0.0994 same=0 msMax=1729.163 cpu=40.867095
+  regraft total=19554525 delta=+3475 trim=-250 w/t/l=13/0/11 d=[-250, 3575, -3375, 3525] min%=-0.4607 median%=+0.0309 same=0 msMax=1711.626 cpu=40.840713
+  lazy total=19551050 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=1713.815 cpu=40.871337
+  lazy_bits total=19550525 delta=-525 trim=-4775 w/t/l=10/0/14 d=[175, -425, 1700, -1975] min%=-0.3962 median%=-0.0152 same=0 msMax=1714.457 cpu=40.894421
+  same_plain total=19543800 delta=-7250 trim=-11075 w/t/l=11/0/13 d=[-1450, -5700, 200, -300] min%=-0.5568 median%=-0.0107 same=0 msMax=1713.085 cpu=40.880594
+  shape_plain total=19544800 delta=-6250 trim=-10675 w/t/l=13/0/11 d=[550, -4525, -50, -2225] min%=-0.8059 median%=+0.0399 same=0 msMax=1712.646 cpu=40.815011
+  same3 total=19556375 delta=+5325 trim=+1425 w/t/l=14/0/10 d=[4125, -2175, 8250, -4875] min%=-0.6740 median%=+0.0344 same=0 msMax=1717.666 cpu=40.840985
+  shape3 total=19553975 delta=+2925 trim=-725 w/t/l=14/0/10 d=[1425, -3425, 1725, 3200] min%=-0.5011 median%=+0.0578 same=0 msMax=1711.616 cpu=40.859511
+  shape_exposure total=19569875 delta=+18825 trim=+13025 w/t/l=14/0/10 d=[3875, -5375, 12800, 7525] min%=-0.4279 median%=+0.0444 same=0 msMax=1714.031 cpu=40.854608
+  joint_group total=19557950 delta=+6900 trim=+1825 w/t/l=12/0/12 d=[3300, -2275, 6950, -1075] min%=-0.5659 median%=+0.0186 same=0 msMax=1710.802 cpu=40.878444
+[dev5] n=24 basis=lazy
+  incumbent total=19611800 delta=-74050 trim=-75625 w/t/l=2/0/22 d=[-13650, -16175, -20900, -23325] min%=-0.9116 median%=-0.3608 same=0 msMax=1712.226 cpu=40.895741
+  longtail total=19674025 delta=-11825 trim=-15175 w/t/l=11/0/13 d=[-1225, -1575, -1500, -7525] min%=-0.4343 median%=-0.0226 same=0 msMax=1720.311 cpu=40.873978
+  regraft total=19693800 delta=+7950 trim=+3325 w/t/l=13/0/11 d=[-5050, 7075, 5725, 200] min%=-0.4679 median%=+0.0232 same=0 msMax=1711.029 cpu=40.893925
+  lazy total=19685850 delta=+0 trim=+0 w/t/l=0/24/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=24 msMax=1710.611 cpu=40.867766
+  lazy_bits total=19684150 delta=-1700 trim=-5400 w/t/l=12/0/12 d=[975, 1100, -950, -2825] min%=-0.3641 median%=+0.0018 same=0 msMax=1715.882 cpu=40.913358
+  repr1 total=19687400 delta=+1550 trim=-775 w/t/l=12/0/12 d=[-800, 425, 1125, 800] min%=-0.3136 median%=+0.0018 same=0 msMax=1740.241 cpu=40.921499
+  same3 total=19692125 delta=+6275 trim=+2000 w/t/l=16/0/8 d=[-250, 3625, 4200, -1300] min%=-0.5259 median%=+0.0542 same=0 msMax=1713.236 cpu=40.885941
+  shape3 total=19695275 delta=+9425 trim=+6025 w/t/l=14/1/9 d=[575, -1375, 9050, 1175] min%=-0.4429 median%=+0.0579 same=0 msMax=1713.507 cpu=40.911424
+  shape_exposure total=19682025 delta=-3825 trim=-6625 w/t/l=12/0/12 d=[-2275, 3550, 3425, -8525] min%=-0.4045 median%=-0.0088 same=0 msMax=1712.257 cpu=40.890372
+  seed_first total=19687575 delta=+1725 trim=-1275 w/t/l=13/0/11 d=[-1025, -1425, 3800, 375] min%=-0.4299 median%=+0.0249 same=0 msMax=1711.466 cpu=40.891291
+  seed_half total=19693200 delta=+7350 trim=+3700 w/t/l=15/0/9 d=[-6275, 5750, 6650, 1225] min%=-0.5348 median%=+0.0253 same=0 msMax=1737.448 cpu=40.878770
+[seed-order] n=16 basis=lazy
+  longtail total=13093425 delta=-31525 trim=-32175 w/t/l=2/0/14 d=[-2500, -9550, -7400, -12075] min%=-0.7306 median%=-0.2394 same=0 msMax=1719.507 cpu=27.273767
+  lazy total=13124950 delta=+0 trim=+0 w/t/l=0/16/0 d=[0, 0, 0, 0] min%=+0.0000 median%=+0.0000 same=16 msMax=1712.062 cpu=27.245609
+  repr1 total=13121300 delta=-3650 trim=-7525 w/t/l=6/0/10 d=[-1575, -3425, -1400, 2750] min%=-0.5888 median%=-0.0346 same=0 msMax=1712.738 cpu=27.233891
+  shape3 total=13115700 delta=-9250 trim=-12175 w/t/l=5/0/11 d=[-1825, -3700, -6500, 2775] min%=-0.2974 median%=-0.0854 same=0 msMax=1720.941 cpu=27.223971
+  seed_first total=13114550 delta=-10400 trim=-11475 w/t/l=5/0/11 d=[-2475, -3400, -975, -3550] min%=-0.2798 median%=-0.0849 same=0 msMax=1712.425 cpu=27.245290
+  seed_half total=13123350 delta=-1600 trim=-3925 w/t/l=9/0/7 d=[150, -4975, 3775, -550] min%=-0.3675 median%=+0.0317 same=0 msMax=1711.043 cpu=27.243986

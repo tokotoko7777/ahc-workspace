@@ -1,0 +1,38 @@
+    ahc_calendar_upper::Upper calendarUpper;
+    bool calendarReady=false;
+    int frontBoundSkipped=0,frontBoundTight=0,frontBoundChecked=0;
+    long long frontBoundUs=0,frontBoundBuildUs=0;
+    int frontUpper(const vector<int>& cells,const BatchPlan& plan,int lo,int hi){
+        const auto start=Clock::now();
+        if(!calendarReady){
+            vector<ahc_calendar_upper::Crop> types;
+            types.reserve(crops.size());
+            for(auto q:crops)types.push_back({q.start,q.end});
+            calendarUpper=ahc_calendar_upper::Upper(t,types);
+            calendarReady=true;
+            frontBoundBuildUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-start).count();
+        }
+        int gain=max(0,plan.value);
+        for(int v:cells){
+            // The actual intervals are inclusive. An extra job can only
+            // fit inside one maximal physically vacant interval.
+            uint64_t occupied=0;
+            auto cover=[&](Slot x){
+                const int s=max(lo,x.p),d=min(hi,crops[x.id].end);
+                if(s<=d){
+                    assert(d>=lo&&d-lo<64);
+                    occupied|=((uint64_t(1)<<(d-s+1))-1)<<(s-lo);
+                }
+            };
+            for(auto q:lanes[v])cover(q);
+            for(auto [z,q]:plan.jobs)if(z==v)cover(q);
+            int a=lo;
+            for(int d=lo;d<=hi;++d)if(occupied>>(d-lo)&1){
+                if(a<d)gain+=calendarUpper.relaxed(a,d-1);
+                a=d+1;
+            }
+            if(a<=hi)gain+=calendarUpper.relaxed(a,hi);
+        }
+        frontBoundUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-start).count();
+        return gain;
+    }

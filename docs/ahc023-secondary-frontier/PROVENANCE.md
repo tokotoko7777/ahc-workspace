@@ -1,0 +1,5 @@
+# どのコード・資料を見たか
+対象は終了済みAHC023。公式問題、公式Rust採点器と生成器、公式の順位と得点、ユーザーの自己リポジトリの研究ログだけ。公開された他参加者のコード・提出・解説・動画・個別トレースは見ていない。実装はAstra6.3 Ultra(max)。Git書込みと外部提出は行わない。
+正式最良は parents/incumbent.cpp（SHA68181d48bad6aeff93d14e5730572c6f5cd7c19d60cdd595bae8b20dbe748ef9）。同時間の首要対照は parents/graph-lazy.cpp（前スライス候補SHA ae6d152f67e6fc1980721754b7c6bd55c368a1bb62cab9fa423300402b328e80）、同時間longtail（a53f883a…）、前向き元regraft、整数採点の独立再生。同じ公式本番条件については OFFICIAL_EVIDENCE.md。前スライスの検証112含む全280種、以前に使った種、真正2,000種を今回の開発・保留の候補から除いた。
+
+開始時の公開枝先頭（読取りのみ）: main 9fb81532ac1f2092309b1e2887756e6c590c9c4d、research/ahc-playbook abd6b2cc38360d57a95f26a14d59f5abdee7220c。関連枝 interval-grid 52f76e1f5e905e5f4f11f0613285760073967281、phase-windows 2b4a9d…、sibling-flow ac291d53…。AHC023のPRタイトル検索0件。Gitへの書込みはしていない。

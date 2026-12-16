@@ -1,0 +1,53 @@
+    int certMaskTrials=0,certMaskCover=0,certMaskTarget=0,certMaskExact=0,certMaskPaths=0;
+    long long certMaskSignalUs=0;
+    Mask candidateDirty(const JobList& added) const {
+        Mask dirty{};
+        for(auto [v,z]:added){
+            const int day=crops[z.id].end;
+            if constexpr(AF_CERT_BITS&&A23_WCACHE){
+                auto low=[](int j)->uint64_t{
+                    if(j<=0)return 0;
+                    if(j>=64)return ~uint64_t(0);
+                    return (uint64_t(1)<<j)-1;
+                };
+                const auto& need=neededWitness[v];
+                const auto& blocked=blockedWitness[v];
+                dirty.a|=need.a&(low(day)&~low(z.p));
+                dirty.b|=need.b&(low(day-64)&~low(z.p-64));
+                if(blocked.has(z.p-1))dirty.set(z.p-1);
+                if(blocked.has(day))dirty.set(day);
+            }else{
+                if(!witness[z.p-1].reachable(v))dirty.set(z.p-1);
+                if(!witness[day].reachable(v))dirty.set(day);
+                for(int d=z.p;d<day;++d)
+                    if(!witness[d].canBlock(v))dirty.set(d);
+            }
+        }
+        return dirty;
+    }
+    void repairAdded(const JobList& jobs,int p,int hi,Rng& rng,vector<pair<int,Witness>>* save=nullptr){
+        const auto start=Clock::now();
+        const Mask dirty=candidateDirty(jobs);
+        const auto end=Clock::now();
+        certMaskSignalUs+=chrono::duration_cast<chrono::microseconds>(end-start).count();
+        ++certMaskTrials;
+        certMaskCover+=hi-p+2;
+        certMaskTarget+=jobs.size()*2;
+        for(auto [v,z]:jobs)certMaskTarget+=crops[z.id].end-z.p;
+        if constexpr(AF_CERT_ASSERT){
+            for(int d=p-1;d<=hi;++d){
+                bool invalid=false;
+                for(int v=0;v<n;++v){
+                    if(((d<t&&demand[0][d+1][v])||(d>0&&demand[1][d][v]))&&!witness[d].reachable(v)){
+                        invalid=true;break;
+                    }
+                }
+                assert(invalid==dirty.has(d));
+                ++certMaskExact;
+            }
+        }
+        for(int d=p-1;d<=hi;++d)if(dirty.has(d)){
+            if(save)save->emplace_back(d,witness[d]);
+            recertify(d,rng.next());++realCerts;++certMaskPaths;
+        }
+    }

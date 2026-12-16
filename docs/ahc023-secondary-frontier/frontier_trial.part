@@ -1,0 +1,174 @@
+    struct FrontierTrial {
+        int value=0,primary=0,recert=0,lanesExamined=0;
+        bool complete=true;
+        JobList secondary;
+        Rng after;
+    };
+    int frontOffers=0,frontTry=0,frontRepack=0,frontChosen=0,frontNonPrimary=0,frontNoGraph=0;
+    int frontN=0,frontMulti=0,frontCompare=0,frontDelta=0,frontTrimmed=0,frontWin=0,frontLoss=0;
+    int frontSameW=0,frontDiverseW=0,frontBaseGain=0,frontSameGain=0,frontOtherGain=0;
+    int frontPrimaryGap=0,frontSecondary=0,frontTrialCert=0,frontTrialCancel=0,frontCheck=0;
+    long long frontPoolUs=0,frontTrialsUs=0,frontRestoreUs=0,frontInstallUs=0;
+    uint64_t frontDigest(){
+        uint64_t a=0x2bf6c31ce0441b7dULL;
+        auto add=[&](uint64_t z){a^=z+0x9e3779b97f4a7c15ULL+(a<<6)+(a>>2);};
+        for(int v=0;v<n;++v){
+            add(v);
+            for(auto q:lanes[v]){add(q.id);add(q.p);}
+        }
+        for(auto x:used)add(x);
+        for(int d=0;d<=t;++d){
+            const auto& x=witness[d];
+            for(int v=0;v<n;++v){
+                add(blocked[1][d][v]);add(demand[1][d][v]);add(demand[0][d][v]);
+                add(x.cover[v]);add(x.posDemand[0][v]);add(x.posDemand[1][v]);add(x.par[v]);
+            }
+        }
+        return a;
+    }
+    inline void frontAdd(int v,Slot q){witnessPaint(v,q,1);lanes[v].push_back(q);}
+    inline void frontUndo(int v,Slot q){
+        assert(!lanes[v].empty()&&lanes[v].back().id==q.id&&lanes[v].back().p==q.p);
+        lanes[v].pop_back();witnessPaint(v,q,-1);
+    }
+    FrontierTrial frontTrial(const BatchPlan& p,const vector<int>& cells,int lo,int hi,
+                             Rng draw,Clock::time_point stop,int order,bool verify) {
+        const auto start=Clock::now();
+        vector<pair<int,Witness>> backup;
+        const uint64_t before=verify?frontDigest():0;
+        FrontierTrial tr;
+        tr.primary=max(0,p.value);
+        tr.value=tr.primary;
+        if(Clock::now()>=stop){tr.complete=false;return tr;}
+        if(!p.jobs.empty()){
+            int first=hi,last=lo;
+            for(auto [v,z]:p.jobs){
+                frontAdd(v,z);
+                first=min(first,z.p);last=max(last,crops[z.id].end);
+            }
+            repairBatchCert(first,last,draw,&backup);
+            tr.recert=backup.size();
+        }
+        // Same number of lane pack calls for same-order / diversity
+        // arms. Q0 follows the parent's ordinary sequence.
+        const int N=cells.size();
+        for(int i=0;i<N;++i){
+            if(Clock::now()>=stop){tr.complete=false;break;}
+            const int pos=order==0?i:order==1?N-1-i:(i+N/2)%N;
+            const int v=cells[pos];
+            auto [val,extra]=witnessProposal(v,lo,hi,0);
+            ++tr.lanesExamined;
+            tr.value+=val;
+            for(auto q:extra){frontAdd(v,q);tr.secondary.emplace_back(v,q);}
+        }
+        tr.after=draw;
+        if(verify){
+            const auto now=tasks();
+            assert(exact_valid(root,t,crops,graph,now));
+        }
+        const auto inverse=Clock::now();
+        for(auto it=tr.secondary.rbegin();it!=tr.secondary.rend();++it)frontUndo(it->first,it->second);
+        restoreBatchCert(backup);
+        for(auto it=p.jobs.rbegin();it!=p.jobs.rend();++it)frontUndo(it->first,it->second);
+        if(verify){const auto after=frontDigest();assert(before==after);++frontCheck;}
+        const auto end=Clock::now();
+        frontRestoreUs+=chrono::duration_cast<chrono::microseconds>(end-inverse).count();
+        frontTrialsUs+=chrono::duration_cast<chrono::microseconds>(end-start).count();
+        frontRepack+=tr.lanesExamined;frontTrialCert+=tr.recert;frontTrialCancel+=!tr.complete;
+        ++frontTry;
+        return tr;
+    }
+    void frontCommit(const BatchPlan& p,const FrontierTrial& s,const Rng& seed,int lo,int hi){
+        const auto init=Clock::now();
+        auto draw=seed;
+        if(!p.jobs.empty()){
+            int first=hi,last=lo;
+            for(auto [v,z]:p.jobs){
+                frontAdd(v,z);first=min(first,z.p);last=max(last,crops[z.id].end);
+            }
+            repairBatchCert(first,last,draw);
+        }
+        assert(draw.state==s.after.state);
+        for(auto [v,z]:s.secondary)frontAdd(v,z);
+        frontInstallUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-init).count();
+    }
+    int frontBatch(const vector<int>& cells,const vector<vector<Slot>>& saved,int lo,int hi,int paid,
+                   int door,int plant,Rng& rng,Clock::time_point stop,bool observations) {
+        const auto start=Clock::now();
+        vector<BatchPlan> options;
+        if(plant<hi-2)options=collectGraphFrontier(cells,plant,hi,door,stop);
+        for(auto& x:options)if(x.value+36<=paid)x.value=-1;
+        erase_if(options,[](auto const& x){return x.value<0;});
+        const auto got=Clock::now();
+        frontPoolUs+=chrono::duration_cast<chrono::microseconds>(got-start).count();
+        frontOffers+=options.size();
+        if(!options.empty())++frontN;
+        if(options.size()>1)++frontMulti;
+        const int K=max(1,int(options.size()));
+        const Rng seed=rng;
+        const BatchPlan noGraph{};
+        const bool checked=AF_TEST_TRIAL && (observations || frontCheck<55);
+        if(observations){
+            // "Same shape" and "changed shape" share actual initial region,
+            // crops and RNG for every measured pair. Only A's trajectory is
+            // applied by the caller after the shadow branch returns.
+            if(K<=1)return 0;
+            if(frontCompare>=54)return 0;
+            int plain=paid,changed=paid,first=paid;
+            for(int j=0;j<K;++j){
+                auto x=frontTrial(options.front(),cells,lo,hi,seed,stop,j,checked);
+                if(!x.complete)return 0;
+                plain=max(plain,x.value);
+                if(j==0)first=max(first,x.value);
+            }
+            for(int j=0;j<K;++j){
+                auto x=frontTrial(options[j],cells,lo,hi,seed,stop,j,checked);
+                if(!x.complete)return 0;
+                changed=max(changed,x.value);
+            }
+            ++frontCompare;
+            frontBaseGain+=first-paid;frontSameGain+=plain-paid;frontOtherGain+=changed-paid;
+            const int delta=changed-plain;
+            frontDelta+=delta;frontWin+=delta>0;frontLoss+=delta<0;
+            return 0;
+        }
+        FrontierTrial selected;
+        int best=paid,best_j=-1;
+        const int last=AF_MODE==3?1:K;
+        for(int j=0;j<last;++j){
+            if(j&&Clock::now()>=stop)break;
+            const bool diverse=AF_MODE==2;
+            const auto& p=options.empty()?noGraph:diverse?options[j]:options.front();
+            auto x=frontTrial(p,cells,lo,hi,seed,stop,j,checked);
+            if(!x.complete)break;
+            if(x.value>best){best=x.value;best_j=j;selected=std::move(x);}
+        }
+        if(best_j<0){
+            for(int j=0;j<int(cells.size());++j){
+                const int v=cells[j];
+                for(auto z:saved[j])if(z.p>=lo&&crops[z.id].end<=hi)witnessPaint(v,z,1);
+                lanes[v]=saved[j];
+            }
+            return 0;
+        }
+        const auto& p=options.empty()?noGraph:(AF_MODE==2?options[best_j]:options.front());
+        frontCommit(p,selected,seed,lo,hi);rng=selected.after;
+        if constexpr(A23_BATCH_CHECK){const auto now=tasks();assert(exact_valid(root,t,crops,graph,now));}
+        ++frontChosen;
+        frontNonPrimary+=(AF_MODE==2&&best_j>0);
+        frontNoGraph+=p.jobs.empty();
+        frontPrimaryGap+=options.empty()?0:options.front().value-p.value;
+        frontSecondary+=best-max(0,p.value);
+        if(!p.jobs.empty()){
+            ++realKept;realValue+=best-paid;splitPrimaryKept+=p.value>paid;splitRecovered+=p.value<=paid;
+            splitWithNewPath+=selected.recert!=0;splitPrimaryNet+=p.value-paid;splitSecondaryNet+=best-p.value;
+        }
+        if(any_of(p.jobs.begin(),p.jobs.end(),[&](auto x){return x.first==door;})||
+           any_of(selected.secondary.begin(),selected.secondary.end(),[&](auto x){return x.first==door;}))++batchGate;
+        ++batchWin;batchValue+=best-paid;batchJobs+=p.jobs.size()+selected.secondary.size();
+        batchPaid+=paid;batchSizes+=p.sync;
+#if A23_EARLY_FOLLOW
+        batchChanged=cells;batchChangedLo=lo;
+#endif
+        return best-paid;
+    }

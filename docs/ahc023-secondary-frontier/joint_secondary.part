@@ -1,0 +1,103 @@
+    struct AllocationPlan {
+        int lane=0,value=0;
+        vector<Slot> jobs;
+    };
+    int jointN=0,jointConflict=0,jointFast=0,jointChoices=0,jointStates=0,jointValue=0;
+    int jointEmpty=0,jointAlt=0,jointVerified=0;
+    long long jointUs=0;
+    bool jointBlocks(int v,Slot a,int w,int phase)const{
+        if(phase<a.p||phase>=crops[a.id].end)return false;
+        const auto& z=witness[phase];
+        return z.start[v]<=z.start[w]&&z.start[w]<z.end[v];
+    }
+    bool jointIncompatible(const AllocationPlan& A,const AllocationPlan& B)const{
+        if(A.lane==B.lane)return true;
+        const int v=A.lane,w=B.lane;
+        for(auto a:A.jobs)for(auto b:B.jobs){
+            if(a.id==b.id||
+             jointBlocks(v,a,w,b.p-1)||jointBlocks(v,a,w,crops[b.id].end)||
+             jointBlocks(w,b,v,a.p-1)||jointBlocks(w,b,v,crops[a.id].end))return true;
+        }
+        return false;
+    }
+    pair<int,JobList> chooseSecondaryJoint(const vector<int>& cells,int lo,int hi,
+                                         Clock::time_point stop,int& examined) {
+        const auto t=Clock::now();
+        ++jointN;examined=0;
+        const int N=cells.size();
+        vector<AllocationPlan> p;
+        p.reserve(3*N);
+        vector<uint32_t> groups(N);
+        vector<int> clash(N),suggest(N,-1);
+        JobList ans;
+        int raw=0;
+        for(int i=0;i<N;++i){
+            if(Clock::now()>=stop)return {0,{}};
+            auto [gain,jobs]=witnessProposal(cells[i],lo,hi,0);
+            ++examined;raw+=gain;
+            groups[i]=1u<<p.size();p.push_back({cells[i],gain,move(jobs)});
+        }
+        vector<ahc_grouped_conflict::Choice> sc(N);
+        for(int j=0;j<N;++j)sc[j]={p[j].value,0};
+        auto pairTest=[&](int x,int y){
+            if(jointIncompatible(p[x],p[y]))
+                sc[x].incompatible|=1u<<y,sc[y].incompatible|=1u<<x;
+        };
+        for(int i=0;i<N;++i)for(int j=0;j<i;++j)if(p[i].value&&p[j].value){
+            pairTest(i,j);
+            if(sc[i].incompatible>>j&1){
+                ++clash[i];++clash[j];
+                for(auto a:p[i].jobs)for(auto b:p[j].jobs)if(a.id==b.id)
+                    suggest[i]=suggest[j]=a.id;
+            }
+        }
+        auto seconds=[&]{return chrono::duration_cast<chrono::microseconds>(Clock::now()-t).count();};
+        if(accumulate(clash.begin(),clash.end(),0)==0){
+            ++jointFast;for(auto& z:p)for(auto q:z.jobs)ans.emplace_back(z.lane,q);
+            jointValue+=raw;jointUs+=seconds();
+            return {raw,move(ans)};
+        }
+        ++jointConflict;
+        for(int i=0;i<N;++i)if(clash[i]&&p[i].jobs.size()){
+            if(Clock::now()>=stop)break;
+            const auto& u=p[i].jobs;
+            if(suggest[i]<0)suggest[i]=max_element(u.begin(),u.end(),[&](Slot a,Slot b){return reward(a.id)<reward(b.id);})->id;
+            if constexpr(AF_JOINT_MODE==1){
+                // Static most-constrained control uses the same independent
+                // candidate plans but packs their lanes by conflicts.
+                continue;
+            }
+            auto [gain,jobs]=witnessProposal(cells[i],lo,hi,0,suggest[i]);++examined;
+            if(!gain)continue;
+            const int idx=p.size();assert(idx<32);
+            groups[i]|=1u<<idx;
+            p.push_back({cells[i],gain,move(jobs)});sc.push_back({gain,0});++jointAlt;
+            for(int j=0;j<idx;++j)if(p[j].lane!=p[idx].lane&&p[j].value)pairTest(idx,j);
+        }
+        if constexpr(AF_JOINT_MODE==1){
+            vector<int> sequence(N);
+            iota(sequence.begin(),sequence.end(),0);
+            stable_sort(sequence.begin(),sequence.end(),[&](int i,int j){return pair{clash[i],-p[i].value}>pair{clash[j],-p[j].value};});
+            int val=0;
+            // No trial-state side effects survive this helper.
+            for(int i:sequence){
+                if(Clock::now()>=stop)break;
+                const int v=cells[i];
+                auto [z,jobs]=witnessProposal(v,lo,hi,0);
+                ++examined;
+                for(auto x:jobs){frontAdd(v,x);ans.emplace_back(v,x);}
+                val+=z;
+            }
+            for(auto j=ans.rbegin();j!=ans.rend();++j)frontUndo(j->first,j->second);
+            jointValue+=val;jointUs+=seconds();
+            return {val,move(ans)};
+        }
+        const auto r=ahc_grouped_conflict::solve(sc,groups,[&]{return Clock::now()>=stop;});
+        jointChoices+=p.size();jointStates+=r.visited;
+        for(uint32_t x=r.used;x;x&=x-1){
+            const auto& z=p[countr_zero(x)];
+            for(auto q:z.jobs)ans.emplace_back(z.lane,q);
+        }
+        jointEmpty+=ans.empty();jointValue+=r.weight;jointUs+=seconds();
+        return {r.weight,move(ans)};
+    }

@@ -1,0 +1,22 @@
+    int seedFirstN=0,seedFirstFound=0,seedFirstOnly=0,seedFirstKept=0,seedFirstRaw=0;
+    long long seedFirstUs=0;
+    pair<int,Slot> findSeedFirst(const vector<int>& cells,int lo,int hi,int plant,Clock::time_point stop) {
+        const int n=cells.size();
+        int lane=-1,best=-1;
+        Slot q{};
+        for(int j=0;j<min(n,2);++j){
+            if(Clock::now()>=stop)break;
+            const int i=(int(batchTrials)%n+j*(n-1))%n;
+            const int v=cells[i];
+            auto [value,jobs]=witnessProposal(v,lo,hi,0);
+            for(auto x:jobs){
+                const int e=crops[x.id].end,physical=e-x.p+1,r=reward(x.id);
+                if(x.p<plant||physical>7||r+1<physical)continue;
+                // The anchor is intentionally short but has real demand
+                // while the new graph batch is active.
+                const int w=3*r-physical+(x.p==plant?0:2);
+                if(w>best){best=w;lane=v;q=x;}
+            }
+        }
+        return {lane,q};
+    }
