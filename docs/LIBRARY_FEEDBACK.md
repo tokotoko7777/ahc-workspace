@@ -568,3 +568,5 @@
 - AHC023の[二頂点を開く到達性索引](https://github.com/tokotoko7777/ahc-workspace/tree/abd6b2cc38360d57a95f26a14d59f5abdee7220c/docs/ahc023-two-id-harvest-batches/LIBRARY_PROPOSAL.md)は、固定位相の削除で有効な候補だけを先に見つける部品。全期間の合法性は別検証で、この問題では頻度と時間の釣り合いが悪く探索に入れなかった。
 
 - [固定作物配置での後ろ向き植付日](https://github.com/tokotoko7777/ahc-workspace/tree/08adeb70611dec26ee2834d82d82bac1f73de4f5/docs/ahc023-regraft-reverse/READING.md)は、収穫操作から逆に占有を戻して日程を復元できる。新規ケースの回復点だけではCPUを賄えず未採用。探索問題全体とは分離して日程の厳密判定に使える。
+
+- [AHC023の再評価候補の分岐](https://github.com/tokotoko7777/ahc-workspace/tree/6807195e4922e0ca26ba6a9ce57af7c89cd820cd/docs/ahc023-secondary-frontier/README.md)は固定した回数では改善しても、同時間では別の窓を回す対照に勝てなかった。今後の枝でも候補数と全体予算を別に記録する。
