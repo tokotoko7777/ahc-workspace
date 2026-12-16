@@ -18,6 +18,7 @@
 | 幾何・配置 | [Point2D](#point2d)、[AxisAlignedRectangle](#axisalignedrectangle)、[最大の空き長方形](#指定セルを含む最大の空き長方形)、[Convex Hull](#convex-hull) |
 | 重複を含む被覆・確率的な行動列評価 | [CoverageCounter](#coveragecounter)、[ForwardBackwardDP](#forwardbackwarddp) |
 | 追加の探索・補助部品 | [ActionBeam・LNS・ILS・Chokudai・MCTS・照合・計測](#追加の探索補助部品) |
+| 研究用の部品（標準ライブラリ未収録） | [固定した配置から日程を逆算](#固定した配置から日程を逆算する研究用) |
 
 ## CoverageCounter
 
@@ -2028,3 +2029,19 @@ ID昇順で初期化したグラフは、期限切れ辺を `erase_next(id,u,v)`
 [使用例](../examples/weighted_bottleneck_witness_usage.cpp)、
 [乱択照合](../tests/weighted_bottleneck_witness_test.cpp)、
 [AHC007での利用](../problems/ahc007/solver.cpp)。
+
+## 固定した配置から日程を逆算する（研究用）
+
+作物のセルと収穫日が決まっていて、植付日だけを動かせるときに使います。月を逆順にたどり、収穫した作物を先に戻し、期限が許す作物を入口から到達できる限り取り除きます。配置そのものを選ぶ機能ではありません。
+
+対象は固定の無向グラフで、植付期限が収穫日より前の場合。障害物や通路を別の操作でも変える問題には、そのまま使えません。
+
+- [ヘッダ](ahc023-regraft-reverse/library/reverse_planting.hpp)・[3頂点の使用例](ahc023-regraft-reverse/examples/reverse_planting.cpp)・[全探索との照合テスト](ahc023-regraft-reverse/tests/reverse_planting.cpp)
+- [AHC023で使った箇所と採否](ahc023-regraft-reverse/STUDY.md)。日程の厳密判定には使えましたが、追加探索へ時間を回す対照に得点で及ばず、標準ソルバには入れていません。
+
+リポジトリ直下から例を実行するには：
+
+```bash
+g++ -std=gnu++23 docs/ahc023-regraft-reverse/examples/reverse_planting.cpp -o /tmp/reverse-planting-example
+/tmp/reverse-planting-example
+```
