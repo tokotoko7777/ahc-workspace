@@ -1,0 +1,111 @@
+large
+  sameShadow    policy [184, 78, 4, 76, 2, 0, 0, 47, 0, 0, 224134] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameAvailable policy [175, 81, 1, 78, 3, 66, 0, 66, 0, 0, 254893] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameOpen      policy [176, 80, 1, 77, 3, 64, 0, 64, 0, 0, 247171] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameUpper     policy [178, 81, 3, 75, 6, 60, 0, 60, 0, 0, 243150] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  boundShadow   policy [2297, 310, 34, 249, 61, 0, 0, 151, 0, 0, 8306994] front [2166, 199, 180, 1963, 4, 7021, 188674, 4098, 362, 6488054] skipped 0
+  boundAvailable policy [2236, 279, 32, 214, 65, 188, 0, 188, 0, 0, 8286777] front [2109, 173, 153, 1935, 1, 5648, 190769, 3576, 145, 6379136] skipped 0
+  boundUpper    policy [2215, 306, 13, 228, 78, 182, 0, 182, 0, 0, 8254491] front [2088, 201, 181, 1886, 1, 6736, 213981, 4128, 217, 6274437] skipped 0
+  strongProjShadow>strongProjOpen 20 2307.197->2306.816 -0.02% +4.699 trim 0.9924 geo 4 12 4 16.838->16.976 cpu +5.000 worst/0004 9 same dialogue
+  sameShadow   >sameAvailable 20 2307.855->2305.539 -0.10% +4.201 trim 0.9897 geo 3 14 3 16.827->16.923 cpu +4.667 worst/0005 10 same dialogue
+  sameAvailable>sameOpen      20 2305.539->2311.675 +0.27% +7.000 trim 1.0022 geo 1 17 2 16.923->17.023 cpu +6.000 worst/0004 17 same dialogue
+  sameAvailable>sameUpper     20 2305.539->2305.530 -0.00% +3.991 trim 0.9971 geo 4 14 2 16.923->16.858 cpu +6.000 worst/0004 12 same dialogue
+  boundShadow  >boundAvailable 20 2316.363->2249.695 -2.88% -50.668 trim 0.9682 geo 10 2 8 24.170->23.669 cpu +6.626 worst/0001 1 same dialogue
+  boundAvailable>boundUpper    20 2249.695->2228.707 -0.93% +4.012 trim 0.9913 geo 4 14 2 23.669->23.649 cpu +7.000 worst/0010 12 same dialogue
+  strong       >boundAvailable 20 2308.197->2249.695 -2.53% -42.502 trim 0.9723 geo 10 2 8 16.636->23.669 cpu +6.626 worst/0001 1 same dialogue
+  sameShadow   >boundShadow   20 2307.855->2316.363 +0.37% +9.000 trim 1.0025 geo 1 15 4 16.827->24.170 cpu +6.000 worst/0013 14 same dialogue
+medium
+  sameShadow    policy [176, 98, 0, 98, 0, 0, 0, 77, 0, 0, 216038] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameAvailable policy [174, 114, 0, 114, 0, 101, 0, 101, 0, 0, 288239] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameOpen      policy [179, 117, 0, 115, 2, 100, 0, 100, 0, 0, 277035] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameUpper     policy [184, 116, 0, 116, 0, 102, 0, 102, 0, 0, 273791] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  strongProjShadow>strongProjOpen 16 388.216->387.670 -0.14% +23.969 trim 0.9918 geo 7 1 8 3.392->3.391 cpu +22.665 worst/0010 0 same dialogue
+  sameShadow   >sameAvailable 16 384.723->393.533 +2.29% +33.325 trim 1.0099 geo 6 1 9 3.240->3.307 cpu +22.665 worst/0010 0 same dialogue
+  sameAvailable>sameOpen      16 393.533->392.400 -0.29% +1.848 trim 0.9990 geo 2 12 2 3.307->3.403 cpu +1.771 worst/0005 12 same dialogue
+  sameAvailable>sameUpper     16 393.533->386.777 -1.72% -0.895 trim 0.9872 geo 2 13 1 3.307->3.358 cpu +0.296 worst/0002 13 same dialogue
+natural
+  sameShadow    policy [259, 157, 9, 155, 2, 0, 0, 135, 0, 0, 398441] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameAvailable policy [204, 99, 1, 98, 1, 94, 0, 94, 0, 0, 226497] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameOpen      policy [202, 98, 1, 94, 4, 90, 0, 90, 0, 0, 229825] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameUpper     policy [218, 108, 11, 107, 1, 98, 0, 98, 0, 0, 263970] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  boundShadow   policy [1538, 298, 65, 247, 51, 0, 0, 209, 0, 0, 5442949] front [1314, 120, 113, 1188, 6, 4281, 110112, 2304, 227, 3965753] skipped 0
+  boundAvailable policy [1520, 246, 47, 197, 49, 163, 0, 163, 0, 0, 5335947] front [1355, 133, 126, 1221, 1, 4851, 109434, 2144, 247, 4037276] skipped 0
+  boundUpper    policy [1528, 237, 66, 197, 40, 165, 0, 165, 0, 0, 5375857] front [1359, 125, 118, 1233, 1, 4672, 108234, 2061, 204, 4079145] skipped 0
+  strongProjShadow>strongProjOpen 36 1708.072->1769.570 +3.60% +69.138 trim 1.0273 geo 10 22 4 13.869->13.715 cpu +43.516 worst/0032 18 same dialogue
+  strongProjShadow>strongProjOpen 13 1367.096->1384.528 +1.28% +25.073 trim 1.0230 geo 1 11 1 10.084->10.095 cpu +25.073 worst/0029 8 same dialogue
+  sameShadow   >sameAvailable 36 1708.834->1771.738 +3.68% +69.546 trim 1.0288 geo 11 19 6 13.819->13.892 cpu +43.516 worst/0032 15 same dialogue
+  sameShadow   >sameAvailable 13 1365.096->1384.528 +1.42% +26.073 trim 1.0248 geo 1 10 2 10.182->10.123 cpu +25.073 worst/0029 7 same dialogue
+  sameAvailable>sameOpen      36 1771.738->1771.308 -0.02% +1.755 trim 0.9944 geo 3 31 2 13.892->13.823 cpu +3.489 worst/0004 29 same dialogue
+  sameAvailable>sameOpen      13 1384.528->1384.528 +0.00% +0.000 trim 1.0000 geo 0 13 0 10.123->10.117 cpu +0.000 worst/0000 11 same dialogue
+  sameAvailable>sameUpper     36 1771.738->1737.972 -1.91% +0.164 trim 0.9805 geo 3 30 3 13.892->13.682 cpu +3.489 worst/0004 30 same dialogue
+  sameAvailable>sameUpper     13 1384.528->1351.597 -2.38% +1.000 trim 0.9545 geo 1 11 1 10.123->10.006 cpu +1.000 worst/0025 11 same dialogue
+  boundShadow  >boundAvailable 36 1743.720->1784.198 +2.32% +52.167 trim 1.0044 geo 17 11 8 19.083->19.116 cpu +43.516 worst/0032 10 same dialogue
+  boundShadow  >boundAvailable 13 1376.231->1397.387 +1.54% +31.157 trim 1.0265 geo 8 0 5 15.324->15.461 cpu +28.034 worst/0029 0 same dialogue
+  boundAvailable>boundUpper    36 1784.198->1809.466 +1.42% +40.268 trim 1.0183 geo 3 29 4 19.116->19.332 cpu +20.741 worst/0012 29 same dialogue
+  boundAvailable>boundUpper    13 1397.387->1400.915 +0.25% +18.527 trim 0.9896 geo 3 8 2 15.461->15.520 cpu +17.250 worst/0026 8 same dialogue
+  strong       >boundAvailable 36 1717.200->1784.198 +3.90% +76.998 trim 1.0238 geo 16 10 10 13.403->19.116 cpu +43.516 worst/0032 9 same dialogue
+  strong       >boundAvailable 13 1373.692->1397.387 +1.72% +33.695 trim 1.0333 geo 7 0 6 10.025->15.461 cpu +28.034 worst/0029 0 same dialogue
+  sameShadow   >boundShadow   36 1708.834->1743.720 +2.04% +36.848 trim 1.0235 geo 1 31 4 13.819->19.083 cpu +25.002 worst/0011 31 same dialogue
+  sameShadow   >boundShadow   13 1365.096->1376.231 +0.82% +11.135 trim 1.0127 geo 0 11 2 10.182->15.324 cpu +10.135 worst/0016 11 same dialogue
+rep-large
+  original eligibility (projection attempts/old ready/old missing/candidate in ready/in missing/changes ready/changes missing): [35, 35, 0, 22, 0, 22, 0]
+  sameShadow    policy [141, 43, 5, 29, 14, 0, 0, 22, 0, 0, 205034] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameAvailable policy [150, 41, 2, 28, 13, 23, 0, 23, 0, 0, 195473] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  boundShadow   policy [2060, 264, 84, 170, 94, 0, 0, 101, 0, 0, 7844659] front [1981, 192, 185, 1787, 2, 6761, 157886, 3129, 326, 5921347] skipped 0
+  boundAvailable policy [1989, 224, 114, 150, 74, 102, 0, 102, 0, 0, 7549947] front [1906, 152, 141, 1754, 0, 5182, 139269, 2503, 291, 5798176] skipped 0
+  coolShadow    policy [2048, 254, 117, 161, 93, 0, 0, 96, 0, 0, 4094401] front [1961, 174, 167, 621, 1, 5898, 149869, 2564, 279, 2193113] skipped 1165
+  coolAvailable policy [1997, 215, 150, 156, 59, 101, 0, 101, 0, 0, 3871798] front [1923, 146, 141, 632, 0, 5194, 103425, 2590, 325, 2217218] skipped 1145
+  strong       >originalSurveyed 16 2061.497->2079.610 +0.88% +19.113 trim 1.0270 geo 1 10 5 14.910->15.245 cpu +7.000 worst/0002 10 same dialogue
+  sameShadow   >sameAvailable 16 2050.789->2068.220 +0.85% +18.431 trim 1.0250 geo 2 9 5 14.973->15.021 cpu +7.000 worst/0002 9 same dialogue
+  boundShadow  >boundAvailable 16 2079.622->2006.630 -3.51% -49.825 trim 0.9674 geo 9 3 4 21.261->20.609 cpu +14.267 worst/0003 1 same dialogue
+  strong       >boundAvailable 16 2061.497->2006.630 -2.66% -31.700 trim 0.9733 geo 9 2 5 14.910->20.609 cpu +13.607 worst/0003 1 same dialogue
+  heavy        >boundAvailable 16 2039.511->2006.630 -1.61% -19.881 trim 0.9961 geo 9 2 5 20.001->20.609 cpu +14.011 worst/0003 1 same dialogue
+  sameShadow   >boundShadow   16 2050.789->2079.622 +1.41% +28.833 trim 1.0109 geo 0 11 5 14.973->21.261 cpu +11.000 worst/0012 11 same dialogue
+  heavy        >heavyAvailable 16 2039.511->2064.228 +1.21% +31.378 trim 1.0318 geo 3 9 4 20.001->20.429 cpu +28.141 worst/0002 8 same dialogue
+  coolShadow   >coolAvailable 16 2064.449->2014.115 -2.44% -27.168 trim 0.9760 geo 10 1 5 18.456->18.088 cpu +19.000 worst/0014 0 same dialogue
+  boundAvailable>coolAvailable 16 2006.630->2014.115 +0.37% +17.484 trim 1.0026 geo 4 9 3 20.609->18.088 cpu +19.000 worst/0014 5 same dialogue
+  strong       >coolAvailable 16 2061.497->2014.115 -2.30% -24.216 trim 0.9758 geo 9 1 6 14.910->18.088 cpu +19.000 worst/0014 0 same dialogue
+  heavy        >coolAvailable 16 2039.511->2014.115 -1.25% -8.396 trim 0.9988 geo 9 1 6 20.001->18.088 cpu +19.000 worst/0014 0 same dialogue
+  boundShadow  >coolShadow    16 2079.622->2064.449 -0.73% -7.125 trim 0.9938 geo 3 11 2 21.261->18.456 cpu +1.000 worst/0007 11 same dialogue
+rep-natural
+  original eligibility (projection attempts/old ready/old missing/candidate in ready/in missing/changes ready/changes missing): [95, 95, 0, 95, 0, 79, 0]
+  sameShadow    policy [143, 59, 0, 58, 1, 0, 0, 43, 0, 0, 139701] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameAvailable policy [170, 94, 0, 94, 0, 79, 0, 79, 0, 0, 175615] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  boundShadow   policy [908, 165, 16, 133, 32, 0, 0, 89, 0, 0, 3229586] front [806, 99, 96, 707, 0, 3829, 82034, 1412, 140, 2399478] skipped 0
+  boundAvailable policy [905, 188, 101, 162, 26, 129, 0, 129, 0, 0, 3133606] front [777, 75, 74, 701, 1, 2961, 55078, 955, 99, 2311278] skipped 0
+  coolShadow    policy [865, 176, 21, 139, 37, 0, 0, 95, 0, 0, 1733551] front [751, 97, 95, 235, 0, 3711, 82215, 1497, 144, 868497] skipped 419
+  coolAvailable policy [910, 189, 101, 164, 25, 133, 0, 133, 0, 0, 1673155] front [781, 76, 74, 240, 1, 2990, 55584, 968, 99, 828645] skipped 464
+  strong       >originalSurveyed 20 1069.199->1076.740 +0.71% +23.152 trim 0.9581 geo 6 10 4 8.073->8.080 cpu +30.105 worst/0008 10 same dialogue
+  strong       >originalSurveyed 8 835.450->854.332 +2.26% +33.105 trim 0.9979 geo 1 5 2 6.159->6.064 cpu +30.105 worst/0008 5 same dialogue
+  sameShadow   >sameAvailable 20 1075.220->1076.333 +0.10% +16.724 trim 0.9433 geo 6 10 4 8.235->8.078 cpu +28.952 worst/0008 10 same dialogue
+  sameShadow   >sameAvailable 8 837.187->854.332 +2.05% +31.952 trim 0.9955 geo 1 5 2 6.144->6.073 cpu +28.952 worst/0008 5 same dialogue
+  boundShadow  >boundAvailable 20 1086.252->1039.977 -4.26% -13.657 trim 0.9357 geo 9 7 4 11.413->10.937 cpu +15.276 worst/0008 5 same dialogue
+  boundShadow  >boundAvailable 8 839.603->817.879 -2.59% +10.894 trim 0.9615 geo 4 1 3 9.343->8.909 cpu +15.276 worst/0008 0 same dialogue
+  strong       >boundAvailable 20 1069.199->1039.977 -2.73% +3.396 trim 0.9447 geo 8 6 6 8.073->10.937 cpu +16.430 worst/0008 5 same dialogue
+  strong       >boundAvailable 8 835.450->817.879 -2.10% +15.047 trim 0.9652 geo 3 1 4 6.159->8.909 cpu +16.430 worst/0008 0 same dialogue
+  heavy        >boundAvailable 20 1030.505->1039.977 +0.92% +39.089 trim 0.9971 geo 7 5 8 11.358->10.937 cpu +19.644 worst/0008 4 same dialogue
+  heavy        >boundAvailable 8 812.678->817.879 +0.64% +34.818 trim 1.0109 geo 2 1 5 9.011->8.909 cpu +19.644 worst/0008 0 same dialogue
+  sameShadow   >boundShadow   20 1075.220->1086.252 +1.03% +15.316 trim 0.9948 geo 2 16 2 8.235->11.413 cpu +12.900 worst/0009 15 same dialogue
+  sameShadow   >boundShadow   8 837.187->839.603 +0.29% +3.000 trim 1.0015 geo 1 6 1 6.144->9.343 cpu +3.000 worst/0005 5 same dialogue
+  heavy        >heavyAvailable 20 1030.505->1035.542 +0.49% +9.519 trim 0.9740 geo 5 12 3 11.358->11.750 cpu +12.900 worst/0009 12 same dialogue
+  heavy        >heavyAvailable 8 812.678->815.745 +0.38% +3.067 trim 1.0083 geo 0 7 1 9.011->9.141 cpu +3.067 worst/0013 7 same dialogue
+  coolShadow   >coolAvailable 20 1041.577->1048.566 +0.67% +31.943 trim 0.9675 geo 7 6 7 9.566->9.515 cpu +16.430 worst/0008 5 same dialogue
+  coolShadow   >coolAvailable 8 793.828->821.501 +3.49% +32.837 trim 1.0376 geo 2 1 5 7.419->7.460 cpu +16.430 worst/0008 0 same dialogue
+  boundAvailable>coolAvailable 20 1039.977->1048.566 +0.83% +8.589 trim 1.0084 geo 0 16 4 10.937->9.515 cpu +4.657 worst/0010 14 same dialogue
+  boundAvailable>coolAvailable 8 817.879->821.501 +0.44% +3.622 trim 1.0039 geo 0 6 2 8.909->7.460 cpu +3.000 worst/0005 4 same dialogue
+  strong       >coolAvailable 20 1069.199->1048.566 -1.93% +11.985 trim 0.9527 geo 8 6 6 8.073->9.515 cpu +16.430 worst/0008 5 same dialogue
+  strong       >coolAvailable 8 835.450->821.501 -1.67% +18.669 trim 0.9690 geo 3 1 4 6.159->7.460 cpu +16.430 worst/0008 0 same dialogue
+  heavy        >coolAvailable 20 1030.505->1048.566 +1.75% +47.678 trim 1.0055 geo 6 5 9 11.358->9.515 cpu +19.644 worst/0008 4 same dialogue
+  heavy        >coolAvailable 8 812.678->821.501 +1.09% +38.441 trim 1.0149 geo 2 1 5 9.011->7.460 cpu +19.644 worst/0008 0 same dialogue
+  boundShadow  >coolShadow    20 1086.252->1041.577 -4.11% +0.595 trim 0.9753 geo 3 15 2 11.413->9.566 cpu +14.000 worst/0010 15 same dialogue
+  boundShadow  >coolShadow    8 839.603->793.828 -5.45% -0.505 trim 0.9303 geo 2 5 1 9.343->7.419 cpu +0.648 worst/0013 5 same dialogue
+reprobe
+  sameShadow    policy [33, 14, 0, 13, 1, 0, 0, 10, 0, 0, 34532] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameAvailable policy [31, 13, 0, 13, 0, 11, 0, 11, 0, 0, 30876] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameOpen      policy [31, 13, 0, 13, 0, 11, 0, 11, 0, 0, 32052] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  sameUpper     policy [31, 13, 0, 13, 0, 11, 0, 11, 0, 0, 29252] front [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] skipped 0
+  strongProjShadow>strongProjOpen 4 176.034->166.403 -5.47% -1.130 trim 0.8749 geo 2 1 1 1.297->1.236 cpu +1.131 worst/0002 1 same dialogue
+  sameShadow   >sameAvailable 4 176.034->166.403 -5.47% -1.130 trim 0.8749 geo 2 1 1 1.287->1.232 cpu +1.131 worst/0002 1 same dialogue
+  sameAvailable>sameOpen      4 166.403->166.403 +0.00% +0.000 trim 1.0000 geo 0 4 0 1.232->1.232 cpu +0.000 worst/0000 4 same dialogue
+  sameAvailable>sameUpper     4 166.403->166.403 +0.00% +0.000 trim 1.0000 geo 0 4 0 1.232->1.228 cpu +0.000 worst/0000 4 same dialogue
+confirmed outcomes 1060 max wall (2.23140656, 'large/0014/boundUpper') max query limit fraction (0.3239795918367347, 'large/0019/boundUpper')
