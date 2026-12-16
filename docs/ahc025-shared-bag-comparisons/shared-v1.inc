@@ -1,0 +1,314 @@
+#ifndef H25_POLICY
+#define H25_POLICY 0
+#endif
+#ifndef H25_LOG
+#define H25_LOG 0
+#endif
+#ifndef H25_FIXED_MAX
+#define H25_FIXED_MAX 0
+#endif
+#ifndef H25_DIRECT_LIMIT
+#define H25_DIRECT_LIMIT 5
+#endif
+
+namespace shared25 {
+using namespace std;
+using cert::Set;
+using cert::Book;
+using cert::unknown;
+using cert::Clock;
+using chain025::Partition;
+struct Trace {
+    int visits=0, good=0, realized=0, asked=0, oriented=0, formed=0, pool=0, hard=0;
+    int shared=0, saved=0, predicted=0, testA=0, testB=0, closed=0, blanks=0, trueGood=0, stop=0;
+} stat;
+struct Node {Set p; double predicted=0.;};
+struct Pool {
+    int i=-1,j=-1, stale=0;
+    Set all,H,L;
+    vector<Node> node;
+    vector<uint64_t> above,below;
+    uint64_t T=0,F=0,noT=0,noF=0;
+    uint64_t known=0;
+    void update(int a,int b,Set H1,Set L1) {
+        if(i==a&&j==b&&H==H1&&L==L1)return;
+        i=a;j=b;H=H1;L=L1;all=H|L;stale=0;
+        node.clear();above.clear();below.clear();
+        T=F=noT=noF=known=0;
+    }
+    int size()const{return node.size();}
+};
+double total(Set s,const Balancer& b){double z=0.;s.each([&](int i){z+=b.w[i];});return z;}
+double var(Set s,Set t,const Moments& m){
+    double v=m.noise;
+    if(s.size()+t.size()<=13){
+        s.each([&](int i){s.each([&](int j){v+=m.C[i][j];});t.each([&](int j){v-=2*m.C[i][j];});});
+        t.each([&](int i){t.each([&](int j){v+=m.C[i][j];});});
+    }else {s.each([&](int i){v+=m.C[i][i];});t.each([&](int i){v+=m.C[i][i];});}
+    return max(1.e-7,v);
+}
+pair<Set,Set> expression(const Pool& p,int k,int which){
+    const Set A=p.node[k].p,B=p.all.cut(A);
+    if(which==0) return {p.H.cut(A),A.cut(p.H)};
+    return {A.cut(p.L),p.L.cut(A)};
+}
+void mark(Pool& p,int j,int side,int sign,bool share){
+    const uint64_t pivot=1ull<<j;
+    uint64_t Z=sign>0?(side==0?p.below[j]:p.above[j]):(side==0?p.above[j]:p.below[j]);
+    if(!share)Z=pivot;
+    if(side==0){
+        if(sign>0){assert(!(p.noT&Z));p.T|=Z;}
+        else{assert(!(p.T&Z));p.noT|=Z;}
+    }else{
+        if(sign>0){assert(!(p.noF&Z));p.F|=Z;}
+        else{assert(!(p.F&Z));p.noF|=Z;}
+    }
+}
+void create(Pool& p,const Balancer& b,int h,int l,mt19937& rng,bool rich,bool share){
+    struct C {Set p;double d;};
+    vector<C> v;
+    const double half=(b.load[h]+b.load[l])*.5;
+    const int limit=rich?35:22;
+    auto enter=[&](Set q){
+        if(!q||q==p.all||q==p.H||q==p.L)return;
+        const double s=total(q,b);
+        if(s<half)q=p.all.cut(q);
+        if(any_of(v.begin(),v.end(),[&](auto x){return x.p==q;}))return;
+        v.push_back({q,abs(s-half)});
+    };
+    const double target=max(.001,(b.load[h]-b.load[l])*.5);
+    for(auto x:chain025::stairs(b,h,l,p.H,target,rng,3))enter(x.a);
+    for(auto x:chain025::compound(b,h,l,p.H,target,rng))enter(x.a);
+    const auto a=p.H.items(),c=p.L.items();
+    struct Fragment{int a,b;double w;};
+    vector<Fragment> frag;
+    for(int i:a){
+        if(a.size()>1){enter(p.H.cut(Set::one(i)));frag.push_back({i,-1,b.w[i]});}
+        for(int j:c) {
+            enter(p.H.cut(Set::one(i))|Set::one(j));
+            frag.push_back({i,j,b.w[i]-b.w[j]});
+        }
+    }
+    if(rich){
+        for(int j:c)if(c.size()>1){enter(p.H|Set::one(j));frag.push_back({-1,j,-b.w[j]});}
+        sort(frag.begin(),frag.end(),[](auto x,auto y){return tie(x.w,x.a,x.b)<tie(y.w,y.a,y.b);});
+        const int k=min<int>(30,frag.size());
+        for(int i=0;i<k;++i){
+            const auto f=frag[i*(frag.size()-1)/max(1,k-1)];
+            const int at=lower_bound(frag.begin(),frag.end(),target-f.w,[](auto x,double v){return x.w<v;})-frag.begin();
+            for(int j=max(0,at-3);j<min<int>(frag.size(),at+3);++j){
+                const auto g=frag[j];
+                if(f.a>=0&&f.a==g.a||f.b>=0&&f.b==g.b)continue;
+                auto P=p.H;
+                for(int x:{f.a,g.a})if(x>=0)P=P.cut(Set::one(x));
+                for(int x:{f.b,g.b})if(x>=0)P.add(x);
+                enter(P);
+            }
+        }
+        if(p.all.size()<=18){
+            auto x=p.all.items();
+            auto subsets=[&](int l,int r){
+                vector<pair<double,Set>> s{{0.,{}}};
+                for(int j=l;j<r;++j){
+                    int k=s.size();
+                    for(int i=0;i<k;++i){auto [w,y]=s[i];s.emplace_back(w+b.w[x[j]],y|Set::one(x[j]));}
+                }
+                return s;
+            };
+            auto A=subsets(0,x.size()/2),B=subsets(x.size()/2,x.size());
+            sort(B.begin(),B.end());
+            vector<pair<double,Set>> tmp;
+            for(auto [z,P]:A){
+                int q=lower_bound(B.begin(),B.end(),pair(half-z,Set{}))-B.begin();
+                if(q<int(B.size()))tmp.emplace_back(abs(B[q].first+z-half),P|B[q].second);
+                if(q>0)tmp.emplace_back(abs(B[q-1].first+z-half),P|B[q-1].second);
+            }
+            const int k=min<int>(40,tmp.size());
+            partial_sort(tmp.begin(),tmp.begin()+k,tmp.end());
+            for(int i=0;i<k;++i)enter(tmp[i].second);
+        }
+    }
+    sort(v.begin(),v.end(),[](auto a,auto b){return tie(a.d,a.p)<tie(b.d,b.p);});
+    vector<C> rejected;
+    for(auto x:v){
+        if(int(p.node.size())>=limit)break;
+        if(int(p.node.size())>=limit*2/3&&p.all.size()>10&&
+           any_of(p.node.begin(),p.node.end(),[&](auto a){return a.p.cut(x.p).size()+x.p.cut(a.p).size()<=1;})){
+            rejected.push_back(x);continue;
+        }
+        p.node.push_back({x.p,x.d});
+    }
+    for(auto x:rejected)if(int(p.node.size())<limit)p.node.push_back({x.p,x.d});
+    const int n=p.size();
+    p.above.resize(n);p.below.resize(n);
+    for(int i=0;i<n;++i)p.above[i]=p.below[i]=1ull<<i;
+    if(share){
+        for(int i=0;i<n;++i)for(int j=i+1;j<n;++j){
+            if(chain025::strictly_heavier(p.node[i].p,p.node[j].p,b.rank)){
+                p.below[i]|=1ull<<j;p.above[j]|=1ull<<i;
+            }else if(chain025::strictly_heavier(p.node[j].p,p.node[i].p,b.rank)){
+                p.above[i]|=1ull<<j;p.below[j]|=1ull<<i;
+            }
+        }
+        for(int k=0;k<n;++k)for(int i=0;i<n;++i)if(p.above[i]>>k&1u)p.above[i]|=p.above[k];
+        for(int i=0;i<n;++i)for(int j=0;j<n;++j)if(p.above[j]>>i&1u)p.below[i]|=1ull<<j;
+    }
+    stat.pool+=p.size();++stat.formed;
+}
+struct Price{
+    double merit[64]{}, probT[64]{},probF[64]{}, compareJitter[64]{};
+};
+Price price(Pool& p,const Balancer& b,const Moments& model,const cert::PositiveParts& parts){
+    Price q;
+    const auto n=p.size();
+    for(int j=0;j<n;++j){
+        const auto bit=1ull<<j;
+        if((p.noT|p.noF)&bit)continue;
+        auto [t1,t2]=expression(p,j,0);
+        auto [r1,r2]=expression(p,j,1);
+        const double t=total(t1,b)-total(t2,b),r=total(r1,b)-total(r2,b);
+        const double st=sqrt(var(t1,t2,model)),sr=sqrt(var(r1,r2,model));
+        const int k=p.T&bit?1:unknown,l=p.F&bit?1:unknown;
+        q.merit[j]=parts.get(t,st,k,1)*parts.get(r,sr,l,1);
+        q.probT[j]=.5+.5*tanh(.79*t/st);
+        q.probF[j]=.5+.5*tanh(.79*r/sr);
+        q.compareJitter[j]=min(st*st,sr*sr);
+    }
+    return q;
+}
+pair<int,int> bestAsk(const Pool& p,Price& pr){
+    const int n=p.size();
+    const uint64_t active=((1ull<<n)-1)&~(p.noT|p.noF);
+    double best=-1.;
+    pair<int,int> choose{-1,-1};
+    auto value=[&](uint64_t t,uint64_t f,uint64_t omit){
+        double v=0.,second=0.;
+        uint64_t l=active&~omit;
+        for(auto m=l;m;m&=m-1){
+            const int j=countr_zero(m),missing=2-int(t>>j&1)-int(f>>j&1);
+            const double x=pr.merit[j]*(missing==0?1.:missing==1?.55:.14);
+            if(x>v){second=v;v=x;}
+            else second=max(second,x);
+        }
+        return v+.10*second;
+    };
+    const double initial=value(p.T,p.F,0);
+    for(auto m=active;m;m&=m-1){
+        const int j=countr_zero(m); const uint64_t bit=1ull<<j;
+        for(int side=0;side<2;++side){
+            if((side==0?p.T:p.F)&bit)continue;
+            const uint64_t yes=side==0?p.below[j]:p.above[j];
+            const uint64_t no=side==0?p.above[j]:p.below[j];
+            const double v0=value(p.T,p.F,no);
+            const double v1=side==0?value(p.T|yes,p.F,0):value(p.T,p.F|yes,0);
+            const double prob=side==0?pr.probT[j]:pr.probF[j];
+            const double direct=pr.merit[j]*(.08+.12*prob);
+            const double s=prob*v1+(1-prob)*v0-initial+direct;
+            if(s>best){best=s;choose={j,side};}
+        }
+    }
+    return choose;
+}
+void signedInstall(Balancer& b,int h,int l,Set A,Set B,Set P,Set Q){
+    const Set x=A.cut(P), y=P.cut(A);
+    cert::trace(h,l,x,y);
+    ++cert::stats.legacyMoves; ++stat.realized;
+    cert::stats.compound+=x.size()+y.size()>2;
+    assert(A&&B&&P&&Q);
+    double dt=0.;
+    x.each([&](int i){b.where[i]=l;dt+=b.w[i];});
+    y.each([&](int i){b.where[i]=h;dt-=b.w[i];});
+    b.group[h]=P.items();b.group[l]=Q.items();
+    b.load[h]-=dt;b.load[l]+=dt;
+    ++b.version[h];++b.version[l];
+}
+void run(Balancer& b,Scale& scale,Book& book,mt19937& rng,Clock::time_point stop){
+    auto& model=*scale.model;
+    vector<Pool> pairs(b.d*b.d);
+    auto sync=[&]{
+        for(int i=0;i<b.n;++i)b.w[i]=max(.0001,model.mean[i]);
+        fill(b.load.begin(),b.load.end(),0.);
+        for(int i=0;i<b.n;++i)b.load[b.where[i]]+=b.w[i];
+    };
+    cert::PositiveParts parts;
+    auto ask=[&](Set x,Set y){
+        const int z=book.infer(x,y);if(z!=unknown)return pair(z,false);
+        if(scale.queries<=0)return pair(unknown,false);
+        return pair(scale.cmp(x.items(),y.items()),true);
+    };
+    constexpr bool rich=H25_POLICY!=1,share=H25_POLICY!=3;
+    const int total=scale.queries;
+    int lastA=-1,lastB=-1,prev=-1;
+    for(int it=0;it<4*total+40&&scale.queries>=(H25_POLICY==1?2:1)&&Clock::now()<stop;++it){
+        if(H25_FIXED_MAX&&stat.visits>=H25_FIXED_MAX){++stat.stop;break;}
+        if(prev!=model.updates){sync();prev=model.updates;}
+        int h=rng()%b.d,l=rng()%(b.d-1);l+=l>=h;
+        if(it%7==0){
+            auto [lo,hi]=minmax_element(b.load.begin(),b.load.end());
+            if(lo!=hi){h=hi-b.load.begin();l=lo-b.load.begin();}
+        }else if(it%7==1&&lastA>=0)h=lastA,l=lastB;
+        else if(it%3==0){
+            for(int k=0;k<6;++k){
+                int a=rng()%b.d,c=rng()%(b.d-1);c+=c>=a;
+                if(abs(b.load[a]-b.load[c])>abs(b.load[h]-b.load[l]))h=a,l=c;
+            }
+        }
+        if(h==l)continue;
+        if(h>l)swap(h,l);
+        auto& p=pairs[h*b.d+l];
+        Set A=Set::from(b.group[h]),B=Set::from(b.group[l]);
+        if(p.i==b.version[h]&&p.j==b.version[l]&&p.stale>=4)continue;
+        ++stat.visits;
+        auto [di,q]=ask(A,B);if(q)++stat.oriented;
+        if(!di||di==unknown)continue;
+        const int vH=b.version[h],vL=b.version[l];
+        if(di<0){swap(A,B);swap(h,l);}
+        p.update(vH,vL,A,B);
+        if(q){sync();prev=model.updates;}
+        if(p.node.empty())create(p,b,h,l,rng,rich,share);
+        if(p.node.empty()){++p.stale;continue;}
+        for(int j=0;j<p.size();++j)for(int side=0;side<2;++side){
+            const uint64_t bit=1ull<<j;
+            if((p.noT|p.noF)&bit)continue;
+            if((side==0?p.T:p.F)&bit)continue;
+            const auto [x,y]=expression(p,j,side);
+            int s=book.infer(x,y);
+            if(s!=unknown)mark(p,j,side,s,share);
+        }
+        bool moved=false;
+        for(int step=0;step<=H25_DIRECT_LIMIT&&Clock::now()<stop;++step) {
+            if(prev!=model.updates){sync();prev=model.updates;}
+            const auto pr=price(p,b,model,parts);
+            const uint64_t choices=p.T&p.F;
+            if(choices){
+                int best=-1;double score=-1.;
+                for(auto v=choices;v;v&=v-1){
+                    int j=countr_zero(v);
+                    if(pr.merit[j]>score){score=pr.merit[j];best=j;}
+                }
+                assert(best>=0);++stat.good;
+                assert(!((p.noT|p.noF)&(1ull<<best)));
+                const Set P=p.node[best].p,Q=p.all.cut(P);
+                signedInstall(b,h,l,A,B,P,Q);
+                moved=true;lastA=h;lastB=l;
+                break;
+            }
+            if(step==H25_DIRECT_LIMIT||!scale.queries)break;
+            auto pr1=pr;
+            auto [j,side]=bestAsk(p,pr1);
+            if(j<0){++stat.blanks;break;}
+            auto [x,y]=expression(p,j,side);
+            auto [sign,real]=ask(x,y);
+            if(sign==unknown)break;
+            const auto before=side==0?(p.T|p.noT):(p.F|p.noF);
+            mark(p,j,side,sign,share);
+            const auto after=side==0?(p.T|p.noT):(p.F|p.noF);
+            if(real){++stat.asked;stat.shared+=max(0,popcount(after&~before)-1);}
+            else ++stat.saved;
+        }
+        if(!moved){++p.stale;++stat.closed;}
+    }
+    if(H25_LOG)cerr<<"H25 policy="<<H25_POLICY<<" visits="<<stat.visits<<" commits="<<stat.realized<<" physical="<<stat.asked<<" orientation="<<stat.oriented
+        <<" pools="<<stat.formed<<" candidates="<<stat.pool<<" shared="<<stat.shared<<" cache="<<stat.saved<<" stalls="<<stat.closed<<" blanks="<<stat.blanks<<'\n';
+}
+} // namespace shared25

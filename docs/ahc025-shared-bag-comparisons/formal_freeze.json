@@ -1,0 +1,56 @@
+{
+  "tag": "high-q-frozen",
+  "at_utc": "2026-12-16T03:54:19.969454+00:00",
+  "wall_cap_ms": 1320,
+  "only_change": "Q >= 10*N",
+  "flags": {
+    "H25_POLICY": 2,
+    "H25_START_D": 3,
+    "H25_REFRESH": 20,
+    "H25_TWOBAG": 1,
+    "H25_D2_SHARE": 20,
+    "H25_D2_TIMEBANK": 235,
+    "H25_GORDER": 1,
+    "H25_FASTASK": 1,
+    "H25_FASTD2": 1
+  },
+  "compile": "g++ -std=gnu++23, no external optimizer; in-source GCC O3",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "incumbent": {
+    "source": "incumbent.cpp",
+    "source_sha256": "96771545bc5272a2795e25c48d018caa24b78566049edead41470b1a385fa677",
+    "binary_sha256": "e507119fc238a33ac643fa07ed4289113375032d6f362ceb5b7b1a456d23423a",
+    "build_defines": {}
+  },
+  "candidate": {
+    "source": "candidate.cpp",
+    "source_sha256": "b61ec5445e092b28d16ff380d472e7372e04f9a89981e0d1b16f514ab1c7d7ea",
+    "binary_sha256": "90d4ed866b19798486cc81b35e96429811166b1deb6f0ed6523539c0a7a4ddd7",
+    "build_defines": {}
+  },
+  "old_more": {
+    "source": "incumbent.cpp",
+    "source_sha256": "96771545bc5272a2795e25c48d018caa24b78566049edead41470b1a385fa677",
+    "binary_sha256": "799a1a55313335d56a08c5a3460fcf12341d9413bb9b2ee952200b9cd3a87723",
+    "build_defines": {
+      "AHC025_SEARCH_MORE": 12,
+      "AHC025_CHAIN_DEPTH": 8
+    }
+  },
+  "legacy48": {
+    "source": "engine.cpp",
+    "source_sha256": "e3e486227b7547d642120ea3c4bc0cef772a15c37f00cc50a9734b8e8d97906f",
+    "binary_sha256": "65bc0d64a26c6faad8653e4015645a8ac443dfb760856f049553270949bc397f",
+    "build_defines": {
+      "H25_LEGACY_RESTART": 48
+    }
+  },
+  "holdout_manifest_sha256": "f02dde59e1810bfd2b41dc9561b6ef4ecfe9bb765c3e9b1088ea276dcc299cc0",
+  "natural-hold_manifest_sha256": "c9b6bf36827f0fe4cab948729dbb5891009c301a72eb6679672e1e841ea16f1a",
+  "stress_manifest_sha256": "f29c0290577c0b9f7c4af92f7639b4055f38c8e035cc9532eb5c7f24b6aa3a7e",
+  "low-guard_manifest_sha256": "a10a547b6cc3323883834e54df4446f7be87070a8408ac4098bf63c1f4e5bb3a",
+  "timing_manifest_sha256": "ea33aa7e35d06506564a266989210b57897919a82354b9373682d4415a8d3d1b",
+  "original_input_manifest": "a49ab0ebcbd6976f7ba7cc790774a0e1118393c61c15c1c39210d56af4328c87",
+  "pre_holdout_manifest": "c4f548f34839910f1aab81bc71f400aed7119db152bb45734874f7c932bf8cb5",
+  "acceptance_json": "78fa9a985d312c992b06eb572f015da78b950f9b08cf945cbcf2b27c6c5303fe"
+}
