@@ -1,0 +1,192 @@
+{
+  "cases": 2000,
+  "historical_participants": 1105,
+  "input_order_sha256": "c9c9e337c35eccace0698af900acb9aedd89959462c2665a6e32d5cce9002427",
+  "archived_old_source": "6d74622ecfb2018c5639cbb0e052bebe2c315b9f62f2bcb592d113e5dcc06c91",
+  "new_source": "f27f23a0c4dbcedc940a0adc9eaafa7b1be77382199ca47f295dad9cddc9aae7",
+  "independent_replay_again": true,
+  "metadata_rank_identity_only": {
+    "official_results_json_sha_observed": "45dfbf2bd6dd64c5dcdcf0284e70f33b920344b0c5f82b62249d4fc7b87b0739",
+    "previous_snapshot_sha": "0c0727689eba2e4ee5b033ff4bc37bfe5ce5e5729f3aa0a9d838b7a2f313058a",
+    "official_first": "saharan"
+  },
+  "basis": {
+    "archive": {
+      "minima_hash": "b85648bb5d56dc64d322e6f68b4ce5db0d09d178a842861f18d0d21b8e96024f",
+      "updated_cases": 0,
+      "saharan_value": 1899994171242,
+      "top_historical": [
+        [
+          "saharan",
+          1899994171242
+        ],
+        [
+          "rhoo",
+          1766628181585
+        ],
+        [
+          "Rafbill",
+          1719430768948
+        ]
+      ],
+      "own_scores_referenced_without_joint_insertion": {
+        "archived_old": 1193707938146,
+        "old": 1193995599404,
+        "new": 1233795659841
+      },
+      "rank_of_single_variant": null,
+      "known_old_reference_rank": [
+        54,
+        0
+      ],
+      "known_new_reference_rank": [
+        47,
+        0
+      ]
+    },
+    "archived_old": {
+      "minima_hash": "b85648bb5d56dc64d322e6f68b4ce5db0d09d178a842861f18d0d21b8e96024f",
+      "updated_cases": 0,
+      "saharan_value": 1899994171242,
+      "top_historical": [
+        [
+          "saharan",
+          1899994171242
+        ],
+        [
+          "rhoo",
+          1766628181585
+        ],
+        [
+          "Rafbill",
+          1719430768948
+        ]
+      ],
+      "own_scores_referenced_without_joint_insertion": {
+        "archived_old": 1193707938146,
+        "old": 1193995599404,
+        "new": 1233795659841
+      },
+      "rank_of_single_variant": [
+        54,
+        0
+      ]
+    },
+    "old": {
+      "minima_hash": "b85648bb5d56dc64d322e6f68b4ce5db0d09d178a842861f18d0d21b8e96024f",
+      "updated_cases": 0,
+      "saharan_value": 1899994171242,
+      "top_historical": [
+        [
+          "saharan",
+          1899994171242
+        ],
+        [
+          "rhoo",
+          1766628181585
+        ],
+        [
+          "Rafbill",
+          1719430768948
+        ]
+      ],
+      "own_scores_referenced_without_joint_insertion": {
+        "archived_old": 1193707938146,
+        "old": 1193995599404,
+        "new": 1233795659841
+      },
+      "rank_of_single_variant": [
+        54,
+        0
+      ]
+    },
+    "new": {
+      "minima_hash": "b85648bb5d56dc64d322e6f68b4ce5db0d09d178a842861f18d0d21b8e96024f",
+      "updated_cases": 0,
+      "saharan_value": 1899994171242,
+      "top_historical": [
+        [
+          "saharan",
+          1899994171242
+        ],
+        [
+          "rhoo",
+          1766628181585
+        ],
+        [
+          "Rafbill",
+          1719430768948
+        ]
+      ],
+      "own_scores_referenced_without_joint_insertion": {
+        "archived_old": 1193707938146,
+        "old": 1193995599404,
+        "new": 1233795659841
+      },
+      "rank_of_single_variant": [
+        47,
+        0
+      ]
+    }
+  },
+  "comparisons": {
+    "new": {
+      "delta": -2013,
+      "wins": 1541,
+      "ties": 407,
+      "losses": 52,
+      "worst": 4,
+      "largest_improvement": -4,
+      "without_largest": -2009
+    },
+    "archived_old": {
+      "delta": 25,
+      "wins": 33,
+      "ties": 1915,
+      "losses": 52,
+      "worst": 4,
+      "largest_improvement": -2,
+      "without_largest": 27
+    }
+  },
+  "new_common_gap_to_saharan": 666198511401,
+  "new_common_gap_to_historical_first": 666198511401,
+  "new_common_delta_vs_rerun_old": 39800060437,
+  "new_common_delta_vs_archived_old": 40087721695,
+  "raw": {
+    "old": {
+      "total": 93187,
+      "legal": 2000,
+      "under_two": 2000,
+      "median_cpu": 0.2627895,
+      "max_cpu": 1.543218,
+      "median_wall": 0.264726111,
+      "max_wall": 1.54922223,
+      "longest_case": "1197",
+      "colors": 42527,
+      "states": 50660,
+      "rules": 1270057,
+      "failures": {}
+    },
+    "new": {
+      "total": 91174,
+      "legal": 2000,
+      "under_two": 2000,
+      "median_cpu": 0.35383,
+      "max_cpu": 1.641589,
+      "median_wall": 0.3554076015,
+      "max_wall": 1.643548492,
+      "longest_case": "1401",
+      "colors": 41614,
+      "states": 49560,
+      "rules": 1226219,
+      "failures": {}
+    },
+    "archived_old": {
+      "total": 93212
+    }
+  },
+  "old_rerun_same_CQ_cases": 1915,
+  "old_rerun_output_sha_same": 1873,
+  "same_old_new_motion": 0
+}
