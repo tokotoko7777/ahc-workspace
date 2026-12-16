@@ -1,0 +1,276 @@
+{
+  "deep-counter-fixed": {
+    "cohort": "counterfixed",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 1.62411337,
+    "binaries": {
+      "old": {
+        "measured_sha256": "2c373145d4ed5e90d1b02cc5f8bb04237a6609af0ff7d5b8e0b3747a7c4822c4",
+        "research_names": [
+          "counter-fixed-0"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "fc89d2fa301f72e57c0a0bf360ed512a6edb33cab743386cd3ebfb791ae17eec",
+        "research_names": [
+          "counter-fixed-restart"
+        ]
+      },
+      "exact": {
+        "measured_sha256": "cf65e15f4b2cc970212feb4e466538b7bb3e3f9ad739247cca70cc2c2768310e",
+        "research_names": [
+          "counter-fixed-1"
+        ]
+      },
+      "sparse": {
+        "measured_sha256": "ba7cf600b0c724c35f2f40b548d1561392339dd7ce765d144f8587e736e83c1a",
+        "research_names": [
+          "counter-fixed-2"
+        ]
+      }
+    }
+  },
+  "deep-counter-full": {
+    "cohort": "counterfull",
+    "cases": 18,
+    "rows": 126,
+    "max_wall": 4.32704144,
+    "binaries": {
+      "old": {
+        "measured_sha256": "fb077268fad8b33f91a235b00baa8a15a867320211c9ce828c50f79b605e2693",
+        "research_names": [
+          "deep-old"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "e36de58ad0194e330cc85f241c5c081979874d44883f79b8a9eafffe5d25fed4",
+        "research_names": [
+          "deep-restart"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "exact": {
+        "measured_sha256": "46d907e648082167eddb102bde9cb83aaed915c4e57c2fef2b92573be31bd20f",
+        "research_names": [
+          "counter-1-0"
+        ]
+      },
+      "sparse": {
+        "measured_sha256": "a413278d772a2e98576ab4a79fd016a19a38a33236aaa51442993b48f49f528c",
+        "research_names": [
+          "counter-2-0"
+        ]
+      },
+      "exact_restart": {
+        "measured_sha256": "9e76284aae18a534d783ea3720c3e1b3e5257854fd8d897ddcc657b490d531c3",
+        "research_names": [
+          "counter-1-2"
+        ]
+      },
+      "sparse_restart": {
+        "measured_sha256": "12e10d848d3b3e1b8d5f5255926ef0b1dcc0c69d72c43f9e68047378c441b451",
+        "research_names": [
+          "counter-2-2"
+        ]
+      }
+    }
+  },
+  "deep-counter-init": {
+    "cohort": "counterinit",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.26290586,
+    "binaries": {
+      "base": {
+        "measured_sha256": "7a49eaa60c3b9e28ba8f8d8ea93f8088f9022f2feb08f1b3ab92fec04c561c66",
+        "research_names": [
+          "counter-init0"
+        ]
+      },
+      "exact": {
+        "measured_sha256": "f65b84007fccb7147bd061fca7bd75097a2a4eb3b9ae6912afc6b635f6536781",
+        "research_names": [
+          "counter-init1"
+        ]
+      },
+      "sparse": {
+        "measured_sha256": "75b274061b241b7c77708acb341ff1d9b407b5a49a446a705ce596f11c430129",
+        "research_names": [
+          "counter-init2"
+        ]
+      }
+    }
+  },
+  "frontier-scaffold-init": {
+    "cohort": "scaffolddev",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 0.57521134,
+    "binaries": {
+      "base": {
+        "measured_sha256": "d4a46d5a31aa0a9a886a95fc171cfcd0c63ffffb8caab26ef5c245d77533cd5e",
+        "research_names": [
+          "scaffold-init0"
+        ]
+      },
+      "slight": {
+        "measured_sha256": "bc0252998ca58379ccfd54aa58ae4f2c9c1b25ea9730dba96f8f34ce2ccd7378",
+        "research_names": [
+          "scaffold-init1"
+        ]
+      },
+      "pressure": {
+        "measured_sha256": "f993bc750e0c1c2d443559da310d156de945532bc69add4719f1c95dac402eeb",
+        "research_names": [
+          "scaffold-init2"
+        ]
+      },
+      "spread": {
+        "measured_sha256": "bb4acfac92232220eafdb4ff6105a72e543789d17d5c1cfb95bda1372dc372cc",
+        "research_names": [
+          "scaffold-init3"
+        ]
+      }
+    }
+  },
+  "frontier-spanner-init": {
+    "cohort": "scaffolddev",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 0.45006434,
+    "binaries": {
+      "base": {
+        "measured_sha256": "d4a46d5a31aa0a9a886a95fc171cfcd0c63ffffb8caab26ef5c245d77533cd5e",
+        "research_names": [
+          "scaffold-init0"
+        ]
+      },
+      "tree": {
+        "measured_sha256": "18e56b11621e6326a56713bbfed9ba6bc82150a293859b73b7e2bde449aaf1e9",
+        "research_names": [
+          "spanner-init0"
+        ]
+      },
+      "cycles": {
+        "measured_sha256": "5a41abb412c0fce38ceb82005aef079340d9ad5325fc1570b5ecf11fa1f4eeeb",
+        "research_names": [
+          "spanner-init1"
+        ]
+      },
+      "balanced_cycles": {
+        "measured_sha256": "fa5ebb3f5405d82901fc5554afa988a325f925daa37a1eadec0ece0a989d16a9",
+        "research_names": [
+          "spanner-init2"
+        ]
+      }
+    }
+  },
+  "deep-full-develop": {
+    "cohort": "scaffoldfull",
+    "cases": 12,
+    "rows": 72,
+    "max_wall": 3.57659326,
+    "binaries": {
+      "old": {
+        "measured_sha256": "fb077268fad8b33f91a235b00baa8a15a867320211c9ce828c50f79b605e2693",
+        "research_names": [
+          "deep-old"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "e36de58ad0194e330cc85f241c5c081979874d44883f79b8a9eafffe5d25fed4",
+        "research_names": [
+          "deep-restart"
+        ]
+      },
+      "forced": {
+        "measured_sha256": "d88b351ed05d7d3afbb0716b680bd186686bb8b81171316d939099aab669f900",
+        "research_names": [
+          "deep-tree-force"
+        ]
+      },
+      "guard": {
+        "measured_sha256": "a5cb77801a1a119aefc697f369f8041983a98392b10b8361c7b67b318d9f8138",
+        "research_names": [
+          "deep-spanner-guard"
+        ]
+      },
+      "neutral": {
+        "measured_sha256": "ad362c89f6f40236d78ae2206d79bc23ebbdd28337855293b070482cc110856c",
+        "research_names": [
+          "deep-neutral"
+        ]
+      },
+      "neutral_restart": {
+        "measured_sha256": "2359ac20d4d5a825b0d28cc84ba6e6c67c8e19702e91df3659f9b17908ec69f4",
+        "research_names": [
+          "deep-neutral-restart"
+        ]
+      }
+    }
+  },
+  "deep-prefix-init": {
+    "cohort": "scaffoldprefixinit",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 0.52596866,
+    "binaries": {
+      "old": {
+        "measured_sha256": "ce27a6a714b00895272e1787a26cba8910f7be23168117b8927bb10806d8c6e9",
+        "research_names": [
+          "deep-init-base"
+        ]
+      },
+      "whole": {
+        "measured_sha256": "1c7f6cfd68d0d09a4d1cd66063ff82aabf7ac2a7496ab356a745e023eb5c9a4c",
+        "research_names": [
+          "deep-init-spanner"
+        ]
+      },
+      "partial": {
+        "measured_sha256": "ce3d216a2177ece016b6b238da430351262614ef4065a28d724241b94b5258e5",
+        "research_names": [
+          "deep-init-prefix"
+        ]
+      },
+      "smaller": {
+        "measured_sha256": "13b0f9c028cd1a35f593767e3129b71b7a53c2a1772eab19a229bade9cb32e39",
+        "research_names": [
+          "deep-init-prefix-small"
+        ]
+      }
+    }
+  },
+  "deep-zero-init": {
+    "cohort": "scaffoldprefixinit",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.25701722,
+    "binaries": {
+      "old": {
+        "measured_sha256": "3c2065e6b39ef24dd6c9245793453faa6491176d6642c5d00339690791e60862",
+        "research_names": [
+          "zero-init0"
+        ]
+      },
+      "fast": {
+        "measured_sha256": "0c2fb2a4dfb1f07595405943a3177421d1a9b2aeef44e56681f449f4fd37fce6",
+        "research_names": [
+          "zero-init1"
+        ]
+      },
+      "verify": {
+        "measured_sha256": "d5a1854ca11563d6ac7956f0657975f14200be4ac44af28f909e277476513aff",
+        "research_names": [
+          "zero-init2"
+        ]
+      }
+    }
+  }
+}

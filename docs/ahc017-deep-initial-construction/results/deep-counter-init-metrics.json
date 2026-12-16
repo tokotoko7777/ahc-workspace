@@ -1,0 +1,840 @@
+{
+  "deep-counter-init": {
+    "all": {
+      "base": {
+        "n": 12,
+        "absolute": 175673765,
+        "cpu_s": 2.024912,
+        "sum_wall_s": 2.03430261,
+        "max_wall_s": 0.24165183,
+        "counters": {
+          "greedy_selected": 12,
+          "counterfactual_edges": 0,
+          "counterfactual_roots": 0,
+          "counterfactual_changed": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "exact": {
+            "ratio": 1.003753111692232,
+            "geomean": 1.0077233507705703,
+            "paired": [
+              3,
+              0,
+              9
+            ],
+            "drop_best": 750429,
+            "worst_relative": 1.0614612704551456,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 1.0018669559120292,
+            "geomean": 1.0051920466619606,
+            "paired": [
+              5,
+              0,
+              7
+            ],
+            "drop_best": 404928,
+            "worst_relative": 1.0654218496119117,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "exact": {
+        "n": 12,
+        "absolute": 175016907,
+        "cpu_s": 2.189763,
+        "sum_wall_s": 2.20129741,
+        "max_wall_s": 0.26290586,
+        "counters": {
+          "greedy_selected": 12,
+          "counterfactual_edges": 17251,
+          "counterfactual_roots": 101148,
+          "counterfactual_changed": 16084,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.996260921487053,
+            "geomean": 0.992335842208415,
+            "paired": [
+              9,
+              0,
+              3
+            ],
+            "drop_best": -388816,
+            "worst_relative": 1.0120265904226486,
+            "worst_case": "0059",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 0.998120896704347,
+            "geomean": 0.997488096205497,
+            "paired": [
+              9,
+              0,
+              3
+            ],
+            "drop_best": -171542,
+            "worst_relative": 1.008946096607377,
+            "worst_case": "0049",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "sparse": {
+        "n": 12,
+        "absolute": 175346401,
+        "cpu_s": 2.118318,
+        "sum_wall_s": 2.12513491,
+        "max_wall_s": 0.25340411,
+        "counters": {
+          "greedy_selected": 12,
+          "counterfactual_edges": 4218,
+          "counterfactual_roots": 32983,
+          "counterfactual_changed": 4218,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.9981365231171542,
+            "geomean": 0.994834771445713,
+            "paired": [
+              7,
+              0,
+              5
+            ],
+            "drop_best": -90171,
+            "worst_relative": 1.009877237796038,
+            "worst_case": "0101",
+            "identical_outputs": 0
+          },
+          "exact": {
+            "ratio": 1.001882640972509,
+            "geomean": 1.0025182293443484,
+            "paired": [
+              3,
+              0,
+              9
+            ],
+            "drop_best": 396507,
+            "worst_relative": 1.0195632791804503,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          }
+        }
+      }
+    },
+    "D5-13": {
+      "base": {
+        "n": 4,
+        "absolute": 125131765,
+        "cpu_s": 0.548354,
+        "sum_wall_s": 0.55356799,
+        "max_wall_s": 0.18984255,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 0,
+          "counterfactual_roots": 0,
+          "counterfactual_changed": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "exact": {
+            "ratio": 1.003609832510685,
+            "geomean": 1.00359293661509,
+            "paired": [
+              0,
+              0,
+              4
+            ],
+            "drop_best": 450080,
+            "worst_relative": 1.0082188349983372,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 1.0009177149338089,
+            "geomean": 0.9999468319173851,
+            "paired": [
+              1,
+              0,
+              3
+            ],
+            "drop_best": 192294,
+            "worst_relative": 1.00335936339011,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "exact": {
+        "n": 4,
+        "absolute": 124681685,
+        "cpu_s": 0.560636,
+        "sum_wall_s": 0.56355195,
+        "max_wall_s": 0.1972581,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 5220,
+          "counterfactual_roots": 33780,
+          "counterfactual_changed": 4902,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.9964031515099303,
+            "geomean": 0.9964199263625667,
+            "paired": [
+              4,
+              0,
+              0
+            ],
+            "drop_best": -182038,
+            "worst_relative": 0.9985919194255347,
+            "worst_case": "0002",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 0.9973175655621652,
+            "geomean": 0.9963669486256027,
+            "paired": [
+              4,
+              0,
+              0
+            ],
+            "drop_best": -177398,
+            "worst_relative": 0.9993701285492059,
+            "worst_case": "0002",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "sparse": {
+        "n": 4,
+        "absolute": 125017035,
+        "cpu_s": 0.543672,
+        "sum_wall_s": 0.5454423700000001,
+        "max_wall_s": 0.19180062,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 1409,
+          "counterfactual_roots": 11801,
+          "counterfactual_changed": 1409,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.9990831264946994,
+            "geomean": 1.00005317090961,
+            "paired": [
+              3,
+              0,
+              1
+            ],
+            "drop_best": -4640,
+            "worst_relative": 1.0052388296128822,
+            "worst_case": "0101",
+            "identical_outputs": 0
+          },
+          "exact": {
+            "ratio": 1.002689649245597,
+            "geomean": 1.0036462985644081,
+            "paired": [
+              0,
+              0,
+              4
+            ],
+            "drop_best": 335350,
+            "worst_relative": 1.008025647720419,
+            "worst_case": "0005",
+            "identical_outputs": 0
+          }
+        }
+      }
+    },
+    "D14-22": {
+      "base": {
+        "n": 4,
+        "absolute": 33754649,
+        "cpu_s": 0.678176,
+        "sum_wall_s": 0.67988981,
+        "max_wall_s": 0.22766647,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 0,
+          "counterfactual_roots": 0,
+          "counterfactual_changed": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "exact": {
+            "ratio": 1.0005672657346953,
+            "geomean": 1.0025260207643694,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 112708,
+            "worst_relative": 1.0089804867637262,
+            "worst_case": "0004",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 1.0000073471900746,
+            "geomean": 1.00079418419767,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 69278,
+            "worst_relative": 1.008206394599821,
+            "worst_case": "0004",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "exact": {
+        "n": 4,
+        "absolute": 33735512,
+        "cpu_s": 0.7578280000000001,
+        "sum_wall_s": 0.76323283,
+        "max_wall_s": 0.26290586,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 5777,
+          "counterfactual_roots": 34152,
+          "counterfactual_changed": 5376,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.9994330558732814,
+            "geomean": 0.9974803439391594,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 44972,
+            "worst_relative": 1.0069679859578375,
+            "worst_case": "0059",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 0.9994403988979096,
+            "geomean": 0.9982725270658024,
+            "paired": [
+              3,
+              0,
+              1
+            ],
+            "drop_best": 45977,
+            "worst_relative": 1.004539204581712,
+            "worst_case": "0059",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "sparse": {
+        "n": 4,
+        "absolute": 33754401,
+        "cpu_s": 0.750348,
+        "sum_wall_s": 0.75335346,
+        "max_wall_s": 0.25340411,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 1424,
+          "counterfactual_roots": 11281,
+          "counterfactual_changed": 1424,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.9999926528639063,
+            "geomean": 0.9992064460303527,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 53246,
+            "worst_relative": 1.009877237796038,
+            "worst_case": "0003",
+            "identical_outputs": 0
+          },
+          "exact": {
+            "ratio": 1.0005599144308228,
+            "geomean": 1.001730462260917,
+            "paired": [
+              1,
+              0,
+              3
+            ],
+            "drop_best": 79992,
+            "worst_relative": 1.0092759003340503,
+            "worst_case": "0003",
+            "identical_outputs": 0
+          }
+        }
+      }
+    },
+    "D23-30": {
+      "base": {
+        "n": 4,
+        "absolute": 16787351,
+        "cpu_s": 0.798382,
+        "sum_wall_s": 0.80084481,
+        "max_wall_s": 0.24165183,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 0,
+          "counterfactual_roots": 0,
+          "counterfactual_changed": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "exact": {
+            "ratio": 1.01130387217608,
+            "geomean": 1.0171165395175057,
+            "paired": [
+              1,
+              0,
+              3
+            ],
+            "drop_best": 277455,
+            "worst_relative": 1.0614612704551456,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 1.012813662049965,
+            "geomean": 1.0149051337905461,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 235187,
+            "worst_relative": 1.0654218496119117,
+            "worst_case": "0000",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "exact": {
+        "n": 4,
+        "absolute": 16599710,
+        "cpu_s": 0.871299,
+        "sum_wall_s": 0.87451263,
+        "max_wall_s": 0.22829255,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 6254,
+          "counterfactual_roots": 33216,
+          "counterfactual_changed": 5806,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.9888224771138698,
+            "geomean": 0.9831715060639704,
+            "paired": [
+              3,
+              0,
+              1
+            ],
+            "drop_best": 36024,
+            "worst_relative": 1.0120265904226486,
+            "worst_case": "0049",
+            "identical_outputs": 0
+          },
+          "sparse": {
+            "ratio": 1.0014929141630162,
+            "geomean": 0.9978258089009067,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 74971,
+            "worst_relative": 1.008946096607377,
+            "worst_case": "0049",
+            "identical_outputs": 0
+          }
+        }
+      },
+      "sparse": {
+        "n": 4,
+        "absolute": 16574965,
+        "cpu_s": 0.824298,
+        "sum_wall_s": 0.82633908,
+        "max_wall_s": 0.24549369,
+        "counters": {
+          "greedy_selected": 4,
+          "counterfactual_edges": 1385,
+          "counterfactual_roots": 9901,
+          "counterfactual_changed": 1385,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "base": {
+            "ratio": 0.987348450628095,
+            "geomean": 0.985313766484876,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 24807,
+            "worst_relative": 1.0052822127993615,
+            "worst_case": "0049",
+            "identical_outputs": 0
+          },
+          "exact": {
+            "ratio": 0.9985093113072457,
+            "geomean": 1.0021789285060567,
+            "paired": [
+              2,
+              0,
+              2
+            ],
+            "drop_best": 42268,
+            "worst_relative": 1.0195632791804503,
+            "worst_case": "0009",
+            "identical_outputs": 0
+          }
+        }
+      }
+    }
+  }
+}

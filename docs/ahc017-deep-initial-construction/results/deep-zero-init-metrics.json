@@ -1,0 +1,828 @@
+{
+  "deep-zero-init": {
+    "all": {
+      "old": {
+        "n": 12,
+        "absolute": 117796297,
+        "cpu_s": 2.068444,
+        "sum_wall_s": 2.1068804,
+        "max_wall_s": 0.25200606,
+        "counters": {
+          "greedy_selected": 12,
+          "monotone_zero_roots": 0,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "fast": {
+        "n": 12,
+        "absolute": 117796297,
+        "cpu_s": 1.99811,
+        "sum_wall_s": 2.00390368,
+        "max_wall_s": 0.24644601,
+        "counters": {
+          "greedy_selected": 12,
+          "monotone_zero_roots": 34380,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      },
+      "verify": {
+        "n": 12,
+        "absolute": 117796297,
+        "cpu_s": 2.0434,
+        "sum_wall_s": 2.07351164,
+        "max_wall_s": 0.25701722,
+        "counters": {
+          "greedy_selected": 12,
+          "monotone_zero_roots": 34380,
+          "monotone_zero_verified": 34380,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          },
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              12,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 12
+          }
+        }
+      }
+    },
+    "D5-13": {
+      "old": {
+        "n": 4,
+        "absolute": 75053715,
+        "cpu_s": 0.740323,
+        "sum_wall_s": 0.74537963,
+        "max_wall_s": 0.25200606,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 0,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "fast": {
+        "n": 4,
+        "absolute": 75053715,
+        "cpu_s": 0.675173,
+        "sum_wall_s": 0.67722673,
+        "max_wall_s": 0.19811072,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 9864,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify": {
+        "n": 4,
+        "absolute": 75053715,
+        "cpu_s": 0.701686,
+        "sum_wall_s": 0.71503804,
+        "max_wall_s": 0.25701722,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 9864,
+          "monotone_zero_verified": 9864,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          },
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0003",
+            "identical_outputs": 4
+          }
+        }
+      }
+    },
+    "D14-22": {
+      "old": {
+        "n": 4,
+        "absolute": 25106870,
+        "cpu_s": 0.605722,
+        "sum_wall_s": 0.6079104,
+        "max_wall_s": 0.16754913,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 0,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "fast": {
+        "n": 4,
+        "absolute": 25106870,
+        "cpu_s": 0.606282,
+        "sum_wall_s": 0.6084781699999999,
+        "max_wall_s": 0.17277973,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 12180,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify": {
+        "n": 4,
+        "absolute": 25106870,
+        "cpu_s": 0.65118,
+        "sum_wall_s": 0.66538975,
+        "max_wall_s": 0.22182586,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 12180,
+          "monotone_zero_verified": 12180,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          },
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0000",
+            "identical_outputs": 4
+          }
+        }
+      }
+    },
+    "D23-30": {
+      "old": {
+        "n": 4,
+        "absolute": 17635712,
+        "cpu_s": 0.722399,
+        "sum_wall_s": 0.75359037,
+        "max_wall_s": 0.2123364,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 0,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "fast": {
+        "n": 4,
+        "absolute": 17635712,
+        "cpu_s": 0.716655,
+        "sum_wall_s": 0.71819878,
+        "max_wall_s": 0.24644601,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 12336,
+          "monotone_zero_verified": 0,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "verify": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      },
+      "verify": {
+        "n": 4,
+        "absolute": 17635712,
+        "cpu_s": 0.690534,
+        "sum_wall_s": 0.6930838500000001,
+        "max_wall_s": 0.21641664,
+        "counters": {
+          "greedy_selected": 4,
+          "monotone_zero_roots": 12336,
+          "monotone_zero_verified": 12336,
+          "scaffold_builds": 0,
+          "scaffold_feasible": 0,
+          "scaffold_empty": 0,
+          "scaffold_timeout": 0,
+          "scaffold_reserved": 0,
+          "scaffold_rebuilt": 0,
+          "scaffold_chosen": 0,
+          "scaffold_kept": 0,
+          "restart_accepted": 0,
+          "frontier_live_tries": 0,
+          "frontier_live_committed": 0,
+          "frontier_live_deadline": 0,
+          "frontier_live_roots": 0,
+          "frontier_live_ns": 0,
+          "frontier_exact": 0,
+          "frontier_roots": 0,
+          "frontier_oracle_checks": 0,
+          "frontier_ns": 0,
+          "frontier_pool_rows": 0,
+          "frontier_pool_before": 0,
+          "frontier_pool_checked": 0,
+          "frontier_pool_equal": 0,
+          "frontier_pool_equal_profit": 0,
+          "receiver_live_eligible": 0,
+          "receiver_live_strict": 0,
+          "receiver_live_missing": 0,
+          "proposals": 0,
+          "accepted": 0
+        },
+        "comparisons": {
+          "old": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          },
+          "fast": {
+            "ratio": 1.0,
+            "geomean": 1.0,
+            "paired": [
+              0,
+              4,
+              0
+            ],
+            "drop_best": 0,
+            "worst_relative": 1.0,
+            "worst_case": "0001",
+            "identical_outputs": 4
+          }
+        }
+      }
+    }
+  }
+}
