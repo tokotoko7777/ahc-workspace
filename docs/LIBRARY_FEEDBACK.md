@@ -574,3 +574,5 @@
 ## AHC056: 最短路DAGを再利用する場合の評価範囲
 
 - 到着点別に最短前駆を保持すると規則列を変えず固定仕事を短縮する。[同一入力2,000件の監査](https://github.com/tokotoko7777/ahc-workspace/tree/91b24530186f2a90e0f2a11cc1c4f7993048b582/docs/ahc056-branch-aware-replay-formal/README.md)。一方、短区間の既存規則を多く通るだけでは最終C+Qが下がらない。[非採用例](https://github.com/tokotoko7777/ahc-workspace/tree/ed2463624d0f569e400248d25af38289f7e87866/docs/ahc056-one-gap-context/README.md)。
+
+- AHC056では経路を共同で変える複雑な近傍より、状態容量だけの変更が新規2群で安定。[40位相当の再現と等時間比較](https://github.com/tokotoko7777/ahc-workspace/tree/3cca4ed4a1ba330e8c16543c0fa9a8b7133e070c/docs/ahc056-capacity-formal/README.md)を保存。状態の上限制約は探索構造とは別腕にしないと効果を誤帰属する。
