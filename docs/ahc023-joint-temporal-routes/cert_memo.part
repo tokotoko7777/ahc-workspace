@@ -1,0 +1,33 @@
+    struct KeyPhase {
+        array<uint64_t,7> walls{},todo{};
+        void flipWall(int v,bool set) {
+            auto& x=walls[v>>6];const uint64_t b=uint64_t(1)<<(v&63);
+            if(set)x|=b;else x&=~b;
+        }
+        void flipTodo(int v,bool set) {
+            auto& x=todo[v>>6];const uint64_t b=uint64_t(1)<<(v&63);
+            if(set)x|=b;else x&=~b;
+        }
+    };
+    struct CertMemo {
+        KeyPhase state;
+        int v=-1;
+        bool answer=false;
+    };
+    std::array<KeyPhase,LAST+1> keyPhase{};
+    std::array<CertMemo,16384> certMemo{};
+    int certMemoTouches=0,certMemoHits=0;
+    bool queryCachedQuestion(int v,int d,bool avoiding){
+        ++certMemoTouches;
+        const int index=(v*199+int(avoiding)*719+d*1313)&16383;
+        auto& m=certMemo[index];
+        const auto& q=keyPhase[d];
+        const int key=v+n*(2*d+int(avoiding));
+        if(m.v==key&&m.state.walls==q.walls&&(!avoiding||m.state.todo==q.todo)){
+            ++certMemoHits;
+            return m.answer;
+        }
+        const bool answer=rawReachableQuestion(v,d,avoiding);
+        m.state=q;m.v=key;m.answer=answer;
+        return answer;
+    }

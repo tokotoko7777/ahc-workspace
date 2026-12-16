@@ -1,0 +1,86 @@
+    int rotateCalls=0,rotateLegal=0,rotateKept=0,rotateGain=0,rotateCut=0;
+    bool rotateRoute(int a,Rng& rng) {
+        ++rotateCalls;
+        const int n=parent.size();
+        if(a==root||children[a].empty())return false;
+        const auto& nbr=actualGraph[a];
+        int b=-1,cut=-1;
+        const int offset=rng.index(nbr.size());
+        for(int i=0;i<int(nbr.size());++i){
+            const int z=nbr[(offset+i)%nbr.size()];
+            if(parent[a]==z||parent[z]==a)continue;
+            bool onPath[400]{};for(int c=z;c>=0;c=parent[c])onPath[c]=true;
+            int u=parent[a];
+            if(u<0||onPath[a]||onPath[u]||u==root)continue;
+            if(parent[u]>=0&&!onPath[parent[u]]&&parent[u]!=root&&rng.index(2))u=parent[u];
+            b=z;cut=u;break;
+        }
+        if(b<0)return false;
+        // Remove the parent edge of a strict ancestor of a, use a--b
+        // instead, and reverse a..cut. b is outside this old subtree.
+        vector<int> np=parent,back{a};
+        int node=a,p=b,oldAbove=parent[cut];
+        for(;;){
+            np[node]=p;
+            if(node==cut)break;
+            p=node;node=parent[node];back.push_back(node);
+        }
+        if constexpr(A23_ROT_TILT>0)if(routeDistance[a]>24&&rng.index(3))return false;
+        vector<vector<int>> kids(n);
+        for(int x=0;x<n;++x)if(np[x]>=0)kids[np[x]].push_back(x);
+        vector<int> order{root};order.reserve(n);
+        for(int i=0;i<int(order.size());++i)for(int z:kids[order[i]])order.push_back(z);
+        assert(int(order.size())==n);
+        vector<Phases> newEvents(n);
+        vector<pair<int,Slot>> conflicts;
+        int cost=0;
+        for(auto it=order.rbegin();it!=order.rend();++it){
+            const int u=*it;
+            auto& gathered=newEvents[u];
+            for(int z:kids[u])gathered.merge(newEvents[z]);
+            if(clashes(ownBlock[u],gathered)){
+                for(auto v:lane[u])if(clashes(touches(v),gathered)){
+                    conflicts.push_back({u,v});
+                    cost+=weight(v.id);
+                    if(int(conflicts.size())>A23_ROUTE_CUT||cost>A23_ROUTE_VALUE)return false;
+                }
+            }
+            for(auto z:lane[u]){
+                gathered.plant.set(z.p);
+                gathered.harvest.set(crop[z.id].end);
+            }
+        }
+        ++rotateLegal;
+        vector<int> cells=back;
+        auto add=[&](int z){
+            if(z>=0&&z!=root&&find(cells.begin(),cells.end(),z)==cells.end())cells.push_back(z);
+        };
+        add(oldAbove);add(b);
+        if(oldAbove>=0)add(parent[oldAbove]);
+        for(auto [u,v]:conflicts)add(u);
+        vector<vector<Slot>> saved;int oldS=0;
+        for(int u:cells){oldS+=laneWeight(u);saved.push_back(lane[u]);}
+        const auto savedParent=parent;
+        auto savedChildren=std::move(children);
+        parent=move(np);children=move(kids);
+        for(auto [u,z]:conflicts){
+            auto ln=lane[u];
+            erase_if(ln,[&](Slot w){return w.id==z.id;});
+            setLane(u,std::move(ln));
+        }
+        // Need the real demands of the rotated tree before evaluating any
+        // allowed interval; a changed chain can have several new descendants.
+        for(auto it=order.rbegin();it!=order.rend();++it){refresh(*it);refreshLeaves(*it);}
+        for(int u:cells)reopt(u);
+        int now=0;for(int u:cells)now+=laneWeight(u);
+        if(now>oldS){
+            ++rotateKept;rotateGain+=now-oldS;rotateCut+=conflicts.size();return true;
+        }
+        for(int u:cells)setLane(u,{});
+        parent=savedParent;children=std::move(savedChildren);
+        order.assign(1,root);
+        for(int i=0;i<int(order.size());++i)for(int z:children[order[i]])order.push_back(z);
+        for(int i=0;i<int(cells.size());++i)setLane(cells[i],move(saved[i]));
+        for(auto it=order.rbegin();it!=order.rend();++it){refresh(*it);refreshLeaves(*it);}
+        return false;
+    }

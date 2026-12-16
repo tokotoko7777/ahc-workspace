@@ -1,0 +1,110 @@
+{
+  "chosen": "index_long",
+  "stable_structure": [],
+  "all_arms": {
+    "near": {
+      "dev3": {
+        "index_long": {
+          "n": 40,
+          "delta": 17550,
+          "drop_best": 9100,
+          "win": 20,
+          "tie": 0,
+          "loss": 20,
+          "stable": true
+        },
+        "longtail": {
+          "n": 40,
+          "delta": 9775,
+          "drop_best": -1025,
+          "win": 22,
+          "tie": 0,
+          "loss": 18,
+          "stable": false
+        }
+      },
+      "dev5": {
+        "index_long": {
+          "n": 20,
+          "delta": -33900,
+          "drop_best": -41500,
+          "win": 9,
+          "tie": 0,
+          "loss": 11,
+          "stable": false
+        },
+        "longtail": {
+          "n": 20,
+          "delta": -43550,
+          "drop_best": -50025,
+          "win": 8,
+          "tie": 1,
+          "loss": 11,
+          "stable": false
+        }
+      }
+    },
+    "wide": {
+      "dev3": {
+        "index_long": {
+          "n": 40,
+          "delta": 9725,
+          "drop_best": 6425,
+          "win": 20,
+          "tie": 0,
+          "loss": 20,
+          "stable": true
+        },
+        "longtail": {
+          "n": 40,
+          "delta": 1950,
+          "drop_best": -1825,
+          "win": 18,
+          "tie": 0,
+          "loss": 22,
+          "stable": false
+        }
+      },
+      "dev5": {
+        "index_long": {
+          "n": 20,
+          "delta": -7900,
+          "drop_best": -9625,
+          "win": 7,
+          "tie": 0,
+          "loss": 13,
+          "stable": false
+        },
+        "longtail": {
+          "n": 20,
+          "delta": -17550,
+          "drop_best": -18975,
+          "win": 7,
+          "tie": 0,
+          "loss": 13,
+          "stable": false
+        }
+      }
+    }
+  },
+  "investment_vs_extra": [
+    {
+      "n": 40,
+      "delta": 7775,
+      "drop_best": 3975,
+      "win": 17,
+      "tie": 4,
+      "loss": 19,
+      "stable": false
+    },
+    {
+      "n": 20,
+      "delta": 9650,
+      "drop_best": 5575,
+      "win": 13,
+      "tie": 0,
+      "loss": 7,
+      "stable": true
+    }
+  ]
+}

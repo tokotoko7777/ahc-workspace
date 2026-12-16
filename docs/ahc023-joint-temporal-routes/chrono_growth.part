@@ -1,0 +1,64 @@
+    int bootTest=0,bootKept=0,bootScore=0,bootRelax=0;
+    int constructByJob(Clock::time_point stop,int method,bool fixed=false){
+        Rng rng;
+        buildWitness(rng,1,0);
+        vector<int> seq(crops.size());iota(seq.begin(),seq.end(),0);
+        int supply[LAST+2]{};
+        for(auto [s,e]:crops)for(int d=s;d<=e;++d)++supply[d];
+        vector<uint64_t> tie(crops.size());for(auto& x:tie)x=rng.next();
+        vector<int> priority(crops.size());
+        int reachRank[400]{};fill_n(reachRank,n,-1);
+        vector<int> bfs{root};reachRank[root]=0;
+        for(int j=0;j<int(bfs.size());++j)for(int v:graph[bfs[j]])if(reachRank[v]<0)
+            reachRank[v]=reachRank[bfs[j]]+1,bfs.push_back(v);
+        for(int i=0;i<int(crops.size());++i){
+            const auto [s,e]=crops[i];int scarcity=0;
+            for(int d=s;d<=e;++d)scarcity+=100000/max(10,supply[d]);
+            priority[i]=method==0?reward(i)*110:
+                        method==1?scarcity*20+reward(i)*7:
+                                  reward(i)*72+18*(min(s-1,100-e)<7);
+        }
+        sort(seq.begin(),seq.end(),[&](int i,int j){return pair{-priority[i],tie[i]}<pair{-priority[j],tie[j]};});
+        const auto bit=[](int x){
+            return x<=0?uint64_t(0):x>=64?~uint64_t(0):(uint64_t(1)<<x)-1;
+        };
+        const auto days=[&](int lo,int hi)->Mask{
+            return {bit(hi)^bit(lo),bit(hi-64)^bit(lo-64)};
+        };
+        vector<Mask> occupied(n);
+        auto overlaps=[](Mask x,Mask b){return (x.a&b.a)||(x.b&b.b);};
+        for(int j=0;j<int(seq.size());++j){
+            if((j&7)==0&&!fixed&&Clock::now()>=stop)break;
+            const int id=seq[j];const auto [s,e]=crops[id];++bootTest;
+            const auto job=days(s,e+1),need=days(s,e);
+            int cell=-1,rank=INT_MIN;
+            // Mix geographically distant and near-fragment repair candidates.
+            const int stride=j%4?37:61, pos=rng.index(n);
+            for(int i=0,limit=j%11?52:n;i<limit;++i){
+                const int v=(pos+stride*i)%n;
+                if(v==root||overlaps(occupied[v],job)||!witPass(v,s-1)||!witPass(v,e)||
+                   overlaps(neededWitness[v],need))continue;
+                int starts=0,furthest=0;
+                for(int d:{s,(s+e)/2,e-1}){
+                    const auto& w=witness[d];
+                    const int detour=w.end[v]-w.start[v]-1;
+                    starts+=min(detour,25);furthest=max(furthest,detour);
+                }
+                const int right=int(e<t&&occupied[v].has(e+1)),left=int(s>1&&occupied[v].has(s-1));
+                const int feature= -18*starts-8*min(50,furthest)+9*int(lanes[v].size())
+                                  +(left+right)*22+reachRank[v]*2-int(graph[v].size())*5
+                                  +int((tie[id]^(uint64_t(v)*567143987u))%21);
+                if(feature>rank)rank=feature,cell=v;
+            }
+            if(cell<0)continue;
+            const Slot task{id,s};
+            witnessPaint(cell,task,1);lanes[cell].push_back(task);
+            occupied[cell].merge(job);
+            ++bootKept;bootScore+=reward(id);
+            if(bootKept%177==0){
+                ++bootRelax;
+                for(int d=s;d<e;++d)recertify(d,rng.next());
+            }
+        }
+        return bootScore;
+    }

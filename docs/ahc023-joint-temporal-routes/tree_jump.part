@@ -1,0 +1,22 @@
+                        const auto& jobs=byType[d];
+                        const int first=firstAfter[threshold];
+                        if(first<=d)for(int groupIndex=firstGroup[d][first];groupIndex<int(jobs.size());){
+                            const auto& [s,group]=jobs[groupIndex];
+                            const int p=latest[s];
+                            assert(p>=threshold);
+                            const int score=dp[p-1]+d-s+1;
+                            bool skipThisPlantDate=false;
+                            if(score<dp[d]||(score==dp[d]&&(take[d]<0||group.front()>=take[d])))skipThisPlantDate=true;
+                            else{
+                                auto id=find_if(group.begin(),group.end(),[&](int j){return owner[j]<0||owner[j]==reuse;});
+                                if(id!=group.end()&&(score>dp[d]||*id<take[d])){
+                                    dp[d]=score;take[d]=*id;plant[d]=p;
+                                    skipThisPlantDate=true;
+                                }else if(score==dp[d])skipThisPlantDate=true;
+                            }
+                            // Increasing S at the SAME actual plant day p only
+                            // decreases reward. Jump to the next possible p
+                            // if no remaining type at this p can improve or tie.
+                            if(skipThisPlantDate)groupIndex=firstGroup[d][firstAfter[s+1]];
+                            else ++groupIndex;
+                        }

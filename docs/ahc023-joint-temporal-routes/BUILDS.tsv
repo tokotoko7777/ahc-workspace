@@ -1,0 +1,45 @@
+fast0	--fixed
+virt	--virtual
+virtfix	--virtual --fixed
+oldlong	--change 205
+tree	--tree-index --virtual
+treefix	--tree-index --virtual --fixed
+treew	--tree-index --virtual --graph-ms 490 --change 225
+dead	--dead-cache --tree-index --virtual
+deadfix	--dead-cache --tree-index --virtual --fixed
+deadw	--dead-cache --tree-index --virtual --graph-ms 490 --change 225
+j1	--level 1
+j4	--level 4
+j4bits	--level 4 --verify 1
+j4fix	--level 4 --fixed
+j4bfix	--level 4 --fixed --verify 1
+j4slow	--level 4 --fixed --shadow
+jumpfix	--tree-jump --virtual --fixed
+certmemfix	--tree-index --virtual --fixed --cert-memo
+region	--region 10
+regionw	--region 8 --virtual --window 18 --graph-ms 405 --change 230
+regionmatch	--region 12 --window 18 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+rank14	--level 4 --rate 7 --hints 1 --virtual
+rank24	--level 4 --rate 7 --hints 2 --virtual
+rank21	--level 1 --rate 7 --hints 2 --virtual
+routeshamd	--route 23 --route-cut 2 --route-sham --dead-cache --tree-index --virtual
+route0d	--route 23 --route-cut 0 --dead-cache --tree-index --virtual
+route2d	--route 23 --route-cut 2 --dead-cache --tree-index --virtual
+routetied	--route 23 --route-cut 2 --route-tie --dead-cache --tree-index --virtual
+routematch	--route 23 --route-cut 2 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+routenear	--route 23 --route-cut 2 --route-shape 3 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+rotatematch	--route 23 --route-cut 2 --rotation 97 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+adaptive	--adaptive --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+longtail	--tree-index --virtual --dead-cache --graph-ms 670 --change 375
+regrow	--regrow 19 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+regrow_wide	--regrow 15 --regrow-lanes 12 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+grow0	--growth 0 --boot-only --virtual
+grow1	--growth 1 --boot-only --virtual
+grow2	--growth 2 --boot-only --virtual
+growlong	--growth 0 --virtual
+static	--static-only
+front	--level 4 --rate 1000000000 --frontload 12 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+front_w	--level 4 --rate 1000000000 --frontload 15 --frontmode 0 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+front_fixed	--level 4 --rate 1000000000 --frontload 12 --frontmode 0 --tree-index --virtual --dead-cache --fixed --shadow
+doorwork	--level 4 --rate 1000000000 --hints 1 --doorwork 18 --tree-index --virtual --dead-cache --graph-ms 490 --change 225
+doorworkfix	--level 4 --rate 1000000000 --hints 1 --doorwork 18 --tree-index --virtual --dead-cache --fixed --shadow

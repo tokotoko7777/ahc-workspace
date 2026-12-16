@@ -1,0 +1,77 @@
+    int frontN=0,frontPlan=0,frontGate=0,frontGain=0,frontJobs=0,frontTry=0;
+    // Create a new lane job by moving a few conflicting planting events
+    // into its own planting phase, when both the door and its front are
+    // open. Unlike a harvest date, planting may advance at zero direct
+    // score loss. The new, longer occupations are all checked together.
+    int frontloadMove(int v,Rng& rng,int mode,Clock::time_point stop){
+        ++frontN;
+        int demandPlant[LAST+1]{},demandHarvest[LAST+1]{},prevStop[LAST+1]{};
+        bool occ[LAST+1]{};
+        for(auto x:lanes[v])fill(occ+x.p,occ+crops[x.id].end+1,true);
+        for(int d=0;d<=t;++d){
+            const auto& w=witness[d];
+            demandPlant[d]=w.posDemand[0][v];
+            demandHarvest[d]=w.posDemand[1][v];
+        }
+        // Existing due work in the selected witness beneath v is not movable.
+        for(int e=1;e<=t;++e)prevStop[e]=occ[e]?e:prevStop[e-1];
+        struct Gate{int id,p,value,key;};
+        vector<Gate> top;
+        const int rotate=2+rng.index(t-1);
+        for(int j=0;j<(mode&1?38:t-1);++j){
+            const int e=2+(rotate-2+j)%(t-1);
+            if(occ[e]||!witPass(v,e))continue;
+            const int lowest=max(prevStop[e]+1,e-27);
+            for(const auto& [s,g]:types[e]){
+                if(s<lowest||!witPass(v,s-1))continue;
+                int plant=0,harvest=0;
+                for(int z=s;z<e;++z){
+                    plant+=demandPlant[z];harvest+=demandHarvest[z];
+                    if(plant>3||harvest>0)break;
+                }
+                if(!plant||plant>3||harvest)continue;
+                const int id=bestUnused(g);if(id<0)continue;
+                const int value=reward(id);
+                top.push_back({id,s,value,value*20-plant*9+int(rng.index(15))});
+            }
+        }
+        if(top.empty())return 0;
+        ++frontPlan;
+        const int k=min<int>(top.size(),5);
+        partial_sort(top.begin(),top.begin()+k,top.end(),[](auto a,auto b){return a.key>b.key;});
+        for(int j=0;j<k;++j){
+            if(Clock::now()>=stop)break;
+            const auto [id,p,len,key]=top[j];const int e=crops[id].end;
+            JointPatch patch;
+            patch.put[patch.added++]={id,v,p};patch.gain=reward(id);
+            bool good=true;
+            for(int d=p;good&&d<e;++d){
+                if(!demandPlant[d])continue;
+                const auto& w=witness[d];
+                for(int i=w.start[v]+1;good&&i<w.end[v];++i){
+                    const int u=w.tour[i];
+                    if(!demand[0][d+1][u])continue;
+                    Slot task{-1,d+1};
+                    bool overlap=false;
+                    for(auto z:lanes[u]){
+                        const int zEnd=crops[z.id].end;
+                        if(z.p==d+1)task=z;
+                        else if(z.p<d+1&&zEnd>=p)overlap=true;
+                    }
+                    if(task.id<0||overlap||!witPass(u,p-1)||patch.removed>=3){good=false;break;}
+                    for(int i=0;i<patch.removed;++i)if(patch.old[i].v==u)good=false;
+                    if(!good)break;
+                    patch.old[patch.removed++]={task.id,u,task.p};
+                    patch.put[patch.added++]={task.id,u,p};
+                    patch.gain+=reward(task.id);patch.loss+=reward(task.id);
+                }
+            }
+            if(!good||!patch.removed)continue;
+            ++frontTry;
+            if(int z=exchangeTry(patch,rng)){
+                ++frontGate;frontGain+=z;frontJobs+=patch.removed;
+                return z;
+            }
+        }
+        return 0;
+    }

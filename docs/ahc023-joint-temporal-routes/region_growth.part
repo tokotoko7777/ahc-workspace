@@ -1,0 +1,99 @@
+    int regrowCalls=0,regrowBuilt=0,regrowKept=0,regrowGain=0,regrowReleased=0;
+    int regrowTry=0,regrowVar=0;
+    int regionGrowthMove(int v,Rng& rng,Clock::time_point stop) {
+        ++regrowCalls;
+        if(lanes[v].empty()||Clock::now()>=stop)return 0;
+        const Slot base=lanes[v][rng.index(lanes[v].size())];
+        int lo=max(1,base.p-3),hi=min(t,crops[base.id].end+4);
+        if(hi-lo<15)hi=min(t,lo+15);
+        if(hi-lo>24)lo=hi-24;
+        vector<int> cells{v};
+        bool mark[400]{};mark[v]=true;
+        for(int i=0;i<int(cells.size())&&int(cells.size())<A23_REGROW_LANES;++i){
+            const auto& a=graph[cells[i]];
+            const int off=rng.index(a.size());
+            for(int j=0;j<int(a.size())&&int(cells.size())<A23_REGROW_LANES;++j){
+                const int w=a[(off+j)%a.size()];
+                if(w!=root&&!mark[w]){mark[w]=true;cells.push_back(w);}
+            }
+        }
+        vector<pair<int,Slot>> placed;
+        vector<vector<Slot>> old;
+        vector<Mask> busy(cells.size());
+        auto pref=[](int a)->uint64_t{return a<=0?0:a>=64?~uint64_t(0):(uint64_t(1)<<a)-1;};
+        auto range=[&](int l,int r)->Mask{
+            return {pref(r)^pref(l),pref(r-64)^pref(l-64)};
+        };
+        auto intersects=[](Mask a,Mask b){return (a.a&b.a)||(a.b&b.b);};
+        int paid=0,next=0,removed=0;
+        for(int j=0;j<int(cells.size());++j){
+            const int w=cells[j];old.push_back(lanes[w]);
+            auto p=lanes[w].begin();
+            for(auto x:old.back()){
+                const int e=crops[x.id].end;
+                if(x.p>=lo&&e<=hi){
+                    witnessPaint(w,x,-1);paid+=reward(x.id);++removed;
+                }else {*p++=x;busy[j].merge(range(x.p,e+1));}
+            }
+            lanes[w].erase(p,lanes[w].end());
+        }
+        auto restore=[&]{
+            for(auto it=placed.rbegin();it!=placed.rend();++it){
+                const auto [w,x]=*it;lanes[w].pop_back();witnessPaint(w,x,-1);
+            }
+            for(int i=0;i<int(cells.size());++i){
+                const int w=cells[i];
+                for(auto x:old[i])if(x.p>=lo&&crops[x.id].end<=hi)witnessPaint(w,x,1);
+                lanes[w].swap(old[i]);
+            }
+        };
+        if(removed<2){restore();return 0;}
+        ++regrowBuilt;
+        struct Kind{int id,s,e,key;const vector<int>* group;};
+        vector<Kind> working;
+        for(int e=lo+1;e<=hi;++e)for(auto& [s,ids]:types[e])if(s>=lo){
+            const int z=bestUnused(ids);
+            if(z<0)continue;
+            // Require some lane can admit this type in the peeled calendar;
+            // this is a necessary witness endpoint check, not a promise.
+            bool fit=false;
+            for(int j=0;!fit&&j<int(cells.size());++j){
+                const int w=cells[j];
+                const auto mask=range(s,e+1);
+                fit=witPass(w,s-1)&&witPass(w,e)&&!intersects(mask,busy[j])
+                     &&!intersects(range(s,e),neededWitness[w]);
+            }
+            if(!fit)continue;
+            const int supply=freeCount[typeGroup[z]];
+            const int key=100*(e-s+1)+int(rng.index(76))+min(18,supply)*3;
+            working.push_back({z,s,e,key,&ids});
+        }
+        sort(working.begin(),working.end(),[](auto x,auto y){return x.key>y.key;});
+        for(auto [id,s,e,key,g]:working){
+            if(Clock::now()>=stop)break;
+            for(int pass=0;pass<4;++pass){
+                id=bestUnused(*g);
+                if(id<0)break;
+                int j=-1,pick=INT_MIN;
+                const auto own=range(s,e+1),act=range(s,e);
+                for(int k=0;k<int(cells.size());++k){
+                    const int w=cells[k];
+                    ++regrowTry;
+                    if(intersects(busy[k],own)||intersects(neededWitness[w],act)||
+                       !witPass(w,s-1)||!witPass(w,e))continue;
+                    const auto& snap=witness[(s+e)/2];
+                    const int cut=snap.end[w]-snap.start[w]-1;
+                    const int joins=busy[k].has(s-1)+busy[k].has(e+1);
+                    const int rank=joins*22-min(20,cut)*6+int(rng.index(9));
+                    if(rank>pick)pick=rank,j=k;
+                }
+                if(j<0)break;
+                const int w=cells[j];const Slot z{id,s};
+                witnessPaint(w,z,1);lanes[w].push_back(z);placed.push_back({w,z});
+                busy[j].merge(own);next+=reward(id);
+            }
+        }
+        if(next<=paid){restore();return 0;}
+        ++regrowKept;regrowGain+=next-paid;regrowReleased+=removed;
+        return next-paid;
+    }

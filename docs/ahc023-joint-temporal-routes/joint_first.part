@@ -1,0 +1,262 @@
+    // Bounded augmenting crop exchange. Partial assignments need only satisfy
+    // cell calendars; actual travel is validated once for the whole patch.
+    struct JointSlot {int id,v,p;};
+    struct JointPatch {
+        array<JointSlot,4> old{}, put{};
+        int removed=0,added=0,dropped=0,loss=0,gain=0;
+        bool has(int id)const{
+            for(int i=0;i<removed;++i)if(old[i].id==id)return true;
+            return false;
+        }
+        bool containsPut(int id)const{
+            for(int i=0;i<added;++i)if(put[i].id==id)return true;
+            return false;
+        }
+    };
+    int jointCalls=0,jointLeaves=0,jointBfs=0,jointTree=0,jointKeep=0,jointPoint=0;
+    int jointNodes=0,jointEdits=0,jointDrop=0,jointUnreachable=0,jointCalendar=0;
+    int jointLimit=4;
+    bool exchangePhase(int d) {
+        const auto* a=d?demand[1][d].data():nullptr;
+        const auto* b=d<t?demand[0][d+1].data():nullptr;
+        const auto& w=witness[d];
+        const int goal=w.posDemand[0][root]+w.posDemand[1][root];
+        if(!goal)return true;
+        bool certified=true;
+        for(int v=0;v<n;++v)if((a&&a[v])||(b&&b[v]))if(!w.reachable(v)){
+            certified=false;break;
+        }
+        if(certified){++jointTree;return true;}
+        ++jointBfs;
+        const auto& off=blocked[1][d];
+        if(off[root])return false;
+        int reached=0;
+        if constexpr(A23_JOINT_VERIFY==0){
+            bool seen[400]{};
+            uint16_t q[400];int end=1;q[0]=root;seen[root]=true;
+            for(int i=0;i<end;++i){
+                const int v=q[i];
+                reached+=(a?a[v]:0)+(b?b[v]:0);
+                if(reached==goal)return true;
+                for(auto u:linksFrom(v))if(!off[u]&&!seen[u])seen[u]=true,q[end++]=u;
+            }
+        }else{
+            // Same exact flood; directional masks encode waterway boundaries.
+            // Row firings until closure visit each cell at most once, unlike
+            // restarting all 400 cells per distance layer.
+            uint32_t closed[20]{}, seen[20]{}, need[20]{};
+            for(int v=0;v<n;++v){
+                const uint32_t bit=uint32_t(1)<<(v%20);
+                if(off[v])closed[v/20]|=bit;
+                if((a&&a[v])||(b&&b[v]))need[v/20]|=bit;
+            }
+            seen[root/20]=uint32_t(1)<<(root%20);
+            uint32_t active=uint32_t(1)<<(root/20);
+            while(active){
+                const int y=std::countr_zero(active);active&=active-1;
+                const uint32_t free=~closed[y]&((uint32_t(1)<<20)-1);
+                uint32_t z=seen[y];
+                for(uint32_t nz;;z=nz){
+                    nz=z|((((z&rightWard[y])<<1)|((z&leftWard[y])>>1))&free);
+                    if(nz==z)break;
+                }
+                seen[y]=z;
+                auto extend=[&](int x,uint32_t ns){
+                    ns&=~(seen[x]|closed[x]);
+                    if(ns){seen[x]|=ns;active|=uint32_t(1)<<x;}
+                };
+                if(y>0)extend(y-1,z&upWard[y]);
+                if(y<19)extend(y+1,z&downWard[y]);
+            }
+            for(int y=0;y<20;++y)if(need[y]&~seen[y])return false;
+            return true;
+        }
+        return false;
+    }
+    uint32_t leftWard[20]{},rightWard[20]{},upWard[20]{},downWard[20]{};
+    void prepareExchange(){
+        for(int v=0;v<n;++v)for(int u:graph[v]){
+            const uint32_t bit=1u<<(v%20);
+            if(u==v-1)leftWard[v/20]|=bit;
+            if(u==v+1)rightWard[v/20]|=bit;
+            if(u==v-20)upWard[v/20]|=bit;
+            if(u==v+20)downWard[v/20]|=bit;
+        }
+    }
+    int exchangeTry(const JointPatch& a,Rng& rng,bool shadow=false) {
+        const int gain=a.gain-a.loss;
+        if(gain<=0)return 0;
+        ++jointLeaves;
+        Mask dirtyDays{};
+        vector<Edit> checkpoints;checkpoints.reserve(8);
+        // Erase every original slot before inserting any new slot. This
+        // admits cyclic rotations and shared shutters without interim access.
+        for(int j=0;j<a.removed;++j){
+            const auto [id,v,p]=a.old[j];
+            auto& lane=lanes[v];
+            const auto it=find_if(lane.begin(),lane.end(),[&](Slot z){return z.id==id;});
+            assert(it!=lane.end()&&it->p==p);
+            checkpoints.push_back({v,*it,int(it-lane.begin())});
+            witnessPaint(v,*it,-1);lane.erase(it);
+            for(int d=p-1;d<=crops[id].end;++d)dirtyDays.set(d);
+        }
+        for(int j=0;j<a.added;++j){
+            const auto [id,v,p]=a.put[j];
+            const Slot z{id,p};
+            checkpoints.push_back({v,z,-1});
+            witnessPaint(v,z,1);lanes[v].push_back(z);
+            for(int d=p-1;d<=crops[id].end;++d)dirtyDays.set(d);
+        }
+        bool ok=true;
+        auto check=[&](uint64_t z,int base){
+            while(z&&ok){
+                const int d=base+std::countr_zero(z);z&=z-1;
+                ok=exchangePhase(d);
+            }
+        };
+        check(dirtyDays.a,0);check(dirtyDays.b,64);
+        if constexpr(A23_JOINT_SHADOW){
+            const bool slow=exact_valid(root,t,crops,graph,tasks());
+            assert(slow==ok);
+        }
+        if(!ok||shadow){
+            if(!ok)++jointUnreachable;
+            for(auto it=checkpoints.rbegin();it!=checkpoints.rend();++it){
+                auto& lane=lanes[it->cell];
+                const auto z=it->slot;
+                if(it->eraseAt<0){
+                    assert(!lane.empty()&&lane.back().id==z.id);
+                    lane.pop_back();witnessPaint(it->cell,z,-1);
+                }else{
+                    lane.insert(lane.begin()+it->eraseAt,z);
+                    witnessPaint(it->cell,z,1);
+                }
+            }
+            return ok?gain:0;
+        }
+        auto repair=[&](uint64_t z,int base){
+            while(z){
+                const int d=base+std::countr_zero(z);z&=z-1;
+                const auto* x=d?demand[1][d].data():nullptr;
+                const auto* y=d<t?demand[0][d+1].data():nullptr;
+                bool recalc=false;
+                for(int v=0;v<n;++v)if((x&&x[v])||(y&&y[v]))if(!witness[d].reachable(v)){
+                    recalc=true;break;
+                }
+                if(recalc){recertify(d,rng.next());++certificateUp;}
+            }
+        };
+        repair(dirtyDays.a,0);repair(dirtyDays.b,64);
+        ++jointKeep;jointPoint+=gain;jointEdits+=a.removed;jointDrop+=a.dropped;
+        return gain;
+    }
+    struct JointOption {int value,v,p,k;array<JointSlot,3> bumped;};
+    int jointGenerate(int id,int home,int rs,const JointPatch& patch,Rng& rng,int budget,
+                      array<JointOption,7>& top) {
+        // Retention is the default. Alternative exact plant dates allow
+        // temporal displacement in addition to moving the occupied cell.
+        const auto [s,e]=crops[id];
+        array<int,400> seen{};
+        int count=0;
+        auto append=[&](const JointOption& a){
+            int i=count;
+            if(count<int(top.size()))++count;
+            else if(a.value<=top.back().value)return;
+            else --i;
+            while(i>0&&top[i-1].value<a.value){top[i]=top[i-1];--i;}
+            top[i]=a;
+        };
+        auto cell=[&](int v,int near){
+            if(v==root||seen[v]++)return;
+            auto place=[&](int p){
+                JointOption q{0,v,p,0,{}};
+                if(p<1||p>s)return;
+                if(v==home&&p==rs)return; // also avoid identity crop cycles.
+                for(int k=0;k<patch.added;++k){
+                    const auto z=patch.put[k];if(z.v==v&&z.p<=e&&crops[z.id].end>=p)return;
+                }
+                int cost=0;
+                for(auto z:lanes[v])if(!patch.has(z.id)&&z.p<=e&&crops[z.id].end>=p){
+                    if(q.k==3 || patch.removed+q.k+1>jointLimit-1)return;
+                    q.bumped[q.k++]={z.id,v,z.p};cost+=reward(z.id);
+                }
+                const int unreachable=(!witPass(v,p-1))+(!witPass(v,e));
+                // Pure proposal order; no correctness or acceptance depends on it.
+                q.value=2400-245*q.k-3*cost-200*unreachable+near*17+int(rng.index(40))
+                        -2*(s-p)-int(graph[v].size())*4;
+                append(q);
+            };
+            place(s);
+            // Same-cell retiming and a genuinely different latest reachable
+            // phase, but never sacrifice more than a short extra prefix.
+            if(!witPass(v,s-1))for(int p=s-1;p>=max(1,s-3);--p)if(witPass(v,p-1)){place(p);break;}
+        };
+        if(home>=0){
+            cell(home,3);
+            for(int v:graph[home]){
+                cell(v,3);for(int z:graph[v])cell(z,2);
+            }
+        }
+        const int pos=rng.index(n);
+        // Rotate full sampling order only for a small fraction of attempts.
+        for(int j=0;j<budget;++j)cell(budget>=n?(pos+j)%n:int(rng.index(n)),0);
+        return count;
+    }
+    int jointRecurse(JointPatch a,Rng& rng,int left,int& nodes,int& leaves){
+        if(--nodes<0||leaves<=0)return 0;
+        ++jointNodes;
+        int pending=-1;
+        for(int i=0;i<a.removed;++i)
+            if(!(a.dropped>>i&1)&&!a.containsPut(a.old[i].id)){
+                if(pending<0||reward(a.old[i].id)>reward(a.old[pending].id))pending=i;
+            }
+        if(pending<0){
+            --leaves;return exchangeTry(a,rng);
+        }
+        const auto x=a.old[pending];
+        array<JointOption,7> next;
+        const int k=jointGenerate(x.id,x.v,x.p,a,rng,left==0?24:50,next);
+        for(int j=0;j<min(k,left==0?3:4)&&leaves>0&&nodes>=0;++j){
+            auto z=a;const auto q=next[j];
+            z.put[z.added++]={x.id,q.v,q.p};z.gain+=reward(x.id);
+            for(int h=0;h<q.k;++h){
+                const auto b=q.bumped[h];z.old[z.removed++]=b;z.loss+=reward(b.id);
+            }
+            if(int v=jointRecurse(z,rng,max(0,left-1),nodes,leaves))return v;
+        }
+        int lost=reward(x.id);
+        for(int i=0;i<a.removed;++i)if(a.dropped>>i&1)lost+=reward(a.old[i].id);
+        if(a.added&&lost<reward(a.put[0].id)){
+            a.dropped|=1<<pending;
+            if(int v=jointRecurse(a,rng,max(0,left-1),nodes,leaves))return v;
+        }
+        return 0;
+    }
+    vector<int> exchangePool;
+    int jointMove(Rng& rng,int level,int trial) {
+        ++jointCalls;
+        if(exchangePool.empty()||trial%96==0){
+            exchangePool.clear();
+            for(int e=2;e<=t;++e)for(auto& [s,group]:types[e])
+                if(int id=bestUnused(group);id>=0)exchangePool.push_back(id);
+            sort(exchangePool.begin(),exchangePool.end(),[&](int a,int b){
+                return pair{-reward(a),a}<pair{-reward(b),b};
+            });
+            if(exchangePool.empty())return 0;
+        }
+        jointLimit=max(1,level);
+        const int count=exchangePool.size();
+        int first=(trial&1)?count:min(count,140);
+        const int id=exchangePool[rng.index(first)];
+        if(used[id])return 0;
+        JointPatch bare;array<JointOption,7> best;
+        const int k=jointGenerate(id,-1,0,bare,rng,trial%5?70:n,best);
+        int nodes=35,leaves=7;
+        for(int j=0;j<k&&leaves>0&&nodes>=0;++j){
+            auto q=best[j];auto w=bare;
+            w.put[w.added++]={id,q.v,q.p};w.gain=reward(id);
+            for(int i=0;i<q.k;++i){const auto z=q.bumped[i];w.old[w.removed++]=z;w.loss+=reward(z.id);}
+            if(int z=jointRecurse(w,rng,3,nodes,leaves))return z;
+        }
+        return 0;
+    }

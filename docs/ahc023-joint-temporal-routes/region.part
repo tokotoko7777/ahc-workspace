@@ -1,0 +1,130 @@
+    int regionCalls=0,regionValid=0,regionKept=0,regionGain=0;
+    int64_t regionStates=0;
+    // For an assigned ending day, each of the other two lanes can consume
+    // at most one ID. Retaining the best three distinct IDs of this lane is
+    // therefore exact; a fourth choice can always be replaced by a free top 3.
+    struct RegionalSlot {Slot x{-1,0};int weight=0;};
+    using Short=std::array<RegionalSlot,4>; // index 0 = leave lane unchanged
+    struct RegionalChoice {Short option;int count=1;};
+    using RegPlan=array<vector<Slot>,3>;
+    pair<int,RegPlan> regionCalendar(array<int,3> lane,int lo,int hi,
+                                      Clock::time_point stop) {
+        constexpr int W=22,W2=W*W,W3=W2*W;
+        const int K=hi-lo+1; assert(K<W);
+        RegionalChoice choices[3][W][W]{};
+        for(int k=0;k<3;++k){
+            const int v=lane[k];
+            bool busy[LAST+1]{};
+            for(auto a:lanes[v])fill(busy+a.p,busy+crops[a.id].end+1,true);
+            int latest[LAST+1]{},prev=0;
+            for(int d=lo;d<=hi;++d){
+                if(!busy[d]&&witPass(v,d-1))prev=d;latest[d]=prev;
+            }
+            int need=lo;
+            for(int e=lo;e<=hi;++e){
+                if(busy[e])need=e+1;
+                if(!witSafe(v,e-1))need=max(need,e);
+                if(e<=need||!witPass(v,e))continue;
+                const int step=e-lo+1;
+                for(const auto& [s,ids]:types[e]){
+                    const int p=latest[s];if(p<need)continue;
+                    // The type owns at most one crop per lane at day e.
+                    int found=0;
+                    for(int id:ids)if(!used[id]){
+                        const int reward=e-s+1;
+                        for(int j=0;j<=p-lo;++j){
+                            auto& a=choices[k][step][j];
+                            if(a.count<4)a.option[a.count++]={{id,p},reward};
+                        }
+                        if(++found==3)break;
+                    }
+                    // types[e] is ascending S, hence descending weight.
+                }
+            }
+        }
+        struct State {int value=-1,from=-1;array<Slot,3> chosen{};};
+        State dp[W3]{};
+        int visit[W3],sz=1;visit[0]=0;dp[0].value=0;
+        int best=0;
+        for(int d=1;d<=K;++d){
+            if((d%4)==0&&Clock::now()>=stop)return {0,{}};
+            const int old=sz;
+            for(int i=0;i<old;++i){
+                const int z=visit[i],a=z/W2,b=(z/W)%W,c=z%W;
+                const auto &x=choices[0][d][a],&y=choices[1][d][b],&q=choices[2][d][c];
+                if(x.count+y.count+q.count==3)continue;
+                ++regionStates;
+                for(int j=0;j<x.count;++j)for(int k=0;k<y.count;++k){
+                    const auto A=x.option[j],B=y.option[k];
+                    if(j&&k&&A.x.id==B.x.id)continue;
+                    for(int h=0;h<q.count;++h){
+                        if(!(j||k||h))continue;
+                        const auto C=q.option[h];
+                        if(h&&((j&&C.x.id==A.x.id)||(k&&C.x.id==B.x.id)))continue;
+                        const int target=(j?d:a)*W2+(k?d:b)*W+(h?d:c);
+                        const int value=dp[z].value+A.weight+B.weight+C.weight;
+                        if(value<=dp[target].value)continue;
+                        if(dp[target].value<0)visit[sz++]=target;
+                        dp[target]={value,z,{A.x,B.x,C.x}};
+                        if(value>dp[best].value)best=target;
+                    }
+                }
+            }
+        }
+        RegPlan ans;
+        for(int p=best;p>0;p=dp[p].from){
+            assert(dp[p].from>=0);
+            for(int k=0;k<3;++k)if(dp[p].chosen[k].id>=0)ans[k].push_back(dp[p].chosen[k]);
+        }
+        return {dp[best].value,move(ans)};
+    }
+    int regionMove(int a,Rng& rng,Clock::time_point stop) {
+        ++regionCalls;
+        if(Clock::now()>=stop)return 0;
+        const int window=A23_REGION_WINDOW;
+        int lo=1+rng.index(t-window+1);
+        if(!lanes[a].empty()){
+            const auto crop=lanes[a][rng.index(lanes[a].size())];
+            lo=clamp((crop.p+crops[crop.id].end-window+1)/2,1,t-window+1);
+        }
+        const int hi=lo+window-1;
+        vector<int> list;
+        auto add=[&](int v){
+            if(v!=root&&v!=a&&find(list.begin(),list.end(),v)==list.end())list.push_back(v);
+        };
+        for(int b:graph[a]){add(b);for(int c:graph[b]){add(c);for(int d:graph[c])add(d);}}
+        for(int j=0;j<8;++j)add(rng.index(n));
+        for(int i=int(list.size())-1;i>0;--i)swap(list[i],list[rng.index(i+1)]);
+        int b=-1,c=-1;
+        for(int z:list)if(witnessIndependent(a,z,lo,hi)){
+            if(b<0)b=z;
+            else if(witnessIndependent(b,z,lo,hi)){c=z;break;}
+        }
+        if(c<0)return 0;
+        ++regionValid;
+        const array<int,3> local{a,b,c};
+        array<vector<Slot>,3> saved;
+        int loss=0;
+        for(int i=0;i<3;++i){
+            const int v=local[i];saved[i]=lanes[v];
+            auto p=lanes[v].begin();
+            for(auto x:saved[i])if(x.p>=lo&&crops[x.id].end<=hi){
+                loss+=reward(x.id);witnessPaint(v,x,-1);
+            }else *p++=x;
+            lanes[v].erase(p,lanes[v].end());
+        }
+        auto [gain,out]=regionCalendar(local,lo,hi,stop);
+        if(gain>loss){
+            for(int j=0;j<3;++j)for(auto x:out[j]){
+                witnessPaint(local[j],x,1);
+                lanes[local[j]].push_back(x);
+            }
+            ++regionKept;regionGain+=gain-loss;
+            return gain-loss;
+        }
+        for(int j=0;j<3;++j){
+            for(auto z:saved[j])if(z.p>=lo&&crops[z.id].end<=hi)witnessPaint(local[j],z,1);
+            lanes[local[j]].swap(saved[j]);
+        }
+        return 0;
+    }

@@ -1,0 +1,1 @@
+dev2 seed first case, original internal became a leaf; proposeGate treated itself as both gate and selected leaf, violating interval nonoverlap. Development only. Changed gate guard to check current children and added whole-schedule fail-safe before PhaseAccess.

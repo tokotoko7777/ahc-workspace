@@ -1,0 +1,69 @@
+    int virtualCalls=0,virtualSame=0,virtualSavings=0;
+    // Exactly the same one-lane reoptimizer: install only the crop IDs
+    // which actually change (slot order still matches the original).
+    int virtualSingle(int v,int low,int high,double temp,Rng* thermal) {
+        ++virtualCalls;
+        int anchor[LAST+1]{},dp[LAST+1]{},job[LAST+1],when[LAST+1],occ[LAST+1]{};
+        int ownBlock[LAST+1]{},ownDemand[LAST+1]{};
+        int releaseAt[LAST+1];fill_n(releaseAt,LAST+1,-1);
+        int loss=0,newVal=0;
+        bool changed=false;
+        for(auto z:lanes[v]){
+            const int e=crops[z.id].end;
+            if(z.p>=low&&e<=high){
+                ownDemand[z.p-1]++; ownDemand[e]++;
+                fill(ownBlock+z.p,ownBlock+e,1);
+                releaseAt[e]=z.id;
+                changed=true;loss+=reward(z.id);
+            }else fill(occ+z.p,occ+e+1,1);
+        }
+        auto open=[&](int d){return witness[d].cover[v]==ownBlock[d];};
+        auto safe=[&](int d){
+            return witness[d].posDemand[0][v]+witness[d].posDemand[1][v]==ownDemand[d];
+        };
+        int p=0,lo=low;
+        for(int d=1;d<=high;++d){
+            if(!occ[d]&&open(d-1))p=d;
+            anchor[d]=p;
+        }
+        for(int e=1;e<=high;++e){
+            dp[e]=dp[e-1];job[e]=-1;
+            if(occ[e])lo=max(lo,e+1);
+            if(!safe(e-1))lo=max(lo,e);
+            if(e<=lo||!open(e))continue;
+            for(auto& [s,g]:types[e]){
+                const int d=anchor[s];
+                if(d<lo)continue;
+                const int value=dp[d-1]+(e-s+1)*100;
+                if(value<=dp[e])continue;
+                int q=bestUnused(g);
+                const int r=releaseAt[e];
+                if(r>=0&&crops[r].start==s&&(q<0||r<q))q=r;
+                if(q>=0)dp[e]=value,job[e]=q,when[e]=d;
+            }
+        }
+        vector<Slot> list;
+        for(int e=high;e>0;)if(job[e]<0)--e;else{
+            newVal+=reward(job[e]);list.push_back({job[e],when[e]});e=when[e]-1;
+        }
+        if(!(changed||!list.empty())||!annealTry(newVal-loss,temp,thermal,v,-1))return 0;
+        int keep=0,oldCount=0;
+        auto q=lanes[v].begin();
+        for(auto z:lanes[v]){
+            if(z.p>=low&&crops[z.id].end<=high){
+                ++oldCount;
+                if(any_of(list.begin(),list.end(),[&](Slot a){return a.id==z.id&&a.p==z.p;}))++keep;
+                else witnessPaint(v,z,-1);
+            }else *q++=z;
+        }
+        lanes[v].erase(q,lanes[v].end());
+        for(auto z:list){
+            if(releaseAt[crops[z.id].end]!=z.id||!used[z.id])witnessPaint(v,z,1);
+            // If p changed the earlier pass uninstalled the old one.
+            lanes[v].push_back(z);
+        }
+        virtualSavings+=2*keep;
+        virtualSame+=keep==oldCount&&keep==int(list.size());
+        witnessGain+=newVal-loss;++witnessKept;witnessReleased+=loss;
+        return newVal-loss;
+    }

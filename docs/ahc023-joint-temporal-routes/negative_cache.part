@@ -1,0 +1,54 @@
+    struct DeadLane {
+        Phases up,down;
+        vector<uint64_t> available;
+        int value=-1;
+    };
+    vector<DeadLane> dead;
+    vector<int> typeOf,availableCount;
+    vector<uint64_t> globalTypes;
+    int deadHit=0,deadTest=0,deadSave=0;
+    void initDeadCache(){
+        int uniq=0;
+        int id[LAST+1][LAST+1]{};
+        typeOf.resize(crop.size());
+        for(int j=0;j<int(crop.size());++j){
+            const auto [s,e]=crop[j];
+            if(!id[s][e])id[s][e]=++uniq;
+            typeOf[j]=id[s][e]-1;
+        }
+        dead.resize(lane.size());
+        availableCount.resize(uniq);
+        globalTypes.resize((uniq+63)/64);
+        for(int j=0;j<int(owner.size());++j)if(owner[j]<0)book(j,1);
+    }
+    void book(int id,int delta) {
+        const int k=typeOf[id],count=availableCount[k]+delta;
+        assert(count>=0);
+        if((availableCount[k]>0)!=(count>0))globalTypes[k>>6]^=uint64_t(1)<<(k&63);
+        availableCount[k]=count;
+    }
+    static bool sameOrStricter(Phases old,Phases now){
+        return !(old.plant.a&~now.plant.a)&&!(old.plant.b&~now.plant.b)
+            && !(old.harvest.a&~now.harvest.a)&&!(old.harvest.b&~now.harvest.b);
+    }
+    bool cachedReject(int v,int weight,Phases up,Phases down) {
+        const auto& c=dead[v];
+        ++deadTest;
+        if(c.value<0||c.value>weight||!sameOrStricter(c.up,up)||!sameOrStricter(c.down,down))
+            return false;
+        for(int i=0;i<int(globalTypes.size());++i)if(globalTypes[i]&~c.available[i])return false;
+        for(auto z:lane[v]){
+            const int p=typeOf[z.id];
+            if(!(c.available[p>>6]>>(p&63)&1))return false;
+        }
+        ++deadHit;
+        return true;
+    }
+    void rememberBound(int v,int value,Phases up,Phases down) {
+        auto& c=dead[v];c.value=value;c.up=up;c.down=down;c.available=globalTypes;
+        for(auto z:lane[v]){
+            const int p=typeOf[z.id];
+            c.available[p>>6]|=uint64_t(1)<<(p&63);
+        }
+        ++deadSave;
+    }

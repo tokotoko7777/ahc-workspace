@@ -1,0 +1,68 @@
+    int doorWorkN=0,doorWorkPlan=0,doorWorkExact=0,doorWorkKept=0,doorWorkGain=0,doorWorkLost=0,doorWorkMoved=0;
+    int workDoorMove(int v,Rng& rng,Clock::time_point stop){
+        ++doorWorkN;
+        bool busy[LAST+1]{};
+        for(auto x:lanes[v])fill(busy+x.p,busy+crops[x.id].end+1,true);
+        int from=1,work=0;
+        if(lanes[v].size()>=2){
+            from=lanes[v][rng.index(lanes[v].size())].p;
+        }
+        struct Door{int id,lo,hi,key;};
+        vector<Door> list;list.reserve(20);
+        int stopAt[LAST+1]{};
+        for(int d=1;d<=t;++d)stopAt[d]=busy[d]?d:stopAt[d-1];
+        for(int j=0;j<t-1;++j){
+            const int e=2+(from+j)%(t-1);
+            if(busy[e]||!witPass(v,e))continue;
+            for(auto& [s,g]:types[e]){
+                if(s<=stopAt[e]||!witPass(v,s-1))continue;
+                int bad=rangeNeed(neededWitness[v],s,e);
+                if(!bad||bad>6)continue;
+                const int id=bestUnused(g);if(id<0)continue;
+                list.push_back({id,s,e,58*reward(id)-39*bad+int(rng.index(29))});
+            }
+        }
+        if(list.empty())return 0;
+        ++doorWorkPlan;
+        const int q=min<int>(4,list.size());
+        partial_sort(list.begin(),list.begin()+q,list.end(),[](Door a,Door b){return a.key>b.key;});
+        for(int i=0;i<q;++i){
+            if(Clock::now()>=stop)break;
+            const auto [id,s,e,key]=list[i];
+            JointPatch patch;
+            patch.put[patch.added++]={id,v,s};patch.gain=reward(id);
+            bool good=true;
+            for(int d=s;good&&d<e;++d)if(!witSafe(v,d)){
+                // Determine work actually stranded, not all work that used
+                // the old witness tree. An alternate route is real capacity.
+                ++doorWorkExact;
+                int out[400],sz=0;bool seen[400]{};
+                if(root!=v&&!blocked[1][d][root])out[sz++]=root,seen[root]=true;
+                for(int k=0;k<sz;++k)for(auto w:linksFrom(out[k]))
+                    if(w!=v&&!seen[w]&&!blocked[1][d][w])out[sz++]=w,seen[w]=true;
+                const auto tryJob=[&](int w,int month,bool harvest){
+                    for(auto x:lanes[w])if((harvest?crops[x.id].end:x.p)==month){
+                        if(patch.has(x.id))return;
+                        if(patch.removed==3){good=false;return;}
+                        patch.old[patch.removed++]={x.id,w,x.p};patch.loss+=reward(x.id);
+                        return;
+                    }
+                    assert(false);
+                };
+                const auto& witnessAt=witness[d];
+                for(int j=witnessAt.start[v];good&&j<witnessAt.end[v];++j){
+                    const int w=witnessAt.tour[j];if(seen[w])continue;
+                    if(demand[1][d][w])tryJob(w,d,true);
+                    if(good&&d<t&&demand[0][d+1][w])tryJob(w,d+1,false);
+                }
+            }
+            if(!good)continue;
+            jointLimit=4;int nodes=19,leaves=6;
+            doorWorkLost+=patch.removed;
+            if(int gain=jointRecurse(patch,rng,2,nodes,leaves)){
+                ++doorWorkKept;doorWorkGain+=gain;doorWorkMoved+=patch.removed;
+                return gain;
+            }
+        }
+        return 0;
+    }

@@ -1,0 +1,3 @@
+# 来歴
+開始時のリモート参照を git ls-remote（読取のみ）で確認。main 9fb81532ac1f2092309b1e2887756e6c590c9c4d、research/ahc-playbook f7c7b1f01b1cd14ad9478cac1c404e0782bf194a。AHC023 関連枝: interval-grid 52f76e1f5e905e5f4f11f0613285760073967281、phase-windows 2b4a9df1aa5ad9cdc0d435bb8271d669d1fe43a6、sibling-flow ac291d5344ff4f4eca283e694da5ba3737b14218。関連PRのタイトル検索は該当なし。起点は自作 temporal-witness 保全パック SHA e241165d00f903db669ae9e25129dcdcdaa8a21caa978b9f0c7558c2a50c87f9 の candidate.cpp（同パックの CANDIDATE_FREEZE と照合済み）。外周縮約と以前の部分木時相、旧の単作物救出、二レーンDP、既存の全葉フローも過去資料を確認しました。
+公式ツール、公式数値および自作ソースだけを使用。外部提出・Git書込みをしていない。モデル: Astra 6.3 Ultra/max。ホストは単一論理CPUごとに腕を逐次・順序交替し、合成と公式生成の測定を区別した。

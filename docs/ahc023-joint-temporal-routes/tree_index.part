@@ -1,0 +1,11 @@
+                        const auto& jobs=byType[d];
+                        const int first=firstAfter[threshold];
+                        if(first<=d)for(int groupIndex=firstGroup[d][first];groupIndex<int(jobs.size());++groupIndex){
+                            const auto& [s,group]=jobs[groupIndex];
+                            const int p=latest[s];
+                            assert(p>=threshold);
+                            const int score=dp[p-1]+d-s+1;
+                            if(score<dp[d]||(score==dp[d]&&(take[d]<0||group.front()>=take[d])))continue;
+                            auto id=find_if(group.begin(),group.end(),[&](int j){return owner[j]<0||owner[j]==reuse;});
+                            if(id!=group.end()&&(score>dp[d]||*id<take[d]))dp[d]=score,take[d]=*id,plant[d]=p;
+                        }

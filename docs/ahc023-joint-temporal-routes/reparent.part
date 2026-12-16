@@ -1,0 +1,113 @@
+    int routeTests=0,routeLegal=0,routeKept=0,routeGain=0,routeCleared=0,routeHop=0;
+    int routeSoft=0,routeSame=0;
+    int routeTrialBand[3]{},routeGainBand[3]{},routeKeepBand[3]{};
+    vector<vector<int>> actualGraph;
+    vector<int> routeDistance;
+    void setActualGraph(const vector<vector<int>>& g){
+        actualGraph=g;routeDistance.assign(g.size(),-1);
+        vector<int> q{root};routeDistance[root]=0;
+        for(int i=0;i<int(q.size());++i)for(int u:g[q[i]])if(routeDistance[u]<0)
+            routeDistance[u]=routeDistance[q[i]]+1,q.push_back(u);
+    }
+    bool overlap(Mask a,Mask b)const{return (a.a&b.a)||(a.b&b.b);}
+    bool clashes(Phases a,Phases b)const {
+        return overlap(a.plant,b.plant)||overlap(a.harvest,b.harvest);
+    }
+    Phases touches(Slot x)const {
+        const int e=crop[x.id].end;
+        return {within(x.p+1,e),within(x.p,e-1)};
+    }
+    void refreshLeaves(int v){
+        auto& out=subLeaves[v];out.clear();
+        if(children[v].empty())out.push_back(v);
+        for(int w:children[v])out.insert(out.end(),subLeaves[w].begin(),subLeaves[w].end());
+    }
+    void replaceParent(int v,int from,int to,int original=-1) {
+        auto& f=children[from];
+        auto pos=find(f.begin(),f.end(),v);assert(pos!=f.end());f.erase(pos);
+        auto& d=children[to];
+        if(original<0)d.push_back(v);else d.insert(d.begin()+original,v);
+        parent[v]=to;
+        // The common chain may briefly be stale after the first pass. The
+        // second pass takes its new union after both exclusive branches.
+        for(int x=from;x>=0;x=parent[x]){refresh(x);refreshLeaves(x);}
+        for(int x=to;x>=0;x=parent[x]){refresh(x);refreshLeaves(x);}
+    }
+    int laneConflict(int v,const Phases& req)const {
+        int n=0;
+        for(auto z:lane[v])if(clashes(touches(z),req))++n;
+        return n;
+    }
+    bool routeMove(int v,Rng& rng) {
+        ++routeTests;
+        const int band=(routeDistance[v]>12)+(routeDistance[v]>24);++routeTrialBand[band];
+        const int oldp=parent[v];
+        if(oldp<0)return false;
+        const auto& nbr=actualGraph[v];
+        const int x=int(rng.index(nbr.size()));
+        int to=-1,lca=-1,ncut=0,loss=0,quality=INT_MIN;
+        vector<int> newPath,oldPath;
+        bool from[400]{};
+        for(int i=oldp;i>=0;i=parent[i])from[i]=true;
+        const Phases req=subEvents[v];
+        vector<int> walk;walk.reserve(35);
+        for(int j=0;j<int(nbr.size());++j){
+            const int q=nbr[(x+j)%nbr.size()];
+            if(q==oldp)continue;
+            walk.clear();
+            int a=q,cuts=0,cost=0;
+            for(;a>=0&&a!=v&&!from[a];a=parent[a]){
+                walk.push_back(a);
+                if(clashes(ownBlock[a],req))for(auto z:lane[a])if(clashes(touches(z),req)){
+                    ++cuts;cost+=weight(z.id);
+                }
+                if(cuts>A23_ROUTE_CUT||cost>A23_ROUTE_VALUE)break;
+            }
+            if(a<0||a==v||!from[a]||cuts>A23_ROUTE_CUT||cost>A23_ROUTE_VALUE)continue;
+            int release=0;
+            for(int z=oldp;z!=a;z=parent[z]){
+                if(++release>7)break;
+            }
+            const int bias=30*release-19*int(walk.size())-13*cost-12*cuts;
+            if(bias>quality){quality=bias;to=q;ncut=cuts;loss=cost;newPath=walk;lca=a;}
+        }
+        if(to<0)return false;
+        ++routeLegal;
+        if(to!=oldp){
+            for(int i=oldp;i!=lca&&i!=root;i=parent[i])oldPath.push_back(i);
+        }
+        // Local same-work reoptimization when route motion is disabled.
+        vector<int> cells{v};
+        for(int a:oldPath)if(a!=root&&int(cells.size())<A23_ROUTE_LANES)cells.push_back(a);
+        for(int a:newPath)if(a!=root&&(int(cells.size())<A23_ROUTE_LANES||clashes(ownBlock[a],req)))cells.push_back(a);
+        vector<vector<Slot>> prev;prev.reserve(cells.size());
+        int before=0;
+        for(int a:cells){prev.push_back(lane[a]);before+=laneWeight(a);}
+        const int orig=find(children[oldp].begin(),children[oldp].end(),v)-children[oldp].begin();
+        if constexpr(A23_ROUTE_SHAM==0){
+            if(ncut)for(int a:newPath)if(a!=root&&clashes(ownBlock[a],req)){
+                auto c=lane[a];std::erase_if(c,[&](Slot z){return clashes(touches(z),req);});
+                setLane(a,move(c));
+            }
+            replaceParent(v,oldp,to);
+        }
+        for(int a:cells)reopt(a);
+        if(ncut)for(int a:cells)if(a!=v)reopt(a);
+        int after=0;
+        for(int a:cells)after+=laneWeight(a);
+        if(after>before){
+            ++routeKept;routeGain+=after-before;routeCleared+=ncut;
+            routeHop+=int(newPath.size())+int(oldPath.size());
+            ++routeKeepBand[band];routeGainBand[band]+=after-before;
+            return true;
+        }
+        if constexpr(A23_ROUTE_SHAM==0)if(A23_ROUTE_TIE && after==before && ncut==0&&
+             oldPath.size()>=newPath.size() && (rng.next()&7)==0){
+            ++routeSame;
+            return true;
+        }
+        for(int a:cells)setLane(a,{});
+        if constexpr(A23_ROUTE_SHAM==0)replaceParent(v,to,oldp,orig);
+        for(int i=0;i<int(cells.size());++i)setLane(cells[i],move(prev[i]));
+        return false;
+    }
