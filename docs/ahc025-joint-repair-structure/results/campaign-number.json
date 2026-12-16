@@ -1,0 +1,384 @@
+{
+  "timed_rows": 13906,
+  "max_seconds": 1.33232882,
+  "by_suite": {
+    "d2-focus": {
+      "rows": 576,
+      "max_seconds": 0.79651042,
+      "arms": [
+        "diff1",
+        "diff2",
+        "incumbent",
+        "more",
+        "more110",
+        "rank_control"
+      ]
+    },
+    "d2-late": {
+      "rows": 288,
+      "max_seconds": 0.75790881,
+      "arms": [
+        "diff2",
+        "diff_late",
+        "incumbent"
+      ]
+    },
+    "d2-natural": {
+      "rows": 648,
+      "max_seconds": 0.61747186,
+      "arms": [
+        "diff1",
+        "diff2",
+        "incumbent",
+        "more",
+        "more110",
+        "rank_control"
+      ]
+    },
+    "extreme-focus": {
+      "rows": 576,
+      "max_seconds": 1.01564936,
+      "arms": [
+        "extreme1",
+        "extreme2",
+        "extreme3",
+        "fused",
+        "fused_fixed",
+        "incumbent",
+        "more",
+        "more110"
+      ]
+    },
+    "half-extra": {
+      "rows": 360,
+      "max_seconds": 1.32801323,
+      "arms": [
+        "half2",
+        "half3",
+        "incumbent"
+      ]
+    },
+    "half-focus": {
+      "rows": 480,
+      "max_seconds": 0.98253609,
+      "arms": [
+        "half1",
+        "half2",
+        "incumbent",
+        "more",
+        "more110"
+      ]
+    },
+    "high-smoke": {
+      "rows": 144,
+      "max_seconds": 0.6769229,
+      "arms": [
+        "incumbent",
+        "kick",
+        "query1",
+        "query2",
+        "query3",
+        "query4",
+        "seed",
+        "spread"
+      ]
+    },
+    "kick-check": {
+      "rows": 20,
+      "max_seconds": 0.42620722,
+      "arms": [
+        "normal",
+        "trace"
+      ]
+    },
+    "match-focus": {
+      "rows": 504,
+      "max_seconds": 0.93699234,
+      "arms": [
+        "fixed_mixed",
+        "fixed_pairs",
+        "fused_mixed",
+        "incumbent",
+        "match_pairs",
+        "more",
+        "more110"
+      ]
+    },
+    "middle1": {
+      "rows": 504,
+      "max_seconds": 1.13556963,
+      "arms": [
+        "block",
+        "hybrid",
+        "incumbent",
+        "more",
+        "query1",
+        "query2",
+        "seed"
+      ]
+    },
+    "middle2": {
+      "rows": 576,
+      "max_seconds": 0.61779275,
+      "arms": [
+        "incumbent",
+        "kick",
+        "more",
+        "more110",
+        "query1",
+        "query2",
+        "seed",
+        "spread"
+      ]
+    },
+    "mixed-proof": {
+      "rows": 20,
+      "max_seconds": 0.45988068,
+      "arms": [
+        "diag",
+        "incumbent"
+      ]
+    },
+    "natural1": {
+      "rows": 360,
+      "max_seconds": 0.64798698,
+      "arms": [
+        "block",
+        "hybrid",
+        "incumbent",
+        "more",
+        "seed"
+      ]
+    },
+    "natural2": {
+      "rows": 810,
+      "max_seconds": 0.72765338,
+      "arms": [
+        "block",
+        "incumbent",
+        "more",
+        "more110",
+        "query1",
+        "query2",
+        "seed",
+        "spread",
+        "spread_hybrid"
+      ]
+    },
+    "natural3": {
+      "rows": 864,
+      "max_seconds": 0.92324502,
+      "arms": [
+        "incumbent",
+        "kick",
+        "more",
+        "more110",
+        "more220",
+        "recourse",
+        "risk",
+        "variance"
+      ]
+    },
+    "natural4": {
+      "rows": 600,
+      "max_seconds": 1.33232882,
+      "arms": [
+        "half1",
+        "half2",
+        "incumbent",
+        "more",
+        "more110"
+      ]
+    },
+    "natural5": {
+      "rows": 648,
+      "max_seconds": 0.65910726,
+      "arms": [
+        "half2",
+        "incumbent",
+        "more",
+        "more110",
+        "union1",
+        "union2"
+      ]
+    },
+    "natural6": {
+      "rows": 648,
+      "max_seconds": 0.64851088,
+      "arms": [
+        "fixed_pairs",
+        "fused",
+        "incumbent",
+        "match_pairs",
+        "more",
+        "more110"
+      ]
+    },
+    "natural7": {
+      "rows": 960,
+      "max_seconds": 0.78777708,
+      "arms": [
+        "extreme1",
+        "extreme2",
+        "extreme3",
+        "fused",
+        "fused_fixed",
+        "incumbent",
+        "more",
+        "more110"
+      ]
+    },
+    "natural8": {
+      "rows": 756,
+      "max_seconds": 0.68969425,
+      "arms": [
+        "fixed_mixed",
+        "fixed_pairs",
+        "fused_mixed",
+        "incumbent",
+        "match_pairs",
+        "more",
+        "more110"
+      ]
+    },
+    "paired-focus": {
+      "rows": 432,
+      "max_seconds": 0.71791074,
+      "arms": [
+        "fixed_pairs",
+        "fused",
+        "incumbent",
+        "match_pairs",
+        "more",
+        "more110"
+      ]
+    },
+    "proof-index-fixed": {
+      "rows": 720,
+      "max_seconds": 0.77672219,
+      "arms": [
+        "bloom",
+        "flat",
+        "flat_ranked",
+        "incumbent",
+        "sizes"
+      ]
+    },
+    "proof-index-shadow": {
+      "rows": 20,
+      "max_seconds": 0.420896,
+      "arms": [
+        "check",
+        "incumbent"
+      ]
+    },
+    "query-fixed": {
+      "rows": 288,
+      "max_seconds": 0.82471257,
+      "arms": [
+        "query1",
+        "query2",
+        "query3",
+        "query4"
+      ]
+    },
+    "rank-fixed": {
+      "rows": 576,
+      "max_seconds": 0.86633271,
+      "arms": [
+        "fastmore",
+        "incumbent",
+        "more",
+        "rankfast"
+      ]
+    },
+    "rank-shadow": {
+      "rows": 20,
+      "max_seconds": 0.44259888,
+      "arms": [
+        "check",
+        "incumbent"
+      ]
+    },
+    "regime": {
+      "rows": 360,
+      "max_seconds": 0.83735145,
+      "arms": [
+        "incumbent",
+        "kick",
+        "more",
+        "more110",
+        "query1",
+        "query2",
+        "query3",
+        "query4",
+        "seed",
+        "spread"
+      ]
+    },
+    "repair-focus": {
+      "rows": 576,
+      "max_seconds": 0.85179368,
+      "arms": [
+        "incumbent",
+        "kick",
+        "more",
+        "more110",
+        "more220",
+        "recourse",
+        "risk",
+        "variance"
+      ]
+    },
+    "robust-check": {
+      "rows": 40,
+      "max_seconds": 0.43645211,
+      "arms": [
+        "recourse",
+        "recourselog",
+        "risk",
+        "risktrace"
+      ]
+    },
+    "smoke": {
+      "rows": 60,
+      "max_seconds": 0.52210984,
+      "arms": [
+        "block",
+        "hybrid",
+        "incumbent",
+        "more",
+        "same",
+        "seed"
+      ]
+    },
+    "spread-check": {
+      "rows": 20,
+      "max_seconds": 0.48744519,
+      "arms": [
+        "check",
+        "normal"
+      ]
+    },
+    "trace-check": {
+      "rows": 20,
+      "max_seconds": 0.53427093,
+      "arms": [
+        "check",
+        "querytrace"
+      ]
+    },
+    "union-focus": {
+      "rows": 432,
+      "max_seconds": 1.06203003,
+      "arms": [
+        "half2",
+        "incumbent",
+        "more",
+        "more110",
+        "union1",
+        "union2"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Generic research components, no main edits in this block
+- library/small_assignment.hpp: tiny exact min-cost assignment; real costs and forbidden edges (+inf), deterministic tie order, O(n2^n); simple for a small collection of interchangeable local objects where Hungarian rounds are overkill. The AHC025 usage subtracts the exact old bag contents, then computes marginal pair covariance for each item. tests/small_assignment.cpp independent permutations.
+- library/capacitated_batch.hpp: small covering assignment where a destination may receive 0, 1 or 2 items and the pair can have nonadditive cost, e.g. squared load. Costs are callbacks over original selected-item masks, not a global hashed state. Exact for the extracted rows and items, not for the whole solution. Synthetic enumeration in tests/capacitated_batch.cpp.
+- Repeated sign pricing: when evaluating a Gaussian proposal for one branch and its total, return the positive contribution from the same two-direction quadrature. The sign bound is an estimator only, never a legality certificate. Compare query1/3 and query2/4 against identical original objective/queries.
+- Do not adopt any AHC025-specific constructor or query heuristic in the generic library just because its finite subproblem is solved exactly. Study output and held gate are separate.
+- library/two_rank_matching.hpp: 等値を除いた厳密な順位グラフを前計算し、二要素までの左右集合をHall条件で突き合わせる。(1×1の等値も保存。) 旧の総当たりマッチと473,000照合。実際の頻度が偏るため、固定仕事の短縮率をそのまま全体に外挿しない。
+- 配列版既知比較索引: 既存の辞書は残し、同じ確定符号をフラット表で引く。当たらないキーの要素数ガードとビットフィルタは「無い時だけを安全に除外」。真の順序と確度モデルを混ぜない。
