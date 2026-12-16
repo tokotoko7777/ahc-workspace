@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "rules": {
+    "absolute_at_least_one_percent": true,
+    "broad_pairs": true,
+    "not_just_best": true,
+    "stress_no_material_loss": true,
+    "wide_transfers_beyond_narrow": true
+  },
+  "held": {
+    "old": {
+      "n": 36,
+      "candidate": 347349609,
+      "control": 367024706,
+      "wins": 36,
+      "ties": 0,
+      "losses": 0,
+      "worst_ratio": 0.9967872376433998,
+      "best_delta": -4477015,
+      "worst_delta": -21850,
+      "drop_largest": -15198082,
+      "geo": 0.958079362928225,
+      "max_wall": 3.5986773,
+      "all_dual_scorer_match_and_connected": true
+    },
+    "strong": {
+      "n": 36,
+      "candidate": 347349609,
+      "control": 366295502,
+      "wins": 36,
+      "ties": 0,
+      "losses": 0,
+      "worst_ratio": 0.9979467204376342,
+      "best_delta": -4349604,
+      "worst_delta": -15928,
+      "drop_largest": -14596289,
+      "geo": 0.9606902244285512,
+      "max_wall": 3.5986773,
+      "all_dual_scorer_match_and_connected": true
+    },
+    "narrow": {
+      "n": 36,
+      "candidate": 347349609,
+      "control": 351639006,
+      "wins": 27,
+      "ties": 0,
+      "losses": 9,
+      "worst_ratio": 1.0259815826911725,
+      "best_delta": -1186586,
+      "worst_delta": 294927,
+      "drop_largest": -3102811,
+      "geo": 0.9883139733221525,
+      "max_wall": 3.5986773,
+      "all_dual_scorer_match_and_connected": true
+    }
+  },
+  "stress": {
+    "old": {
+      "n": 24,
+      "candidate": 156577037,
+      "control": 164499687,
+      "wins": 23,
+      "ties": 0,
+      "losses": 1,
+      "worst_ratio": 1.0125916035457168,
+      "best_delta": -1393842,
+      "worst_delta": 85911,
+      "drop_largest": -6528808,
+      "geo": 0.9554722702180019,
+      "max_wall": 3.60135077,
+      "all_dual_scorer_match_and_connected": true
+    },
+    "strong": {
+      "n": 24,
+      "candidate": 156577037,
+      "control": 164176158,
+      "wins": 23,
+      "ties": 0,
+      "losses": 1,
+      "worst_ratio": 1.0154340652645932,
+      "best_delta": -1379255,
+      "worst_delta": 105010,
+      "drop_largest": -6219866,
+      "geo": 0.9588216247156287,
+      "max_wall": 3.60135077,
+      "all_dual_scorer_match_and_connected": true
+    }
+  },
+  "source_build_manifest_sha": "08af5aa1482ae30d682fe9d465d4c2d62c0bfe50662107e953aa7782b8aefd15",
+  "held_csv_sha": "a13faad0aed7ca55ad052e97dd09704a2daa0b00f17a389053faa42ac284f668",
+  "stress_csv_sha": "a210e01c13aef7e5e4bf3ad058cd076a40c9926bd5fc688c01a237f5c2d0689d"
+}

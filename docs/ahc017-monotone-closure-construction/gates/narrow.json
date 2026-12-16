@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "rules": {
+    "absolute_at_least_one_percent": true,
+    "broad_pairs": true,
+    "not_just_best": true,
+    "stress_no_material_loss": true
+  },
+  "held": {
+    "old": {
+      "n": 36,
+      "candidate": 276439084,
+      "control": 285525691,
+      "wins": 34,
+      "ties": 0,
+      "losses": 2,
+      "worst_ratio": 1.0201721254950566,
+      "best_delta": -1111628,
+      "worst_delta": 85737,
+      "drop_largest": -7974979,
+      "geo": 0.9692642564436241,
+      "max_wall": 3.54313357,
+      "all_dual_scorer_match_and_connected": true
+    },
+    "strong": {
+      "n": 36,
+      "candidate": 276439084,
+      "control": 284923715,
+      "wins": 34,
+      "ties": 0,
+      "losses": 2,
+      "worst_ratio": 1.0228839186950327,
+      "best_delta": -1096929,
+      "worst_delta": 97005,
+      "drop_largest": -7387702,
+      "geo": 0.9720355806270182,
+      "max_wall": 3.54313357,
+      "all_dual_scorer_match_and_connected": true
+    }
+  },
+  "stress": {
+    "old": {
+      "n": 24,
+      "candidate": 149880111,
+      "control": 154535107,
+      "wins": 23,
+      "ties": 0,
+      "losses": 1,
+      "worst_ratio": 1.0296572664441193,
+      "best_delta": -830843,
+      "worst_delta": 398091,
+      "drop_largest": -3824153,
+      "geo": 0.9683380658546215,
+      "max_wall": 3.54944648,
+      "all_dual_scorer_match_and_connected": true
+    },
+    "strong": {
+      "n": 24,
+      "candidate": 149880111,
+      "control": 154244848,
+      "wins": 22,
+      "ties": 0,
+      "losses": 2,
+      "worst_ratio": 1.0298691011893186,
+      "best_delta": -806075,
+      "worst_delta": 400852,
+      "drop_largest": -3558662,
+      "geo": 0.9709056866218603,
+      "max_wall": 3.54944648,
+      "all_dual_scorer_match_and_connected": true
+    }
+  },
+  "source_build_manifest_sha": "15f49a3c7f70a050be0ba0bf0a3a4059cf564579aff1060294df1ab4e0f8d077",
+  "held_csv_sha": "1e929f1b1ff46d2915702c9f9a1ef986d5a86ae8e31ef1de8df1f874f7221a52",
+  "stress_csv_sha": "ef163724a5cfdfdd16b891b51905dcd6901d69b5453b671fb03b89107ab29691"
+}
