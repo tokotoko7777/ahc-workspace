@@ -556,3 +556,5 @@
 ## AHC017: 部分集合DPの共通日割当
 
 - 工事を数本まとめて同じ日に割り当てると、全異日マッチングでは表せない。研究版は日ごとの部分集合コストと容量から分割する小型DPで代替。候補・次回のAPI案・比較テストは[研究記録](https://github.com/tokotoko7777/ahc-workspace/tree/9b20520223643024568b6a87687c9fa2a03019bb/docs/ahc017-shared-day-path-baskets/LIBRARY_FEEDBACK.md)に保存。今回の探索全体は未採用。
+
+- 受入日検証の[正確な日別部分集合DP](https://github.com/tokotoko7777/ahc-workspace/tree/9430d670a09ce35777915146e3c3b5919857f176/docs/ahc017-receiver-frontier/README.md)では、同日に割り振る部分集合にだけ費用が依存する場合を独立全探索54,000件と照合。行更新用の畳み込み木は56,000件正しいが、この実測では遅く標準にしない。
