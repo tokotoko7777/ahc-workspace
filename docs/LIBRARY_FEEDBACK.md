@@ -578,3 +578,9 @@
 - AHC056では経路を共同で変える複雑な近傍より、状態容量だけの変更が新規2群で安定。[40位相当の再現と等時間比較](https://github.com/tokotoko7777/ahc-workspace/tree/3cca4ed4a1ba330e8c16543c0fa9a8b7133e070c/docs/ahc056-capacity-formal/README.md)を保存。状態の上限制約は探索構造とは別腕にしないと効果を誤帰属する。
 
 - AHC056では停止を含む前駆候補の厳密計算を[合成と既存最短の照合](https://github.com/tokotoko7777/ahc-workspace/tree/2b8d96a45af9ef888e70c25ddba339062d3dbc6d/docs/ahc056-stationary-probe/README.md)で確認。実ケースでは追加候補の費用が勝り、最短デフォルトは変更しない。
+
+## AHC017：容量付き割当を枠に展開（2026-12-17 JST）
+
+| 問題番号 | 使った部品 | やりたかったこと・困った点 | 実際の回避策 | 改善案・対応状況 |
+|---|---|---|---|---|
+| AHC017 | 最小費用流・Hungarian | 72本以下の残余割当を探索中に何度も解く。一般の最小費用流では割当計算の時間が大きい | 残余容量の合計と割当本数が一致する場合、日を容量分の枠に複製して正方割当に変換 | [実装・検証・使い分け](https://github.com/tokotoko7777/ahc-workspace/tree/df50acb7ce1f2e28589367c2f1b3f69db66b1e5c/docs/ahc017-bypass-transport/src/LIBRARY_FEEDBACK.md)。実価格36個で最適費用一致、割当器約12.7倍。同点の割当は異なり得る。全体の採用は別途判定。 |
