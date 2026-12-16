@@ -1,0 +1,764 @@
+{
+  "phase6-path-aggregate": {
+    "cohort": "aggdev",
+    "cases": 12,
+    "rows": 48,
+    "max_wall": 3.56560631,
+    "binaries": {
+      "base": {
+        "measured_sha256": "0b0867deab30bb79324c6b8320dc3c73355538ad05b4c24b9418ddf165f00730",
+        "research_names": [
+          "frozen14"
+        ]
+      },
+      "current": {
+        "measured_sha256": "ecbcc3c158a25ccf4e900d02a45423558c324feebfcd4c0f05705cfede27979b",
+        "research_names": [
+          "share-pathagg0"
+        ]
+      },
+      "basket2": {
+        "measured_sha256": "ab8cecacd9363671a9cf6b955f42df7a096b69b32279bd325468c948df137ff4",
+        "research_names": [
+          "share-pathagg2"
+        ]
+      },
+      "basket3": {
+        "measured_sha256": "9e226b165f528c51de5f44dfdc0a933e5d931dfd9e5c376e80d52335a8869774",
+        "research_names": [
+          "share-pathagg3"
+        ]
+      }
+    }
+  },
+  "phase1-dev": {
+    "cohort": "dev",
+    "cases": 12,
+    "rows": 96,
+    "max_wall": 4.33692343,
+    "binaries": {
+      "base": {
+        "measured_sha256": "18eb7b09ce6774a6fb5e358487188fc09e66b6373e3b2cacaa2794c7ab96f568",
+        "research_names": [
+          "share0"
+        ]
+      },
+      "stronger": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restarts": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "one": {
+        "measured_sha256": "4ca7edb98320e550857728ba9ec3bd71a0a93e979770d84ef742dcfc8790f547",
+        "research_names": [
+          "share1"
+        ]
+      },
+      "two": {
+        "measured_sha256": "90e0e591df95ef8bf8170734d314f05be743314a940db1f9cee8a5839b8256e8",
+        "research_names": [
+          "share2"
+        ]
+      },
+      "joint": {
+        "measured_sha256": "d819edc2e49922cfa44c81e57958b8607390a590fb08c6742bcda31fbf10b9b2",
+        "research_names": [
+          "share4"
+        ]
+      },
+      "geo": {
+        "measured_sha256": "63cfb840f4736e46c6f5b61a9ded99b0102d3ceb8eac205a2ece4fe3c510fb48",
+        "research_names": [
+          "share4x"
+        ]
+      },
+      "share": {
+        "measured_sha256": "bfa2887224770b2337ea063b5e7636230f6f28da1edc1b5afbc1c7968a70d54a",
+        "research_names": [
+          "share4c"
+        ]
+      }
+    }
+  },
+  "early-warm-init": {
+    "cohort": "devanchored",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.43117198,
+    "binaries": {
+      "old": {
+        "measured_sha256": "f5e73549d6940de21bded95cfb34fc4486cc1704a43c048213c8d79fe8d7f098",
+        "research_names": [
+          "early-warm0-init"
+        ]
+      },
+      "coupled": {
+        "measured_sha256": "590d7124d878a64bfb5234bda584dd51d86f724f38507889511474b07132da60",
+        "research_names": [
+          "early-warm1-init"
+        ]
+      },
+      "look": {
+        "measured_sha256": "611793c0dd3dfec1ca2fef2b6763ab7ccec42b5864153a8363fd33aae53ffd63",
+        "research_names": [
+          "early-watch-init"
+        ]
+      }
+    }
+  },
+  "endpoint-init": {
+    "cohort": "devanchored",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.27778139,
+    "binaries": {
+      "base": {
+        "measured_sha256": "21cf60feb25713abf36c8b054e6b815d7d2df9a27ae64db087f17cb26f77d662",
+        "research_names": [
+          "endwarm0-init"
+        ]
+      },
+      "scan_control": {
+        "measured_sha256": "bb4973bc0eb4ca0252f6a3e91430a50b7e2174008af142b9f994f5277c4c789f",
+        "research_names": [
+          "endwarm2-init"
+        ]
+      },
+      "endpoint": {
+        "measured_sha256": "57527ac3e9bc5ef0e1ca53a3303195b8eb8e83ef7312bc255ac179b6e7b75747",
+        "research_names": [
+          "endwarm1-init"
+        ]
+      }
+    }
+  },
+  "phase5-anchored": {
+    "cohort": "devanchored",
+    "cases": 12,
+    "rows": 96,
+    "max_wall": 4.34027604,
+    "binaries": {
+      "base": {
+        "measured_sha256": "18eb7b09ce6774a6fb5e358487188fc09e66b6373e3b2cacaa2794c7ab96f568",
+        "research_names": [
+          "share0"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "pathtrim": {
+        "measured_sha256": "0f8c4d0501421bea4e7ca57487add3112c8454a46a3fbae589fa6845d7011991",
+        "research_names": [
+          "path-strict"
+        ]
+      },
+      "plateau": {
+        "measured_sha256": "1dfdd71a007e2089bdcf2825e6b7374244758d367c654d6eb3d8522e85df3e6d",
+        "research_names": [
+          "path-plateau"
+        ]
+      },
+      "both": {
+        "measured_sha256": "b44c67c522f6979cd0e4e7aea130d1ca70cca443da715d24454ab8ff969c4079",
+        "research_names": [
+          "path-plateau-both"
+        ]
+      },
+      "ejection": {
+        "measured_sha256": "13a0a563eabb24eb9c7466ca56e102667d4a18a3e10eeae7e956d4171ee61b95",
+        "research_names": [
+          "reset-eject"
+        ]
+      },
+      "endpoints": {
+        "measured_sha256": "c51fbd3d3d9cf3237349b9f590bcd2f506ccbf227d3a2d1c1a848d8b4cd0949c",
+        "research_names": [
+          "endwarm1-path"
+        ]
+      }
+    }
+  },
+  "route-reserve-init": {
+    "cohort": "devanchored",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.35784897,
+    "binaries": {
+      "base": {
+        "measured_sha256": "e5562fcf6d5e6c7b956798c430df7948afe32276c37fcca5609fbf9448b93f14",
+        "research_names": [
+          "share-route-init0"
+        ]
+      },
+      "one": {
+        "measured_sha256": "e7184e0e1e3c5e6f2a8d36cdfe35c863da05cd366aee723f315f741c9e1327cf",
+        "research_names": [
+          "share-route-init1"
+        ]
+      },
+      "two": {
+        "measured_sha256": "2347947bd1ab17cfee8949ceaa06b1b6f07ebe73c708e76ad82993b6e4bd4060",
+        "research_names": [
+          "share-route-init2"
+        ]
+      }
+    }
+  },
+  "phase4-devrepeat": {
+    "cohort": "devrepeat",
+    "cases": 18,
+    "rows": 126,
+    "max_wall": 4.34287367,
+    "binaries": {
+      "base": {
+        "measured_sha256": "18eb7b09ce6774a6fb5e358487188fc09e66b6373e3b2cacaa2794c7ab96f568",
+        "research_names": [
+          "share0"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "path": {
+        "measured_sha256": "ca4922611fff89b136604e475a71daec40d0969fba3ff6383ca7fc4fb9d2ec38",
+        "research_names": [
+          "share-path-lean"
+        ]
+      },
+      "slots": {
+        "measured_sha256": "fa01325c161fb129009f79d8b0f1aac122ad735fd5330516233aa2f42a30f856",
+        "research_names": [
+          "slots2"
+        ]
+      },
+      "reset": {
+        "measured_sha256": "5388cc2c90dd1094f3e3b4850e7b4385bca6117efe41d5a8f26b36f6cac50baa",
+        "research_names": [
+          "reset-costly"
+        ]
+      },
+      "earlier": {
+        "measured_sha256": "ba5bb3c5abc3d7897aace4b9aa68fa923f71eff5a410e9d25071698051552d54",
+        "research_names": [
+          "early-watch"
+        ]
+      }
+    }
+  },
+  "phase2-devwide": {
+    "cohort": "devwide",
+    "cases": 18,
+    "rows": 144,
+    "max_wall": 4.32275203,
+    "binaries": {
+      "base": {
+        "measured_sha256": "18eb7b09ce6774a6fb5e358487188fc09e66b6373e3b2cacaa2794c7ab96f568",
+        "research_names": [
+          "share0"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restarts": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "warm": {
+        "measured_sha256": "de00330a6a9dd55fde7059b0fd51ec8a12080e450b0bcc288d37d5e2b71e3214",
+        "research_names": [
+          "warmtail1"
+        ]
+      },
+      "triggered": {
+        "measured_sha256": "01e18be91e6e86f3d26a33c6221a8407f82707df19fe0253bd96a6d2c9e2116e",
+        "research_names": [
+          "share-fail"
+        ]
+      },
+      "late": {
+        "measured_sha256": "b5a8ddd3b23819bae1ebd3d14d5fb97ee93826587f7c0d6a1e2791db51759c29",
+        "research_names": [
+          "share-fail-late"
+        ]
+      },
+      "cutoff": {
+        "measured_sha256": "d01c0f7a0615046010574ef24486efc75837e7e2ccf16ec5479d6d4353777828",
+        "research_names": [
+          "share-cut2d"
+        ]
+      },
+      "platoon": {
+        "measured_sha256": "eeb462b64af8c6b90483eb526c9ded46706eb2243d78e458dfac0b035526f7c6",
+        "research_names": [
+          "platoon3"
+        ]
+      }
+    }
+  },
+  "phase1-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 84,
+    "max_wall": 1.47607991,
+    "binaries": {
+      "base": {
+        "measured_sha256": "c51cb52aa751329935ce07a457aa42c8f091651f6e54237972b8cec5fc6fa4b3",
+        "research_names": [
+          "share0-fixed"
+        ]
+      },
+      "one": {
+        "measured_sha256": "5fa61d5757624cf97612f3db91cf9058e551a080303524c2f8ad33b15e71a2fc",
+        "research_names": [
+          "share1-fixed"
+        ]
+      },
+      "two": {
+        "measured_sha256": "97c0686c2f97b7c36f7777e87473c737b14c7cbefff3c2c204068ea7c1f7e100",
+        "research_names": [
+          "share2-fixed"
+        ]
+      },
+      "joint3d": {
+        "measured_sha256": "21b64cce192187b3962389f46364620467baa027e7e39f4ed91e5a91275a237a",
+        "research_names": [
+          "share4-fixed"
+        ]
+      },
+      "joint2d": {
+        "measured_sha256": "17608defab8dfef0049e9cf4fffe97ffa5eac69a650cba1040c84cb581cbacc7",
+        "research_names": [
+          "share4x-fixed"
+        ]
+      },
+      "eager2d": {
+        "measured_sha256": "faed1cdb65ef92c56ecde8ae16c9b1a666400bfede055a7f10434758a12d722e",
+        "research_names": [
+          "share-all-fixed"
+        ]
+      },
+      "full2d": {
+        "measured_sha256": "eb8e29ebaf980e9255ad1a155e4e589d64ee7bee13b33a24439dbdb2b7c4d2a2",
+        "research_names": [
+          "share4x-full-fixed"
+        ]
+      }
+    }
+  },
+  "phase10-receiver-upper-shadow": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 24,
+    "max_wall": 3.36860402,
+    "binaries": {
+      "base": {
+        "measured_sha256": "207651c8d4dfbd308d227e7ab4d0b079eee3b8439a34626077e05e331ff8856a",
+        "research_names": [
+          "neutral0"
+        ]
+      },
+      "shadow": {
+        "measured_sha256": "30e9fdc8242fa9c0a675946ae23449e10e1552f3bb016c9561f5945180ae98f5",
+        "research_names": [
+          "receiver-upper"
+        ]
+      }
+    }
+  },
+  "phase11-receiver-exact-shadow": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 24,
+    "max_wall": 1.31021463,
+    "binaries": {
+      "base": {
+        "measured_sha256": "207651c8d4dfbd308d227e7ab4d0b079eee3b8439a34626077e05e331ff8856a",
+        "research_names": [
+          "neutral0"
+        ]
+      },
+      "shadow": {
+        "measured_sha256": "11dfa5a1d8261e237cc3fdeb009540ffbb46670b7c4362c06cd31c5f33872856",
+        "research_names": [
+          "receiver-exact"
+        ]
+      }
+    }
+  },
+  "phase12-receiver-compare-shadow": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 24,
+    "max_wall": 1.22090865,
+    "binaries": {
+      "base": {
+        "measured_sha256": "207651c8d4dfbd308d227e7ab4d0b079eee3b8439a34626077e05e331ff8856a",
+        "research_names": [
+          "neutral0"
+        ]
+      },
+      "shadow": {
+        "measured_sha256": "7abe393ca57cabf28bab03dc760b169b3a3200fae50365ffcd073933828bf061",
+        "research_names": [
+          "receiver-compare"
+        ]
+      }
+    }
+  },
+  "phase2-bounds-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 72,
+    "max_wall": 1.24244121,
+    "binaries": {
+      "eager": {
+        "measured_sha256": "faed1cdb65ef92c56ecde8ae16c9b1a666400bfede055a7f10434758a12d722e",
+        "research_names": [
+          "share-all-fixed"
+        ]
+      },
+      "oldlazy": {
+        "measured_sha256": "eb8e29ebaf980e9255ad1a155e4e589d64ee7bee13b33a24439dbdb2b7c4d2a2",
+        "research_names": [
+          "share4x-full-fixed"
+        ]
+      },
+      "prefix": {
+        "measured_sha256": "f90bf3c639ae0f44a7b20c48660950bf89fcde29b7af9d32babb814d48bdf843",
+        "research_names": [
+          "share-prefix-full"
+        ]
+      },
+      "endpoint": {
+        "measured_sha256": "7684545fd03a896068e7eb1d73b2550e1d58c33342a57b539965585863d9635c",
+        "research_names": [
+          "share-both-full"
+        ]
+      },
+      "budget": {
+        "measured_sha256": "21b64cce192187b3962389f46364620467baa027e7e39f4ed91e5a91275a237a",
+        "research_names": [
+          "share4-fixed"
+        ]
+      },
+      "bounded": {
+        "measured_sha256": "0da063df991a03687ad37fa69cddef666d000ceb381c8c7de3bb63d2f05504cd",
+        "research_names": [
+          "share-both-fixed"
+        ]
+      }
+    }
+  },
+  "phase3-shadow-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 84,
+    "max_wall": 1.33796007,
+    "binaries": {
+      "base": {
+        "measured_sha256": "c51cb52aa751329935ce07a457aa42c8f091651f6e54237972b8cec5fc6fa4b3",
+        "research_names": [
+          "share0-fixed"
+        ]
+      },
+      "shadow2": {
+        "measured_sha256": "2ef817a1db202d8dc56e0ebe8e643ef3bdacee8ef1b4bed6a3a8d119985bc490",
+        "research_names": [
+          "shadow2-fixed"
+        ]
+      },
+      "shadow3": {
+        "measured_sha256": "97747a7695384b153d6d3841d08102d5f550a613036dc8b6221d052255cca935",
+        "research_names": [
+          "shadow3-fixed"
+        ]
+      },
+      "endpoint": {
+        "measured_sha256": "7684545fd03a896068e7eb1d73b2550e1d58c33342a57b539965585863d9635c",
+        "research_names": [
+          "share-both-full"
+        ]
+      },
+      "cutoff": {
+        "measured_sha256": "746e7e5c713b7da96dd1538f049409d599e72b658eea39ab52ebaf978b1c91eb",
+        "research_names": [
+          "share-cut2d-full"
+        ]
+      },
+      "platoon2": {
+        "measured_sha256": "c3473dfcb97c01388d40144fcdda862ecb1e6de5ba7317863e270acfd1e83038",
+        "research_names": [
+          "platoon2-fixed"
+        ]
+      },
+      "platoon3": {
+        "measured_sha256": "64d5542306ab7a39e16311ed1a8fad9e7511480b717d1cb54fce58ca2e15917f",
+        "research_names": [
+          "platoon3-fixed"
+        ]
+      }
+    }
+  },
+  "phase7-prefix-stash-fixed": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 24,
+    "max_wall": 1.24189733,
+    "binaries": {
+      "base": {
+        "measured_sha256": "a59e87f339b49bdf19bbf47d6b2462d118163e1c65a6d53da0e4670e40f329d2",
+        "research_names": [
+          "prefix-stash0"
+        ]
+      },
+      "stash": {
+        "measured_sha256": "a234212f89074e54e018386759127bbe5f459f335fd9a49bab5a16d056c80118",
+        "research_names": [
+          "prefix-stash1"
+        ]
+      }
+    }
+  },
+  "phase9-neutral-receiver-shadow": {
+    "cohort": "fixed",
+    "cases": 12,
+    "rows": 24,
+    "max_wall": 1.96350341,
+    "binaries": {
+      "base": {
+        "measured_sha256": "207651c8d4dfbd308d227e7ab4d0b079eee3b8439a34626077e05e331ff8856a",
+        "research_names": [
+          "neutral0"
+        ]
+      },
+      "shadow": {
+        "measured_sha256": "1ad1fe511301dce65f3b999072fcd8e3ce70bdaaca61e1318d2ad869ab99f54f",
+        "research_names": [
+          "neutral1"
+        ]
+      }
+    }
+  },
+  "phase8-paired-sentinels": {
+    "cohort": "guarddev",
+    "cases": 12,
+    "rows": 60,
+    "max_wall": 4.34751679,
+    "binaries": {
+      "base": {
+        "measured_sha256": "0b0867deab30bb79324c6b8320dc3c73355538ad05b4c24b9418ddf165f00730",
+        "research_names": [
+          "frozen14"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "shadow": {
+        "measured_sha256": "fe3d72e013b4ed7f610ab85f945106da12220f89bf3a98813f3291ece6474ade",
+        "research_names": [
+          "sentinel2"
+        ]
+      },
+      "veto": {
+        "measured_sha256": "f54ceb1dbbaaf125d40020e8df7b0b7f76ed944d79ec18b5ea7a557748b39a3c",
+        "research_names": [
+          "sentinel1"
+        ]
+      },
+      "changed": {
+        "measured_sha256": "a70bdd080171329e5ee7c975e6f1982c98d47fd9a81d5b6cfa7bdc2e532e3717",
+        "research_names": [
+          "sentinel3"
+        ]
+      }
+    }
+  },
+  "frozen-holdout": {
+    "cohort": "holdout",
+    "cases": 36,
+    "rows": 180,
+    "max_wall": 4.32267762,
+    "binaries": {
+      "old": {
+        "measured_sha256": "0b0867deab30bb79324c6b8320dc3c73355538ad05b4c24b9418ddf165f00730",
+        "research_names": [
+          "frozen14"
+        ]
+      },
+      "strong": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "narrow": {
+        "measured_sha256": "101ba9abd771adc8cd10b6182635c67fa4fcc658270784bb29efa5855f18c42b",
+        "research_names": [
+          "basket3-narrow"
+        ]
+      },
+      "candidate": {
+        "measured_sha256": "4cc9a5559b0a247c14f445b9fb8036dfe944ed020a8be9489041638a7574124c",
+        "research_names": [
+          "basket3-frozen"
+        ]
+      }
+    }
+  },
+  "phase3-pilot": {
+    "cohort": "pilot",
+    "cases": 12,
+    "rows": 84,
+    "max_wall": 4.35666321,
+    "binaries": {
+      "base": {
+        "measured_sha256": "18eb7b09ce6774a6fb5e358487188fc09e66b6373e3b2cacaa2794c7ab96f568",
+        "research_names": [
+          "share0"
+        ]
+      },
+      "extra": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "warm": {
+        "measured_sha256": "de00330a6a9dd55fde7059b0fd51ec8a12080e450b0bcc288d37d5e2b71e3214",
+        "research_names": [
+          "warmtail1"
+        ]
+      },
+      "restoration": {
+        "measured_sha256": "57bbcc5aa05f893f47963aaaf4ea20dc01ee0014426375e755fd3dd47377cf60",
+        "research_names": [
+          "platoon-tail0"
+        ]
+      },
+      "exacttail": {
+        "measured_sha256": "33e619b8f0b534e976aa36f0b6d9abae72bcdb82c93cd5c85b397f261181d66e",
+        "research_names": [
+          "platoon-tail"
+        ]
+      },
+      "path": {
+        "measured_sha256": "103a5f308a86154a02f51a4fd754b6aceececd14236556e1c5ab1302b25d14db",
+        "research_names": [
+          "share-path"
+        ]
+      },
+      "pathlean": {
+        "measured_sha256": "ca4922611fff89b136604e475a71daec40d0969fba3ff6383ca7fc4fb9d2ec38",
+        "research_names": [
+          "share-path-lean"
+        ]
+      }
+    }
+  },
+  "warmtail-init": {
+    "cohort": "pilot",
+    "cases": 12,
+    "rows": 36,
+    "max_wall": 0.35115236,
+    "binaries": {
+      "old": {
+        "measured_sha256": "2f37e30b2c71cd17bc82c85b3642eb14e9b8585d6133baadbfafa6eff8027861",
+        "research_names": [
+          "warmtail0-init"
+        ]
+      },
+      "shared": {
+        "measured_sha256": "8182062e239e73253b22447396495efcabbc411214526acf43763f077cce7b87",
+        "research_names": [
+          "warmtail1-init"
+        ]
+      },
+      "different": {
+        "measured_sha256": "f742c629aa8ba0453b5dd34e97ebbc21fd18421aa3e3d59fda15381cdeb8ba62",
+        "research_names": [
+          "warmtail2-init"
+        ]
+      }
+    }
+  },
+  "frozen-stress": {
+    "cohort": "stress",
+    "cases": 24,
+    "rows": 120,
+    "max_wall": 4.35884782,
+    "binaries": {
+      "old": {
+        "measured_sha256": "0b0867deab30bb79324c6b8320dc3c73355538ad05b4c24b9418ddf165f00730",
+        "research_names": [
+          "frozen14"
+        ]
+      },
+      "strong": {
+        "measured_sha256": "1029f8b83bde1fdd8f10536e9393117f12472cae49b02a97272b45b7afbbb0aa",
+        "research_names": [
+          "share-old-extra"
+        ]
+      },
+      "restart": {
+        "measured_sha256": "b3086a66bbfd7dba503f2a2f6d0895135b202e7f691c3ac15269a6758a4f45ca",
+        "research_names": [
+          "share-restart2"
+        ]
+      },
+      "narrow": {
+        "measured_sha256": "101ba9abd771adc8cd10b6182635c67fa4fcc658270784bb29efa5855f18c42b",
+        "research_names": [
+          "basket3-narrow"
+        ]
+      },
+      "candidate": {
+        "measured_sha256": "4cc9a5559b0a247c14f445b9fb8036dfe944ed020a8be9489041638a7574124c",
+        "research_names": [
+          "basket3-frozen"
+        ]
+      }
+    }
+  }
+}
