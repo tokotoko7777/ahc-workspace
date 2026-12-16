@@ -552,3 +552,7 @@
 | 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
 |---|---|---|---|---|
 | AHC017 | 少数タスクの割当・部分集合DP | 異日強制の割当では同じ日に入れる相互作用を表現できず、1件ずつ試すだけでも良い組を見逃す | 別資源への割当と同じ資源への複数割当を分けて試す | [汎用案と独立全探索テスト](https://github.com/tokotoko7777/ahc-workspace/tree/f9b5b68eca0e70cb77b380d86f866e6ef13da20a/docs/ahc017-monotone-closure-construction/library-proposal)。本番最良版の採用とは区別。 |
+
+## AHC017: 部分集合DPの共通日割当
+
+- 工事を数本まとめて同じ日に割り当てると、全異日マッチングでは表せない。研究版は日ごとの部分集合コストと容量から分割する小型DPで代替。候補・次回のAPI案・比較テストは[研究記録](https://github.com/tokotoko7777/ahc-workspace/tree/9b20520223643024568b6a87687c9fa2a03019bb/docs/ahc017-shared-day-path-baskets/LIBRARY_FEEDBACK.md)に保存。今回の探索全体は未採用。
