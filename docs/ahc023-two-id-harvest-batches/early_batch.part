@@ -1,0 +1,57 @@
+    int earlyBatchTries=0,earlyBatchKept=0,earlyBatchValue=0,earlyBatchSync=0,earlyBatchStop=0;
+    long long earlyBatchUs=0;
+    int earlyFollowN=0,earlyFollowGain=0,earlyFollowKept=0;
+    int earlyHarvest(Clock::time_point stop, bool fixed) {
+        vector<int> cells;
+        for(int a=0;a<n;++a)if(a!=root)cells.push_back(a);
+        Rng draw;draw.state^=4328543510135ULL;
+        const auto init=Clock::now();
+        inventoryIslands();
+#if A23_EARLY_ISLAND_ONLY
+        if(islands.empty())return 0;
+#endif
+        buildWitness(draw,1,0);
+        const int oldBatchWin=batchWin,oldSync=batchSizes;
+        const auto startTrials=batchTrials;
+        int score=0,stale=0;
+        vector<pair<int,int>> frontier;
+        for(int i=0;fixed?i<90:Clock::now()<stop;++i){
+            if(i&&i%70==0)buildWitness(draw,1,i/70);
+            int v=cells[draw.index(cells.size())],at=-1;
+#if A23_EARLY_FOLLOW
+            if(!frontier.empty()&&i%A23_EARLY_FOLLOW==1){
+                const auto [w,p]=frontier.back();frontier.pop_back();v=w;at=p;
+                ++earlyFollowN;
+            }
+#endif
+            const int inc=harvestBatch(v,draw,fixed?Clock::time_point::max():stop,at>=1,at);
+            score+=inc;
+#if A23_EARLY_FOLLOW
+            if(inc>0){
+                if(at>=1)++earlyFollowKept,earlyFollowGain+=inc;
+                bool seen[400]{};
+                for(int a:batchChanged)seen[a]=true;
+                vector<int> nb;
+                for(int a:batchChanged)for(int w:graph[a])if(w!=root&&!seen[w])seen[w]=true,nb.push_back(w);
+                for(int j=0;j<min(5,int(nb.size()));++j){
+                    const int k=j+draw.index(nb.size()-j);swap(nb[j],nb[k]);
+                    if(frontier.size()<24)frontier.emplace_back(nb[j],batchChangedLo);
+                }
+            }
+#endif
+#if A23_EARLY_ADAPT
+            stale=inc?0:stale+1;
+            if(!fixed&&stale>=38&&Clock::now()-init>=chrono::milliseconds(26)){
+                ++earlyBatchStop;break;
+            }
+#endif
+        }
+        // During the trial the witness state was updated, not the exact
+        // articulation snapshots used by append. If there was no commit,
+        // the two representations stayed on the original schedule.
+        if(score>0)phaseRange(1,t);
+        earlyBatchTries=batchTrials-startTrials;earlyBatchKept=batchWin-oldBatchWin;
+        earlyBatchValue=score;earlyBatchSync=batchSizes-oldSync;
+        earlyBatchUs=chrono::duration_cast<chrono::microseconds>(Clock::now()-init).count();
+        return score;
+    }

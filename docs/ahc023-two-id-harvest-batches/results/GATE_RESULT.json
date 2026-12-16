@@ -1,0 +1,186 @@
+{
+  "candidate": "candidate",
+  "references": [
+    "incumbent",
+    "longtail",
+    "deadw",
+    "prior_index"
+  ],
+  "pass_vs": {
+    "incumbent": true,
+    "longtail": false,
+    "deadw": true,
+    "prior_index": true
+  },
+  "eligible": false,
+  "cohorts": {
+    "holdout": {
+      "cases": 64,
+      "max_runtime": 1.7125772,
+      "valid_scores": 64,
+      "passes_limits": true,
+      "comparators": {
+        "incumbent": {
+          "total": 51730125,
+          "baseline": 51572200,
+          "delta": 157925,
+          "drop_best": 152425,
+          "wtl": [
+            59,
+            0,
+            5
+          ],
+          "worst_percent": -0.13453719,
+          "median_percent": 0.28257893,
+          "by_d": {
+            "1": 24275,
+            "2": 39050,
+            "3": 46600,
+            "4": 48000
+          }
+        },
+        "longtail": {
+          "total": 51730125,
+          "baseline": 51734275,
+          "delta": -4150,
+          "drop_best": -7025,
+          "wtl": [
+            29,
+            0,
+            35
+          ],
+          "worst_percent": -0.35116399,
+          "median_percent": -0.01744055,
+          "by_d": {
+            "1": -2425,
+            "2": -2050,
+            "3": 2450,
+            "4": -2125
+          }
+        },
+        "deadw": {
+          "total": 51730125,
+          "baseline": 51695425,
+          "delta": 34700,
+          "drop_best": 31350,
+          "wtl": [
+            40,
+            0,
+            24
+          ],
+          "worst_percent": -0.66908529,
+          "median_percent": 0.08783115,
+          "by_d": {
+            "1": 6525,
+            "2": 12450,
+            "3": 11725,
+            "4": 4000
+          }
+        },
+        "prior_index": {
+          "total": 51730125,
+          "baseline": 51700175,
+          "delta": 29950,
+          "drop_best": 26650,
+          "wtl": [
+            40,
+            0,
+            24
+          ],
+          "worst_percent": -0.42924852,
+          "median_percent": 0.07400804,
+          "by_d": {
+            "1": -1025,
+            "2": 14325,
+            "3": 13125,
+            "4": 3525
+          }
+        }
+      }
+    },
+    "stress": {
+      "cases": 32,
+      "max_runtime": 1.71671512,
+      "valid_scores": 32,
+      "passes_limits": true,
+      "comparators": {
+        "incumbent": {
+          "total": 25890950,
+          "baseline": 25810425,
+          "delta": 80525,
+          "drop_best": 72600,
+          "wtl": [
+            30,
+            0,
+            2
+          ],
+          "worst_percent": -0.07112376,
+          "median_percent": 0.27796798,
+          "by_d": {
+            "1": 17300,
+            "2": 19400,
+            "3": 21600,
+            "4": 22225
+          }
+        },
+        "longtail": {
+          "total": 25890950,
+          "baseline": 25893350,
+          "delta": -2400,
+          "drop_best": -4525,
+          "wtl": [
+            17,
+            0,
+            15
+          ],
+          "worst_percent": -0.37890748,
+          "median_percent": 0.00482311,
+          "by_d": {
+            "1": 375,
+            "2": -1150,
+            "3": 5150,
+            "4": -6775
+          }
+        },
+        "deadw": {
+          "total": 25890950,
+          "baseline": 25869425,
+          "delta": 21525,
+          "drop_best": 17950,
+          "wtl": [
+            21,
+            0,
+            11
+          ],
+          "worst_percent": -0.3804488,
+          "median_percent": 0.07700299,
+          "by_d": {
+            "1": 5125,
+            "2": 4825,
+            "3": 5300,
+            "4": 6275
+          }
+        },
+        "prior_index": {
+          "total": 25890950,
+          "baseline": 25868500,
+          "delta": 22450,
+          "drop_best": 18250,
+          "wtl": [
+            25,
+            0,
+            7
+          ],
+          "worst_percent": -0.32363438,
+          "median_percent": 0.13224423,
+          "by_d": {
+            "1": 2125,
+            "2": 7575,
+            "3": 8125,
+            "4": 4625
+          }
+        }
+      }
+    }
+  }
+}

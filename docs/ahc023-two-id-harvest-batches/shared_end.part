@@ -1,0 +1,124 @@
+    int endBuilt=0,endMatched=0,endSelected=0,endKept=0,endValue=0;
+    // Reverse-time batch: a common harvest, distinct later-as-possible
+    // planting phases. For any assignment of planting times, job
+    // availability is nested by S, so a greedy actual matching is exact.
+    // The placement DP's priced surrogate merely chooses the date pattern.
+    BatchPlan chooseSharedEnd(const vector<int>& cells,int lo,int e,int rent,
+                              Clock::time_point stop,int pattern){
+        using namespace ahc_harvest;
+        const int N=cells.size(),K=e-lo,M=1<<N;
+        if(K<=1||K>=MAXTIMES)return {};
+        ++endBuilt;
+        vector<pair<int,int>> pool;
+        for(const auto& [s,group]:types[e])if(s>=lo)
+            for(int z:group)if(!used[z])pool.emplace_back(s,z);
+        if(pool.size()<2)return {};
+        sort(pool.begin(),pool.end());
+        array<int,LANES> earliest{},count{};
+        for(int j=0;j<N;++j){
+            const int v=cells[j];
+            if(!witPass(v,e)){earliest[j]=e+1;continue;}
+            int lb=lo;
+            for(auto x:lanes[v])if(x.p<=e&&cropEnd(x.id)>=lb)lb=cropEnd(x.id)+1;
+            const auto mask=neededWitness[v];
+            for(int d=e-1;d>=lb;--d)if(mask.has(d)){lb=d+1;break;}
+            earliest[j]=lb;
+        }
+        struct EndStage{
+            unsigned eligible=0;
+            int capacity=0;int price=0;
+            array<unsigned,LANES> need{};
+            array<int,LANES+1> incr{};
+        };
+        vector<EndStage> stage(K);
+        unsigned possible=0;
+        for(int d=0;d<K;++d){
+            const int p=e-1-d;
+            const auto it=lower_bound(pool.begin(),pool.end(),pair{p,-1});
+            const int avail=pool.end()-it;
+            if(!avail)continue;
+            auto& st=stage[d];
+            st.capacity=min(N,avail);
+            const auto& w=witness[p-1];
+            for(int j=0;j<N;++j)
+                if(earliest[j]<=p&&witPass(cells[j],p-1)){
+                    st.eligible|=1u<<j;++count[j];
+                    const int v=w.start[cells[j]];
+                    for(int k=0;k<N;++k)if(k!=j&&w.start[cells[k]]<=v&&v<w.end[cells[k]])st.need[j]|=1u<<k;
+                }
+            if(!st.eligible)continue;
+            possible|=st.eligible;
+            for(int k=1;k<=st.capacity;++k){
+                auto [s,id]=*(it+k-1);
+                // Surrogate = top available nominal weights, minus an early
+                // occupation cost. The past selections affect exact IDs, so
+                // the recovered plan is repriced after the DP.
+                const int desired=pattern==0?0:(p-lo);
+                const int extension=s-p;
+                st.incr[k]=st.incr[k-1]+1000+100*reward(id)-rent*extension+desired;
+            }
+        }
+        if(std::popcount(possible)<2)return {};
+        vector<unsigned> masks{possible};
+        vector<pair<int,int>> q;
+        for(int j=0;j<N;++j)if(possible>>j&1)q.emplace_back(count[j],j);
+        sort(q.begin(),q.end());
+        if(q.size()>=3)for(int j=0;j<min(A23_BATCH_MASKS,int(q.size()));++j)
+            masks.push_back(possible^(1u<<q[j].second));
+        BatchPlan best;
+        for(unsigned final:masks){
+            int dp[MAXMASK],next[MAXMASK];uint8_t moveAt[MAXTIMES][MAXMASK]{};
+            std::fill_n(dp,M,-1);dp[0]=0;
+            bool fail=false;
+            for(int d=0;d<K;++d){
+                if(Clock::now()>=stop){fail=true;break;}
+                const auto& st=stage[d];const unsigned valid=final&st.eligible;
+                if(!valid)continue;
+                std::copy_n(dp,M,next);
+                unsigned dep[MAXMASK]{};
+                for(unsigned u=1;u<=valid;++u)if((u&~valid)==0){
+                    const unsigned b=u&(-u);dep[u]=dep[u^b]|st.need[std::countr_zero(b)];
+                }
+                for(int prev=0;prev<M;++prev)if(dp[prev]>=0){
+                    const unsigned free=valid&~prev;
+                    const int lim=st.capacity-std::popcount(unsigned(prev));
+                    if(!free||lim<=0)continue;
+                    ++batchStates;
+                    for(unsigned take=free;take;take=(take-1)&free){
+                        const int count=std::popcount(take),all=prev|take;
+                        if(count>lim||((dep[take]&final)&~all))continue;
+                        ++batchTransitions;
+                        const int value=dp[prev]+st.incr[count];
+                        if(value>next[all])next[all]=value,moveAt[d][all]=uint8_t(take);
+                    }
+                }
+                std::copy_n(next,M,dp);
+            }
+            ++batchDp;
+            if(fail||dp[final]<0)continue;
+            array<int,LANES> planted{};
+            unsigned remain=final;
+            for(int d=K-1;d>=0;--d){
+                const unsigned a=moveAt[d][remain];remain^=a;
+                for(unsigned z=a;z;z&=z-1)planted[std::countr_zero(z)]=e-1-d;
+            }
+            assert(remain==0);
+            vector<pair<int,int>> order;
+            for(int j=0;j<N;++j)if(planted[j])order.emplace_back(planted[j],j);
+            sort(order.begin(),order.end(),greater<>());
+            set<pair<int,int>> free(pool.begin(),pool.end());
+            int trueValue=0;JobList jobs;
+            for(auto [p,j]:order){
+                const auto id=free.lower_bound(pair{p,-1});
+                assert(id!=free.end());
+                jobs.emplace_back(cells[j],Slot{id->second,p});
+                trueValue+=reward(id->second);free.erase(id);
+            }
+            ++endMatched;
+            if(trueValue>best.value){
+                best.value=trueValue;best.jobs=move(jobs);best.sync=order.size();best.wave=3;
+            }
+        }
+        return best;
+    }
+    int cropEnd(int id)const{return crops[id].end;}

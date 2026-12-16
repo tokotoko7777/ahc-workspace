@@ -1,0 +1,343 @@
+    struct Island {int door;vector<int> cells;};
+    vector<Island> islands;
+    vector<int> batchDistance;
+    int batchTrials=0,batchBuilt=0,batchDp=0,batchWin=0,batchValue=0;
+    int batchJobs=0,batchPaid=0,batchIsland=0,batchGate=0,batchSizes=0;
+    int64_t batchStates=0,batchTransitions=0;
+    int batchBoundSkips=0,batchCompared=0,batchCompWins=0,batchCompLosses=0,batchCompDelta=0;
+    void inventoryIslands() {
+        islands.clear();
+        vector<int> dfsOrder;dfsOrder.reserve(n);
+        vector<int> low(n,-1),idx(n,-1);
+        auto enter=[&](auto&& self,int v,int p)->void{
+            low[v]=idx[v]=dfsOrder.size();dfsOrder.push_back(v);
+            for(int w:graph[v])if(w!=p){
+                if(idx[w]>=0){low[v]=min(low[v],idx[w]);continue;}
+                self(self,w,v);
+                low[v]=min(low[v],low[w]);
+                const int len=int(dfsOrder.size())-idx[w];
+                if(v!=root&&low[w]>=idx[v]&&len>=2&&len<=35){
+                    Island z{v,{}};
+                    z.cells.insert(z.cells.end(),dfsOrder.begin()+idx[w],dfsOrder.end());
+                    islands.push_back(move(z));
+                }
+            }
+        };
+        enter(enter,root,-1);
+        batchDistance.assign(n,-1);
+        vector<int> q{root};batchDistance[root]=0;
+        for(int i=0;i<int(q.size());++i)for(int w:graph[q[i]])if(batchDistance[w]<0)
+            batchDistance[w]=batchDistance[q[i]]+1,q.push_back(w);
+    }
+    using JobList=vector<pair<int,Slot>>;
+    struct BatchPlan {int value=-1,sync=0,wave=1;JobList jobs;};
+    BatchPlan chooseBatch(const vector<int>& cells,int planting,int end,int door,
+                           Rng& rng,Clock::time_point stop,int variant,int incumbentValue) {
+        using namespace ahc_harvest;
+        const int L=cells.size(),times=end-planting;
+        if(times<=0||times>MAXTIMES)return {};
+        int canEnd[LANES]{};
+        unsigned valid=0;
+        for(int j=0;j<L;++j){
+            const int v=cells[j];
+            if(!witPass(v,planting-1))continue;
+            int maxD=end;
+            for(auto z:lanes[v]){
+                const int e=crops[z.id].end;
+                if(z.p<=planting&&planting<=e){maxD=planting-1;break;}
+                if(z.p>planting)maxD=min(maxD,z.p-1);
+            }
+            if(maxD<=planting)continue;
+            const auto q=neededWitness[v];
+            for(int d=planting;d<maxD;++d)if(q.has(d)){maxD=d;break;}
+            if(maxD<=planting)continue;
+            canEnd[j]=maxD;
+        }
+        vector<Stage> stage(times);
+        vector<array<int,LANES>> ids(times);
+        for(int e=planting+1;e<=end;++e){
+            const int step=e-planting-1;
+            auto& plan=stage[step];auto& tIDs=ids[step];
+            const auto& w=witness[e];
+            for(int j=0;j<L;++j)if(e<=canEnd[j]&&witPass(cells[j],e)){
+                unsigned dep=0;
+                const int p=w.start[cells[j]];
+                for(int k=0;k<L;++k)if(k!=j&&w.start[cells[k]]<=p&&p<w.end[cells[k]])dep|=1u<<k;
+                plan.eligible|=1u<<j;plan.require[j]=dep;
+            }
+            if(!plan.eligible)continue;
+            for(const auto& [s,group]:types[e])if(s>=planting){
+                for(int z:group)if(!used[z]){
+                    tIDs[plan.cap]=z;
+                    plan.value[plan.cap+1]=plan.value[plan.cap]+reward(z);
+                    ++plan.cap;if(plan.cap==L)break;
+                }
+                if(plan.cap==L)break;
+            }
+            if(plan.cap)valid|=plan.eligible;
+        }
+        if(std::popcount(valid)<2)return {};
+        vector<unsigned> masks{valid};
+        int variantTries=1;
+        // Keep the full cohort first; the next masks give up the lane(s)
+        // with very few feasible harvest dates, not arbitrary crop IDs.
+        vector<pair<int,int>> freedom;
+        for(int j=0;j<L;++j)if(valid>>j&1){
+            int q=0;
+            for(auto& x:stage)q+=x.cap>0&&((x.eligible>>j)&1);
+            freedom.emplace_back(q,j);
+        }
+        sort(freedom.begin(),freedom.end());
+        if(std::popcount(valid)>=3){
+            for(int k=0;k<min(A23_BATCH_MASKS,int(freedom.size()));++k){
+                const unsigned z=valid^(1u<<freedom[k].second);
+                if(cells[freedom[k].second]!=door||k==0)masks.push_back(z);
+            }
+            if(freedom.size()>=4&&A23_BATCH_MASKS>=2)
+                masks.push_back(valid^(1u<<freedom[0].second)^(1u<<freedom[1].second));
+        }
+        BatchPlan best;
+#if A23_BATCH_BOUND
+        std::array<int,LANES> laneUpper{};
+        for(const auto& a:stage)if(a.cap)for(int j=0;j<L;++j)if(a.eligible>>j&1)
+            laneUpper[j]=max(laneUpper[j],a.value[1]);
+#endif
+        for(unsigned z:masks){
+            if(Clock::now()>=stop)return best;
+#if A23_BATCH_BOUND
+            int upper=0;for(int j=0;j<L;++j)if(z>>j&1)upper+=laneUpper[j];
+            if(upper<=max(best.value,incumbentValue)){++batchBoundSkips;continue;}
+#endif
+            auto out=variant==2?greedy(stage,L,z):schedule(stage,L,z,[&]{return Clock::now()>=stop;});
+            ++batchDp;batchStates+=out.states;batchTransitions+=out.transitions;
+            if(out.value<=best.value)continue;
+            best.value=out.value;best.sync=std::popcount(z);best.jobs.clear();
+            for(int step=0;step<times;++step){
+                int idx=0;unsigned mask=out.today[step];
+                while(mask){
+                    const int k=std::countr_zero(mask);mask&=mask-1;
+                    best.jobs.emplace_back(cells[k],Slot{ids[step][idx++],planting});
+                }
+            }
+        }
+        return best;
+    }
+    vector<int> batchChanged;
+    int batchChangedLo=1;
+    int harvestBatch(int sample,Rng& rng,Clock::time_point stop,int nearby=0,int fromMonth=-1) {
+        ++batchTrials;
+        if(Clock::now()>=stop)return 0;
+        int door=sample;
+        vector<int> cells;
+        if(!nearby&&!islands.empty()&&(A23_BATCH_GEOM==1||(A23_BATCH_GEOM==2&&(rng.next()&1)))){
+            ++batchIsland;
+            const auto& island=islands[rng.index(islands.size())];
+            door=island.door;cells.push_back(door);
+            bool inside[400]{};
+            for(int u:island.cells)inside[u]=true;
+            for(int j=0;j<int(cells.size())&&int(cells.size())<A23_BATCH_LANES;++j){
+                const auto& nb=graph[cells[j]];const int r=rng.index(nb.size());
+                for(int k=0;k<int(nb.size())&&int(cells.size())<A23_BATCH_LANES;++k)
+                    if(int w=nb[(r+k)%nb.size()];inside[w]){
+                        inside[w]=false;cells.push_back(w);
+                    }
+            }
+        }else{
+            cells.push_back(sample);bool picked[400]{};picked[sample]=true;
+            for(int j=0;j<int(cells.size())&&int(cells.size())<A23_BATCH_LANES;++j){
+                const auto& nb=graph[cells[j]];const int r=rng.index(nb.size());
+                for(int k=0;k<int(nb.size())&&int(cells.size())<A23_BATCH_LANES;++k)
+                    if(int w=nb[(r+k)%nb.size()];w!=root&&!picked[w]){
+                        picked[w]=true;cells.push_back(w);
+                    }
+            }
+        }
+        if(cells.size()<3)return 0;
+        int lo=1+rng.index(max(1,t-A23_BATCH_WINDOW+1));
+        if(fromMonth>=1)lo=clamp(fromMonth+int(rng.index(5))-2,1,max(1,t-A23_BATCH_WINDOW+1));
+        else if(!lanes[door].empty()){
+            const auto z=lanes[door][rng.index(lanes[door].size())];
+            lo=clamp(z.p-int(rng.index(4)),1,max(1,t-A23_BATCH_WINDOW+1));
+        }
+        const int hi=min(t,lo+A23_BATCH_WINDOW-1);
+#if A23_BATCH_CHECK && A23_BATCH_MODE==7 && A23_GRAPH_REGRAFT
+        const auto proofOld=tasks();
+#endif
+        vector<vector<Slot>> saved;saved.reserve(cells.size());
+        int paid=0,removed=0;
+        for(int v:cells){
+            saved.push_back(lanes[v]);auto o=lanes[v].begin();
+            for(auto z:saved.back()){
+                if(z.p>=lo&&crops[z.id].end<=hi){
+                    witnessPaint(v,z,-1);paid+=reward(z.id);++removed;
+                }else *o++=z;
+            }
+            lanes[v].erase(o,lanes[v].end());
+        }
+        JobList placed;
+#if A23_BATCH_MODE==7 && A23_GRAPH_REGRAFT
+        vector<pair<int,Witness>> oldTrees;
+        int installedGraph=0;
+#endif
+
+        auto install=[&](int v,Slot z){
+            witnessPaint(v,z,1);lanes[v].push_back(z);placed.emplace_back(v,z);
+        };
+        auto rollback=[&]{
+#if A23_BATCH_MODE==7 && A23_GRAPH_REGRAFT
+            if(!oldTrees.empty()){
+                // Roll back secondary insertions while the substitute trees
+                // are still active. Then restore the exact pre-recertification
+                // metadata of the provisional batch, before undoing it.
+                while(int(placed.size())>installedGraph){
+                    const auto [v,z]=placed.back();placed.pop_back();
+                    assert(lanes[v].back().id==z.id);lanes[v].pop_back();witnessPaint(v,z,-1);
+                }
+                restoreBatchCert(oldTrees);
+            }
+#endif
+            for(auto it=placed.rbegin();it!=placed.rend();++it){
+                const auto [v,z]=*it;
+                assert(lanes[v].back().id==z.id);lanes[v].pop_back();
+                witnessPaint(v,z,-1);
+            }
+            for(int j=0;j<int(cells.size());++j){
+                const int v=cells[j];
+                for(auto z:saved[j])if(z.p>=lo&&crops[z.id].end<=hi)witnessPaint(v,z,1);
+                lanes[v].swap(saved[j]);
+            }
+#if A23_BATCH_CHECK && A23_BATCH_MODE==7 && A23_GRAPH_REGRAFT
+            const auto after=tasks();
+            assert(after.size()==proofOld.size());
+            for(int k=0;k<int(after.size());++k)
+                assert(tie(after[k].crop,after[k].cell,after[k].start)==
+                       tie(proofOld[k].crop,proofOld[k].cell,proofOld[k].start));
+            assert(exact_valid(root,t,crops,graph,after));
+#endif
+        };
+        if(removed<2){rollback();return 0;}
+        ++batchBuilt;
+        int gain=0,sync=0,wave=0;
+        if constexpr(A23_BATCH_MODE!=0){
+            int actual=lo;
+            if(!saved[0].empty()){
+                for(auto z:saved[0])if(z.p>=lo&&z.p<=lo+3&&crops[z.id].end<=hi){
+                    actual=z.p;break;
+                }
+            }
+            BatchPlan best;
+            if constexpr(A23_BATCH_MODE==1 || A23_BATCH_MODE==2 || A23_BATCH_MODE==4 || A23_BATCH_MODE==6){
+                for(int k=0;k<A23_BATCH_PLANTS;++k)if(actual+k<=hi-2){
+                    auto x=chooseBatch(cells,actual+k,hi,door,rng,stop,A23_BATCH_MODE,best.value);
+                    if(x.value>best.value)best=move(x);
+                }
+            }
+#if A23_BATCH_MODE==3 || A23_BATCH_MODE==4
+            for(int k=0;k<A23_BATCH_PLANTS;++k)if(actual+k<=hi-4){
+                auto y=chooseStagger(cells,actual+k,actual+k+A23_STAG_DELTA,hi,stop,A23_STAG_PATTERN);
+                if(y.value>best.value)best=move(y);
+            }
+#endif
+#if A23_BATCH_MODE==5 || A23_BATCH_MODE==6
+            for(int k=0;k<A23_BATCH_PLANTS;++k){
+                int e=hi-k*2;
+                if(e>=lo+3){
+                    auto q=chooseSharedEnd(cells,lo,e,A23_SHARED_RENT,stop,k);
+                    if(q.value>best.value)best=move(q);
+                }
+            }
+#endif
+#if A23_BATCH_MODE==7
+            for(int k=0;k<A23_BATCH_PLANTS;++k)if(actual+k<hi-2){
+                auto q=chooseGraphBatch(cells,actual+k,hi,door,stop);
+                if(q.value>best.value)best=move(q);
+            }
+            // A quotient plan can require a different witness. Do not take a
+            // move that still needs gap filling to turn a loss into a gain,
+            // since its witness would then have to be rolled back as well.
+#if A23_GRAPH_REGRAFT
+            if(best.value+36<=paid)best.value=-1;
+#else
+            if(best.value<=paid)best.value=-1;
+#endif
+#endif
+            if(best.value>0){
+                // Shared p means no crop is closed in the planting phase.
+                // Among due cells the DP ensures every occupied ancestor was
+                // harvested either previously or in this same phase.
+                gain+=best.value;sync=best.sync;wave=best.wave;
+#if A23_BATCH_MODE==3 || A23_BATCH_MODE==4
+                if(wave==2)++doubleSelected;
+#endif
+#if A23_BATCH_MODE==5 || A23_BATCH_MODE==6
+                if(wave==3)++endSelected;
+#endif
+                for(auto [v,z]:best.jobs)install(v,z);
+#if A23_BATCH_MODE==7
+                int a=hi,b=lo;
+                for(auto [v,z]:best.jobs)a=min(a,z.p),b=max(b,crops[z.id].end);
+#if A23_GRAPH_REGRAFT
+                installedGraph=placed.size();
+                repairBatchCert(a,b,rng,&oldTrees);
+#else
+                repairBatchCert(a,b,rng);
+#endif
+#endif
+            }
+        }
+        // Fill unconstrained gaps; the sequential control gets precisely the
+        // same selected cells, cleared crops, and gap-filling operator.
+        for(int v:cells){
+            if(Clock::now()>=stop)break;
+            auto [w,jobs]=witnessProposal(v,lo,hi,0);
+            gain+=w;for(auto z:jobs)install(v,z);
+        }
+#if A23_BATCH_COMPARE
+        if(sync&&Clock::now()<stop){
+            ++batchCompared;
+            const auto collated=placed;
+            const int jointValue=gain;
+            for(auto it=placed.rbegin();it!=placed.rend();++it){
+                const auto [v,z]=*it;assert(lanes[v].back().id==z.id);
+                lanes[v].pop_back();witnessPaint(v,z,-1);
+            }
+            placed.clear();gain=0;
+            for(int v:cells){
+                if(Clock::now()>=stop)break;
+                auto [w,jobs]=witnessProposal(v,lo,hi,0);
+                gain+=w;for(auto z:jobs)install(v,z);
+            }
+            batchCompWins+=jointValue>gain;batchCompLosses+=jointValue<gain;
+            batchCompDelta+=jointValue-gain;
+            if(jointValue>gain){
+                for(auto it=placed.rbegin();it!=placed.rend();++it){
+                    const auto [v,z]=*it;assert(lanes[v].back().id==z.id);
+                    lanes[v].pop_back();witnessPaint(v,z,-1);
+                }
+                placed.clear();
+                for(auto [v,z]:collated)install(v,z);
+                gain=jointValue;
+            }else{sync=0;wave=0;}
+        }
+#endif
+        if(gain<=paid){rollback();return 0;}
+        if constexpr(A23_BATCH_CHECK){
+            const auto now=tasks();assert(exact_valid(root,t,crops,graph,now));
+        }
+        if(std::find_if(placed.begin(),placed.end(),[&](auto p){return p.first==door;})!=placed.end())++batchGate;
+        ++batchWin;
+#if A23_BATCH_MODE==3 || A23_BATCH_MODE==4
+        if(wave==2)++doubleKept;
+#endif
+#if A23_BATCH_MODE==5 || A23_BATCH_MODE==6
+        if(wave==3){++endKept;endValue+=gain-paid;}
+#endif
+#if A23_BATCH_MODE==7
+        if(wave==4){++realKept;realValue+=gain-paid;}
+#endif
+        batchValue+=gain-paid;batchJobs+=placed.size();batchPaid+=paid;batchSizes+=sync;
+#if A23_EARLY_FOLLOW
+        batchChanged=cells;batchChangedLo=lo;
+#endif
+        return gain-paid;
+    }

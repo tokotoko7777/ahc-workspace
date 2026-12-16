@@ -1,0 +1,9 @@
+# 来歴と除外
+担当は Astra 6.3 Ultra（max）。Sakana ALE-Benchの一般的な独立構造・固定仕事・等時間と反復検証。個別競技軌跡、他の競技者のコード・提出・解説は読んでいない。公式入力生成、公式スコア、以前の自作コードだけ。
+開始時の main 9fb81532ac1f2092309b1e2887756e6c590c9c4d、研究枝 f7c7b1f01b1cd14ad9478cac1c404e0782bf194a。問題番号関連枝 interval-grid 52f76e1f5e905e5f4f11f0613285760073967281、phase-windows 2b4a9df1aa5ad9cdc0d435bb8271d669d1fe43a6、sibling-flow ac291d5344ff4f4eca283e694da5ba3737b14218 を確認。前ブロックの当該問題のPRタイトル検索に該当なし。開始時の独立保存パックには前回開発・固定・保留96を含む種256を掲載。重複なしを新しい生成時にも確認。
+- 厳密本番の元ソース incumbent.cpp SHA-256 68181d48bad6aeff93d14e5730572c6f5cd7c19d60cdd595bae8b20dbe748ef9。
+- 前回凍結の開発候補 previous_index.cpp SHA-256 64f8e4d9764fe9e0cd44f8c8091bb0f19c127b43ed1cfd317cfaf438b1eeefc0（真正では未判定）。
+- 強い同時間対照 longtail.cpp a53f883ad2baea699235bf65fabd82897ca59ea0ced96452ff72eb98b151a589、deadw.cpp 3f17bc95a0f6ea76ef073bfa1e0093d393a9da03132749ad82a388987dc96210。
+- 公式ツールZIP SHA 0934a5019b97236d97907347f3910feb4fe4bd7c77bf016c76b9f251da08f7e7。公式元データは照合可（OFFICIAL_EVIDENCE.md）。過去本番の点・事例を開発の係数・閾値には使わない。Gitへの書込み・外部提出はなし。
+
+試行中にローカル名 `select.py` が Python 標準の `select` を隠したため、開発dev4の初回起動が引数エラーで採点前に停止。 `select_candidate.py` に改名後に計測を開始した。途中結果・seed・採否条件・ソースを変更していない。

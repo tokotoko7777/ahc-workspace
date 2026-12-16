@@ -1,0 +1,128 @@
+    int realStages=0,realMaskTests=0,realMatched=0,realKept=0,realValue=0,realCerts=0;
+    BatchPlan chooseGraphBatch(const vector<int>& cells,int p,int hi,int door,
+                               Clock::time_point stop) {
+        using namespace ahc_harvest;
+        const int N=cells.size(),K=hi-p,M=1<<N;
+        if(K<2||K>MAXTIMES)return {};
+        const unsigned full=M-1;
+        const vector<unsigned char> none(n,0);
+        vector<array<ahc_phase::Boundary::Answer,MAXMASK>> table(K+2);
+        for(int d=p-1;d<=hi;++d){
+            if(Clock::now()>=stop)return {};
+            auto A=d<t?&demand[0][d+1]:&none;
+            auto B=d>0?&demand[1][d]:&none;
+            ahc_phase::Boundary state(graph,root,cells,blocked[1][d],*A,*B);
+            ++realStages;
+            for(int q=0;q<M;++q)table[d-(p-1)][q]=state.solve(q);
+            realMaskTests+=M;
+        }
+        if(!table[0][0].ok)return {};
+        const unsigned visible=table[0][0].reach&full;
+        array<int,LANES> limits{},counts{};
+        for(int j=0;j<N;++j){
+            const int v=cells[j];int b=hi;
+            if(!(visible>>j&1))continue;
+            for(auto x:lanes[v]){
+                const int e=crops[x.id].end;
+                if(x.p<=p&&p<=e){b=p;break;}
+                if(x.p>p)b=min(b,x.p-1);
+            }
+            limits[j]=b;
+        }
+        vector<array<int,LANES>> ids(K);
+        vector<array<int,LANES+1>> totals(K);
+        vector<int> size(K);
+        vector<unsigned> eligible(K);
+        unsigned possible=0;
+        for(int x=0;x<K;++x){
+            const int e=p+x+1;
+            for(int j=0;j<N;++j)if(limits[j]>=e&&table[x+2][0].reach>>j&1)eligible[x]|=1u<<j;
+            if(!eligible[x])continue;
+            auto& z=ids[x];
+            for(auto& [s,all]:types[e])if(s>=p){
+                for(int id:all)if(!used[id]){
+                    const int j=size[x];
+                    z[j]=id;totals[x][j+1]=totals[x][j]+reward(id);
+                    ++size[x];
+                    if(size[x]==N)break;
+                }
+                if(size[x]==N)break;
+            }
+            if(size[x]){
+                possible|=eligible[x];
+                for(int j=0;j<N;++j)if(eligible[x]>>j&1)++counts[j];
+            }
+        }
+        const unsigned includeDoor=
+            find(cells.begin(),cells.end(),door)!=cells.end()?1u<<(find(cells.begin(),cells.end(),door)-cells.begin()):0;
+        vector<pair<int,unsigned>> maskOrder;
+        for(unsigned k=possible;k;k=(k-1)&possible)if(table[1][k].ok&&std::popcount(k)>=2){
+            int points=100*std::popcount(k)+int(bool(k&includeDoor))*9;
+            for(int j=0;j<N;++j)if(k>>j&1)points+=counts[j];
+            maskOrder.emplace_back(-points,k);
+        }
+        const int cap=min<int>(maskOrder.size(),4);
+        partial_sort(maskOrder.begin(),maskOrder.begin()+cap,maskOrder.end());
+        BatchPlan best;
+        for(int trial=0;trial<cap;++trial){
+            const unsigned all=maskOrder[trial].second;
+            int dp[MAXMASK],tmp[MAXMASK];uint8_t back[MAXTIMES][MAXMASK]{};
+            fill_n(dp,M,-1);dp[0]=0;
+            for(int h=0;h<K;++h){
+                if(Clock::now()>=stop)return best;
+                fill_n(tmp,M,-1);
+                const auto& state=table[h+2];
+                for(unsigned b=all;;b=(b-1)&all){
+                    if(dp[b]>=0){
+                        const unsigned rest=all^b;
+                        if(state[rest].ok)tmp[b]=max(tmp[b],dp[b]);
+                        const unsigned free=rest&eligible[h];
+                        for(unsigned a=free;a;a=(a-1)&free){
+                            const int len=std::popcount(a);
+                            if(len>size[h])continue;
+                            const auto q=state[rest^a];
+                            if(!q.ok||(a&~q.reach))continue;
+                            ++batchTransitions;
+                            const int value=dp[b]+totals[h][len];
+                            if(value>tmp[b|a])tmp[b|a]=value,back[h][b|a]=uint8_t(a);
+                        }
+                    }
+                    if(!b)break;
+                }
+                copy_n(tmp,M,dp);
+            }
+            ++batchDp;
+            if(dp[all]<=best.value)continue;
+            best.value=dp[all];best.jobs.clear();best.sync=std::popcount(all);best.wave=4;
+            unsigned q=all;
+            for(int h=K-1;h>=0;--h){
+                const unsigned a=back[h][q];q^=a;int j=0;
+                for(unsigned mask=a;mask;mask&=mask-1){
+                    best.jobs.emplace_back(cells[std::countr_zero(mask)],Slot{ids[h][j++],p});
+                }
+            }
+            assert(!q);
+            ++realMatched;
+        }
+        return best;
+    }
+    void repairBatchCert(int p,int hi,Rng& rng,vector<pair<int,Witness>>* save=nullptr){
+        for(int d=p-1;d<=hi;++d){
+            bool invalid=false;
+            const auto& w=witness[d];
+            for(int v=0;v<n;++v){
+                if((d<t&&demand[0][d+1][v])||(d>0&&demand[1][d][v]))
+                    if(!w.reachable(v)){invalid=true;break;}
+            }
+            if(invalid){if(save)save->emplace_back(d,witness[d]);recertify(d,rng.next());++realCerts;}
+        }
+    }
+    void restoreBatchCert(const vector<pair<int,Witness>>& save){
+        for(const auto& [d,w]:save){
+            witness[d]=w;
+            if constexpr(A23_WCACHE)for(int v=0;v<n;++v){
+                setFlag(blockedWitness[v],d,!w.reachable(v));
+                setFlag(neededWitness[v],d,!w.canBlock(v));
+            }
+        }
+    }

@@ -1,0 +1,151 @@
+    int windowN=0,windowBuilt=0,windowPlans=0,windowWin=0,windowGain=0;
+    int windowOld=0,windowNew=0,windowAnchors=0,windowFit=0,windowOldBetter=0;
+    vector<vector<pair<int,vector<int>>>> gateKind;
+    void initGateKinds(){
+        vector<vector<vector<int>>> p(t+1,vector<vector<int>>(t+1));
+        for(int i=0;i<int(crop.size());++i)p[crop[i].end][crop[i].start].push_back(i);
+        gateKind.resize(t+1);
+        for(int e=2;e<=t;++e)for(int s=1;s<e;++s)if(!p[e][s].empty())
+            gateKind[e].emplace_back(s,move(p[e][s]));
+    }
+    bool windowGate(int v,Rng& rng,Clock::time_point stop) {
+        ++windowN;
+        if(children[v].empty()||Clock::now()>=stop)return false;
+        const int W=A23_GATE_WINDOW;
+        int lo=1+rng.index(t-W+1);
+        if(!lane[v].empty()){
+            const auto x=lane[v][rng.index(lane[v].size())];
+            lo=clamp((x.p+crop[x.id].end-W+1)/2,1,t-W+1);
+        }
+        const int hi=min(t,lo+W-1);
+        vector<int> cells{v},depth{0};
+        for(int j=0;j<int(cells.size())&&int(cells.size())<A23_GATE_LANES;++j){
+            const auto& g=children[cells[j]];
+            const int off=g.empty()?0:rng.index(g.size());
+            for(int k=0;k<int(g.size())&&int(cells.size())<A23_GATE_LANES;++k){
+                cells.push_back(g[(off+k)%g.size()]);depth.push_back(depth[j]+1);
+            }
+        }
+        if(cells.size()<3)return false;
+        ++windowBuilt;
+        vector<vector<Slot>> saved,clean;
+        int paid=0;
+        for(int a:cells){
+            saved.push_back(lane[a]);auto& b=clean.emplace_back();
+            for(auto z:lane[a])if(z.p>=lo&&crop[z.id].end<=hi)paid+=weight(z.id);
+            else b.push_back(z);
+            setLane(a,b);
+        }
+        auto phaseBounds=[&](int u,int a,int b){
+            for(auto z:lane[u]){
+                const int e=crop[z.id].end;
+                if(z.p<a&&e>=a)a=e+1;
+                if(z.p<=b&&e>b)b=z.p-1;
+            }
+            return pair{a,b};
+        };
+        auto insert=[&](int u,int first,int last){
+            if(first>last)return;
+            auto [a,b]=phaseBounds(u,first,last);
+            if(a>b)return;
+            auto [score,slots]=fit(u,a,b,false);
+            ++windowFit;
+            if(slots.empty())return;
+            auto present=lane[u];present.insert(present.end(),slots.begin(),slots.end());
+            sort(present.begin(),present.end(),[](Slot x,Slot y){return x.p<y.p;});
+            setLane(u,move(present));
+        };
+        auto restoreClean=[&]{
+            for(int a:cells)setLane(a,{});
+            for(int j=0;j<int(cells.size());++j)setLane(cells[j],clean[j]);
+        };
+        int fixed=0;for(auto& z:clean)for(auto x:z)fixed+=weight(x.id);
+        vector<vector<Slot>> best;
+        int bestValue=paid,base=-1;
+        auto consider=[&]{
+            int now=-fixed;
+            for(int a:cells)now+=laneWeight(a);
+            ++windowPlans;
+            if(base<0)base=now;
+            if(now>bestValue){
+                bestValue=now;best.clear();
+                for(int a:cells)best.push_back(lane[a]);
+            }
+            return now;
+        };
+        vector<int> visit(cells.begin()+1,cells.end());
+        if((rng.next()&1)==0)reverse(visit.begin(),visit.end());
+        if constexpr(A23_GATE_TESTMODE==2){
+            for(int a:visit)insert(a,lo,hi);
+            insert(v,lo,hi);
+            consider();
+            restoreClean();
+        }
+        if constexpr(A23_GATE_TESTMODE==0){
+            for(int r=0;r<3&&Clock::now()<stop;++r){
+                if(r==0)insert(v,lo,hi);
+                for(int a:visit)insert(a,lo,hi);
+                if(r!=0)insert(v,lo,hi);
+                consider();restoreClean();
+                if(r==1)for(int j=int(visit.size())-1;j>0;--j)swap(visit[j],visit[rng.index(j+1)]);
+            }
+        }else{
+            const auto [a,b]=phaseBounds(v,lo,hi);
+            struct Aim{int id,p,e,key,loose;};
+            vector<Aim> proposals;
+            Phases upstream,downstream;
+            for(int x=parent[v];x>=0;x=parent[x])upstream.merge(ownBlock[x]);
+            for(int x:children[v])downstream.merge(subEvents[x]);
+            auto touchPair=[](Mask x,Mask y){return (x.a&y.a)||(x.b&y.b);};
+            int last[LAST+1]{},today=0;
+            for(int d=max(1,a);d<=b;++d){
+                if(!upstream.plant.has(d))today=d;
+                last[d]=today;
+            }
+            for(int e=a+1;e<=b;++e)if(!upstream.harvest.has(e)){
+                for(const auto& [s,ids]:gateKind[e]){
+                    int p=last[s];if(p<a)continue;
+                    // Narrowing p and e means any later replant of
+                    // descendants is constrained by this gate's real masks.
+                    if(touchPair(downstream.plant,within(p+1,e))||
+                       touchPair(downstream.harvest,within(p,e-1)))continue;
+                    int id=-1;for(int x:ids)if(owner[x]<0){id=x;break;}
+                    if(id<0)continue;
+                    int blocked=0,protectedTime=0,loose=0;
+                    for(int j=1;j<int(cells.size());++j)for(auto z:saved[j]){
+                        const int end=crop[z.id].end;
+                        if(end<p||z.p>e)continue;
+                        if(end<e){
+                            blocked+=14+weight(z.id)*2;
+                        }else if(z.p>p){
+                            blocked+=min(10,z.p-p)*2;
+                            ++loose;
+                        }else protectedTime+=min(e-p+1,end-z.p+1);
+                    }
+                    const int key=weight(id)*29-blocked*7+protectedTime+int(rng.index(56));
+                    proposals.push_back({id,p,e,key,loose});
+                }
+            }
+            const int K=min<int>(proposals.size(),A23_GATE_BEAM);
+            partial_sort(proposals.begin(),proposals.begin()+K,proposals.end(),[](auto x,auto y){return x.key>y.key;});
+            for(int k=0;k<K&&Clock::now()<stop;++k){
+                auto g=proposals[k];
+                ++windowAnchors;
+                auto b=lane[v];b.push_back({g.id,g.p});
+                sort(b.begin(),b.end(),[](auto x,auto y){return x.p<y.p;});setLane(v,move(b));
+                // Trial directions are the same compact branch; the first
+                // path constraint is a real planted crop, not a scoring proxy.
+                for(int a:visit)insert(a,lo,hi);
+                insert(v,lo,g.p-1);insert(v,g.e+1,hi);
+                const int now=consider();
+                windowOldBetter+=now<base;
+                restoreClean();
+                reverse(visit.begin(),visit.end());
+            }
+        }
+        bool keep=!best.empty();
+        for(int a:cells)setLane(a,{});
+        for(int j=0;j<int(cells.size());++j)setLane(cells[j],move(keep?best[j]:saved[j]));
+        if(keep){++windowWin;windowGain+=bestValue-paid;windowOld+=paid;windowNew+=bestValue;}
+        return keep;
+    }
