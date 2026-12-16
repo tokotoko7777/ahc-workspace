@@ -1,0 +1,961 @@
+{
+  "chosen": "lazy",
+  "ranked": [
+    [
+      429.6875,
+      "lazy"
+    ],
+    [
+      195.83333333333334,
+      "graph_only"
+    ],
+    [
+      194.44444444444446,
+      "graph_fill"
+    ],
+    [
+      136.45833333333334,
+      "graph_regraft"
+    ]
+  ],
+  "comparison": {
+    "graph_only": {
+      "result": {
+        "dev1": {
+          "longtail": {
+            "cases": 24,
+            "delta": 22025,
+            "trim": 18425,
+            "w": 15,
+            "t": 0,
+            "l": 9,
+            "worst": -2125,
+            "max_seconds": 1.71295083
+          },
+          "index": {
+            "cases": 24,
+            "delta": 9675,
+            "trim": 4700,
+            "w": 12,
+            "t": 0,
+            "l": 12,
+            "worst": -2175,
+            "max_seconds": 1.71295083
+          }
+        },
+        "dev2": {
+          "longtail": {
+            "cases": 32,
+            "delta": 18500,
+            "trim": 12925,
+            "w": 18,
+            "t": 0,
+            "l": 14,
+            "worst": -3800,
+            "max_seconds": 1.71625458
+          },
+          "index": {
+            "cases": 32,
+            "delta": -4825,
+            "trim": -8250,
+            "w": 16,
+            "t": 0,
+            "l": 16,
+            "worst": -3375,
+            "max_seconds": 1.71625458
+          }
+        },
+        "dev3": {
+          "longtail": {
+            "cases": 36,
+            "delta": 18550,
+            "trim": 13825,
+            "w": 22,
+            "t": 1,
+            "l": 13,
+            "worst": -3975,
+            "max_seconds": 1.71732469
+          },
+          "index": {
+            "cases": 36,
+            "delta": 13625,
+            "trim": 8100,
+            "w": 20,
+            "t": 0,
+            "l": 16,
+            "worst": -3625,
+            "max_seconds": 1.71732469
+          }
+        }
+      },
+      "passed": [
+        "dev1",
+        "dev3"
+      ],
+      "qualifies": true,
+      "margin": 195.83333333333334
+    },
+    "graph_fill": {
+      "result": {
+        "dev1": {
+          "longtail": {
+            "cases": 24,
+            "delta": 29025,
+            "trim": 24425,
+            "w": 16,
+            "t": 0,
+            "l": 8,
+            "worst": -2225,
+            "max_seconds": 1.72886395
+          },
+          "index": {
+            "cases": 24,
+            "delta": 16675,
+            "trim": 11100,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -2200,
+            "max_seconds": 1.72886395
+          }
+        },
+        "dev2": {
+          "longtail": {
+            "cases": 32,
+            "delta": 22075,
+            "trim": 17250,
+            "w": 22,
+            "t": 0,
+            "l": 10,
+            "worst": -2200,
+            "max_seconds": 1.7219802
+          },
+          "index": {
+            "cases": 32,
+            "delta": -1250,
+            "trim": -4650,
+            "w": 18,
+            "t": 0,
+            "l": 14,
+            "worst": -3325,
+            "max_seconds": 1.7219802
+          }
+        },
+        "dev3": {
+          "longtail": {
+            "cases": 36,
+            "delta": 15500,
+            "trim": 10325,
+            "w": 24,
+            "t": 0,
+            "l": 12,
+            "worst": -4325,
+            "max_seconds": 1.71119262
+          },
+          "index": {
+            "cases": 36,
+            "delta": 10575,
+            "trim": 7000,
+            "w": 21,
+            "t": 0,
+            "l": 15,
+            "worst": -3950,
+            "max_seconds": 1.71119262
+          }
+        }
+      },
+      "passed": [
+        "dev1",
+        "dev3"
+      ],
+      "qualifies": true,
+      "margin": 194.44444444444446
+    },
+    "graph_regraft": {
+      "result": {
+        "dev1": {
+          "longtail": {
+            "cases": 24,
+            "delta": 23400,
+            "trim": 16275,
+            "w": 18,
+            "t": 0,
+            "l": 6,
+            "worst": -2225,
+            "max_seconds": 1.71578884
+          },
+          "index": {
+            "cases": 24,
+            "delta": 11050,
+            "trim": 3275,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -3100,
+            "max_seconds": 1.71578884
+          }
+        },
+        "dev2": {
+          "longtail": {
+            "cases": 32,
+            "delta": 32125,
+            "trim": 25250,
+            "w": 23,
+            "t": 0,
+            "l": 9,
+            "worst": -2225,
+            "max_seconds": 1.73836642
+          },
+          "index": {
+            "cases": 32,
+            "delta": 8800,
+            "trim": 3625,
+            "w": 18,
+            "t": 0,
+            "l": 14,
+            "worst": -2700,
+            "max_seconds": 1.73836642
+          }
+        },
+        "dev3": {
+          "longtail": {
+            "cases": 36,
+            "delta": 35575,
+            "trim": 28450,
+            "w": 29,
+            "t": 0,
+            "l": 7,
+            "worst": -4825,
+            "max_seconds": 1.71221416
+          },
+          "index": {
+            "cases": 36,
+            "delta": 30650,
+            "trim": 25725,
+            "w": 28,
+            "t": 0,
+            "l": 8,
+            "worst": -4550,
+            "max_seconds": 1.71221416
+          }
+        }
+      },
+      "passed": [
+        "dev1",
+        "dev2",
+        "dev3"
+      ],
+      "qualifies": true,
+      "margin": 136.45833333333334
+    },
+    "lazy": {
+      "result": {
+        "dev1": {
+          "longtail": {
+            "cases": 24,
+            "delta": 23825,
+            "trim": 16275,
+            "w": 16,
+            "t": 0,
+            "l": 8,
+            "worst": -3550,
+            "max_seconds": 1.71255783
+          },
+          "index": {
+            "cases": 24,
+            "delta": 11475,
+            "trim": 3275,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -3425,
+            "max_seconds": 1.71255783
+          }
+        },
+        "dev2": {
+          "longtail": {
+            "cases": 32,
+            "delta": 41475,
+            "trim": 35300,
+            "w": 26,
+            "t": 1,
+            "l": 5,
+            "worst": -1525,
+            "max_seconds": 1.71844245
+          },
+          "index": {
+            "cases": 32,
+            "delta": 18150,
+            "trim": 13750,
+            "w": 18,
+            "t": 0,
+            "l": 14,
+            "worst": -3125,
+            "max_seconds": 1.71844245
+          }
+        },
+        "dev3": {
+          "longtail": {
+            "cases": 36,
+            "delta": 36625,
+            "trim": 29975,
+            "w": 27,
+            "t": 0,
+            "l": 9,
+            "worst": -4725,
+            "max_seconds": 1.7106173
+          },
+          "index": {
+            "cases": 36,
+            "delta": 31700,
+            "trim": 24950,
+            "w": 22,
+            "t": 0,
+            "l": 14,
+            "worst": -3975,
+            "max_seconds": 1.7106173
+          }
+        }
+      },
+      "passed": [
+        "dev1",
+        "dev2",
+        "dev3"
+      ],
+      "qualifies": true,
+      "margin": 429.6875
+    },
+    "cycle_forward": {
+      "result": {
+        "dev4": {
+          "longtail": {
+            "cases": 24,
+            "delta": 20975,
+            "trim": 13350,
+            "w": 18,
+            "t": 0,
+            "l": 6,
+            "worst": -3250,
+            "max_seconds": 1.71370693
+          },
+          "index": {
+            "cases": 24,
+            "delta": 19450,
+            "trim": 11450,
+            "w": 15,
+            "t": 0,
+            "l": 9,
+            "worst": -2950,
+            "max_seconds": 1.71370693
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": -875,
+            "trim": -3100,
+            "w": 11,
+            "t": 0,
+            "l": 13,
+            "worst": -3675,
+            "max_seconds": 1.71370693
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -26275,
+            "trim": -27750,
+            "w": 6,
+            "t": 1,
+            "l": 17,
+            "worst": -3700,
+            "max_seconds": 1.71370693
+          }
+        },
+        "dev5": {
+          "longtail": {
+            "cases": 24,
+            "delta": 13225,
+            "trim": 9075,
+            "w": 16,
+            "t": 0,
+            "l": 8,
+            "worst": -5175,
+            "max_seconds": 1.71179798
+          },
+          "index": {
+            "cases": 24,
+            "delta": 4575,
+            "trim": 1125,
+            "w": 15,
+            "t": 0,
+            "l": 9,
+            "worst": -2625,
+            "max_seconds": 1.71179798
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": -7150,
+            "trim": -9550,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -6625,
+            "max_seconds": 1.71179798
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -11900,
+            "trim": -16650,
+            "w": 13,
+            "t": 0,
+            "l": 11,
+            "worst": -5050,
+            "max_seconds": 1.71179798
+          }
+        }
+      },
+      "passed": [],
+      "qualifies": false,
+      "margin": null
+    },
+    "backward_strict": {
+      "result": {
+        "dev4": {
+          "longtail": {
+            "cases": 24,
+            "delta": 25525,
+            "trim": 16400,
+            "w": 16,
+            "t": 0,
+            "l": 8,
+            "worst": -3925,
+            "max_seconds": 1.71168132
+          },
+          "index": {
+            "cases": 24,
+            "delta": 24000,
+            "trim": 13450,
+            "w": 15,
+            "t": 0,
+            "l": 9,
+            "worst": -2600,
+            "max_seconds": 1.71168132
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": 3675,
+            "trim": -250,
+            "w": 12,
+            "t": 0,
+            "l": 12,
+            "worst": -4575,
+            "max_seconds": 1.71168132
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -21725,
+            "trim": -23200,
+            "w": 10,
+            "t": 0,
+            "l": 14,
+            "worst": -6825,
+            "max_seconds": 1.71168132
+          }
+        },
+        "dev5": {
+          "longtail": {
+            "cases": 24,
+            "delta": 24925,
+            "trim": 16900,
+            "w": 18,
+            "t": 0,
+            "l": 6,
+            "worst": -1200,
+            "max_seconds": 1.71115025
+          },
+          "index": {
+            "cases": 24,
+            "delta": 16275,
+            "trim": 8950,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -2175,
+            "max_seconds": 1.71115025
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": 4550,
+            "trim": -25,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -3925,
+            "max_seconds": 1.71115025
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -200,
+            "trim": -5375,
+            "w": 12,
+            "t": 0,
+            "l": 12,
+            "worst": -2275,
+            "max_seconds": 1.71115025
+          }
+        }
+      },
+      "passed": [],
+      "qualifies": false,
+      "margin": null
+    },
+    "backward_regraft": {
+      "result": {
+        "dev4": {
+          "longtail": {
+            "cases": 24,
+            "delta": 44550,
+            "trim": 32875,
+            "w": 18,
+            "t": 0,
+            "l": 6,
+            "worst": -2825,
+            "max_seconds": 1.71259581
+          },
+          "index": {
+            "cases": 24,
+            "delta": 43025,
+            "trim": 32875,
+            "w": 18,
+            "t": 0,
+            "l": 6,
+            "worst": -2700,
+            "max_seconds": 1.71259581
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": 22700,
+            "trim": 16825,
+            "w": 17,
+            "t": 0,
+            "l": 7,
+            "worst": -2675,
+            "max_seconds": 1.71259581
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -2700,
+            "trim": -5925,
+            "w": 13,
+            "t": 0,
+            "l": 11,
+            "worst": -4350,
+            "max_seconds": 1.71259581
+          }
+        },
+        "dev5": {
+          "longtail": {
+            "cases": 24,
+            "delta": 37725,
+            "trim": 27800,
+            "w": 18,
+            "t": 0,
+            "l": 6,
+            "worst": -900,
+            "max_seconds": 1.71128959
+          },
+          "index": {
+            "cases": 24,
+            "delta": 29075,
+            "trim": 19850,
+            "w": 16,
+            "t": 0,
+            "l": 8,
+            "worst": -2450,
+            "max_seconds": 1.71128959
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": 17350,
+            "trim": 10875,
+            "w": 17,
+            "t": 0,
+            "l": 7,
+            "worst": -4125,
+            "max_seconds": 1.71128959
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": 12600,
+            "trim": 8125,
+            "w": 17,
+            "t": 0,
+            "l": 7,
+            "worst": -2925,
+            "max_seconds": 1.71128959
+          }
+        }
+      },
+      "passed": [
+        "dev5"
+      ],
+      "qualifies": false,
+      "margin": null
+    },
+    "backward_cycle": {
+      "result": {
+        "dev4": {
+          "longtail": {
+            "cases": 24,
+            "delta": 29275,
+            "trim": 20475,
+            "w": 17,
+            "t": 0,
+            "l": 7,
+            "worst": -4425,
+            "max_seconds": 1.7145945
+          },
+          "index": {
+            "cases": 24,
+            "delta": 27750,
+            "trim": 20475,
+            "w": 16,
+            "t": 0,
+            "l": 8,
+            "worst": -2225,
+            "max_seconds": 1.7145945
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": 7425,
+            "trim": 4425,
+            "w": 15,
+            "t": 0,
+            "l": 9,
+            "worst": -5475,
+            "max_seconds": 1.7145945
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -17975,
+            "trim": -20025,
+            "w": 10,
+            "t": 0,
+            "l": 14,
+            "worst": -5550,
+            "max_seconds": 1.7145945
+          }
+        },
+        "dev5": {
+          "longtail": {
+            "cases": 24,
+            "delta": 23125,
+            "trim": 18075,
+            "w": 19,
+            "t": 0,
+            "l": 5,
+            "worst": -2575,
+            "max_seconds": 1.71088503
+          },
+          "index": {
+            "cases": 24,
+            "delta": 14475,
+            "trim": 10125,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -2675,
+            "max_seconds": 1.71088503
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": 2750,
+            "trim": -700,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -7700,
+            "max_seconds": 1.71088503
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -2000,
+            "trim": -8000,
+            "w": 11,
+            "t": 1,
+            "l": 12,
+            "worst": -4150,
+            "max_seconds": 1.71088503
+          }
+        }
+      },
+      "passed": [],
+      "qualifies": false,
+      "margin": null
+    },
+    "exact_inventory": {
+      "result": {
+        "dev3": {
+          "longtail": {
+            "cases": 36,
+            "delta": 1525,
+            "trim": -2850,
+            "w": 18,
+            "t": 0,
+            "l": 18,
+            "worst": -3050,
+            "max_seconds": 1.71491724
+          },
+          "index": {
+            "cases": 36,
+            "delta": -3400,
+            "trim": -6900,
+            "w": 17,
+            "t": 1,
+            "l": 18,
+            "worst": -3825,
+            "max_seconds": 1.71491724
+          },
+          "graph_fill": {
+            "cases": 36,
+            "delta": -13975,
+            "trim": -17900,
+            "w": 12,
+            "t": 0,
+            "l": 24,
+            "worst": -3900,
+            "max_seconds": 1.71491724
+          },
+          "graph_regraft": {
+            "cases": 36,
+            "delta": -34050,
+            "trim": -36925,
+            "w": 13,
+            "t": 0,
+            "l": 23,
+            "worst": -5825,
+            "max_seconds": 1.71491724
+          }
+        },
+        "dev4": {
+          "longtail": {
+            "cases": 24,
+            "delta": -1325,
+            "trim": -5650,
+            "w": 11,
+            "t": 1,
+            "l": 12,
+            "worst": -4775,
+            "max_seconds": 1.72543721
+          },
+          "index": {
+            "cases": 24,
+            "delta": -2850,
+            "trim": -8000,
+            "w": 10,
+            "t": 0,
+            "l": 14,
+            "worst": -2925,
+            "max_seconds": 1.72543721
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": -23175,
+            "trim": -26025,
+            "w": 8,
+            "t": 0,
+            "l": 16,
+            "worst": -6525,
+            "max_seconds": 1.72543721
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -48575,
+            "trim": -50175,
+            "w": 5,
+            "t": 0,
+            "l": 19,
+            "worst": -6475,
+            "max_seconds": 1.72543721
+          }
+        },
+        "dev5": {
+          "longtail": {
+            "cases": 24,
+            "delta": 13550,
+            "trim": 11300,
+            "w": 17,
+            "t": 0,
+            "l": 7,
+            "worst": -1750,
+            "max_seconds": 1.71279112
+          },
+          "index": {
+            "cases": 24,
+            "delta": 4900,
+            "trim": 1775,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -3350,
+            "max_seconds": 1.71279112
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": -6825,
+            "trim": -10450,
+            "w": 14,
+            "t": 0,
+            "l": 10,
+            "worst": -6875,
+            "max_seconds": 1.71279112
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -11575,
+            "trim": -16900,
+            "w": 12,
+            "t": 0,
+            "l": 12,
+            "worst": -7825,
+            "max_seconds": 1.71279112
+          }
+        }
+      },
+      "passed": [],
+      "qualifies": false,
+      "margin": null
+    },
+    "reverse_calendar": {
+      "result": {
+        "dev3": {
+          "longtail": {
+            "cases": 36,
+            "delta": -6725,
+            "trim": -11525,
+            "w": 17,
+            "t": 1,
+            "l": 18,
+            "worst": -5125,
+            "max_seconds": 1.71977663
+          },
+          "index": {
+            "cases": 36,
+            "delta": -11650,
+            "trim": -14475,
+            "w": 19,
+            "t": 0,
+            "l": 17,
+            "worst": -3550,
+            "max_seconds": 1.71977663
+          },
+          "graph_fill": {
+            "cases": 36,
+            "delta": -22225,
+            "trim": -27525,
+            "w": 11,
+            "t": 0,
+            "l": 25,
+            "worst": -5000,
+            "max_seconds": 1.71977663
+          },
+          "graph_regraft": {
+            "cases": 36,
+            "delta": -42300,
+            "trim": -44350,
+            "w": 10,
+            "t": 1,
+            "l": 25,
+            "worst": -5425,
+            "max_seconds": 1.71977663
+          }
+        },
+        "dev4": {
+          "longtail": {
+            "cases": 24,
+            "delta": -6775,
+            "trim": -9325,
+            "w": 13,
+            "t": 0,
+            "l": 11,
+            "worst": -5150,
+            "max_seconds": 1.7025555
+          },
+          "index": {
+            "cases": 24,
+            "delta": -8300,
+            "trim": -14675,
+            "w": 10,
+            "t": 0,
+            "l": 14,
+            "worst": -3325,
+            "max_seconds": 1.7025555
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": -28625,
+            "trim": -31600,
+            "w": 7,
+            "t": 1,
+            "l": 16,
+            "worst": -5700,
+            "max_seconds": 1.7025555
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -54025,
+            "trim": -55475,
+            "w": 4,
+            "t": 0,
+            "l": 20,
+            "worst": -8175,
+            "max_seconds": 1.7025555
+          }
+        },
+        "dev5": {
+          "longtail": {
+            "cases": 24,
+            "delta": -16875,
+            "trim": -18150,
+            "w": 6,
+            "t": 1,
+            "l": 17,
+            "worst": -5375,
+            "max_seconds": 1.70217155
+          },
+          "index": {
+            "cases": 24,
+            "delta": -25525,
+            "trim": -28275,
+            "w": 6,
+            "t": 0,
+            "l": 18,
+            "worst": -4250,
+            "max_seconds": 1.70217155
+          },
+          "graph_fill": {
+            "cases": 24,
+            "delta": -37250,
+            "trim": -40650,
+            "w": 5,
+            "t": 0,
+            "l": 19,
+            "worst": -5850,
+            "max_seconds": 1.70217155
+          },
+          "graph_regraft": {
+            "cases": 24,
+            "delta": -42000,
+            "trim": -46600,
+            "w": 6,
+            "t": 0,
+            "l": 18,
+            "worst": -8700,
+            "max_seconds": 1.70217155
+          }
+        }
+      },
+      "passed": [],
+      "qualifies": false,
+      "margin": null
+    }
+  }
+}

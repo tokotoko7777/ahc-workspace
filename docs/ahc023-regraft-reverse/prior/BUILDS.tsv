@@ -1,0 +1,59 @@
+incumbent	base-incumbent
+prior_index	base-previous_index
+longtail	base-longtail
+deadw	base-deadw
+control_fixed	--fixed
+batch	--mode 1
+greedy	--mode 2
+sequential	--mode 0
+batch_island	--mode 1 --geom 1
+batch_fixed	--mode 1 --fixed --fixed-check
+greedy_fixed	--mode 2 --fixed
+sequential_fixed	--mode 0 --fixed
+stagger	--mode 3
+stagger_mix	--mode 4
+stagger_far	--mode 3 --stagger-pattern 1
+stagger_fixed	--mode 3 --fixed --fixed-check
+stagger_mix_fixed	--mode 4 --fixed --fixed-check
+young	--mode 1 --early-ms 85 --interval 1000000000
+young_seq	--mode 0 --early-ms 85 --interval 1000000000
+young_stagger	--mode 3 --early-ms 85 --interval 1000000000
+young_fixed	--mode 1 --early-ms 85 --interval 1000000000 --fixed --fixed-check
+batch_bound	--mode 1 --bound
+batch_bound_fixed	--mode 1 --fixed --bound --fixed-check
+batch_cmp	--mode 1 --bound --compare
+batch_cmp_fixed	--mode 1 --fixed --bound --compare --fixed-check
+stag_cmp	--mode 4 --bound --compare
+gatefirst	--gate-beam 3
+gate_loops	--gate-beam 3 --gate-mode 0
+gatefixed	--gate-beam 3 --fixed
+gate_fixed_loops	--gate-beam 3 --gate-mode 0 --fixed
+gate_wide	--gate-beam 4 --gate-window 29 --gate-lanes 9
+gate_together	--gate-beam 3 --mode 4 --compare --bound
+speed_fix	--base longtail --fixed --wit-index
+speed_old_fix	--base longtail --fixed
+speed	--base longtail --wit-index
+strict_batch	--base longtail --mode 1 --geom 1 --bound --strict-island --wit-index
+strict_stag	--base longtail --mode 3 --geom 1 --strict-island --wit-index
+early_gate_control	--base longtail --gate-beam 3 --gate-mode 0 --wit-index
+early_gate_plus	--base longtail --gate-beam 3 --wit-index
+end	--base longtail --mode 5 --wit-index
+end_mix	--base longtail --mode 6 --wit-index --compare --bound
+end_fixed	--base longtail --mode 5 --fixed --fixed-check --wit-index
+end_young	--base longtail --mode 5 --early-ms 85 --interval 1000000000 --wit-index
+young_stag_long	--base longtail --mode 3 --early-ms 85 --interval 1000000000 --wit-index
+young_stag_adapt	--base longtail --mode 3 --early-ms 125 --early-adapt --interval 1000000000 --wit-index
+young_seq_long	--base longtail --mode 0 --early-ms 85 --interval 1000000000 --wit-index
+young_mix_long	--base longtail --mode 4 --early-ms 85 --interval 1000000000 --wit-index
+young_follow	--mode 3 --early-ms 85 --early-follow 3 --interval 1000000000
+young_follow_long	--base longtail --mode 3 --early-ms 85 --early-follow 3 --interval 1000000000 --wit-index
+young_follow_fixed	--base longtail --mode 3 --early-ms 85 --early-follow 3 --interval 1000000000 --wit-index --fixed --fixed-check
+island_young	--base longtail --mode 3 --geom 1 --early-ms 85 --early-island-only --interval 1000000000 --wit-index
+island_adapt	--base longtail --mode 3 --geom 1 --early-ms 125 --early-adapt --early-island-only --interval 1000000000 --wit-index
+island_seq	--base longtail --mode 0 --geom 1 --early-ms 85 --early-island-only --interval 1000000000 --wit-index
+island_fixed	--base longtail --mode 3 --geom 1 --early-ms 85 --early-island-only --interval 1000000000 --wit-index --fixed --fixed-check
+graph_batch	--base longtail --mode 7 --wit-index --interval 27 --lanes 6 --plants 1
+graph_batch_young	--base longtail --mode 7 --wit-index --interval 1000000000 --early-ms 85 --lanes 6 --plants 1
+graph_batch_fixed	--base longtail --mode 7 --wit-index --fixed --fixed-check --interval 27 --lanes 6 --plants 1
+graph_regraft	--base longtail --mode 7 --wit-index --early-ms 85 --interval 1000000000 --lanes 6 --plants 1 --graph-regraft
+graph_regraft_fixed	--base longtail --mode 7 --wit-index --fixed --fixed-check --interval 27 --lanes 6 --plants 1 --graph-regraft

@@ -1,0 +1,99 @@
+
+graph-fixed reference=exact cases=12
+exact total=9489925 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=8.848656s max=0.8727061s same=12
+instrumented total=9489925 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=9.009401s max=0.9272059s same=12
+shadow total=9489925 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=8.868801s max=0.9011244s same=12
+lazy total=9489925 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=8.828931s max=0.8841677s same=12
+
+construct-fixed reference=old cases=12
+old total=7457125 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=0.424625s max=0.0493387s same=12
+rev0 total=3440050 change=-4017075 dropbest=-4017075 wtl=0/0/12 d1234=-1189075,-1012950,-909150,-905900 medianPct=-55.0518 minPct=-63.4364 worst=0004:-429100 cpu=0.523295s max=0.0621285s same=0
+rev1 total=3757550 change=-3699575 dropbest=-3699575 wtl=0/0/12 d1234=-1127775,-844225,-869325,-858250 medianPct=-49.7009 minPct=-62.8118 worst=0004:-424875 cpu=0.544508s max=0.0607093s same=0
+rev2 total=3755425 change=-3701700 dropbest=-3701700 wtl=0/0/12 d1234=-1172150,-917250,-868350,-743950 medianPct=-52.1404 minPct=-67.6250 worst=0008:-416925 cpu=0.545472s max=0.0599161s same=0
+
+mask-fixed reference=four cases=12
+four total=9492425 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=8.928586s max=0.9070958s same=12
+shadow total=9492425 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=8.905940s max=0.9725887s same=12
+backward total=9492425 change=+0 dropbest=+0 wtl=0/12/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=8.959996s max=0.9971685s same=11
+
+trace-base reference=longtail cases=16
+longtail total=13112750 change=+0 dropbest=+0 wtl=0/16/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=27.256908s max=1.7143209s same=16
+index total=13109075 change=-3675 dropbest=-5225 wtl=7/0/9 d1234=3050,-2100,-4325,-300 medianPct=-0.0483 minPct=-0.2902 worst=0006:-2525 cpu=27.231214s max=1.7117760s same=0
+
+dev1 reference=longtail cases=24
+incumbent total=19532100 change=-63375 dropbest=-64425 wtl=2/0/22 d1234=-8975,-11675,-18525,-24200 medianPct=-0.2591 minPct=-1.1120 worst=0011:-9100 cpu=40.783697s max=1.7232553s same=0
+longtail total=19595475 change=+0 dropbest=+0 wtl=0/24/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=40.818914s max=1.7222466s same=24
+index total=19607825 change=+12350 dropbest=+9075 wtl=16/0/8 d1234=2800,4775,5450,-675 medianPct=+0.0693 minPct=-0.2174 worst=0003:-1850 cpu=40.812094s max=1.7167234s same=0
+graph_only total=19617500 change=+22025 dropbest=+18425 wtl=15/0/9 d1234=1625,-2325,11200,11525 medianPct=+0.1325 minPct=-0.2597 worst=0011:-2125 cpu=40.841237s max=1.7129508s same=0
+graph_fill total=19624500 change=+29025 dropbest=+24425 wtl=16/0/8 d1234=-375,3550,14975,10875 medianPct=+0.1755 minPct=-0.2720 worst=0008:-2225 cpu=40.803938s max=1.7288640s same=0
+graph_regraft total=19618875 change=+23400 dropbest=+16275 wtl=18/0/6 d1234=5475,3925,-1125,15125 medianPct=+0.0992 minPct=-0.2749 worst=0002:-2225 cpu=40.767902s max=1.7157888s same=0
+lazy total=19619300 change=+23825 dropbest=+16275 wtl=16/0/8 d1234=-1975,5700,500,19600 medianPct=+0.1244 minPct=-0.4603 worst=0006:-3550 cpu=40.786176s max=1.7125578s same=0
+fixed_dates total=19567775 change=-27700 dropbest=-29875 wtl=5/0/19 d1234=-6650,-7500,-3200,-10350 medianPct=-0.1406 minPct=-0.5665 worst=0001:-4725 cpu=40.683510s max=1.7338955s same=0
+reverse total=19579250 change=-16225 dropbest=-18025 wtl=8/0/16 d1234=-1050,-2575,-5025,-7575 medianPct=-0.0461 minPct=-0.6354 worst=0011:-5200 cpu=40.625322s max=1.7157587s same=0
+
+dev2 reference=longtail cases=32
+incumbent total=25927275 change=-71825 dropbest=-73450 wtl=3/0/29 d1234=-12975,-14950,-18375,-25525 medianPct=-0.2863 minPct=-0.8806 worst=0003:-7275 cpu=54.406255s max=1.7117455s same=0
+longtail total=25999100 change=+0 dropbest=+0 wtl=0/32/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=54.464382s max=1.7156781s same=32
+index total=26022425 change=+23325 dropbest=+19550 wtl=22/0/10 d1234=4350,10650,2875,5450 medianPct=+0.0698 minPct=-0.3234 worst=0019:-2625 cpu=54.479627s max=1.7197727s same=0
+graph_only total=26017600 change=+18500 dropbest=+12925 wtl=18/0/14 d1234=4125,7250,-3225,10350 medianPct=+0.0397 minPct=-0.4470 worst=0011:-3800 cpu=54.495981s max=1.7162546s same=0
+graph_fill total=26021175 change=+22075 dropbest=+17250 wtl=22/0/10 d1234=3375,9850,-75,8925 medianPct=+0.0717 minPct=-0.2749 worst=0028:-2200 cpu=54.477594s max=1.7219802s same=0
+graph_regraft total=26031225 change=+32125 dropbest=+25250 wtl=23/0/9 d1234=4550,12600,4225,10750 medianPct=+0.1179 minPct=-0.2617 worst=0011:-2225 cpu=54.425996s max=1.7383664s same=0
+lazy total=26040575 change=+41475 dropbest=+35300 wtl=26/1/5 d1234=3450,15350,5125,17550 medianPct=+0.1012 minPct=-0.1905 worst=0028:-1525 cpu=54.457156s max=1.7184424s same=0
+fixed_cut total=25970950 change=-28150 dropbest=-30850 wtl=10/0/22 d1234=-9275,150,-7850,-11175 medianPct=-0.1178 minPct=-0.5359 worst=0019:-4350 cpu=54.320221s max=1.7159710s same=0
+reverse_cut total=25969375 change=-29725 dropbest=-34325 wtl=10/0/22 d1234=-9650,-5175,-10000,-4900 medianPct=-0.1586 minPct=-0.5647 worst=0011:-4800 cpu=54.118722s max=1.7035420s same=0
+reverse_parent total=25969225 change=-29875 dropbest=-32875 wtl=8/0/24 d1234=-6725,-3350,-12500,-7300 medianPct=-0.0995 minPct=-0.7195 worst=0014:-5900 cpu=54.458038s max=1.7181704s same=0
+
+dev3 reference=longtail cases=36
+incumbent total=29075450 change=-89950 dropbest=-91125 wtl=2/0/34 d1234=-14500,-19400,-24550,-31500 medianPct=-0.3134 minPct=-0.7868 worst=0031:-6325 cpu=61.251798s max=1.7109122s same=0
+longtail total=29165400 change=+0 dropbest=+0 wtl=0/36/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=61.258997s max=1.7144623s same=36
+index total=29170325 change=+4925 dropbest=-1450 wtl=18/1/17 d1234=2875,450,225,1375 medianPct=+0.0092 minPct=-0.6207 worst=0027:-5150 cpu=61.255290s max=1.7149089s same=0
+graph_only total=29183950 change=+18550 dropbest=+13825 wtl=22/1/13 d1234=3425,6425,-425,9125 medianPct=+0.0957 minPct=-0.5005 worst=0014:-3975 cpu=61.228776s max=1.7173247s same=0
+graph_fill total=29180900 change=+15500 dropbest=+10325 wtl=24/0/12 d1234=5525,4750,5275,-50 medianPct=+0.0535 minPct=-0.5446 worst=0014:-4325 cpu=61.287611s max=1.7111926s same=0
+graph_regraft total=29200975 change=+35575 dropbest=+28450 wtl=29/0/7 d1234=9850,8125,13775,3825 medianPct=+0.1503 minPct=-0.6172 worst=0030:-4825 cpu=61.306610s max=1.7122142s same=0
+lazy total=29202025 change=+36625 dropbest=+29975 wtl=27/0/9 d1234=6500,10050,3800,16275 medianPct=+0.1609 minPct=-0.6044 worst=0030:-4725 cpu=61.231054s max=1.7106173s same=0
+exact_inventory total=29166925 change=+1525 dropbest=-2850 wtl=18/0/18 d1234=-50,800,800,-25 medianPct=-0.0197 minPct=-0.3562 worst=0035:-3050 cpu=61.330997s max=1.7149172s same=0
+fixed_calendar total=29151075 change=-14325 dropbest=-17425 wtl=15/0/21 d1234=-3275,-1575,1575,-11050 medianPct=-0.0538 minPct=-0.6056 worst=0027:-5025 cpu=60.969791s max=1.7206414s same=0
+reverse_calendar total=29158675 change=-6725 dropbest=-11525 wtl=17/1/18 d1234=4525,-11100,5325,-5475 medianPct=-0.0016 minPct=-0.6556 worst=0030:-5125 cpu=60.914400s max=1.7197766s same=0
+reverse_gain_order total=29147125 change=-18275 dropbest=-21750 wtl=16/0/20 d1234=1050,-4325,-5675,-9325 medianPct=-0.0270 minPct=-0.6652 worst=0030:-5200 cpu=60.933489s max=1.7068030s same=0
+
+dev4 reference=longtail cases=24
+incumbent total=19325750 change=-52800 dropbest=-54475 wtl=3/0/21 d1234=-8825,-14925,-6000,-23050 medianPct=-0.2547 minPct=-0.6662 worst=0007:-4975 cpu=40.805884s max=1.7105035s same=0
+longtail total=19378550 change=+0 dropbest=+0 wtl=0/24/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=40.819310s max=1.7122333s same=24
+index total=19380075 change=+1525 dropbest=-1050 wtl=14/0/10 d1234=1475,375,4375,-4700 medianPct=+0.0139 minPct=-0.7365 worst=0007:-5500 cpu=40.810490s max=1.7114874s same=0
+graph_fill total=19400400 change=+21850 dropbest=+13600 wtl=14/0/10 d1234=400,375,15825,5250 medianPct=+0.0185 minPct=-0.2131 worst=0019:-1750 cpu=40.839839s max=1.7130008s same=0
+graph_regraft total=19425800 change=+47250 dropbest=+38750 wtl=17/0/7 d1234=1075,4850,26250,15075 medianPct=+0.1482 minPct=-0.1857 worst=0019:-1525 cpu=40.918961s max=1.7140950s same=0
+cycle_forward total=19399525 change=+20975 dropbest=+13350 wtl=18/0/6 d1234=2000,2750,14750,1475 medianPct=+0.0803 minPct=-0.3958 worst=0019:-3250 cpu=40.834976s max=1.7137069s same=0
+backward_strict total=19404075 change=+25525 dropbest=+16400 wtl=16/0/8 d1234=3550,3550,14350,4075 medianPct=+0.1052 minPct=-0.4780 worst=0019:-3925 cpu=40.817185s max=1.7116813s same=0
+backward_regraft total=19423100 change=+44550 dropbest=+32875 wtl=18/0/6 d1234=6575,175,25175,12625 medianPct=+0.0685 minPct=-0.3361 worst=0002:-2825 cpu=40.841291s max=1.7125958s same=0
+backward_cycle total=19407825 change=+29275 dropbest=+20475 wtl=17/0/7 d1234=5175,3875,17825,2400 medianPct=+0.1245 minPct=-0.5389 worst=0019:-4425 cpu=40.816677s max=1.7145945s same=0
+exact_inventory total=19377225 change=-1325 dropbest=-5650 wtl=11/1/12 d1234=-1225,1075,3700,-4875 medianPct=-0.0046 minPct=-0.5815 worst=0019:-4775 cpu=40.932686s max=1.7254372s same=0
+reverse_calendar total=19371775 change=-6775 dropbest=-9325 wtl=13/0/11 d1234=2475,-8725,500,-1025 medianPct=+0.0158 minPct=-0.6272 worst=0019:-5150 cpu=40.614127s max=1.7025555s same=0
+
+dev5 reference=longtail cases=24
+incumbent total=19412175 change=-43550 dropbest=-44575 wtl=3/0/21 d1234=-7975,-6150,-13475,-15950 medianPct=-0.1653 minPct=-0.9272 worst=0015:-7300 cpu=40.902154s max=1.7131941s same=0
+longtail total=19455725 change=+0 dropbest=+0 wtl=0/24/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=40.828709s max=1.7100214s same=24
+index total=19464375 change=+8650 dropbest=+5250 wtl=14/0/10 d1234=2075,4975,1375,225 medianPct=+0.0347 minPct=-0.3239 worst=0015:-2550 cpu=40.865603s max=1.7110943s same=0
+graph_fill total=19476100 change=+20375 dropbest=+15250 wtl=16/0/8 d1234=-1025,6800,4575,10025 medianPct=+0.1081 minPct=-0.4064 worst=0015:-3200 cpu=40.863987s max=1.7114519s same=0
+graph_regraft total=19480850 change=+25125 dropbest=+15925 wtl=16/1/7 d1234=-2225,16475,6750,4125 medianPct=+0.1371 minPct=-0.5750 worst=0016:-4600 cpu=40.858318s max=1.7140416s same=0
+cycle_forward total=19468950 change=+13225 dropbest=+9075 wtl=16/0/8 d1234=4325,10950,1000,-3050 medianPct=+0.0965 minPct=-0.6573 worst=0015:-5175 cpu=40.881342s max=1.7117980s same=0
+backward_strict total=19480650 change=+24925 dropbest=+16900 wtl=18/0/6 d1234=3925,10800,6325,3875 medianPct=+0.1035 minPct=-0.1524 worst=0015:-1200 cpu=40.890870s max=1.7111502s same=0
+backward_regraft total=19493450 change=+37725 dropbest=+27800 wtl=18/0/6 d1234=3150,16875,8425,9275 medianPct=+0.1424 minPct=-0.1141 worst=0014:-900 cpu=40.865007s max=1.7112896s same=0
+backward_cycle total=19478850 change=+23125 dropbest=+18075 wtl=19/0/5 d1234=3900,9900,6525,2800 medianPct=+0.1327 minPct=-0.3341 worst=0011:-2575 cpu=40.887418s max=1.7108850s same=0
+exact_inventory total=19469275 change=+13550 dropbest=+11300 wtl=17/0/7 d1234=3350,4750,1450,4000 medianPct=+0.1036 minPct=-0.2271 worst=0011:-1750 cpu=40.927818s max=1.7127911s same=0
+reverse_calendar total=19438850 change=-16875 dropbest=-18150 wtl=6/1/17 d1234=-325,-1800,-12650,-2100 medianPct=-0.0488 minPct=-0.6525 worst=0006:-5375 cpu=40.652787s max=1.7021716s same=0
+
+holdout reference=candidate cases=80
+candidate total=65030400 change=+0 dropbest=+0 wtl=0/80/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=136.189996s max=1.7138394s same=80
+incumbent total=64760950 change=-269450 dropbest=-270700 wtl=5/0/75 d1234=-35700,-52800,-87750,-93200 medianPct=-0.4090 minPct=-1.0254 worst=0015:-8300 cpu=136.229080s max=1.7768697s same=0
+longtail total=64959050 change=-71350 dropbest=-74825 wtl=23/1/56 d1234=-5325,-10550,-25100,-30375 medianPct=-0.0867 minPct=-0.8686 worst=0023:-6925 cpu=136.123490s max=1.7153887s same=0
+index total=64987525 change=-42875 dropbest=-46450 wtl=32/0/48 d1234=5550,-6450,-24950,-17025 medianPct=-0.0564 minPct=-1.0083 worst=0063:-8400 cpu=136.237746s max=1.7234821s same=0
+graph_fill total=65001400 change=-29000 dropbest=-32025 wtl=35/1/44 d1234=4200,-3375,-16725,-13100 medianPct=-0.0458 minPct=-0.7442 worst=0063:-6200 cpu=136.222762s max=1.7483417s same=0
+graph_regraft total=65017525 change=-12875 dropbest=-16750 wtl=36/0/44 d1234=50,-6725,-8275,2075 medianPct=-0.0268 minPct=-0.4159 worst=0016:-3400 cpu=136.199449s max=1.7176286s same=0
+
+stress reference=candidate cases=32
+candidate total=26025700 change=+0 dropbest=+0 wtl=0/32/0 d1234=0,0,0,0 medianPct=+0.0000 minPct=+0.0000 worst=0000:0 cpu=54.534387s max=1.7115323s same=32
+incumbent total=25904350 change=-121350 dropbest=-122625 wtl=2/0/30 d1234=-9900,-26350,-31525,-53575 medianPct=-0.3159 minPct=-1.5041 worst=0047:-11800 cpu=54.486308s max=1.7135439s same=0
+longtail total=25988525 change=-37175 dropbest=-41650 wtl=16/0/16 d1234=-2775,-4275,-3250,-26875 medianPct=-0.0284 minPct=-1.1377 worst=0047:-8925 cpu=54.512687s max=1.7118182s same=0
+index total=26002500 change=-23200 dropbest=-27750 wtl=11/1/20 d1234=2075,-6425,-500,-18350 medianPct=-0.0732 minPct=-0.9815 worst=0047:-7700 cpu=54.478700s max=1.7168846s same=0
+graph_fill total=26019075 change=-6625 dropbest=-10275 wtl=16/0/16 d1234=-125,950,-1750,-5700 medianPct=+0.0048 minPct=-0.7234 worst=0047:-5675 cpu=54.491540s max=1.7143168s same=0
+graph_regraft total=26028375 change=+2675 dropbest=-1075 wtl=17/0/15 d1234=-275,3375,1050,-1475 medianPct=+0.0685 minPct=-0.3789 worst=0102:-3225 cpu=54.535664s max=1.7140925s same=0

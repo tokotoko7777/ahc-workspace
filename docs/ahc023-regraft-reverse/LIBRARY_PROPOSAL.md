@@ -1,0 +1,4 @@
+- 後ろ向きに実植付を正確に決める: [reverse_planting.hpp](library/reverse_planting.hpp)、[使用例](examples/reverse_planting.cpp)、[順方向の独立列挙照合](tests/reverse_planting.cpp)。作物ID・配置・終了日を固定し、閉塞は単調に「妨げるだけ」が条件。順位や得点を勝手に改善する処理ではありません。
+- 収穫だけの必要条件: [harvest_cut_bound.hpp](library/harvest_cut_bound.hpp)、[誤棄却照合](tests/harvest_cut_bound.cpp)。実植付日が不明でも必ず閉じる[S,D)だけで楽観グラフを作る。別の固定仕事まで動かす場合にこの条件をそのまま使えない。
+- 逆順で全部分集合を扱う: [reverse_harvest_masks.hpp](library/reverse_harvest_masks.hpp)、[前方向全探索との一致](tests/reverse_harvest_masks.cpp)。全セルが共通の開始、終了後に再度開かない、同じ日の開放が共同で効く、終了日違いで作物ID競合無し。空き候補集合と閉塞マスクの正しさは呼び出し側の責任。
+- [外部連結成分の走査短縮](library/phase_boundary_stream.hpp) は同じ時相・局所セル≤8の候補をその都度一括で扱う。外側グラフの不変が前提。読んだ成分を保存せず必要な周辺マスクに直で畳む。参考 [過去実装](prior/phase_boundary.hpp)、[505kの同値照合](tests/phase_boundary_stream.cpp)。固定出力と速さは別。

@@ -1,0 +1,117 @@
+namespace reverse_construct {
+using namespace std;
+using gate_lns::Clock;
+struct M {vector<Task> plan;int area=0,walk=0,visits=0,pruned=0,delayed=0;};
+M build(const vector<vector<int>>& g,int root,int T,const vector<Crop>& c,int style,Clock::time_point stop,uint64_t salt) {
+    const int n=g.size();
+    vector<vector<int>> ending(T+1);
+    for(int j=0;j<int(c.size());++j)ending[c[j].end].push_back(j);
+    // Place longer/different dates first when trying to fill dense groups.
+    for(auto& day:ending)sort(day.begin(),day.end(),[&](int x,int y){
+        return pair{c[x].start,x}<pair{c[y].start,y};
+    });
+    M run;
+    array<int,400> occ,seen,queue,dist,sub,split,parent,deg;
+    occ.fill(-1);seen.fill(0);
+    int stamp=0;
+    auto next=[&](){
+        salt^=salt<<13;salt^=salt>>7;salt^=salt<<17;return salt;
+    };
+    vector<int> boardDist(n,-1),all{root};boardDist[root]=0;
+    for(int i=0;i<int(all.size());++i)for(int v:g[all[i]])if(boardDist[v]<0){
+        boardDist[v]=boardDist[all[i]]+1;all.push_back(v);
+    }
+    for(int d=T;d>=1;--d){
+        if(Clock::now()>=stop)return {};
+        // Each blocked segment is processed in small bundles. All placements
+        // in one bundle can be reached before the first restore; the implicit
+        // movement order for the inverse harvest is deepest first.
+        if(!ending[d].empty()){
+            int offset=0;
+            while(offset<int(ending[d].size())){
+                ++stamp;
+                int h=1;queue[0]=root;seen[root]=stamp;dist[root]=0;parent[root]=-1;
+                for(int j=0;j<h;++j){
+                    const int v=queue[j];sub[v]=1;deg[v]=0;
+                    for(int u:g[v])if(occ[u]<0){
+                        ++deg[v];
+                        if(seen[u]!=stamp){
+                            seen[u]=stamp;parent[u]=v;dist[u]=dist[v]+1;queue[h++]=u;
+                        }
+                    }
+                }
+                run.visits+=h;
+                if(h==1)break;
+                for(int j=h-1;j>0;--j)sub[parent[queue[j]]]+=sub[queue[j]];
+                std::fill_n(split.begin(),n,0);
+                if(style%3==1){
+                    // Exact impact of closing one cell, ignoring all other
+                    // cells in the current proposed batch.
+                    int id[400],lv[400],depth=0;fill_n(id,n,-1);
+                    auto visit=[&](auto&& self,int v,int p)->int{
+                        id[v]=lv[v]=depth++;
+                        int cnt=1;
+                        for(int u:g[v])if(u!=p&&occ[u]<0){
+                            if(id[u]>=0)lv[v]=min(lv[v],id[u]);
+                            else{
+                                const int size=self(self,u,v);cnt+=size;
+                                if(lv[u]>=id[v])split[v]+=size;
+                                lv[v]=min(lv[v],lv[u]);
+                            }
+                        }
+                        return cnt;
+                    };
+                    visit(visit,root,-1);
+                }
+                vector<pair<int,int>> seats;
+                for(int j=1;j<h;++j){
+                    int v=queue[j],risk=style%3==1?split[v]:sub[v]-1;
+                    int nearby=0;
+                    for(int u:g[v])if(occ[u]>=0){
+                        const int wait=max(0,d-c[run.plan[occ[u]].crop].start);
+                        nearby+=min(10,wait);
+                    }
+                    const int key=risk*(style%3==1?100:32)+deg[v]*int(style%3==2?48:15)
+                        -dist[v]*int(style%3==2?5:2)-boardDist[v]*(style%3==2?2:1)
+                        +int(next()%13)-nearby*(style%3==2?3:0);
+                    seats.emplace_back(key,v);
+                }
+                const int count=min({int(seats.size()),int(ending[d].size())-offset,style>=3?10:6});
+                partial_sort(seats.begin(),seats.begin()+count,seats.end());
+                int made=0;
+                for(int k=0;k<count;++k){
+                    const int v=seats[k].second,crop=ending[d][offset+k];
+                    const int risk=style%3==1?split[v]:sub[v]-1;
+                    const int duration=crop>=0?d-c[crop].start+1:0;
+                    if(risk>0&&(risk>max(4,h/9)||risk*min(duration,11)>48)){
+                        ++run.pruned;
+                        continue;
+                    }
+                    occ[v]=run.plan.size();run.plan.push_back({crop,v,0});
+                    run.area+=duration;++made;
+                }
+                if(!made)break;
+                offset+=count;
+            }
+        }
+        // After undoing this month's harvest, undo all reachable plantings
+        // whose calendar deadline permits this month. On month 1 every
+        // remaining crop is eligible, so all are removed (connected input).
+        ++stamp;
+        int h=1;queue[0]=root;seen[root]=stamp;
+        for(int i=0;i<h;++i){
+            int v=queue[i];
+            if(occ[v]>=0){
+                auto& a=run.plan[occ[v]];
+                a.start=d;run.delayed+=d<c[a.crop].start;++run.walk;occ[v]=-1;
+            }
+            for(int u:g[v])if(seen[u]!=stamp&&(occ[u]<0||c[run.plan[occ[u]].crop].start>=d)){
+                seen[u]=stamp;queue[h++]=u;
+            }
+        }
+        run.visits+=h;
+    }
+    assert(run.walk==int(run.plan.size()));
+    return run;
+}
+}

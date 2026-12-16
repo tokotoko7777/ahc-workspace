@@ -1,0 +1,118 @@
+namespace inventory_retime {
+using namespace std;
+using gate_lns::Clock;
+struct Result {
+    int matched=0,swaps=0,gain=0,tries=0,oracle=0,retimed=0,surprise=0;
+    int rawGain=0,lateMoved=0,options=0,pair=0;
+    long long us=0;
+};
+int reward(const Crop& c){return c.end-c.start+1;}
+// Exact optimum crop IDs, holding vertex, planting date, and harvest date fixed.
+int match(const vector<Crop>& c,vector<Task>& a,int T,int& changed){
+    using Key=pair<int,int>;
+    vector<vector<Key>> inventory(T+1);
+    vector<vector<int>> by(T+1);
+    for(int j=0;j<int(c.size());++j)inventory[c[j].end].emplace_back(c[j].start,j);
+    for(int j=0;j<int(a.size());++j)by[c[a[j].crop].end].push_back(j);
+    int gain=0;
+    for(int d=2;d<=T;++d)if(!by[d].empty()){
+        auto& js=by[d];auto& sc=inventory[d];
+        sort(js.begin(),js.end(),[&](int x,int y){return pair{a[x].start,x}>pair{a[y].start,y};});
+        sort(sc.begin(),sc.end(),greater<Key>{});
+        vector<Key> available;
+        int k=0;
+        for(int x:js){
+            const int p=a[x].start,old=a[x].crop;
+            while(k<int(sc.size())&&sc[k].first>=p)available.push_back(sc[k++]);
+            assert(!available.empty());
+            const auto [s,j]=available.back();available.pop_back();
+            gain+=reward(c[j])-reward(c[old]);changed+=(j!=old);
+            a[x].crop=j;
+        }
+    }
+    assert(gain>=0);
+    return gain;
+}
+struct Change {int slot=-1,id=-1,gain=0,earlier=0;};
+vector<Change> moves(const vector<Crop>& c,const vector<Task>& a,int T,int n,int mode) {
+    vector<vector<int>> spare(T+1),lanes(n);
+    vector<unsigned char> used(c.size());
+    for(int j=0;j<int(a.size());++j){used[a[j].crop]=1;lanes[a[j].cell].push_back(j);}
+    for(int j=0;j<int(c.size());++j)if(!used[j])spare[c[j].end].push_back(j);
+    for(auto& b:spare)sort(b.begin(),b.end(),[&](int i,int j){return pair{c[i].start,i}<pair{c[j].start,j};});
+    vector<Change> q;
+    for(auto& lane:lanes){
+        sort(lane.begin(),lane.end(),[&](int i,int j){return c[a[i].crop].end<c[a[j].crop].end;});
+        int prev=0;
+        for(int x:lane){
+            const int d=c[a[x].crop].end,S=c[a[x].crop].start;
+            const auto& row=spare[d];
+            auto low=lower_bound(row.begin(),row.end(),prev+1,[&](int j,int t){return c[j].start<t;});
+            auto high=lower_bound(low,row.end(),a[x].start,[&](int j,int t){return c[j].start<t;});
+            if(low<high){
+                auto pick=[&](int j){q.push_back({x,j,S-c[j].start,a[x].start-c[j].start});};
+                pick(*low);
+                if(c[*low].start!=c[*(high-1)].start)pick(*(high-1));
+                if(high-low>6){
+                    int j=*(low+(high-low)/2);
+                    if(c[j].start>c[*low].start&&c[j].start<c[*(high-1)].start)pick(j);
+                }
+            }
+            prev=d;
+        }
+    }
+    stable_sort(q.begin(),q.end(),[&](Change a,Change b){
+        if(mode==2&&a.earlier!=b.earlier)return a.earlier<b.earlier;
+        return pair{a.gain,-a.earlier}>pair{b.gain,-b.earlier};
+    });
+    return q;
+}
+bool inverse(int root,int T,const vector<Crop>& c,const vector<vector<int>>& g,vector<Task>& a,int& movable){
+    vector<ahc_reverse_plant::Job> j;j.reserve(a.size());
+    for(auto x:a)j.push_back({x.cell,c[x.crop].start,c[x.crop].end});
+    auto s=ahc_reverse_plant::solve(g,root,T,j);
+    if(!s.feasible)return false;
+    for(int i=0;i<int(a.size());++i){movable+=a[i].start!=s.planted[i];a[i].start=s.planted[i];}
+    return true;
+}
+Result improve(int root,int T,const vector<Crop>& c,const vector<vector<int>>& g,
+               vector<Task>& a,Clock::time_point stop,int mode) {
+    Result r;const auto init=Clock::now();
+    const int n=g.size();
+    if(mode==0){
+        r.gain=r.matched=match(c,a,T,r.swaps);
+        r.us=chrono::duration_cast<chrono::microseconds>(Clock::now()-init).count();
+        return r;
+    }
+    // Match the fixed geometry first and, after each successful repair,
+    // price the remaining real crop inventory against the new calendar again.
+    r.gain=r.matched=match(c,a,T,r.swaps);
+    while(Clock::now()<stop&&r.oracle<170&&r.retimed<45){
+        const auto all=moves(c,a,T,n,mode);
+        r.options+=all.size();bool found=false;
+        for(const auto& h:all){
+            if(Clock::now()>=stop||r.oracle>=170)break;
+            ++r.tries;
+            auto v=a;
+            v[h.slot].crop=h.id;
+            v[h.slot].start=min(v[h.slot].start,c[h.id].start);
+            bool ok=gate_lns::exact_valid(root,T,c,g,v);
+            int shifted=0;
+            if(mode>=2&&!ok){
+                ++r.oracle;
+                ok=inverse(root,T,c,g,v,shifted);
+                if(ok){++r.surprise;assert(gate_lns::exact_valid(root,T,c,g,v));}
+            }
+            if(ok){
+                r.lateMoved+=shifted;r.gain+=h.gain;r.rawGain+=h.gain;++r.retimed;
+                const int more=match(c,v,T,r.swaps);
+                r.gain+=more;r.matched+=more;
+                a.swap(v);found=true;break;
+            }
+        }
+        if(!found)break;
+    }
+    r.us=chrono::duration_cast<chrono::microseconds>(Clock::now()-init).count();
+    return r;
+}
+}

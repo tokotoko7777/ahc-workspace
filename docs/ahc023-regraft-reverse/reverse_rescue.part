@@ -1,0 +1,214 @@
+namespace planting_research {
+using namespace std;
+using gate_lns::Clock;
+struct Offer {
+    int v=-1, id=-1, net=0, attr=0;
+    vector<int> drop;
+};
+struct Plan {Offer a,b; int area=0;};
+struct Stats {
+    int tries=0,won=0,gain=0,pairs=0,repotted=0,shadow=0,onlyRev=0,onlyFixed=0,both=0;
+    int sBest=0,fBest=0,ranking=0,oracleSweeps=0,cut1=0,cut2=0,cutPassed=0;
+    long long selectUs=0,oracleUs=0,fixedUs=0,rescueUs=0;
+};
+vector<Plan> alternatives(const vector<vector<int>>& g,const vector<Crop>& c,const vector<Task>& a,
+                          int T,Clock::time_point stop,int mode,int root,Stats& stat) {
+    const int n=g.size();
+    vector<vector<int>> pos(n);
+    vector<unsigned char> used(c.size());
+    for(int j=0;j<int(a.size());++j){used[a[j].crop]=1;pos[a[j].cell].push_back(j);}
+    // Parallel unused crop IDs with the same (S,D) give the same value. Keep
+    // two, so nearby cells can use the type simultaneously when available.
+    int seen[101][101]{};vector<int> types;
+    for(int j=0;j<int(c.size());++j)if(!used[j])
+        if(seen[c[j].start][c[j].end]++<2)types.push_back(j);
+    vector<int> bestDrop(n);
+    vector<array<Offer,5>> shortlist(n);
+    vector<Plan> proposals;
+    auto price=[&](int id){return c[id].end-c[id].start+1;};
+    std::vector<ahc_harvest_cut::Job> nominal;
+    std::optional<ahc_harvest_cut::Bound> cut;
+    if constexpr(RESEARCH_REVERSE_CUT){
+        nominal.reserve(a.size());
+        for(auto q:a)nominal.push_back({q.cell,c[q.crop].start,c[q.crop].end});
+        cut.emplace(g,root,T,nominal);
+    }
+    auto permits=[&](const Offer& a,const Offer& b){
+        if constexpr(!RESEARCH_REVERSE_CUT)return true;
+        ahc_harvest_cut::Mask relief;
+        for(int j:a.drop)relief|=ahc_harvest_cut::interval(nominal[j].latest,nominal[j].harvest);
+        for(int j:b.drop)relief|=ahc_harvest_cut::interval(nominal[j].latest,nominal[j].harvest);
+        return cut->keeps({a.v,c[a.id].start,c[a.id].end},relief)
+            && (b.id<0||cut->keeps({b.v,c[b.id].start,c[b.id].end},relief));
+    };
+    // Compute nominal closed-interval collision by a small same-lane mask.
+    for(int v=0;v<n;++v)if(v!=root){
+        if(Clock::now()>=stop){if constexpr(RESEARCH_REVERSE_CUT)break;else return {};}
+        if(pos[v].size()>25)continue;
+        std::array<unsigned,101> cells{};
+        for(int q=0;q<int(pos[v].size());++q){
+            auto x=c[a[pos[v][q]].crop];
+            for(int d=x.start;d<=x.end;++d)cells[d]|=1u<<q;
+        }
+        unsigned conflict[101][101]{};
+        for(int s=1;s<T;++s)for(int e=s;e<=T;++e)
+            conflict[s][e]=(e==s?0:conflict[s][e-1])|cells[e];
+        vector<pair<int,int>> score,direct;
+        for(int j:types){
+            const auto [s,e]=c[j];
+            const auto mask=conflict[s][e];
+            int reference=0;
+            for(unsigned m=mask;m;m&=m-1)reference+=price(a[pos[v][countr_zero(m)]].crop);
+            const int net=price(j)-reference;
+            if(net>0 || (mode>=2&&net>=-3&&mask))score.emplace_back(net,j);
+            if constexpr(RESEARCH_REVERSE_CUT)if(net>0){
+                ahc_harvest_cut::Mask relief;
+                for(unsigned m=mask;m;m&=m-1){
+                    const auto x=nominal[pos[v][countr_zero(m)]];
+                    relief|=ahc_harvest_cut::interval(x.latest,x.harvest);
+                }
+                if(cut->keeps({v,s,e},relief))direct.emplace_back(net,j),++stat.cutPassed;
+                else ++stat.cut1;
+            }
+        }
+        const int m=min<int>(score.size(),5);
+        auto order=[&](auto x,auto y) {
+            return pair{x.first,-x.second}>pair{y.first,-y.second};
+        };
+        partial_sort(score.begin(),score.begin()+m,score.end(),order);
+        for(int q=0;q<m;++q){
+            auto [net,j]=score[q];auto [s,e]=c[j];
+            Offer x;x.v=v;x.id=j;x.net=net;x.attr=e-s+1;
+            for(unsigned m=conflict[s][e];m;m&=m-1)
+                x.drop.push_back(pos[v][countr_zero(m)]);
+            shortlist[v][q]=x;
+            if constexpr(!RESEARCH_REVERSE_CUT)if(net>0)proposals.push_back({x,{},net});
+        }
+        if constexpr(RESEARCH_REVERSE_CUT){
+            const int L=min<int>(direct.size(),5);
+            partial_sort(direct.begin(),direct.begin()+L,direct.end(),order);
+            for(int q=0;q<L;++q){
+                auto [net,j]=direct[q];auto [s,e]=c[j];
+                Offer x;x.v=v;x.id=j;x.net=net;x.attr=e-s+1;
+                for(unsigned b=conflict[s][e];b;b&=b-1)
+                    x.drop.push_back(pos[v][countr_zero(b)]);
+                proposals.push_back({x,{},net});
+            }
+        }
+    }
+    if(mode>=2)
+        for(int v=0;v<n;++v)for(int w:g[v])if(w>v){
+            for(int x=0;x<3;++x)for(int y=0;y<3;++y){
+                const auto& a=shortlist[v][x];const auto& b=shortlist[w][y];
+                if(a.id<0||b.id<0||a.id==b.id||a.net+b.net<=0)continue;
+                // Disjoint vertices; old crop IDs are disjoint as well.
+                if(permits(a,b))proposals.push_back({a,b,a.net+b.net});
+                else ++stat.cut2;
+            }
+        }
+    std::stable_sort(proposals.begin(),proposals.end(),[](const Plan& a,const Plan& b){
+        if(a.area!=b.area)return a.area>b.area;
+        return (a.b.id<0)>(b.b.id<0);
+    });
+    return proposals;
+}
+vector<Task> splice(const vector<Crop>& c,const vector<Task>& a,const Plan& plan){
+    vector<unsigned char> gone(a.size());
+    for(int x:plan.a.drop)gone[x]=1;
+    for(int x:plan.b.drop)gone[x]=1;
+    vector<Task> ret;
+    ret.reserve(a.size()+2);
+    for(int j=0;j<int(a.size());++j)if(!gone[j])ret.push_back(a[j]);
+    ret.push_back({plan.a.id,plan.a.v,c[plan.a.id].start});
+    if(plan.b.id>=0)ret.push_back({plan.b.id,plan.b.v,c[plan.b.id].start});
+    return ret;
+}
+bool ordinary(int root,int T,const vector<Crop>& c,const vector<vector<int>>& g,vector<Task>& seq,int k) {
+    // Same two added IDs, all existing dates stay fixed. Compare latest
+    // nominal insertion plus short earlier alternatives for the added jobs.
+    const int N=seq.size(),a=N-k,b=N-1,sa=seq[a].start,sb=seq[b].start;
+    for(int da=0;da<3;++da)for(int db=0;db<(k==2?3:1);++db){
+        if(sa-da<1||sb-db<1)continue;
+        seq[a].start=sa-da;if(k==2)seq[b].start=sb-db;
+        if(gate_lns::exact_valid(root,T,c,g,seq))return true;
+    }
+    seq[a].start=sa;seq[b].start=sb;
+    return false;
+}
+bool reversed(int root,int T,const vector<Crop>& c,const vector<vector<int>>& g,
+              vector<Task>& seq,Stats& stat){
+    vector<ahc_reverse_plant::Job> job;job.reserve(seq.size());
+    for(auto a:seq)job.push_back({a.cell,c[a.crop].start,c[a.crop].end});
+    const auto q=ahc_reverse_plant::solve(g,root,T,job);
+    stat.oracleSweeps+=q.info.sweeps;
+    if(!q.feasible)return false;
+    for(int j=0;j<int(seq.size());++j)seq[j].start=q.planted[j];
+    return true;
+}
+Stats improve(int root,int T,const vector<Crop>& c,const vector<vector<int>>& g,vector<Task>& a,
+              Clock::time_point stop,int mode,bool fixed,int budget=120){
+    const auto start=Clock::now();
+    Stats stat;
+    // Rebuild proposal lists only after confirmed acceptance. Every timed
+    // combo retains the current legal incumbent if no proof was completed.
+    for(int epoch=0;epoch<5;++epoch){
+        if(!fixed&&Clock::now()>=stop)break;
+        const auto t0=Clock::now();
+        auto all=alternatives(g,c,a,T,stop,2,root,stat);
+        stat.selectUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-t0).count();
+        stat.ranking+=all.size();
+        bool accepted=false;
+        // Keep diversity: skip a very long run of ideas for the same lane
+        // and preserve positive single/double opportunities elsewhere.
+        vector<int> attempts(g.size());
+        for(const auto& p:all){
+            if(stat.tries>=budget&&fixed)break;
+            if(Clock::now()>=stop)break;
+            if(++attempts[p.a.v]>9)continue;
+            ++stat.tries; const int K=1+(p.b.id>=0);
+            const auto mark=Clock::now();
+            auto next=splice(c,a,p);
+            bool ok=false;
+            if(mode==1){
+                ok=ordinary(root,T,c,g,next,K);
+                stat.fixedUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-mark).count();
+            } else if(mode==2){
+                ok=reversed(root,T,c,g,next,stat);
+                stat.oracleUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-mark).count();
+                if(ok)assert(gate_lns::exact_valid(root,T,c,g,next));
+            } else {
+                auto ordinaryPlan=next;
+                const bool fast=ordinary(root,T,c,g,ordinaryPlan,K);
+                const auto mid=Clock::now();
+                const bool full=reversed(root,T,c,g,next,stat);
+                stat.fixedUs+=chrono::duration_cast<chrono::microseconds>(mid-mark).count();
+                stat.oracleUs+=chrono::duration_cast<chrono::microseconds>(Clock::now()-mid).count();
+                if(full)assert(gate_lns::exact_valid(root,T,c,g,next));
+                assert(!fast||full);
+                ++stat.shadow;stat.onlyRev+=full&&!fast;stat.onlyFixed+=fast&&!full;stat.both+=fast&&full;
+                if(full)stat.sBest=max(stat.sBest,p.area);
+                if(fast)stat.fBest=max(stat.fBest,p.area);
+            }
+            if(ok){
+                vector<int> prior(c.size(),0);
+                for(auto q:a)prior[q.crop]=q.start;
+                for(auto q:next)if(prior[q.crop]&&prior[q.crop]!=q.start)++stat.repotted;
+                a.swap(next);stat.gain+=p.area;stat.pairs+=K==2;++stat.won;
+                accepted=true;break;
+            }
+        }
+        if(!accepted)break;
+    }
+    stat.rescueUs=chrono::duration_cast<chrono::microseconds>(Clock::now()-start).count();
+    return stat;
+}
+void report(const Stats& s){
+    cerr<<" rev_n="<<s.tries<<" rev_kept="<<s.won<<" rev_gain="<<s.gain<<" rev_pair="<<s.pairs
+        <<" rev_repotted="<<s.repotted<<" rev_sh="<<s.shadow<<" rev_only="<<s.onlyRev
+        <<" rev_fixed_only="<<s.onlyFixed<<" rev_both="<<s.both<<" rev_best="<<s.sBest
+        <<" rev_fixed_best="<<s.fBest<<" rev_ranking="<<s.ranking<<" rev_sweep="<<s.oracleSweeps
+        <<" rev_select_us="<<s.selectUs<<" rev_oracle_us="<<s.oracleUs<<" rev_fixed_us="<<s.fixedUs
+        <<" rev_cut_single="<<s.cut1<<" rev_cut_pair="<<s.cut2<<" rev_cut_pass="<<s.cutPassed
+        <<" rev_total_us="<<s.rescueUs<<' ';
+}
+}

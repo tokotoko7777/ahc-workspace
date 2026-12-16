@@ -1,0 +1,226 @@
+{
+  "candidate": "candidate",
+  "references": [
+    "incumbent",
+    "longtail",
+    "index",
+    "graph_fill",
+    "graph_regraft"
+  ],
+  "eligible": false,
+  "pass_vs": {
+    "incumbent": true,
+    "longtail": true,
+    "index": true,
+    "graph_fill": true,
+    "graph_regraft": false
+  },
+  "cohorts": {
+    "holdout": {
+      "cases": 80,
+      "max_runtime": 1.71383937,
+      "genuine": 80,
+      "passes_limits": true,
+      "comparators": {
+        "incumbent": {
+          "total": 65030400,
+          "baseline": 64760950,
+          "delta": 269450,
+          "drop_best": 261150,
+          "wtl": [
+            75,
+            0,
+            5
+          ],
+          "by_d": {
+            "1": 35700,
+            "2": 52800,
+            "3": 87750,
+            "4": 93200
+          },
+          "median_percent": 0.4107291428537419,
+          "worst_percent": -0.14887598630340926
+        },
+        "longtail": {
+          "total": 65030400,
+          "baseline": 64959050,
+          "delta": 71350,
+          "drop_best": 64425,
+          "wtl": [
+            56,
+            1,
+            23
+          ],
+          "by_d": {
+            "1": 5325,
+            "2": 10550,
+            "3": 25100,
+            "4": 30375
+          },
+          "median_percent": 0.08677816242452913,
+          "worst_percent": -0.4291447977770917
+        },
+        "index": {
+          "total": 65030400,
+          "baseline": 64987525,
+          "delta": 42875,
+          "drop_best": 34475,
+          "wtl": [
+            48,
+            0,
+            32
+          ],
+          "by_d": {
+            "1": -5550,
+            "2": 6450,
+            "3": 24950,
+            "4": 17025
+          },
+          "median_percent": 0.05640601454362161,
+          "worst_percent": -0.43249455601258163
+        },
+        "graph_fill": {
+          "total": 65030400,
+          "baseline": 65001400,
+          "delta": 29000,
+          "drop_best": 22800,
+          "wtl": [
+            44,
+            1,
+            35
+          ],
+          "by_d": {
+            "1": -4200,
+            "2": 3375,
+            "3": 16725,
+            "4": 13100
+          },
+          "median_percent": 0.04585307859318492,
+          "worst_percent": -0.3960460853626604
+        },
+        "graph_regraft": {
+          "total": 65030400,
+          "baseline": 65017525,
+          "delta": 12875,
+          "drop_best": 9475,
+          "wtl": [
+            44,
+            0,
+            36
+          ],
+          "by_d": {
+            "1": -50,
+            "2": 6725,
+            "3": 8275,
+            "4": -2075
+          },
+          "median_percent": 0.026844959929650997,
+          "worst_percent": -0.48306148055207027
+        }
+      }
+    },
+    "stress": {
+      "cases": 32,
+      "max_runtime": 1.71153225,
+      "genuine": 32,
+      "passes_limits": true,
+      "comparators": {
+        "incumbent": {
+          "total": 26025700,
+          "baseline": 25904350,
+          "delta": 121350,
+          "drop_best": 109550,
+          "wtl": [
+            30,
+            0,
+            2
+          ],
+          "by_d": {
+            "1": 9900,
+            "2": 26350,
+            "3": 31525,
+            "4": 53575
+          },
+          "median_percent": 0.3168924387119083,
+          "worst_percent": -0.15153766156588916
+        },
+        "longtail": {
+          "total": 26025700,
+          "baseline": 25988525,
+          "delta": 37175,
+          "drop_best": 28250,
+          "wtl": [
+            16,
+            0,
+            16
+          ],
+          "by_d": {
+            "1": 2775,
+            "2": 4275,
+            "3": 3250,
+            "4": 26875
+          },
+          "median_percent": 0.028466768983242043,
+          "worst_percent": -0.522795642396098
+        },
+        "index": {
+          "total": 26025700,
+          "baseline": 26002500,
+          "delta": 23200,
+          "drop_best": 15500,
+          "wtl": [
+            20,
+            1,
+            11
+          ],
+          "by_d": {
+            "1": -2075,
+            "2": 6425,
+            "3": 500,
+            "4": 18350
+          },
+          "median_percent": 0.07326393926418061,
+          "worst_percent": -0.5269078207329347
+        },
+        "graph_fill": {
+          "total": 26025700,
+          "baseline": 26019075,
+          "delta": 6625,
+          "drop_best": 950,
+          "wtl": [
+            16,
+            0,
+            16
+          ],
+          "by_d": {
+            "1": 125,
+            "2": -950,
+            "3": 1750,
+            "4": 5700
+          },
+          "median_percent": -0.004798855348099332,
+          "worst_percent": -0.446278465535687
+        },
+        "graph_regraft": {
+          "total": 26025700,
+          "baseline": 26028375,
+          "delta": -2675,
+          "drop_best": -5900,
+          "wtl": [
+            15,
+            0,
+            17
+          ],
+          "by_d": {
+            "1": 275,
+            "2": -3375,
+            "3": -1050,
+            "4": 1475
+          },
+          "median_percent": -0.0684409280512047,
+          "worst_percent": -0.49925112331502747
+        }
+      }
+    }
+  }
+}
