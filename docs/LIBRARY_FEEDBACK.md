@@ -566,3 +566,5 @@
 - 単一レーンDPの不改善を捨てる判定は、以前より選択肢が減る、または制約が増える場合だけ過去の厳密上界を再利用できる。[ヘッダ、利用例、ランダム検証](https://github.com/tokotoko7777/ahc-workspace/tree/bc4b5e33abe473dfbc17537b65ef841982aac3d0/docs/ahc023-joint-temporal-routes/LIBRARY_PROPOSAL.md)を提案として保存。重複数や同点規則の変更をそのまま扱えない。
 
 - AHC023の[二頂点を開く到達性索引](https://github.com/tokotoko7777/ahc-workspace/tree/abd6b2cc38360d57a95f26a14d59f5abdee7220c/docs/ahc023-two-id-harvest-batches/LIBRARY_PROPOSAL.md)は、固定位相の削除で有効な候補だけを先に見つける部品。全期間の合法性は別検証で、この問題では頻度と時間の釣り合いが悪く探索に入れなかった。
+
+- [固定作物配置での後ろ向き植付日](https://github.com/tokotoko7777/ahc-workspace/tree/08adeb70611dec26ee2834d82d82bac1f73de4f5/docs/ahc023-regraft-reverse/READING.md)は、収穫操作から逆に占有を戻して日程を復元できる。新規ケースの回復点だけではCPUを賄えず未採用。探索問題全体とは分離して日程の厳密判定に使える。
