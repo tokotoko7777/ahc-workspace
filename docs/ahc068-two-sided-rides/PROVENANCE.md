@@ -1,0 +1,4 @@
+- 開始時の最強研究版: 自レポ研究枝 `docs/ahc068-shortest-layer-rides/candidate.cpp` blob `bb3650305882a5237aa2e860e57da6650ae73002`、SHA256 `5e48b35793d9c218bf067669b20cef8708f13dd8398282889ee4ac82f4b0798b`。このバイト列を `frozen.cpp` とした。Pragma込み通常 GNU C++23。
+- main `problems/ahc068/` は空（.gitkeep）。関連枝 `codex/ahc068-active-half-swap-strips-20261121` `codex/ahc068-collateral-wide-swaps-20261121` と `research/ahc-playbook` 確認。関連PRの検索結果なし。先行実験の単独取消0件・粗い先行整列の失敗は再試行しない。
+- モデル指定: Astra 6.3 Ultra、max reasoning。Sakana ALE-Bench付録の運用を参考に、異なる構造、固定仕事、開発の症状と改良、別未使用からの確認を分離した。比較相手のコード・解法・軌跡は一切使っていない。
+- 複数の親: 強い元版と、別順序を持てる凍結順分岐。合法な3→2は等価変換であり別親の実得点と混同しない。旧成果は上書き・Git書き込み・外部提出なし。
