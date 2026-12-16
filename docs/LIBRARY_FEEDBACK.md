@@ -510,3 +510,9 @@
 | 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
 |---|---|---|---|---|
 | AHC017 | グラフ連結と試行・巻き戻し | 変更日をまたぐ容量・採否を個別に確定できない | 双対の閉路上で交換先を選び、日別評価後に一括確定 | [汎用部品案・合成検証](https://github.com/tokotoko7777/ahc-workspace/tree/5e3fe5d5d9ec76326db12dc3b027768b8503fc01/docs/ahc017-three-day-dual-circuit/LIBRARY_FEEDBACK.md)。品質ゲート未達で最良版は維持。 |
+
+## AHC068：活性区間と共通前半（2026-12-16 JST）
+
+| 問題番号 | 使った部品 | 困った点 | 回避策 | 改善案・対応状況 |
+|---|---|---|---|---|
+| AHC068 | BFSの候補区間・訪問集合 | 既に確定した位置を毎回走査し、同じ区間を調べ直す | 飛び先が有効な連続区間と未訪問ビット集合を共有 | [ActiveStripIndex提案・使用例・独立テスト](https://github.com/tokotoko7777/ahc-workspace/tree/dc1a4acac9d37d17f089ad9791983ed265cffa58/docs/ahc068-two-sided-rides/library-proposal/README.md)。共通ライブラリ未統合。 |
