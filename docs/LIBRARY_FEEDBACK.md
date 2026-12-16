@@ -570,3 +570,7 @@
 - [固定作物配置での後ろ向き植付日](https://github.com/tokotoko7777/ahc-workspace/tree/08adeb70611dec26ee2834d82d82bac1f73de4f5/docs/ahc023-regraft-reverse/READING.md)は、収穫操作から逆に占有を戻して日程を復元できる。新規ケースの回復点だけではCPUを賄えず未採用。探索問題全体とは分離して日程の厳密判定に使える。
 
 - [AHC023の再評価候補の分岐](https://github.com/tokotoko7777/ahc-workspace/tree/6807195e4922e0ca26ba6a9ce57af7c89cd820cd/docs/ahc023-secondary-frontier/README.md)は固定した回数では改善しても、同時間では別の窓を回す対照に勝てなかった。今後の枝でも候補数と全体予算を別に記録する。
+
+## AHC056: 最短路DAGを再利用する場合の評価範囲
+
+- 到着点別に最短前駆を保持すると規則列を変えず固定仕事を短縮する。[同一入力2,000件の監査](https://github.com/tokotoko7777/ahc-workspace/tree/91b24530186f2a90e0f2a11cc1c4f7993048b582/docs/ahc056-branch-aware-replay-formal/README.md)。一方、短区間の既存規則を多く通るだけでは最終C+Qが下がらない。[非採用例](https://github.com/tokotoko7777/ahc-workspace/tree/ed2463624d0f569e400248d25af38289f7e87866/docs/ahc056-one-gap-context/README.md)。
