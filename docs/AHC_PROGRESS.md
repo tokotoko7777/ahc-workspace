@@ -1,5 +1,12 @@
 # AHC 過去問研究の進捗
 
+## 2026-12-17：順位比較を優先して3件並行
+
+- **AHC022（184位相当、489,622,993,592点）**：本番3,000件の最良版は維持。温度配置の高速化は開発8件の全盤面を460ms枠内で構成したが、最弱ペアの識別力が落ちる例がある。同費用配置・同じ計算をして旧盤面に戻す対照と公式対話で比較中。
+- **AHC054（265位相当、879,929,320,642点）**：新規通常8・ストレス8件で盤面の2マス交換は旧版比で改善したが、同上限の探索増量版に通常−12.93%・ストレス−35.03%で不採用。次は探索増量そのものを独立に再検証。本番3,000件は再計測前。
+- **AHC063（274位相当、1,528,231,254,924点）**：新規20件で尾の反転は同時間旧版に費用−0.183%、2勝18分。基準未達で最良版を維持。[固定仕事・差分検査](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-fixed)／[同時間・公式と独立照合](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-timed)。次は切断後に古い手順へ戻さず、新しい餌の種類・回収順から終盤を構成する。
+- **AHC025**：検証済みの1位相当版は [PR #5](https://github.com/tokotoko7777/ahc-workspace/pull/5) でmainに統合。さらに伸ばした [PR #6](https://github.com/tokotoko7777/ahc-workspace/pull/6) はマージ待ち。
+
 ## AHC010〜075：初回比較が一巡（2026-12-15 JST）
 
 66回すべてで新たな比較を実施。これは本番1位超えの件数ではない。[全回の比較台帳](https://github.com/tokotoko7777/ahc-workspace/blob/34d702da63e52bca1d128b818abf4777e825fa6f/docs/AHC_REVIEW_COVERAGE.md)から、各回の作業コード・測定・採否・次の仮説を参照。成果は `research/ahc-playbook` に保存し、首位超え未確認の版は `main` に入れていない。
@@ -19,7 +26,7 @@
 - **再訪AHC048**：本番2,000件で231,681,396,183→**234,169,781,763点（116位相当）**。首位montplusa 1,129,730,769,846点に未達。絶対費用−11.47%。次は分数の粒度を一部で増やし、不利な場合は整数側へ時間を返す。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves/README.md)
 - **再訪AHC051**：本番2,000件で432,743,277,594→**515,283,410,018点（76位相当）**。首位eijirou 1,721,504,233,142点に未達。使われていない分別器を撤去し、枝追加と3回多数決を併用。次は4台別々の型を選ぶ。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc051-dag-augmentation/README.md)
 - **再訪AHC054**：本番3,000件で523,712,642,212→**879,929,320,642点（265位相当）**。首位saharan 2,409,003,089,874点に未達。次は主路の両端を保った区間置換。[比較・コード・再現](https://github.com/tokotoko7777/ahc-workspace/blob/4cb3a3e1c3612552dc36d23c41ea0bd434d0e0bf/docs/ahc054-spine-portfolio/README.md)
-- **再訪中：AHC022・054・063（並行）**。AHC017は14位相当から二辺閉鎖の厳密な差分を見直す。AHC025は4位相当から質問が多いケースを検証。AHC045は62位相当から大群の末端交換。AHC061は2案を保存し205位相当で区切り。
+- **再訪中の3件と最新値は冒頭に記録。** 以下の行は各検証時点の値。
 
 用途から試作部品を引くには [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) を参照。
 
