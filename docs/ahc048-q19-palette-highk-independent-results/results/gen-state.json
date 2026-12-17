@@ -1,0 +1,45 @@
+{
+  "blocks": [
+    {
+      "i": 0,
+      "issued_count": 512,
+      "result": {
+        "exit_code": 0,
+        "resource_cpu_limit": 8,
+        "resource_wall_limit": 20,
+        "status": "ok",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "63b001df3a76f7ad965c81f625de6c18a2c6a3ae2d731902a061dd428f29ad3b"
+      }
+    },
+    {
+      "i": 1,
+      "issued_count": 512,
+      "result": {
+        "exit_code": 0,
+        "resource_cpu_limit": 8,
+        "resource_wall_limit": 20,
+        "status": "ok",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b506561a1c3913f0816092d2b609ec292d37846916307597c15b6ad61f5dba6e"
+      }
+    }
+  ],
+  "cell_counts": {
+    "K19-D0": 6,
+    "K19-D1": 6,
+    "K19-D2": 6,
+    "K20-D0": 6,
+    "K20-D1": 6,
+    "K20-D2": 6
+  },
+  "roster_sha256": "3a867c13e5519b6a6775dac732a31551e466b8a8136e874712549ce3c266f630",
+  "seen": 1024,
+  "selected": 36,
+  "selection_drops": {
+    "layer_already_full": 22,
+    "out_of_condition": 966,
+    "selected": 36
+  },
+  "status": "frozen"
+}

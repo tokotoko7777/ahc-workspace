@@ -1,0 +1,1880 @@
+{
+  "roster_sha256": "3a867c13e5519b6a6775dac732a31551e466b8a8136e874712549ce3c266f630",
+  "exclusion_sha256": "4f1bbeb34647857d112bee371a3f10ca20b853a7f5c9f8b17553c44fb642ca93",
+  "result": {
+    "denominator": 36,
+    "coverage": {
+      "verified": 36
+    },
+    "failures": [],
+    "scope": "independent offline quality only, never timing/standings",
+    "passed": false,
+    "gate_unverified": false,
+    "compared": {
+      "A": {
+        "passed": false,
+        "reference_sum": 2405541,
+        "B_sum": 2526384,
+        "total_gain": -120843,
+        "worst_single_gain": -33909,
+        "wins": 8,
+        "ties": 0,
+        "losses": 28,
+        "wins_by_K": {
+          "19": 4,
+          "20": 4
+        },
+        "absolute_gain_by_stratum": {
+          "K19/D0": -69560,
+          "K19/D1": 119379,
+          "K19/D2": -69637,
+          "K20/D0": 13569,
+          "K20/D1": -136795,
+          "K20/D2": 22201
+        },
+        "removed_absolute_largest_id": "K19-D1-N5",
+        "gain_without_absolute_largest": -222329,
+        "removed_normalized_largest_id": "K19-D1-N5",
+        "normalized_macro": {
+          "exact": "-164105421853255489568047492723443527138577927357537423122623016970838369682324244375513543652348773562723648482185780984147/711707321271329021783603686351161852027723329549858413244506409403659644570114746621312876112725470653590041669282604635400",
+          "float": -0.23057992653512757
+        },
+        "normalized_macro_without_largest": {
+          "exact": "-4393472483425967488122423202720118225056167471752635700794807589058208053967497767240186539285877699414064257157664706081/17465210337946724460947329726408879804361308700610022410908132746102077167364779058191727021171177193953129856914910543200",
+          "float": -0.2515556582722771
+        },
+        "normalized_by_stratum": {
+          "K19/D0": {
+            "exact": "-264357803238913490325004061/725111636334240013654408200",
+            "float": -0.3645753150168146
+          },
+          "K19/D1": {
+            "exact": "-7482131184946502051462723/396581571261412236584604720",
+            "float": -0.01886656296496075
+          },
+          "K19/D2": {
+            "exact": "-688560970410491052555000727/4077473590586462011040124720",
+            "float": -0.16886951076768483
+          },
+          "K20/D0": {
+            "exact": "-121246731640751196365927273/572102236914167759481405360",
+            "float": -0.2119319307240216
+          },
+          "K20/D1": {
+            "exact": "-504097934904190505/888010667730465552",
+            "float": -0.5676710350704902
+          },
+          "K20/D2": {
+            "exact": "-195596921383249841180871329/3793195870105963021114567230",
+            "float": -0.0515652046667935
+          }
+        },
+        "normalized_by_stratum_without_largest": {
+          "K19/D0": {
+            "exact": "-264357803238913490325004061/725111636334240013654408200",
+            "float": -0.3645753150168146
+          },
+          "K19/D1": {
+            "exact": "-58684727084873489877857/405502629101648503665240",
+            "float": -0.14472095338785787
+          },
+          "K19/D2": {
+            "exact": "-688560970410491052555000727/4077473590586462011040124720",
+            "float": -0.16886951076768483
+          },
+          "K20/D0": {
+            "exact": "-121246731640751196365927273/572102236914167759481405360",
+            "float": -0.2119319307240216
+          },
+          "K20/D1": {
+            "exact": "-504097934904190505/888010667730465552",
+            "float": -0.5676710350704902
+          },
+          "K20/D2": {
+            "exact": "-195596921383249841180871329/3793195870105963021114567230",
+            "float": -0.0515652046667935
+          }
+        }
+      },
+      "A2": {
+        "passed": true,
+        "reference_sum": 2716112,
+        "B_sum": 2526384,
+        "total_gain": 189728,
+        "worst_single_gain": 0,
+        "wins": 24,
+        "ties": 12,
+        "losses": 0,
+        "wins_by_K": {
+          "19": 9,
+          "20": 15
+        },
+        "absolute_gain_by_stratum": {
+          "K19/D0": 968,
+          "K19/D1": 2304,
+          "K19/D2": 70962,
+          "K20/D0": 1288,
+          "K20/D1": 4414,
+          "K20/D2": 109792
+        },
+        "removed_absolute_largest_id": "K19-D2-N0",
+        "gain_without_absolute_largest": 150044,
+        "removed_normalized_largest_id": "K20-D2-N0",
+        "normalized_macro": {
+          "exact": "662309575715956342502752778198388456955755066368006426206674106498006241272094457302958210383851/13856399189202040646369845817053999770396217980239688599767175899520315823360235467335470681296000",
+          "float": 0.0477981015610519
+        },
+        "normalized_macro_without_largest": {
+          "exact": "25334006043706640025328496196406392788225359582735539151488684051639955599906239266432369537/578048441416796989961613859123691117199792164709010412572157018877823863141305555351694576000",
+          "float": 0.04382678721806252
+        },
+        "normalized_by_stratum": {
+          "K19/D0": {
+            "exact": "4080694/1765637991",
+            "float": 0.0023111725171300985
+          },
+          "K19/D1": {
+            "exact": "5773306667357/1047800971393344",
+            "float": 0.0055099268133716045
+          },
+          "K19/D2": {
+            "exact": "334860804531973253/3451611241328667048",
+            "float": 0.09701579381896773
+          },
+          "K20/D0": {
+            "exact": "122941653486/33088347780797",
+            "float": 0.0037155573406221828
+          },
+          "K20/D1": {
+            "exact": "180290122187858934506776/14710272209231834972361625",
+            "float": 0.012256069746602849
+          },
+          "K20/D2": {
+            "exact": "2529386608212167737251211243/15239096577643857135876360600",
+            "float": 0.16598008912961693
+          }
+        },
+        "normalized_by_stratum_without_largest": {
+          "K19/D0": {
+            "exact": "4080694/1765637991",
+            "float": 0.0023111725171300985
+          },
+          "K19/D1": {
+            "exact": "5773306667357/1047800971393344",
+            "float": 0.0055099268133716045
+          },
+          "K19/D2": {
+            "exact": "334860804531973253/3451611241328667048",
+            "float": 0.09701579381896773
+          },
+          "K20/D0": {
+            "exact": "122941653486/33088347780797",
+            "float": 0.0037155573406221828
+          },
+          "K20/D1": {
+            "exact": "180290122187858934506776/14710272209231834972361625",
+            "float": 0.012256069746602849
+          },
+          "K20/D2": {
+            "exact": "75308746378755691937173/529775443162010246265500",
+            "float": 0.14215220307168067
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "K19-D0-N0",
+      "K": 19,
+      "D": 66,
+      "D_band": 0,
+      "T": 55830,
+      "batch": 0,
+      "input_sha256": "426ab436bb66c30ed4fbc9281630b6b8cc20911ca629b93ae4f70dae2b5b1846",
+      "status": "verified",
+      "absolute": {
+        "A": 44453,
+        "A2": 73717,
+        "B": 72919
+      },
+      "arms": {
+        "A": {
+          "official": 44453,
+          "V": 1006,
+          "O": 12462,
+          "material": 396,
+          "colour_rounded": 44056,
+          "raw_E": 4.4056047364574225,
+          "board_sha256": "efed1a64701819e1f984ea67e009fb30064877f578467a3ce17775e872c89926",
+          "T_margin": 43368
+        },
+        "A2": {
+          "official": 73717,
+          "V": 1010,
+          "O": 9686,
+          "material": 660,
+          "colour_rounded": 73056,
+          "raw_E": 7.3055715394238305,
+          "board_sha256": "8e345f37940d3b38bb371a54a2be9ef738519b680d73bedbc8ca2b8ee8643e2a",
+          "T_margin": 46144
+        },
+        "B": {
+          "official": 72919,
+          "V": 1008,
+          "O": 9657,
+          "material": 528,
+          "colour_rounded": 72390,
+          "raw_E": 7.239032410655013,
+          "board_sha256": "9267f9b02b34975c3e9410a57d7ead6c2e419f8471ddd5f0193c4cacafd30070",
+          "T_margin": 46173
+        }
+      }
+    },
+    {
+      "id": "K19-D1-N0",
+      "K": 19,
+      "D": 127,
+      "D_band": 1,
+      "T": 59893,
+      "batch": 0,
+      "input_sha256": "70d9088d3fdb7d5caeff866002644092bd27e72e2e98efc5e4ebfd5b876c5dd3",
+      "status": "verified",
+      "absolute": {
+        "A": 39094,
+        "A2": 57429,
+        "B": 57429
+      },
+      "arms": {
+        "A": {
+          "official": 39094,
+          "V": 1008,
+          "O": 12528,
+          "material": 1016,
+          "colour_rounded": 38077,
+          "raw_E": 3.8077438289717107,
+          "board_sha256": "b233cfd16b967ce81153cdd5c4c81ccabab88f12ae4f096cacfb4a5ebeba7bc5",
+          "T_margin": 47365
+        },
+        "A2": {
+          "official": 57429,
+          "V": 1009,
+          "O": 9646,
+          "material": 1143,
+          "colour_rounded": 56285,
+          "raw_E": 5.628508910361453,
+          "board_sha256": "b25e33a153477236248a14821635e4f839457dce23727f44d2f4509bf06a962a",
+          "T_margin": 50247
+        },
+        "B": {
+          "official": 57429,
+          "V": 1009,
+          "O": 9646,
+          "material": 1143,
+          "colour_rounded": 56285,
+          "raw_E": 5.628508910361453,
+          "board_sha256": "b25e33a153477236248a14821635e4f839457dce23727f44d2f4509bf06a962a",
+          "T_margin": 50247
+        }
+      }
+    },
+    {
+      "id": "K19-D2-N0",
+      "K": 19,
+      "D": 7161,
+      "D_band": 2,
+      "T": 37570,
+      "batch": 0,
+      "input_sha256": "c21984369b23f6ebd07e114b71c5ce18a9f90942e70404727e3b91abda85ed18",
+      "status": "verified",
+      "absolute": {
+        "A": 105779,
+        "A2": 150672,
+        "B": 110988
+      },
+      "arms": {
+        "A": {
+          "official": 105779,
+          "V": 1008,
+          "O": 12422,
+          "material": 57288,
+          "colour_rounded": 48490,
+          "raw_E": 4.848973774148773,
+          "board_sha256": "097fff533396120aca89f206085db32a034384553432f2e11bc34510731cacdb",
+          "T_margin": 25148
+        },
+        "A2": {
+          "official": 150672,
+          "V": 1011,
+          "O": 9710,
+          "material": 78771,
+          "colour_rounded": 71900,
+          "raw_E": 7.189952546628959,
+          "board_sha256": "3887170c16e428986f396f897319044c34e510290d4c3d6585202052151f5a48",
+          "T_margin": 27860
+        },
+        "B": {
+          "official": 110988,
+          "V": 1005,
+          "O": 9612,
+          "material": 35805,
+          "colour_rounded": 75182,
+          "raw_E": 7.518187267394106,
+          "board_sha256": "d54a2bb9a7b4f4a35e98af1ba3e42fad50c01a2adc58cfbd207ed0649c1194bb",
+          "T_margin": 27958
+        }
+      }
+    },
+    {
+      "id": "K20-D0-N0",
+      "K": 20,
+      "D": 19,
+      "D_band": 0,
+      "T": 16938,
+      "batch": 0,
+      "input_sha256": "e6d7a0e1c007c405bbe9c72e6503239ea75e409170e0dae82a9e3ab993b4b149",
+      "status": "verified",
+      "absolute": {
+        "A": 115218,
+        "A2": 56677,
+        "B": 55849
+      },
+      "arms": {
+        "A": {
+          "official": 115218,
+          "V": 1295,
+          "O": 2310,
+          "material": 5605,
+          "colour_rounded": 109612,
+          "raw_E": 10.961160203061834,
+          "board_sha256": "16afd4a27b813f12cca158f8280514d5403d499eb45ab7056619d5637a45f0d2",
+          "T_margin": 14628
+        },
+        "A2": {
+          "official": 56677,
+          "V": 1010,
+          "O": 9649,
+          "material": 190,
+          "colour_rounded": 56486,
+          "raw_E": 5.648630598368316,
+          "board_sha256": "b3e8073af0affd97ca5f0a9fc44560318d29641942a23b9238ee0d2622d39ab8",
+          "T_margin": 7289
+        },
+        "B": {
+          "official": 55849,
+          "V": 1007,
+          "O": 9632,
+          "material": 133,
+          "colour_rounded": 55715,
+          "raw_E": 5.571484353432286,
+          "board_sha256": "772bfa1ebbeaec92bba782f8e164226ff975b6795c5a1cba1f2439ee6a9d6de4",
+          "T_margin": 7306
+        }
+      }
+    },
+    {
+      "id": "K20-D1-N0",
+      "K": 20,
+      "D": 299,
+      "D_band": 1,
+      "T": 27762,
+      "batch": 0,
+      "input_sha256": "b33b410a00d7c6947c2f9e6594d2146d60b6e7c80def2dd528cdbd00b6535eed",
+      "status": "verified",
+      "absolute": {
+        "A": 35191,
+        "A2": 54441,
+        "B": 53595
+      },
+      "arms": {
+        "A": {
+          "official": 35191,
+          "V": 1007,
+          "O": 12596,
+          "material": 2093,
+          "colour_rounded": 33097,
+          "raw_E": 3.309697985116633,
+          "board_sha256": "40fab538daf813a6a214e9c617006132db88d0ece0e24cb364511c1ee5b9ce19",
+          "T_margin": 15166
+        },
+        "A2": {
+          "official": 54441,
+          "V": 1009,
+          "O": 9647,
+          "material": 2691,
+          "colour_rounded": 51749,
+          "raw_E": 5.174872239641088,
+          "board_sha256": "6890933a6715d9c6824481329730587727162134fb6b149b49786f536b1907f2",
+          "T_margin": 18115
+        },
+        "B": {
+          "official": 53595,
+          "V": 1006,
+          "O": 9676,
+          "material": 1794,
+          "colour_rounded": 51800,
+          "raw_E": 5.1800472008701295,
+          "board_sha256": "1723ea94adcedfcd5ddcde32fe31793fea53dce90f2c471b6e88764748969f63",
+          "T_margin": 18086
+        }
+      }
+    },
+    {
+      "id": "K20-D2-N0",
+      "K": 20,
+      "D": 9068,
+      "D_band": 2,
+      "T": 27595,
+      "batch": 0,
+      "input_sha256": "06a68c5f78693302f9c8ef24a4dd0723d52c32303785678cc66b5399d29cd317",
+      "status": "verified",
+      "absolute": {
+        "A": 85239,
+        "A2": 119855,
+        "B": 85682
+      },
+      "arms": {
+        "A": {
+          "official": 85239,
+          "V": 1006,
+          "O": 12495,
+          "material": 54408,
+          "colour_rounded": 30830,
+          "raw_E": 3.0829791056156113,
+          "board_sha256": "b082359ab1e1bc266796d1683104bb40ec7d0460c6246518cffcdc469e49a73b",
+          "T_margin": 15100
+        },
+        "A2": {
+          "official": 119855,
+          "V": 1008,
+          "O": 9673,
+          "material": 72544,
+          "colour_rounded": 47310,
+          "raw_E": 4.7309550215723215,
+          "board_sha256": "fd574cf9ef77461f2986740cac269491af1c73384fb5e21d27379652ffb8a541",
+          "T_margin": 17922
+        },
+        "B": {
+          "official": 85682,
+          "V": 1004,
+          "O": 9679,
+          "material": 36272,
+          "colour_rounded": 49409,
+          "raw_E": 4.940940772287036,
+          "board_sha256": "c97f85b06a1a899a5157bf2b3cfab75ec6045ad2b8b0d3add0e5e65080eec97c",
+          "T_margin": 17916
+        }
+      }
+    },
+    {
+      "id": "K20-D2-N1",
+      "K": 20,
+      "D": 3645,
+      "D_band": 2,
+      "T": 54872,
+      "batch": 1,
+      "input_sha256": "4ca06d21e7a22580cdf9ce2a378a4efec437a976ca9a2cf87dfeb8f2e2fe20af",
+      "status": "verified",
+      "absolute": {
+        "A": 65035,
+        "A2": 84449,
+        "B": 78583
+      },
+      "arms": {
+        "A": {
+          "official": 65035,
+          "V": 1008,
+          "O": 12571,
+          "material": 29160,
+          "colour_rounded": 35874,
+          "raw_E": 3.5874096614432665,
+          "board_sha256": "e4e1fd2297115f5f071dd724673775dbeba1dde626ed0e5e3dfce9764490f388",
+          "T_margin": 42301
+        },
+        "A2": {
+          "official": 84449,
+          "V": 1007,
+          "O": 9614,
+          "material": 25515,
+          "colour_rounded": 58933,
+          "raw_E": 5.893317496733911,
+          "board_sha256": "3155ad11b66c9e2ba54ced7cc7b2c71b5c06276621ddd3af5804789fd779d060",
+          "T_margin": 45258
+        },
+        "B": {
+          "official": 78583,
+          "V": 1004,
+          "O": 9620,
+          "material": 14580,
+          "colour_rounded": 64002,
+          "raw_E": 6.400220192992881,
+          "board_sha256": "1d3eeb38b63d15dd8e9cb51f934d7eab34a14f72c7d009879b4fb9432d52663a",
+          "T_margin": 45252
+        }
+      }
+    },
+    {
+      "id": "K20-D1-N1",
+      "K": 20,
+      "D": 278,
+      "D_band": 1,
+      "T": 32219,
+      "batch": 1,
+      "input_sha256": "e63be3d8beed1fa864fab320206ba667123d6f04b1e51d4f0b35bf29047a1fac",
+      "status": "verified",
+      "absolute": {
+        "A": 38064,
+        "A2": 63250,
+        "B": 63073
+      },
+      "arms": {
+        "A": {
+          "official": 38064,
+          "V": 1010,
+          "O": 12605,
+          "material": 2780,
+          "colour_rounded": 35283,
+          "raw_E": 3.5282647173677772,
+          "board_sha256": "d4c0e944f16384437efc582293bb98295468bc85b3b7721a14da8d6a8657201c",
+          "T_margin": 19614
+        },
+        "A2": {
+          "official": 63250,
+          "V": 1008,
+          "O": 9665,
+          "material": 2224,
+          "colour_rounded": 61025,
+          "raw_E": 6.102489619385789,
+          "board_sha256": "3d64c07fc9c02a4c76101d87e6a0fce220b3bd643bb4130ef5553d8b1bba3e17",
+          "T_margin": 22554
+        },
+        "B": {
+          "official": 63073,
+          "V": 1008,
+          "O": 9647,
+          "material": 2224,
+          "colour_rounded": 60848,
+          "raw_E": 6.084835762285,
+          "board_sha256": "673d6e90b38f2e9b328ba9a124d851ed72cdddd90e3deb11b0f492497844aabe",
+          "T_margin": 22572
+        }
+      }
+    },
+    {
+      "id": "K20-D0-N1",
+      "K": 20,
+      "D": 20,
+      "D_band": 0,
+      "T": 29728,
+      "batch": 1,
+      "input_sha256": "15ac9b747cb24063c8ad57533e4837a326755d4668ad249dc81a457026a01474",
+      "status": "verified",
+      "absolute": {
+        "A": 38207,
+        "A2": 57676,
+        "B": 57676
+      },
+      "arms": {
+        "A": {
+          "official": 38207,
+          "V": 1009,
+          "O": 12496,
+          "material": 180,
+          "colour_rounded": 38026,
+          "raw_E": 3.802586020886918,
+          "board_sha256": "e564ce217c3e6761858e66f1f82ffbd6c1a9240df6e5b6bdbbab8be1e0874aee",
+          "T_margin": 17232
+        },
+        "A2": {
+          "official": 57676,
+          "V": 1006,
+          "O": 9657,
+          "material": 120,
+          "colour_rounded": 57555,
+          "raw_E": 5.7555489943797005,
+          "board_sha256": "6feee487c451d0ceaa16cb2ee36da76406761e51dfd05b791d6148c046aea9f8",
+          "T_margin": 20071
+        },
+        "B": {
+          "official": 57676,
+          "V": 1006,
+          "O": 9657,
+          "material": 120,
+          "colour_rounded": 57555,
+          "raw_E": 5.7555489943797005,
+          "board_sha256": "6feee487c451d0ceaa16cb2ee36da76406761e51dfd05b791d6148c046aea9f8",
+          "T_margin": 20071
+        }
+      }
+    },
+    {
+      "id": "K19-D2-N1",
+      "K": 19,
+      "D": 6871,
+      "D_band": 2,
+      "T": 53923,
+      "batch": 1,
+      "input_sha256": "e1b2ee6c97603d1e0abc445b050667159f4843e730d31e82cb25ae6f7745e490",
+      "status": "verified",
+      "absolute": {
+        "A": 69128,
+        "A2": 102814,
+        "B": 83783
+      },
+      "arms": {
+        "A": {
+          "official": 69128,
+          "V": 1005,
+          "O": 12580,
+          "material": 34355,
+          "colour_rounded": 34772,
+          "raw_E": 3.477231990710866,
+          "board_sha256": "a0bcd7b3d765d59bb489bb854cc0c39f279f927815a62d76042dde8314cf83ae",
+          "T_margin": 41343
+        },
+        "A2": {
+          "official": 102814,
+          "V": 1007,
+          "O": 9644,
+          "material": 48097,
+          "colour_rounded": 54716,
+          "raw_E": 5.4715876874802065,
+          "board_sha256": "dd5dc6d4624100d4f4dc7cbad4e8cf36aac41e798ba5823e439067c41258bcdc",
+          "T_margin": 44279
+        },
+        "B": {
+          "official": 83783,
+          "V": 1004,
+          "O": 9637,
+          "material": 27484,
+          "colour_rounded": 56298,
+          "raw_E": 5.629783789980459,
+          "board_sha256": "4dd779965f29c4051c6f3ec13713e28e26dddbe267dc1f87cd3f5fd49c91e34d",
+          "T_margin": 44286
+        }
+      }
+    },
+    {
+      "id": "K19-D1-N1",
+      "K": 19,
+      "D": 385,
+      "D_band": 1,
+      "T": 41397,
+      "batch": 1,
+      "input_sha256": "6890ac7c2ee0f793e2b529f14d0224b2d9dcca78f25fda970f4fcfc902f8355b",
+      "status": "verified",
+      "absolute": {
+        "A": 44738,
+        "A2": 70176,
+        "B": 70117
+      },
+      "arms": {
+        "A": {
+          "official": 44738,
+          "V": 1006,
+          "O": 12420,
+          "material": 2310,
+          "colour_rounded": 42427,
+          "raw_E": 4.242738865821272,
+          "board_sha256": "cfe8c92f749a23a1fab33a34b473dc1845c750e4396a8b8b44dd75f07e7a4e69",
+          "T_margin": 28977
+        },
+        "A2": {
+          "official": 70176,
+          "V": 1008,
+          "O": 9679,
+          "material": 3080,
+          "colour_rounded": 67095,
+          "raw_E": 6.709459647789543,
+          "board_sha256": "95130c70421cc165e1d0f35a2fbd53746eb884c04dba08172e14c5d576e08064",
+          "T_margin": 31718
+        },
+        "B": {
+          "official": 70117,
+          "V": 1006,
+          "O": 9627,
+          "material": 2310,
+          "colour_rounded": 67806,
+          "raw_E": 6.780571995707249,
+          "board_sha256": "a6c6f3565326840fb011a2dc48f8a0ae5374068bf0070439c1c60a3f844b82dc",
+          "T_margin": 31770
+        }
+      }
+    },
+    {
+      "id": "K19-D0-N1",
+      "K": 19,
+      "D": 79,
+      "D_band": 0,
+      "T": 40188,
+      "batch": 1,
+      "input_sha256": "617d4b04c2a81d28a5e5880e006e220349407751e6dc1d4f6914beb9b8e99336",
+      "status": "verified",
+      "absolute": {
+        "A": 42357,
+        "A2": 65243,
+        "B": 65243
+      },
+      "arms": {
+        "A": {
+          "official": 42357,
+          "V": 1007,
+          "O": 12377,
+          "material": 553,
+          "colour_rounded": 41803,
+          "raw_E": 4.180253157495059,
+          "board_sha256": "e3b69918754616564f3657fc59936559cc7f6454eafffc6d5aedd27b49942bec",
+          "T_margin": 27811
+        },
+        "A2": {
+          "official": 65243,
+          "V": 1009,
+          "O": 9652,
+          "material": 711,
+          "colour_rounded": 64531,
+          "raw_E": 6.453050926696127,
+          "board_sha256": "ace74569a5097f91e64286f9442a55700b14d27232f460d9842137dea10a5d72",
+          "T_margin": 30536
+        },
+        "B": {
+          "official": 65243,
+          "V": 1009,
+          "O": 9652,
+          "material": 711,
+          "colour_rounded": 64531,
+          "raw_E": 6.453050926696127,
+          "board_sha256": "ace74569a5097f91e64286f9442a55700b14d27232f460d9842137dea10a5d72",
+          "T_margin": 30536
+        }
+      }
+    },
+    {
+      "id": "K19-D0-N2",
+      "K": 19,
+      "D": 85,
+      "D_band": 0,
+      "T": 62666,
+      "batch": 2,
+      "input_sha256": "5a234e858d24cd534e39c1d7cb351345022cf8246e8e9ee06389f53920147a67",
+      "status": "verified",
+      "absolute": {
+        "A": 39493,
+        "A2": 56884,
+        "B": 56884
+      },
+      "arms": {
+        "A": {
+          "official": 39493,
+          "V": 1007,
+          "O": 12411,
+          "material": 595,
+          "colour_rounded": 38897,
+          "raw_E": 3.88974924957871,
+          "board_sha256": "10c65f9f836d43fd453e384c32a3f96f1f8e48bc7a1b44876b98e11a832aca29",
+          "T_margin": 50255
+        },
+        "A2": {
+          "official": 56884,
+          "V": 1006,
+          "O": 9654,
+          "material": 510,
+          "colour_rounded": 56373,
+          "raw_E": 5.637264055195111,
+          "board_sha256": "6ad599299f885768f8200f71f069aeb895f762fdd1f5b08757597be406c7efff",
+          "T_margin": 53012
+        },
+        "B": {
+          "official": 56884,
+          "V": 1006,
+          "O": 9654,
+          "material": 510,
+          "colour_rounded": 56373,
+          "raw_E": 5.637264055195111,
+          "board_sha256": "6ad599299f885768f8200f71f069aeb895f762fdd1f5b08757597be406c7efff",
+          "T_margin": 53012
+        }
+      }
+    },
+    {
+      "id": "K19-D1-N2",
+      "K": 19,
+      "D": 453,
+      "D_band": 1,
+      "T": 23231,
+      "batch": 2,
+      "input_sha256": "c15d133be1f52c411a270898005f0087fba3dc428a8e15ffc4650ba94e48a5bd",
+      "status": "verified",
+      "absolute": {
+        "A": 63336,
+        "A2": 55543,
+        "B": 55543
+      },
+      "arms": {
+        "A": {
+          "official": 63336,
+          "V": 1007,
+          "O": 10977,
+          "material": 3171,
+          "colour_rounded": 60164,
+          "raw_E": 6.016402008311673,
+          "board_sha256": "7e42396f9331ccc249b610aaede5f407a2fa6d6d5fdfaa8d592765652de2a428",
+          "T_margin": 12254
+        },
+        "A2": {
+          "official": 55543,
+          "V": 1007,
+          "O": 9628,
+          "material": 3171,
+          "colour_rounded": 52371,
+          "raw_E": 5.2371216780185685,
+          "board_sha256": "53a4fc77bf59173e163e0ca6ed2ba72470441840f54ebe0f36da6193679369fd",
+          "T_margin": 13603
+        },
+        "B": {
+          "official": 55543,
+          "V": 1007,
+          "O": 9628,
+          "material": 3171,
+          "colour_rounded": 52371,
+          "raw_E": 5.2371216780185685,
+          "board_sha256": "53a4fc77bf59173e163e0ca6ed2ba72470441840f54ebe0f36da6193679369fd",
+          "T_margin": 13603
+        }
+      }
+    },
+    {
+      "id": "K19-D2-N2",
+      "K": 19,
+      "D": 6256,
+      "D_band": 2,
+      "T": 57937,
+      "batch": 2,
+      "input_sha256": "06c9b6d5c5c686052d335aca3ee4783042a89d6a09f5163f579a94a534a4c4dc",
+      "status": "verified",
+      "absolute": {
+        "A": 77997,
+        "A2": 99837,
+        "B": 96820
+      },
+      "arms": {
+        "A": {
+          "official": 77997,
+          "V": 1006,
+          "O": 12555,
+          "material": 37536,
+          "colour_rounded": 40460,
+          "raw_E": 4.046019671025973,
+          "board_sha256": "5951570b4867bdb43236c26bbaeab7fbe4e7c41cbcdfda7fce0ed45576dfe6aa",
+          "T_margin": 45382
+        },
+        "A2": {
+          "official": 99837,
+          "V": 1006,
+          "O": 9701,
+          "material": 37536,
+          "colour_rounded": 62300,
+          "raw_E": 6.229972689563092,
+          "board_sha256": "1c7fc98fce5f691fb2228a3fd90041bda19cbeba78c5bf1e7d5b625eb423c452",
+          "T_margin": 48236
+        },
+        "B": {
+          "official": 96820,
+          "V": 1005,
+          "O": 9702,
+          "material": 31280,
+          "colour_rounded": 65539,
+          "raw_E": 6.5539041780815275,
+          "board_sha256": "2c25c6dd2ef03f39da7f2247ae9e9abac1d6b5e655d390ca8a2c3346975185ff",
+          "T_margin": 48235
+        }
+      }
+    },
+    {
+      "id": "K20-D0-N2",
+      "K": 20,
+      "D": 15,
+      "D_band": 0,
+      "T": 27493,
+      "batch": 2,
+      "input_sha256": "69f0a02727d3116dbe73190689ec1f1ac71b9530ea69a41ccc77fbc2a3e0c21b",
+      "status": "verified",
+      "absolute": {
+        "A": 38160,
+        "A2": 55282,
+        "B": 55098
+      },
+      "arms": {
+        "A": {
+          "official": 38160,
+          "V": 1009,
+          "O": 12443,
+          "material": 135,
+          "colour_rounded": 38024,
+          "raw_E": 3.8024320692938707,
+          "board_sha256": "621318f7b3eebe4f0f1bb5cd083516f3268c6fc29db625dd43ce00b346c572fb",
+          "T_margin": 15050
+        },
+        "A2": {
+          "official": 55282,
+          "V": 1008,
+          "O": 9642,
+          "material": 120,
+          "colour_rounded": 55161,
+          "raw_E": 5.516080334591757,
+          "board_sha256": "316234c10789122a97b8104794647bd16a58cf8dc2de11f76b106dac0a56cdd0",
+          "T_margin": 17851
+        },
+        "B": {
+          "official": 55098,
+          "V": 1009,
+          "O": 9662,
+          "material": 135,
+          "colour_rounded": 54962,
+          "raw_E": 5.496241509572505,
+          "board_sha256": "b4aaf943d0d4872e13aa2a91e68ff42b302cc6f186a449789af35fc583b845d1",
+          "T_margin": 17831
+        }
+      }
+    },
+    {
+      "id": "K20-D1-N2",
+      "K": 20,
+      "D": 218,
+      "D_band": 1,
+      "T": 50824,
+      "batch": 2,
+      "input_sha256": "d07081546952c9e3df3a691e83e61d99f183bb1427140b83d9baf71e741154af",
+      "status": "verified",
+      "absolute": {
+        "A": 37932,
+        "A2": 53131,
+        "B": 52067
+      },
+      "arms": {
+        "A": {
+          "official": 37932,
+          "V": 1009,
+          "O": 12451,
+          "material": 1962,
+          "colour_rounded": 35969,
+          "raw_E": 3.5968540130124675,
+          "board_sha256": "15b58e1f7f48a17e14b3214eea30b43319483ee3dde34fca20083e38dd3f0bee",
+          "T_margin": 38373
+        },
+        "A2": {
+          "official": 53131,
+          "V": 1008,
+          "O": 9663,
+          "material": 1744,
+          "colour_rounded": 51386,
+          "raw_E": 5.138644229888151,
+          "board_sha256": "336eaa2ece64e1baf1f75c4b385258ae604b23e246b97fbb8f159b8afd57732f",
+          "T_margin": 41161
+        },
+        "B": {
+          "official": 52067,
+          "V": 1007,
+          "O": 9656,
+          "material": 1526,
+          "colour_rounded": 50540,
+          "raw_E": 5.054002747844737,
+          "board_sha256": "0add95bfb35059770c7256ac6a5e16a1f6e6d4d42c74d33f2785ce7860f8f3b3",
+          "T_margin": 41168
+        }
+      }
+    },
+    {
+      "id": "K20-D2-N2",
+      "K": 20,
+      "D": 5811,
+      "D_band": 2,
+      "T": 46843,
+      "batch": 2,
+      "input_sha256": "be348cc676d932d3964c4bdb8c73a3464eda957e50aaec2194cec30bf5bdc7ea",
+      "status": "verified",
+      "absolute": {
+        "A": 88749,
+        "A2": 107650,
+        "B": 91223
+      },
+      "arms": {
+        "A": {
+          "official": 88749,
+          "V": 1009,
+          "O": 12535,
+          "material": 52299,
+          "colour_rounded": 36449,
+          "raw_E": 3.6449419980630706,
+          "board_sha256": "dab5b11d943a932a0855332c446757c101dc0d0278a91e8615c30d61b902119e",
+          "T_margin": 34308
+        },
+        "A2": {
+          "official": 107650,
+          "V": 1008,
+          "O": 9640,
+          "material": 46488,
+          "colour_rounded": 61161,
+          "raw_E": 6.11609897183282,
+          "board_sha256": "b992ba484b6e057d4d4470a5a9361693e0ce0874030688a856fb7110e1762e0d",
+          "T_margin": 37203
+        },
+        "B": {
+          "official": 91223,
+          "V": 1005,
+          "O": 9649,
+          "material": 29055,
+          "colour_rounded": 62167,
+          "raw_E": 6.216729065747529,
+          "board_sha256": "3d615aae77c144d4b854cf40986727abdc5329a67597255d17c19bf5f408b314",
+          "T_margin": 37194
+        }
+      }
+    },
+    {
+      "id": "K20-D2-N3",
+      "K": 20,
+      "D": 4080,
+      "D_band": 2,
+      "T": 63726,
+      "batch": 3,
+      "input_sha256": "a69de9424f2ad9fd9b0063c39f9b47eed6a2ed10ea4d872a5c5ba125c4a3cced",
+      "status": "verified",
+      "absolute": {
+        "A": 87463,
+        "A2": 99430,
+        "B": 83918
+      },
+      "arms": {
+        "A": {
+          "official": 87463,
+          "V": 1012,
+          "O": 12557,
+          "material": 48960,
+          "colour_rounded": 38502,
+          "raw_E": 3.850204279311657,
+          "board_sha256": "ccb58b9d9eb104a501d3ba97ff401cbd6342c1e5bb98b817afc1f2e27424209c",
+          "T_margin": 51169
+        },
+        "A2": {
+          "official": 99430,
+          "V": 1009,
+          "O": 9672,
+          "material": 36720,
+          "colour_rounded": 62709,
+          "raw_E": 6.27086994107844,
+          "board_sha256": "727f1e52a45f63f3995a139729c2e983d2621316e0972776bd9e652a74a415fe",
+          "T_margin": 54054
+        },
+        "B": {
+          "official": 83918,
+          "V": 1005,
+          "O": 9648,
+          "material": 20400,
+          "colour_rounded": 63517,
+          "raw_E": 6.351681375974944,
+          "board_sha256": "ddb82e2ff509a0f181d9a1a801fa4b27bbbd719a054b7cdd5684b7150217edbe",
+          "T_margin": 54078
+        }
+      }
+    },
+    {
+      "id": "K20-D1-N3",
+      "K": 20,
+      "D": 198,
+      "D_band": 1,
+      "T": 33821,
+      "batch": 3,
+      "input_sha256": "c4dcd09b26ac1920369833c46a45cf917c1332e97e0d19ee604bd1d008efd792",
+      "status": "verified",
+      "absolute": {
+        "A": 39984,
+        "A2": 64798,
+        "B": 64797
+      },
+      "arms": {
+        "A": {
+          "official": 39984,
+          "V": 1010,
+          "O": 12598,
+          "material": 1980,
+          "colour_rounded": 38003,
+          "raw_E": 3.8003265308266427,
+          "board_sha256": "fdfcceb97c0436d456dbc5fa594315b9954a3533aac701b8ecf36fd2646c7048",
+          "T_margin": 21223
+        },
+        "A2": {
+          "official": 64798,
+          "V": 1008,
+          "O": 9695,
+          "material": 1584,
+          "colour_rounded": 63213,
+          "raw_E": 6.321290114598094,
+          "board_sha256": "f4d4c23cca9a17ec358adee1ae50f2f8093d3f1e10cb4683aa04dc9914c4a25e",
+          "T_margin": 24126
+        },
+        "B": {
+          "official": 64797,
+          "V": 1008,
+          "O": 9653,
+          "material": 1584,
+          "colour_rounded": 63212,
+          "raw_E": 6.321231879876967,
+          "board_sha256": "bda23263f58e25d8c6c5dedfe2dfe68592e260b02f30d3a35b64dbe73f7a308f",
+          "T_margin": 24168
+        }
+      }
+    },
+    {
+      "id": "K20-D0-N3",
+      "K": 20,
+      "D": 40,
+      "D_band": 0,
+      "T": 31422,
+      "batch": 3,
+      "input_sha256": "3ee0e6e896b34380e17c27064aa11d43431a47224993e1fded4025fbffd05b5b",
+      "status": "verified",
+      "absolute": {
+        "A": 40988,
+        "A2": 65634,
+        "B": 65634
+      },
+      "arms": {
+        "A": {
+          "official": 40988,
+          "V": 1008,
+          "O": 12597,
+          "material": 320,
+          "colour_rounded": 40667,
+          "raw_E": 4.066747177268553,
+          "board_sha256": "da78bc5076488dbd9efef8cc8c7e6d1d3b4704b17ff29a159a7f6c27e73bac3f",
+          "T_margin": 18825
+        },
+        "A2": {
+          "official": 65634,
+          "V": 1007,
+          "O": 9668,
+          "material": 280,
+          "colour_rounded": 65353,
+          "raw_E": 6.5353056962506475,
+          "board_sha256": "d3744739b4a869826dc2f988eabcfcb27fec00f09c2666ee52a43f86f1ad584d",
+          "T_margin": 21754
+        },
+        "B": {
+          "official": 65634,
+          "V": 1007,
+          "O": 9668,
+          "material": 280,
+          "colour_rounded": 65353,
+          "raw_E": 6.5353056962506475,
+          "board_sha256": "d3744739b4a869826dc2f988eabcfcb27fec00f09c2666ee52a43f86f1ad584d",
+          "T_margin": 21754
+        }
+      }
+    },
+    {
+      "id": "K19-D2-N3",
+      "K": 19,
+      "D": 3980,
+      "D_band": 2,
+      "T": 28454,
+      "batch": 3,
+      "input_sha256": "e96e00b043cf8e6472e6dd79ba27b394c0cb3ddf9c9e49bc8ec610c21c103006",
+      "status": "verified",
+      "absolute": {
+        "A": 79767,
+        "A2": 89270,
+        "B": 80040
+      },
+      "arms": {
+        "A": {
+          "official": 79767,
+          "V": 1010,
+          "O": 12540,
+          "material": 39800,
+          "colour_rounded": 39966,
+          "raw_E": 3.9966002594434116,
+          "board_sha256": "267990232ab0775f4715544613c5019528c25ff70a1753d42550b09e8c50d50e",
+          "T_margin": 15914
+        },
+        "A2": {
+          "official": 89270,
+          "V": 1008,
+          "O": 9661,
+          "material": 31840,
+          "colour_rounded": 57429,
+          "raw_E": 5.742863716509332,
+          "board_sha256": "dc4aa471b8392134490c383ea20e60776e2f6656f313f2de7e5cd35b7ed6a8f5",
+          "T_margin": 18793
+        },
+        "B": {
+          "official": 80040,
+          "V": 1005,
+          "O": 9643,
+          "material": 19900,
+          "colour_rounded": 60139,
+          "raw_E": 6.013896289932165,
+          "board_sha256": "c003eb6b59a5f120337dbd2bff84b45fcb32b97154f62242f553d123fc58507d",
+          "T_margin": 18811
+        }
+      }
+    },
+    {
+      "id": "K19-D1-N3",
+      "K": 19,
+      "D": 529,
+      "D_band": 1,
+      "T": 20043,
+      "batch": 3,
+      "input_sha256": "a015fd16980989c31c27436995239fdd059dfe422e0867bf7305ba22be5cc7e5",
+      "status": "verified",
+      "absolute": {
+        "A": 139859,
+        "A2": 75326,
+        "B": 74380
+      },
+      "arms": {
+        "A": {
+          "official": 139859,
+          "V": 1006,
+          "O": 9582,
+          "material": 3174,
+          "colour_rounded": 136684,
+          "raw_E": 13.668406922784383,
+          "board_sha256": "3b78aa970ea2a4833a581a8e14ae84e3e48474fb95d4af3528f175a6df19f71d",
+          "T_margin": 10461
+        },
+        "A2": {
+          "official": 75326,
+          "V": 1008,
+          "O": 9672,
+          "material": 4232,
+          "colour_rounded": 71093,
+          "raw_E": 7.109305456908868,
+          "board_sha256": "8e714574b69cf598f6cae16a9d9bc309693cfcd2c7104f61ada155c3311d5147",
+          "T_margin": 10371
+        },
+        "B": {
+          "official": 74380,
+          "V": 1007,
+          "O": 9637,
+          "material": 3703,
+          "colour_rounded": 70676,
+          "raw_E": 7.067587479503668,
+          "board_sha256": "2fa26b101f7f069babdbda4065b2ebaf7cbb324427bbc4546c3f47458d896955",
+          "T_margin": 10406
+        }
+      }
+    },
+    {
+      "id": "K19-D0-N3",
+      "K": 19,
+      "D": 11,
+      "D_band": 0,
+      "T": 21386,
+      "batch": 3,
+      "input_sha256": "814afa0ed95cd46bf456fab0c9a75801db703c870131b3b0f6d9069137355ae0",
+      "status": "verified",
+      "absolute": {
+        "A": 97150,
+        "A2": 55887,
+        "B": 55717
+      },
+      "arms": {
+        "A": {
+          "official": 97150,
+          "V": 1006,
+          "O": 10602,
+          "material": 66,
+          "colour_rounded": 97083,
+          "raw_E": 9.70829201852303,
+          "board_sha256": "cd88bac66cf7e2cdc58c4f56fb645274c7cc575089571a4fe36844315ddccc2f",
+          "T_margin": 10784
+        },
+        "A2": {
+          "official": 55887,
+          "V": 1009,
+          "O": 9643,
+          "material": 99,
+          "colour_rounded": 55787,
+          "raw_E": 5.578714488292482,
+          "board_sha256": "dc59a8a21deb742d1508b6af309343d55e8e9d266de65a45bc864923e2d59c4b",
+          "T_margin": 11743
+        },
+        "B": {
+          "official": 55717,
+          "V": 1008,
+          "O": 9683,
+          "material": 88,
+          "colour_rounded": 55628,
+          "raw_E": 5.5628023144080245,
+          "board_sha256": "eed17135bfac5b5b3a3352b67c158cd33a9a52051557071b93e4840751d7f61e",
+          "T_margin": 11703
+        }
+      }
+    },
+    {
+      "id": "K19-D0-N4",
+      "K": 19,
+      "D": 47,
+      "D_band": 0,
+      "T": 42667,
+      "batch": 4,
+      "input_sha256": "3a87d167c18798c4b89e78be3470ead783c68dc639e25647cf4fbad9cbb8d74b",
+      "status": "verified",
+      "absolute": {
+        "A": 42876,
+        "A2": 66749,
+        "B": 66749
+      },
+      "arms": {
+        "A": {
+          "official": 42876,
+          "V": 1006,
+          "O": 12561,
+          "material": 282,
+          "colour_rounded": 42593,
+          "raw_E": 4.259264606168093,
+          "board_sha256": "a5a389f965bc97f27031ea9fb75f2ee8d6c8df1be6c5efc14388674c79450680",
+          "T_margin": 30106
+        },
+        "A2": {
+          "official": 66749,
+          "V": 1009,
+          "O": 9691,
+          "material": 423,
+          "colour_rounded": 66325,
+          "raw_E": 6.632519357635186,
+          "board_sha256": "bdac992b0ac97d8a232618b664d7535a7e77219eae3188d12f04c01964125fde",
+          "T_margin": 32976
+        },
+        "B": {
+          "official": 66749,
+          "V": 1009,
+          "O": 9691,
+          "material": 423,
+          "colour_rounded": 66325,
+          "raw_E": 6.632519357635186,
+          "board_sha256": "bdac992b0ac97d8a232618b664d7535a7e77219eae3188d12f04c01964125fde",
+          "T_margin": 32976
+        }
+      }
+    },
+    {
+      "id": "K19-D1-N4",
+      "K": 19,
+      "D": 527,
+      "D_band": 1,
+      "T": 37083,
+      "batch": 4,
+      "input_sha256": "73579dcad2de03ed5c30894fd9e35ea00c22e100ad0dd99b84040eb242742816",
+      "status": "verified",
+      "absolute": {
+        "A": 41878,
+        "A2": 53543,
+        "B": 53543
+      },
+      "arms": {
+        "A": {
+          "official": 41878,
+          "V": 1007,
+          "O": 12412,
+          "material": 3689,
+          "colour_rounded": 38188,
+          "raw_E": 3.8187949535660812,
+          "board_sha256": "1f6bed6fef5318d2a664eca13fdcde3a0827e7f0e87e86f1138bece1d659bd3b",
+          "T_margin": 24671
+        },
+        "A2": {
+          "official": 53543,
+          "V": 1006,
+          "O": 9635,
+          "material": 3162,
+          "colour_rounded": 50380,
+          "raw_E": 5.0379854206550245,
+          "board_sha256": "5f61893ff418512a6e0ec4beb3ac3bb29b19c49efb28f8fc25ab000389c96cc2",
+          "T_margin": 27448
+        },
+        "B": {
+          "official": 53543,
+          "V": 1006,
+          "O": 9635,
+          "material": 3162,
+          "colour_rounded": 50380,
+          "raw_E": 5.0379854206550245,
+          "board_sha256": "5f61893ff418512a6e0ec4beb3ac3bb29b19c49efb28f8fc25ab000389c96cc2",
+          "T_margin": 27448
+        }
+      }
+    },
+    {
+      "id": "K19-D2-N4",
+      "K": 19,
+      "D": 6903,
+      "D_band": 2,
+      "T": 40961,
+      "batch": 4,
+      "input_sha256": "1e0dbf32c260e3d29db0e7f2a896918e6f37e217db7bbc81d332c002ffafa796",
+      "status": "verified",
+      "absolute": {
+        "A": 82640,
+        "A2": 94184,
+        "B": 94184
+      },
+      "arms": {
+        "A": {
+          "official": 82640,
+          "V": 1007,
+          "O": 12497,
+          "material": 48321,
+          "colour_rounded": 34318,
+          "raw_E": 3.431752016989368,
+          "board_sha256": "1c504f9693fe9368736905a99cc08ddefe2cacd16ec76c7746fde8dbce26bb13",
+          "T_margin": 28464
+        },
+        "A2": {
+          "official": 94184,
+          "V": 1006,
+          "O": 9672,
+          "material": 41418,
+          "colour_rounded": 52765,
+          "raw_E": 5.276481686519368,
+          "board_sha256": "23032ac798ffafb983d0327175cefd304c62d53aefd3e6c033b7e0d426244719",
+          "T_margin": 31289
+        },
+        "B": {
+          "official": 94184,
+          "V": 1006,
+          "O": 9672,
+          "material": 41418,
+          "colour_rounded": 52765,
+          "raw_E": 5.276481686519368,
+          "board_sha256": "23032ac798ffafb983d0327175cefd304c62d53aefd3e6c033b7e0d426244719",
+          "T_margin": 31289
+        }
+      }
+    },
+    {
+      "id": "K20-D0-N4",
+      "K": 20,
+      "D": 99,
+      "D_band": 0,
+      "T": 21430,
+      "batch": 4,
+      "input_sha256": "48f7292cf1e046266afdc31b3a72da16d75fe06ec6c06206b992dd00f5bf7c34",
+      "status": "verified",
+      "absolute": {
+        "A": 102214,
+        "A2": 62893,
+        "B": 62893
+      },
+      "arms": {
+        "A": {
+          "official": 102214,
+          "V": 1007,
+          "O": 10837,
+          "material": 693,
+          "colour_rounded": 101520,
+          "raw_E": 10.151976226312547,
+          "board_sha256": "7600e28fd1811ffd834c46e22b932ac8a3418f976bb35d45d1761c0b399d2b62",
+          "T_margin": 10593
+        },
+        "A2": {
+          "official": 62893,
+          "V": 1008,
+          "O": 9621,
+          "material": 792,
+          "colour_rounded": 62100,
+          "raw_E": 6.209954177954446,
+          "board_sha256": "7d0e4a7ef39dc891d327bba60d5aee206fcc8c9aaac9d18f67a16d3aac79f9bf",
+          "T_margin": 11809
+        },
+        "B": {
+          "official": 62893,
+          "V": 1008,
+          "O": 9621,
+          "material": 792,
+          "colour_rounded": 62100,
+          "raw_E": 6.209954177954446,
+          "board_sha256": "7d0e4a7ef39dc891d327bba60d5aee206fcc8c9aaac9d18f67a16d3aac79f9bf",
+          "T_margin": 11809
+        }
+      }
+    },
+    {
+      "id": "K20-D1-N4",
+      "K": 20,
+      "D": 483,
+      "D_band": 1,
+      "T": 36203,
+      "batch": 4,
+      "input_sha256": "5b22e0fa878c72b748177b15846b1c8955e821f606e6d35a60e910254695c73b",
+      "status": "verified",
+      "absolute": {
+        "A": 45822,
+        "A2": 80087,
+        "B": 79731
+      },
+      "arms": {
+        "A": {
+          "official": 45822,
+          "V": 1008,
+          "O": 12591,
+          "material": 3864,
+          "colour_rounded": 41957,
+          "raw_E": 4.195741434478258,
+          "board_sha256": "9f6a1689a39d1270ddd9ad3cb8df9166dba2ce6630c0063f7532d02cd265a367",
+          "T_margin": 23612
+        },
+        "A2": {
+          "official": 80087,
+          "V": 1008,
+          "O": 9664,
+          "material": 3864,
+          "colour_rounded": 76222,
+          "raw_E": 7.62215747512347,
+          "board_sha256": "082b473c54bf6affcc22abff2d74588c9e7f1fc2be6d70e5e112c29432a5d8cb",
+          "T_margin": 26539
+        },
+        "B": {
+          "official": 79731,
+          "V": 1007,
+          "O": 9626,
+          "material": 3381,
+          "colour_rounded": 76349,
+          "raw_E": 7.634873283816943,
+          "board_sha256": "ca906617de54b15aa39643bbe945d42a9fc8656980e7c31979e2912d6561d425",
+          "T_margin": 26577
+        }
+      }
+    },
+    {
+      "id": "K20-D2-N4",
+      "K": 20,
+      "D": 6696,
+      "D_band": 2,
+      "T": 19403,
+      "batch": 4,
+      "input_sha256": "8f20247b7230d5295a0d87db7e6dd1f7be5939c95989055145f1ccadf17c40d9",
+      "status": "verified",
+      "absolute": {
+        "A": 147047,
+        "A2": 120434,
+        "B": 86742
+      },
+      "arms": {
+        "A": {
+          "official": 147047,
+          "V": 1006,
+          "O": 9557,
+          "material": 40176,
+          "colour_rounded": 106870,
+          "raw_E": 10.687027962779803,
+          "board_sha256": "199185f0c2f32e2ab3c5d40a74bf38b5726842aeb9cf8ce3bb58573ed13e4600",
+          "T_margin": 9846
+        },
+        "A2": {
+          "official": 120434,
+          "V": 1010,
+          "O": 9656,
+          "material": 66960,
+          "colour_rounded": 53473,
+          "raw_E": 5.347297741522333,
+          "board_sha256": "689cfed845b8b6b2f031e9d88a0583fdd6fb3ed78eba2336ffb5a93f2fedc3a4",
+          "T_margin": 9747
+        },
+        "B": {
+          "official": 86742,
+          "V": 1005,
+          "O": 9637,
+          "material": 33480,
+          "colour_rounded": 53261,
+          "raw_E": 5.326133663683364,
+          "board_sha256": "f33d909b4b6aeeee0d036c786f169af370117629a831693906c94e25128a2669",
+          "T_margin": 9766
+        }
+      }
+    },
+    {
+      "id": "K20-D2-N5",
+      "K": 20,
+      "D": 1301,
+      "D_band": 2,
+      "T": 30530,
+      "batch": 5,
+      "input_sha256": "b9dcebde07f28995dec6d966fe8defa4d4c17426aad4436b4877e56542f58be3",
+      "status": "verified",
+      "absolute": {
+        "A": 48558,
+        "A2": 77864,
+        "B": 73742
+      },
+      "arms": {
+        "A": {
+          "official": 48558,
+          "V": 1007,
+          "O": 12618,
+          "material": 9107,
+          "colour_rounded": 39450,
+          "raw_E": 3.9450094074042794,
+          "board_sha256": "5036ffff59e34961fcb86a9c460c2a723a5f2c068dbd021f0d837791317ba419",
+          "T_margin": 17912
+        },
+        "A2": {
+          "official": 77864,
+          "V": 1009,
+          "O": 9629,
+          "material": 11709,
+          "colour_rounded": 66154,
+          "raw_E": 6.6154170772102106,
+          "board_sha256": "5b76c2914b9cbd1b0eaf366539219def1d00be802c60ff84d50f9ced100e038a",
+          "T_margin": 20901
+        },
+        "B": {
+          "official": 73742,
+          "V": 1004,
+          "O": 9613,
+          "material": 5204,
+          "colour_rounded": 68537,
+          "raw_E": 6.853690926660304,
+          "board_sha256": "dd7cc2923346c478511cbcbeb5940bd4987ec6f386e9260aacf20ee128f4e23a",
+          "T_margin": 20917
+        }
+      }
+    },
+    {
+      "id": "K20-D1-N5",
+      "K": 20,
+      "D": 321,
+      "D_band": 1,
+      "T": 61259,
+      "batch": 5,
+      "input_sha256": "211ad60ddb5048a731d6535d7b65b26edc3dae2937682f0a09823b979b8c90ae",
+      "status": "verified",
+      "absolute": {
+        "A": 41650,
+        "A2": 64145,
+        "B": 62175
+      },
+      "arms": {
+        "A": {
+          "official": 41650,
+          "V": 1009,
+          "O": 12461,
+          "material": 2889,
+          "colour_rounded": 38760,
+          "raw_E": 3.8759672557374736,
+          "board_sha256": "4e5c767843bf9d29a635520b936c3ba996e52eee54f29a506a51788e0770692e",
+          "T_margin": 48798
+        },
+        "A2": {
+          "official": 64145,
+          "V": 1008,
+          "O": 9639,
+          "material": 2568,
+          "colour_rounded": 61576,
+          "raw_E": 6.157554801936202,
+          "board_sha256": "0ffe02f62aa00b02d8a949fd34c8771e416c7112f7e703839a49f1e384b56d3c",
+          "T_margin": 51620
+        },
+        "B": {
+          "official": 62175,
+          "V": 1006,
+          "O": 9656,
+          "material": 1926,
+          "colour_rounded": 60248,
+          "raw_E": 6.024773961325273,
+          "board_sha256": "580eb80aeb141de160402771846faccd5f30a10c35516a2d674a6f538bd07674",
+          "T_margin": 51603
+        }
+      }
+    },
+    {
+      "id": "K20-D0-N5",
+      "K": 20,
+      "D": 28,
+      "D_band": 0,
+      "T": 60059,
+      "batch": 5,
+      "input_sha256": "057960fd5a8b467cefac9035c653d3e8931e3c3d92a4dbff392fa93a54adf343",
+      "status": "verified",
+      "absolute": {
+        "A": 39019,
+        "A2": 63363,
+        "B": 63087
+      },
+      "arms": {
+        "A": {
+          "official": 39019,
+          "V": 1010,
+          "O": 12603,
+          "material": 280,
+          "colour_rounded": 38738,
+          "raw_E": 3.8738058063412195,
+          "board_sha256": "762cf713a1c0884d405076e0699b1228eb06ae9448d531ca1e1f4ad2181963bf",
+          "T_margin": 47456
+        },
+        "A2": {
+          "official": 63363,
+          "V": 1005,
+          "O": 9672,
+          "material": 140,
+          "colour_rounded": 63222,
+          "raw_E": 6.322196423183239,
+          "board_sha256": "f2c38793746a15b36d7ad011b8f1cb3930d6b17d747b664e8f4b8597a20bc8d0",
+          "T_margin": 50387
+        },
+        "B": {
+          "official": 63087,
+          "V": 1008,
+          "O": 9642,
+          "material": 224,
+          "colour_rounded": 62862,
+          "raw_E": 6.286169757392219,
+          "board_sha256": "df9a8c0575ef2bbc098e60dd90fe5bd9c5338968f2ef6c6267b1245bc4e2706e",
+          "T_margin": 50417
+        }
+      }
+    },
+    {
+      "id": "K19-D2-N5",
+      "K": 19,
+      "D": 1410,
+      "D_band": 2,
+      "T": 39661,
+      "batch": 5,
+      "input_sha256": "78dec568b59380dd13ec84fdad5762f31797d84c8baf6f76795de172b10dcedd",
+      "status": "verified",
+      "absolute": {
+        "A": 52058,
+        "A2": 71191,
+        "B": 71191
+      },
+      "arms": {
+        "A": {
+          "official": 52058,
+          "V": 1008,
+          "O": 12439,
+          "material": 11280,
+          "colour_rounded": 40777,
+          "raw_E": 4.077722737656997,
+          "board_sha256": "12ca31514ea79d74c214eeb6163053deb450c586e1ead2f54223e41fabe0c019",
+          "T_margin": 27222
+        },
+        "A2": {
+          "official": 71191,
+          "V": 1006,
+          "O": 9664,
+          "material": 8460,
+          "colour_rounded": 62730,
+          "raw_E": 6.272962475392949,
+          "board_sha256": "a404078db8529cd6bc15486524ec618be0bf94f76ca284b5b08a5a51cd96655c",
+          "T_margin": 29997
+        },
+        "B": {
+          "official": 71191,
+          "V": 1006,
+          "O": 9664,
+          "material": 8460,
+          "colour_rounded": 62730,
+          "raw_E": 6.272962475392949,
+          "board_sha256": "a404078db8529cd6bc15486524ec618be0bf94f76ca284b5b08a5a51cd96655c",
+          "T_margin": 29997
+        }
+      }
+    },
+    {
+      "id": "K19-D1-N5",
+      "K": 19,
+      "D": 732,
+      "D_band": 1,
+      "T": 16572,
+      "batch": 5,
+      "input_sha256": "838bacc4c900e26e9778e5535bcad2ce11b6661da9591a02e299b385ac68a69a",
+      "status": "verified",
+      "absolute": {
+        "A": 166260,
+        "A2": 66073,
+        "B": 64774
+      },
+      "arms": {
+        "A": {
+          "official": 166260,
+          "V": 1004,
+          "O": 2023,
+          "material": 2928,
+          "colour_rounded": 163331,
+          "raw_E": 16.33307023011856,
+          "board_sha256": "f738eadab20efa0ea8b8c963e3ca7e94c60fd77a9e7ca6ab932b7d2411a59834",
+          "T_margin": 14549
+        },
+        "A2": {
+          "official": 66073,
+          "V": 1008,
+          "O": 9605,
+          "material": 5856,
+          "colour_rounded": 60216,
+          "raw_E": 6.02159589420459,
+          "board_sha256": "d394fe52ac5afa718a4f026b6d0cf5375b0a71841baae44ef33a42d482f52454",
+          "T_margin": 6967
+        },
+        "B": {
+          "official": 64774,
+          "V": 1006,
+          "O": 9653,
+          "material": 4392,
+          "colour_rounded": 60381,
+          "raw_E": 6.038126492899565,
+          "board_sha256": "786eacf0fa307e9430d332617b9773731d46364425a20e682a19b23213900d01",
+          "T_margin": 6919
+        }
+      }
+    },
+    {
+      "id": "K19-D0-N5",
+      "K": 19,
+      "D": 69,
+      "D_band": 0,
+      "T": 34110,
+      "batch": 5,
+      "input_sha256": "017e78f048ee80fec8b3cb8ca99e103c005fe51a4e1264ebe93b29035958dca9",
+      "status": "verified",
+      "absolute": {
+        "A": 42138,
+        "A2": 60515,
+        "B": 60515
+      },
+      "arms": {
+        "A": {
+          "official": 42138,
+          "V": 1011,
+          "O": 12517,
+          "material": 759,
+          "colour_rounded": 41378,
+          "raw_E": 4.1378190143136395,
+          "board_sha256": "f946bdf5de64bbf8206be4cbcf05a416576e8e24c575e9ef350275ec5e89cd36",
+          "T_margin": 21593
+        },
+        "A2": {
+          "official": 60515,
+          "V": 1008,
+          "O": 9655,
+          "material": 552,
+          "colour_rounded": 59962,
+          "raw_E": 5.996189674178519,
+          "board_sha256": "625af2e8a24d9bf89a84ea891ba90c4a07f0ba4b0246d490558f3e979a5c51ae",
+          "T_margin": 24455
+        },
+        "B": {
+          "official": 60515,
+          "V": 1008,
+          "O": 9655,
+          "material": 552,
+          "colour_rounded": 59962,
+          "raw_E": 5.996189674178519,
+          "board_sha256": "625af2e8a24d9bf89a84ea891ba90c4a07f0ba4b0246d490558f3e979a5c51ae",
+          "T_margin": 24455
+        }
+      }
+    }
+  ]
+}
