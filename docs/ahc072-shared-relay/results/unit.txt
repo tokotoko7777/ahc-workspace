@@ -1,0 +1,11 @@
+witness setup+teardown: 1 service 3->4, 2 services 6->6, 3 services 9->8
+witness 3-service ordered exact rejoin
+3 2 0 R 1
+2 3 0 D 1
+3 3 2 R 3
+3 4 0 L 1
+3 3 2 D 3
+4 3 0 U 1
+3 3 2 U 3
+3 3 1 L 1
+literal fixed-packet 201 random boards, finite enhanced 7, blocked generation steps 1; order, premature landing-cap, normalized departure agree
