@@ -1,0 +1,85 @@
+{
+  "scope": "exactly five already measured cases; no generator, timing comparison, unused cases, or official standings",
+  "cases": [
+    {
+      "case": "20-1",
+      "K": 20,
+      "order": [
+        "per-mask",
+        "unique-tapes"
+      ]
+    },
+    {
+      "case": "20-2",
+      "K": 19,
+      "order": [
+        "unique-tapes",
+        "per-mask"
+      ]
+    },
+    {
+      "case": "21-0",
+      "K": 19,
+      "order": [
+        "per-mask",
+        "unique-tapes"
+      ]
+    },
+    {
+      "case": "21-1",
+      "K": 20,
+      "order": [
+        "unique-tapes",
+        "per-mask"
+      ]
+    },
+    {
+      "case": "21-2",
+      "K": 19,
+      "order": [
+        "per-mask",
+        "unique-tapes"
+      ]
+    }
+  ],
+  "cpu_affinity": [
+    6
+  ],
+  "quantum": 19,
+  "H": 1000,
+  "mixed_colour_limit": 17,
+  "pool_slots": 20,
+  "solver": {
+    "oracle": "masked-kd",
+    "cpu_limit_seconds": 12,
+    "wall_kill_seconds": 22,
+    "primary": "per-mask",
+    "check": "unique-tapes"
+  },
+  "renderer": {
+    "cpu_limit_seconds": 3,
+    "wall_kill_seconds": 8
+  },
+  "independent": {
+    "cpu_limit_seconds": 3,
+    "wall_kill_seconds": 8
+  },
+  "official_vis": {
+    "cpu_limit_seconds": 3,
+    "wall_kill_seconds": 8
+  },
+  "total_children_cpu_limit_seconds": 165,
+  "outer_wall_limit_seconds": 180,
+  "outer_force_kill_grace_seconds": 4,
+  "solver_source_sha256": "9beb4b3793aabefe8068505c033dbffe831a373151a45dc84aaf25fa06cb9870",
+  "solver_binary_sha256": "90b8930c2a4de5ac2232daaa755d224d666a00c80e82a68f440070665f7d1e7e",
+  "prior_A_case_correspondence_sha256": "05a34f1eb31832f3867e9c3e58884128842a1d445e1d12a0cbe6a36449580587",
+  "prior_A_official_csv_sha256": "1d07b0dc12cb12ac6a1c1d32bce90685879b50554dc88beff6847993cb343e40",
+  "renderer_artifacts": {
+    "study_pool_q19.py": "54c1752c6553017e224b62034eb28731c127adcd00b3c592e46f73b471f0bcde",
+    "matched_pool48.py": "f2c4f0f8a393d7b0d9ad0a63bd7eed2e3585ced2235cd759f0c43231d19295dc",
+    "reusable_wells48.py": "050c5a4214b2890f0f106818b894d8addaff5e18f19bc7e970253bc1e5ce15a9",
+    "replay_q19_exact": "1becea312a690becbb4e993483b61ff1c1f270c8886da5cbf60034691001e982"
+  },
+  "official_vis_sha256": "8be0b5885eb0a13bf7114f5d2e0b0f84e62632b312a7fe16a06b2a5c5b02a102"
+}
