@@ -2737,3 +2737,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC056／壁で止まる方向命令を規則として共有](https://github.com/tokotoko7777/ahc-workspace/tree/6661a8ad5a77b09d91056d21e68e46e4e0d3b84e/docs/ahc056-wall-alias-artificial)：固定最短10手・上限11手の人工で (C+Q=4)、無停止・S停止を全列挙した厳密対照は5、既存40位固定コンパイラは6。壁を開けると同じ指示が実移動して目標を取りこぼす負例も独立確認。単一人工の仕組み確認のみ。次は候補数をそろえ対称コピーに依らない検証を事前固定。
 - [AHC017／二日の厳密枝刈り](https://github.com/tokotoko7777/ahc-workspace/tree/e858bac5a974664f615486a00e5165204256b47e/docs/ahc017-bad-day-bicolor-toy-publication)：人工15盤・225結果を独立Floydと照合、誤刈り0。真値の評価を103→78に削減したが、標本を含む総最短路回数は1,708→1,722で増加。強い順の旧と真葉2枚で15/15同点、速度・得点の採用なし。6辺の456→396は人工で表現力が広がる証人。14位相当を保持。
+
+### 12月18日 1:15 JST：同じ対照で残ったもの
+
+- [AHC017／短縮できる始終点で交換候補を選ぶ](https://github.com/tokotoko7777/ahc-workspace/tree/7cb1f84f19d08706868a6fe556cdf0212201ee78/docs/ahc017-endpoint-potential-rectangles-toy-publication)：人工8盤、各腕同じ真値9評価/154全点探索。612の正の短縮証拠は独立Floyd一致。旧比1勝7同、並行入口で1113→793。端点SSSP36とソートの追加費用あり。受入側悪化や近道を塞いだ場合を拒否。同時間の得点は未検証、14位相当維持。
+- [AHC045／異サイズの枝交換](https://github.com/tokotoko7777/ahc-workspace/tree/a41bdc55fc0f5f07a5168c64d7fc0507a8fe328c/docs/ahc045-weighted-root-cut-artificial)：偽の厳密証明0。人工格子720のうち真に短縮する32件も、公開情報から確証が立たず旧保持。格子で採用0。[旧62位版の残り枠](https://github.com/tokotoko7777/ahc-workspace/tree/7b00cb391f98d90d8d41d1bd073b1e8b604d12c3/docs/ahc045-weighted-root-availability)は後段全終了後に5都市を聞ける上限580/3,000で、候補枝・証明・残り時間は不明。62位相当保持。
+- [AHC056／壁向き規則の挿入場所](https://github.com/tokotoko7777/ahc-workspace/tree/655a651936bbdbfe4afedd2764054c3fd9cd4a76/docs/ahc056-wall-alias-site-artificial)：人工96、固定438枠ずつで旧457→案452。余裕の小さい時の合法な旧出力も保持する強い基準では455→452となり、勝ちは折れ木1機構のみ。外周環が厳密勝ちではなくなるので、自然への条件を満たさず実装採用なし。40位相当保持。
