@@ -2694,3 +2694,5 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC048／480ms人工試験](https://github.com/tokotoko7777/ahc-workspace/tree/f5c2f4e5795a815833b8406fce1bf03f3d16f259/docs/ahc048-q20-morton-timed-artificial)：人工6本で探索完走は旧4→Morton＋待機条件撤廃6、全証明は0→2。2本は同点で採用なし。非単色4本は微量塗料の混合の証明で停止。公式Rust採点器の演算順を確認し、ゼロ近傍も合法性・丸めを証明できる場合だけ通す案を検証中。自然ケース未発行、正式105位相当は変更なし。
 - [AHC048／汎用索引の構築融合](https://github.com/tokotoko7777/ahc-workspace/tree/e5c75fe03cb8bca73d4be875ddae9bd71ce50db2/docs/ahc048-morton-stream-timing)：人工6本で索引動作を照合し、固定192起動で測定。通常入力の構築は分離型比+4.679%遅く、汎用ヘッダは変更しない。
 - [AHC054／枝口の初視認まで保留](https://github.com/tokotoko7777/ahc-workspace/tree/9c09ab45a7317228e6de8d73424bc4ed30a71847/docs/ahc054-deferred-branch-mouth)：公開観測だけの人工テープ96本と5!の順列から得られる42条件付き履歴を照合。候補が初めて見える前後を分ける手法の人工確認のみ。正式265位相当は変更なし。
+
+- [AHC066／実行姿勢だけを保つマクロ短縮](https://github.com/tokotoko7777/ahc-workspace/tree/0449ee373e638643addd89712d16faa279d6f698/docs/ahc066-pose-contract-design)：積BFSと独立全列挙の人工4,235件が一致。実3姿勢を保つ5→3は元語の単純削除では得られない。別盤では固定置換35→34キー、新しいP辺も再探索すると33。祖先マクロと打切りの反例を併記。正式298位相当の版やソルバは未変更。
