@@ -1,0 +1,708 @@
+stage/K4_DUAL_DEV_PROTOCOL.md: OK
+stage/k4_dual.inc: OK
+stage/mk_k4_dual.py: OK
+stage/select_k4_dual_natural.py: OK
+stage/cases.py: OK
+stage/run_k4_dual.py: OK
+stage/k4_dual_gate.py: OK
+stage/run_k4_dual.sh: OK
+stage/strip_path.hpp: OK
+stage/path_cross48.hpp: OK
+stage/tetra48.hpp: OK
+stage/replay.py: OK
+stage/render_replay.py: OK
+run/render_only.cpp: OK
+run/k4_dual.cpp: OK
+bin/render_only: OK
+bin/k4_dual: OK
+official/tools/target/release/gen: OK
+official/tools/target/release/vis: OK
+run/k4-dual-nat-pool/meta.csv: OK
+run/k4-dual-nat-pool/seeds.txt: OK
+run/k4-dual-nat/meta.csv: OK
+run/k4-dual-wide/meta.csv: OK
+run/k4-dual-boundary/meta.csv: OK
+run/k4-dual-short/meta.csv: OK
+run/k4-dual-edge/meta.csv: OK
+run/k4-dual-other5/meta.csv: OK
+run/k4-dual-other13/meta.csv: OK
+k4-dual-nat.0000.A 193201 2.3223 193201 0
+k4-dual-nat.0000.B 193201 2.3261 193201 0
+k4-dual-nat.0000.C 88622 2.3247 193201 19
+k4-dual-nat.0000.D 45684 2.3357 193201 38
+k4-dual-wide.0000.B 353781 2.3354 353781 0
+k4-dual-wide.0000.C 149731 2.3394 353781 19
+k4-dual-wide.0000.D 82064 2.3372 353781 38
+k4-dual-wide.0000.A 353781 2.3396 353781 0
+k4-dual-boundary.0000.C 125321 2.353 259212 19
+k4-dual-boundary.0000.D 69742 2.3763 259212 38
+k4-dual-boundary.0000.A 259212 2.3412 259212 0
+k4-dual-boundary.0000.B 259212 2.3399 259212 0
+k4-dual-short.0000.D 370366 2.3345 370366 0
+k4-dual-short.0000.A 370366 2.3427 370366 0
+k4-dual-short.0000.B 370366 2.3356 370366 0
+k4-dual-short.0000.C 370366 2.3341 370366 0
+k4-dual-edge.0000.A 229575 2.3096 229575 0
+k4-dual-edge.0000.B 229575 2.3091 229575 0
+k4-dual-edge.0000.C 229575 2.3104 229575 0
+k4-dual-edge.0000.D 229575 2.3077 229575 0
+k4-dual-other5.0000.B 222823 2.3048 222823 0
+k4-dual-other5.0000.C 222823 2.3031 222823 0
+k4-dual-other5.0000.D 222823 2.3011 222823 0
+k4-dual-other5.0000.A 222823 2.3001 222823 0
+k4-dual-other13.0000.C 141968 2.3141 141968 0
+k4-dual-other13.0000.D 141968 2.3206 141968 0
+k4-dual-other13.0000.A 141968 2.315 141968 0
+k4-dual-other13.0000.B 141968 2.316 141968 0
+k4-dual-nat.0001.D 92225 2.3096 356688 38
+k4-dual-nat.0001.A 356688 2.3032 356688 0
+k4-dual-nat.0001.B 356688 2.3022 356688 0
+k4-dual-nat.0001.C 183430 2.3034 356688 19
+k4-dual-wide.0001.A 313658 2.3315 313658 0
+k4-dual-wide.0001.B 313658 2.3373 313658 0
+k4-dual-wide.0001.C 128638 2.3263 313658 19
+k4-dual-wide.0001.D 73359 2.3294 313658 38
+k4-dual-boundary.0001.B 384998 2.3257 384998 0
+k4-dual-boundary.0001.C 160873 2.3264 384998 19
+k4-dual-boundary.0001.D 91505 2.3305 384998 38
+k4-dual-boundary.0001.A 384998 2.3256 384998 0
+k4-dual-short.0001.C 119211 2.3028 119211 0
+k4-dual-short.0001.D 119211 2.3001 119211 0
+k4-dual-short.0001.A 119211 2.3117 119211 0
+k4-dual-short.0001.B 119211 2.302 119211 0
+k4-dual-edge.0001.D 210712 2.3311 210712 0
+k4-dual-edge.0001.A 210712 2.3582 210712 0
+k4-dual-edge.0001.B 210712 2.3286 210712 0
+k4-dual-edge.0001.C 210712 2.3335 210712 0
+k4-dual-nat.0002.A 138645 2.2996 138645 0
+k4-dual-nat.0002.B 138645 2.3013 138645 0
+k4-dual-nat.0002.C 61337 2.3004 138645 19
+k4-dual-nat.0002.D 28891 2.3099 138645 38
+k4-dual-wide.0002.B 235937 2.3327 235937 0
+k4-dual-wide.0002.C 109574 2.328 235937 19
+k4-dual-wide.0002.D 56146 2.3379 235937 38
+k4-dual-wide.0002.A 235937 2.3275 235937 0
+k4-dual-boundary.0002.C 93816 2.305 182467 19
+k4-dual-boundary.0002.D 43254 2.3047 182467 38
+k4-dual-boundary.0002.A 182467 2.3032 182467 0
+k4-dual-boundary.0002.B 182467 2.3045 182467 0
+k4-dual-nat.0009.D 73254 2.3477 300742 38
+k4-dual-nat.0009.A 300742 2.3377 300742 0
+k4-dual-nat.0009.B 300742 2.3446 300742 0
+k4-dual-nat.0009.C 145679 2.3587 300742 19
+k4-dual-nat.0012.A 224089 2.305 224089 0
+k4-dual-nat.0012.B 224089 2.3064 224089 0
+k4-dual-nat.0012.C 106350 2.309 224089 19
+k4-dual-nat.0012.D 54384 2.309 224089 38
+k4-dual-nat.0016.B 183022 2.3472 183022 0
+k4-dual-nat.0016.C 72237 2.3247 183022 19
+k4-dual-nat.0016.D 37710 2.3478 183022 38
+k4-dual-nat.0016.A 183022 2.3271 183022 0
+{
+  "D_vs_C": {
+    "base": 1425608,
+    "gain": 677390,
+    "gain_pct": 47.51586691432708,
+    "losses": 0,
+    "max_excluded": 586185,
+    "median_gain": 54353.5,
+    "ties": 0,
+    "trial": 748218,
+    "wins": 12,
+    "worst_case": "k4-dual-nat.0002",
+    "worst_dif": 32446,
+    "worst_pct": 0
+  },
+  "arms": {
+    "C": {
+      "A": {
+        "all": {
+          "base": 4421095,
+          "gain": 1700832,
+          "gain_pct": 38.47083132119984,
+          "losses": 0,
+          "max_excluded": 1476707,
+          "median_gain": 107682.0,
+          "ties": 6,
+          "trial": 2720263,
+          "wins": 12,
+          "worst_case": "k4-dual-short.0000",
+          "worst_dif": 0,
+          "worst_pct": 0
+        },
+        "eligible": {
+          "base": 3126440,
+          "gain": 1700832,
+          "gain_pct": 54.40155576310436,
+          "losses": 0,
+          "max_excluded": 1476707,
+          "median_gain": 130127.0,
+          "ties": 0,
+          "trial": 1425608,
+          "wins": 12,
+          "worst_case": "k4-dual-nat.0002",
+          "worst_dif": 77308,
+          "worst_pct": 0
+        },
+        "groups": {
+          "boundary": {
+            "base": 826677,
+            "gain": 446667,
+            "gain_pct": 54.03162299180938,
+            "losses": 0,
+            "max_excluded": 222542,
+            "median_gain": 133891,
+            "ties": 0,
+            "trial": 380010,
+            "wins": 3,
+            "worst_case": "k4-dual-boundary.0002",
+            "worst_dif": 88651,
+            "worst_pct": 0
+          },
+          "edge": {
+            "base": 440287,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 440287,
+            "wins": 0,
+            "worst_case": "k4-dual-edge.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "nat": {
+            "base": 1396387,
+            "gain": 738732,
+            "gain_pct": 52.9030992124676,
+            "losses": 0,
+            "max_excluded": 565474,
+            "median_gain": 114262.0,
+            "ties": 0,
+            "trial": 657655,
+            "wins": 6,
+            "worst_case": "k4-dual-nat.0002",
+            "worst_dif": 77308,
+            "worst_pct": 0
+          },
+          "other13": {
+            "base": 141968,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 141968,
+            "wins": 0,
+            "worst_case": "k4-dual-other13.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "other5": {
+            "base": 222823,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 222823,
+            "wins": 0,
+            "worst_case": "k4-dual-other5.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "short": {
+            "base": 489577,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 489577,
+            "wins": 0,
+            "worst_case": "k4-dual-short.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "wide": {
+            "base": 903376,
+            "gain": 515433,
+            "gain_pct": 57.05630877951152,
+            "losses": 0,
+            "max_excluded": 311383,
+            "median_gain": 185020,
+            "ties": 0,
+            "trial": 387943,
+            "wins": 3,
+            "worst_case": "k4-dual-wide.0002",
+            "worst_dif": 126363,
+            "worst_pct": 0
+          }
+        },
+        "ok": true
+      },
+      "B": {
+        "all": {
+          "base": 4421095,
+          "gain": 1700832,
+          "gain_pct": 38.47083132119984,
+          "losses": 0,
+          "max_excluded": 1476707,
+          "median_gain": 107682.0,
+          "ties": 6,
+          "trial": 2720263,
+          "wins": 12,
+          "worst_case": "k4-dual-short.0000",
+          "worst_dif": 0,
+          "worst_pct": 0
+        },
+        "eligible": {
+          "base": 3126440,
+          "gain": 1700832,
+          "gain_pct": 54.40155576310436,
+          "losses": 0,
+          "max_excluded": 1476707,
+          "median_gain": 130127.0,
+          "ties": 0,
+          "trial": 1425608,
+          "wins": 12,
+          "worst_case": "k4-dual-nat.0002",
+          "worst_dif": 77308,
+          "worst_pct": 0
+        },
+        "groups": {
+          "boundary": {
+            "base": 826677,
+            "gain": 446667,
+            "gain_pct": 54.03162299180938,
+            "losses": 0,
+            "max_excluded": 222542,
+            "median_gain": 133891,
+            "ties": 0,
+            "trial": 380010,
+            "wins": 3,
+            "worst_case": "k4-dual-boundary.0002",
+            "worst_dif": 88651,
+            "worst_pct": 0
+          },
+          "edge": {
+            "base": 440287,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 440287,
+            "wins": 0,
+            "worst_case": "k4-dual-edge.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "nat": {
+            "base": 1396387,
+            "gain": 738732,
+            "gain_pct": 52.9030992124676,
+            "losses": 0,
+            "max_excluded": 565474,
+            "median_gain": 114262.0,
+            "ties": 0,
+            "trial": 657655,
+            "wins": 6,
+            "worst_case": "k4-dual-nat.0002",
+            "worst_dif": 77308,
+            "worst_pct": 0
+          },
+          "other13": {
+            "base": 141968,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 141968,
+            "wins": 0,
+            "worst_case": "k4-dual-other13.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "other5": {
+            "base": 222823,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 222823,
+            "wins": 0,
+            "worst_case": "k4-dual-other5.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "short": {
+            "base": 489577,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 489577,
+            "wins": 0,
+            "worst_case": "k4-dual-short.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "wide": {
+            "base": 903376,
+            "gain": 515433,
+            "gain_pct": 57.05630877951152,
+            "losses": 0,
+            "max_excluded": 311383,
+            "median_gain": 185020,
+            "ties": 0,
+            "trial": 387943,
+            "wins": 3,
+            "worst_case": "k4-dual-wide.0002",
+            "worst_dif": 126363,
+            "worst_pct": 0
+          }
+        },
+        "ok": true
+      }
+    },
+    "D": {
+      "A": {
+        "all": {
+          "base": 4421095,
+          "gain": 2378222,
+          "gain_pct": 53.79260115423894,
+          "losses": 0,
+          "max_excluded": 2084729,
+          "median_gain": 146414.5,
+          "ties": 6,
+          "trial": 2042873,
+          "wins": 12,
+          "worst_case": "k4-dual-short.0000",
+          "worst_dif": 0,
+          "worst_pct": 0
+        },
+        "eligible": {
+          "base": 3126440,
+          "gain": 2378222,
+          "gain_pct": 76.06805184171134,
+          "losses": 0,
+          "max_excluded": 2084729,
+          "median_gain": 184630.5,
+          "ties": 0,
+          "trial": 748218,
+          "wins": 12,
+          "worst_case": "k4-dual-nat.0002",
+          "worst_dif": 109754,
+          "worst_pct": 0
+        },
+        "groups": {
+          "boundary": {
+            "base": 826677,
+            "gain": 622176,
+            "gain_pct": 75.26228502788877,
+            "losses": 0,
+            "max_excluded": 328683,
+            "median_gain": 189470,
+            "ties": 0,
+            "trial": 204501,
+            "wins": 3,
+            "worst_case": "k4-dual-boundary.0002",
+            "worst_dif": 139213,
+            "worst_pct": 0
+          },
+          "edge": {
+            "base": 440287,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 440287,
+            "wins": 0,
+            "worst_case": "k4-dual-edge.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "nat": {
+            "base": 1396387,
+            "gain": 1064239,
+            "gain_pct": 76.21375736096083,
+            "losses": 0,
+            "max_excluded": 799776,
+            "median_gain": 158611.0,
+            "ties": 0,
+            "trial": 332148,
+            "wins": 6,
+            "worst_case": "k4-dual-nat.0002",
+            "worst_dif": 109754,
+            "worst_pct": 0
+          },
+          "other13": {
+            "base": 141968,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 141968,
+            "wins": 0,
+            "worst_case": "k4-dual-other13.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "other5": {
+            "base": 222823,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 222823,
+            "wins": 0,
+            "worst_case": "k4-dual-other5.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "short": {
+            "base": 489577,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 489577,
+            "wins": 0,
+            "worst_case": "k4-dual-short.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "wide": {
+            "base": 903376,
+            "gain": 691807,
+            "gain_pct": 76.58018366660173,
+            "losses": 0,
+            "max_excluded": 420090,
+            "median_gain": 240299,
+            "ties": 0,
+            "trial": 211569,
+            "wins": 3,
+            "worst_case": "k4-dual-wide.0002",
+            "worst_dif": 179791,
+            "worst_pct": 0
+          }
+        },
+        "ok": true
+      },
+      "B": {
+        "all": {
+          "base": 4421095,
+          "gain": 2378222,
+          "gain_pct": 53.79260115423894,
+          "losses": 0,
+          "max_excluded": 2084729,
+          "median_gain": 146414.5,
+          "ties": 6,
+          "trial": 2042873,
+          "wins": 12,
+          "worst_case": "k4-dual-short.0000",
+          "worst_dif": 0,
+          "worst_pct": 0
+        },
+        "eligible": {
+          "base": 3126440,
+          "gain": 2378222,
+          "gain_pct": 76.06805184171134,
+          "losses": 0,
+          "max_excluded": 2084729,
+          "median_gain": 184630.5,
+          "ties": 0,
+          "trial": 748218,
+          "wins": 12,
+          "worst_case": "k4-dual-nat.0002",
+          "worst_dif": 109754,
+          "worst_pct": 0
+        },
+        "groups": {
+          "boundary": {
+            "base": 826677,
+            "gain": 622176,
+            "gain_pct": 75.26228502788877,
+            "losses": 0,
+            "max_excluded": 328683,
+            "median_gain": 189470,
+            "ties": 0,
+            "trial": 204501,
+            "wins": 3,
+            "worst_case": "k4-dual-boundary.0002",
+            "worst_dif": 139213,
+            "worst_pct": 0
+          },
+          "edge": {
+            "base": 440287,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 440287,
+            "wins": 0,
+            "worst_case": "k4-dual-edge.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "nat": {
+            "base": 1396387,
+            "gain": 1064239,
+            "gain_pct": 76.21375736096083,
+            "losses": 0,
+            "max_excluded": 799776,
+            "median_gain": 158611.0,
+            "ties": 0,
+            "trial": 332148,
+            "wins": 6,
+            "worst_case": "k4-dual-nat.0002",
+            "worst_dif": 109754,
+            "worst_pct": 0
+          },
+          "other13": {
+            "base": 141968,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 141968,
+            "wins": 0,
+            "worst_case": "k4-dual-other13.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "other5": {
+            "base": 222823,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0,
+            "ties": 1,
+            "trial": 222823,
+            "wins": 0,
+            "worst_case": "k4-dual-other5.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "short": {
+            "base": 489577,
+            "gain": 0,
+            "gain_pct": 0.0,
+            "losses": 0,
+            "max_excluded": 0,
+            "median_gain": 0.0,
+            "ties": 2,
+            "trial": 489577,
+            "wins": 0,
+            "worst_case": "k4-dual-short.0000",
+            "worst_dif": 0,
+            "worst_pct": 0
+          },
+          "wide": {
+            "base": 903376,
+            "gain": 691807,
+            "gain_pct": 76.58018366660173,
+            "losses": 0,
+            "max_excluded": 420090,
+            "median_gain": 240299,
+            "ties": 0,
+            "trial": 211569,
+            "wins": 3,
+            "worst_case": "k4-dual-wide.0002",
+            "worst_dif": 179791,
+            "worst_pct": 0
+          }
+        },
+        "ok": true
+      }
+    }
+  },
+  "better_same_run_D": 12,
+  "build_ok": true,
+  "candidate_allcomplete": true,
+  "checks": 72,
+  "comparators_ok": {
+    "C": true,
+    "D": true
+  },
+  "gain_same_run_D": 677390,
+  "guard_identical": true,
+  "selected": "portfolio",
+  "times": {
+    "A": {
+      "max_build": 0,
+      "max_ops": 2321,
+      "max_q19_us": 0,
+      "max_q38_us": 0,
+      "max_wall": 2.358219417,
+      "median_wall": 2.3239549225,
+      "q19_chosen": 0,
+      "q38_chosen": 0,
+      "total_ops": 24904,
+      "total_pours": 12753
+    },
+    "B": {
+      "max_build": 59031,
+      "max_ops": 2321,
+      "max_q19_us": 12005,
+      "max_q38_us": 47320,
+      "max_wall": 2.347239045,
+      "median_wall": 2.325878369,
+      "q19_chosen": 0,
+      "q38_chosen": 0,
+      "total_ops": 24904,
+      "total_pours": 12753
+    },
+    "C": {
+      "max_build": 52204,
+      "max_ops": 11043,
+      "max_q19_us": 16148,
+      "max_q38_us": 38970,
+      "max_wall": 2.358736958,
+      "median_wall": 2.3247210955,
+      "q19_chosen": 12,
+      "q38_chosen": 0,
+      "total_ops": 131452,
+      "total_pours": 12022
+    },
+    "D": {
+      "max_build": 48070,
+      "max_ops": 11513,
+      "max_q19_us": 15658,
+      "max_q38_us": 35495,
+      "max_wall": 2.376306872,
+      "median_wall": 2.3299658955,
+      "q19_chosen": 0,
+      "q38_chosen": 12,
+      "total_ops": 137655,
+      "total_pours": 12025
+    }
+  },
+  "wall_ok": true
+}
