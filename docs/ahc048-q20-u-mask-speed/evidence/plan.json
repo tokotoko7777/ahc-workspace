@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "d9e5a56ecec70731bcccfccdb4d701ff8c216a60c0e4deb7977933ac1c31dd8f",
+  "blocks": [
+    "ABBA",
+    "BAAB",
+    "ABBA",
+    "BAAB"
+  ],
+  "clocked_scope": "same processor, artificial fixed work",
+  "cpu_affinity": 6,
+  "fixtures": [
+    "saved6",
+    "shape1000"
+  ],
+  "outer_abort": [
+    30,
+    90
+  ],
+  "phases": [
+    "construction",
+    "connectivity",
+    "pipeline"
+  ],
+  "repetitions": {
+    "saved6": [
+      128,
+      16,
+      8
+    ],
+    "shape1000": [
+      128,
+      2,
+      2
+    ]
+  },
+  "warmups_per_arm_per_phase_and_fixture": 1
+}

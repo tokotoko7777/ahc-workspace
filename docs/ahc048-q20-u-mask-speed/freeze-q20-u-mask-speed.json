@@ -1,0 +1,71 @@
+{
+  "status": "STATIC_PLAN_FROZEN_NOT_COMPILED_NO_FIXTURE_OR_TIMING_EXECUTION",
+  "source_for_u_mask": "ec8ac755f8806ff3cf62ca791b684183ac07d1ad3d8229043fcfdb264eb1cc33",
+  "source_for_fixture_renderer": "085faa5f13f8b36f4fccd93143eeeaab2c23da879883cb670e5082a65e604901",
+  "previous_u_mask_readback": "f403e489ee004cb124cba814e489e3ac43b9869ad8350e5775cc165bcb5f8a1a",
+  "assembled": [
+    "41bd8a17b8ac39e9247bd4fe7a47d17f551da800c74170bd0aaa08406753dc1e",
+    85390
+  ],
+  "files": {
+    "bundle_q20_u_mask_speed.py": [
+      "bc63db9d044c040060ace118782c339369d3648da427a043282459603d586e0e",
+      1616
+    ],
+    "q20_u_mask_speed_core.inc": [
+      "a6bc8f13cbca779c39f548da9c43173f0257b2786c1f68a61a5590f6cd387055",
+      8097
+    ],
+    "q20_u_mask_speed_driver.inc": [
+      "cdcf75f7a0931e39f84eadb3e80a7ab3027ea805b6de2de1348dbb5a7b7917df",
+      10049
+    ],
+    "run_q20_u_mask_speed.py": [
+      "68ed73e379e9deb77e7af89e6cfabf012cd8d19e93f47fa34bd7568ba3007d54",
+      7840
+    ],
+    "METHOD_Q20_U_MASK_SPEED_JA.md": [
+      "a967cc24d27271babfc660011c7145178594fb77107a37dcf3353b511ff7560b",
+      6346
+    ]
+  },
+  "host_device_inode": "65040:1222241",
+  "cpu6_only": true,
+  "fixtures": [
+    "saved6",
+    "shape1000"
+  ],
+  "roles": {
+    "A": "full_400_cell_BFS",
+    "B": "U_lane_mask"
+  },
+  "stages": [
+    "construction",
+    "connectivity",
+    "pipeline"
+  ],
+  "blocks": [
+    "ABBA",
+    "BAAB",
+    "ABBA",
+    "BAAB"
+  ],
+  "repetitions": {
+    "saved6": [
+      128,
+      16,
+      8
+    ],
+    "shape1000": [
+      128,
+      2,
+      2
+    ]
+  },
+  "warmups": 12,
+  "clocked_rows": 96,
+  "total_clocked_repetitions": 4544,
+  "prepare_timeout_s": 30,
+  "clock_timeout_s": 90,
+  "no_legal_adoption": true
+}
