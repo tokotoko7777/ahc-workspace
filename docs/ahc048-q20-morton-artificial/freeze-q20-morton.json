@@ -1,0 +1,45 @@
+{
+  "mode": "STATIC_ONLY_NOT_COMPILED_OR_RUN",
+  "wide_src": "085faa5f13f8b36f4fccd93143eeeaab2c23da879883cb670e5082a65e604901",
+  "owned_morton_header": "dbff92fc6d54c3975f267f1e4d58db57158cffdaa38908ff3d99a383df96d88d",
+  "sha256_and_bytes": {
+    "assembled": [
+      "a8fcd57171eb9a10806b73d324356be9e5bbacd5ebcbe60736dfd9920b69f71b",
+      82588
+    ],
+    "body": [
+      "946803c94ea55fe68d05cf96df39269f7d8058a3e8a850185e06c195ad8092e5",
+      45374
+    ],
+    "files": {
+      "METHOD_Q20_MORTON_JA.md": [
+        "4c544ed82c09f22771b3cb9c4fca961b29e1dbe1d770fb517ca472c2b5f9e6fc",
+        7467
+      ],
+      "bundle_q20_morton.py": [
+        "a0602f0465eaf95d475e89eaad21526fb6b8d42ef905f1f1edd0712c3bef4da9",
+        1734
+      ],
+      "check_q20_morton.py": [
+        "6231a4b48d29fbe3abfef84aed9ee496bc348cf372bb157f3c0a2c780bd05811",
+        13229
+      ],
+      "q20_morton_artificial.inc": [
+        "3f309bc121baecc0f05f8590c77dd8c01d456a4a82aa979bcbe5ad49e83c1588",
+        9266
+      ],
+      "q20_morton_cache.inc": [
+        "640d73f6a429498dad33cd0481227d19e801ffeb4b0f38edc20fe05c6bfc625c",
+        7220
+      ]
+    }
+  },
+  "excludes": "Unneeded for artificial. No natural input, gen, official, timings, Git.",
+  "expected": {
+    "groups": 28,
+    "independent_small": 137,
+    "large_fixed_line": 432,
+    "physical_boards": 11,
+    "old_kept": 10
+  }
+}
