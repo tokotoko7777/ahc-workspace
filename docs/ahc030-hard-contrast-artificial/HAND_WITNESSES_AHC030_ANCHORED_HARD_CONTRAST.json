@@ -1,0 +1,76 @@
+{
+  "scope": "hand_computed_only_no_program_no_contest_data",
+  "positive": {
+    "grid_minimum": "10x10",
+    "probe_by_order": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "r": [
+      2,
+      3,
+      2
+    ],
+    "common_labels": [
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+    ],
+    "common_shape": "horizontal 1x4; row 0 or row 1, column 1",
+    "local_labels": [
+      "y",
+      "z"
+    ],
+    "local_shape": "vertical 4x1; column 2 or 3 respectively; row 0 or row 1",
+    "original": "S=2; S+y=3; S+z=2",
+    "signed_transformed": "S=2; y=1; z=0",
+    "exact_labelled_count": 6,
+    "count_if_anchor_lost": 16
+  },
+  "negative": {
+    "grid_minimum": "10x10",
+    "r": [
+      1,
+      1,
+      1
+    ],
+    "anchor": [
+      0,
+      1
+    ],
+    "original": "a+b=1; c+d=1; b+c=1",
+    "original_1anchor_removed": [
+      [
+        "a"
+      ],
+      [
+        "b",
+        "c",
+        "d"
+      ]
+    ],
+    "transformed_1anchor_removed": [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    ],
+    "before_offset_first_contrast": "c+d-a-b=0",
+    "after_offset_first_contrast": "c+d+(1-a)+(1-b)=2",
+    "exact_labelled_count": 2,
+    "action": "reject_by_structural_gate"
+  }
+}

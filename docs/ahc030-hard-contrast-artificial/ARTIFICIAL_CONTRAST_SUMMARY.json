@@ -1,0 +1,471 @@
+{
+  "artificial_cases": 57,
+  "logical_arm_attempts": 360,
+  "full_views": 171,
+  "limited_views": 189,
+  "completed_exact_admission_counts": {
+    "old_strict": 95,
+    "no_delta": 77,
+    "difference": 114,
+    "status": {
+      "old_strict": {
+        "complete": 95,
+        "node_cap": 25
+      },
+      "no_delta": {
+        "node_cap": 40,
+        "complete": 77,
+        "arithmetic_cap": 3
+      },
+      "difference": {
+        "complete": 114,
+        "node_cap": 6
+      }
+    }
+  },
+  "exact_mismatches": 0,
+  "rescue_cap_instances": 19,
+  "rescue_distinct_artificial": 16,
+  "rescue_family_labels": [
+    "parallel-anchor"
+  ],
+  "advance_gate": false,
+  "retained_development_solver": "strict components 35eq, byte-for-byte untouched",
+  "effective_equation_counts": {
+    "hand": {
+      "1": 1,
+      "3": 5
+    },
+    "correlated": {
+      "3": 15
+    },
+    "random": {
+      "0": 22,
+      "1": 8,
+      "2": 6
+    }
+  },
+  "worst_graph_negative": {
+    "baseline_merged": 3,
+    "delta_merged": 4,
+    "largest_raw_sum_before": 2,
+    "after": 4
+  },
+  "report": {
+    "uncompressed_bytes": 104756,
+    "uncompressed_sha256": "1a8b6faf1178b1537b40f9dcf3ba80c9ab3899dd6cbe97063e158e7ba398235e",
+    "gzip_bytes": 10073,
+    "gzip_sha256": "0e81a3f237be76c8734b4b843d21cd29b671159f6c1f10dfe5c7405f86421e5b"
+  },
+  "correction": {
+    "affected_artificial": 1,
+    "after": {
+      "labelled_count": 0,
+      "old_dig_rhs": [
+        2,
+        1,
+        2
+      ],
+      "positive_integer_weight": 0
+    },
+    "before": {
+      "labelled_count": 6,
+      "old_dig_rhs": [
+        2,
+        2,
+        2
+      ],
+      "positive_integer_weight": 1592
+    },
+    "one_source_line": true,
+    "unchanged_artificial": 56
+  },
+  "raw_aggregates": {
+    "correlated:128": {
+      "b_arithmetic_when_both_complete": 4343,
+      "btree_nodes_when_both_complete": 216,
+      "c_arithmetic_when_both_complete": 2816,
+      "ctree_nodes_when_both_complete": 57,
+      "difference": {
+        "all_arith_work_sum": 56675,
+        "attempted_nodes_sum": 456,
+        "basis_coeff_subtracts_sum": 678,
+        "complete": 15,
+        "family_additions_sum": 12390,
+        "outer_term_pairs_sum": 1334,
+        "polynomial_index_additions_sum": 4002
+      },
+      "equal_work_paired_completed": 3,
+      "gate": {
+        "structure_ready_artificial_only": 15
+      },
+      "n": 15,
+      "no_delta": {
+        "all_arith_work_sum": 49946,
+        "attempted_nodes_sum": 1764,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 3,
+        "family_additions_sum": 4278,
+        "node_cap": 12,
+        "outer_term_pairs_sum": 9,
+        "polynomial_index_additions_sum": 27
+      },
+      "old_strict": {
+        "all_arith_work_sum": 68602,
+        "attempted_nodes_sum": 1569,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 8704,
+        "node_cap": 9,
+        "outer_term_pairs_sum": 6,
+        "polynomial_index_additions_sum": 81
+      },
+      "rescue_families": [
+        "parallel-anchor"
+      ],
+      "rescued": 9
+    },
+    "correlated:16000": {
+      "b_arithmetic_when_both_complete": 459416,
+      "btree_nodes_when_both_complete": 14058,
+      "c_arithmetic_when_both_complete": 34970,
+      "ctree_nodes_when_both_complete": 336,
+      "difference": {
+        "all_arith_work_sum": 56675,
+        "attempted_nodes_sum": 456,
+        "basis_coeff_subtracts_sum": 678,
+        "complete": 15,
+        "family_additions_sum": 12390,
+        "outer_term_pairs_sum": 1334,
+        "polynomial_index_additions_sum": 4002
+      },
+      "equal_work_paired_completed": 12,
+      "gate": {
+        "structure_ready_artificial_only": 15
+      },
+      "n": 15,
+      "no_delta": {
+        "all_arith_work_sum": 1059485,
+        "arithmetic_cap": 3,
+        "attempted_nodes_sum": 29430,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 12,
+        "family_additions_sum": 104550,
+        "outer_term_pairs_sum": 36,
+        "polynomial_index_additions_sum": 108
+      },
+      "old_strict": {
+        "all_arith_work_sum": 173570,
+        "attempted_nodes_sum": 3642,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 15,
+        "family_additions_sum": 25044,
+        "outer_term_pairs_sum": 15,
+        "polynomial_index_additions_sum": 270
+      },
+      "rescue_families": [],
+      "rescued": 0
+    },
+    "correlated:32": {
+      "b_arithmetic_when_both_complete": 0,
+      "btree_nodes_when_both_complete": 0,
+      "c_arithmetic_when_both_complete": 0,
+      "ctree_nodes_when_both_complete": 0,
+      "difference": {
+        "all_arith_work_sum": 43939,
+        "attempted_nodes_sum": 423,
+        "basis_coeff_subtracts_sum": 678,
+        "complete": 9,
+        "family_additions_sum": 9802,
+        "node_cap": 6,
+        "outer_term_pairs_sum": 1120,
+        "polynomial_index_additions_sum": 3360
+      },
+      "equal_work_paired_completed": 0,
+      "gate": {
+        "difference_incomplete_at_cap": 6,
+        "structure_ready_artificial_only": 9
+      },
+      "n": 15,
+      "no_delta": {
+        "all_arith_work_sum": 13430,
+        "attempted_nodes_sum": 495,
+        "basis_coeff_subtracts_sum": 0,
+        "family_additions_sum": 474,
+        "node_cap": 15,
+        "outer_term_pairs_sum": 0,
+        "polynomial_index_additions_sum": 0
+      },
+      "old_strict": {
+        "all_arith_work_sum": 19634,
+        "attempted_nodes_sum": 495,
+        "basis_coeff_subtracts_sum": 0,
+        "family_additions_sum": 1592,
+        "node_cap": 15,
+        "outer_term_pairs_sum": 0,
+        "polynomial_index_additions_sum": 0
+      },
+      "rescue_families": [
+        "parallel-anchor"
+      ],
+      "rescued": 9
+    },
+    "correlated:512": {
+      "b_arithmetic_when_both_complete": 21874,
+      "btree_nodes_when_both_complete": 978,
+      "c_arithmetic_when_both_complete": 8443,
+      "ctree_nodes_when_both_complete": 132,
+      "difference": {
+        "all_arith_work_sum": 56675,
+        "attempted_nodes_sum": 456,
+        "basis_coeff_subtracts_sum": 678,
+        "complete": 15,
+        "family_additions_sum": 12390,
+        "outer_term_pairs_sum": 1334,
+        "polynomial_index_additions_sum": 4002
+      },
+      "equal_work_paired_completed": 6,
+      "gate": {
+        "structure_ready_artificial_only": 15
+      },
+      "n": 15,
+      "no_delta": {
+        "all_arith_work_sum": 174948,
+        "attempted_nodes_sum": 5595,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 17040,
+        "node_cap": 9,
+        "outer_term_pairs_sum": 18,
+        "polynomial_index_additions_sum": 54
+      },
+      "old_strict": {
+        "all_arith_work_sum": 173570,
+        "attempted_nodes_sum": 3642,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 15,
+        "family_additions_sum": 25044,
+        "outer_term_pairs_sum": 15,
+        "polynomial_index_additions_sum": 270
+      },
+      "rescue_families": [],
+      "rescued": 0
+    },
+    "hand:128": {
+      "b_arithmetic_when_both_complete": 4069,
+      "btree_nodes_when_both_complete": 199,
+      "c_arithmetic_when_both_complete": 2947,
+      "ctree_nodes_when_both_complete": 94,
+      "difference": {
+        "all_arith_work_sum": 2947,
+        "attempted_nodes_sum": 94,
+        "basis_coeff_subtracts_sum": 120,
+        "complete": 6,
+        "family_additions_sum": 242,
+        "outer_term_pairs_sum": 91,
+        "polynomial_index_additions_sum": 273
+      },
+      "equal_work_paired_completed": 6,
+      "gate": {
+        "graph_unavailable_at_cap": 1,
+        "no_strict_graph_reduction": 1,
+        "structure_ready_artificial_only": 3,
+        "too_few_distinct_hard_rows": 1
+      },
+      "n": 6,
+      "no_delta": {
+        "all_arith_work_sum": 4069,
+        "attempted_nodes_sum": 199,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 308,
+        "outer_term_pairs_sum": 44,
+        "polynomial_index_additions_sum": 132
+      },
+      "old_strict": {
+        "all_arith_work_sum": 3511,
+        "attempted_nodes_sum": 145,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 248,
+        "outer_term_pairs_sum": 8,
+        "polynomial_index_additions_sum": 69
+      },
+      "rescue_families": [],
+      "rescued": 0
+    },
+    "hand:16000": {
+      "b_arithmetic_when_both_complete": 4069,
+      "btree_nodes_when_both_complete": 199,
+      "c_arithmetic_when_both_complete": 2947,
+      "ctree_nodes_when_both_complete": 94,
+      "difference": {
+        "all_arith_work_sum": 2947,
+        "attempted_nodes_sum": 94,
+        "basis_coeff_subtracts_sum": 120,
+        "complete": 6,
+        "family_additions_sum": 242,
+        "outer_term_pairs_sum": 91,
+        "polynomial_index_additions_sum": 273
+      },
+      "equal_work_paired_completed": 6,
+      "gate": {
+        "graph_unavailable_at_cap": 1,
+        "no_strict_graph_reduction": 1,
+        "structure_ready_artificial_only": 3,
+        "too_few_distinct_hard_rows": 1
+      },
+      "n": 6,
+      "no_delta": {
+        "all_arith_work_sum": 4069,
+        "attempted_nodes_sum": 199,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 308,
+        "outer_term_pairs_sum": 44,
+        "polynomial_index_additions_sum": 132
+      },
+      "old_strict": {
+        "all_arith_work_sum": 3511,
+        "attempted_nodes_sum": 145,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 248,
+        "outer_term_pairs_sum": 8,
+        "polynomial_index_additions_sum": 69
+      },
+      "rescue_families": [],
+      "rescued": 0
+    },
+    "hand:32": {
+      "b_arithmetic_when_both_complete": 837,
+      "btree_nodes_when_both_complete": 29,
+      "c_arithmetic_when_both_complete": 1006,
+      "ctree_nodes_when_both_complete": 38,
+      "difference": {
+        "all_arith_work_sum": 2947,
+        "attempted_nodes_sum": 94,
+        "basis_coeff_subtracts_sum": 120,
+        "complete": 6,
+        "family_additions_sum": 242,
+        "outer_term_pairs_sum": 91,
+        "polynomial_index_additions_sum": 273
+      },
+      "equal_work_paired_completed": 2,
+      "gate": {
+        "graph_unavailable_at_cap": 1,
+        "no_strict_graph_reduction": 1,
+        "structure_ready_artificial_only": 3,
+        "too_few_distinct_hard_rows": 1
+      },
+      "n": 6,
+      "no_delta": {
+        "all_arith_work_sum": 3283,
+        "attempted_nodes_sum": 161,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 2,
+        "family_additions_sum": 252,
+        "node_cap": 4,
+        "outer_term_pairs_sum": 30,
+        "polynomial_index_additions_sum": 90
+      },
+      "old_strict": {
+        "all_arith_work_sum": 3474,
+        "attempted_nodes_sum": 145,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 5,
+        "family_additions_sum": 248,
+        "node_cap": 1,
+        "outer_term_pairs_sum": 7,
+        "polynomial_index_additions_sum": 63
+      },
+      "rescue_families": [
+        "parallel-anchor"
+      ],
+      "rescued": 1
+    },
+    "hand:512": {
+      "b_arithmetic_when_both_complete": 4069,
+      "btree_nodes_when_both_complete": 199,
+      "c_arithmetic_when_both_complete": 2947,
+      "ctree_nodes_when_both_complete": 94,
+      "difference": {
+        "all_arith_work_sum": 2947,
+        "attempted_nodes_sum": 94,
+        "basis_coeff_subtracts_sum": 120,
+        "complete": 6,
+        "family_additions_sum": 242,
+        "outer_term_pairs_sum": 91,
+        "polynomial_index_additions_sum": 273
+      },
+      "equal_work_paired_completed": 6,
+      "gate": {
+        "graph_unavailable_at_cap": 1,
+        "no_strict_graph_reduction": 1,
+        "structure_ready_artificial_only": 3,
+        "too_few_distinct_hard_rows": 1
+      },
+      "n": 6,
+      "no_delta": {
+        "all_arith_work_sum": 4069,
+        "attempted_nodes_sum": 199,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 308,
+        "outer_term_pairs_sum": 44,
+        "polynomial_index_additions_sum": 132
+      },
+      "old_strict": {
+        "all_arith_work_sum": 3511,
+        "attempted_nodes_sum": 145,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 6,
+        "family_additions_sum": 248,
+        "outer_term_pairs_sum": 8,
+        "polynomial_index_additions_sum": 69
+      },
+      "rescue_families": [],
+      "rescued": 0
+    },
+    "random:16000": {
+      "b_arithmetic_when_both_complete": 17257,
+      "btree_nodes_when_both_complete": 568,
+      "c_arithmetic_when_both_complete": 16914,
+      "ctree_nodes_when_both_complete": 630,
+      "difference": {
+        "all_arith_work_sum": 16914,
+        "attempted_nodes_sum": 630,
+        "basis_coeff_subtracts_sum": 112,
+        "complete": 36,
+        "family_additions_sum": 618,
+        "outer_term_pairs_sum": 557,
+        "polynomial_index_additions_sum": 1671
+      },
+      "equal_work_paired_completed": 36,
+      "gate": {
+        "too_few_distinct_hard_rows": 36
+      },
+      "n": 36,
+      "no_delta": {
+        "all_arith_work_sum": 17257,
+        "attempted_nodes_sum": 568,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 36,
+        "family_additions_sum": 694,
+        "outer_term_pairs_sum": 629,
+        "polynomial_index_additions_sum": 1887
+      },
+      "old_strict": {
+        "all_arith_work_sum": 15403,
+        "attempted_nodes_sum": 717,
+        "basis_coeff_subtracts_sum": 0,
+        "complete": 36,
+        "family_additions_sum": 386,
+        "outer_term_pairs_sum": 366,
+        "polynomial_index_additions_sum": 1833
+      },
+      "rescue_families": [],
+      "rescued": 0
+    }
+  }
+}

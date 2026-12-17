@@ -1,0 +1,114 @@
+{
+  "schema": "ahc030-anchored-hard-contrast-artificial-v1",
+  "reference_static_note_sha": "c55b1f15e042c85c5a8f426531abd9a61b9c260c20f2e8ff8ef501aa05023b7c",
+  "hand": [
+    {
+      "id": "anchor-essential-6-vs-16",
+      "builder": "anchor",
+      "k": 4,
+      "S": 2,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "id": "revives-dense-negative",
+      "builder": "negative"
+    },
+    {
+      "id": "single-label-minus-zero-plus",
+      "builder": "bipolar"
+    },
+    {
+      "id": "fixed-negative-block-offset",
+      "builder": "offset",
+      "k": 4,
+      "S": 2,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "id": "strong-preprocessing-redundancy",
+      "builder": "redundant"
+    },
+    {
+      "id": "impossible-hard-equality",
+      "builder": "unsat",
+      "k": 4,
+      "S": 2,
+      "y": 1,
+      "z": 0
+    }
+  ],
+  "correlated": {
+    "builder": "anchor",
+    "k_values": [
+      5,
+      7,
+      9,
+      11,
+      12
+    ],
+    "patterns": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "gap": "S=floor(k/2), independent tails, different public candidate weight"
+  },
+  "random_artificial": {
+    "rng": "python.Random",
+    "seed": 3030381729,
+    "count": 36,
+    "labels": [
+      4,
+      8
+    ],
+    "options": [
+      2,
+      3
+    ],
+    "N": [
+      10,
+      12
+    ],
+    "observed": [
+      3,
+      6
+    ],
+    "latent_probes": 2
+  },
+  "work_configuration": {
+    "full_node_cap": 16000,
+    "limited_caps": [
+      32,
+      128,
+      512
+    ],
+    "limited_mass": [
+      "hand",
+      "correlated"
+    ],
+    "percasetuple": 200000,
+    "no_clock": true,
+    "loss_on_incomplete": false,
+    "comparators": [
+      "strict-artificial-mitm",
+      "same-anchor-original-GAC",
+      "same-anchor-signed-differences-GAC"
+    ]
+  },
+  "verdict": {
+    "threshold": "safety all pass; genuine bounded rescue vs both controls in two distinct geometric families before proposing another real stage; hand cases and correlated family are variants of a single family",
+    "no_adoption": true,
+    "scoring": false
+  }
+}

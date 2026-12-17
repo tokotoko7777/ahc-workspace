@@ -1,0 +1,9 @@
+{
+  "prior_source_sha256": "bbc701639a3595164a76861eee7125afdf9afb3e487cdfc7dc216a60930c138e",
+  "new_source_sha256": "fbd9ec399e817a865d5a8d1eec032d9fb64e06c2326bf0010888a2567908e91f",
+  "fixture_sha256": "7187f00ed14ad7dee3ae61018a14de4c69f01611f396199ac7591c97b20bc449",
+  "first_exit_code": 1,
+  "first_diagnostic": "Traceback (most recent call last):\n  File \"<stdin>\", line 599, in <module>\n  File \"<stdin>\", line 540, in main\n  File \"<stdin>\", line 471, in evaluate\nAssertionError\n",
+  "explanation": "No aggregate was emitted. The deliberately inconsistent case was constructed with q1=S, which is possible when y=0. The declared impossible-hard-equality variant now gives q1=S-1; y cannot be negative.",
+  "scope": "only the RHS of this negative input fixture; all other inputs, work caps and decision criteria unchanged"
+}
