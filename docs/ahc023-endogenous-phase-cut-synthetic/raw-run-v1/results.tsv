@@ -1,0 +1,375 @@
+oracle	move_terminal	4	4	8	7	52	1	25	1	1	0:2:2;	0:0:1;1:1:1;
+sweep	move_terminal	F	0	12	1	3	3	8	1	4	4	4	1	1	0	3	3	8	36	4	2	192	192	0	0
+sweep	move_terminal	F	1	12	1	1	1	8	1	4	4	4	1	1	0	0	3	16	36	4	2	128	184	0	0
+sweep	move_terminal	F	2	12	1	1	1	8	1	4	4	4	1	1	0	0	3	24	48	4	2	100	152	0	0
+sweep	move_terminal	F	3	12	1	2	1	8	1	4	4	4	1	1	0	1	4	32	72	4	2	60	132	0	0
+sweep	move_terminal	F	4	8	0	1	1	8	1	4	4	4	0	1	0	1	5	32	84	4	2	24	128	0	0
+sweep	move_terminal	F	5	8	0	1	1	8	1	4	4	4	0	1	0	0	5	32	96	4	2	0	116	0	0
+sweep	move_terminal	F	6	8	0	1	1	8	1	4	4	4	0	1	0	0	5	32	108	4	2	-24	104	0	0
+sweep	move_terminal	F	7	4	0	0	0	4	0	4	4	4	0	0	0	0	5	24	108	4	2	-44	96	0	0
+run	move_terminal	F	4	4	4	219	0	15	0:2:2;
+stops	move_terminal	F	15	219	15	1
+sweep	move_terminal	Z	0	12	1	2	1	8	1	4	8	8	1	1	1	2	2	0	0	3	6	192	192	0	1
+sweep	move_terminal	Z	1	12	1	2	2	8	1	4	8	8	1	1	1	1	3	0	0	3	6	192	192	0	0
+sweep	move_terminal	Z	2	12	2	2	2	4	0	4	4	8	2	0	0	2	5	0	0	3	6	192	192	0	1
+sweep	move_terminal	Z	3	12	1	2	1	8	1	4	4	8	1	1	0	1	6	0	0	3	6	192	192	0	1
+sweep	move_terminal	Z	4	12	1	1	1	8	0	8	8	8	1	0	0	0	6	0	0	3	6	192	192	0	1
+sweep	move_terminal	Z	5	12	1	3	2	8	1	4	8	8	1	1	1	1	7	0	0	3	6	192	192	0	0
+sweep	move_terminal	Z	6	12	1	2	1	8	1	4	4	8	1	1	0	0	7	0	0	3	6	192	192	0	0
+sweep	move_terminal	Z	7	12	1	2	0	8	0	8	8	8	1	0	0	0	7	0	0	3	6	192	192	0	1
+run	move_terminal	Z	4	8	8	211	1	29	0:0:1;1:1:1;
+stops	move_terminal	Z	17	211	16	1
+sweep	move_terminal	S	0	12	1	2	1	8	1	4	8	8	1	1	1	2	2	8	0	3	6	192	192	0	1
+sweep	move_terminal	S	1	12	2	2	2	4	0	4	8	8	2	0	1	2	4	16	0	3	6	192	200	0	0
+sweep	move_terminal	S	2	12	2	1	1	4	0	4	4	8	2	0	0	1	5	24	0	3	6	192	208	0	0
+sweep	move_terminal	S	3	12	2	1	0	4	0	4	4	8	2	0	0	1	6	32	0	3	6	168	192	0	1
+sweep	move_terminal	S	4	12	2	1	1	4	0	4	4	8	2	0	0	0	6	40	0	3	6	168	200	0	0
+sweep	move_terminal	S	5	12	2	0	0	4	0	4	4	8	2	0	0	0	6	48	0	3	6	144	184	0	0
+sweep	move_terminal	S	6	12	2	1	0	4	0	4	4	8	2	0	0	0	6	56	0	3	6	144	192	0	0
+sweep	move_terminal	S	7	12	2	1	0	4	0	4	8	8	2	0	1	0	6	64	0	3	6	120	176	0	0
+run	move_terminal	S	4	8	8	242	1	39	0:0:1;1:1:1;
+stops	move_terminal	S	17	242	16	1
+sweep	move_terminal	J	0	12	1	2	1	8	1	4	8	8	1	1	1	2	2	8	24	3	6	192	192	0	1
+sweep	move_terminal	J	1	12	1	2	1	8	1	4	4	8	1	1	0	2	4	16	24	3	6	184	228	0	1
+sweep	move_terminal	J	2	12	1	2	1	8	1	4	4	8	1	1	0	0	4	24	24	3	6	168	220	0	0
+sweep	move_terminal	J	3	12	1	2	1	8	1	4	4	8	1	1	0	0	4	32	24	3	6	160	220	0	1
+sweep	move_terminal	J	4	12	1	2	1	8	1	4	4	8	1	1	0	0	4	40	24	3	6	144	212	0	0
+sweep	move_terminal	J	5	12	1	2	1	8	1	4	8	8	1	1	1	0	4	48	24	3	6	136	212	0	0
+sweep	move_terminal	J	6	12	1	2	1	8	1	4	4	8	1	1	0	0	4	56	24	3	6	120	204	0	0
+sweep	move_terminal	J	7	12	1	2	1	8	1	4	4	8	1	1	0	0	4	64	24	3	6	112	204	0	1
+run	move_terminal	J	4	8	8	229	1	32	0:0:1;1:1:1;
+stops	move_terminal	J	17	229	16	1
+oracle	minimal_three_shift	12	12	14	7	209	2	70	1	1	0:0:1;1:1:1;2:2:1;	0:1:1;1:2:1;2:3:1;3:0:1;
+sweep	minimal_three_shift	F	0	16	1	1	0	12	0	12	12	12	1	0	0	1	1	8	12	3	4	256	256	0	1
+sweep	minimal_three_shift	F	1	16	1	1	0	12	0	12	12	12	1	0	0	0	1	16	24	3	4	216	236	0	1
+sweep	minimal_three_shift	F	2	14	0	1	1	14	1	12	12	12	0	1	0	1	2	16	36	3	4	184	224	0	1
+sweep	minimal_three_shift	F	3	16	1	1	0	12	0	12	12	12	1	0	0	0	2	24	48	3	4	164	216	0	1
+sweep	minimal_three_shift	F	4	14	0	1	1	14	1	12	12	12	0	1	0	0	2	24	60	3	4	140	212	0	1
+sweep	minimal_three_shift	F	5	14	0	1	1	14	1	12	12	12	0	1	0	0	2	24	72	3	4	116	200	0	1
+sweep	minimal_three_shift	F	6	16	1	1	0	12	0	12	12	12	1	0	0	0	2	32	84	3	4	100	196	0	1
+sweep	minimal_three_shift	F	7	10	0	1	1	10	1	8	12	12	0	1	1	1	3	24	96	3	4	76	192	0	1
+run	minimal_three_shift	F	12	12	12	156	0	12	0:0:1;1:1:1;2:2:1;
+stops	minimal_three_shift	F	15	156	15	1
+sweep	minimal_three_shift	Z	0	20	3	0	0	5	0	5	12	12	3	0	2	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	1	20	3	0	0	5	0	5	9	12	3	0	1	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	2	20	3	0	0	5	0	5	9	12	3	0	1	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	3	20	3	0	0	5	0	5	9	12	3	0	1	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	4	20	3	0	0	5	0	5	12	12	3	0	2	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	5	20	3	0	0	5	0	5	12	12	3	0	2	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	6	20	3	0	0	5	0	5	9	12	3	0	1	0	0	0	0	4	16	320	320	0	0
+sweep	minimal_three_shift	Z	7	20	3	0	0	5	0	5	5	12	3	0	0	0	0	0	0	4	16	320	320	0	1
+run	minimal_three_shift	Z	12	12	14	351	0	72	0:0:1;1:1:1;2:2:1;
+stops	minimal_three_shift	Z	14	351	14	1
+sweep	minimal_three_shift	S	0	20	3	0	0	5	0	5	12	12	3	0	2	0	0	24	0	4	16	320	320	0	0
+sweep	minimal_three_shift	S	1	16	3	0	0	4	0	4	12	12	3	0	2	0	0	40	0	4	16	256	280	0	0
+sweep	minimal_three_shift	S	2	20	3	0	0	5	0	5	9	12	3	0	1	0	0	56	0	4	16	256	296	0	0
+sweep	minimal_three_shift	S	3	13	2	1	0	7	0	7	12	12	2	0	1	1	1	64	0	4	16	192	248	0	1
+sweep	minimal_three_shift	S	4	18	2	0	0	9	0	9	9	12	2	0	0	0	1	72	0	4	16	192	256	0	1
+sweep	minimal_three_shift	S	5	17	1	0	0	12	0	12	12	12	1	0	0	0	1	80	0	4	16	160	232	0	1
+sweep	minimal_three_shift	S	6	14	2	0	0	7	0	7	7	12	2	0	0	0	1	88	0	4	16	160	240	0	1
+sweep	minimal_three_shift	S	7	20	3	0	0	5	0	5	5	12	3	0	0	0	1	96	0	4	16	160	248	0	1
+run	minimal_three_shift	S	12	12	14	291	0	51	0:0:1;1:1:1;2:2:1;
+stops	minimal_three_shift	S	14	291	14	1
+sweep	minimal_three_shift	J	0	20	3	0	0	5	0	5	12	12	3	0	2	0	0	24	0	4	16	320	320	0	0
+sweep	minimal_three_shift	J	1	16	3	0	0	4	0	4	12	12	3	0	2	0	0	40	0	4	16	256	280	0	0
+sweep	minimal_three_shift	J	2	20	3	0	0	5	0	5	9	12	3	0	1	0	0	56	0	4	16	256	296	0	0
+sweep	minimal_three_shift	J	3	13	2	1	0	7	0	7	12	12	2	0	1	1	1	64	12	4	16	192	248	0	1
+sweep	minimal_three_shift	J	4	18	2	0	0	9	0	9	9	12	2	0	0	0	1	72	12	4	16	180	256	0	1
+sweep	minimal_three_shift	J	5	15	1	1	0	12	0	12	12	12	1	0	0	1	2	80	12	4	16	160	244	0	1
+sweep	minimal_three_shift	J	6	14	2	2	2	7	0	7	14	14	2	0	2	1	3	88	24	4	16	144	248	0	0
+sweep	minimal_three_shift	J	7	17	2	1	1	7	0	7	7	14	2	0	0	1	4	88	12	4	16	164	288	0	0
+run	minimal_three_shift	J	12	14	14	279	1	47	0:1:1;1:2:1;2:3:1;3:0:1;
+stops	minimal_three_shift	J	16	279	15	1
+oracle	coupled_diamond	8	8	13	13	73	5	53	1	1	1:1:1;2:3:1;	0:1:1;1:2:1;2:0:1;
+sweep	coupled_diamond	F	0	18	1	1	1	13	1	8	8	8	1	1	0	1	1	8	12	4	3	288	288	0	0
+sweep	coupled_diamond	F	1	18	1	1	1	13	1	8	8	8	1	1	0	0	1	16	24	4	3	228	268	0	0
+sweep	coupled_diamond	F	2	18	1	1	1	13	1	8	8	8	1	1	0	0	1	24	36	4	3	168	248	0	0
+sweep	coupled_diamond	F	3	18	1	1	1	13	1	8	8	8	1	1	0	0	1	32	48	4	3	108	228	0	0
+sweep	coupled_diamond	F	4	18	1	1	1	13	1	8	8	8	1	1	0	0	1	40	60	4	3	48	208	0	0
+sweep	coupled_diamond	F	5	8	0	1	1	8	1	3	8	8	0	1	1	1	2	32	60	4	3	28	228	0	0
+sweep	coupled_diamond	F	6	8	0	1	1	8	1	3	8	8	0	1	1	0	2	24	60	4	3	24	196	0	0
+sweep	coupled_diamond	F	7	18	1	1	1	13	1	8	8	8	1	1	0	0	2	32	84	4	3	60	204	0	0
+run	coupled_diamond	F	8	8	8	229	0	32	0:1:1;2:3:1;
+stops	coupled_diamond	F	15	229	15	1
+sweep	coupled_diamond	Z	0	20	2	0	0	10	0	10	13	13	2	0	1	0	0	0	0	4	8	320	320	0	0
+sweep	coupled_diamond	Z	1	20	2	0	0	10	0	10	13	13	2	0	1	0	0	0	0	4	8	320	320	0	0
+sweep	coupled_diamond	Z	2	20	2	0	0	10	0	10	13	13	2	0	1	0	0	0	0	4	8	320	320	0	0
+sweep	coupled_diamond	Z	3	20	2	0	0	10	0	10	10	13	2	0	0	0	0	0	0	4	8	320	320	0	1
+sweep	coupled_diamond	Z	4	20	2	0	0	10	0	10	13	13	2	0	1	0	0	0	0	4	8	320	320	0	0
+sweep	coupled_diamond	Z	5	20	2	0	0	10	0	10	13	13	2	0	1	0	0	0	0	4	8	320	320	0	0
+sweep	coupled_diamond	Z	6	20	2	0	0	10	0	10	10	13	2	0	0	0	0	0	0	4	8	320	320	0	1
+sweep	coupled_diamond	Z	7	20	2	0	0	10	0	10	10	13	2	0	0	0	0	0	0	4	8	320	320	0	1
+run	coupled_diamond	Z	8	13	13	277	2	56	0:1:1;1:3:1;2:2:1;
+stops	coupled_diamond	Z	17	277	15	1
+sweep	coupled_diamond	S	0	20	2	0	0	10	0	10	13	13	2	0	1	0	0	16	0	4	8	320	320	0	0
+sweep	coupled_diamond	S	1	20	2	0	0	10	0	10	13	13	2	0	1	0	0	32	0	4	8	256	288	0	0
+sweep	coupled_diamond	S	2	14	2	3	3	8	1	5	10	13	2	1	1	1	1	40	0	4	8	192	256	0	1
+sweep	coupled_diamond	S	3	20	2	0	0	10	0	10	10	13	2	0	0	0	1	48	0	4	8	224	288	0	1
+sweep	coupled_diamond	S	4	16	1	1	0	13	0	13	13	13	1	0	0	1	2	56	0	4	8	160	248	0	1
+sweep	coupled_diamond	S	5	20	2	0	0	10	0	10	13	13	2	0	1	0	2	64	0	4	8	160	256	0	0
+sweep	coupled_diamond	S	6	12	3	0	0	3	0	3	13	13	3	0	2	0	2	72	0	4	8	160	280	0	0
+sweep	coupled_diamond	S	7	20	2	0	0	10	0	10	10	13	2	0	0	0	2	80	0	4	8	160	272	0	1
+run	coupled_diamond	S	8	13	13	276	2	53	0:1:1;1:3:1;2:2:1;
+stops	coupled_diamond	S	18	276	16	1
+sweep	coupled_diamond	J	0	20	2	0	0	10	0	10	13	13	2	0	1	0	0	16	0	4	8	320	320	0	0
+sweep	coupled_diamond	J	1	20	2	0	0	10	0	10	13	13	2	0	1	0	0	32	0	4	8	256	288	0	0
+sweep	coupled_diamond	J	2	14	2	3	3	8	1	5	10	13	2	1	1	1	1	40	12	4	8	192	256	0	1
+sweep	coupled_diamond	J	3	20	2	0	0	10	0	10	10	13	2	0	0	0	1	48	12	4	8	212	288	0	1
+sweep	coupled_diamond	J	4	16	1	1	0	13	0	13	13	13	1	0	0	1	2	56	12	4	8	160	260	0	1
+sweep	coupled_diamond	J	5	16	1	2	2	13	1	10	10	13	1	1	0	2	4	64	36	4	8	144	264	0	1
+sweep	coupled_diamond	J	6	16	1	1	0	13	0	13	13	13	1	0	0	0	4	72	12	4	8	128	292	0	1
+sweep	coupled_diamond	J	7	20	2	0	0	10	0	10	10	13	2	0	0	0	4	80	12	4	8	136	272	0	1
+run	coupled_diamond	J	8	13	13	249	2	44	0:1:1;1:3:1;2:2:1;
+stops	coupled_diamond	J	249	249	16	44
+oracle	adjacent_two_events	4	4	4	1	5	1	3	1	1	0:1:1;1:1:3;	0:1:1;1:0:3;
+sweep	adjacent_two_events	F	0	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	1	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	2	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	3	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	4	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	5	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	6	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+sweep	adjacent_two_events	F	7	4	0	0	0	4	0	4	4	4	0	0	0	0	0	0	0	1	0	64	64	1	0
+run	adjacent_two_events	F	4	4	4	82	0	0	0:1:1;1:1:3;
+stops	adjacent_two_events	F	11	82	11	0
+sweep	adjacent_two_events	Z	0	6	1	2	2	4	0	4	4	4	1	0	0	1	1	0	0	2	2	96	96	1	0
+sweep	adjacent_two_events	Z	1	6	1	2	2	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	1	0
+sweep	adjacent_two_events	Z	2	6	1	2	2	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	1	0
+sweep	adjacent_two_events	Z	3	6	1	0	0	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	0	1
+sweep	adjacent_two_events	Z	4	6	1	2	2	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	1	0
+sweep	adjacent_two_events	Z	5	6	1	0	0	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	1	0
+sweep	adjacent_two_events	Z	6	6	1	0	0	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	1	0
+sweep	adjacent_two_events	Z	7	6	1	2	2	4	0	4	4	4	1	0	0	0	1	0	0	2	2	96	96	1	0
+run	adjacent_two_events	Z	4	4	4	138	0	16	0:1:1;1:1:3;
+stops	adjacent_two_events	Z	13	138	13	1
+sweep	adjacent_two_events	S	0	6	1	2	2	4	0	4	4	4	1	0	0	1	1	8	0	2	2	96	96	1	0
+sweep	adjacent_two_events	S	1	6	1	2	2	4	0	4	4	4	1	0	0	0	1	16	0	2	2	80	88	1	0
+sweep	adjacent_two_events	S	2	6	1	2	2	4	0	4	4	4	1	0	0	0	1	24	0	2	2	64	80	1	0
+sweep	adjacent_two_events	S	3	6	1	0	0	4	0	4	4	4	1	0	0	0	1	32	0	2	2	48	72	0	1
+sweep	adjacent_two_events	S	4	6	1	2	2	4	0	4	4	4	1	0	0	0	1	40	0	2	2	32	64	1	0
+sweep	adjacent_two_events	S	5	2	0	0	0	2	0	2	4	4	0	0	1	0	1	32	0	2	2	32	72	0	0
+sweep	adjacent_two_events	S	6	6	1	0	0	4	0	4	4	4	1	0	0	0	1	40	0	2	2	32	64	1	0
+sweep	adjacent_two_events	S	7	2	0	0	0	2	0	2	4	4	0	0	1	0	1	32	0	2	2	32	72	0	0
+run	adjacent_two_events	S	4	4	4	133	0	12	0:1:1;1:1:3;
+stops	adjacent_two_events	S	14	133	14	1
+sweep	adjacent_two_events	J	0	6	1	2	2	4	0	4	4	4	1	0	0	1	1	8	12	2	2	96	96	1	0
+sweep	adjacent_two_events	J	1	6	1	0	0	4	0	4	4	4	1	0	0	0	1	16	12	2	2	68	88	0	1
+sweep	adjacent_two_events	J	2	6	1	0	0	4	0	4	4	4	1	0	0	0	1	24	12	2	2	52	80	1	0
+sweep	adjacent_two_events	J	3	4	0	0	0	4	0	4	4	4	0	0	0	0	1	24	0	2	2	40	76	0	1
+sweep	adjacent_two_events	J	4	6	1	2	2	4	0	4	4	4	1	0	0	0	1	32	12	2	2	48	72	1	0
+sweep	adjacent_two_events	J	5	2	0	0	0	2	0	2	4	4	0	0	1	0	1	24	0	2	2	32	76	0	0
+sweep	adjacent_two_events	J	6	6	1	0	0	4	0	4	4	4	1	0	0	0	1	32	0	2	2	48	72	1	0
+sweep	adjacent_two_events	J	7	4	0	0	0	4	0	4	4	4	0	0	0	0	1	32	0	2	2	32	64	1	0
+run	adjacent_two_events	J	4	4	4	125	0	10	0:1:1;1:1:3;
+stops	adjacent_two_events	J	14	125	14	1
+oracle	fresh_chain_inventory	9	12	12	243	3594	9	100	1	1	0:0:1;2:1:1;3:2:1;5:3:1;	0:0:1;3:1:1;4:2:1;5:3:1;
+sweep	fresh_chain_inventory	F	0	15	1	3	3	12	2	6	12	12	1	2	2	3	3	8	36	4	5	240	240	0	1
+sweep	fresh_chain_inventory	F	1	15	0	4	4	15	4	6	12	12	0	3	2	4	7	0	72	4	5	184	260	0	1
+sweep	fresh_chain_inventory	F	2	15	1	2	2	12	1	6	12	12	1	2	2	1	8	8	108	4	5	120	228	0	1
+sweep	fresh_chain_inventory	F	3	15	0	3	3	15	3	9	12	12	0	2	1	0	8	0	132	4	5	40	212	0	1
+sweep	fresh_chain_inventory	F	4	12	0	2	0	12	2	6	12	12	0	2	2	1	9	0	144	4	5	36	216	0	1
+sweep	fresh_chain_inventory	F	5	15	0	2	2	15	2	12	12	12	0	1	0	1	10	0	180	4	5	0	192	0	1
+sweep	fresh_chain_inventory	F	6	12	0	1	0	12	1	9	12	12	0	1	1	0	10	0	180	4	5	-48	204	0	1
+sweep	fresh_chain_inventory	F	7	12	0	1	0	12	1	9	12	12	0	1	1	0	10	0	168	4	5	-48	204	0	1
+run	fresh_chain_inventory	F	9	12	12	281	1	30	0:0:1;1:1:1;3:2:1;4:3:1;
+stops	fresh_chain_inventory	F	17	281	16	1
+sweep	fresh_chain_inventory	Z	0	15	2	2	2	9	0	9	9	9	2	0	0	2	2	0	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	Z	1	15	0	4	4	15	4	9	12	12	0	2	1	3	5	0	0	4	10	240	240	0	1
+sweep	fresh_chain_inventory	Z	2	15	0	4	4	15	4	9	9	12	0	2	0	4	9	0	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	Z	3	15	1	3	3	12	1	9	9	12	1	1	0	1	10	0	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	Z	4	15	2	3	2	9	0	9	9	12	2	0	0	3	13	0	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	Z	5	15	0	4	4	15	4	6	9	12	0	3	1	3	16	0	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	Z	6	15	0	3	3	15	3	9	12	12	0	2	1	1	17	0	0	4	10	240	240	0	1
+sweep	fresh_chain_inventory	Z	7	15	2	2	1	9	0	9	9	12	2	0	0	0	17	0	0	4	10	240	240	1	2
+run	fresh_chain_inventory	Z	9	12	12	324	1	52	0:0:1;1:1:1;2:2:1;3:3:1;
+stops	fresh_chain_inventory	Z	17	324	16	1
+sweep	fresh_chain_inventory	S	0	15	2	2	2	9	0	9	9	9	2	0	0	2	2	16	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	S	1	15	0	4	4	15	4	9	12	12	0	2	1	3	5	8	0	4	10	224	256	0	1
+sweep	fresh_chain_inventory	S	2	15	1	6	6	12	4	6	9	12	1	2	1	4	9	8	0	4	10	232	248	1	2
+sweep	fresh_chain_inventory	S	3	15	0	3	3	15	3	9	9	12	0	2	0	2	11	0	0	4	10	240	248	1	2
+sweep	fresh_chain_inventory	S	4	15	2	3	2	9	0	9	9	12	2	0	0	2	13	16	0	4	10	240	240	1	2
+sweep	fresh_chain_inventory	S	5	15	1	5	5	12	3	6	9	12	1	2	1	3	16	16	0	4	10	224	256	1	2
+sweep	fresh_chain_inventory	S	6	15	1	4	4	12	2	9	9	12	1	1	0	2	18	8	0	4	10	232	256	0	1
+sweep	fresh_chain_inventory	S	7	15	2	2	1	9	0	9	9	12	2	0	0	0	18	16	0	4	10	240	256	1	2
+run	fresh_chain_inventory	S	9	12	12	332	1	52	0:0:1;1:1:1;2:2:1;3:3:1;
+stops	fresh_chain_inventory	S	17	332	16	1
+sweep	fresh_chain_inventory	J	0	15	2	2	2	9	0	9	9	9	2	0	0	2	2	16	24	4	10	240	240	1	2
+sweep	fresh_chain_inventory	J	1	15	1	5	5	12	3	6	12	12	1	2	2	4	6	16	48	4	10	212	280	0	1
+sweep	fresh_chain_inventory	J	2	15	0	3	3	15	3	9	9	12	0	2	0	3	9	16	48	4	10	180	288	1	2
+sweep	fresh_chain_inventory	J	3	15	0	3	2	15	3	9	9	12	0	2	0	2	11	8	48	4	10	212	296	1	2
+sweep	fresh_chain_inventory	J	4	15	1	2	1	12	1	9	9	12	1	1	0	1	12	16	36	4	10	192	280	1	2
+sweep	fresh_chain_inventory	J	5	15	0	4	3	15	4	9	9	12	0	2	0	1	13	16	60	4	10	196	276	1	2
+sweep	fresh_chain_inventory	J	6	15	1	5	5	12	3	6	12	12	1	2	2	2	15	16	72	4	10	176	292	0	1
+sweep	fresh_chain_inventory	J	7	15	0	4	4	15	4	6	12	12	0	3	2	0	15	8	84	4	10	152	296	0	1
+run	fresh_chain_inventory	J	9	12	12	350	1	52	0:0:1;1:1:1;2:2:1;3:3:1;
+stops	fresh_chain_inventory	J	17	350	16	1
+oracle	fresh_route_switch	12	14	16	2401	30286	175	4068	1	1	0:1:1;1:2:2;2:3:2;4:4:1;	0:1:1;1:2:1;2:3:1;3:0:1;4:4:1;
+sweep	fresh_route_switch	F	0	28	4	6	6	16	2	12	14	14	4	2	1	4	4	32	48	6	16	448	448	0	0
+sweep	fresh_route_switch	F	1	28	4	6	6	16	2	12	14	14	4	2	1	2	6	64	84	6	16	264	404	0	0
+sweep	fresh_route_switch	F	2	22	3	5	5	10	2	4	14	14	3	2	3	1	7	72	72	6	16	116	372	0	0
+sweep	fresh_route_switch	F	3	22	3	3	2	10	1	8	14	14	3	1	2	1	8	80	84	6	16	228	444	0	0
+sweep	fresh_route_switch	F	4	26	4	6	5	16	2	12	14	14	4	2	1	3	11	112	156	6	16	112	324	0	0
+sweep	fresh_route_switch	F	5	22	2	5	5	14	2	12	14	14	2	1	1	3	14	120	180	6	16	-52	324	0	0
+sweep	fresh_route_switch	F	6	8	0	0	0	8	0	8	14	14	0	0	2	0	14	96	96	6	16	-80	340	0	0
+sweep	fresh_route_switch	F	7	22	4	4	1	12	1	10	12	14	4	1	1	1	15	120	144	6	16	124	316	0	0
+run	fresh_route_switch	F	12	14	14	431	1	82	0:2:1;1:1:3;2:3:2;4:4:1;
+stops	fresh_route_switch	F	17	431	16	1
+sweep	fresh_route_switch	Z	0	30	6	6	6	12	0	12	12	12	6	0	0	1	1	0	0	5	25	480	480	1	0
+sweep	fresh_route_switch	Z	1	30	8	0	0	6	0	6	12	12	8	0	2	0	1	0	0	5	25	480	480	0	1
+sweep	fresh_route_switch	Z	2	30	6	4	4	12	0	12	12	12	6	0	0	2	3	0	0	5	25	480	480	0	0
+sweep	fresh_route_switch	Z	3	30	6	6	6	12	0	12	12	12	6	0	0	0	3	0	0	5	25	480	480	2	0
+sweep	fresh_route_switch	Z	4	30	6	2	2	12	0	12	12	12	6	0	0	1	4	0	0	5	25	480	480	1	0
+sweep	fresh_route_switch	Z	5	30	8	0	0	6	0	6	12	12	8	0	2	0	4	0	0	5	25	480	480	0	0
+sweep	fresh_route_switch	Z	6	30	8	0	0	6	0	6	12	12	8	0	2	0	4	0	0	5	25	480	480	0	0
+sweep	fresh_route_switch	Z	7	30	6	2	2	12	0	12	12	12	6	0	0	0	4	0	0	5	25	480	480	1	0
+run	fresh_route_switch	Z	12	12	16	579	0	162	0:1:1;1:2:3;2:3:2;
+stops	fresh_route_switch	Z	14	579	14	1
+sweep	fresh_route_switch	S	0	30	6	6	6	12	0	12	12	12	6	0	0	1	1	48	0	5	25	480	480	1	0
+sweep	fresh_route_switch	S	1	30	8	0	0	6	0	6	8	12	8	0	1	0	1	96	0	5	25	400	448	0	1
+sweep	fresh_route_switch	S	2	30	8	0	0	6	0	6	12	12	8	0	2	0	1	144	0	5	25	400	496	0	0
+sweep	fresh_route_switch	S	3	20	4	0	0	4	0	4	14	14	4	0	3	0	1	144	0	5	25	320	464	0	0
+sweep	fresh_route_switch	S	4	30	8	0	0	6	0	6	16	16	8	0	3	0	1	184	0	5	25	240	384	0	1
+sweep	fresh_route_switch	S	5	30	8	0	0	6	0	6	12	16	8	0	2	0	1	224	0	5	25	240	424	0	0
+sweep	fresh_route_switch	S	6	20	4	0	0	4	0	4	12	16	4	0	3	0	1	224	0	5	25	240	464	0	0
+sweep	fresh_route_switch	S	7	20	4	2	2	4	0	4	14	16	4	0	3	1	2	224	0	5	25	120	344	0	0
+run	fresh_route_switch	S	12	16	16	639	2	168	0:2:1;1:1:3;2:3:1;3:0:1;4:4:1;
+stops	fresh_route_switch	S	18	639	15	1
+sweep	fresh_route_switch	J	0	30	6	6	6	12	0	12	12	12	6	0	0	1	1	48	12	5	25	480	480	1	0
+sweep	fresh_route_switch	J	1	30	8	0	0	6	0	6	8	12	8	0	1	0	1	96	12	5	25	376	448	0	1
+sweep	fresh_route_switch	J	2	30	8	0	0	6	0	6	12	12	8	0	2	0	1	144	0	5	25	388	508	0	0
+sweep	fresh_route_switch	J	3	20	4	0	0	4	0	4	14	14	4	0	3	0	1	144	0	5	25	320	464	0	0
+sweep	fresh_route_switch	J	4	30	8	0	0	6	0	6	16	16	8	0	3	0	1	184	0	5	25	240	384	0	1
+sweep	fresh_route_switch	J	5	30	8	0	0	6	0	6	12	16	8	0	2	0	1	224	0	5	25	240	424	0	0
+sweep	fresh_route_switch	J	6	20	4	0	0	4	0	4	12	16	4	0	3	0	1	224	0	5	25	240	464	0	0
+sweep	fresh_route_switch	J	7	20	4	2	2	4	0	4	14	16	4	0	3	1	2	224	12	5	25	120	344	0	0
+run	fresh_route_switch	J	12	16	16	639	2	168	0:2:1;1:1:3;2:3:1;3:0:1;4:4:1;
+stops	fresh_route_switch	J	18	639	15	1
+oracle	fresh_root_work	10	10	13	7	331	3	114	1	1	0:0:1;1:1:1;2:0:3;3:2:3;4:0:5;	0:0:1;1:1:1;2:0:3;3:1:3;4:0:5;5:2:1;
+sweep	fresh_root_work	F	0	13	0	2	1	13	2	10	10	10	0	1	0	2	2	0	24	4	3	208	208	2	3
+sweep	fresh_root_work	F	1	13	0	1	0	13	1	10	10	10	0	1	0	0	2	0	36	4	3	160	196	2	3
+sweep	fresh_root_work	F	2	12	1	0	0	10	0	10	10	10	1	0	0	0	2	8	36	4	3	144	192	1	2
+sweep	fresh_root_work	F	3	13	0	1	0	13	1	10	10	10	0	1	0	0	2	8	48	4	3	120	184	2	3
+sweep	fresh_root_work	F	4	12	1	0	0	10	0	10	10	10	1	0	0	0	2	16	48	4	3	108	184	1	2
+sweep	fresh_root_work	F	5	12	1	0	0	10	0	10	10	10	1	0	0	0	2	24	48	4	3	84	176	1	2
+sweep	fresh_root_work	F	6	11	0	1	0	11	1	8	10	10	0	1	1	0	2	16	48	4	3	68	176	0	2
+sweep	fresh_root_work	F	7	12	1	0	0	10	0	10	10	10	1	0	0	0	2	24	48	4	3	96	176	1	2
+run	fresh_root_work	F	10	10	10	174	0	13	0:0:1;1:1:1;2:1:3;3:2:3;4:0:5;
+stops	fresh_root_work	F	15	174	15	1
+sweep	fresh_root_work	Z	0	16	2	1	1	11	0	11	11	11	2	0	0	1	1	0	0	3	7	256	256	3	3
+sweep	fresh_root_work	Z	1	16	2	2	2	11	1	9	9	11	2	1	0	1	2	0	0	3	7	256	256	0	2
+sweep	fresh_root_work	Z	2	16	2	1	1	11	0	11	13	13	2	0	1	1	3	0	0	3	7	256	256	2	3
+sweep	fresh_root_work	Z	3	16	2	2	2	11	1	9	9	13	2	1	0	0	3	0	0	3	7	256	256	0	2
+sweep	fresh_root_work	Z	4	16	2	1	1	11	0	11	11	13	2	0	0	0	3	0	0	3	7	256	256	3	3
+sweep	fresh_root_work	Z	5	16	2	1	1	11	0	11	11	13	2	0	0	0	3	0	0	3	7	256	256	2	3
+sweep	fresh_root_work	Z	6	16	2	1	1	11	0	11	11	13	2	0	0	0	3	0	0	3	7	256	256	2	3
+sweep	fresh_root_work	Z	7	16	2	2	2	11	1	9	9	13	2	1	0	0	3	0	0	3	7	256	256	0	2
+run	fresh_root_work	Z	10	13	13	229	2	38	0:0:1;1:1:1;2:1:3;3:0:3;4:0:5;5:2:3;
+stops	fresh_root_work	Z	18	229	16	1
+sweep	fresh_root_work	S	0	16	2	1	1	11	0	11	11	11	2	0	0	1	1	16	0	3	7	256	256	3	3
+sweep	fresh_root_work	S	1	16	2	2	2	11	1	9	9	11	2	1	0	1	2	32	0	3	7	216	240	0	2
+sweep	fresh_root_work	S	2	15	1	2	1	13	2	10	10	11	1	1	0	2	4	40	0	3	7	176	224	2	3
+sweep	fresh_root_work	S	3	15	1	2	1	13	2	10	10	11	1	1	0	0	4	48	0	3	7	152	216	3	3
+sweep	fresh_root_work	S	4	12	1	2	2	9	1	6	9	11	1	1	1	1	5	48	0	3	7	128	208	2	3
+sweep	fresh_root_work	S	5	14	2	0	0	10	0	10	13	13	2	0	1	0	5	56	0	3	7	152	224	2	3
+sweep	fresh_root_work	S	6	12	1	1	1	9	0	9	11	13	1	0	1	0	5	48	0	3	7	120	216	2	3
+sweep	fresh_root_work	S	7	14	2	0	0	10	0	10	13	13	2	0	1	0	5	56	0	3	7	152	224	2	3
+run	fresh_root_work	S	10	13	13	231	2	35	0:0:1;1:2:1;2:1:3;3:0:3;4:0:5;5:2:3;
+stops	fresh_root_work	S	18	231	16	1
+sweep	fresh_root_work	J	0	16	2	1	1	11	0	11	11	11	2	0	0	1	1	16	12	3	7	256	256	3	3
+sweep	fresh_root_work	J	1	16	2	1	1	11	0	11	13	13	2	0	1	1	2	32	12	3	7	216	252	3	3
+sweep	fresh_root_work	J	2	16	2	1	1	11	0	11	11	13	2	0	0	0	2	48	12	3	7	164	236	3	3
+sweep	fresh_root_work	J	3	15	1	2	1	13	2	10	10	13	1	1	0	1	3	56	24	3	7	144	228	3	3
+sweep	fresh_root_work	J	4	11	0	2	2	11	2	7	9	13	0	2	1	1	4	48	24	3	7	108	232	0	2
+sweep	fresh_root_work	J	5	15	1	2	1	13	2	10	10	13	1	1	0	0	4	56	36	3	7	132	228	3	3
+sweep	fresh_root_work	J	6	11	0	1	1	11	1	8	13	13	0	1	2	0	4	48	24	3	7	96	232	2	3
+sweep	fresh_root_work	J	7	15	1	2	1	13	2	10	10	13	1	1	0	0	4	56	36	3	7	132	228	3	3
+run	fresh_root_work	J	10	13	13	232	2	33	0:0:1;1:2:1;2:1:3;3:0:3;4:0:5;5:2:3;
+stops	fresh_root_work	J	18	232	16	1
+oracle	fresh_cycle_inventory	11	13	13	519	28429	183	8282	1	1	0:1:1;1:0:1;2:5:1;3:2:1;4:1:3;	0:0:1;1:1:1;2:2:1;3:3:1;4:1:3;
+sweep	fresh_cycle_inventory	F	0	24	7	1	1	10	0	10	13	13	7	0	1	1	1	56	12	6	13	384	384	0	0
+sweep	fresh_cycle_inventory	F	1	18	3	1	1	9	0	9	11	13	3	0	1	1	2	64	12	6	13	252	356	0	0
+sweep	fresh_cycle_inventory	F	2	22	4	4	4	13	0	13	13	13	4	0	0	2	4	96	24	6	13	172	276	1	0
+sweep	fresh_cycle_inventory	F	3	18	3	3	1	9	0	9	13	13	3	0	2	2	6	104	36	6	13	124	292	0	0
+sweep	fresh_cycle_inventory	F	4	20	5	2	2	10	0	10	13	13	5	0	1	1	7	136	60	6	13	84	276	0	0
+sweep	fresh_cycle_inventory	F	5	12	1	0	0	9	0	9	13	13	1	0	2	0	7	128	12	6	13	-16	280	0	0
+sweep	fresh_cycle_inventory	F	6	10	1	0	0	8	0	8	13	13	1	0	2	0	7	120	12	6	13	40	224	0	1
+sweep	fresh_cycle_inventory	F	7	16	4	6	6	8	0	8	13	13	4	0	2	3	10	136	84	6	13	32	216	0	0
+run	fresh_cycle_inventory	F	11	13	13	388	1	82	0:1:1;1:3:1;2:5:1;3:2:1;4:4:4;
+stops	fresh_cycle_inventory	F	16	388	15	1
+sweep	fresh_cycle_inventory	Z	0	24	4	4	4	10	0	10	13	13	4	0	1	1	1	0	0	6	24	384	384	0	1
+sweep	fresh_cycle_inventory	Z	1	24	6	4	2	10	0	10	13	13	6	0	1	2	3	0	0	6	24	384	384	0	0
+sweep	fresh_cycle_inventory	Z	2	24	5	6	5	10	0	10	13	13	5	0	1	5	8	0	0	6	24	384	384	0	1
+sweep	fresh_cycle_inventory	Z	3	24	5	8	6	10	0	10	13	13	5	0	1	5	13	0	0	6	24	384	384	0	0
+sweep	fresh_cycle_inventory	Z	4	24	6	5	3	10	0	10	10	13	6	0	0	4	17	0	0	6	24	384	384	0	0
+sweep	fresh_cycle_inventory	Z	5	24	6	9	8	10	0	10	10	13	6	0	0	2	19	0	0	6	24	384	384	0	0
+sweep	fresh_cycle_inventory	Z	6	24	5	6	6	10	0	10	13	13	5	0	1	0	19	0	0	6	24	384	384	0	0
+sweep	fresh_cycle_inventory	Z	7	24	7	2	1	10	0	10	10	13	7	0	0	1	20	0	0	6	24	384	384	0	1
+run	fresh_cycle_inventory	Z	11	13	13	500	1	130	0:0:1;1:3:1;2:4:1;3:1:1;4:3:4;
+stops	fresh_cycle_inventory	Z	16	500	15	1
+sweep	fresh_cycle_inventory	S	0	24	4	4	4	10	0	10	13	13	4	0	1	1	1	32	0	6	24	384	384	0	1
+sweep	fresh_cycle_inventory	S	1	24	9	0	0	6	0	6	13	13	9	0	2	0	1	96	0	6	24	336	368	0	0
+sweep	fresh_cycle_inventory	S	2	21	4	1	1	7	0	7	9	13	4	0	1	1	2	104	0	6	24	288	416	0	0
+sweep	fresh_cycle_inventory	S	3	19	4	1	0	7	0	7	13	13	4	0	3	1	3	112	0	6	24	192	312	0	0
+sweep	fresh_cycle_inventory	S	4	22	6	2	2	10	0	10	10	13	6	0	0	2	5	152	0	6	24	192	304	0	0
+sweep	fresh_cycle_inventory	S	5	24	5	0	0	4	0	4	13	13	5	0	4	0	5	160	0	6	24	192	368	0	0
+sweep	fresh_cycle_inventory	S	6	12	4	0	0	4	0	4	13	13	4	0	3	0	5	168	0	6	24	144	312	0	1
+sweep	fresh_cycle_inventory	S	7	18	5	1	0	3	0	3	9	13	5	0	2	0	5	176	0	6	24	144	352	0	0
+run	fresh_cycle_inventory	S	11	13	13	562	1	152	0:0:1;1:3:1;2:4:1;3:1:1;4:3:4;
+stops	fresh_cycle_inventory	S	16	562	15	1
+sweep	fresh_cycle_inventory	J	0	24	4	4	4	10	0	10	13	13	4	0	1	1	1	32	12	6	24	384	384	0	1
+sweep	fresh_cycle_inventory	J	1	22	6	8	8	9	0	9	9	13	6	0	0	2	3	72	24	6	24	320	376	0	0
+sweep	fresh_cycle_inventory	J	2	24	5	0	0	4	0	4	9	13	5	0	2	0	3	80	24	6	24	240	376	0	1
+sweep	fresh_cycle_inventory	J	3	20	4	5	5	9	0	9	13	13	4	0	1	1	4	104	24	6	24	272	400	0	1
+sweep	fresh_cycle_inventory	J	4	19	5	3	1	9	0	9	9	13	5	0	0	3	7	136	36	6	24	172	324	0	0
+sweep	fresh_cycle_inventory	J	5	19	3	4	4	9	1	7	9	13	3	1	1	2	9	144	36	6	24	116	348	0	0
+sweep	fresh_cycle_inventory	J	6	17	2	3	2	11	2	8	10	13	2	1	1	2	11	152	36	6	24	72	304	0	0
+sweep	fresh_cycle_inventory	J	7	22	5	4	2	10	0	10	13	13	5	0	1	3	14	184	60	6	24	72	312	0	1
+run	fresh_cycle_inventory	J	11	13	13	467	1	110	0:0:1;1:3:1;2:4:1;3:1:1;4:3:4;
+stops	fresh_cycle_inventory	J	17	467	16	1
+oracle	fresh_fixed_gaps	7	10	10	48	48	3	3	1	1	0:1:1;1:1:6;2:3:1;4:2:1;	0:1:1;1:1:6;2:3:1;4:2:1;
+sweep	fresh_fixed_gaps	F	0	16	1	4	3	13	2	7	10	10	1	2	1	3	3	8	36	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	F	1	16	2	4	4	10	0	10	10	10	2	0	0	1	4	16	48	3	5	208	264	0	0
+sweep	fresh_fixed_gaps	F	2	13	1	3	2	10	1	7	10	10	1	1	1	2	6	16	72	3	5	148	224	0	0
+sweep	fresh_fixed_gaps	F	3	16	2	2	1	10	1	7	10	10	2	1	1	1	7	24	96	3	5	112	224	0	0
+sweep	fresh_fixed_gaps	F	4	13	1	5	4	10	1	7	10	10	1	1	1	2	9	24	156	3	5	40	184	0	0
+sweep	fresh_fixed_gaps	F	5	7	0	0	0	7	0	7	10	10	0	0	1	0	9	8	120	3	5	-56	196	0	0
+sweep	fresh_fixed_gaps	F	6	16	1	4	4	13	3	10	10	10	1	1	0	1	10	16	156	3	5	24	188	0	0
+sweep	fresh_fixed_gaps	F	7	7	0	0	0	7	0	7	10	10	0	0	1	0	10	8	132	3	5	-44	176	0	0
+run	fresh_fixed_gaps	F	7	10	10	245	1	26	0:1:1;1:1:6;2:3:1;4:2:3;
+stops	fresh_fixed_gaps	F	17	245	16	1
+sweep	fresh_fixed_gaps	Z	0	16	1	4	3	13	2	7	10	10	1	2	1	3	3	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	1	16	2	4	4	10	0	10	10	10	2	0	0	1	4	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	2	16	1	7	7	13	5	7	10	10	1	2	1	1	5	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	3	16	2	2	1	10	1	7	10	10	2	1	1	1	6	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	4	16	1	5	4	13	3	7	10	10	1	2	1	1	7	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	5	16	1	5	4	13	3	7	10	10	1	2	1	0	7	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	6	16	1	5	4	13	3	7	10	10	1	2	1	0	7	0	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	Z	7	16	1	5	4	13	3	7	10	10	1	2	1	0	7	0	0	3	5	256	256	0	0
+run	fresh_fixed_gaps	Z	7	10	10	288	1	41	0:1:1;1:1:6;2:3:1;4:2:3;
+stops	fresh_fixed_gaps	Z	17	288	16	1
+sweep	fresh_fixed_gaps	S	0	16	1	4	3	13	2	7	10	10	1	2	1	3	3	8	0	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	S	1	16	2	4	4	10	0	10	10	10	2	0	0	1	4	16	0	3	5	256	264	0	0
+sweep	fresh_fixed_gaps	S	2	16	1	7	6	13	2	7	10	10	1	2	1	0	4	24	0	3	5	240	256	0	0
+sweep	fresh_fixed_gaps	S	3	16	1	5	4	13	3	7	10	10	1	2	1	1	5	32	0	3	5	224	248	0	0
+sweep	fresh_fixed_gaps	S	4	16	1	5	4	13	3	7	10	10	1	2	1	0	5	40	0	3	5	208	240	0	0
+sweep	fresh_fixed_gaps	S	5	16	1	5	3	13	3	7	10	10	1	2	1	1	6	48	0	3	5	200	240	0	0
+sweep	fresh_fixed_gaps	S	6	16	1	5	4	13	3	7	10	10	1	2	1	1	7	56	0	3	5	184	232	0	0
+sweep	fresh_fixed_gaps	S	7	16	1	7	6	13	3	7	10	10	1	2	1	0	7	64	0	3	5	176	232	0	0
+run	fresh_fixed_gaps	S	7	10	10	286	1	40	0:1:1;1:1:6;2:3:1;4:2:3;
+stops	fresh_fixed_gaps	S	17	286	16	1
+sweep	fresh_fixed_gaps	J	0	16	1	4	3	13	2	7	10	10	1	2	1	3	3	8	36	3	5	256	256	0	0
+sweep	fresh_fixed_gaps	J	1	16	2	4	4	10	0	10	10	10	2	0	0	1	4	16	48	3	5	208	264	0	0
+sweep	fresh_fixed_gaps	J	2	13	1	3	2	10	1	7	10	10	1	1	1	2	6	16	72	3	5	148	224	0	0
+sweep	fresh_fixed_gaps	J	3	16	2	2	1	10	1	7	10	10	2	1	1	1	7	24	96	3	5	112	224	0	0
+sweep	fresh_fixed_gaps	J	4	13	1	5	4	10	1	7	10	10	1	1	1	2	9	24	156	3	5	40	184	0	0
+sweep	fresh_fixed_gaps	J	5	7	0	0	0	7	0	7	10	10	0	0	1	0	9	8	120	3	5	-56	196	0	0
+sweep	fresh_fixed_gaps	J	6	16	1	4	4	13	3	10	10	10	1	1	0	1	10	16	156	3	5	24	188	0	0
+sweep	fresh_fixed_gaps	J	7	7	0	0	0	7	0	7	10	10	0	0	1	0	10	8	132	3	5	-44	176	0	0
+run	fresh_fixed_gaps	J	7	10	10	245	1	26	0:1:1;1:1:6;2:3:1;4:2:3;
+stops	fresh_fixed_gaps	J	17	245	16	1
+aggregate	F	87	59	0
+aggregate	Z	97	60	1
+aggregate	S	101	64	0
+aggregate	J	103	64	0
+quality	witnesses	1	J_beats_Z_and_S_all	1	J_beats_Z_and_S_fresh	0
+audit	brute_leaves	66273	brute_legal	13100	stops	813	rollbacks_full_runs	2012	rollback_on_stop	78	stock_deleted	595	cut_deleted	152	root_work	195	root_failed_raw	445	two_work_same_phase	108
