@@ -2657,3 +2657,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - AHC048: 正式105位相当は変更なし。[Q20のC++23人工試験](https://github.com/tokotoko7777/ahc-workspace/tree/4dd4be16b793e919b6ad129e7bde56bbb1df6a78/docs/ahc048-q20-u-wrap-port-artificial)では余りを捨てず3色同時補充。23枠と27枠は同一、22枠は状態を変更する前に拒否。24,000手を受理し24,001手では既存合法出力を保持。次は既出の長手数9件を全て、同じ27枠・同じ固定作業でQ10/Q20比較（未実施）。
 - AHC045: 正式62位相当は変更なし。[自然12件の観測規約](https://github.com/tokotoko7777/ahc-workspace/tree/4dd4be16b793e919b6ad129e7bde56bbb1df6a78/docs/ahc045-certificate-recourse-natural12-protocol)を固定。既知入力を除いた先頭12件、成績による選別なし。質問・配分変更の再認証必要条件を、旧対話に影響させず調べる（未実施）。
+
+### 長手数固定9・別問観測12の結果（12月17日 22:14 JST）
+
+- [AHC048](https://github.com/tokotoko7777/ahc-workspace/tree/1bcaf2e06a566949db7971f9a61a5da804ba22d8/docs/ahc048-q20-u-wrap-known9-fixed)：同じU字27枠で Q10 954,884 → Q20 612,649（9W、最大利得を除いても287,888減）。OはQ20で16,471〜16,727、各Tまで8,220手以上、18件すべて公式・独立評価一致。過去106位版の515,043には1W8Lで未採用、正式105位相当は保護。次は同一物理で有望な杯だけ4色、旧3色完走を保つ。
+- [AHC045](https://github.com/tokotoko7777/ahc-workspace/tree/1bcaf2e06a566949db7971f9a61a5da804ba22d8/docs/ahc045-certificate-recourse-natural12)：自然12・4,739問が全て旧と同じ。固定ペア7件全b=1。候補57のうち既問1・包含必要条件を満たさず旧fallbackが保証不能56。直接置換を打ち切り、旧と同じ質問の応答から配分を変える候補（十分側5組）だけを次段の仮説にする。正式62位相当は保護。
