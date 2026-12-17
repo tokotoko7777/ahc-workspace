@@ -2682,3 +2682,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC023／初期から通路と枝作業を組にする](https://github.com/tokotoko7777/ahc-workspace/tree/ac1b9ad465781bc8bd80f371c72230a2906aba0b/docs/ahc023-primal-season-passage-exact7)：人工7盤・全127通路暦を実IDと月内作業順の独立全列挙で照合。閉Yは11→14、深い枝16→19、迂回Yは同点。同じ候補数でも順位づけで回収した盤と、実在庫を共同で解かないと回収できない複製ID盤を分離。正式52位相当は変更なし。次は自然盤に分離門・主要依存作業が存在するかを事前固定の構造で確認。
 - [AHC048／未知・同時間の事前条件](https://github.com/tokotoko7777/ahc-workspace/tree/86f51441010559f85ef4f4aea1e657e4661d1249/docs/ahc048-q20-unseen-equal-time-prereg)：現105フル時間、同じ短縮旧＋Q20の計算影、同じ計算と改善のみ適用の3腕。通常60/負荷24/適格外12、全発行の除外と事前門が揃った後だけ実行。現105の正式2,000はまだ再実行しない。
+
+### 12月17日 23:18 JST：環境復旧とQ20索引の人工検証
+
+- [AHC048／旧入力除外表の復旧](https://github.com/tokotoko7777/ahc-workspace/tree/15a8e83111983747abe89b495832fa5d848c6a87/docs/ahc048-q20-exclusion-recovery)：前の集合と全3ハッシュ一致。種15,750・raw10,778・正規化10,569。q16未選も含めた3,072全発行を保持。データを発行せず復元。
+- [AHC048／3色Morton](https://github.com/tokotoko7777/ahc-workspace/tree/8f5fccab5eae196aea8c7b5bda54e5f9bba3257d/docs/ahc048-q20-morton-artificial)：人工137＋432問の正準色ID・重み・距離を照合、11出力を独立再生し中断と上限超過10件が旧を保持。次は同じ人工で索引の有無・旧warmガードの有無を分け、既定480ms内で3色・4色・描画・証明のどこで止まるかを検証。自然同時間・正式105位の更新は未実施。
+- AHC023：環境切替後、旧除外4,976のうちGitで4,876を再現。差100のIDと旧発行746の原本SHAは未復旧のため、自然地形12の発行は停止。人工結果は保持。
