@@ -1,0 +1,68 @@
+{
+  "cohort": "naturalA",
+  "n": 100,
+  "same_dialogues_as_dev": 200,
+  "initial_assignments_equal": 100,
+  "phases": {
+    "score_init": {
+      "old": 700399793,
+      "new": 700399793,
+      "change_pct": 0.0,
+      "win": 0,
+      "tie": 100,
+      "loss": 0
+    },
+    "score25": {
+      "old": 185833365,
+      "new": 179024907,
+      "change_pct": -3.6637435909315896,
+      "win": 57,
+      "tie": 11,
+      "loss": 32
+    },
+    "score50": {
+      "old": 102191939,
+      "new": 90313180,
+      "change_pct": -11.623968696787323,
+      "win": 75,
+      "tie": 1,
+      "loss": 24
+    },
+    "score75": {
+      "old": 69166619,
+      "new": 55136639,
+      "change_pct": -20.28432241281014,
+      "win": 76,
+      "tie": 0,
+      "loss": 24
+    },
+    "score100": {
+      "old": 45668480,
+      "new": 34337700,
+      "change_pct": -24.81094181369733,
+      "win": 80,
+      "tie": 0,
+      "loss": 20
+    }
+  },
+  "operations": {
+    "base": {
+      "q_repair": 17913,
+      "commits": 2228,
+      "strict_rounded": 2228,
+      "single": 1096,
+      "three_or_more": 239,
+      "item_reassignments": 3693,
+      "first_when_any": 4.0
+    },
+    "solver": {
+      "q_repair": 17913,
+      "commits": 2482,
+      "strict_rounded": 2482,
+      "single": 1311,
+      "three_or_more": 143,
+      "item_reassignments": 3835,
+      "first_when_any": 4.0
+    }
+  }
+}
