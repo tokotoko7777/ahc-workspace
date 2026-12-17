@@ -2672,3 +2672,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC048／既出長手数9](https://github.com/tokotoko7777/ahc-workspace/tree/3653af27e64fb32de91dc65401056629f037f802/docs/ahc048-q20-four-known9-fixed)：3色612,649→4色上位64杯586,996→上位256杯546,127。256は64比8W1T、旧106位参考515,043比2W7L、未採用。公式・独立・有理数ロット照合18/18。操作16,931〜17,423。次は同じ32組・共通prefixで512杯と全杯の固定仕事比較。正式105位相当据え置き。
 - [AHC017／二出入口圧縮](https://github.com/tokotoko7777/ahc-workspace/tree/37111eba50d478cd6d5f42f6acc3d12ff4e8851b/docs/ahc017-two-port-chain-exact)：人工17,206元頂点対・3,733和が独立Floydに一致。次は凍結した既出3日程の構造のみ（新規gen、距離、採点なし）。正式14位相当据え置き。
+
+### 12月17日 22:44 JST：AHC048全杯比較、AHC017構造門
+
+- [AHC048／全杯選択4色](https://github.com/tokotoko7777/ahc-workspace/tree/e2dbd9eb113fe25aabe6ee14d9037826d076db52/docs/ahc048-q20-four-wide-known9-fixed)：既出長T9で256 546,127→512 516,370→1000 485,928。18/18公式・独立一致、1000の最大O18,700／最小余裕6,247。別系統の旧106位参考515,043比5W4L、29,115改善だが最大利得を除いて5,903悪化。正式105位を維持。次は未使用の主群と制約端ストレス、同時間の現105／計算影対照で事前門。
+- [AHC017／二口圧縮](https://github.com/tokotoko7777/ahc-workspace/tree/fc5d22754236781b9b0761638b92aef6aad5adbd/docs/ahc017-two-port-topology-reused-3)：保存3件の閉鎖9日と全開3を独立照合。内点付き440鎖・436束。閉鎖側の理論隣接検査枠18,767,200→16,762,854（10.68%、15%未達）。新規gen、最短路、採点、速度評価なし。正式14位相当を維持し、全対比較へ進めない。
