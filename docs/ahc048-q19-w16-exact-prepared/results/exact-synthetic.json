@@ -1,0 +1,45 @@
+{
+  "scope": "synthetic only; no timing, actual data, renderer, or official scoring",
+  "counts": {
+    "cli_runs": 164,
+    "mod_feasible": 9,
+    "mod_infeasible": 71,
+    "mod_brute_prefix_nodes": 1252,
+    "mod_trials": 80,
+    "exact_feasible": 9,
+    "exact_infeasible": 71,
+    "exact_brute_prefix_nodes": 1252,
+    "exact_trials": 80,
+    "mod_only_random": 0,
+    "exact_material_bound_prune": 53,
+    "subset_success": 9
+  },
+  "caps": {
+    "2": 32,
+    "3": 32,
+    "4": 32,
+    "5": 32,
+    "6": 32
+  },
+  "named": {
+    "mod_only": {
+      "first_common_proposals": 1,
+      "mod_peak": 20,
+      "original_peak": 21,
+      "exact_result": "no_valid_window_in_restricted_proposals",
+      "exact_units_available": 18,
+      "exact_units_needed": 37,
+      "all_r_restored": true
+    },
+    "exact_witness": {
+      "first_common_proposals": 2,
+      "original_peak": 21,
+      "repaired_peak": 20,
+      "true_colour_error_points": 0,
+      "minimum_signed_delta": -19,
+      "colour_totals_restored": true,
+      "colour_fills_restored": true,
+      "total_V": 24
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "synthetic only; no timing / actual data / renderer / official scoring",
+  "calls": 58,
+  "summary": {
+    "guard_rejections": 2,
+    "brute_infeasible_m2": 23,
+    "row_options": 650,
+    "eligible_states": 101,
+    "transitions": 551,
+    "reject_pause": 0,
+    "reject_anchor": 122,
+    "reject_peak": 104,
+    "reject_restore": 233,
+    "dominated": 9,
+    "brute_prefix_nodes": 5024,
+    "brute_infeasible_m3": 20,
+    "brute_feasible_m3": 4,
+    "brute_feasible_m2": 1
+  },
+  "evidence": {
+    "repair_complete": {
+      "old_P": 21,
+      "new_P": 20,
+      "band": [
+        11,
+        12
+      ],
+      "restored_same_total_V": 22,
+      "changed_colour_refills": true,
+      "delta_error_points": 117.8,
+      "delta_chunks": -1
+    },
+    "right_boundary_long_band": [
+      11,
+      28
+    ],
+    "no_restore_tail_band": [
+      11,
+      27
+    ],
+    "second_band_clipped_to": 14,
+    "static17": {
+      "exhaustive_candidates": 106508,
+      "distinct_points": 3765,
+      "goals": 17,
+      "duplicate_point": 102743,
+      "equal_distance_distinct_point": 1
+    },
+    "two_anchors_at_one_row": {
+      "enumerated_prefix_nodes": 3180,
+      "actual_dried": [
+        0,
+        1
+      ],
+      "restored_total_V": 7
+    }
+  }
+}

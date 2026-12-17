@@ -1,0 +1,262 @@
+--- q19_w16-mod-frozen.cpp
++++ q19_w16-exact-plus-mod.cpp
+@@ -5,6 +5,8 @@
+ // Offline q19 tape diagnosis only; this program does not render a contest answer.
+ namespace w16 {
+ constexpr int Q=19, KC=20, radius=16, default_trial_limit=64;
++// 2 edited colours imply one signed delta. Each mixed entry is at most q-1.
++constexpr int max_exact_states=1+2*(Q-1)*(2*radius);
+ using I = int64_t;
+ using LD = long double;
+ using XYZ = array<int,3>;
+@@ -324,6 +326,7 @@
+     int change=0;
+     array<int,3> w{};
+     LD delta_norm=0;
++    int signed_first=0;
+ };
+ struct Choices {
+     vector<Opt> opts;
+@@ -338,13 +341,16 @@
+     LD dn=0;
+     int dc=0;
+     Stats stats;
++    int exact_failed_colour=-1,exact_old_units=0,exact_needed_units=0;
+ };
+-Local solve_window(const Problem& p,const vector<Row>& tape,const Metrics& mt,int cap,const Win& w){
++Local solve_window(const Problem& p,const vector<Row>& tape,const Metrics& mt,int cap,const Win& w,bool exact=false){
+     int m=w.edit.size(), h=w.hi-w.lo;
+     req(2<=m&&m<=3&&0<=w.lo&&w.lo<w.begin&&w.begin<w.end&&w.end<=w.hi&&w.hi<=p.h,"window");
++    req(!exact||(m==2&&h<=2*radius),"exact arm only supports pair W16");
+     req(is_sorted(w.edit.begin(),w.edit.end())&&adjacent_find(w.edit.begin(),w.edit.end())==w.edit.end(),"edited colors order");
+     req(0<=w.edit.front()&&w.edit.back()<p.k,"edited colors bounds");
+-    const Codec& cd=codec(m);int N=cd.n;
++    const Codec& cd=codec(m);
++    int zero=exact?(Q-1)*h:0, N=exact?2*zero+1:cd.n;
+     vector<Choices> opts(h);vector<int> pidx;
+     for(const auto& b:w.pause){
+         auto iter=find(w.edit.begin(),w.edit.end(),b.c);
+@@ -355,6 +361,18 @@
+         for(int t=b.anchor+1;t<w.end;++t)opts[t-w.lo].pause|=1<<j;
+     }
+     Local r;
++    if(exact)for(const auto& a:w.pause){
++        int c=a.c, before=mt.steps[w.lo].before[c],tail=mt.steps[w.hi-1].after[c];
++        int necessary=(before?before:Q)+mod(-tail), original=0;
++        for(int t=w.lo;t<w.hi;++t)original+=tape[t].w[c];
++        // A positive drain must consume at least r_lo (or an entire first batch
++        // if r_lo is dry). Restoring a positive end r then requires additional paint.
++        if(original<necessary){
++            r.status="exact_total_cannot_dry_and_rejoin";
++            r.exact_failed_colour=c;r.exact_old_units=original;r.exact_needed_units=necessary;
++            return r; // booked proposal slot is kept, never backfilled
++        }
++    }
+     for(int i=0;i<h;++i){
+         const Row& x=tape[w.lo+i];const Step& s=mt.steps[w.lo+i];
+         Choices& u=opts[i];u.outside_peak=s.peak;u.outside_chunks=s.chunks;
+@@ -379,7 +397,7 @@
+                 if(popcount(o.support)<2||popcount(o.support)>3)return;
+                 int d=cd.code(a[0]-x.w[w.edit[0]],a[1]-x.w[w.edit[1]]);
+                 I sq=sq_dist(moment(p,o),goal);
+-                u.opts.push_back({o,d,a,sqrtl(LD(sq))-old});
++                u.opts.push_back({o,d,a,sqrtl(LD(sq))-old,a[0]-x.w[w.edit[0]]});
+             };
+             for(int a=0;a<=sum;++a){
+                 if(m==2)append({a,sum-a,0});
+@@ -391,29 +409,43 @@
+         if(u.opts.empty()){r.status="row_has_no_supported_recipe";r.failed_at=w.lo+i;return r;}
+     }
+     // Superset of reachable suffix deltas: ignore dynamic r, P and the anchor equality here.
+-    vector<vector<uint8_t>> back(h+1,vector<uint8_t>(N));
+-    back[h][0]=1;
++    // Exact shifts use a fixed bounded bitset, not an O(N^2) destination table.
++    vector<vector<uint8_t>> back;
++    vector<bitset<max_exact_states>> exact_back;
++    if(exact){
++        req(N<=max_exact_states,"exact signed-state bound");
++        exact_back.resize(h+1);exact_back[h].set(zero);
++    }else{
++        back.assign(h+1,vector<uint8_t>(N));back[h][0]=1;
++    }
+     for(int i=h-1;i>=0;--i){
+         vector<int> delta;
+-        for(const auto& a:opts[i].opts)delta.push_back(a.change);
++        for(const auto& a:opts[i].opts)delta.push_back(exact?a.signed_first:a.change);
+         sort(delta.begin(),delta.end());delta.erase(unique(delta.begin(),delta.end()),delta.end());
+-        for(int d:delta)for(int b=0;b<N;++b)if(back[i+1][b])back[i][cd.add(d,b)]=1;
++        if(exact){
++            for(int d:delta)if(d>=0)exact_back[i]|=exact_back[i+1]<<d;
++                            else exact_back[i]|=exact_back[i+1]>>(-d);
++        }else for(int d:delta)for(int b=0;b<N;++b)if(back[i+1][b])back[i][cd.add(d,b)]=1;
+     }
+-    if(!back[0][0]){r.status="no_arithmetic_mod_restore";return r;}
++    auto reachable=[&](int i,int s)->bool{
++        return exact?exact_back[i].test(s):back[i][s];
++    };
++    if(!reachable(0,zero)){r.status=exact?"no_arithmetic_exact_restore":"no_arithmetic_mod_restore";return r;}
+     struct Best{
+         LD d=0; int chunks=0,rank=0;
+         int from=-1,option=-1,previous_rank=0;
+     };
+     struct Link { int from=-1,option=-1; };
+     vector<vector<Link>> parent(h,vector<Link>(N));
+-    vector<Best> cur(N),next(N);cur[0].from=0;
++    vector<Best> cur(N),next(N);cur[zero].from=zero;
+     for(int i=0;i<h;++i){
+         const auto& z=opts[i];const auto& old=mt.steps[w.lo+i];fill(next.begin(),next.end(),Best{});
+         for(int s=0;s<N;++s)if(cur[s].from>=0){
+             int edited_live=0;array<int,3> rem{};
+             bool bad_pause=false;
++            array<int,3> total=exact?array{s-zero,zero-s,0}:cd.d[s];
+             for(int j=0;j<m;++j){
+-                rem[j]=mod(int(old.before[w.edit[j]])-cd.d[s][j]);
++                rem[j]=mod(int(old.before[w.edit[j]])-total[j]);
+                 edited_live+=rem[j]>0;
+                 bad_pause|=((z.pause>>j&1)&&rem[j]>0);
+             }
+@@ -432,8 +464,10 @@
+                 }
+                 if(bad_anchor){++r.stats.bad_anchor;continue;}
+                 if(peak>cap){++r.stats.bad_peak;continue;}
+-                int dst=cd.add(s,o.change);
+-                if(!back[i+1][cd.inverse[dst]]){++r.stats.cannot_restore;continue;}
++                int dst=exact?s+o.signed_first:cd.add(s,o.change);
++                req(0<=dst&&dst<N,"prefix signed bound");
++                int required=exact?2*zero-dst:cd.inverse[dst];
++                if(!reachable(i+1,required)){++r.stats.cannot_restore;continue;}
+                 LD e=b.d+o.delta_norm;chunks+=b.chunks-old.chunks;
+                 auto& inc=next[dst];
+                 if(inc.from>=0&&tuple{e,chunks,b.rank,k}>=tuple{inc.d,inc.chunks,inc.previous_rank,inc.option}){
+@@ -444,7 +478,7 @@
+         }
+         vector<int> alive;
+         for(int s=0;s<N;++s)if(next[s].from>=0)alive.push_back(s);
+-        if(alive.empty()){r.status="no_legal_prefix_restoring_mod";r.failed_at=w.lo+i;return r;}
++        if(alive.empty()){r.status=exact?"no_legal_prefix_restoring_exact":"no_legal_prefix_restoring_mod";r.failed_at=w.lo+i;return r;}
+         // Stable whole-tape deterministic tie, no path copy per candidate.
+         sort(alive.begin(),alive.end(),[&](int a,int b){
+             return pair{next[a].previous_rank,next[a].option}<pair{next[b].previous_rank,next[b].option};
+@@ -454,15 +488,15 @@
+         }
+         cur.swap(next);
+     }
+-    req(cur[0].from>=0,"terminal suffix restoration must be exact modulo q");
+-    r.found=true;r.status="ok";r.dn=cur[0].d;r.dc=cur[0].chunks;
++    req(cur[zero].from>=0,"terminal suffix restoration must be zero in selected domain");
++    r.found=true;r.status="ok";r.dn=cur[zero].d;r.dc=cur[zero].chunks;
+     r.tape.resize(h);
+-    int s=0;
++    int s=zero;
+     for(int i=h-1;i>=0;--i){
+         const auto& b=parent[i][s];req(b.from>=0&&b.option>=0,"broken DP parent");
+         r.tape[i]=opts[i].opts[b.option].row;s=b.from;
+     }
+-    req(!s,"initial state");
++    req(s==zero,"initial state");
+     return r;
+ }
+ 
+@@ -516,6 +550,7 @@
+     Win w; Stats s; string status;
+     int fail_at=-1,dc=0;LD dn=0;bool found=false,chosen=false;
+     vector<Preview> preview;
++    int exact_failed_colour=-1,exact_old_units=0,exact_needed_units=0;
+ };
+ vector<Preview> preview_rows(const Problem& p,const vector<Row>& old,const Metrics& m,
+                             const Win& w,const Local& r,int cap){
+@@ -553,8 +588,10 @@
+     string status;
+ };
+ vector<CaseStep> confirm_patch(const Problem& p,const vector<Row>& old,const Metrics& before,
+-                              const vector<Row>& x,const Metrics& after,int cap,const Win& w){
++                              const vector<Row>& x,const Metrics& after,int cap,const Win& w,bool exact=false){
+     req(before.v==after.v&&before.vm==after.vm&&before.f==after.f&&before.tail==after.tail,"restoration/material");
++    if(exact)req(before.used==after.used&&before.made==after.made&&before.madedirect==after.madedirect,
++                 "exact total restoration by colour");
+     req(before.steps[w.lo].before==after.steps[w.lo].before&&
+         before.steps[w.hi-1].after==after.steps[w.hi-1].after,"restoration/endpoints");
+     vector<CaseStep> rb;
+@@ -574,7 +611,7 @@
+     req(after.ops-before.ops==2*(after.chunks-before.chunks),"operation difference");
+     return rb;
+ }
+-Repair repair(const Problem& p,const vector<Row>& original,int cap,int count,int limit){
++Repair repair(const Problem& p,const vector<Row>& original,int cap,int count,int limit,bool exact=false){
+     Repair out;out.tape=original;out.m=full_trace(p,out.tape,cap);
+     array<int,KC> anchor{};
+     while(!out.m.faults.empty()){
+@@ -648,8 +685,9 @@
+         E.legal_shape=plans.size();E.not_run_limit=max(0,E.legal_shape-limit);
+         int best=-1;Local chosen;
+         for(int i=0;i<min(int(plans.size()),limit);++i){
+-            Local r=solve_window(p,tape,m,cap,plans[i].w);
+-            E.attempts.push_back({plans[i].w,r.stats,r.status,r.failed_at,r.dc,r.dn,r.found,false,{}});
++            Local r=solve_window(p,tape,m,cap,plans[i].w,exact);
++            E.attempts.push_back({plans[i].w,r.stats,r.status,r.failed_at,r.dc,r.dn,r.found,false,{},
++                                  r.exact_failed_colour,r.exact_old_units,r.exact_needed_units});
+             if(r.found)E.attempts.back().preview=preview_rows(p,tape,m,plans[i].w,r,cap);
+             if(r.found&&(best<0||tuple{r.dn,r.dc,i}<tuple{chosen.dn,chosen.dc,best})){
+                 best=i;chosen=std::move(r);
+@@ -660,13 +698,13 @@
+         E.attempts[best].chosen=true;
+         vector<Row> newer=tape;copy(chosen.tape.begin(),chosen.tape.end(),newer.begin()+w.lo);
+         Metrics delta=full_trace(p,newer,cap);
+-        E.rows=confirm_patch(p,tape,m,newer,delta,cap,w);
++        E.rows=confirm_patch(p,tape,m,newer,delta,cap,w,exact);
+         req(delta.faults.size()<m.faults.size(),"non-improving patch");
+         req(delta.chunks-m.chunks==chosen.dc,"DP chunk error");
+         LD inc=0;
+         for(const auto& row:E.rows)inc+=sqrtl(LD(row.newM.sq))-sqrtl(LD(row.oldM.sq));
+         req(inc==chosen.dn,"DP true error mismatch");
+-        E.remaining=delta.faults.size();E.status="patched_with_mod_restore";
++        E.remaining=delta.faults.size();E.status=exact?"patched_with_exact_restore":"patched_with_mod_restore";
+         out.tape=std::move(newer);out.m=std::move(delta);
+     }
+     if(!out.m.faults.empty())out.status=out.events.back().status;
+@@ -686,6 +724,9 @@
+         first=false;
+         o<<"{\"status\":\""<<a.status<<"\",\"fail_at\":"<<a.fail_at<<",\"chosen\":"<<(a.chosen?"true":"false")<<",\"proposal\":";
+         win_json(o,a.w);
++        if(a.exact_failed_colour>=0)
++            o<<",\"exact_failed_colour\":"<<a.exact_failed_colour<<",\"exact_old_units\":"<<a.exact_old_units
++             <<",\"exact_needed_units\":"<<a.exact_needed_units;
+         if(a.found){
+             o<<",\"delta_error_points\":"<<err_points(a.dn)<<",\"delta_chunks\":"<<a.dc<<",\"changed_supply_rows\":[";
+             bool first_row=true;
+@@ -727,8 +768,9 @@
+     try{
+         req(argc>=6,"usage: q19_w16 ARM INPUT TAPE --report JSON [--out NEW_TAPE] [--allow-known-development]");
+         string mode=argv[1],report,out;
+-        const bool probe=mode=="probe",is_static=mode=="static17";
+-        req(probe||is_static||mode=="baseline"||mode=="w16-pair"||mode=="w16-triple","arm");
++        const bool probe=mode=="probe"||mode=="probe-exact",is_static=mode=="static17";
++        const bool exact=mode=="probe-exact"||mode=="w16-exact";
++        req(probe||exact||is_static||mode=="baseline"||mode=="w16-pair"||mode=="w16-triple","arm");
+         int cap=20,limit=default_trial_limit;bool allow=false;
+         vector<int> bounds,edited,paused;
+         for(int i=4;i<argc;++i){
+@@ -772,17 +814,20 @@
+             req(p.h<=80&&bounds.size()==4&&paused.size()%2==0,"probe range");
+             Win w{bounds[0],bounds[1],bounds[2],bounds[3],edited,{}};
+             for(int i=0;i<int(paused.size());i+=2)w.pause.push_back({paused[i],paused[i+1]});
+-            auto r=solve_window(p,f.tape,A,cap,w);arm_ok=r.found;status=r.status;
++            auto r=solve_window(p,f.tape,A,cap,w,exact);arm_ok=r.found;status=r.status;
+             j<<",\"probe_found\":"<<(arm_ok?"true":"false")<<",\"probe_failed_at\":"<<r.failed_at<<",\"probe_window\":";
+             win_json(j,w);j<<",\"probe_stats\":";stats_json(j,r.stats);
++            if(r.exact_failed_colour>=0)
++                j<<",\"exact_failed_colour\":"<<r.exact_failed_colour<<",\"exact_old_units\":"<<r.exact_old_units
++                 <<",\"exact_needed_units\":"<<r.exact_needed_units;
+             if(arm_ok){
+                 copy(r.tape.begin(),r.tape.end(),result.begin()+w.lo);B=full_trace(p,result,cap);
+-                auto rows=confirm_patch(p,f.tape,A,result,B,cap,w);
++                auto rows=confirm_patch(p,f.tape,A,result,B,cap,w,exact);
+                 j<<",\"probe_delta_error_points\":"<<err_points(r.dn)<<",\"probe_delta_chunks\":"<<r.dc<<",\"probe_rows\":";
+                 row_reports(j,rows,p.k);
+             }
+         }else if(mode!="baseline"){
+-            auto r=repair(p,f.tape,cap,mode=="w16-pair"?2:3,limit);
++            auto r=repair(p,f.tape,cap,mode=="w16-triple"?3:2,limit,exact);
+             result=std::move(r.tape); B=std::move(r.m); status=r.status;
+             j<<",\"bands\":[";
+             bool first=true;for(const auto& e:r.events){if(!first)j<<',';first=false;event_json(j,e,p.k);}j<<']';
