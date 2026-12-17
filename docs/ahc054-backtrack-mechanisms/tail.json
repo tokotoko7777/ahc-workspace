@@ -1,0 +1,1543 @@
+[
+  {
+    "case": "E-0016",
+    "arm": "old",
+    "turn": 1397,
+    "goal_reveal": 1396,
+    "tail_after_goal_reveal": 1,
+    "first_back": 557,
+    "last_back": 969,
+    "steps_after_last_back": 427,
+    "planted": 496,
+    "biggest_episode": {
+      "event": {
+        "turn": 557,
+        "reason": "same_target_wall",
+        "position": [
+          32,
+          19
+        ],
+        "actual_step": [
+          33,
+          19
+        ],
+        "before_observing_old_target_step": [
+          32,
+          20
+        ],
+        "with_new_walls_keep_old_target_step": [
+          33,
+          19
+        ],
+        "new_walls": 1,
+        "new_seen": 3,
+        "old_cursor": 5,
+        "new_cursor": 5,
+        "before_state": "6623eb98f85593050872",
+        "after_state": "d421aa9086587632ceaa",
+        "turn_spine_sign": -1,
+        "wall_revert_is_physical": false,
+        "old_keep_is_physical": true
+      },
+      "count": 413,
+      "bridge_first": [
+        557,
+        1171,
+        1207,
+        186,
+        "6623eb98f85593050872",
+        "d421aa9086587632ceaa"
+      ],
+      "bridge_last": [
+        969,
+        731,
+        695,
+        186,
+        "c6a40740231366207adb",
+        "c6a40740231366207adb"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 557,
+          "reason": "same_target_wall",
+          "position": [
+            32,
+            19
+          ],
+          "actual_step": [
+            33,
+            19
+          ],
+          "before_observing_old_target_step": [
+            32,
+            20
+          ],
+          "with_new_walls_keep_old_target_step": [
+            33,
+            19
+          ],
+          "new_walls": 1,
+          "new_seen": 3,
+          "old_cursor": 5,
+          "new_cursor": 5,
+          "before_state": "6623eb98f85593050872",
+          "after_state": "d421aa9086587632ceaa",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          557,
+          1171,
+          1207,
+          186,
+          "6623eb98f85593050872",
+          "d421aa9086587632ceaa"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "E-0016",
+    "arm": "shadow",
+    "turn": 1219,
+    "goal_reveal": 1218,
+    "tail_after_goal_reveal": 1,
+    "first_back": 395,
+    "last_back": 875,
+    "steps_after_last_back": 343,
+    "planted": 481,
+    "biggest_episode": {
+      "event": {
+        "turn": 580,
+        "reason": "same_target_wall",
+        "position": [
+          22,
+          30
+        ],
+        "actual_step": [
+          22,
+          31
+        ],
+        "before_observing_old_target_step": [
+          23,
+          30
+        ],
+        "with_new_walls_keep_old_target_step": [
+          22,
+          31
+        ],
+        "new_walls": 1,
+        "new_seen": 3,
+        "old_cursor": 4,
+        "new_cursor": 4,
+        "before_state": "cd2dcdc836a29fb96977",
+        "after_state": "3918b44ccfc5c27b25a4",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": false,
+        "old_keep_is_physical": true
+      },
+      "count": 285,
+      "bridge_first": [
+        591,
+        1113,
+        1112,
+        112,
+        "a6a6193c7640b80ec425",
+        "a6a6193c7640b80ec425"
+      ],
+      "bridge_last": [
+        875,
+        525,
+        561,
+        112,
+        "b4b3f9e9833391e6f8a0",
+        "b4b3f9e9833391e6f8a0"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 395,
+          "reason": "same_target_wall",
+          "position": [
+            33,
+            2
+          ],
+          "actual_step": [
+            32,
+            2
+          ],
+          "before_observing_old_target_step": [
+            33,
+            1
+          ],
+          "with_new_walls_keep_old_target_step": [
+            32,
+            2
+          ],
+          "new_walls": 1,
+          "new_seen": 2,
+          "old_cursor": 2,
+          "new_cursor": 2,
+          "before_state": "6a4313a5f05bb410dff4",
+          "after_state": "805285e2756976d425f6",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          395,
+          1190,
+          1154,
+          86,
+          "6a4313a5f05bb410dff4",
+          "805285e2756976d425f6"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "E-0016",
+    "arm": "candidate",
+    "turn": 549,
+    "goal_reveal": 548,
+    "tail_after_goal_reveal": 1,
+    "first_back": null,
+    "last_back": null,
+    "steps_after_last_back": null,
+    "planted": 497,
+    "biggest_episode": null,
+    "immediate_events": []
+  },
+  {
+    "case": "B-0006",
+    "arm": "old",
+    "turn": 3666,
+    "goal_reveal": 3664,
+    "tail_after_goal_reveal": 2,
+    "first_back": 627,
+    "last_back": 3319,
+    "steps_after_last_back": 346,
+    "planted": 751,
+    "biggest_episode": {
+      "event": {
+        "turn": 627,
+        "reason": "redraw_seen",
+        "position": [
+          36,
+          5
+        ],
+        "actual_step": [
+          36,
+          4
+        ],
+        "before_observing_old_target_step": [
+          37,
+          5
+        ],
+        "with_new_walls_keep_old_target_step": [
+          37,
+          5
+        ],
+        "new_walls": 1,
+        "new_seen": 2,
+        "old_cursor": 20,
+        "new_cursor": 27,
+        "before_state": "e800984e3a6d1d275e0d",
+        "after_state": "9969086e530436be0153",
+        "turn_spine_sign": -1,
+        "wall_revert_is_physical": true,
+        "old_keep_is_physical": true
+      },
+      "count": 579,
+      "bridge_first": [
+        627,
+        1445,
+        1444,
+        255,
+        "e800984e3a6d1d275e0d",
+        "9969086e530436be0153"
+      ],
+      "bridge_last": [
+        1205,
+        7,
+        47,
+        255,
+        "6b20a87b31b4236c7916",
+        "6b20a87b31b4236c7916"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 627,
+          "reason": "redraw_seen",
+          "position": [
+            36,
+            5
+          ],
+          "actual_step": [
+            36,
+            4
+          ],
+          "before_observing_old_target_step": [
+            37,
+            5
+          ],
+          "with_new_walls_keep_old_target_step": [
+            37,
+            5
+          ],
+          "new_walls": 1,
+          "new_seen": 2,
+          "old_cursor": 20,
+          "new_cursor": 27,
+          "before_state": "e800984e3a6d1d275e0d",
+          "after_state": "9969086e530436be0153",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          627,
+          1445,
+          1444,
+          255,
+          "e800984e3a6d1d275e0d",
+          "9969086e530436be0153"
+        ]
+      },
+      {
+        "event": {
+          "turn": 1890,
+          "reason": "redraw_seen",
+          "position": [
+            37,
+            5
+          ],
+          "actual_step": [
+            36,
+            5
+          ],
+          "before_observing_old_target_step": [
+            37,
+            6
+          ],
+          "with_new_walls_keep_old_target_step": [
+            37,
+            6
+          ],
+          "new_walls": 1,
+          "new_seen": 13,
+          "old_cursor": 40,
+          "new_cursor": 49,
+          "before_state": "f0376cd58ec6c1a11358",
+          "after_state": "ab38322a7b29b54bdf06",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          1890,
+          1485,
+          1445,
+          262,
+          "f0376cd58ec6c1a11358",
+          "ab38322a7b29b54bdf06"
+        ]
+      },
+      {
+        "event": {
+          "turn": 3023,
+          "reason": "redraw_seen",
+          "position": [
+            38,
+            21
+          ],
+          "actual_step": [
+            39,
+            21
+          ],
+          "before_observing_old_target_step": [
+            38,
+            20
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 1,
+          "new_seen": 1,
+          "old_cursor": 61,
+          "new_cursor": 62,
+          "before_state": "b7f5e87b2bd7ea557ee8",
+          "after_state": "c9e35d4858b6384eb4ca",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          3023,
+          1541,
+          1581,
+          294,
+          "b7f5e87b2bd7ea557ee8",
+          "c9e35d4858b6384eb4ca"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B-0006",
+    "arm": "shadow",
+    "turn": 8412,
+    "goal_reveal": 8411,
+    "tail_after_goal_reveal": 1,
+    "first_back": 639,
+    "last_back": 7941,
+    "steps_after_last_back": 470,
+    "planted": 777,
+    "biggest_episode": {
+      "event": {
+        "turn": 2647,
+        "reason": "redraw_seen",
+        "position": [
+          39,
+          18
+        ],
+        "actual_step": [
+          38,
+          18
+        ],
+        "before_observing_old_target_step": [
+          39,
+          19
+        ],
+        "with_new_walls_keep_old_target_step": [
+          39,
+          19
+        ],
+        "new_walls": 0,
+        "new_seen": 2,
+        "old_cursor": 82,
+        "new_cursor": 85,
+        "before_state": "bc0725370787109ca333",
+        "after_state": "7aec0197aa590ea8b000",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": true,
+        "old_keep_is_physical": true
+      },
+      "count": 407,
+      "bridge_first": [
+        2660,
+        1294,
+        1295,
+        159,
+        "7e6741079aaf7a89e7fc",
+        "7e6741079aaf7a89e7fc"
+      ],
+      "bridge_last": [
+        3066,
+        264,
+        224,
+        159,
+        "639e24a346b2251842c3",
+        "639e24a346b2251842c3"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 639,
+          "reason": "same_target_wall",
+          "position": [
+            32,
+            5
+          ],
+          "actual_step": [
+            31,
+            5
+          ],
+          "before_observing_old_target_step": [
+            32,
+            6
+          ],
+          "with_new_walls_keep_old_target_step": [
+            31,
+            5
+          ],
+          "new_walls": 2,
+          "new_seen": 4,
+          "old_cursor": 11,
+          "new_cursor": 11,
+          "before_state": "29d29c5261fcfdaf9b9f",
+          "after_state": "b2dfda70d1723952b215",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          639,
+          1285,
+          1245,
+          102,
+          "29d29c5261fcfdaf9b9f",
+          "b2dfda70d1723952b215"
+        ]
+      },
+      {
+        "event": {
+          "turn": 3546,
+          "reason": "same_target_wall",
+          "position": [
+            30,
+            2
+          ],
+          "actual_step": [
+            31,
+            2
+          ],
+          "before_observing_old_target_step": [
+            30,
+            1
+          ],
+          "with_new_walls_keep_old_target_step": [
+            31,
+            2
+          ],
+          "new_walls": 1,
+          "new_seen": 2,
+          "old_cursor": 100,
+          "new_cursor": 100,
+          "before_state": "c36a9933a3b2bc72effa",
+          "after_state": "3b9ea920a7ac2e92b520",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          3546,
+          1202,
+          1242,
+          161,
+          "c36a9933a3b2bc72effa",
+          "3b9ea920a7ac2e92b520"
+        ]
+      },
+      {
+        "event": {
+          "turn": 3615,
+          "reason": "redraw_seen",
+          "position": [
+            27,
+            0
+          ],
+          "actual_step": [
+            28,
+            0
+          ],
+          "before_observing_old_target_step": [
+            27,
+            1
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 1,
+          "new_seen": 1,
+          "old_cursor": 101,
+          "new_cursor": 120,
+          "before_state": "a5a42e3cda82210165ea",
+          "after_state": "92b74c9d4981d7ecc88f",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          3615,
+          1080,
+          1120,
+          168,
+          "a5a42e3cda82210165ea",
+          "92b74c9d4981d7ecc88f"
+        ]
+      },
+      {
+        "event": {
+          "turn": 7490,
+          "reason": "redraw_seen",
+          "position": [
+            25,
+            3
+          ],
+          "actual_step": [
+            25,
+            2
+          ],
+          "before_observing_old_target_step": [
+            26,
+            3
+          ],
+          "with_new_walls_keep_old_target_step": [
+            26,
+            3
+          ],
+          "new_walls": 0,
+          "new_seen": 2,
+          "old_cursor": 290,
+          "new_cursor": 299,
+          "before_state": "a68aeea4d6a6b570e508",
+          "after_state": "85bd7c9d6d369d5652a1",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          7490,
+          1003,
+          1002,
+          186,
+          "a68aeea4d6a6b570e508",
+          "85bd7c9d6d369d5652a1"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B-0006",
+    "arm": "candidate",
+    "turn": 3672,
+    "goal_reveal": 3671,
+    "tail_after_goal_reveal": 1,
+    "first_back": 585,
+    "last_back": 3412,
+    "steps_after_last_back": 259,
+    "planted": 811,
+    "biggest_episode": {
+      "event": {
+        "turn": 2323,
+        "reason": "redraw_seen",
+        "position": [
+          38,
+          11
+        ],
+        "actual_step": [
+          38,
+          12
+        ],
+        "before_observing_old_target_step": [
+          37,
+          11
+        ],
+        "with_new_walls_keep_old_target_step": [
+          37,
+          11
+        ],
+        "new_walls": 0,
+        "new_seen": 1,
+        "old_cursor": 47,
+        "new_cursor": 50,
+        "before_state": "7bdaf127a76171a1a621",
+        "after_state": "82b06fe56c87546e636d",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": true,
+        "old_keep_is_physical": true
+      },
+      "count": 240,
+      "bridge_first": [
+        2327,
+        1574,
+        1575,
+        170,
+        "f45ebb1832a7e95d93b0",
+        "f45ebb1832a7e95d93b0"
+      ],
+      "bridge_last": [
+        2566,
+        541,
+        581,
+        170,
+        "2ac5938605c851156c66",
+        "2ac5938605c851156c66"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 585,
+          "reason": "same_target_wall",
+          "position": [
+            33,
+            8
+          ],
+          "actual_step": [
+            32,
+            8
+          ],
+          "before_observing_old_target_step": [
+            33,
+            7
+          ],
+          "with_new_walls_keep_old_target_step": [
+            32,
+            8
+          ],
+          "new_walls": 1,
+          "new_seen": 1,
+          "old_cursor": 1,
+          "new_cursor": 1,
+          "before_state": "9879d73ad342f506b177",
+          "after_state": "d7395109bf96e0381eec",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          585,
+          1328,
+          1288,
+          121,
+          "9879d73ad342f506b177",
+          "d7395109bf96e0381eec"
+        ]
+      },
+      {
+        "event": {
+          "turn": 2972,
+          "reason": "redraw_seen",
+          "position": [
+            29,
+            1
+          ],
+          "actual_step": [
+            29,
+            0
+          ],
+          "before_observing_old_target_step": [
+            28,
+            1
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 1,
+          "new_seen": 2,
+          "old_cursor": 101,
+          "new_cursor": 120,
+          "before_state": "2efb4e7c41e0678e21cf",
+          "after_state": "f0e5e0ecac31a40df45a",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          2972,
+          1161,
+          1160,
+          174,
+          "2efb4e7c41e0678e21cf",
+          "f0e5e0ecac31a40df45a"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "A-0041",
+    "arm": "old",
+    "turn": 2398,
+    "goal_reveal": 2397,
+    "tail_after_goal_reveal": 1,
+    "first_back": 593,
+    "last_back": 2029,
+    "steps_after_last_back": 368,
+    "planted": 552,
+    "biggest_episode": {
+      "event": {
+        "turn": 593,
+        "reason": "redraw_seen",
+        "position": [
+          31,
+          33
+        ],
+        "actual_step": [
+          30,
+          33
+        ],
+        "before_observing_old_target_step": [
+          31,
+          34
+        ],
+        "with_new_walls_keep_old_target_step": null,
+        "new_walls": 1,
+        "new_seen": 5,
+        "old_cursor": 1,
+        "new_cursor": 19,
+        "before_state": "6336856faf3cebd4b0d6",
+        "after_state": "be58d56bd4f74deba61c",
+        "turn_spine_sign": -1,
+        "wall_revert_is_physical": false,
+        "old_keep_is_physical": false
+      },
+      "count": 523,
+      "bridge_first": [
+        593,
+        1118,
+        1083,
+        225,
+        "6336856faf3cebd4b0d6",
+        "be58d56bd4f74deba61c"
+      ],
+      "bridge_last": [
+        1115,
+        168,
+        167,
+        225,
+        "dcc4e8bc6f6e92afcb2c",
+        "dcc4e8bc6f6e92afcb2c"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 593,
+          "reason": "redraw_seen",
+          "position": [
+            31,
+            33
+          ],
+          "actual_step": [
+            30,
+            33
+          ],
+          "before_observing_old_target_step": [
+            31,
+            34
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 1,
+          "new_seen": 5,
+          "old_cursor": 1,
+          "new_cursor": 19,
+          "before_state": "6336856faf3cebd4b0d6",
+          "after_state": "be58d56bd4f74deba61c",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          593,
+          1118,
+          1083,
+          225,
+          "6336856faf3cebd4b0d6",
+          "be58d56bd4f74deba61c"
+        ]
+      },
+      {
+        "event": {
+          "turn": 1689,
+          "reason": "redraw_seen",
+          "position": [
+            31,
+            29
+          ],
+          "actual_step": [
+            31,
+            30
+          ],
+          "before_observing_old_target_step": [
+            32,
+            29
+          ],
+          "with_new_walls_keep_old_target_step": [
+            32,
+            29
+          ],
+          "new_walls": 0,
+          "new_seen": 3,
+          "old_cursor": 28,
+          "new_cursor": 31,
+          "before_state": "9e716a6d4f6a05a5f6f5",
+          "after_state": "44e348e69efc52550cd0",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          1689,
+          1114,
+          1115,
+          232,
+          "9e716a6d4f6a05a5f6f5",
+          "44e348e69efc52550cd0"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "A-0041",
+    "arm": "shadow",
+    "turn": 2744,
+    "goal_reveal": 2743,
+    "tail_after_goal_reveal": 1,
+    "first_back": 507,
+    "last_back": 2679,
+    "steps_after_last_back": 64,
+    "planted": 540,
+    "biggest_episode": {
+      "event": {
+        "turn": 1215,
+        "reason": "redraw_seen",
+        "position": [
+          15,
+          33
+        ],
+        "actual_step": [
+          16,
+          33
+        ],
+        "before_observing_old_target_step": [
+          15,
+          32
+        ],
+        "with_new_walls_keep_old_target_step": null,
+        "new_walls": 1,
+        "new_seen": 3,
+        "old_cursor": 17,
+        "new_cursor": 23,
+        "before_state": "7f466d3c87ccb956262c",
+        "after_state": "ab8c82064a5e8955479e",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": true,
+        "old_keep_is_physical": false
+      },
+      "count": 401,
+      "bridge_first": [
+        1223,
+        732,
+        697,
+        119,
+        "3edddc1ab073580781b0",
+        "3edddc1ab073580781b0"
+      ],
+      "bridge_last": [
+        1623,
+        348,
+        313,
+        119,
+        "c06235cc78a4b85d1129",
+        "c06235cc78a4b85d1129"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 507,
+          "reason": "same_target_wall",
+          "position": [
+            31,
+            19
+          ],
+          "actual_step": [
+            32,
+            19
+          ],
+          "before_observing_old_target_step": [
+            31,
+            18
+          ],
+          "with_new_walls_keep_old_target_step": [
+            32,
+            19
+          ],
+          "new_walls": 1,
+          "new_seen": 2,
+          "old_cursor": 5,
+          "new_cursor": 5,
+          "before_state": "311703b0e6694cebe1ac",
+          "after_state": "38a21f51be10deae0ae6",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          507,
+          1104,
+          1139,
+          114,
+          "311703b0e6694cebe1ac",
+          "38a21f51be10deae0ae6"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "A-0041",
+    "arm": "candidate",
+    "turn": 1286,
+    "goal_reveal": 1285,
+    "tail_after_goal_reveal": 1,
+    "first_back": 534,
+    "last_back": 877,
+    "steps_after_last_back": 408,
+    "planted": 530,
+    "biggest_episode": {
+      "event": {
+        "turn": 525,
+        "reason": "redraw_seen",
+        "position": [
+          29,
+          13
+        ],
+        "actual_step": [
+          28,
+          13
+        ],
+        "before_observing_old_target_step": [
+          29,
+          12
+        ],
+        "with_new_walls_keep_old_target_step": null,
+        "new_walls": 1,
+        "new_seen": 2,
+        "old_cursor": 8,
+        "new_cursor": 20,
+        "before_state": "dff148de5a83485a66f3",
+        "after_state": "fc6af84bfbf35261d11b",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": true,
+        "old_keep_is_physical": false
+      },
+      "count": 344,
+      "bridge_first": [
+        534,
+        857,
+        892,
+        134,
+        "84c4db5ed8a9b83850f5",
+        "84c4db5ed8a9b83850f5"
+      ],
+      "bridge_last": [
+        877,
+        40,
+        41,
+        134,
+        "1f79b26cd0f8478f87af",
+        "1f79b26cd0f8478f87af"
+      ]
+    },
+    "immediate_events": []
+  },
+  {
+    "case": "B-0026",
+    "arm": "old",
+    "turn": 1258,
+    "goal_reveal": 1257,
+    "tail_after_goal_reveal": 1,
+    "first_back": 590,
+    "last_back": 872,
+    "steps_after_last_back": 385,
+    "planted": 554,
+    "biggest_episode": {
+      "event": {
+        "turn": 628,
+        "reason": "same_target_wall",
+        "position": [
+          4,
+          19
+        ],
+        "actual_step": [
+          4,
+          20
+        ],
+        "before_observing_old_target_step": [
+          5,
+          19
+        ],
+        "with_new_walls_keep_old_target_step": [
+          4,
+          20
+        ],
+        "new_walls": 1,
+        "new_seen": 3,
+        "old_cursor": 3,
+        "new_cursor": 3,
+        "before_state": "39bc7dc0c2ae7c9d8813",
+        "after_state": "524989037f9c32dbc750",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": false,
+        "old_keep_is_physical": true
+      },
+      "count": 216,
+      "bridge_first": [
+        634,
+        101,
+        140,
+        146,
+        "ba9dea83e3a88bc4eac5",
+        "ba9dea83e3a88bc4eac5"
+      ],
+      "bridge_last": [
+        849,
+        1024,
+        1063,
+        146,
+        "56d342c3140fc2059b7a",
+        "56d342c3140fc2059b7a"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 590,
+          "reason": "redraw_seen",
+          "position": [
+            13,
+            20
+          ],
+          "actual_step": [
+            13,
+            21
+          ],
+          "before_observing_old_target_step": [
+            14,
+            20
+          ],
+          "with_new_walls_keep_old_target_step": [
+            14,
+            20
+          ],
+          "new_walls": 1,
+          "new_seen": 6,
+          "old_cursor": 1,
+          "new_cursor": 3,
+          "before_state": "c8ebb58545d218d1bbd6",
+          "after_state": "cd18d688739add76f7aa",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          590,
+          527,
+          528,
+          144,
+          "c8ebb58545d218d1bbd6",
+          "cd18d688739add76f7aa"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B-0026",
+    "arm": "shadow",
+    "turn": 1550,
+    "goal_reveal": 1549,
+    "tail_after_goal_reveal": 1,
+    "first_back": 498,
+    "last_back": 1133,
+    "steps_after_last_back": 416,
+    "planted": 547,
+    "biggest_episode": {
+      "event": {
+        "turn": 532,
+        "reason": "same_target_wall",
+        "position": [
+          2,
+          21
+        ],
+        "actual_step": [
+          2,
+          22
+        ],
+        "before_observing_old_target_step": [
+          3,
+          21
+        ],
+        "with_new_walls_keep_old_target_step": [
+          2,
+          22
+        ],
+        "new_walls": 2,
+        "new_seen": 3,
+        "old_cursor": 3,
+        "new_cursor": 3,
+        "before_state": "58bf26bbb7ce29d781df",
+        "after_state": "f25ccc4ad9dc3380ffdc",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": false,
+        "old_keep_is_physical": true
+      },
+      "count": 216,
+      "bridge_first": [
+        534,
+        101,
+        140,
+        132,
+        "00df5aedcebb10942295",
+        "00df5aedcebb10942295"
+      ],
+      "bridge_last": [
+        749,
+        1024,
+        1063,
+        132,
+        "d24fea7239ed0d5ed9ed",
+        "d24fea7239ed0d5ed9ed"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 498,
+          "reason": "redraw_seen",
+          "position": [
+            13,
+            20
+          ],
+          "actual_step": [
+            13,
+            21
+          ],
+          "before_observing_old_target_step": [
+            14,
+            20
+          ],
+          "with_new_walls_keep_old_target_step": [
+            14,
+            20
+          ],
+          "new_walls": 1,
+          "new_seen": 6,
+          "old_cursor": 1,
+          "new_cursor": 3,
+          "before_state": "80e39f7888e0105d89bb",
+          "after_state": "99f040030aa0db91c5ef",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          498,
+          527,
+          528,
+          131,
+          "80e39f7888e0105d89bb",
+          "99f040030aa0db91c5ef"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B-0026",
+    "arm": "candidate",
+    "turn": 8192,
+    "goal_reveal": 8191,
+    "tail_after_goal_reveal": 1,
+    "first_back": 49,
+    "last_back": 7814,
+    "steps_after_last_back": 377,
+    "planted": 549,
+    "biggest_episode": {
+      "event": {
+        "turn": 6142,
+        "reason": "redraw_seen",
+        "position": [
+          5,
+          32
+        ],
+        "actual_step": [
+          6,
+          32
+        ],
+        "before_observing_old_target_step": [
+          5,
+          33
+        ],
+        "with_new_walls_keep_old_target_step": [
+          5,
+          33
+        ],
+        "new_walls": 0,
+        "new_seen": 1,
+        "old_cursor": 742,
+        "new_cursor": 756,
+        "before_state": "6de461a4539a8993ea07",
+        "after_state": "95e1c4166822bc8311d2",
+        "turn_spine_sign": 0,
+        "wall_revert_is_physical": true,
+        "old_keep_is_physical": true
+      },
+      "count": 503,
+      "bridge_first": [
+        6146,
+        383,
+        384,
+        191,
+        "b7f057e248dc507218c0",
+        "b7f057e248dc507218c0"
+      ],
+      "bridge_last": [
+        6648,
+        3,
+        4,
+        191,
+        "818e9cce53279664db2e",
+        "818e9cce53279664db2e"
+      ]
+    },
+    "immediate_events": [
+      {
+        "event": {
+          "turn": 49,
+          "reason": "same_target_wall",
+          "position": [
+            9,
+            7
+          ],
+          "actual_step": [
+            8,
+            7
+          ],
+          "before_observing_old_target_step": [
+            9,
+            8
+          ],
+          "with_new_walls_keep_old_target_step": [
+            8,
+            7
+          ],
+          "new_walls": 2,
+          "new_seen": 3,
+          "old_cursor": 1,
+          "new_cursor": 1,
+          "before_state": "177f6523558cba4ab38b",
+          "after_state": "305cc576c7f271e84361",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": true
+        },
+        "first_backward": [
+          49,
+          358,
+          319,
+          13,
+          "177f6523558cba4ab38b",
+          "305cc576c7f271e84361"
+        ]
+      },
+      {
+        "event": {
+          "turn": 533,
+          "reason": "redraw_seen",
+          "position": [
+            27,
+            33
+          ],
+          "actual_step": [
+            28,
+            33
+          ],
+          "before_observing_old_target_step": [
+            27,
+            34
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 2,
+          "new_seen": 2,
+          "old_cursor": 6,
+          "new_cursor": 7,
+          "before_state": "b1b73f738d8a7b17eb01",
+          "after_state": "ac24a990cd1d81c199d9",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          533,
+          1086,
+          1125,
+          130,
+          "b1b73f738d8a7b17eb01",
+          "ac24a990cd1d81c199d9"
+        ]
+      },
+      {
+        "event": {
+          "turn": 1372,
+          "reason": "redraw_seen",
+          "position": [
+            16,
+            35
+          ],
+          "actual_step": [
+            16,
+            36
+          ],
+          "before_observing_old_target_step": [
+            15,
+            35
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 1,
+          "new_seen": 3,
+          "old_cursor": 22,
+          "new_cursor": 24,
+          "before_state": "c1b92271e44dc67c0ec1",
+          "after_state": "446007c6954e4fd3a414",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          1372,
+          659,
+          660,
+          147,
+          "c1b92271e44dc67c0ec1",
+          "446007c6954e4fd3a414"
+        ]
+      },
+      {
+        "event": {
+          "turn": 1999,
+          "reason": "redraw_seen",
+          "position": [
+            11,
+            37
+          ],
+          "actual_step": [
+            12,
+            37
+          ],
+          "before_observing_old_target_step": [
+            11,
+            36
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 2,
+          "new_seen": 3,
+          "old_cursor": 30,
+          "new_cursor": 33,
+          "before_state": "e81cde9276e1e6c618bb",
+          "after_state": "873f9dc77647302541d0",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          1999,
+          466,
+          505,
+          151,
+          "e81cde9276e1e6c618bb",
+          "873f9dc77647302541d0"
+        ]
+      },
+      {
+        "event": {
+          "turn": 2967,
+          "reason": "redraw_seen",
+          "position": [
+            8,
+            34
+          ],
+          "actual_step": [
+            7,
+            34
+          ],
+          "before_observing_old_target_step": [
+            8,
+            33
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 2,
+          "new_seen": 2,
+          "old_cursor": 39,
+          "new_cursor": 49,
+          "before_state": "005273682b1a18b31751",
+          "after_state": "754399512e37aefaa777",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": false,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          2967,
+          346,
+          307,
+          165,
+          "005273682b1a18b31751",
+          "754399512e37aefaa777"
+        ]
+      },
+      {
+        "event": {
+          "turn": 4150,
+          "reason": "redraw_seen",
+          "position": [
+            9,
+            32
+          ],
+          "actual_step": [
+            9,
+            33
+          ],
+          "before_observing_old_target_step": [
+            10,
+            32
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 1,
+          "new_seen": 6,
+          "old_cursor": 95,
+          "new_cursor": 120,
+          "before_state": "9437389ae0a15126dba1",
+          "after_state": "74f53a4f4c2f2a3b1666",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          4150,
+          383,
+          384,
+          175,
+          "9437389ae0a15126dba1",
+          "74f53a4f4c2f2a3b1666"
+        ]
+      },
+      {
+        "event": {
+          "turn": 5164,
+          "reason": "redraw_cut",
+          "position": [
+            12,
+            33
+          ],
+          "actual_step": [
+            12,
+            32
+          ],
+          "before_observing_old_target_step": [
+            13,
+            33
+          ],
+          "with_new_walls_keep_old_target_step": null,
+          "new_walls": 2,
+          "new_seen": 3,
+          "old_cursor": 218,
+          "new_cursor": 278,
+          "before_state": "2cca538b31440fa3491d",
+          "after_state": "6a1b6154818681be043a",
+          "turn_spine_sign": -1,
+          "wall_revert_is_physical": true,
+          "old_keep_is_physical": false
+        },
+        "first_backward": [
+          5164,
+          501,
+          500,
+          182,
+          "2cca538b31440fa3491d",
+          "6a1b6154818681be043a"
+        ]
+      }
+    ]
+  }
+]

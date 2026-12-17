@@ -1,0 +1,1035 @@
+{
+  "artificial": [
+    {
+      "case": "E-0016-0",
+      "mode": "artificial_tape",
+      "sha_input": "05f1b05e59f620608a7195b5d7241a2c990daf8f1b3fadb066077633cc69abd8",
+      "arms": {
+        "old": {
+          "turn": 3695,
+          "spine": 533,
+          "forward": 2055,
+          "back": 1522,
+          "off": 118,
+          "draws": 20,
+          "goal_reveal": 3694,
+          "following": {
+            "same_target_wall": 484,
+            "redraw_seen": 765,
+            "redraw_cut": 273
+          },
+          "at_event": {
+            "same_target_wall": 2,
+            "redraw_seen": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 2,
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 169,
+            "redraw_seen": 18,
+            "redraw_cut": 1
+          },
+          "output_sha256": "b02a16654ae21239614f91ae94b5cc649c9a1f870c40579da89aecbabf51f7bf",
+          "official_replayed": 3695
+        },
+        "shadow": {
+          "turn": 7057,
+          "spine": 439,
+          "forward": 3443,
+          "back": 3004,
+          "off": 610,
+          "draws": 32,
+          "goal_reveal": 7056,
+          "following": {
+            "same_target_wall": 286,
+            "redraw_seen": 2325,
+            "redraw_cut": 393
+          },
+          "at_event": {
+            "same_target_wall": 2,
+            "redraw_seen": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 2,
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 127,
+            "redraw_seen": 29,
+            "redraw_cut": 2
+          },
+          "output_sha256": "e04fcaf3efdbb406e24eb7739a422e692d044a4a7d7c0997a8b83a0c655350d3",
+          "official_replayed": 7057
+        },
+        "candidate": {
+          "turn": 4655,
+          "spine": 533,
+          "forward": 2536,
+          "back": 2003,
+          "off": 116,
+          "draws": 27,
+          "goal_reveal": 4654,
+          "following": {
+            "redraw_seen": 1766,
+            "redraw_cut": 237
+          },
+          "at_event": {
+            "redraw_seen": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 169,
+            "redraw_cut": 2,
+            "redraw_seen": 24
+          },
+          "output_sha256": "94daa5995c05e570ae8fdb6d7cfd1de3d720ac33e8c6d1bd3ed1cf9cb2b0e763",
+          "official_replayed": 4655
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 80,
+          "delta_turn": 960,
+          "delta_spine": 0,
+          "delta_2back": 962,
+          "delta_off": -2
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": -2402,
+          "delta_spine": 94,
+          "delta_2back": -2002,
+          "delta_off": -494
+        }
+      }
+    },
+    {
+      "case": "E-0016-1",
+      "mode": "artificial_tape",
+      "sha_input": "caf0fe3818e167cbe1a3b2abc0b0829a2432a4f099badd5c36e457787d23476f",
+      "arms": {
+        "old": {
+          "turn": 5009,
+          "spine": 533,
+          "forward": 2681,
+          "back": 2148,
+          "off": 180,
+          "draws": 30,
+          "goal_reveal": 5008,
+          "following": {
+            "same_target_wall": 103,
+            "redraw_cut": 318,
+            "redraw_seen": 1727
+          },
+          "at_event": {
+            "same_target_wall": 1,
+            "redraw_seen": 2
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 1,
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 191,
+            "redraw_seen": 26,
+            "redraw_cut": 3
+          },
+          "output_sha256": "b02a16654ae21239614f91ae94b5cc649c9a1f870c40579da89aecbabf51f7bf",
+          "official_replayed": 5009
+        },
+        "shadow": {
+          "turn": 5765,
+          "spine": 439,
+          "forward": 2738,
+          "back": 2299,
+          "off": 728,
+          "draws": 40,
+          "goal_reveal": 5764,
+          "following": {
+            "same_target_wall": 134,
+            "redraw_seen": 1891,
+            "redraw_cut": 274
+          },
+          "at_event": {
+            "same_target_wall": 1,
+            "redraw_seen": 1,
+            "redraw_cut": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_legal_alt": 1,
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 129,
+            "redraw_seen": 38,
+            "redraw_cut": 1
+          },
+          "output_sha256": "e04fcaf3efdbb406e24eb7739a422e692d044a4a7d7c0997a8b83a0c655350d3",
+          "official_replayed": 5765
+        },
+        "candidate": {
+          "turn": 6555,
+          "spine": 533,
+          "forward": 3436,
+          "back": 2903,
+          "off": 216,
+          "draws": 36,
+          "goal_reveal": 6554,
+          "following": {
+            "redraw_cut": 110,
+            "redraw_seen": 2792,
+            "same_target_wall": 1
+          },
+          "at_event": {
+            "redraw_seen": 3,
+            "same_target_wall": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 2,
+            "same_target_wall_illegal_alt": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 195,
+            "redraw_seen": 33,
+            "redraw_cut": 2
+          },
+          "output_sha256": "94daa5995c05e570ae8fdb6d7cfd1de3d720ac33e8c6d1bd3ed1cf9cb2b0e763",
+          "official_replayed": 6555
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 80,
+          "delta_turn": 1546,
+          "delta_spine": 0,
+          "delta_2back": 1510,
+          "delta_off": 36
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 790,
+          "delta_spine": 94,
+          "delta_2back": 1208,
+          "delta_off": -512
+        }
+      }
+    },
+    {
+      "case": "B-0006-0",
+      "mode": "artificial_tape",
+      "sha_input": "493e1013278fc539576fed0ad79191cc605456edf35609c8e3b17964fefe3e79",
+      "arms": {
+        "old": {
+          "turn": 7404,
+          "spine": 742,
+          "forward": 3982,
+          "back": 3240,
+          "off": 182,
+          "draws": 22,
+          "goal_reveal": 7402,
+          "following": {
+            "redraw_seen": 3206,
+            "same_target_wall": 34
+          },
+          "at_event": {
+            "redraw_seen": 3
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 295,
+            "redraw_seen": 20,
+            "redraw_cut": 1,
+            "flower": 1
+          },
+          "output_sha256": "7e16d117a248c54078aa4137b08923af782c0d77670934021b2136ab98289587",
+          "official_replayed": 7404
+        },
+        "shadow": {
+          "turn": 9850,
+          "spine": 494,
+          "forward": 4612,
+          "back": 4118,
+          "off": 1120,
+          "draws": 47,
+          "goal_reveal": 9849,
+          "following": {
+            "same_target_wall": 482,
+            "redraw_seen": 3523,
+            "redraw_cut": 113
+          },
+          "at_event": {
+            "same_target_wall": 2,
+            "redraw_seen": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 2,
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 146,
+            "redraw_cut": 5,
+            "redraw_seen": 41
+          },
+          "output_sha256": "343f174a4a5b18a73540aef444a36c80b9419f8f900e590a63ae37798d98f249",
+          "official_replayed": 9850
+        },
+        "candidate": {
+          "turn": 7854,
+          "spine": 540,
+          "forward": 3884,
+          "back": 3344,
+          "off": 626,
+          "draws": 37,
+          "goal_reveal": 7853,
+          "following": {
+            "same_target_wall": 460,
+            "redraw_cut": 950,
+            "redraw_seen": 1934
+          },
+          "at_event": {
+            "redraw_cut": 1
+          },
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 138,
+            "redraw_seen": 27,
+            "redraw_cut": 9
+          },
+          "output_sha256": "326c1c74bd15920f82123cef5cc1f300ba66af24e60db107ade934edb3ce3d0a",
+          "official_replayed": 7854
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 450,
+          "delta_spine": -202,
+          "delta_2back": 208,
+          "delta_off": 444
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": -1996,
+          "delta_spine": 46,
+          "delta_2back": -1548,
+          "delta_off": -494
+        }
+      }
+    },
+    {
+      "case": "B-0006-1",
+      "mode": "artificial_tape",
+      "sha_input": "f32df6d02e09a9c5dfcf3eed026dc602a692874f43120903cba9f5f7d1b1257e",
+      "arms": {
+        "old": {
+          "turn": 7150,
+          "spine": 742,
+          "forward": 3844,
+          "back": 3102,
+          "off": 204,
+          "draws": 23,
+          "goal_reveal": 7148,
+          "following": {
+            "redraw_seen": 3068,
+            "same_target_wall": 34
+          },
+          "at_event": {
+            "redraw_seen": 4
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 2
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 278,
+            "redraw_seen": 22,
+            "flower": 1
+          },
+          "output_sha256": "7e16d117a248c54078aa4137b08923af782c0d77670934021b2136ab98289587",
+          "official_replayed": 7150
+        },
+        "shadow": {
+          "turn": 9884,
+          "spine": 494,
+          "forward": 4598,
+          "back": 4104,
+          "off": 1182,
+          "draws": 45,
+          "goal_reveal": 9883,
+          "following": {
+            "redraw_seen": 3388,
+            "same_target_wall": 434,
+            "redraw_cut": 282
+          },
+          "at_event": {
+            "redraw_seen": 3
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 3
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 149,
+            "redraw_seen": 42,
+            "redraw_cut": 2
+          },
+          "output_sha256": "343f174a4a5b18a73540aef444a36c80b9419f8f900e590a63ae37798d98f249",
+          "official_replayed": 9884
+        },
+        "candidate": {
+          "turn": 3912,
+          "spine": 540,
+          "forward": 2035,
+          "back": 1495,
+          "off": 382,
+          "draws": 20,
+          "goal_reveal": 3911,
+          "following": {
+            "same_target_wall": 461,
+            "redraw_cut": 605,
+            "redraw_seen": 429
+          },
+          "at_event": {
+            "redraw_cut": 1
+          },
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 132,
+            "redraw_seen": 13,
+            "redraw_cut": 6,
+            "flower": 1
+          },
+          "output_sha256": "326c1c74bd15920f82123cef5cc1f300ba66af24e60db107ade934edb3ce3d0a",
+          "official_replayed": 3912
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": -3238,
+          "delta_spine": -202,
+          "delta_2back": -3214,
+          "delta_off": 178
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": -5972,
+          "delta_spine": 46,
+          "delta_2back": -5218,
+          "delta_off": -800
+        }
+      }
+    },
+    {
+      "case": "A-0041-0",
+      "mode": "artificial_tape",
+      "sha_input": "9d6a41a0e1f1e894e795b56201df34ffd0b37361042069fe7cb4329184d9b3e8",
+      "arms": {
+        "old": {
+          "turn": 4040,
+          "spine": 562,
+          "forward": 2211,
+          "back": 1649,
+          "off": 180,
+          "draws": 17,
+          "goal_reveal": 4039,
+          "following": {
+            "redraw_seen": 1634,
+            "same_target_wall": 15
+          },
+          "at_event": {
+            "redraw_seen": 3
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 3
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 212,
+            "redraw_seen": 15,
+            "redraw_cut": 1
+          },
+          "output_sha256": "6d859baa7954ed71a77dd273dc2c6dfe9d093d34b353838711ce9eb864ce7eed",
+          "official_replayed": 4040
+        },
+        "shadow": {
+          "turn": 6594,
+          "spine": 496,
+          "forward": 3370,
+          "back": 2874,
+          "off": 350,
+          "draws": 31,
+          "goal_reveal": 6593,
+          "following": {
+            "same_target_wall": 189,
+            "redraw_seen": 2685
+          },
+          "at_event": {
+            "same_target_wall": 2,
+            "redraw_seen": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 1,
+            "same_target_wall_legal_alt": 1,
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 125,
+            "redraw_seen": 29,
+            "redraw_cut": 1
+          },
+          "output_sha256": "0b03c1453f94866f1a65066f9005505abfe9ddc588c00c3d47d9ee18b7ecba41",
+          "official_replayed": 6594
+        },
+        "candidate": {
+          "turn": 6212,
+          "spine": 544,
+          "forward": 3257,
+          "back": 2713,
+          "off": 242,
+          "draws": 30,
+          "goal_reveal": 6211,
+          "following": {
+            "redraw_seen": 2391,
+            "redraw_cut": 315,
+            "same_target_wall": 7
+          },
+          "at_event": {
+            "redraw_seen": 8
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 2
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 149,
+            "redraw_seen": 27,
+            "redraw_cut": 2
+          },
+          "output_sha256": "f6569c46fe4e9eb3671033e163b2bce09118835336419bf4bd24d75b79169b2e",
+          "official_replayed": 6212
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 2172,
+          "delta_spine": -18,
+          "delta_2back": 2128,
+          "delta_off": 62
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": -382,
+          "delta_spine": 48,
+          "delta_2back": -322,
+          "delta_off": -108
+        }
+      }
+    },
+    {
+      "case": "A-0041-1",
+      "mode": "artificial_tape",
+      "sha_input": "758527185408f83754e748a4a39da51a87c2419dc15d83c27e4b42f1045e32a9",
+      "arms": {
+        "old": {
+          "turn": 2408,
+          "spine": 562,
+          "forward": 1437,
+          "back": 875,
+          "off": 96,
+          "draws": 9,
+          "goal_reveal": 2407,
+          "following": {
+            "redraw_seen": 875
+          },
+          "at_event": {
+            "redraw_seen": 2
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 220,
+            "redraw_seen": 8
+          },
+          "output_sha256": "6d859baa7954ed71a77dd273dc2c6dfe9d093d34b353838711ce9eb864ce7eed",
+          "official_replayed": 2408
+        },
+        "shadow": {
+          "turn": 3604,
+          "spine": 496,
+          "forward": 1981,
+          "back": 1485,
+          "off": 138,
+          "draws": 13,
+          "goal_reveal": 3603,
+          "following": {
+            "same_target_wall": 389,
+            "redraw_seen": 1096
+          },
+          "at_event": {
+            "same_target_wall": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_legal_alt": 1
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 112,
+            "redraw_seen": 10,
+            "redraw_cut": 2
+          },
+          "output_sha256": "0b03c1453f94866f1a65066f9005505abfe9ddc588c00c3d47d9ee18b7ecba41",
+          "official_replayed": 3604
+        },
+        "candidate": {
+          "turn": 2990,
+          "spine": 544,
+          "forward": 1724,
+          "back": 1180,
+          "off": 86,
+          "draws": 11,
+          "goal_reveal": 2989,
+          "following": {
+            "redraw_seen": 1180
+          },
+          "at_event": {
+            "redraw_seen": 2
+          },
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 151,
+            "redraw_seen": 9,
+            "redraw_cut": 1
+          },
+          "output_sha256": "f6569c46fe4e9eb3671033e163b2bce09118835336419bf4bd24d75b79169b2e",
+          "official_replayed": 2990
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 582,
+          "delta_spine": -18,
+          "delta_2back": 610,
+          "delta_off": -10
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": -614,
+          "delta_spine": 48,
+          "delta_2back": -610,
+          "delta_off": -52
+        }
+      }
+    },
+    {
+      "case": "B-0026-0",
+      "mode": "artificial_tape",
+      "sha_input": "8f0149c4f6408c1af5fd91027eebd3f5e4555731ad7962118829f08efd35a29d",
+      "arms": {
+        "old": {
+          "turn": 4270,
+          "spine": 574,
+          "forward": 2303,
+          "back": 1729,
+          "off": 238,
+          "draws": 20,
+          "goal_reveal": 4269,
+          "following": {
+            "same_target_wall": 515,
+            "redraw_seen": 1214
+          },
+          "at_event": {
+            "same_target_wall": 2,
+            "redraw_seen": 4
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 2,
+            "keep_old_reachable_changes_direction": 2
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 171,
+            "redraw_seen": 15,
+            "redraw_cut": 4,
+            "flower": 1
+          },
+          "output_sha256": "6aee95ee40b8c2dcd0ab601a2bd3bdad1f5815d1af864bbcd2aac6eed71d2226",
+          "official_replayed": 4270
+        },
+        "shadow": {
+          "turn": 6774,
+          "spine": 574,
+          "forward": 3501,
+          "back": 2927,
+          "off": 346,
+          "draws": 33,
+          "goal_reveal": 6773,
+          "following": {
+            "redraw_seen": 2477,
+            "redraw_cut": 309,
+            "same_target_wall": 141
+          },
+          "at_event": {
+            "redraw_seen": 5,
+            "redraw_cut": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 2
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 160,
+            "redraw_cut": 6,
+            "redraw_seen": 26,
+            "flower": 1
+          },
+          "output_sha256": "afd336fa91810c54f91eea65fb5601b6f172e11f3b9fd27762d5099ff226b937",
+          "official_replayed": 6774
+        },
+        "candidate": {
+          "turn": 8902,
+          "spine": 544,
+          "forward": 4455,
+          "back": 3911,
+          "off": 536,
+          "draws": 47,
+          "goal_reveal": 8901,
+          "following": {
+            "redraw_seen": 2247,
+            "same_target_wall": 274,
+            "redraw_cut": 1390
+          },
+          "at_event": {
+            "redraw_seen": 3,
+            "redraw_cut": 1
+          },
+          "same_turn_no_reverse_witness": {
+            "keep_old_reachable_changes_direction": 2
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 161,
+            "redraw_cut": 9,
+            "redraw_seen": 37
+          },
+          "output_sha256": "b1baa3dcc128ca5466903bd31d14a5b4f08bb9c550bd27c902a38758ff2c167f",
+          "official_replayed": 8902
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 4632,
+          "delta_spine": -30,
+          "delta_2back": 4364,
+          "delta_off": 298
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 2128,
+          "delta_spine": -30,
+          "delta_2back": 1968,
+          "delta_off": 190
+        }
+      }
+    },
+    {
+      "case": "B-0026-1",
+      "mode": "artificial_tape",
+      "sha_input": "473ae5c661d3e130029554ff6fa32c36783186d3652a173908eb816245374573",
+      "arms": {
+        "old": {
+          "turn": 4742,
+          "spine": 574,
+          "forward": 2522,
+          "back": 1948,
+          "off": 272,
+          "draws": 21,
+          "goal_reveal": 4741,
+          "following": {
+            "same_target_wall": 53,
+            "redraw_seen": 1895
+          },
+          "at_event": {
+            "same_target_wall": 1,
+            "redraw_seen": 5
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 1,
+            "keep_old_reachable_changes_direction": 3
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 170,
+            "redraw_seen": 19,
+            "redraw_cut": 1,
+            "flower": 1
+          },
+          "output_sha256": "6aee95ee40b8c2dcd0ab601a2bd3bdad1f5815d1af864bbcd2aac6eed71d2226",
+          "official_replayed": 4742
+        },
+        "shadow": {
+          "turn": 5668,
+          "spine": 574,
+          "forward": 2969,
+          "back": 2395,
+          "off": 304,
+          "draws": 29,
+          "goal_reveal": 5667,
+          "following": {
+            "same_target_wall": 214,
+            "redraw_seen": 2008,
+            "redraw_cut": 173
+          },
+          "at_event": {
+            "same_target_wall": 1,
+            "redraw_seen": 4
+          },
+          "same_turn_no_reverse_witness": {
+            "same_target_wall_illegal_alt": 1,
+            "keep_old_reachable_changes_direction": 3
+          },
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 139,
+            "redraw_seen": 24,
+            "redraw_cut": 4,
+            "flower": 1
+          },
+          "output_sha256": "afd336fa91810c54f91eea65fb5601b6f172e11f3b9fd27762d5099ff226b937",
+          "official_replayed": 5668
+        },
+        "candidate": {
+          "turn": 8996,
+          "spine": 544,
+          "forward": 4545,
+          "back": 4001,
+          "off": 450,
+          "draws": 40,
+          "goal_reveal": 8995,
+          "following": {
+            "redraw_seen": 2531,
+            "same_target_wall": 288,
+            "redraw_cut": 1182
+          },
+          "at_event": {
+            "redraw_cut": 1
+          },
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 146,
+            "redraw_seen": 32,
+            "redraw_cut": 7
+          },
+          "output_sha256": "b1baa3dcc128ca5466903bd31d14a5b4f08bb9c550bd27c902a38758ff2c167f",
+          "official_replayed": 8996
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 4254,
+          "delta_spine": -30,
+          "delta_2back": 4106,
+          "delta_off": 178
+        },
+        "shadow": {
+          "equal_step_observation_and_target_prefix": 0,
+          "delta_turn": 3328,
+          "delta_spine": -30,
+          "delta_2back": 3212,
+          "delta_off": 146
+        }
+      }
+    }
+  ],
+  "mirror": [
+    {
+      "case": "mirror-0",
+      "mode": "mirror_synthetic",
+      "sha_input": "918aef539384ada479b0dc84757f36b0b65b7922b871489d02ef49bf04688f17",
+      "arms": {
+        "old": {
+          "turn": 26,
+          "spine": 26,
+          "forward": 26,
+          "back": 0,
+          "off": 0,
+          "draws": 2,
+          "goal_reveal": 21,
+          "following": {},
+          "at_event": {},
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 6,
+            "redraw_seen": 1,
+            "flower": 1
+          },
+          "output_sha256": "07a34016ba216ad84d9675e3231a8f11b95b923242768510d3abd751128dd545",
+          "official_replayed": 26
+        },
+        "candidate": {
+          "turn": 26,
+          "spine": 26,
+          "forward": 26,
+          "back": 0,
+          "off": 0,
+          "draws": 2,
+          "goal_reveal": 21,
+          "following": {},
+          "at_event": {},
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 6,
+            "redraw_seen": 1,
+            "flower": 1
+          },
+          "output_sha256": "c7b6e5b8cc149900aadce34588e63e5b82dcbc1896a23f520b816291c89dbf1e",
+          "official_replayed": 26
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 4,
+          "delta_turn": 0,
+          "delta_spine": 0,
+          "delta_2back": 0,
+          "delta_off": 0
+        }
+      }
+    },
+    {
+      "case": "mirror-1",
+      "mode": "mirror_synthetic",
+      "sha_input": "1e2f4604cd1daabc1d8533cbf1b071c53f24173fb137ebe05ba88cbbdc7a2b45",
+      "arms": {
+        "old": {
+          "turn": 26,
+          "spine": 26,
+          "forward": 26,
+          "back": 0,
+          "off": 0,
+          "draws": 1,
+          "goal_reveal": 21,
+          "following": {},
+          "at_event": {},
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 12,
+            "flower": 1
+          },
+          "output_sha256": "07a34016ba216ad84d9675e3231a8f11b95b923242768510d3abd751128dd545",
+          "official_replayed": 26
+        },
+        "candidate": {
+          "turn": 26,
+          "spine": 26,
+          "forward": 26,
+          "back": 0,
+          "off": 0,
+          "draws": 1,
+          "goal_reveal": 21,
+          "following": {},
+          "at_event": {},
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 12,
+            "flower": 1
+          },
+          "output_sha256": "c7b6e5b8cc149900aadce34588e63e5b82dcbc1896a23f520b816291c89dbf1e",
+          "official_replayed": 26
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 4,
+          "delta_turn": 0,
+          "delta_spine": 0,
+          "delta_2back": 0,
+          "delta_off": 0
+        }
+      }
+    },
+    {
+      "case": "mirror-2",
+      "mode": "mirror_synthetic",
+      "sha_input": "846a259fb9b2f794e10fb179cce5a05879a9b613eadc2a11b28db0b2af58cd8c",
+      "arms": {
+        "old": {
+          "turn": 26,
+          "spine": 26,
+          "forward": 26,
+          "back": 0,
+          "off": 0,
+          "draws": 1,
+          "goal_reveal": 21,
+          "following": {},
+          "at_event": {},
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 10,
+            "flower": 1
+          },
+          "output_sha256": "07a34016ba216ad84d9675e3231a8f11b95b923242768510d3abd751128dd545",
+          "official_replayed": 26
+        },
+        "candidate": {
+          "turn": 26,
+          "spine": 26,
+          "forward": 26,
+          "back": 0,
+          "off": 0,
+          "draws": 1,
+          "goal_reveal": 21,
+          "following": {},
+          "at_event": {},
+          "same_turn_no_reverse_witness": {},
+          "event_counts": {
+            "initial": 1,
+            "same_target_wall": 10,
+            "flower": 1
+          },
+          "output_sha256": "c7b6e5b8cc149900aadce34588e63e5b82dcbc1896a23f520b816291c89dbf1e",
+          "official_replayed": 26
+        }
+      },
+      "pair": {
+        "old": {
+          "equal_step_observation_and_target_prefix": 4,
+          "delta_turn": 0,
+          "delta_spine": 0,
+          "delta_2back": 0,
+          "delta_off": 0
+        }
+      }
+    }
+  ]
+}
