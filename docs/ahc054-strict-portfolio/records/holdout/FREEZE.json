@@ -1,0 +1,70 @@
+{
+  "arms": {
+    "candidate": "selector-final",
+    "old": "incumbent",
+    "prior_more": "prior-more",
+    "shadow": "more-none"
+  },
+  "binaries": {
+    "build/incumbent": "6d08e20a27c0ed7aac499e387ff6f662f7921a11de44f101ca0065cafe7fa800",
+    "build/more-none": "f3b0c025be25472d1c669e437ba5b663df4b450744b73e2904bf036fc828cca2",
+    "build/prior-more": "289a3f0c74467744cabf3a009ed6464a16f4147fb00868467675e99424db02ec",
+    "build/replay": "f30f8abb3c972314fc1610125c0c5899c4b9dba8982b83e75800a5d36920608b",
+    "build/selector-final": "0151994cd1afe815bffbae2740253f4fb98b0bb0eaf6c18ce4fb957327b8e932",
+    "official/target/release/gen": "1e0ab155c61335694baddce8a22c86e3915187333bedf1fb2bf48d9849e193de",
+    "official/target/release/tester": "1abe54920b1bfa4d2edf284cba90e0abbb1fd6f50bb284f79b06486ab70be0ed"
+  },
+  "case_study": "AHC054 v2, never load historical system seeds/cases/scores in this run",
+  "cohorts": {
+    "A": "selector-freeze-natural-A-20261217",
+    "B": "selector-freeze-natural-B-20261217",
+    "E": "selector-freeze-large-20261217"
+  },
+  "compile": {
+    "candidate": "g++ -std=gnu++23 more/solver.cpp -o build/selector-final",
+    "old": "g++ -std=gnu++23 local/incumbent.cpp -o build/incumbent",
+    "prior_more": "g++ -std=gnu++23 -DAHC054_SPLICE_STATS=1 -DAHC054_SPLICE=0 -DAHC054_MATURE=0 -DAHC054_GUARD=0 -DAHC054_EPOCHS=45 -DAHC054_WORK=52 -DAHC054_PLAN_MS=1260 more/prior_splice.cpp -o build/prior-more",
+    "shadow": "g++ -std=gnu++23 -DAHC054_BASIS_TRACE -DAHC054_ADD45=0 more/solver.cpp -o build/more-none"
+  },
+  "frozen_utc": "2026-12-17T05:01:17.216883+00:00",
+  "full_source_default_no_extra_flags": true,
+  "gate": [
+    "ordinary_old8",
+    "ordinary_strong3",
+    "ordinary_both",
+    "drop_one",
+    "median_and_wins",
+    "stress_robust",
+    "stress_strong_nonnegative",
+    "single_large_loss_zero",
+    "clock"
+  ],
+  "historical_leader_saharan": 2409003089874,
+  "historical_matches_opened": false,
+  "initial_official_best": 879929320642,
+  "rule_notes": {
+    "catastrophic": "no loss > max(300 turns, 52% of that control) across all cases versus every control",
+    "coverage": "no losing cases pruned, fixed no repeat, same hashed inputs and official plus independent judge",
+    "ordinary": "relative raw total better by 8% vs old, at least 3% vs both strong comparators",
+    "stress_strong": "aggregate nonnegative vs both strong comparators; each stress cell-count layer noninferior within 3% vs old",
+    "wall": "all official-test-inclusive maximum <1.85s, elapsed measured on CPU8 with shared exclusive booking and case rotation"
+  },
+  "samples": {
+    "A": 44,
+    "B": 44,
+    "E": 24
+  },
+  "sources": {
+    "basis/actual_measure.py": "4986ed77fdb0d2bb570dc0d84d450a28c00f904824c37e014b1fe4115b60254d",
+    "basis/route.inc": "d2b2c1ded1be6842d15907cadbabe3dad7089b63e4bbd75200964b347537e9e0",
+    "lattice/replay.inc": "4c8280de705b2c9773ecd49e90500dccd5b5032b2b4a61be99872f99d38b84f9",
+    "local/cohort.py": "5b9abe9bff44d0934611dd6de72bfc19b62a545f9ea6795b517d9858042bd8ef",
+    "local/incumbent.cpp": "e2ab46683a9c0d4ab18ad90829d1cddafc05e6598a437a66cee1e545afb75426",
+    "local/replay-trace.cpp": "2d8fc178e0253608300c7c4be33dfd75e55d30d7496dcd50c58502a42794da8e",
+    "more/assemble.py": "e1758f063834fc1704999f30b2ade339c3598f79c24d4665ba05bf0575151fdb",
+    "more/gate-final.py": "c95a0ec7109ed09449974953801dd30c2d5b368f296625eb34f2d9431c860e8f",
+    "more/prior_splice.cpp": "1afad65125f4eb29c7775c9d797a0f5aa8fc2da96918b4b035e4e6e1203df7e6",
+    "more/selector.inc": "4dbd7e888cdf65b3ccc5a623c29a182ef3d2b8a106f592074686e00d99e81525",
+    "more/solver.cpp": "3beca6f2753a1a26f280df03954a56f844bf08f257fa7b01a78541651c382a51"
+  }
+}
