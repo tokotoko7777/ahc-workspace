@@ -1,0 +1,151 @@
+{
+  "status": "static-preregistered-no-build-no-gen-no-test",
+  "contest": "AHC048",
+  "old105": {
+    "source_sha": "5e6da34106940d384d7e842bc53292d83b7e6a250a0ea1da3a67a82aec6437d4",
+    "binary_sha": "3d941c9128619216cc116c78a22994f48da146bd7a21c860f8d9314ea8ab0cbb",
+    "formal_audit_sha": "2e3761a0e17785a77d1afabe928f5d9afdb2d4bc56e7c55c8ed386e6c342fcae",
+    "position_equivalent": 105,
+    "formal_relative_score": 244566103916,
+    "default_invocation": "no args / q16-portfolio 0; frozen observed equivalent"
+  },
+  "q20": {
+    "source_sha": "085faa5f13f8b36f4fccd93143eeeaab2c23da879883cb670e5082a65e604901",
+    "previous_wide_summary_sha": "0ed5b2d9299ceba565782aca9f6de5083536f43047bba5870809f4a30b48e601",
+    "eligibility": "N=20, H=1000, 15<=K<=20, T>=24000. No seed/D/target pattern.",
+    "global_start": "one steady_clock timestamp, before reading first input",
+    "exact_algorithm": "frozen Q20 true wrapping, exact three then all positive-error cups <=1000 with same 32-support local list; all final prefix comparisons as in fixed wide",
+    "completion": "all eligible queries and every declared unique prefix reached a terminal status; protected-old certificate only if potential adoption, no incomplete-prefix nomination",
+    "candidate_stop_poll": "outer transitions and bounded primitive chunks, no auto-extending window",
+    "prohibit": "no high-D material model, no variation of Q/geometry/catalogue/priority/ladder"
+  },
+  "clock": {
+    "A": {
+      "early_general_dose_end_ms": 255,
+      "policies_end_ms": 2285,
+      "refit_end_ms": 2345,
+      "terminal_end_ms": 2379,
+      "sealed_tail_end_ms": 2400
+    },
+    "B_C_eligible": {
+      "early_general_dose_end_ms": 255,
+      "policies_end_ms": 1755,
+      "refit_end_ms": 1815,
+      "terminal_end_ms": 1849,
+      "sealed_tail_end_ms": 1870,
+      "q_slice_ms": 480,
+      "q_absolute_end_ms": 2350,
+      "reserved_flush_ms": 50,
+      "q_launch_min_remaining_ms": 5
+    },
+    "B_C_ineligible": "original ARM17 control flow, 2400 end, no Q20 preparation or extra reserved slice",
+    "old_auxiliary_official_coverage": "K4:+29,+80 if eligible; K5:+100,+160; K6:+160; original medium q16 min(global-80,now+100), non-overlapping budget",
+    "solver_internal_ms": 2400,
+    "operational_single_wall_gate_ms": 2600,
+    "external_kill_ms": 2750,
+    "whole_run_guard_seconds": 1200,
+    "watch_cpu": 6,
+    "consecutive_arms": [
+      "ABC",
+      "BCA",
+      "CAB",
+      "ACB",
+      "CBA",
+      "BAC"
+    ],
+    "permits_parallel_bench": false
+  },
+  "selection": {
+    "natural": {
+      "n": 60,
+      "K": "15..20",
+      "T": "24000..64000",
+      "D": "all",
+      "selection": "first eligible from unforced official stream",
+      "block_size": 512,
+      "max_slots": 1024
+    },
+    "stress": {
+      "n": 24,
+      "K_bands": [
+        "15..16",
+        "17..18",
+        "19..20"
+      ],
+      "T_bands": [
+        "24000..27999",
+        "28000..64000"
+      ],
+      "D_bands": [
+        "10..2999",
+        "3000..10000"
+      ],
+      "quotas_per_cell": 2,
+      "selection": "first per cell, separate unforced official stream; panels fixed, overlap excluded",
+      "block_size": 512,
+      "max_slots": 8192
+    },
+    "off": {
+      "n": 12,
+      "cells": [
+        {
+          "where": "K4,T>=12004",
+          "n": 2
+        },
+        {
+          "where": "K5,T>=14005",
+          "n": 2
+        },
+        {
+          "where": "K6,T>=16006",
+          "n": 2
+        },
+        {
+          "where": "each K band [15..16],[17..18],[19..20] with 20000<=T<24000",
+          "n": 3
+        },
+        {
+          "where": "15<=K<=20,T<=6000",
+          "n": 1
+        },
+        {
+          "where": "K=14,T>=24000",
+          "n": 2
+        }
+      ],
+      "block_size": 512,
+      "max_slots": 1024
+    },
+    "seed_domain": "ASCII AHC048-Q20wide-unseen-g1-20261217/ plus natural, stress or off; concatenate zero byte then u64 ordinal BE; take first 8 SHA256 bytes as u64 BE",
+    "freeze_before_scoring": "all inputs, input digests, arms, phase clocks, source SHAs, RNG domains, exclusion roster, all issued IDs/hashes including unselected",
+    "missing": "any missing inventory, coverage, generator mismatch or quota at pre-set cap => unresolved; no moving strata or replacement after seeing a score"
+  },
+  "exclude_sources": {
+    "prior_morton_base_seeds_sha": "d0548a9d8dfd0bc0d1d3eccca0f8da82fa7ed6ee097412e209f03a11df0ce43b",
+    "prior_morton_base_raw_sha": "cd0cf6ab4b0918cb1f7f6b52449ba2e7f94883b7fe06c36715993d49d52aac45",
+    "prior_morton_base_ws_canonical_sha": "7c6d949072012d7b0c11604b3599a0fbbe7c6373c701fd6fed16606e86d07561",
+    "prior_morton_all_3072_issued_sha": "e9440ef191daeb8bb8ccbae92b63668c9d0b1230f13b20523200c0d8b1556c10",
+    "formal_2000_seed_sha": "e93b5367e87f49c8fe325dbeb0f8daa331d23481c1eb533ff032c7978e39ae04",
+    "distributed_100_seed_sha": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+    "official_gen_binary_sha": "03927425e622bff5aec80ce24f05f2070c7e9b8a1d0477ac5ba63f3b80894c72",
+    "official_vis_binary_sha": "8be0b5885eb0a13bf7114f5d2e0b0f84e62632b312a7fe16a06b2a5c5b02a102",
+    "required_more": "all post-Morton kinds: every issued seed even if not scored/screened, formal/off/solo and test assets, Q10/Q20/Q32 and q19/q24/q16 lineages plus any later Morton clock side projects. Require recorded provenance rather than guessing; whitespace-normalized SHA=SHA256(join(split(input),' ')).",
+    "inventory_not_yet_merged": true
+  },
+  "admission": {
+    "repeated_runs": false,
+    "total_cases": 96,
+    "treatment_outputs": 288,
+    "required_validity": "all 288 complete legal (T with H=1000); official vis, BFS, bitset agree; candidate Fraction original pigments and old validation; no unexpected gate divergence",
+    "required_q20_done_natural_each": "at least 54/60 for both B and C",
+    "required_q20_done_stress_each": "at least 20/24 for both B and C",
+    "natural_C_against_A": "total cost <=98% A and >=31 strict wins; after removing largest gain (tie roster order) cost <=99% A",
+    "natural_C_against_B": "total cost <=99% B and W>L; after removing largest gain cost <=99.5% B",
+    "stress": "C sum <=A and <=B globally; each overlapping high-D and bottom-T marginal sum <=101% of A",
+    "eligible_max_loss_each_control": "C<=105% of A and B on every eligible case",
+    "off": "no Q phase/budget changes, exact same control-flow in fixed-work witness; real-time byte identity not required, legal and timing required",
+    "causality": "B and C share complete compute; record honest shadow in C; same-work check raw tape/O/score; paired ITT keeps divergence/timeout denominators or flags gate unresolved",
+    "test_components": "signed cost, V/H/O/paint, wall breakdown, max excluded, runtimes and reasons; no selector thresholds tuned on this gate"
+  },
+  "disposition": "Gate must pass before any separate strategy for unseen broader validation or genuine standings. This file does not authorize any compile/gen/selection/score or ranked run."
+}
