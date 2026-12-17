@@ -2667,3 +2667,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC048／4色Q20](https://github.com/tokotoko7777/ahc-workspace/tree/f68fd7e0c4d75826bad42aae38b0598caaac32c0/docs/ahc048-q20-select4-artificial)：C++人工33問い合わせ・334,509配合、24ロット14保留、手数境界と旧出力保持を確認。1杯変更が後続の補充に波及し80手増える反例。既出9の3色誤差を64杯だけ完全に消しても、同材料なら楽観下限549,496、旧106位の515,043には届かない。次は上位64/256比較、同じ32支持候補と全手順再生の制御で測る。正式105位は据え置き。
 - [AHC045／同じ質問の応答の再利用](https://github.com/tokotoko7777/ahc-workspace/tree/b65463dec1a33f496d0e2a8f05ce914f75e31458/docs/ahc045-same-q0-certificate-choice)：5組のうち短縮証明1は既存採用、4は未判定。追加探索は見送り、正式62位維持。
+
+### 12月17日 22:37 JST：選択4色の既出9比較と最短路の人工検証
+
+- [AHC048／既出長手数9](https://github.com/tokotoko7777/ahc-workspace/tree/3653af27e64fb32de91dc65401056629f037f802/docs/ahc048-q20-four-known9-fixed)：3色612,649→4色上位64杯586,996→上位256杯546,127。256は64比8W1T、旧106位参考515,043比2W7L、未採用。公式・独立・有理数ロット照合18/18。操作16,931〜17,423。次は同じ32組・共通prefixで512杯と全杯の固定仕事比較。正式105位相当据え置き。
+- [AHC017／二出入口圧縮](https://github.com/tokotoko7777/ahc-workspace/tree/37111eba50d478cd6d5f42f6acc3d12ff4e8851b/docs/ahc017-two-port-chain-exact)：人工17,206元頂点対・3,733和が独立Floydに一致。次は凍結した既出3日程の構造のみ（新規gen、距離、採点なし）。正式14位相当据え置き。

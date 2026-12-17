@@ -647,3 +647,5 @@ AHC061の[来襲の単独・複数を分けた比較](https://github.com/tokotok
 | AHC048 / 3D最近傍 | 既存の2D距離や空間順だけでは、等距離の配合順位・元IDを維持した厳密検索と中断の区別ができない | 実点の外接箱と配合順位を使う専用Morton索引。完走候補だけを採用 | [共通ヘッダ・例・総当り試験](https://github.com/tokotoko7777/ahc-workspace/tree/1b4dc821947112b1f1109e407f6faa0c3f83abd4/docs/ahc048-morton-nearest-3d-qa)を研究ブランチに保存。C++17/23人工50,029問ずつ照合。速度・ソルバ統合は未検証 |
 
 追試：[人工固定の旧専用対新Morton、96/96起動](https://github.com/tokotoko7777/ahc-workspace/tree/f68fd7e0c4d75826bad42aae38b0598caaac32c0/docs/ahc048-morton-native-timing)。検索単体は通常3本で11〜14%改善、構築は13〜22%悪化。1構築＋1,000検索の3本計は79.247→88.999msと12.31%遅いので既存ソルバに入れない。次は両腕に同じ既製点を渡し、配合生成から切り離して構築を測る。
+
+構築の切り分け：[既製点の固定96起動](https://github.com/tokotoko7777/ahc-workspace/tree/f3b497226ea0009bf4bd4cedaeeec19a37bccfe1/docs/ahc048-morton-precomputed-timing)。通常3本の構築は47.599→46.374ms、検索16.605→14.348ms。生成込みの不採用は維持。入力変換・生成・外接箱の取得が同時に異なるため、次は一時配列を避ける入口を一因子で試す。
