@@ -1,0 +1,30 @@
+--- a/frozen62.cpp
++++ b/frozen62-observer.cpp
+@@ -1,4 +1,7 @@
+ #pragma GCC optimize("O3")
++#ifdef AHC045_OBSERVE_ONLY
++#include "recourse_observer.hpp"
++#endif
+ #define QF_REPART 1
+ #define QF_PACK 1
+ #ifndef QF_PACK
+@@ -3403,6 +3406,9 @@
+             }
+         }
+     }
++#ifdef AHC045_OBSERVE_ONLY
++    ahc045_probe::capture(m,sets,known,missing);
++#endif
+     // The mandatory work cannot be traded for exploratory probes.
+     for(int g=0;g<mm;++g)if(eligible(g)){
+         assert(m.used<m.budget);
+@@ -4074,6 +4080,9 @@
+              <<sum.inserted_bad<<' '<<sum.remaining<<' '<<sum.exhausted<<' '
+              <<sum.dead<<' '<<sum.checked<<'\n';
+ #endif
++#ifdef AHC045_OBSERVE_ONLY
++    ahc045_probe::analyze_after_output(model,std::cerr);
++#endif
+ }
+ 
+ #endif

@@ -1,0 +1,296 @@
+{
+  "artificial_only": true,
+  "clock_or_scoring": false,
+  "path_state_enumeration": {
+    "1": {
+      "can_draw": 90,
+      "even_fresh": 60,
+      "odd_fresh": 30,
+      "states": 540
+    },
+    "2": {
+      "can_draw": 86,
+      "even_fresh": 56,
+      "odd_fresh": 30,
+      "states": 522
+    },
+    "3": {
+      "can_draw": 28,
+      "even_fresh": 28,
+      "odd_fresh": 0,
+      "states": 476
+    },
+    "4": {
+      "can_draw": 26,
+      "even_fresh": 26,
+      "odd_fresh": 0,
+      "states": 459
+    }
+  },
+  "physical_negative": 8,
+  "physical_pass": 10,
+  "physical_probes": [
+    {
+      "H": 33,
+      "O": 432,
+      "a": 0,
+      "bridge": {
+        "attach_index": 410,
+        "delivery_index": 415,
+        "fresh_pour_index": 401,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 1,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "71d0c6f6c5f0b0a56b6192c6d7b84426a146356a8db2297b34a8c00f9eca4a9a"
+    },
+    {
+      "H": 34,
+      "O": 428,
+      "a": 0,
+      "bridge": {
+        "attach_index": 411,
+        "delivery_index": 415,
+        "fresh_pour_index": 403,
+        "orientation_reversed": true
+      },
+      "m": 5,
+      "mirrored": false,
+      "pure_control": true,
+      "r": 1,
+      "remaining_after_bridge": 27,
+      "remaining_after_normal_next": 24,
+      "status": "physical_ok",
+      "wire_sha": "aee2d386c6d1cfafee4da20b0b05299214a7f1196836a54219a88746850fee6a"
+    },
+    {
+      "H": 32,
+      "O": 416,
+      "a": 1,
+      "bridge": {
+        "attach_index": 394,
+        "delivery_index": 399,
+        "fresh_pour_index": 385,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 1,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "8f181d0710fe55cd054396b6fba6abb86506d560cb80df6875456be0b1de03d1"
+    },
+    {
+      "a": 1,
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 1,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "H": 32,
+      "O": 414,
+      "a": 0,
+      "bridge": {
+        "attach_index": 393,
+        "delivery_index": 397,
+        "fresh_pour_index": 386,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 2,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "4ebfe422cb5a58675b7d578b51b7419241261d3b491ef0e0f946089d00c89e5f"
+    },
+    {
+      "H": 32,
+      "O": 418,
+      "a": 0,
+      "bridge": {
+        "attach_index": 400,
+        "delivery_index": 405,
+        "fresh_pour_index": 386,
+        "orientation_reversed": true
+      },
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 2,
+      "remaining_after_bridge": 27,
+      "remaining_after_normal_next": 24,
+      "status": "physical_ok",
+      "wire_sha": "f5ce601c167e5398832790e34393157a745c8fbf0d272312abe3a3888940c44d"
+    },
+    {
+      "H": 31,
+      "O": 398,
+      "a": 1,
+      "bridge": {
+        "attach_index": 377,
+        "delivery_index": 381,
+        "fresh_pour_index": 370,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 2,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "579accf6c616066407bc39ff5df1ee28bfea89d48b2ce9b5383149f1403953aa"
+    },
+    {
+      "a": 1,
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 2,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "H": 31,
+      "O": 408,
+      "a": 0,
+      "bridge": {
+        "attach_index": 386,
+        "delivery_index": 391,
+        "fresh_pour_index": 377,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 3,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "81f3405f7cfffb5f989e5b0d887626f034c3e96158eecd6f5a05421132c77d7a"
+    },
+    {
+      "a": 0,
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 3,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "a": 1,
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 3,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "a": 1,
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 3,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "H": 30,
+      "O": 386,
+      "a": 0,
+      "bridge": {
+        "attach_index": 366,
+        "delivery_index": 369,
+        "fresh_pour_index": 359,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 4,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "a1ccfedaa1e9346badf482658c7069958b5320d8bc7e6ee84edb32e6c26adae4"
+    },
+    {
+      "a": 0,
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 4,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "a": 1,
+      "m": 6,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 4,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "a": 1,
+      "m": 5,
+      "mirrored": false,
+      "pure_control": false,
+      "r": 4,
+      "status": "rejected_before_mutation",
+      "why": "no 16+spare adjacent fresh region in this pure suffix"
+    },
+    {
+      "H": 34,
+      "O": 428,
+      "a": 0,
+      "bridge": {
+        "attach_index": 411,
+        "delivery_index": 415,
+        "fresh_pour_index": 403,
+        "orientation_reversed": true
+      },
+      "m": 5,
+      "mirrored": true,
+      "pure_control": true,
+      "r": 1,
+      "remaining_after_bridge": 27,
+      "remaining_after_normal_next": 24,
+      "status": "physical_ok",
+      "wire_sha": "44e39c8293e635fc9e80ca13331a9b064b37a378d425cfaf8ab21aa542229ac6"
+    },
+    {
+      "H": 31,
+      "O": 388,
+      "a": 0,
+      "bridge": {
+        "attach_index": 368,
+        "delivery_index": 371,
+        "fresh_pour_index": 361,
+        "orientation_reversed": true
+      },
+      "m": 6,
+      "mirrored": true,
+      "pure_control": true,
+      "r": 4,
+      "remaining_after_bridge": 26,
+      "remaining_after_normal_next": 23,
+      "status": "physical_ok",
+      "wire_sha": "150bec7c1b1d21e35eca34f54d482577cffaea2b0324530ab15f2d70c488d164"
+    }
+  ]
+}

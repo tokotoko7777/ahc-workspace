@@ -1,0 +1,203 @@
+{
+  "action_cap_with_neutral_padding": {
+    "Tplus1_status": "stop_before_overtake",
+    "actual_unpadded_O": 186,
+    "artificial_padding_ops": 23814,
+    "old_complete_sha": "871166d6620079713dc4047bbdde0691dafd8de492996090bf0e36d233ee5c79",
+    "preserved_exactly": true,
+    "synthetic_accepted_O": 24000
+  },
+  "artificial_only": true,
+  "clock/test_data/official": false,
+  "geometry": 27,
+  "insufficient_slots_negative": 22,
+  "normal_nospill_control": {
+    "H": 5,
+    "M": 4,
+    "O": 52,
+    "V": 5,
+    "details": {
+      "direct": 1,
+      "direct_with_live": 0,
+      "exhausted": 4,
+      "half_made": 4,
+      "halves_used": 4,
+      "left": 12,
+      "max_pure_lot_peak_before_serve": 2,
+      "max_wrap_in_one_cup": 0,
+      "mixed": 4,
+      "mixed_pours": 4,
+      "release": 4,
+      "reloaded_slots": 2,
+      "reset": 6,
+      "split": 20,
+      "wraps": 0
+    },
+    "mixed_visit_lots": 8,
+    "no_padding_bound": 79,
+    "old_lots_exhausted": 4,
+    "terminated_stock_units": 0,
+    "wrapped_lots": 0
+  },
+  "positive_new_lots_after_triple": {
+    "0": [
+      1,
+      0,
+      19
+    ],
+    "1": [
+      21,
+      20,
+      15
+    ],
+    "2": [
+      3,
+      2,
+      19
+    ],
+    "3": [
+      22,
+      21,
+      14
+    ],
+    "4": [
+      5,
+      4,
+      19
+    ],
+    "5": [
+      23,
+      22,
+      14
+    ],
+    "6": [
+      7,
+      6,
+      19
+    ],
+    "7": [
+      8,
+      7,
+      1
+    ],
+    "8": [
+      9,
+      8,
+      19
+    ],
+    "9": [
+      10,
+      9,
+      1
+    ],
+    "10": [
+      11,
+      10,
+      19
+    ],
+    "11": [
+      12,
+      11,
+      1
+    ],
+    "12": [
+      13,
+      12,
+      19
+    ],
+    "13": [
+      14,
+      13,
+      1
+    ],
+    "14": [
+      15,
+      14,
+      19
+    ],
+    "15": [
+      16,
+      15,
+      1
+    ],
+    "16": [
+      17,
+      16,
+      19
+    ],
+    "17": [
+      18,
+      17,
+      1
+    ],
+    "18": [
+      19,
+      18,
+      19
+    ],
+    "19": [
+      20,
+      19,
+      1
+    ]
+  },
+  "required_slots_witness": 23,
+  "retired_after_triple": [
+    2,
+    4,
+    6
+  ],
+  "triple_physically_completed": {
+    "H": 15,
+    "M": 14,
+    "O": 186,
+    "V": 24,
+    "details": {
+      "direct": 1,
+      "direct_with_live": 1,
+      "exhausted": 6,
+      "half_made": 23,
+      "halves_used": 7,
+      "left": 25,
+      "max_pure_lot_peak_before_serve": 23,
+      "max_wrap_in_one_cup": 3,
+      "mixed": 14,
+      "mixed_pours": 23,
+      "release": 7,
+      "split": 115,
+      "wraps": 3
+    },
+    "mixed_visit_lots": 32,
+    "no_padding_bound": 321,
+    "old_lots_exhausted": 6,
+    "terminated_stock_units": 180,
+    "wrapped_lots": 3
+  },
+  "triple_raw_sha": "db0e9b31f9416cb16b4cdd330f6f69fef3a9db8a416d42b3071cfb0ac44fc29f",
+  "triple_recipe_old_and_new": [
+    {
+      "color": 1,
+      "cup": 11,
+      "new_lot": 21,
+      "new_units": 5,
+      "old_lot": 2,
+      "old_units": 1
+    },
+    {
+      "color": 3,
+      "cup": 11,
+      "new_lot": 22,
+      "new_units": 6,
+      "old_lot": 4,
+      "old_units": 1
+    },
+    {
+      "color": 5,
+      "cup": 11,
+      "new_lot": 23,
+      "new_units": 6,
+      "old_lot": 6,
+      "old_units": 1
+    }
+  ]
+}
