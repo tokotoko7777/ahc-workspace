@@ -1,0 +1,68 @@
+{
+  "affinity": "one fixed logical CPU throughout",
+  "clock_window_policy": "pre-run amendment: query-only 120/124 to 270/274 seconds; build and child caps unchanged",
+  "cpu_logical_number": 6,
+  "date": "2026-12-17 JST",
+  "fixed_exact_verification": {
+    "arms": 4,
+    "point_placement_rows": 7357224,
+    "points": 613102,
+    "queries_per_arm": 6000,
+    "tapes": 6
+  },
+  "ordering_origin": "monotonic ns relative to build lock acquisition (machine identifiers removed)",
+  "pins": {
+    "executable_sha256": "e31ca8b30e92b99b2b99eb090a14498ce5c26c839074741c40fbc8a234327ae0",
+    "issued_plan_sha256": "9f6cdda07aa0d26fefc9d0bd7765bff61d5585399b95b960c8a78d9e4373bbff",
+    "tape_manifest_sha256": "7e7c7f6878bc163942ce049ae56213693a4838f3ec28ba3710057c45319d8199",
+    "time_tu": "78f743c9f1b3ac88c1e315a4dc83508e34c793e6db04fa1b4a83a04a37ac07b9"
+  },
+  "private_evidence_handling": "only relative timestamps and portable commands in public journals; C++ stdout/stderr byte-exact",
+  "scope": "one fresh environment, synthetic q16 only",
+  "windows": [
+    {
+      "exit": 0,
+      "journal_sha256": "c1c6b7e2e006a2f32102ebec56db74505a6668167c7d5d53fdcb2823218f2626",
+      "operation_wall_ns": 86787789303,
+      "per_child_soft_and_kill_grace_seconds": [
+        45,
+        2
+      ],
+      "phase": "build",
+      "planned": 96,
+      "relative_lock_acquire_ns": 0,
+      "relative_lock_release_ns": 86787789303,
+      "valid": 96,
+      "window_active_soft_and_outer_seconds": [
+        180,
+        184
+      ],
+      "window_original_unexecuted_soft_and_outer_seconds": [
+        180,
+        184
+      ]
+    },
+    {
+      "exit": 0,
+      "journal_sha256": "e25fc51ae0a69a94e3b31fdc9049a1ffc430712a1228ad8d1ab104fd4ff16f3a",
+      "operation_wall_ns": 233938020248,
+      "per_child_soft_and_kill_grace_seconds": [
+        45,
+        2
+      ],
+      "phase": "query",
+      "planned": 96,
+      "relative_lock_acquire_ns": 103667297307,
+      "relative_lock_release_ns": 337605317555,
+      "valid": 96,
+      "window_active_soft_and_outer_seconds": [
+        270,
+        274
+      ],
+      "window_original_unexecuted_soft_and_outer_seconds": [
+        120,
+        124
+      ]
+    }
+  ]
+}

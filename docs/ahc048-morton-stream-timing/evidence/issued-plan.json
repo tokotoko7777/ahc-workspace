@@ -1,0 +1,2505 @@
+{
+  "binary_sha": "e31ca8b30e92b99b2b99eb090a14498ce5c26c839074741c40fbc8a234327ae0",
+  "bound_to_fresh_exact": true,
+  "checked_digest_evidence": {
+    "q16-k15-cloud.m3t": {
+      "exit_sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "first": "3eb2bfa4b97755d",
+      "forward": "93cd09426b146007",
+      "raw_sha": "c7136a0d2fc992baeb6fcd851b41b0243136ac503c003ac19d0d260728434582",
+      "reverse": "5697c5ffd561bf8b",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "q16-k17-corners.m3t": {
+      "exit_sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "first": "e6f7cc70d8fe03a",
+      "forward": "272ca8b0d9052a18",
+      "raw_sha": "5bd854faa23db5b500bda5e6dbbc76d4c976941bbeda4677daf5e7e74bcd3a0d",
+      "reverse": "4c973ee98ca3812e",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "q16-k20-cloud.m3t": {
+      "exit_sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "first": "a279b3e50232fe62",
+      "forward": "41ec95a7ea280f53",
+      "raw_sha": "c34c0ba20f008f9e56d31c4247caed33c76a8bd53d67ea771cc750fce06efd23",
+      "reverse": "863df992fc1deeab",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "q16-k20-hot.m3t": {
+      "exit_sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "first": "f841dd8405856d93",
+      "forward": "20154a226bf4f184",
+      "raw_sha": "2134f4414e4a6242e2d05cdf56bc092569588770e45e1cd9ce6cfea2ed6bfd9e",
+      "reverse": "b1fd8d397029996a",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "q16-k20-same.m3t": {
+      "exit_sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "first": "af63be6f41142aef",
+      "forward": "4bc4c9e1c8caf505",
+      "raw_sha": "c0cd8aba4e1554f1b4f95da22f05f0c6e738b2d621dac7b5cbdf873701c45c82",
+      "reverse": "4bc4c9e1c8caf505",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "q16-k20-slim.m3t": {
+      "exit_sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "first": "2ee73d92d509c5c7",
+      "forward": "554b8bd9978dff41",
+      "raw_sha": "1f9df629f1054be0f228eb2609ad3e6c12b5ee6369dcd24e1a08bfadab414336",
+      "reverse": "8cc5cf747b3306fd",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "exact_checks": [
+    {
+      "command": [
+        "./feed_perf",
+        "verify",
+        "tapes/q16-k15-cloud.m3t"
+      ],
+      "events": 592380,
+      "points": 49365,
+      "queries": 1000,
+      "tape": "q16-k15-cloud.m3t"
+    },
+    {
+      "command": [
+        "./feed_perf",
+        "verify",
+        "tapes/q16-k17-corners.m3t"
+      ],
+      "events": 881484,
+      "points": 73457,
+      "queries": 1000,
+      "tape": "q16-k17-corners.m3t"
+    },
+    {
+      "command": [
+        "./feed_perf",
+        "verify",
+        "tapes/q16-k20-cloud.m3t"
+      ],
+      "events": 1470840,
+      "points": 122570,
+      "queries": 1000,
+      "tape": "q16-k20-cloud.m3t"
+    },
+    {
+      "command": [
+        "./feed_perf",
+        "verify",
+        "tapes/q16-k20-slim.m3t"
+      ],
+      "events": 1470840,
+      "points": 122570,
+      "queries": 1000,
+      "tape": "q16-k20-slim.m3t"
+    },
+    {
+      "command": [
+        "./feed_perf",
+        "verify",
+        "tapes/q16-k20-hot.m3t"
+      ],
+      "events": 1470840,
+      "points": 122570,
+      "queries": 1000,
+      "tape": "q16-k20-hot.m3t"
+    },
+    {
+      "command": [
+        "./feed_perf",
+        "verify",
+        "tapes/q16-k20-same.m3t"
+      ],
+      "events": 1470840,
+      "points": 122570,
+      "queries": 1000,
+      "tape": "q16-k20-same.m3t"
+    }
+  ],
+  "expected_artificial_tape_manifest_sha": "7e7c7f6878bc163942ce049ae56213693a4838f3ec28ba3710057c45319d8199",
+  "fixed_external_limits_seconds": {
+    "build_outer_cap": 184,
+    "build_window_soft": 180,
+    "child_kill_grace": 2,
+    "compile_soft": 64,
+    "exact_child_soft": 45,
+    "exact_outer_cap": 124,
+    "exact_window_soft": 120,
+    "query_outer_cap": 124,
+    "query_window_soft": 120,
+    "timing_child_soft": 45
+  },
+  "launcher_arms": {
+    "F": "D tmp fused shadow",
+    "M": "B vector shadow",
+    "S": "C tmp sequential shadow",
+    "V": "A current materialized baseline"
+  },
+  "schedule": [
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "16",
+          "3eb2bfa4b97755d"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "16",
+          "e6f7cc70d8fe03a"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "16",
+          "a279b3e50232fe62"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "16",
+          "2ee73d92d509c5c7"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "16",
+          "f841dd8405856d93"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "16",
+          "af63be6f41142aef"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "16",
+          "af63be6f41142aef"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "16",
+          "f841dd8405856d93"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "16",
+          "2ee73d92d509c5c7"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "16",
+          "a279b3e50232fe62"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "16",
+          "e6f7cc70d8fe03a"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "16",
+          "3eb2bfa4b97755d"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "16",
+          "3eb2bfa4b97755d"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "16",
+          "e6f7cc70d8fe03a"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "16",
+          "a279b3e50232fe62"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "16",
+          "2ee73d92d509c5c7"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "16",
+          "f841dd8405856d93"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "16",
+          "af63be6f41142aef"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "16",
+          "af63be6f41142aef"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "16",
+          "af63be6f41142aef"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "16",
+          "f841dd8405856d93"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "16",
+          "f841dd8405856d93"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "16",
+          "2ee73d92d509c5c7"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "16",
+          "2ee73d92d509c5c7"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "16",
+          "a279b3e50232fe62"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "16",
+          "a279b3e50232fe62"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "16",
+          "e6f7cc70d8fe03a"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "16",
+          "e6f7cc70d8fe03a"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "16",
+          "3eb2bfa4b97755d"
+        ],
+        [
+          "./feed_perf",
+          "build",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "16",
+          "3eb2bfa4b97755d"
+        ]
+      ],
+      "phase": "build",
+      "queries_per_execution": null,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "M",
+        "F",
+        "S",
+        "V"
+      ],
+      "block": 0,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "V",
+        "S",
+        "F",
+        "M"
+      ],
+      "block": 1,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "24",
+          "reverse",
+          "5697c5ffd561bf8b"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "24",
+          "reverse",
+          "4c973ee98ca3812e"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "24",
+          "reverse",
+          "863df992fc1deeab"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "24",
+          "reverse",
+          "8cc5cf747b3306fd"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "24",
+          "reverse",
+          "b1fd8d397029996a"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "F",
+        "M",
+        "V",
+        "S"
+      ],
+      "block": 2,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "24",
+          "reverse",
+          "4bc4c9e1c8caf505"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "S",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "V",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "M",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-same.m3t",
+          "F",
+          "24",
+          "forward",
+          "4bc4c9e1c8caf505"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-same.m3t",
+      "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "S",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "V",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "M",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-hot.m3t",
+          "F",
+          "24",
+          "forward",
+          "20154a226bf4f184"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-hot.m3t",
+      "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "S",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "V",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "M",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-slim.m3t",
+          "F",
+          "24",
+          "forward",
+          "554b8bd9978dff41"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-slim.m3t",
+      "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "S",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "V",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "M",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k20-cloud.m3t",
+          "F",
+          "24",
+          "forward",
+          "41ec95a7ea280f53"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k20-cloud.m3t",
+      "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "S",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "V",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "M",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k17-corners.m3t",
+          "F",
+          "24",
+          "forward",
+          "272ca8b0d9052a18"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k17-corners.m3t",
+      "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+    },
+    {
+      "arm_order": [
+        "S",
+        "V",
+        "M",
+        "F"
+      ],
+      "block": 3,
+      "commands": [
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "S",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "V",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "M",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ],
+        [
+          "./feed_perf",
+          "query",
+          "tapes/q16-k15-cloud.m3t",
+          "F",
+          "24",
+          "forward",
+          "93cd09426b146007"
+        ]
+      ],
+      "phase": "query",
+      "queries_per_execution": 24000,
+      "tape": "q16-k15-cloud.m3t",
+      "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+    }
+  ],
+  "scope": "no prior clock windows or binary; all six, build 96, query 96; no execution",
+  "source_hashes": {
+    "feed_perf.unchanged.cpp": "f93059d4ded90c6d5c645dfbb7e4b73154f98043ac22118786a3acc27b6deedf",
+    "feed_perf_fresh.cpp": "78f743c9f1b3ac88c1e315a4dc83508e34c793e6db04fa1b4a83a04a37ac07b9",
+    "morton-feed-probe.hpp": "e50c028114dae206d8d4e07d5c19a9c671da8dc54d1e1d1e70568b3723e6794b",
+    "pinned/q16-prelude.inc": "5fb873c09be74567545b2081a5829f33596281c22a4fa21fa490f4cb2ac4de7f",
+    "pinned/unchanged-morton-nearest-3d.hpp": "dbff92fc6d54c3975f267f1e4d58db57158cffdaa38908ff3d99a383df96d88d",
+    "pinned/unchanged-v-and-sampling.inc": "49fb61452cd9dc213afc8dd497c8ee426d3aaaaf317e1cae23e064c86a2cfd1e"
+  },
+  "status": "new host metadata only; requires further clock approval"
+}
