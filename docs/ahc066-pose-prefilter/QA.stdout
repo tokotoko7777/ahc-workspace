@@ -1,0 +1,20 @@
+ray-incompatible RRFFRRF -> LLFLLF lower=3 targets=((0, 1, 0), (0, 1, 0))
+forward-detour RFFLFLFR -> RFLFLFR lower=3 targets=((0, 1, 0),)
+front-and-back LLFFLLF -> FFLLFLL lower=6 targets=((0, 1, 0), (0, 1, 0))
+right-and-left RFFRRFR -> LFFLLFL lower=6 targets=((1, 0, 0), (1, 0, 0))
+saturated 'FFFF' -> 'F' strict = True
+partial 'F' -> 'F' strict = False
+all-blocked 'FFFF' -> '' strict = True
+mixed-FLR 'RFLF' -> 'F' strict = True
+outside-scope global difference retained; 3 inconsistent records refused
+all connected 2x3: 23 boards x 15 anchor subsets x 121 words
+queries 41745
+literalF_rule 1725
+pureF_proved 9699
+pureF_strict 8870
+joint_closes 9236
+improves_simple_prune 3576
+product_needed 22810
+product_has_real_shortening 22730
+same_heading_product_real_shortening 446
+Exact synthetic checks only; no real traces, official inputs, scoring, timers, or integration.
