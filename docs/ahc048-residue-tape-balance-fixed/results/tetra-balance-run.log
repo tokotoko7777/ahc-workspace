@@ -1,0 +1,182 @@
+stage/TETRA_BALANCE_PROTOCOL.md: OK
+stage/qbatch_mask.hpp: OK
+stage/tetra_balance.cpp: OK
+stage/test_qbatch_mask.cpp: OK
+stage/tetra48.hpp: OK
+stage/tetra48_tape.cpp: OK
+stage/batch_lane.hpp: OK
+stage/run_tetra_balance.py: OK
+stage/tetra_balance_gate.py: OK
+stage/run_tetra_balance.sh: OK
+bin/test_qbatch_mask: OK
+bin/tetra_balance: OK
+bin/tetra48_tape: OK
+run/tetra-balance-nat/meta.csv: OK
+run/tetra-balance-wide/meta.csv: OK
+run/tetra-balance-short/meta.csv: OK
+ranges 217280, explicit starting residues 10693280, edits 100800, one-bit rotations 61533
+tetra-balance-nat.0000 finished
+tetra-balance-nat.0001 finished
+tetra-balance-nat.0002 finished
+tetra-balance-nat.0003 finished
+tetra-balance-wide.0000 finished
+tetra-balance-wide.0001 finished
+tetra-balance-wide.0002 finished
+tetra-balance-short.0000 finished
+tetra-balance-short.0001 finished
+{
+  "adj": {
+    "base_absolute": 9926646,
+    "base_cmye": 992.1734032983635,
+    "by_cohort": {
+      "tetra-balance-nat": {
+        "absolute_after": 3959915,
+        "absolute_before": 4031839,
+        "cmye_after": 395.64077254937166,
+        "cmye_before": 402.83316332650054,
+        "improve": 4,
+        "n": 4
+      },
+      "tetra-balance-short": {
+        "absolute_after": 4040697,
+        "absolute_before": 4070365,
+        "cmye_after": 404.0694385337823,
+        "cmye_before": 407.0362781778069,
+        "improve": 2,
+        "n": 2
+      },
+      "tetra-balance-wide": {
+        "absolute_after": 1722390,
+        "absolute_before": 1824442,
+        "cmye_after": 172.0986326781512,
+        "cmye_before": 182.3039617940561,
+        "improve": 3,
+        "n": 3
+      }
+    },
+    "final_absolute": 9723002,
+    "final_cmye": 971.8088437613052,
+    "gain_percent": 2.052520201545288,
+    "materials": 4904,
+    "max_excluded_cmye": 15.969373509974723,
+    "n": 9,
+    "pools": {
+      "0": {
+        "accepted": 6085,
+        "both_mix": 31520,
+        "deltas": 246404,
+        "eligible": 31402,
+        "gain": 20.364559537058383,
+        "good_pairs": 17283,
+        "mean_span": 1.0,
+        "proposed": 54000,
+        "total_span": 54000,
+        "valid_deltas": 134992
+      }
+    },
+    "promising": true,
+    "scan_cpu": 0.01430761088,
+    "scan_init_cpu": 0.000851544200000001,
+    "ties": 0,
+    "total_ops": 60878,
+    "total_pours": 9007,
+    "tree_cpu": 0.01815978428,
+    "tree_init_cpu": 0.00242221052,
+    "wins": 9
+  },
+  "nonadj": {
+    "base_absolute": 9926646,
+    "base_cmye": 992.1734032983635,
+    "by_cohort": {
+      "tetra-balance-nat": {
+        "absolute_after": 4022204,
+        "absolute_before": 4031839,
+        "cmye_after": 401.8695941214248,
+        "cmye_before": 402.83316332650054,
+        "improve": 4,
+        "n": 4
+      },
+      "tetra-balance-short": {
+        "absolute_after": 4067989,
+        "absolute_before": 4070365,
+        "cmye_after": 406.7987854117886,
+        "cmye_before": 407.0362781778069,
+        "improve": 2,
+        "n": 2
+      },
+      "tetra-balance-wide": {
+        "absolute_after": 1811815,
+        "absolute_before": 1824442,
+        "cmye_after": 181.0411848444158,
+        "cmye_before": 182.3039617940561,
+        "improve": 3,
+        "n": 3
+      }
+    },
+    "final_absolute": 9902008,
+    "final_cmye": 989.7095643776292,
+    "gain_percent": 0.24832745088141903,
+    "materials": 4904,
+    "max_excluded_cmye": 1.9295992259328258,
+    "n": 9,
+    "pools": {
+      "0": {
+        "accepted": 363,
+        "both_mix": 7906,
+        "deltas": 62882,
+        "eligible": 7877,
+        "gain": 1.8755825764133016,
+        "good_pairs": 557,
+        "mean_span": 5.066,
+        "proposed": 13500,
+        "total_span": 68391,
+        "valid_deltas": 4436
+      },
+      "1": {
+        "accepted": 72,
+        "both_mix": 7486,
+        "deltas": 59644,
+        "eligible": 7470,
+        "gain": 0.3948177244762968,
+        "good_pairs": 102,
+        "mean_span": 17.188,
+        "proposed": 13500,
+        "total_span": 232038,
+        "valid_deltas": 808
+      },
+      "2": {
+        "accepted": 23,
+        "both_mix": 7528,
+        "deltas": 59889,
+        "eligible": 7507,
+        "gain": 0.14456457332311118,
+        "good_pairs": 31,
+        "mean_span": 64.266,
+        "proposed": 13500,
+        "total_span": 867591,
+        "valid_deltas": 247
+      },
+      "3": {
+        "accepted": 4,
+        "both_mix": 6493,
+        "deltas": 51621,
+        "eligible": 6470,
+        "gain": 0.04887404652158895,
+        "good_pairs": 7,
+        "mean_span": 504.83,
+        "proposed": 13500,
+        "total_span": 6815205,
+        "valid_deltas": 49
+      }
+    },
+    "promising": false,
+    "scan_cpu": 0.0082043054,
+    "scan_init_cpu": 0.0008454920400000007,
+    "ties": 0,
+    "total_ops": 60878,
+    "total_pours": 9007,
+    "tree_cpu": 0.01252888768,
+    "tree_init_cpu": 0.0026131853599999995,
+    "wins": 9
+  }
+}
