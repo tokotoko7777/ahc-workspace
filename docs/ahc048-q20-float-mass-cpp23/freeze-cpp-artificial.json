@@ -1,0 +1,31 @@
+{
+  "phase": "READ_ONLY_GPP14_SYNTAX_PASS_NOT_LINKED_OR_EXECUTED",
+  "no_official": true,
+  "no_timing": true,
+  "integrated": false,
+  "files_sha256_and_bytes": {
+    "METHOD_Q20_FLOAT_MASS_CPP_JA.md": [
+      "c71240bfed8c325551529f6abdffc859116e326749ee8e5696d3757ea7265983",
+      5283
+    ],
+    "compare_q20_cpp_artificial.py": [
+      "b8eb03d88437be2513c098770e3948d29dee135c4c3ab6984d66f7b4208feada",
+      5451
+    ],
+    "q20_float_mass_artificial.cpp": [
+      "899980c6dc296db29e7ba63e2932abf9fd0bf97321aeeca2ce0d09aba20a4ad2",
+      21277
+    ]
+  },
+  "shared_device_inode": "65040:1222241",
+  "allowed_cpu": 6,
+  "expected": {
+    "test_cases": 6,
+    "model_singletons_agree": 4,
+    "domain_rejects": 1,
+    "rounding_refuses": 1,
+    "artificial_selftest_old_kept": 12
+  },
+  "frozen_fixture_plan_sha256": "174389fbb8429b1f501368363a605ca29357d1b97d95e176f5708965508cba85",
+  "previous_python_parent_git": "9ddac4caa7806a03064dc472732b294b2a9c2edd"
+}

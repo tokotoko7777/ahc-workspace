@@ -1,0 +1,347 @@
+{
+  "binary_sha256": "84dcc05ba07913c4be17ee6bf786b97d371f4608b5e52a8ead8606307230fade",
+  "cases": [
+    {
+      "cpp": {
+        "H": 1000,
+        "O": 2003,
+        "V": 1000,
+        "adopted": 0,
+        "agree_model": 1,
+        "both_hi": 1,
+        "both_lo": 1,
+        "both_scaled_hbits": 0,
+        "both_scaled_lbits": 0,
+        "complete": 1,
+        "ideal_hi": 1,
+        "ideal_lo": 1,
+        "official_pin": 0,
+        "parsed_hi": 1,
+        "parsed_lo": 1,
+        "parsed_scaled_hbits": 0,
+        "parsed_scaled_lbits": 0,
+        "phase": "publish",
+        "reason": "ready",
+        "second": 1,
+        "second_hbits0": 0,
+        "second_hbits1": 0,
+        "second_hbits2": 0,
+        "second_lbits0": 0,
+        "second_lbits1": 0,
+        "second_lbits2": 0,
+        "t40_seen": 0,
+        "t40_vbits": 0
+      },
+      "cpp_stdout_sha256": "0610ec42f507182ff4144bba656b211d6ab8882826dd8b90ef56e50d28b6a0e1",
+      "fixture": [
+        "fbe0e72ca5ff18e343ebc36fec6a900cb4dcd82894ed79b7d7df1612493d86d4",
+        "2cd857dd9ee42c1830580a14bfbb448fdeb709d128b72e2451441c4c92aacb15"
+      ],
+      "id": "dry",
+      "imported_ordinal": 0,
+      "python": {
+        "both": [
+          1,
+          1
+        ],
+        "exact": 1,
+        "parsed": [
+          1,
+          1
+        ],
+        "python_both_scaled": [
+          "0",
+          "0"
+        ],
+        "python_parsed_scaled": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "cpp": {
+        "H": 1000,
+        "O": 2040,
+        "V": 1000,
+        "adopted": 0,
+        "agree_model": 1,
+        "both_hi": 1,
+        "both_lo": 1,
+        "both_scaled_hbits": 4452145170588119169,
+        "both_scaled_lbits": 0,
+        "complete": 1,
+        "ideal_hi": 1,
+        "ideal_lo": 1,
+        "official_pin": 0,
+        "parsed_hi": 1,
+        "parsed_lo": 1,
+        "parsed_scaled_hbits": 4452145170588119169,
+        "parsed_scaled_lbits": 0,
+        "phase": "publish",
+        "reason": "ready",
+        "second": 1,
+        "second_hbits0": 4357682999443691930,
+        "second_hbits1": 4607182418800017408,
+        "second_hbits2": 4357682999443691930,
+        "second_lbits0": 0,
+        "second_lbits1": 4607182418800017408,
+        "second_lbits2": 0,
+        "t40_seen": 1,
+        "t40_vbits": 4377498837804122112
+      },
+      "cpp_stdout_sha256": "52abdaa54c530494e0d7f0e4b332887f3498950bb9bde4dbe586ef8ba31faa0d",
+      "fixture": [
+        "f5e74516e4d5ca64fae5c4336b73f474036ed81764665f918613ed422a225558",
+        "01874b282aa5193df1acf4c47f42cb1cf8cae1be31656433d4f33b420bcaf194"
+      ],
+      "id": "ghost_transfer",
+      "imported_ordinal": 1,
+      "python": {
+        "both": [
+          1,
+          1
+        ],
+        "exact": 1,
+        "parsed": [
+          1,
+          1
+        ],
+        "python_both_scaled": [
+          "0",
+          "6219777023950951/19807040628566084398385987584"
+        ],
+        "python_parsed_scaled": [
+          "0",
+          "6219777023950951/19807040628566084398385987584"
+        ]
+      }
+    },
+    {
+      "cpp": {
+        "H": 1000,
+        "O": 2039,
+        "V": 1000,
+        "adopted": 0,
+        "agree_model": 1,
+        "both_hi": 1,
+        "both_lo": 1,
+        "both_scaled_hbits": 4452145170588119169,
+        "both_scaled_lbits": 0,
+        "complete": 1,
+        "ideal_hi": 1,
+        "ideal_lo": 1,
+        "official_pin": 0,
+        "parsed_hi": 1,
+        "parsed_lo": 1,
+        "parsed_scaled_hbits": 4452145170588119169,
+        "parsed_scaled_lbits": 0,
+        "phase": "publish",
+        "reason": "ready",
+        "second": 1,
+        "second_hbits0": 4357682999443691930,
+        "second_hbits1": 4607182418800017408,
+        "second_hbits2": 4357682999443691930,
+        "second_lbits0": 0,
+        "second_lbits1": 4607182418800017408,
+        "second_lbits2": 0,
+        "t40_seen": 1,
+        "t40_vbits": 4377498837804122112
+      },
+      "cpp_stdout_sha256": "cb6000f831741e885888388bdaa0d439065e350870236446744c3d5f79537599",
+      "fixture": [
+        "f5e74516e4d5ca64fae5c4336b73f474036ed81764665f918613ed422a225558",
+        "ce2ede9dc41e5d6653385dc275ed2d56084bac47b74227c415f29ac4abf7ac81"
+      ],
+      "id": "ghost_capped",
+      "imported_ordinal": 2,
+      "python": {
+        "both": [
+          1,
+          1
+        ],
+        "exact": 1,
+        "parsed": [
+          1,
+          1
+        ],
+        "python_both_scaled": [
+          "0",
+          "6219777023950951/19807040628566084398385987584"
+        ],
+        "python_parsed_scaled": [
+          "0",
+          "6219777023950951/19807040628566084398385987584"
+        ]
+      }
+    },
+    {
+      "cpp": {
+        "H": 1000,
+        "O": 2062,
+        "V": 1002,
+        "adopted": 0,
+        "agree_model": 1,
+        "both_hi": 241,
+        "both_lo": 241,
+        "both_scaled_hbits": 4450072240417336011,
+        "both_scaled_lbits": 4427513084704513097,
+        "complete": 1,
+        "ideal_hi": 241,
+        "ideal_lo": 241,
+        "official_pin": 0,
+        "parsed_hi": 241,
+        "parsed_lo": 241,
+        "parsed_scaled_hbits": 4449935373659057125,
+        "parsed_scaled_lbits": 4427513084704513097,
+        "phase": "publish",
+        "reason": "ready",
+        "second": 1,
+        "second_hbits0": 4599075939470750517,
+        "second_hbits1": 4602678819172646913,
+        "second_hbits2": 0,
+        "second_lbits0": 4599075939470750510,
+        "second_lbits1": 4602678819172646907,
+        "second_lbits2": 0,
+        "t40_seen": 0,
+        "t40_vbits": 0
+      },
+      "cpp_stdout_sha256": "721aa8d1825179af79a82ea4e24dfa83045479ee31d60b43129ce74e249e5dec",
+      "fixture": [
+        "885f485299f43bd862db8875a1e6ca2f767f3091fa2466bbc269acec152ccbb1",
+        "458fbb96ba894a9c915337b144b1251823dc7ce0b799843066fc5eeda99e3d99"
+      ],
+      "id": "mixed6_padded",
+      "imported_ordinal": 3,
+      "python": {
+        "both": [
+          241,
+          241
+        ],
+        "exact": 241,
+        "parsed": [
+          241,
+          241
+        ],
+        "python_both_scaled": [
+          "654738047847877/309485009821345068724781056",
+          "5146125310867657/309485009821345068724781056"
+        ],
+        "python_parsed_scaled": [
+          "6612293917503015/2475880078570760549798248448",
+          "1261089696067817/77371252455336267181195264"
+        ]
+      }
+    },
+    {
+      "cpp": {
+        "H": 1000,
+        "O": 2000,
+        "V": 1000,
+        "adopted": 0,
+        "agree_model": 0,
+        "both_hi": 3,
+        "both_lo": 2,
+        "both_scaled_hbits": 4609434218613702657,
+        "both_scaled_lbits": 4609434218613702655,
+        "complete": 1,
+        "ideal_hi": 3,
+        "ideal_lo": 3,
+        "official_pin": 0,
+        "parsed_hi": 2,
+        "parsed_lo": 2,
+        "parsed_scaled_hbits": 4609434218613702655,
+        "parsed_scaled_lbits": 4609434218613702655,
+        "phase": "publish",
+        "reason": "ready",
+        "second": 1,
+        "second_hbits0": 0,
+        "second_hbits1": 0,
+        "second_hbits2": 0,
+        "second_lbits0": 0,
+        "second_lbits1": 0,
+        "second_lbits2": 0,
+        "t40_seen": 1,
+        "t40_vbits": 0
+      },
+      "cpp_stdout_sha256": "3d2060db7fd115d54c27fbf491dbc15091c908bad5c872992ea1fa36dbd428b1",
+      "fixture": [
+        "2577dd0721cee3aea49d9ced542b79b33c0abb19c17f78a397361798ef9a7006",
+        "aa82e64478bac7f068b8fc9e299d567ff838f5e9b98a99b89dd1d3183cad21fc"
+      ],
+      "id": "half_padded",
+      "imported_ordinal": 4,
+      "python": {
+        "both": [
+          2,
+          3
+        ],
+        "exact": 3,
+        "parsed": [
+          2,
+          2
+        ],
+        "python_both_scaled": [
+          "6755399441055743/4503599627370496",
+          "6755399441055745/4503599627370496"
+        ],
+        "python_parsed_scaled": [
+          "6755399441055743/4503599627370496",
+          "6755399441055743/4503599627370496"
+        ]
+      }
+    },
+    {
+      "cpp": {
+        "H": 0,
+        "O": 2003,
+        "V": 1,
+        "adopted": 0,
+        "agree_model": 0,
+        "both_hi": -1,
+        "both_lo": -1,
+        "both_scaled_hbits": 0,
+        "both_scaled_lbits": 0,
+        "complete": 0,
+        "ideal_hi": -1,
+        "ideal_lo": -1,
+        "official_pin": 0,
+        "parsed_hi": -1,
+        "parsed_lo": -1,
+        "parsed_scaled_hbits": 0,
+        "parsed_scaled_lbits": 0,
+        "phase": "integer",
+        "reason": "split_quantum",
+        "second": 0,
+        "second_hbits0": 0,
+        "second_hbits1": 0,
+        "second_hbits2": 0,
+        "second_lbits0": 0,
+        "second_lbits1": 0,
+        "second_lbits2": 0,
+        "t40_seen": 0,
+        "t40_vbits": 0
+      },
+      "cpp_stdout_sha256": "71f738ec893305c86692eb6c87b8d378d0cafa890aef51485f6a31987dfdd792",
+      "fixture": [
+        "fbe0e72ca5ff18e343ebc36fec6a900cb4dcd82894ed79b7d7df1612493d86d4",
+        "4e3093972135907152dee683c7693132c4d1f71eb8f034d8aa64b4a5f21d66e5"
+      ],
+      "id": "nonintegral_domain",
+      "imported_ordinal": 5,
+      "python": "Q20 integer scope rejected, no assertion of official WA"
+    }
+  ],
+  "fixture_plan_sha256": "174389fbb8429b1f501368363a605ca29357d1b97d95e176f5708965508cba85",
+  "mode": "artificial source-model only, no official execution or timing test",
+  "selftest": {
+    "allocation": 1,
+    "fp_rne": "ok",
+    "half_refused": 1,
+    "isqrt_u128": "ok",
+    "no_deployment": 1,
+    "old_kept": 12,
+    "phase_cuts": 5,
+    "strict_model_control": 1
+  }
+}
