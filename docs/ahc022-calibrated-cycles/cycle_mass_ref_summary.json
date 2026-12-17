@@ -1,0 +1,56 @@
+{
+  "enumerated_permutations": 1479360,
+  "summary": {
+    "diffuse": {
+      "cases": 48,
+      "rows": 264,
+      "cert": 48,
+      "scaling_rescued": 0,
+      "old_under_rows": 194,
+      "median_det_loss_ratio": 1.0000002772524663,
+      "median_trunc_loss_ratio": 1.0001404071363131
+    },
+    "one-way": {
+      "cases": 48,
+      "rows": 264,
+      "cert": 48,
+      "scaling_rescued": 42,
+      "old_under_rows": 262,
+      "median_det_loss_ratio": 1.0004045550051681,
+      "median_trunc_loss_ratio": 4643.837426986308
+    },
+    "cycle": {
+      "cases": 48,
+      "rows": 264,
+      "cert": 48,
+      "scaling_rescued": 0,
+      "old_under_rows": 32,
+      "median_det_loss_ratio": 1.0473560545864067,
+      "median_trunc_loss_ratio": 1.6051667639138052
+    },
+    "ambiguous": {
+      "cases": 48,
+      "rows": 264,
+      "cert": 13,
+      "scaling_rescued": 7,
+      "old_under_rows": 44,
+      "median_det_loss_ratio": 1.8644853553612253,
+      "median_trunc_loss_ratio": 4.536561569620188
+    },
+    "disjoint100": {
+      "old_max_row_risk": 0.00019354509955809383,
+      "exact_any_error": 0.009629653671416596,
+      "exact_score_factor_loss": 0.003477199467044292,
+      "trace_loss_bound": 0.003478696762444288,
+      "det_loss_bound": 0.0034783014318461995
+    },
+    "shared_first_edge": {
+      "old_source": 0.00015000000000000004,
+      "actual_source": 0.00089919072834449,
+      "old_rows": 0.0009000000000000002,
+      "actual_any": 0.00089919072834449,
+      "exact_loss": 0.0004388050754321111,
+      "det_loss_bound": 0.00043940247666131657
+    }
+  }
+}
