@@ -2711,3 +2711,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC066／積探索を始める前の厳密な絞り込み](https://github.com/tokotoko7777/ahc-workspace/tree/4ef36cab8a6398796e26d672cf840442f3cbbf36/docs/ahc066-pose-prefilter)：人工41,745で誤棄却0。純Fの厳密短縮8,870、共同下界で安全に閉じた9,236（通常下界では閉じない3,576）。終向き不変かつ純F不可でも短縮可能な446例を保持。本番版の適用率・速度・得点は未判定。正式298位を維持。
 
 - [AHC048／既知のU鎖をBFSなしで再生](https://github.com/tokotoko7777/ahc-workspace/tree/9420d712f1b746bdc5a5d22e26f4e6150c10ccfe/docs/ahc048-q20-u-mask-artificial)：人工153フレーム×400セルで代表・容量・分割／合流／変化なしの全イベントが独立BFSと一致。保存混色6杯は241、2鎖64部分集合、両ゲート無変化4、拒否時の旧保持11。前段の浮動小数点証明は変更なし。[静的監査](https://github.com/tokotoko7777/ahc-workspace/tree/b0f5eebb5d24ba9a0d919cad9127a089b804d6e1/docs/ahc048-q20-static-cost)は保存混色6杯で旧24,400セル訪問。速度向上の割合はまだ未測定。次は同一算術・同一仕事量でBFSとU鎖を比較。自然・公式・本番相当順位・mainは未変更。
+
+### 12月18日 0:17 JST：固定仕事の速度比較と負の結果
+
+- [AHC048／同じ証明をBFSとU鎖で比較](https://github.com/tokotoko7777/ahc-workspace/tree/3194220dfc78c8b88b98c52f234a63e18e839e68/docs/ahc048-q20-u-mask-speed)：全計測反復で出力・イベント・整数と浮動包絡が一致。人工1,000杯の証明パイプライン壁中央値43.953→5.120ms、混色6杯0.953→0.102ms。両ケース・壁/CPUいずれも4/4ブロック短縮。初期化だけは2.36〜2.45倍遅い。描画・探索を含まない。Rustの公式実行体に対する保証・自然・採用はまだ。
+- [AHC054／真距離を短くしない二入口の環](https://github.com/tokotoko7777/ahc-workspace/tree/9690a3a2bc2c9b26976fc2839530e6e5cade55dc/docs/ahc054-retained-long-loop-artificial)：人工192件、独立追跡92,420手が一致。すべての対照より良いのは鏡映1組2件のみ。幹逆進と総手数を同時に失うのは107件。総6,252手、影8,620／葉8,968／強木10,294。環は不採用、265位相当維持。
+- [AHC066／除外台帳と3腕規約](https://github.com/tokotoko7777/ahc-workspace/tree/3f09fca306d86c6ebd46a9086a23c239f549e47d/docs/ahc066-three-arm-preregistered)：既存3,567 seed番号、2,404生入力SHAを除外。既出非正式164件はseedのみ、公式配布の完全対応表も未確認で未使用入力の発行は保留。別扱いの既出開発6件のみ、旧版のマクロをそのまま使う短縮は0/6。次は最初の登録と配送経路をまとめて動かす仮説。298位相当とmainは未変更。
