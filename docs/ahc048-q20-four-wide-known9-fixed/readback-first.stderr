@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "q20_four_wide_known9.py", line 325, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "q20_four_wide_known9.py", line 321, in main
+    readback(a.dest);return 0
+    ^^^^^^^^^^^^^^^^
+  File "q20_four_wide_known9.py", line 283, in readback
+    prev[cid]=json.loads(pin(q/"archive256-result.json",r["signed_256_arm"]))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "q20_four_wide_known9.py", line 48, in pin
+    req(sha(a)==h,("SHA",p.name,h))
+  File "q20_four_wide_known9.py", line 35, in req
+    raise RuntimeError(s)
+RuntimeError: ('SHA', 'archive256-result.json', 'bf695c641719789b34613b731e78aa83773c98992875ab3dfcf5fc9a10ec8ee0')
