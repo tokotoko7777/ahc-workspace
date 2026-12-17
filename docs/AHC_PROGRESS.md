@@ -2701,3 +2701,5 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC048](https://github.com/tokotoko7777/ahc-workspace/tree/9ddac4caa7806a03064dc472732b294b2a9c2edd/docs/ahc048-q20-float-mass-artificial)：真の残量0g／機械残量2^-51gの移送・容量1補充を独立参照と照合し、得点[1,1]。以前の混色例[241,241]。丸めの境界例は[2,3]で拒否。公式Rustのソースは確認したがネイティブ6件は未実行。次は隔離したC++23人工版。正式105位相当を維持。
 - [AHC066](https://github.com/tokotoko7777/ahc-workspace/tree/359d8382a38db7ac518562f527fd8b41e8f6fc5f/docs/ahc066-pose-contract-cpp23)：人工の同配送で35/37→固定34/34→新P辺を使う再経路33/34（キー数／展開数）。短語4,235、制約つき経路4,800、実行解釈18,662を独立照合。上限9種と同点で旧を保持。正式298位相当のソルバは変更なし。
+
+- [AHC054／枝口の初視認を一手前に予約する試験](https://github.com/tokotoko7777/ahc-workspace/tree/109f95b86221604b773b2c5daf1c3cb987626f3c/docs/ahc054-branch-one-move-32-two-histories)：人工2件とも不採用。直行では同じ公開観測に整合する次手が上・下の2通り（324履歴）、左寄りでは次手は一意だが旧で到達可能な潜在先20のうち1セルを閉じた（216履歴）。次は古い空きセルを残して幕だけを開く案を人工で検証。正式265位相当は変更なし。
