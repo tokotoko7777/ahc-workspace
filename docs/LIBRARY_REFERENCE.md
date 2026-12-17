@@ -2045,3 +2045,9 @@ ID昇順で初期化したグラフは、期限切れ辺を `erase_next(id,u,v)`
 g++ -std=gnu++23 docs/ahc023-regraft-reverse/examples/reverse_planting.cpp -o /tmp/reverse-planting-example
 /tmp/reverse-planting-example
 ```
+
+## 3次元の厳密最近傍（Morton格子）
+
+[`morton-nearest-3d.hpp`](../library/morton-nearest-3d.hpp) は、固定した整数3D点群から `(距離二乗, rank, 入力順)` が最小の点を返します。点のIDは元の入力順なので、外部の配合やpayload配列をそのまま参照できます。中断時は暫定ヒットを返さず、再構築の失敗時は旧索引が残ります。GNU C++17/23対応。速度未評価なので、小規模ならまず全走査と比較してください。
+
+[短い使用例](../examples/morton-nearest-3d-usage.cpp)・[総当り照合](../tests/morton-nearest-3d-test.cpp)・[再現手順と適用範囲](ahc048-morton-nearest-3d-qa/README.md)。着想元は [AHC048の配合候補検索](ahc048-q16-morton-formal-2000/src/submit.cpp) です。正式版は専用索引のままで、この共通ヘッダには置き換えていません。

@@ -1,6 +1,6 @@
 # 3D整数の厳密最近傍：Morton格子ライブラリ候補
 
-[ヘッダ](library/morton-nearest-3d.hpp)・[使用例](examples/morton-nearest-3d-usage.cpp)・[独立総当り試験](tests/morton-nearest-3d-test.cpp)。**AHC048の105位相当の実装には未統合。公式・実入力の採点、速度計測、Git変更は行っていない。** 今回の結果は人工データの正しさのみ。
+[ヘッダ](library/morton-nearest-3d.hpp)・[使用例](examples/morton-nearest-3d-usage.cpp)・[独立総当り試験](tests/morton-nearest-3d-test.cpp)。**AHC048の105位相当の実装には未統合。実入力の採点と速度比較は未実施。** 今回の結果は人工データの正しさのみ。
 
 ## 使い方
 
@@ -34,11 +34,11 @@ if (q.hit) {
 
 GCCのGNU C++23とGNU C++17、両方で同じ独立総当り **50,029クエリ**（固定人工乱択5,160組は両距離型で比較）。箱の両端、同点の順位／元添字／payload、全同一点、タイル境界、負座標・範囲外を含む。Checked64の範囲外 **8** 拒否、build中断 **15**（全9段を含む）、query中断 **7**（全7段）、試験実行体だけでの `new[]` 失敗 **7**を照合。中断・確保失敗で前の索引からの正しいヒットを再確認。空と中断を取り違えず、割当サイズの整数ガードは無効spanを作らずヘルパーで検査。C++17は非所有viewの最小実装、C++20以上はstd::span。両規格の結果と短例出力はバイト一致。
 
-短例は通常C++23/17・bundleでC++23の3つとも `preferred payload`。ローカルincludeパス無しの展開後ビルドとヘッダのURLコメントの保持を確認。標準ライブラリとGNUの整数演算以外の依存なし。正式版の点は確認し直していない。[全数値とSHA](audit.json)、[事前条件](FIXED_QA.md)、[静的設計の参照](../morton-nearest-3d-static-design/README.md)。
+短例は通常C++23/17・bundleでC++23の3つとも `preferred payload`。ローカルincludeパス無しの展開後ビルドとヘッダのURLコメントの保持を確認。標準ライブラリとGNUの整数演算以外の依存なし。正式版の点は確認し直していない。[全数値とSHA](audit.json)、[事前条件](FIXED_QA.md)、[元の専用索引での固定作業検証](../ahc048-q16-morton-fixed/)。
 
 ## 再現
 
-候補stageのルートから。記録済みstdoutは [raw-v1](raw-v1)。作業排他の記録は計算占有の引き継ぎ時刻であり、性能データではない。
+この検証フォルダから。記録済みstdoutは [raw-v1](raw-v1)。作業排他の記録は計算占有の引き継ぎ時刻であり、性能データではない。
 
 ```sh
 sha256sum -c PREFLIGHT.sha256
