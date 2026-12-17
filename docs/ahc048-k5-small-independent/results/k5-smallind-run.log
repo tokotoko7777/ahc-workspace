@@ -1,0 +1,205 @@
+pos natural-long-00 A ok 142660 2.333320705
+pos natural-long-00 B ok 142660 2.324723730
+pos natural-long-00 D ok 22595 2.332536764
+pos natural-long-01 B ok 277979 2.394569772
+pos natural-long-01 D ok 36735 2.388237570
+pos natural-long-01 A ok 277979 2.385442553
+pos natural-long-02 D ok 27160 2.302724404
+pos natural-long-02 A ok 209604 2.299407437
+pos natural-long-02 B ok 209604 2.297964283
+pos natural-long-03 D ok 35316 2.306655559
+pos natural-long-03 B ok 229805 2.306591218
+pos natural-long-03 A ok 229805 2.301212091
+pos boundary-00 A ok 249419 2.301703018
+pos boundary-00 B ok 249419 2.302906124
+pos boundary-00 D ok 40254 2.307351855
+pos boundary-01 B ok 287022 2.298767470
+pos boundary-01 D ok 43466 2.301872292
+pos boundary-01 A ok 287022 2.300748872
+pos boundary-02 D ok 43253 2.334709004
+pos boundary-02 A ok 329255 2.325419693
+pos boundary-02 B ok 329255 2.325611088
+pos boundary-03 D ok 26716 2.303400943
+pos boundary-03 B ok 198864 2.298238632
+pos boundary-03 A ok 198864 2.297895794
+pos high-d-00 A ok 354497 2.339967843
+pos high-d-00 B ok 354497 2.358049752
+pos high-d-00 D ok 54750 2.349122101
+pos high-d-01 B ok 369931 2.352691579
+pos high-d-01 D ok 76052 2.416031607
+pos high-d-01 A ok 369931 2.341900122
+pos high-d-02 D ok 53077 2.332478200
+pos high-d-02 A ok 271594 2.329918548
+pos high-d-02 B ok 271594 2.338942298
+pos high-d-03 D ok 50050 2.336300950
+pos high-d-03 B ok 223793 2.331243094
+pos high-d-03 A ok 223793 2.335338816
+off-live off-k4-positive-00 A1 ok 71361 2.320877964
+off-live off-k4-positive-00 D1 ok 71361 2.319417768
+off-live off-k4-positive-00 D2 ok 71361 2.317813145
+off-live off-k4-positive-00 A2 ok 71361 2.31661949
+off-live off-k4-positive-01 D2 ok 41163 2.355160335
+off-live off-k4-positive-01 A2 ok 41163 2.353373254
+off-live off-k4-positive-01 A1 ok 41163 2.352454523
+off-live off-k4-positive-01 D1 ok 41163 2.352308474
+off-live off-k4-short-00 A1 ok 178322 2.297208308
+off-live off-k4-short-00 D1 ok 178322 2.29728437
+off-live off-k4-short-00 D2 ok 178322 2.300908976
+off-live off-k4-short-00 A2 ok 178322 2.301391255
+off-live off-k4-short-01 D2 ok 364426 2.364116818
+off-live off-k4-short-01 A2 ok 364426 2.33071541
+off-live off-k4-short-01 A1 ok 364426 2.333330022
+off-live off-k4-short-01 D1 ok 364426 2.330196942
+off-live off-k5-edge-00 A1 ok 208789 2.303059646
+off-live off-k5-edge-00 D1 ok 208789 2.302177058
+off-live off-k5-edge-00 D2 ok 208789 2.30365354
+off-live off-k5-edge-00 A2 ok 208789 2.300100961
+off-live off-k5-edge-01 D2 ok 127225 2.309163809
+off-live off-k5-edge-01 A2 ok 127225 2.312588261
+off-live off-k5-edge-01 A1 ok 127225 2.308000352
+off-live off-k5-edge-01 D1 ok 127225 2.30797966
+off-live off-k5-short-00 A1 ok 303916 2.303171997
+off-live off-k5-short-00 D1 ok 303916 2.301468555
+off-live off-k5-short-00 D2 ok 303916 2.302845822
+off-live off-k5-short-00 A2 ok 304454 2.315662151
+off-live off-k5-short-01 D2 ok 138281 2.32493554
+off-live off-k5-short-01 A2 ok 138281 2.333969855
+off-live off-k5-short-01 A1 ok 138281 2.329034961
+off-live off-k5-short-01 D1 ok 138281 2.325840013
+clock off-k4-positive-00 True 23116
+clock off-k4-short-00 True 16344
+clock off-k5-edge-00 True 13826
+clock off-k5-short-00 True 14744
+{
+  "positive": {
+    "valid": 36,
+    "maxwall": 2.416031607,
+    "eligible": {
+      "natural-long": {
+        "A": {
+          "n": 4,
+          "old": 860048,
+          "new": 121806,
+          "gain": 738242,
+          "min": 120065,
+          "max_excluded": 496998,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        },
+        "B": {
+          "n": 4,
+          "old": 860048,
+          "new": 121806,
+          "gain": 738242,
+          "min": 120065,
+          "max_excluded": 496998,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "boundary": {
+        "A": {
+          "n": 4,
+          "old": 1064560,
+          "new": 153689,
+          "gain": 910871,
+          "min": 172148,
+          "max_excluded": 624869,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        },
+        "B": {
+          "n": 4,
+          "old": 1064560,
+          "new": 153689,
+          "gain": 910871,
+          "min": 172148,
+          "max_excluded": 624869,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "high-d": {
+        "A": {
+          "n": 4,
+          "old": 1219815,
+          "new": 233929,
+          "gain": 985886,
+          "min": 173743,
+          "max_excluded": 686139,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        },
+        "B": {
+          "n": 4,
+          "old": 1219815,
+          "new": 233929,
+          "gain": 985886,
+          "min": 173743,
+          "max_excluded": 686139,
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "all": {
+        "A": {
+          "n": 12,
+          "old": 3144423,
+          "new": 509424,
+          "gain": 2634999,
+          "min": 120065,
+          "max_excluded": 2335252,
+          "wins": 12,
+          "ties": 0,
+          "losses": 0
+        },
+        "B": {
+          "n": 12,
+          "old": 3144423,
+          "new": 509424,
+          "gain": 2634999,
+          "min": 120065,
+          "max_excluded": 2335252,
+          "wins": 12,
+          "ties": 0,
+          "losses": 0
+        }
+      }
+    },
+    "matching": true,
+    "q38_selected": 12,
+    "q19_selected": 0,
+    "only_q19_official": 1030470,
+    "only_q38_official": 509424,
+    "pass_gate": true
+  },
+  "negative": {
+    "valid": true,
+    "fixed": true,
+    "clock": true,
+    "maxwall": 2.364116818,
+    "comparison_cases": 8,
+    "pass_gate": true,
+    "logmean": {
+      "mean": -0.00011054131125920463,
+      "upper95": 0.0
+    },
+    "logwidth": {
+      "mean": -0.00022108262251840927,
+      "upper95": 0.0
+    },
+    "logtail": 0.0
+  },
+  "small_pass": true,
+  "n_validation": 20,
+  "no_official_2000": true,
+  "no_submit": true,
+  "not_final_gate": true,
+  "plan_sha": "8f7306e473a1a6e2c5e250aa9f3c541d366c16ff7f4d4bac8f61686efddcb16d"
+}
