@@ -1,0 +1,94 @@
+pid 7's current affinity list: 8
+pid 7's new affinity list: 8
+hold waiting 2026-12-17T02:31:13Z
+hold/start 2026-12-17T02:31:13.501273+00:00 (1.7021484375, 4.75732421875, 4.0498046875)
+hold-natural all 168 802116625d4d9662e0696e22bba40cda91db05d67011db14308569e0045fc5fd
+hold-eligible eligible 96 c5260a28671baef38ecb912e805a4b825c85aeab45d452b0ce4d9cb3c9091285
+stress 48 12e4de04da45549719253b1ab224db923b44d955b032aef374b13a922a402d45
+guard 24 2503fe808bde4fbd13243e5822c51ec38f4d8a45b14c72a35b166a5e775ef23e
+distinct cases 528
+hold-natural 0 25 {'base': 6833373, 'oldwork': 6844535, 'solver': 6702752}
+hold-natural 0 50 {'base': 10890260, 'oldwork': 10841601, 'solver': 10792964}
+hold-natural 0 75 {'base': 18363784, 'oldwork': 18247681, 'solver': 18162378}
+hold-natural 0 100 {'base': 25535280, 'oldwork': 25430357, 'solver': 25232946}
+hold-natural 0 125 {'base': 31840333, 'oldwork': 31671162, 'solver': 31306200}
+hold-natural 0 150 {'base': 37880262, 'oldwork': 37776720, 'solver': 37405576}
+OK hold-natural {'base': 40129961, 'oldwork': 39976036, 'solver': 39557996}
+hold-natural 2026-12-17T02:32:51.367031+00:00 (5.9326171875, 5.0703125, 4.21044921875)
+hold-eligible 0 25 {'base': 921763, 'oldwork': 1025534, 'solver': 634613}
+hold-eligible 0 50 {'base': 4623444, 'oldwork': 4692912, 'solver': 3899135}
+hold-eligible 0 75 {'base': 5228804, 'oldwork': 5304965, 'solver': 4339277}
+OK hold-eligible {'base': 6264182, 'oldwork': 6388601, 'solver': 5199945}
+hold-eligible 2026-12-17T02:33:40.460655+00:00 (3.60302734375, 4.5751953125, 4.08203125)
+stress 0 25 {'base': 1729307, 'oldwork': 1970848, 'solver': 1483150}
+OK stress {'base': 5592338, 'oldwork': 5969440, 'solver': 5068659}
+stress 2026-12-17T02:34:20.327031+00:00 (2.41357421875, 4.14208984375, 3.9560546875)
+OK guard {'base': 12390262, 'oldwork': 12390262, 'solver': 12390262}
+guard 2026-12-17T02:34:47.309166+00:00 (2.0439453125, 3.88818359375, 3.87646484375)
+{
+  "eligible": true,
+  "active": {
+    "base": {
+      "n": 166,
+      "base": 12306220,
+      "candidate": 10670018,
+      "delta": -1636202,
+      "trim": -1531716,
+      "absolute_ratio": 0.8670426824808918,
+      "geo": 0.5098756813552667,
+      "win": 130,
+      "tie": 0,
+      "loss": 36,
+      "best": -104486,
+      "worst": 56998,
+      "maxwall": 0.783176,
+      "wall_old": 21.279995,
+      "wall_new": 30.267767,
+      "cpu_old": 19.928297,
+      "cpu_new": 28.966425,
+      "same": 0
+    },
+    "oldwork": {
+      "n": 166,
+      "base": 12276714,
+      "candidate": 10670018,
+      "delta": -1606696,
+      "trim": -1502667,
+      "absolute_ratio": 0.8691265431450143,
+      "geo": 0.46842505740906965,
+      "win": 128,
+      "tie": 0,
+      "loss": 38,
+      "best": -104029,
+      "worst": 134630,
+      "maxwall": 0.783176,
+      "wall_old": 28.804794,
+      "wall_new": 30.267767,
+      "cpu_old": 27.47422,
+      "cpu_new": 28.966425,
+      "same": 0
+    }
+  },
+  "protected": {
+    "n": 122,
+    "base": 46478185,
+    "candidate": 46478185,
+    "delta": 0,
+    "trim": 0,
+    "absolute_ratio": 1.0,
+    "geo": 1.0,
+    "win": 0,
+    "tie": 122,
+    "loss": 0,
+    "best": 0,
+    "worst": 0,
+    "maxwall": 1.344284,
+    "wall_old": 29.978277,
+    "wall_new": 29.095862,
+    "cpu_old": 29.017722,
+    "cpu_new": 28.118130999999998,
+    "same": 122
+  }
+}
+hold/finish 2026-12-17T02:34:51.376913+00:00 (1.9599609375, 3.83984375, 3.86083984375)
+hold released 2026-12-17T02:34:51Z
