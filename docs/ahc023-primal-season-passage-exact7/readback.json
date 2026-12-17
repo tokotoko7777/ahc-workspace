@@ -1,0 +1,132 @@
+{
+  "check": "7/7 result readback",
+  "comparisons": [
+    {
+      "case": "two_branches_buy_common_early_gate",
+      "gates_s": 3,
+      "keys": 4,
+      "m": 3,
+      "values": {
+        "C0": 11,
+        "C1": 14,
+        "best_single_then_refill": 11,
+        "gate_only_then_refill": 6,
+        "joint": 14,
+        "open_only": 11
+      }
+    },
+    {
+      "case": "one_waterway_edge_bypasses_shared_cost",
+      "gates_s": 3,
+      "keys": 4,
+      "m": 3,
+      "values": {
+        "C0": 14,
+        "C1": 14,
+        "best_single_then_refill": 14,
+        "gate_only_then_refill": 11,
+        "joint": 14,
+        "open_only": 11
+      }
+    },
+    {
+      "case": "duplicate_real_stock_changes_gate_cost",
+      "gates_s": 2,
+      "keys": 4,
+      "m": 2,
+      "values": {
+        "C0": 12,
+        "C1": 12,
+        "best_single_then_refill": 12,
+        "gate_only_then_refill": 12,
+        "joint": 17,
+        "open_only": 12
+      }
+    },
+    {
+      "case": "two_distinct_operations_share_phase",
+      "gates_s": 2,
+      "keys": 6,
+      "m": 2,
+      "values": {
+        "C0": 10,
+        "C1": 10,
+        "best_single_then_refill": 10,
+        "gate_only_then_refill": 10,
+        "joint": 10,
+        "open_only": 10
+      }
+    },
+    {
+      "case": "alternating_ports",
+      "gates_s": 7,
+      "keys": 67,
+      "m": 7,
+      "values": {
+        "C0": 14,
+        "C1": 14,
+        "best_single_then_refill": 14,
+        "gate_only_then_refill": 14,
+        "joint": 14,
+        "open_only": 10
+      }
+    },
+    {
+      "case": "alternating_ports_one_shortcut_removed",
+      "gates_s": 5,
+      "keys": 29,
+      "m": 5,
+      "values": {
+        "C0": 14,
+        "C1": 14,
+        "best_single_then_refill": 14,
+        "gate_only_then_refill": 11,
+        "joint": 14,
+        "open_only": 10
+      }
+    },
+    {
+      "case": "nonleaf_branch_propagates_both_demands",
+      "gates_s": 3,
+      "keys": 13,
+      "m": 3,
+      "values": {
+        "C0": 16,
+        "C1": 19,
+        "best_single_then_refill": 16,
+        "gate_only_then_refill": 7,
+        "joint": 19,
+        "open_only": 16
+      }
+    }
+  ],
+  "exact_node_totals": {
+    "closed_interval_leaves": 22141,
+    "legal_leaves": 3201,
+    "literal_bfs_adjacencies": 845841,
+    "literal_bfs_calls": 130949,
+    "literal_states": 151240,
+    "overlap_prunes": 30060,
+    "raw_placement_bound": 142690
+  },
+  "primal_meters": {
+    "ancestor_blocked": 190,
+    "branch_internal_rows": 168,
+    "core_inventory_attempts": 431,
+    "core_phase_checks": 1053,
+    "core_work_rejections": 38,
+    "cross_branch_vector_attempts": 1927,
+    "inventory_rejections": 1452,
+    "isolated_projection": 1843,
+    "legal_gate_keys": 127,
+    "local_calendars": 51,
+    "raw_core_calendar_products": 231,
+    "total_vector_attempts": 4349,
+    "tree_compatibility_checks": 338,
+    "tree_vector_attempts": 148
+  },
+  "prior_matched_rows_byte_exact": 6,
+  "raw_corrected_sha256": "61c6eeda73ddfa9e0b78304aab9a61155df917e45dbbbbde6dc059b39c8b0089",
+  "raw_initial_sha256": "3b9bf0b3c8c0bf8289c8bd4f6ee9ab639780c81ee1771b32abe76ca7a9571db9",
+  "witnesses": 14
+}

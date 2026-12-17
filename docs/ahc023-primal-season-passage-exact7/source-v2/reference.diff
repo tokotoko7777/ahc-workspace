@@ -1,0 +1,11 @@
+--- src/audit.py.original
++++ src/audit.py
+@@ -113,7 +113,7 @@
+     if case["name"]=="duplicate_real_stock_changes_gate_cost":
+         require(first["m"]==2 and first["arms"]["C0"]["value"]==first["arms"]["C1"]["value"]==12,
+                 "predeclared real-stock mismatch")
+-        crow=second["table"][second["arms"]["C1"]["gate"]]
++        crow=second["table"][next(k for k in second["keys"]["C1"] if k)]
+         require(crow["order_upper"]==18 and crow["full_value"]==12,"real-stock bound mismatch")
+     certs=qa_certificate(case,shape,w,o, frows)
+     prefix=[]; best=0

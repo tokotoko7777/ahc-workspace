@@ -1,0 +1,1212 @@
+{
+  "all_tied_singles": [
+    [
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ]
+  ],
+  "arm": {
+    "C0": {
+      "first": {
+        "candidates": 2,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      },
+      "independent": {
+        "candidates": 2,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      }
+    },
+    "C1": {
+      "first": {
+        "candidates": 2,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      },
+      "independent": {
+        "candidates": 2,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      }
+    },
+    "best_single_then_refill": {
+      "first": {
+        "candidates": 2,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      },
+      "independent": {
+        "candidates": 2,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      }
+    },
+    "gate_only_then_refill": {
+      "first": {
+        "candidates": 1,
+        "gate": [
+          [
+            1,
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            5,
+            3
+          ]
+        ],
+        "plan": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "value": 10
+      },
+      "independent": {
+        "candidates": 1,
+        "gate": [
+          [
+            1,
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            5,
+            3
+          ]
+        ],
+        "plan": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "value": 10
+      }
+    },
+    "joint": {
+      "first": {
+        "candidates": 6,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      },
+      "independent": {
+        "candidates": 6,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      }
+    },
+    "open_only": {
+      "first": {
+        "candidates": 1,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      },
+      "independent": {
+        "candidates": 1,
+        "gate": [],
+        "plan": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "value": 10
+      }
+    }
+  },
+  "case": "two_distinct_operations_share_phase",
+  "equal_count": 2,
+  "exhaustive_counts": {
+    "closed_interval_leaves": 493,
+    "legal_leaves": 317,
+    "literal_bfs_adjacencies": 14322,
+    "literal_bfs_calls": 2662,
+    "literal_states": 3736,
+    "overlap_prunes": 486,
+    "raw_placement_bound": 1600
+  },
+  "gate_sizes": {
+    "C0": 2,
+    "C1": 2,
+    "J": 6,
+    "S": 2
+  },
+  "isolated_single_values": [
+    10,
+    10
+  ],
+  "keys": {
+    "C0": [
+      [],
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ],
+    "C1": [
+      [],
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ],
+    "best_single_then_refill": [
+      [],
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ],
+    "gate_only_then_refill": [
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ],
+    "joint": [
+      [],
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          5,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ]
+    ],
+    "open_only": [
+      []
+    ]
+  },
+  "legal_gate_count": 6,
+  "literal_table": [
+    {
+      "full_value": 10,
+      "gate": [],
+      "gate_value": 0,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 10,
+      "plan": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "full_value": 10,
+      "gate": [
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "gate_value": 2,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 12,
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "full_value": 10,
+      "gate": [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ],
+      "gate_value": 5,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 15,
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "full_value": 6,
+      "gate": [
+        [
+          1,
+          3,
+          5,
+          1
+        ]
+      ],
+      "gate_value": 3,
+      "isolated_gain": [
+        3,
+        3
+      ],
+      "order_upper": 9,
+      "plan": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "full_value": 6,
+      "gate": [
+        [
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      "gate_value": 3,
+      "isolated_gain": [
+        3,
+        3
+      ],
+      "order_upper": 9,
+      "plan": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "full_value": 10,
+      "gate": [
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ],
+      "gate_value": 3,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 13,
+      "plan": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "months": 5,
+  "phase_table": [
+    {
+      "full_value": 10,
+      "gate": [],
+      "gate_value": 0,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 10,
+      "plan": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "port_timeline": [
+        63,
+        63
+      ]
+    },
+    {
+      "full_value": 10,
+      "gate": [
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "gate_value": 2,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 12,
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          1
+        ]
+      ],
+      "port_timeline": [
+        61,
+        61
+      ]
+    },
+    {
+      "full_value": 10,
+      "gate": [
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ],
+      "gate_value": 5,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 15,
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "port_timeline": [
+        37,
+        37
+      ]
+    },
+    {
+      "full_value": 6,
+      "gate": [
+        [
+          1,
+          3,
+          5,
+          1
+        ]
+      ],
+      "gate_value": 3,
+      "isolated_gain": [
+        3,
+        3
+      ],
+      "order_upper": 9,
+      "plan": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "port_timeline": [
+        33,
+        33
+      ]
+    },
+    {
+      "full_value": 6,
+      "gate": [
+        [
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      "gate_value": 3,
+      "isolated_gain": [
+        3,
+        3
+      ],
+      "order_upper": 9,
+      "plan": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "port_timeline": [
+        35,
+        35
+      ]
+    },
+    {
+      "full_value": 10,
+      "gate": [
+        [
+          1,
+          3,
+          5,
+          3
+        ]
+      ],
+      "gate_value": 3,
+      "isolated_gain": [
+        5,
+        5
+      ],
+      "order_upper": 13,
+      "plan": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "port_timeline": [
+        39,
+        39
+      ]
+    }
+  ],
+  "prefix_primary_incumbents_from_empty": [
+    {
+      "after_complete_gate": 1,
+      "plan": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "score": 10
+    }
+  ],
+  "primary_counts": {
+    "branch_internal_rows": 12,
+    "core_inventory_attempts": 6,
+    "core_phase_checks": 36,
+    "cross_branch_vector_attempts": 92,
+    "inventory_rejections": 17,
+    "isolated_projection": 54,
+    "legal_gate_keys": 6,
+    "local_calendars": 6,
+    "raw_core_calendar_products": 6,
+    "total_vector_attempts": 152
+  },
+  "proof_witnesses": [
+    {
+      "legal": true,
+      "literal_order": [
+        [
+          1,
+          "plant",
+          1,
+          2
+        ],
+        [
+          1,
+          "plant",
+          0,
+          1
+        ],
+        [
+          2,
+          "harvest",
+          0,
+          1
+        ],
+        [
+          2,
+          "harvest",
+          1,
+          2
+        ],
+        [
+          3,
+          "plant",
+          2,
+          2
+        ],
+        [
+          3,
+          "plant",
+          3,
+          3
+        ],
+        [
+          5,
+          "harvest",
+          2,
+          2
+        ],
+        [
+          5,
+          "harvest",
+          3,
+          3
+        ]
+      ],
+      "name": "harvest_gate_then_branch_in_month2_and_plant_month3",
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "port_checks": []
+    },
+    {
+      "legal": false,
+      "literal_order": null,
+      "name": "plant_precedes_same_month_gate_harvest_even_on_different_cells",
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "port_checks": []
+    },
+    {
+      "legal": true,
+      "literal_order": [
+        [
+          1,
+          "plant",
+          0,
+          1
+        ],
+        [
+          2,
+          "harvest",
+          0,
+          1
+        ],
+        [
+          3,
+          "plant",
+          2,
+          3
+        ],
+        [
+          5,
+          "harvest",
+          2,
+          3
+        ]
+      ],
+      "name": "same_plant_after_gate_currently_open",
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "port_checks": []
+    },
+    {
+      "legal": false,
+      "literal_order": null,
+      "name": "inclusive_interval_conflict",
+      "plan": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "port_checks": []
+    }
+  ],
+  "shape": "y",
+  "status": "MATCH",
+  "stock_counts": {
+    "1/2": 2,
+    "3/5": 2
+  },
+  "total_cross_validation": {
+    "posts_validation_literal_adjacencies": 15241,
+    "posts_validation_literal_bfs_calls": 2790,
+    "posts_validation_literal_states": 3920
+  }
+}
