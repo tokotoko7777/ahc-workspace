@@ -1,0 +1,64 @@
+{
+  "scope": "one static artificial fixture; no run",
+  "width": 19,
+  "height": 1,
+  "start": [
+    0,
+    0,
+    "E"
+  ],
+  "swaps": [
+    {
+      "cell": [
+        0,
+        16
+      ],
+      "kind": "pickup"
+    },
+    {
+      "cell": [
+        0,
+        18
+      ],
+      "kind": "delivery"
+    }
+  ],
+  "T": 20,
+  "at_most_one_registration": true,
+  "allow_all_entry_columns": true,
+  "allow_before_or_after_pickup": true,
+  "allow_bare": true,
+  "old": "FFFFFFFF",
+  "candidate": "FFFF",
+  "expected": {
+    "old_lex": {
+      "buttons": "MFFFFFFFFMPSPS",
+      "A": 14,
+      "E": 26
+    },
+    "old_constrained": {
+      "buttons": "MFFFFFFFFMPSFFS",
+      "A": 15,
+      "E": 20
+    },
+    "candidate_lex": {
+      "buttons": "MFFFFMPPPSPS",
+      "A": 12,
+      "E": 22
+    },
+    "candidate_constrained": {
+      "buttons": "MFFFFMPPPSFFS",
+      "A": 13,
+      "E": 20
+    },
+    "bare": {
+      "A": 20,
+      "E": 20
+    }
+  },
+  "optional_future_fixture_work": {
+    "states_both": 114,
+    "arc_slots_both": 456
+  },
+  "computed_by": "analytical proof before any artificial execution"
+}
