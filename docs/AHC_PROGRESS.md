@@ -2751,3 +2751,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC045／現62位と同じ実行版の既出8件](https://github.com/tokotoko7777/ahc-workspace/tree/52d633aa6f09ea76bfa9ded291d1e53e408dba97/docs/ahc045-fixed8-shape-only)：5点の異サイズ枝は2件、同じ2件で強い葉5点も可能。強葉4点ならもう1件。枝方式だけが使える例0、入力座標が保存されず得点優越は未判定。現62位に採用しない。
 - [AHC030／硬い掘削式の厳密差分](https://github.com/tokotoko7777/ahc-workspace/tree/294f527fb93867591dfb647d89607679a4683629/docs/ahc030-hard-contrast-artificial)：独立57人工一致。ただし通常枠では旧が全57完了、少枠で救えるのは一幾何族のみ。 [正式の保存メタ](https://github.com/tokotoko7777/ahc-workspace/tree/b7399556a1f0cf7cba44d3e507a79db8b08e55f9/docs/ahc030-strict35-cost-metadata)からは追加掘削の費用寄与は判るが原因は判らず、35位相当を保持。
 - [AHC017／既出6の原本復元条件](https://github.com/tokotoko7777/ahc-workspace/tree/f871591d4713346993fafa9229de576e65a5d989/docs/ahc017-later6-metadata-recovery)：旧・強旧stdout12と入力SHAは回収、入力本文と当時相当の生成器実行環境がなく比較は止める。 [同時間規約](https://github.com/tokotoko7777/ahc-workspace/tree/4429de7880339387559fdee88ded3aa9847963bf/docs/ahc017-rect-metadata-time-prereg)は再開用に固定。
+
+### 12月18日 2:22 JST：壁向き規則の計数ゲートで不採用
+
+- [AHC056／旧命令を2発火だけ変える案](https://github.com/tokotoko7777/ahc-workspace/tree/b239943271c45f2433114cffa95ccc5277147e21/docs/ahc056-wall-alias-fixed-work)：人工は7→6、次読を壊す負例は拒否、上限到達時は旧を保持。 [既出開発20の幾何調査](https://github.com/tokotoko7777/ahc-workspace/tree/aba8b1853e85f5cf43ec8dfedd31ea6ab9c9054d/docs/ahc056-development-wall-alias-geometry) は合法・最短20/20、候補訪問22,068/48,159。しかし、この案で得点を下げる必要条件「旧状態が全行程で1回だけ使われる」は内部発火48,159件中0。幾何の候補組7,710,499を展開せず、同じ制限下の全4腕で候補0・旧合計C+Q=956のまま。一般の再符号化・実移動案までは否定しない。固定24は未開封、40位相当版を保持。
+- [AHC072／元入力の保管照合](https://github.com/tokotoko7777/ahc-workspace/tree/e70d27bb83f34ff71b4ee053310db146381b548c/docs/ahc072-capacity-gate-buffer-dev-archive-check)：調整済み10件の旧出力名はGitに10件、対応する元入力は0。本文を開けず、人工98→96から実戦の発火へは進めない。371位相当版と現行強対照を保護。
