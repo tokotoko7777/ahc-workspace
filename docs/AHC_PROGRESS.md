@@ -2688,3 +2688,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC048／旧入力除外表の復旧](https://github.com/tokotoko7777/ahc-workspace/tree/15a8e83111983747abe89b495832fa5d848c6a87/docs/ahc048-q20-exclusion-recovery)：前の集合と全3ハッシュ一致。種15,750・raw10,778・正規化10,569。q16未選も含めた3,072全発行を保持。データを発行せず復元。
 - [AHC048／3色Morton](https://github.com/tokotoko7777/ahc-workspace/tree/8f5fccab5eae196aea8c7b5bda54e5f9bba3257d/docs/ahc048-q20-morton-artificial)：人工137＋432問の正準色ID・重み・距離を照合、11出力を独立再生し中断と上限超過10件が旧を保持。次は同じ人工で索引の有無・旧warmガードの有無を分け、既定480ms内で3色・4色・描画・証明のどこで止まるかを検証。自然同時間・正式105位の更新は未実施。
 - AHC023：環境切替後、旧除外4,976のうちGitで4,876を再現。差100のIDと旧発行746の原本SHAは未復旧のため、自然地形12の発行は停止。人工結果は保持。
+
+### 12月17日 23:35 JST：人工試験と次の検証
+
+- [AHC048／480ms人工試験](https://github.com/tokotoko7777/ahc-workspace/tree/f5c2f4e5795a815833b8406fce1bf03f3d16f259/docs/ahc048-q20-morton-timed-artificial)：人工6本で探索完走は旧4→Morton＋待機条件撤廃6、全証明は0→2。2本は同点で採用なし。非単色4本は微量塗料の混合の証明で停止。公式Rust採点器の演算順を確認し、ゼロ近傍も合法性・丸めを証明できる場合だけ通す案を検証中。自然ケース未発行、正式105位相当は変更なし。
+- [AHC048／汎用索引の構築融合](https://github.com/tokotoko7777/ahc-workspace/tree/e5c75fe03cb8bca73d4be875ddae9bd71ce50db2/docs/ahc048-morton-stream-timing)：人工6本で索引動作を照合し、固定192起動で測定。通常入力の構築は分離型比+4.679%遅く、汎用ヘッダは変更しない。
+- [AHC054／枝口の初視認まで保留](https://github.com/tokotoko7777/ahc-workspace/tree/9c09ab45a7317228e6de8d73424bc4ed30a71847/docs/ahc054-deferred-branch-mouth)：公開観測だけの人工テープ96本と5!の順列から得られる42条件付き履歴を照合。候補が初めて見える前後を分ける手法の人工確認のみ。正式265位相当は変更なし。

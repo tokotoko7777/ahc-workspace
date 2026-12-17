@@ -651,3 +651,5 @@ AHC061の[来襲の単独・複数を分けた比較](https://github.com/tokotok
 構築の切り分け：[既製点の固定96起動](https://github.com/tokotoko7777/ahc-workspace/tree/f3b497226ea0009bf4bd4cedaeeec19a37bccfe1/docs/ahc048-morton-precomputed-timing)。通常3本の構築は47.599→46.374ms、検索16.605→14.348ms。生成込みの不採用は維持。入力変換・生成・外接箱の取得が同時に異なるため、次は一時配列を避ける入口を一因子で試す。
 
 [一時配列とcount融合の人工C++23 QA](https://github.com/tokotoko7777/ahc-workspace/tree/65ff088442731d7f0c2b4087585751598ce20461/docs/ahc048-morton-nearest-3d-stream-build-probe)：17形状で各392問い合わせ、順・slot 27,228レコードを照合。発生器の失敗39、中断43、確保失敗24では以前の索引を保持。元ヘッダ不変。次は同じ人工6本で構築／破棄／検索を分離して性能を比較する。
+
+追試：[AHC048／汎用索引の構築融合](https://github.com/tokotoko7777/ahc-workspace/tree/e5c75fe03cb8bca73d4be875ddae9bd71ce50db2/docs/ahc048-morton-stream-timing)で人工6本・固定192起動を検証。通常入力の構築は分離型に対し+4.679%遅く、count融合は不採用。特殊形状の改善を通常入力の改善に読み替えない。汎用ヘッダは既存版のまま。
