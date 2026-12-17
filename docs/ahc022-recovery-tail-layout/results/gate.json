@@ -1,0 +1,73 @@
+{
+  "passed": false,
+  "checks": {
+    "all_legal_and_under_limit": true,
+    "queries_cost": false,
+    "mistake_count": true,
+    "no_new_error_from_correct": true,
+    "worst_repair": true,
+    "worst_old": true,
+    "vs_repair": false,
+    "vs_total_tail": false
+  },
+  "summary": {
+    "old": {
+      "absolute": 23909328,
+      "wrong": 0,
+      "queries": 61618,
+      "measure_cost": 74529100,
+      "placement": 1646759224,
+      "max_wall": 1.6686255489912583
+    },
+    "repair": {
+      "absolute": 27908888,
+      "wrong": 0,
+      "queries": 76156,
+      "measure_cost": 92027500,
+      "placement": 1298853438,
+      "max_wall": 2.1676095419970807
+    },
+    "total_tail": {
+      "absolute": 27954227,
+      "wrong": 0,
+      "queries": 74507,
+      "measure_cost": 90049300,
+      "placement": 1298369760,
+      "max_wall": 2.163815981009975
+    },
+    "rate_tail": {
+      "absolute": 27957096,
+      "wrong": 0,
+      "queries": 77474,
+      "measure_cost": 93677400,
+      "placement": 1298492404,
+      "max_wall": 2.1048875720007345
+    }
+  },
+  "compared": {
+    "old": {
+      "geom": 1.2155775595628309,
+      "drop_best": 1.1973450554072933,
+      "worst": 1.0464009972892079,
+      "wins": 12,
+      "ties": 0,
+      "losses": 0
+    },
+    "repair": {
+      "geom": 0.99941891343934,
+      "drop_best": 0.9975950356510638,
+      "worst": 0.9791357465904585,
+      "wins": 5,
+      "ties": 1,
+      "losses": 6
+    },
+    "total_tail": {
+      "geom": 0.9979159215504648,
+      "drop_best": 0.9964224306099156,
+      "worst": 0.981732685363267,
+      "wins": 3,
+      "ties": 2,
+      "losses": 7
+    }
+  }
+}
