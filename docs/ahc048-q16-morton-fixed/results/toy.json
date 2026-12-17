@@ -1,0 +1,43 @@
+{
+  "valid": [
+    {
+      "contract": "port_byte_match",
+      "case": "capacity23",
+      "score": 445,
+      "operations": 83,
+      "pours": 23,
+      "out_sha": "c13ff73efe8765f3c3bd066fb88d46966f0533e6e806ecdf4ea985f13a52fb6a"
+    },
+    {
+      "contract": "port_byte_match",
+      "case": "capacity23-direct-all20",
+      "score": 445,
+      "operations": 123,
+      "pours": 43,
+      "out_sha": "f307fb09ad4476a8c348be0682809d639867b8a008af938ddf70b6d6977e9559"
+    },
+    {
+      "contract": "port_byte_match",
+      "case": "eager-detach-pure-min-body",
+      "score": 1,
+      "operations": 2,
+      "pours": 1,
+      "out_sha": "a323eff8d21550b464fb09c74eeb852cb3ae5e6d833bb6c6856ececd5229c9e4"
+    },
+    {
+      "contract": "archived_same_body_legal_control",
+      "case": "eager-detach-archived-same-body",
+      "score": 1,
+      "operations": 2,
+      "pours": 1,
+      "out_sha": "76149840d13c7f0fd5bc4f7a19fe9d0b94419f6ba5161d1f10e62d25d5454e9e",
+      "illegal_out_sha": "c2d39b39b3ef8b7cfd3ff1183f8ed9a26a9576f5725f97cd06f87ec608d5b21c"
+    }
+  ],
+  "expected_invalid": 1,
+  "byte_match": 3,
+  "archived_shape_same_39_wall_rows": true,
+  "minimum_body_rail_diff": 345,
+  "new_gen": false,
+  "timed": false
+}
