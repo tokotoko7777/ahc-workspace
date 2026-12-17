@@ -1,0 +1,49 @@
+{
+  "one_slot": {
+    "calls": 5,
+    "printed": 5,
+    "committed": true,
+    "saved_drafts": 3,
+    "error": null
+  },
+  "multiple": {
+    "calls": 16,
+    "printed": 16,
+    "committed": true,
+    "saved_drafts": 3,
+    "error": null
+  },
+  "empty_tape": {
+    "calls": 4,
+    "printed": 4,
+    "committed": true,
+    "saved_drafts": 3,
+    "error": null
+  },
+  "double_count_outer_fill": {
+    "calls": null,
+    "printed": 8,
+    "committed": false,
+    "saved_drafts": 3,
+    "error": "printed counter does not measure actual calls"
+  },
+  "offsetting_duplicate_missing": {
+    "calls": null,
+    "printed": 7,
+    "committed": false,
+    "saved_drafts": 3,
+    "error": "same count is insufficient: exact slot mismatch"
+  },
+  "interrupted_scanner": {
+    "calls": null,
+    "printed": 5,
+    "committed": false,
+    "saved_drafts": 3,
+    "error": "a scan was interrupted"
+  },
+  "torn_tail": {
+    "committed": false,
+    "saved_drafts": 3,
+    "partial": true
+  }
+}
