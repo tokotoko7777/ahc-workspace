@@ -2732,3 +2732,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC056／偶奇規則の部分対応](https://github.com/tokotoko7777/ahc-workspace/tree/8eaf89dd851c81c736553c97928a40b688cac77e/docs/ahc056-parity-stitch-artificial)：同じ3,045人工最短列と複数の対照を凍結。Q1器だけの不具合を保存・修正し、91,084再生を独立検証。強い旧群比2勝2,924同119負、計14,688→14,805（小さいほどよい）。2勝は同じ機構の反射対で、旧を温存して得る上積みも最大2、同時間の上積みは未検証。採用せず40位相当を維持。
 - [AHC066／辞書候補の下界](https://github.com/tokotoko7777/ahc-workspace/tree/45a9ebeddee73f2bbd746c87ee8846d2f08111b1/docs/ahc066-screen-toy)：人工605語・1,452配送順で誤棄却0。ただし同値除去に追加で落とせた101のうち97は1球、複数球では4のみ、必要な逆BFS315→315は減らない。時短目的では採用しない。
 - [AHC017／悪い日と受入日を一緒に振り直す](https://github.com/tokotoko7777/ahc-workspace/tree/f5c6094314898d8e9e71761bf9c96eeaa85e2edc/docs/ahc017-bad-day-monotone-bicoloring)：両日で対象道路を開いた厳密値＋標本根の単調増分を下界にする事前案。悪化が受入日に移る負例と標本が改善を見逃す例を含め、独立全列挙と照合予定。正式14位相当維持。
+
+### 12月18日 1:02 JST：独立の人工証人
+
+- [AHC056／壁で止まる方向命令を規則として共有](https://github.com/tokotoko7777/ahc-workspace/tree/6661a8ad5a77b09d91056d21e68e46e4e0d3b84e/docs/ahc056-wall-alias-artificial)：固定最短10手・上限11手の人工で (C+Q=4)、無停止・S停止を全列挙した厳密対照は5、既存40位固定コンパイラは6。壁を開けると同じ指示が実移動して目標を取りこぼす負例も独立確認。単一人工の仕組み確認のみ。次は候補数をそろえ対称コピーに依らない検証を事前固定。
+- [AHC017／二日の厳密枝刈り](https://github.com/tokotoko7777/ahc-workspace/tree/e858bac5a974664f615486a00e5165204256b47e/docs/ahc017-bad-day-bicolor-toy-publication)：人工15盤・225結果を独立Floydと照合、誤刈り0。真値の評価を103→78に削減したが、標本を含む総最短路回数は1,708→1,722で増加。強い順の旧と真葉2枚で15/15同点、速度・得点の採用なし。6辺の456→396は人工で表現力が広がる証人。14位相当を保持。
