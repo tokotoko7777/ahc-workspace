@@ -1,0 +1,989 @@
+{
+  "manifest_sha": "5fc68cf3db8172b841f0f4ac4bec2867236ceb7c34cb3439fba89990c98c98ed",
+  "summary_sha": "a4c2c317771900710881d7a196b708bfc3dd4c40e9656339e425befe4256829a",
+  "inputs": {
+    "issued": 2048,
+    "selected": 33,
+    "raw_sha_distinct": true,
+    "canonical_sha_distinct": true,
+    "exclusion_counts": [
+      10630,
+      5651,
+      5442
+    ],
+    "all_issued_ledger_checked": true
+  },
+  "official_arm_records": {
+    "A": {
+      "ok": 33
+    },
+    "B": {
+      "ok": 33
+    },
+    "D": {
+      "ok": 33
+    }
+  },
+  "off_legal_no_candidate": true,
+  "core_gate": {
+    "A": false,
+    "B": false
+  },
+  "upper_gate": {
+    "A": false,
+    "B": false
+  },
+  "pass_gate": false,
+  "median_and_tail": {
+    "A": {
+      "n": 27,
+      "wins": 6,
+      "ties": 18,
+      "losses": 3,
+      "d": 455663,
+      "med": "0",
+      "worst": "-3262/84503",
+      "med_pct": 0.0,
+      "worst_pct": -3.8602179804267305,
+      "without": 340381,
+      "without_ratio": "1337972864360874158547617611398119801/692574407487477766363005042628990140",
+      "worst_ids": [
+        "K1-T1-D1"
+      ],
+      "parts": {
+        "A": {
+          "cost": 3828097,
+          "material": 230698,
+          "error": 3597372,
+          "pours": 29204,
+          "ops": 157030,
+          "orig_complete": 3678
+        },
+        "D": {
+          "cost": 3372434,
+          "material": 224940,
+          "error": 3147467,
+          "pours": 28931,
+          "ops": 185673,
+          "orig_complete": 3444
+        }
+      }
+    },
+    "B": {
+      "n": 27,
+      "wins": 7,
+      "ties": 19,
+      "losses": 1,
+      "d": 466692,
+      "med": "0",
+      "worst": "-341/70783",
+      "med_pct": 0.0,
+      "worst_pct": -0.48175409349702614,
+      "without": 351410,
+      "without_ratio": "25092645228255499559672622712863/12540597093398211581752620004820",
+      "worst_ids": [
+        "K2-T0-D2"
+      ],
+      "parts": {
+        "B": {
+          "cost": 3839126,
+          "material": 232170,
+          "error": 3606929,
+          "pours": 29235,
+          "ops": 157047,
+          "orig_complete": 3390
+        },
+        "D": {
+          "cost": 3372434,
+          "material": 224940,
+          "error": 3147467,
+          "pours": 28931,
+          "ops": 185673,
+          "orig_complete": 3444
+        }
+      }
+    }
+  },
+  "by_axis": {
+    "K0": {
+      "A": {
+        "n": 9,
+        "wins": 6,
+        "ties": 3,
+        "losses": 0,
+        "d": 466674,
+        "med": "2037/5210",
+        "worst": "0",
+        "med_pct": 39.0978886756238,
+        "worst_pct": 0.0,
+        "without": 351392,
+        "without_ratio": "2916800677753691158909/1460482060835819564060",
+        "worst_ids": [
+          "K0-T1-D0",
+          "K0-T1-D1",
+          "K0-T2-D0"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1398704,
+            "material": 55577,
+            "error": 1343118,
+            "pours": 9629,
+            "ops": 51569,
+            "orig_complete": 1217
+          },
+          "D": {
+            "cost": 932030,
+            "material": 48636,
+            "error": 883385,
+            "pours": 9342,
+            "ops": 80207,
+            "orig_complete": 1133
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 6,
+        "ties": 3,
+        "losses": 0,
+        "d": 466674,
+        "med": "2037/5210",
+        "worst": "0",
+        "med_pct": 39.0978886756238,
+        "worst_pct": 0.0,
+        "without": 351392,
+        "without_ratio": "2916800677753691158909/1460482060835819564060",
+        "worst_ids": [
+          "K0-T1-D0",
+          "K0-T1-D1",
+          "K0-T2-D0"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1398704,
+            "material": 55577,
+            "error": 1343118,
+            "pours": 9629,
+            "ops": 51569,
+            "orig_complete": 1149
+          },
+          "D": {
+            "cost": 932030,
+            "material": 48636,
+            "error": 883385,
+            "pours": 9342,
+            "ops": 80207,
+            "orig_complete": 1133
+          }
+        }
+      }
+    },
+    "K1": {
+      "A": {
+        "n": 9,
+        "wins": 0,
+        "ties": 8,
+        "losses": 1,
+        "d": -6524,
+        "med": "0",
+        "worst": "-3262/84503",
+        "med_pct": 0.0,
+        "worst_pct": -3.8602179804267305,
+        "without": -6524,
+        "without_ratio": "-3262/84503",
+        "worst_ids": [
+          "K1-T1-D1"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1281853,
+            "material": 91221,
+            "error": 1190623,
+            "pours": 9878,
+            "ops": 44472,
+            "orig_complete": 1292
+          },
+          "D": {
+            "cost": 1288377,
+            "material": 87847,
+            "error": 1200521,
+            "pours": 9871,
+            "ops": 44455,
+            "orig_complete": 1197
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 1,
+        "ties": 8,
+        "losses": 0,
+        "d": 1041,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 0,
+        "without_ratio": "0",
+        "worst_ids": [
+          "K1-T0-D0",
+          "K1-T0-D1",
+          "K1-T0-D2",
+          "K1-T1-D1",
+          "K1-T1-D2",
+          "K1-T2-D0",
+          "K1-T2-D1",
+          "K1-T2-D2"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1289418,
+            "material": 88136,
+            "error": 1201273,
+            "pours": 9888,
+            "ops": 44470,
+            "orig_complete": 1148
+          },
+          "D": {
+            "cost": 1288377,
+            "material": 87847,
+            "error": 1200521,
+            "pours": 9871,
+            "ops": 44455,
+            "orig_complete": 1197
+          }
+        }
+      }
+    },
+    "K2": {
+      "A": {
+        "n": 9,
+        "wins": 0,
+        "ties": 7,
+        "losses": 2,
+        "d": -4487,
+        "med": "0",
+        "worst": "-1732/79281",
+        "med_pct": 0.0,
+        "worst_pct": -2.184634401685145,
+        "without": -4487,
+        "without_ratio": "-149630977/5611747023",
+        "worst_ids": [
+          "K2-T0-D1"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1147540,
+            "material": 83900,
+            "error": 1063631,
+            "pours": 9697,
+            "ops": 60989,
+            "orig_complete": 1169
+          },
+          "D": {
+            "cost": 1152027,
+            "material": 88457,
+            "error": 1063561,
+            "pours": 9718,
+            "ops": 61011,
+            "orig_complete": 1114
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 0,
+        "ties": 8,
+        "losses": 1,
+        "d": -1023,
+        "med": "0",
+        "worst": "-341/70783",
+        "med_pct": 0.0,
+        "worst_pct": -0.48175409349702614,
+        "without": -1023,
+        "without_ratio": "-341/70783",
+        "worst_ids": [
+          "K2-T0-D2"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1151004,
+            "material": 88457,
+            "error": 1062538,
+            "pours": 9718,
+            "ops": 61008,
+            "orig_complete": 1093
+          },
+          "D": {
+            "cost": 1152027,
+            "material": 88457,
+            "error": 1063561,
+            "pours": 9718,
+            "ops": 61011,
+            "orig_complete": 1114
+          }
+        }
+      }
+    },
+    "T0": {
+      "A": {
+        "n": 9,
+        "wins": 3,
+        "ties": 4,
+        "losses": 2,
+        "d": 254905,
+        "med": "0",
+        "worst": "-1732/79281",
+        "med_pct": 0.0,
+        "worst_pct": -2.184634401685145,
+        "without": 139623,
+        "without_ratio": "1432108931753473417/1618045232521171860",
+        "worst_ids": [
+          "K2-T0-D1"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1540784,
+            "material": 62685,
+            "error": 1478090,
+            "pours": 9937,
+            "ops": 19081,
+            "orig_complete": 1298
+          },
+          "D": {
+            "cost": 1285879,
+            "material": 58058,
+            "error": 1227812,
+            "pours": 9665,
+            "ops": 41498,
+            "orig_complete": 1232
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 3,
+        "ties": 5,
+        "losses": 1,
+        "d": 258369,
+        "med": "0",
+        "worst": "-341/70783",
+        "med_pct": 0.0,
+        "worst_pct": -0.48175409349702614,
+        "without": 143087,
+        "without_ratio": "18509571076777/20408991215060",
+        "worst_ids": [
+          "K2-T0-D2"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1544248,
+            "material": 67242,
+            "error": 1476997,
+            "pours": 9958,
+            "ops": 19100,
+            "orig_complete": 1168
+          },
+          "D": {
+            "cost": 1285879,
+            "material": 58058,
+            "error": 1227812,
+            "pours": 9665,
+            "ops": 41498,
+            "orig_complete": 1232
+          }
+        }
+      }
+    },
+    "T1": {
+      "A": {
+        "n": 9,
+        "wins": 1,
+        "ties": 7,
+        "losses": 1,
+        "d": 108405,
+        "med": "0",
+        "worst": "-3262/84503",
+        "med_pct": 0.0,
+        "worst_pct": -3.8602179804267305,
+        "without": -6524,
+        "without_ratio": "-3262/84503",
+        "worst_ids": [
+          "K1-T1-D1"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1349320,
+            "material": 72887,
+            "error": 1276424,
+            "pours": 9921,
+            "ops": 49008,
+            "orig_complete": 1155
+          },
+          "D": {
+            "cost": 1240915,
+            "material": 76996,
+            "error": 1163910,
+            "pours": 9921,
+            "ops": 56573,
+            "orig_complete": 1060
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "d": 115970,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 1041,
+        "without_ratio": "1041/121309",
+        "worst_ids": [
+          "K0-T1-D0",
+          "K0-T1-D1",
+          "K1-T1-D1",
+          "K1-T1-D2",
+          "K2-T1-D0",
+          "K2-T1-D1",
+          "K2-T1-D2"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1356885,
+            "material": 69802,
+            "error": 1287074,
+            "pours": 9931,
+            "ops": 49006,
+            "orig_complete": 1066
+          },
+          "D": {
+            "cost": 1240915,
+            "material": 76996,
+            "error": 1163910,
+            "pours": 9921,
+            "ops": 56573,
+            "orig_complete": 1060
+          }
+        }
+      }
+    },
+    "T2": {
+      "A": {
+        "n": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "d": 92353,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 10610,
+        "without_ratio": "1061/8746",
+        "worst_ids": [
+          "K0-T2-D0",
+          "K1-T2-D0",
+          "K1-T2-D1",
+          "K1-T2-D2",
+          "K2-T2-D0",
+          "K2-T2-D1",
+          "K2-T2-D2"
+        ],
+        "parts": {
+          "A": {
+            "cost": 937993,
+            "material": 95126,
+            "error": 842858,
+            "pours": 9346,
+            "ops": 88941,
+            "orig_complete": 1225
+          },
+          "D": {
+            "cost": 845640,
+            "material": 89886,
+            "error": 755745,
+            "pours": 9345,
+            "ops": 87602,
+            "orig_complete": 1152
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "d": 92353,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 10610,
+        "without_ratio": "1061/8746",
+        "worst_ids": [
+          "K0-T2-D0",
+          "K1-T2-D0",
+          "K1-T2-D1",
+          "K1-T2-D2",
+          "K2-T2-D0",
+          "K2-T2-D1",
+          "K2-T2-D2"
+        ],
+        "parts": {
+          "B": {
+            "cost": 937993,
+            "material": 95126,
+            "error": 842858,
+            "pours": 9346,
+            "ops": 88941,
+            "orig_complete": 1156
+          },
+          "D": {
+            "cost": 845640,
+            "material": 89886,
+            "error": 755745,
+            "pours": 9345,
+            "ops": 87602,
+            "orig_complete": 1152
+          }
+        }
+      }
+    },
+    "D0": {
+      "A": {
+        "n": 9,
+        "wins": 1,
+        "ties": 8,
+        "losses": 0,
+        "d": 57036,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 0,
+        "without_ratio": "0",
+        "worst_ids": [
+          "K0-T1-D0",
+          "K0-T2-D0",
+          "K1-T0-D0",
+          "K1-T1-D0",
+          "K1-T2-D0",
+          "K2-T0-D0",
+          "K2-T1-D0",
+          "K2-T2-D0"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1040497,
+            "material": 66970,
+            "error": 973518,
+            "pours": 11043,
+            "ops": 38116,
+            "orig_complete": 884
+          },
+          "D": {
+            "cost": 983461,
+            "material": 53998,
+            "error": 929454,
+            "pours": 10761,
+            "ops": 45435,
+            "orig_complete": 815
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "d": 58077,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 1041,
+        "without_ratio": "1041/121309",
+        "worst_ids": [
+          "K0-T1-D0",
+          "K0-T2-D0",
+          "K1-T0-D0",
+          "K1-T2-D0",
+          "K2-T0-D0",
+          "K2-T1-D0",
+          "K2-T2-D0"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1041538,
+            "material": 67259,
+            "error": 974270,
+            "pours": 11060,
+            "ops": 38131,
+            "orig_complete": 817
+          },
+          "D": {
+            "cost": 983461,
+            "material": 53998,
+            "error": 929454,
+            "pours": 10761,
+            "ops": 45435,
+            "orig_complete": 815
+          }
+        }
+      }
+    },
+    "D1": {
+      "A": {
+        "n": 9,
+        "wins": 2,
+        "ties": 5,
+        "losses": 2,
+        "d": 87696,
+        "med": "0",
+        "worst": "-3262/84503",
+        "med_pct": 0.0,
+        "worst_pct": -3.8602179804267305,
+        "without": 622,
+        "without_ratio": "3566249753695/58593672571878",
+        "worst_ids": [
+          "K1-T1-D1"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1203556,
+            "material": 44495,
+            "error": 1159052,
+            "pours": 9127,
+            "ops": 60114,
+            "orig_complete": 1102
+          },
+          "D": {
+            "cost": 1115860,
+            "material": 39550,
+            "error": 1076301,
+            "pours": 9124,
+            "ops": 66206,
+            "orig_complete": 1041
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "d": 97684,
+        "med": "0",
+        "worst": "0",
+        "med_pct": 0.0,
+        "worst_pct": 0.0,
+        "without": 10610,
+        "without_ratio": "1061/8746",
+        "worst_ids": [
+          "K0-T1-D1",
+          "K1-T0-D1",
+          "K1-T1-D1",
+          "K1-T2-D1",
+          "K2-T0-D1",
+          "K2-T1-D1",
+          "K2-T2-D1"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1213544,
+            "material": 45678,
+            "error": 1167857,
+            "pours": 9141,
+            "ops": 60116,
+            "orig_complete": 1026
+          },
+          "D": {
+            "cost": 1115860,
+            "material": 39550,
+            "error": 1076301,
+            "pours": 9124,
+            "ops": 66206,
+            "orig_complete": 1041
+          }
+        }
+      }
+    },
+    "D2": {
+      "A": {
+        "n": 9,
+        "wins": 3,
+        "ties": 5,
+        "losses": 1,
+        "d": 310931,
+        "med": "0",
+        "worst": "-341/70783",
+        "med_pct": 0.0,
+        "worst_pct": -0.48175409349702614,
+        "without": 195649,
+        "without_ratio": "2752718333935011/2869598825987005",
+        "worst_ids": [
+          "K2-T0-D2"
+        ],
+        "parts": {
+          "A": {
+            "cost": 1584044,
+            "material": 119233,
+            "error": 1464802,
+            "pours": 9034,
+            "ops": 58800,
+            "orig_complete": 1692
+          },
+          "D": {
+            "cost": 1273113,
+            "material": 131392,
+            "error": 1141712,
+            "pours": 9046,
+            "ops": 74032,
+            "orig_complete": 1588
+          }
+        }
+      },
+      "B": {
+        "n": 9,
+        "wins": 3,
+        "ties": 5,
+        "losses": 1,
+        "d": 310931,
+        "med": "0",
+        "worst": "-341/70783",
+        "med_pct": 0.0,
+        "worst_pct": -0.48175409349702614,
+        "without": 195649,
+        "without_ratio": "2752718333935011/2869598825987005",
+        "worst_ids": [
+          "K2-T0-D2"
+        ],
+        "parts": {
+          "B": {
+            "cost": 1584044,
+            "material": 119233,
+            "error": 1464802,
+            "pours": 9034,
+            "ops": 58800,
+            "orig_complete": 1547
+          },
+          "D": {
+            "cost": 1273113,
+            "material": 131392,
+            "error": 1141712,
+            "pours": 9046,
+            "ops": 74032,
+            "orig_complete": 1588
+          }
+        }
+      }
+    }
+  },
+  "off": {
+    "A": {
+      "n": 6,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "d": 0,
+      "med": "0",
+      "worst": "0",
+      "med_pct": 0.0,
+      "worst_pct": 0.0,
+      "without": 0,
+      "without_ratio": "0",
+      "worst_ids": [
+        "off-short",
+        "off-between",
+        "off-at-24k",
+        "off-long",
+        "off-mid-K",
+        "off-K6"
+      ],
+      "parts": {
+        "A": {
+          "cost": 570279,
+          "material": 63725,
+          "error": 506548,
+          "pours": 6211,
+          "ops": 55957,
+          "orig_complete": 1153
+        },
+        "D": {
+          "cost": 570279,
+          "material": 63725,
+          "error": 506548,
+          "pours": 6211,
+          "ops": 55957,
+          "orig_complete": 1117
+        }
+      }
+    },
+    "B": {
+      "n": 6,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "d": 0,
+      "med": "0",
+      "worst": "0",
+      "med_pct": 0.0,
+      "worst_pct": 0.0,
+      "without": 0,
+      "without_ratio": "0",
+      "worst_ids": [
+        "off-short",
+        "off-between",
+        "off-at-24k",
+        "off-long",
+        "off-mid-K",
+        "off-K6"
+      ],
+      "parts": {
+        "B": {
+          "cost": 570279,
+          "material": 63725,
+          "error": 506548,
+          "pours": 6211,
+          "ops": 55957,
+          "orig_complete": 1165
+        },
+        "D": {
+          "cost": 570279,
+          "material": 63725,
+          "error": 506548,
+          "pours": 6211,
+          "ops": 55957,
+          "orig_complete": 1117
+        }
+      }
+    }
+  },
+  "compute_shadow_vs_A": {
+    "n": 27,
+    "wins": 0,
+    "ties": 24,
+    "losses": 3,
+    "d": -11029,
+    "med": "0",
+    "worst": "-3262/84503",
+    "med_pct": 0.0,
+    "worst_pct": -3.8602179804267305,
+    "without": -11029,
+    "without_ratio": "-55679552262287/805733342427924",
+    "worst_ids": [
+      "K1-T1-D1"
+    ],
+    "parts": {
+      "A": {
+        "cost": 3828097,
+        "material": 230698,
+        "error": 3597372,
+        "pours": 29204,
+        "ops": 157030,
+        "orig_complete": 3678
+      },
+      "B": {
+        "cost": 3839126,
+        "material": 232170,
+        "error": 3606929,
+        "pours": 29235,
+        "ops": 157047,
+        "orig_complete": 3390
+      }
+    }
+  },
+  "max_wall_ns": {
+    "A": 2394673861,
+    "B": 2391120080,
+    "D": 2395308280
+  },
+  "stage_counts": {
+    "B": {
+      "complete": 5,
+      "deadline-target": 3,
+      "deadline-before-render": 1,
+      "deadline-tree-partition": 12,
+      "deadline-tree-bounds": 4,
+      "deadline-sort": 2
+    },
+    "D": {
+      "complete": 6,
+      "deadline-target": 1,
+      "deadline-tree-partition": 14,
+      "deadline-query-leaf": 1,
+      "deadline-tree-bounds": 5
+    }
+  },
+  "candidate_complete_rows": [
+    {
+      "id": "K0-T0-D0",
+      "K": 15,
+      "T": 15698,
+      "D": 46,
+      "P": 18,
+      "chosen": 1,
+      "delta_against_same_run_old": 57036
+    },
+    {
+      "id": "K0-T0-D1",
+      "K": 15,
+      "T": 14938,
+      "D": 376,
+      "P": 18,
+      "chosen": 1,
+      "delta_against_same_run_old": 87074
+    },
+    {
+      "id": "K0-T0-D2",
+      "K": 15,
+      "T": 14713,
+      "D": 1508,
+      "P": 18,
+      "chosen": 1,
+      "delta_against_same_run_old": 115282
+    },
+    {
+      "id": "K0-T1-D2",
+      "K": 16,
+      "T": 17265,
+      "D": 1069,
+      "P": 19,
+      "chosen": 1,
+      "delta_against_same_run_old": 114929
+    },
+    {
+      "id": "K0-T2-D1",
+      "K": 16,
+      "T": 22396,
+      "D": 640,
+      "P": 19,
+      "chosen": 1,
+      "delta_against_same_run_old": 10610
+    },
+    {
+      "id": "K0-T2-D2",
+      "K": 15,
+      "T": 20763,
+      "D": 2940,
+      "P": 18,
+      "chosen": 1,
+      "delta_against_same_run_old": 81743
+    }
+  ],
+  "chosen": [
+    "K0-T0-D0",
+    "K0-T0-D1",
+    "K0-T0-D2",
+    "K0-T1-D2",
+    "K0-T2-D1",
+    "K0-T2-D2"
+  ],
+  "official_2000_opened": false,
+  "no_solver_scorer_or_generator_repeated": true
+}

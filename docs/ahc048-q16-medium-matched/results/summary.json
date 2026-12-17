@@ -1,0 +1,467 @@
+{
+  "expected_cases": 33,
+  "expected_arms": 99,
+  "processed": 33,
+  "processed_main": 27,
+  "processed_off": 6,
+  "all_status": {
+    "A": {
+      "ok": 33
+    },
+    "B": {
+      "ok": 33
+    },
+    "D": {
+      "ok": 33
+    }
+  },
+  "protocol_errors": [],
+  "pair_main": {
+    "A": {
+      "valid": 27,
+      "wins": 6,
+      "ties": 18,
+      "losses": 3,
+      "absolute_gain": 455663,
+      "gain_without_max": 340381,
+      "ratio_without_max": "1337972864360874158547617611398119801/692574407487477766363005042628990140",
+      "med": "0",
+      "worst": "-3262/84503",
+      "med_float": 0.0,
+      "worst_float": -0.038602179804267306,
+      "max_bad_ids": [
+        "K1-T1-D1"
+      ]
+    },
+    "B": {
+      "valid": 27,
+      "wins": 7,
+      "ties": 19,
+      "losses": 1,
+      "absolute_gain": 466692,
+      "gain_without_max": 351410,
+      "ratio_without_max": "25092645228255499559672622712863/12540597093398211581752620004820",
+      "med": "0",
+      "worst": "-341/70783",
+      "med_float": 0.0,
+      "worst_float": -0.004817540934970261,
+      "max_bad_ids": [
+        "K2-T0-D2"
+      ]
+    }
+  },
+  "pair_layers": {
+    "K0": {
+      "A": {
+        "valid": 9,
+        "wins": 6,
+        "ties": 3,
+        "losses": 0,
+        "absolute_gain": 466674,
+        "gain_without_max": 351392,
+        "ratio_without_max": "2916800677753691158909/1460482060835819564060",
+        "med": "2037/5210",
+        "worst": "0",
+        "med_float": 0.390978886756238,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T1-D0",
+          "K0-T1-D1",
+          "K0-T2-D0"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 6,
+        "ties": 3,
+        "losses": 0,
+        "absolute_gain": 466674,
+        "gain_without_max": 351392,
+        "ratio_without_max": "2916800677753691158909/1460482060835819564060",
+        "med": "2037/5210",
+        "worst": "0",
+        "med_float": 0.390978886756238,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T1-D0",
+          "K0-T1-D1",
+          "K0-T2-D0"
+        ]
+      }
+    },
+    "K1": {
+      "A": {
+        "valid": 9,
+        "wins": 0,
+        "ties": 8,
+        "losses": 1,
+        "absolute_gain": -6524,
+        "gain_without_max": -6524,
+        "ratio_without_max": "-3262/84503",
+        "med": "0",
+        "worst": "-3262/84503",
+        "med_float": 0.0,
+        "worst_float": -0.038602179804267306,
+        "max_bad_ids": [
+          "K1-T1-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 1,
+        "ties": 8,
+        "losses": 0,
+        "absolute_gain": 1041,
+        "gain_without_max": 0,
+        "ratio_without_max": "0",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K1-T0-D0",
+          "K1-T0-D1",
+          "K1-T0-D2",
+          "K1-T1-D1",
+          "K1-T1-D2",
+          "K1-T2-D0",
+          "K1-T2-D1",
+          "K1-T2-D2"
+        ]
+      }
+    },
+    "K2": {
+      "A": {
+        "valid": 9,
+        "wins": 0,
+        "ties": 7,
+        "losses": 2,
+        "absolute_gain": -4487,
+        "gain_without_max": -4487,
+        "ratio_without_max": "-149630977/5611747023",
+        "med": "0",
+        "worst": "-1732/79281",
+        "med_float": 0.0,
+        "worst_float": -0.02184634401685145,
+        "max_bad_ids": [
+          "K2-T0-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 0,
+        "ties": 8,
+        "losses": 1,
+        "absolute_gain": -1023,
+        "gain_without_max": -1023,
+        "ratio_without_max": "-341/70783",
+        "med": "0",
+        "worst": "-341/70783",
+        "med_float": 0.0,
+        "worst_float": -0.004817540934970261,
+        "max_bad_ids": [
+          "K2-T0-D2"
+        ]
+      }
+    },
+    "T0": {
+      "A": {
+        "valid": 9,
+        "wins": 3,
+        "ties": 4,
+        "losses": 2,
+        "absolute_gain": 254905,
+        "gain_without_max": 139623,
+        "ratio_without_max": "1432108931753473417/1618045232521171860",
+        "med": "0",
+        "worst": "-1732/79281",
+        "med_float": 0.0,
+        "worst_float": -0.02184634401685145,
+        "max_bad_ids": [
+          "K2-T0-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 3,
+        "ties": 5,
+        "losses": 1,
+        "absolute_gain": 258369,
+        "gain_without_max": 143087,
+        "ratio_without_max": "18509571076777/20408991215060",
+        "med": "0",
+        "worst": "-341/70783",
+        "med_float": 0.0,
+        "worst_float": -0.004817540934970261,
+        "max_bad_ids": [
+          "K2-T0-D2"
+        ]
+      }
+    },
+    "T1": {
+      "A": {
+        "valid": 9,
+        "wins": 1,
+        "ties": 7,
+        "losses": 1,
+        "absolute_gain": 108405,
+        "gain_without_max": -6524,
+        "ratio_without_max": "-3262/84503",
+        "med": "0",
+        "worst": "-3262/84503",
+        "med_float": 0.0,
+        "worst_float": -0.038602179804267306,
+        "max_bad_ids": [
+          "K1-T1-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "absolute_gain": 115970,
+        "gain_without_max": 1041,
+        "ratio_without_max": "1041/121309",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T1-D0",
+          "K0-T1-D1",
+          "K1-T1-D1",
+          "K1-T1-D2",
+          "K2-T1-D0",
+          "K2-T1-D1",
+          "K2-T1-D2"
+        ]
+      }
+    },
+    "T2": {
+      "A": {
+        "valid": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "absolute_gain": 92353,
+        "gain_without_max": 10610,
+        "ratio_without_max": "1061/8746",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T2-D0",
+          "K1-T2-D0",
+          "K1-T2-D1",
+          "K1-T2-D2",
+          "K2-T2-D0",
+          "K2-T2-D1",
+          "K2-T2-D2"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "absolute_gain": 92353,
+        "gain_without_max": 10610,
+        "ratio_without_max": "1061/8746",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T2-D0",
+          "K1-T2-D0",
+          "K1-T2-D1",
+          "K1-T2-D2",
+          "K2-T2-D0",
+          "K2-T2-D1",
+          "K2-T2-D2"
+        ]
+      }
+    },
+    "D0": {
+      "A": {
+        "valid": 9,
+        "wins": 1,
+        "ties": 8,
+        "losses": 0,
+        "absolute_gain": 57036,
+        "gain_without_max": 0,
+        "ratio_without_max": "0",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T1-D0",
+          "K0-T2-D0",
+          "K1-T0-D0",
+          "K1-T1-D0",
+          "K1-T2-D0",
+          "K2-T0-D0",
+          "K2-T1-D0",
+          "K2-T2-D0"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "absolute_gain": 58077,
+        "gain_without_max": 1041,
+        "ratio_without_max": "1041/121309",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T1-D0",
+          "K0-T2-D0",
+          "K1-T0-D0",
+          "K1-T2-D0",
+          "K2-T0-D0",
+          "K2-T1-D0",
+          "K2-T2-D0"
+        ]
+      }
+    },
+    "D1": {
+      "A": {
+        "valid": 9,
+        "wins": 2,
+        "ties": 5,
+        "losses": 2,
+        "absolute_gain": 87696,
+        "gain_without_max": 622,
+        "ratio_without_max": "3566249753695/58593672571878",
+        "med": "0",
+        "worst": "-3262/84503",
+        "med_float": 0.0,
+        "worst_float": -0.038602179804267306,
+        "max_bad_ids": [
+          "K1-T1-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 2,
+        "ties": 7,
+        "losses": 0,
+        "absolute_gain": 97684,
+        "gain_without_max": 10610,
+        "ratio_without_max": "1061/8746",
+        "med": "0",
+        "worst": "0",
+        "med_float": 0.0,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K0-T1-D1",
+          "K1-T0-D1",
+          "K1-T1-D1",
+          "K1-T2-D1",
+          "K2-T0-D1",
+          "K2-T1-D1",
+          "K2-T2-D1"
+        ]
+      }
+    },
+    "D2": {
+      "A": {
+        "valid": 9,
+        "wins": 3,
+        "ties": 5,
+        "losses": 1,
+        "absolute_gain": 310931,
+        "gain_without_max": 195649,
+        "ratio_without_max": "2752718333935011/2869598825987005",
+        "med": "0",
+        "worst": "-341/70783",
+        "med_float": 0.0,
+        "worst_float": -0.004817540934970261,
+        "max_bad_ids": [
+          "K2-T0-D2"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 3,
+        "ties": 5,
+        "losses": 1,
+        "absolute_gain": 310931,
+        "gain_without_max": 195649,
+        "ratio_without_max": "2752718333935011/2869598825987005",
+        "med": "0",
+        "worst": "-341/70783",
+        "med_float": 0.0,
+        "worst_float": -0.004817540934970261,
+        "max_bad_ids": [
+          "K2-T0-D2"
+        ]
+      }
+    }
+  },
+  "pair_off": {
+    "A": {
+      "valid": 6,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "absolute_gain": 0,
+      "gain_without_max": 0,
+      "ratio_without_max": "0",
+      "med": "0",
+      "worst": "0",
+      "med_float": 0.0,
+      "worst_float": 0.0,
+      "max_bad_ids": [
+        "off-short",
+        "off-between",
+        "off-at-24k",
+        "off-long",
+        "off-mid-K",
+        "off-K6"
+      ]
+    },
+    "B": {
+      "valid": 6,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "absolute_gain": 0,
+      "gain_without_max": 0,
+      "ratio_without_max": "0",
+      "med": "0",
+      "worst": "0",
+      "med_float": 0.0,
+      "worst_float": 0.0,
+      "max_bad_ids": [
+        "off-short",
+        "off-between",
+        "off-at-24k",
+        "off-long",
+        "off-mid-K",
+        "off-K6"
+      ]
+    }
+  },
+  "complete_candidate": {
+    "B": 5,
+    "D": 6
+  },
+  "selected": 6,
+  "max_wall_ns": {
+    "A": 2394673861,
+    "B": 2391120080,
+    "D": 2395308280
+  },
+  "pass_gate": false,
+  "formal_opened": false,
+  "manifest_sha": "5fc68cf3db8172b841f0f4ac4bec2867236ceb7c34cb3439fba89990c98c98ed",
+  "register_sha": "cc4438702c27769a0e32fd24060ed63e395fa5aafb1cc286f841fd7127a8f916"
+}
