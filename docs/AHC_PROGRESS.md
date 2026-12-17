@@ -2725,3 +2725,10 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC048／480ms人工シャドーv2](https://github.com/tokotoko7777/ahc-workspace/tree/595680dc85075d700bd1156e0b4288604ff32b4b/docs/ahc048-q20-480-shadow-pin-v2)：初回はspace15の旧FNV誤記で2腕とも時計以前に停止し全分母で棄却、[失敗を保存](https://github.com/tokotoko7777/ahc-workspace/tree/4767fb1251b613a790c2f467dad08602d1513f1b/docs/ahc048-q20-480-shadow-attempt1)。同一pinの無時計6件と故意拒否1件を追加したv2は全12腕で旧stdout、全6対で候補raw一致。非単色4件は旧証明が微量で停止、新証明は100.216〜212.869msでモデル上の厳密改善を確認。単色2件は同点。公式ビルドpinがないので採用0、正式105位相当据え置き。
 - [AHC054／末端1枚の全対話](https://github.com/tokotoko7777/ahc-workspace/tree/24b0a6276fe1efe64cd288e3f5bfdb152bc84190/docs/ahc054-leaf-cap-full-history)：人工144組・432対話、独立22,116手一致。対象壁の視認は遅らせたが全件で旧より2手短く、比較用の別末端には合計312手増。幹逆歩は同数で、旧末端の往復だけが消えた。弱い対照だけでの誤採用を避けて終了。265位相当据え置き。
 - [AHC066／登録移動の既出6件](https://github.com/tokotoko7777/ahc-workspace/tree/4767fb1251b613a790c2f467dad08602d1513f1b/docs/ahc066-registration-four-arm)：人工の四腕432は独立照合。既出6のうち5件は初回配送より後のP制約だけで短語なし、残る1件は基本操作112が上限96を超え未解決。四腕の経路比較は未起動、正式298位相当据え置き。
+
+### 12月18日 0:52 JST：人工の採否と公式照合の準備
+
+- [AHC048／公式Rustの人工18出力の手順](https://github.com/tokotoko7777/ahc-workspace/tree/a5f30720ea223d3bb9732601de24252e0efc8ce2/docs/ahc048-q20-native-replay-plan)：配布ZIPの採点ソースと依存ロック、12旧/候補＋境界6の入出力と期待結果を固定。クラウドにRustなし、Webで任意人工入力を指定できるファイル導線もなく公式実行0。105位相当は保護。旧1,990ms＋Q20 360ms＋出力50ms案は静的のみ。
+- [AHC056／偶奇規則の部分対応](https://github.com/tokotoko7777/ahc-workspace/tree/8eaf89dd851c81c736553c97928a40b688cac77e/docs/ahc056-parity-stitch-artificial)：同じ3,045人工最短列、9種対照を凍結。Q1器だけの不具合を保存・修正し、91,084再生を独立検証。強い旧群比2勝2,924同119負、計14,688→14,805（小さいほどよい）。2勝は同じ機構の反射対で、旧を温存して得る上積みも最大2、同時間の上積みは未検証。採用せず40位相当を維持。
+- [AHC066／辞書候補の下界](https://github.com/tokotoko7777/ahc-workspace/tree/45a9ebeddee73f2bbd746c87ee8846d2f08111b1/docs/ahc066-screen-toy)：人工605語・1,452配送順で誤棄却0。ただし同値除去に追加で落とせた101のうち97は1球、複数球では4のみ、必要な逆BFS315→315は減らない。時短目的では採用しない。
+- [AHC017／悪い日と受入日を一緒に振り直す](https://github.com/tokotoko7777/ahc-workspace/tree/f5c6094314898d8e9e71761bf9c96eeaa85e2edc/docs/ahc017-bad-day-monotone-bicoloring)：両日で対象道路を開いた厳密値＋標本根の単調増分を下界にする事前案。悪化が受入日に移る負例と標本が改善を見逃す例を含め、独立全列挙と照合予定。正式14位相当維持。
