@@ -1,0 +1,179 @@
+{
+  "artificial_only": true,
+  "cases": [
+    {
+      "axis_coordinates": [
+        32000,
+        0,
+        100000
+      ],
+      "exhaustive_counts": {
+        "distinct_second_states": 273,
+        "first_legal_recipes": 275,
+        "second_legal_recipes": 8608
+      },
+      "greedy_exact_one": {
+        "after_first": [
+          1,
+          19,
+          12
+        ],
+        "after_second": [
+          1,
+          19,
+          12
+        ],
+        "axis_distance_sum_in_1e5_color_units": "12000",
+        "axis_distances_numerators_Q": [
+          0,
+          384000
+        ],
+        "operation_sha256": "bfa091fe5721be8f63e2ca842d47b330d6406e0906626e0f4b23906dbff376a1",
+        "ops": 24,
+        "pours": 4,
+        "prefix_ready": [
+          20,
+          0,
+          12
+        ],
+        "recipes": [
+          {
+            "0": 19,
+            "1": 13
+          },
+          {
+            "0": 32
+          }
+        ]
+      },
+      "name": "empty_before_next_target",
+      "oracle_two": {
+        "after_first": [
+          0,
+          20,
+          12
+        ],
+        "after_second": [
+          12,
+          8,
+          12
+        ],
+        "axis_distance_sum_in_1e5_color_units": "1000",
+        "axis_distances_numerators_Q": [
+          32000,
+          0
+        ],
+        "operation_sha256": "c80704e6cd9b6f05ef1918ef1efce33cd219a61879d8b7baf5f13a53aeeaadfd",
+        "ops": 19,
+        "pours": 4,
+        "prefix_ready": [
+          20,
+          0,
+          12
+        ],
+        "recipes": [
+          {
+            "0": 20,
+            "1": 12
+          },
+          {
+            "0": 20,
+            "1": 12
+          }
+        ]
+      },
+      "prelude": [
+        {
+          "0": 12,
+          "2": 20
+        }
+      ],
+      "targets": [
+        19000,
+        20000
+      ]
+    },
+    {
+      "axis_coordinates": [
+        32000,
+        0
+      ],
+      "exhaustive_counts": {
+        "distinct_second_states": 32,
+        "first_legal_recipes": 33,
+        "second_legal_recipes": 126
+      },
+      "greedy_exact_one": {
+        "after_first": [
+          17,
+          15
+        ],
+        "after_second": [
+          0,
+          0
+        ],
+        "axis_distance_sum_in_1e5_color_units": "0",
+        "axis_distances_numerators_Q": [
+          0,
+          0
+        ],
+        "operation_sha256": "489e6db299406882f66dd89216ab36f131df89d661c4c032d228cb07fbff046c",
+        "ops": 22,
+        "pours": 2,
+        "prefix_ready": [
+          0,
+          0
+        ],
+        "recipes": [
+          {
+            "0": 15,
+            "1": 17
+          },
+          {
+            "0": 17,
+            "1": 15
+          }
+        ]
+      },
+      "name": "complement_no_gain_needed",
+      "oracle_two": {
+        "after_first": [
+          17,
+          15
+        ],
+        "after_second": [
+          0,
+          0
+        ],
+        "axis_distance_sum_in_1e5_color_units": "0",
+        "axis_distances_numerators_Q": [
+          0,
+          0
+        ],
+        "operation_sha256": "489e6db299406882f66dd89216ab36f131df89d661c4c032d228cb07fbff046c",
+        "ops": 22,
+        "pours": 2,
+        "prefix_ready": [
+          0,
+          0
+        ],
+        "recipes": [
+          {
+            "0": 15,
+            "1": 17
+          },
+          {
+            "0": 17,
+            "1": 15
+          }
+        ]
+      },
+      "prelude": [],
+      "targets": [
+        15000,
+        17000
+      ]
+    }
+  ],
+  "official_score_or_time": false
+}

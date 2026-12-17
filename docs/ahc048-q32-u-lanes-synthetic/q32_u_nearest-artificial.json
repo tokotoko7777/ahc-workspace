@@ -1,0 +1,127 @@
+{
+  "arithmetic": {
+    "convex_interval_cases": 1500,
+    "convex_interval_integer_evaluations": 5035
+  },
+  "artificial_only": true,
+  "clock_or_score_comparison": false,
+  "counts": {
+    "actual_candidates": 3175,
+    "bound_reject": 1014,
+    "bound_values": 1786,
+    "cap_reject": 564,
+    "cases": 73,
+    "exhaustive_candidates": 108259,
+    "integer_lines": 1727,
+    "tail_reject": 9,
+    "triangles": 1851
+  },
+  "special": {
+    "caps_allow_odd": {
+      "Q": 32,
+      "ids": [
+        0,
+        1
+      ],
+      "integer_numerator_dist2": 0,
+      "weights": [
+        15,
+        17
+      ]
+    },
+    "caps_block_odd": {
+      "Q": 32,
+      "ids": [
+        0,
+        1
+      ],
+      "integer_numerator_dist2": 1024000000,
+      "weights": [
+        16,
+        16
+      ]
+    },
+    "collinear_ties": {
+      "Q": 32,
+      "ids": [
+        0,
+        2,
+        3
+      ],
+      "integer_numerator_dist2": 58330112,
+      "weights": [
+        1,
+        11,
+        20
+      ]
+    },
+    "direct_last_resort": {
+      "Q": 32,
+      "ids": [
+        0
+      ],
+      "integer_numerator_dist2": 262144000000,
+      "weights": [
+        32
+      ]
+    },
+    "duplicated": {
+      "Q": 32,
+      "ids": [
+        0,
+        1,
+        2
+      ],
+      "integer_numerator_dist2": 9216000000,
+      "weights": [
+        8,
+        12,
+        12
+      ]
+    },
+    "even_grid_misses": {
+      "Q": 16,
+      "ids": [
+        0
+      ],
+      "integer_numerator_dist2": 256000000,
+      "weights": [
+        16
+      ]
+    },
+    "noncollinear_small_gram": {
+      "Q": 32,
+      "ids": [
+        0,
+        1
+      ],
+      "integer_numerator_dist2": 1851361348,
+      "weights": [
+        14,
+        18
+      ]
+    },
+    "odd_grid_exact": {
+      "Q": 32,
+      "ids": [
+        0,
+        1
+      ],
+      "integer_numerator_dist2": 0,
+      "weights": [
+        31,
+        1
+      ]
+    },
+    "twenty_caps": {
+      "Q": 32,
+      "ids": [
+        17
+      ],
+      "integer_numerator_dist2": 45762339840,
+      "weights": [
+        32
+      ]
+    }
+  }
+}

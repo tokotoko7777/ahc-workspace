@@ -1,0 +1,292 @@
+{
+  "board": 20,
+  "case_results": [
+    {
+      "K": 2,
+      "case": "odd_pair_cycles",
+      "counters": {
+        "half_creates": 8,
+        "half_releases": 8,
+        "left_wall": 20,
+        "mixed": 8,
+        "mixed_pour": 8,
+        "odd_visits": 16,
+        "ready_one_seen": 1,
+        "recharge": 6,
+        "reset_wall": 18,
+        "right_create_wall": 40,
+        "right_release_wall": 8,
+        "serve": 8,
+        "stock_max_live": 2,
+        "whole_visits": 14
+      },
+      "last_stock": [
+        0,
+        0
+      ],
+      "operation_sha256": "121fe462704fc6334c7b3c5f6b1c5624bc9dfba294aee294864bc253fd330cee",
+      "proof": {
+        "H": 8,
+        "M": 8,
+        "V": 8,
+        "conservative_O": 142,
+        "end_units": 0,
+        "ops": 102,
+        "walls": 86
+      },
+      "trace_sha256": "4d909b2e9b19836d5ce5ed8ad67f83445ff87ecbde605e789957c41e6b19dfff"
+    },
+    {
+      "K": 3,
+      "case": "half_held_through_even",
+      "counters": {
+        "half_creates": 2,
+        "half_releases": 2,
+        "left_wall": 19,
+        "mixed": 5,
+        "mixed_pour": 5,
+        "odd_visits": 4,
+        "ready_one_seen": 0,
+        "recharge": 2,
+        "reset_wall": 4,
+        "right_create_wall": 10,
+        "right_release_wall": 2,
+        "serve": 5,
+        "stock_max_live": 3,
+        "whole_visits": 12
+      },
+      "last_stock": [
+        0,
+        0,
+        0
+      ],
+      "operation_sha256": "c582e3b73716c9b641ab8dee9ab93086e9f887423923b4204498402ba18f842d",
+      "proof": {
+        "H": 5,
+        "M": 5,
+        "V": 5,
+        "conservative_O": 94,
+        "end_units": 0,
+        "ops": 45,
+        "walls": 35
+      },
+      "trace_sha256": "20a9385af5e214bf0f2ba5a24c693408a5b826e797f0c0a49e665dfa6a6f9695"
+    },
+    {
+      "K": 3,
+      "case": "right_only_then_reload",
+      "counters": {
+        "direct": 1,
+        "direct_pour": 1,
+        "direct_with_live_stock": 0,
+        "half_creates": 34,
+        "half_releases": 32,
+        "left_wall": 90,
+        "mixed": 33,
+        "mixed_pour": 34,
+        "odd_visits": 66,
+        "ready_one_seen": 3,
+        "recharge": 31,
+        "reset_wall": 63,
+        "right_create_wall": 169,
+        "right_release_wall": 32,
+        "serve": 34,
+        "stock_max_live": 2,
+        "whole_visits": 61
+      },
+      "last_stock": [
+        31,
+        1,
+        0
+      ],
+      "operation_sha256": "406d6860a27f899de28bbc1a34bae6e01e07992f6074f8724b9e10ebb6cb5bc3",
+      "proof": {
+        "H": 34,
+        "M": 33,
+        "V": 35,
+        "conservative_O": 572,
+        "end_units": 32,
+        "ops": 423,
+        "walls": 354
+      },
+      "trace_sha256": "fd4b95ccba5adf49c0a6b47a177432b9cd5b7c65c1867a6908832937011b1e30"
+    },
+    {
+      "K": 20,
+      "case": "all_twenty_retained",
+      "counters": {
+        "direct": 2,
+        "direct_pour": 2,
+        "direct_with_live_stock": 1,
+        "half_creates": 22,
+        "half_releases": 22,
+        "left_wall": 66,
+        "mixed": 22,
+        "mixed_pour": 22,
+        "odd_visits": 44,
+        "ready_one_seen": 0,
+        "recharge": 2,
+        "reset_wall": 6,
+        "right_create_wall": 110,
+        "right_release_wall": 22,
+        "serve": 24,
+        "stock_max_live": 20,
+        "whole_visits": 44
+      },
+      "last_stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "operation_sha256": "aaee0749e5a27d78e2364fb1ac62ecc2a48b957bff9febbc194497b149cc4043",
+      "proof": {
+        "H": 24,
+        "M": 22,
+        "V": 24,
+        "conservative_O": 438,
+        "end_units": 0,
+        "ops": 252,
+        "walls": 204
+      },
+      "trace_sha256": "b72675f2ca7e52045da61911c5d600a4a3df9d30991dca5b8009a93a68fe6c35"
+    },
+    {
+      "K": 3,
+      "case": "empty_and_pure_bypass",
+      "counters": {
+        "direct": 3,
+        "direct_pour": 3,
+        "direct_with_live_stock": 1,
+        "half_creates": 2,
+        "half_releases": 2,
+        "left_wall": 12,
+        "mixed": 4,
+        "mixed_pour": 4,
+        "odd_visits": 4,
+        "ready_one_seen": 0,
+        "recharge": 2,
+        "reset_wall": 2,
+        "right_create_wall": 10,
+        "right_release_wall": 2,
+        "serve": 7,
+        "stock_max_live": 2,
+        "whole_visits": 8
+      },
+      "last_stock": [
+        0,
+        0,
+        0
+      ],
+      "operation_sha256": "42b3d7e273efb6b666176948a19a03f28b01f3611f1f9f835c91efba091ca137",
+      "proof": {
+        "H": 7,
+        "M": 4,
+        "V": 7,
+        "conservative_O": 83,
+        "end_units": 0,
+        "ops": 40,
+        "walls": 26
+      },
+      "trace_sha256": "a51090767d1af0378a635b791a8ecd245bce132cb50ef2e859bcfcc5031b4ddd"
+    },
+    {
+      "K": 20,
+      "case": "mixed_caps_and_bypass",
+      "counters": {
+        "direct": 14,
+        "direct_pour": 14,
+        "direct_with_live_stock": 13,
+        "half_creates": 13,
+        "half_releases": 7,
+        "left_wall": 67,
+        "mixed": 16,
+        "mixed_pour": 20,
+        "odd_visits": 20,
+        "ready_one_seen": 0,
+        "recharge": 9,
+        "reset_wall": 21,
+        "right_create_wall": 65,
+        "right_release_wall": 7,
+        "serve": 30,
+        "stock_max_live": 11,
+        "whole_visits": 38
+      },
+      "last_stock": [
+        0,
+        0,
+        0,
+        0,
+        14,
+        10,
+        9,
+        2,
+        7,
+        7,
+        3,
+        17,
+        16,
+        13,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "operation_sha256": "ed54f5beec3463ea5aa8141dbab49a77c5a22113719367ce1e879c5719198c98",
+      "proof": {
+        "H": 30,
+        "M": 16,
+        "V": 34,
+        "conservative_O": 360,
+        "end_units": 128,
+        "ops": 224,
+        "walls": 160
+      },
+      "trace_sha256": "df72ba6b33abdd92f2bdd0506607f4e69bcadb4014ad0b7c555740526a490f3b"
+    }
+  ],
+  "clock_or_real_inputs": false,
+  "delivered_total": 108,
+  "fixture": "artificial only",
+  "negative_no_wrap": "no-wrap: color=0, demand=17, ready=16",
+  "negative_replay": [
+    {
+      "fault": "eager_draw",
+      "reason": "split second color after first reaches the collector",
+      "replay_rejected": "delivery mismatch at index 0: {0: Fraction(119, 120), 1: Fraction(31, 1)} != {0: 1, 1: 31}"
+    },
+    {
+      "fault": "unisolated_split",
+      "reason": "omit isolation of the tail neighbor from the collector",
+      "replay_rejected": "delivery mismatch at index 0: {0: Fraction(7200, 3721), 1: Fraction(1950, 61)} != {0: 1, 1: 31}"
+    }
+  ],
+  "operation_upper_H1000_K20": 17060,
+  "subunit_denominator": 32,
+  "tested": [
+    "odd_pair_cycles",
+    "half_held_through_even",
+    "right_only_then_reload",
+    "all_twenty_retained",
+    "empty_and_pure_bypass",
+    "mixed_caps_and_bypass"
+  ]
+}
