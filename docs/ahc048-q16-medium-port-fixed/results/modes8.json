@@ -1,0 +1,156 @@
+[
+  {
+    "case": "K0-T0-D0",
+    "input_sha": "1088901f2811f6d3ef9675d3fe1c7003695df40b5b124d06290488316ae4627c",
+    "scope": "active",
+    "output_sha": {
+      "A": "36a9f9098e618589342903d31c9ab42d6fbd9a3f175dee1f00bb6aba03116bbe",
+      "B": "36a9f9098e618589342903d31c9ab42d6fbd9a3f175dee1f00bb6aba03116bbe",
+      "D": "81c416b8213e7b86b4908d159758dde94d481acc1398e7e691ee3e3b96835e26"
+    },
+    "scores": {
+      "A": 133654,
+      "B": 133654,
+      "D": 71654
+    },
+    "select": true,
+    "q16": {
+      "P": "19",
+      "B": "19",
+      "V": "1007",
+      "O": "9587",
+      "score": "71654",
+      "recipe": "4377015427569082745",
+      "output": "11551061533788761730",
+      "charge": "4141808"
+    }
+  },
+  {
+    "case": "K2-T0-D1",
+    "input_sha": "5ddb8006211171ee3a70fc9faf0e61cbbbacea2eeca1af35a67d0ced7643b566",
+    "scope": "active",
+    "output_sha": {
+      "A": "0adc7207462e4e74cf44e19d4a6b90319dd2175d26e0a1ce1bb15f8eacf824b2",
+      "B": "0adc7207462e4e74cf44e19d4a6b90319dd2175d26e0a1ce1bb15f8eacf824b2",
+      "D": "faea960ddc3fdb60f519a076701295f4e7a709accf3bc1e6ee2e31edd167c1d0"
+    },
+    "scores": {
+      "A": 64801,
+      "B": 64801,
+      "D": 60165
+    },
+    "select": true,
+    "q16": {
+      "P": "22",
+      "B": "22",
+      "V": "1006",
+      "O": "9571",
+      "score": "60165",
+      "recipe": "17048634995690151894",
+      "output": "11126600189220695909",
+      "charge": "7703662"
+    }
+  },
+  {
+    "case": "off-short",
+    "input_sha": "b01a8bc64ea1ca3f82a4378d008a4862a912f59fa4fb5e08c7e06c3214932919",
+    "scope": "off",
+    "output_sha": {
+      "A": "42847497100f75852ed6a88e0ebffab35958b9140a761bb852c4287d4542aa66",
+      "B": "42847497100f75852ed6a88e0ebffab35958b9140a761bb852c4287d4542aa66",
+      "D": "42847497100f75852ed6a88e0ebffab35958b9140a761bb852c4287d4542aa66"
+    },
+    "scores": {
+      "A": 115216,
+      "B": 115216,
+      "D": 115216
+    },
+    "select": false,
+    "q16": null
+  },
+  {
+    "case": "off-above-guarantee",
+    "input_sha": "1589616fa9bb75631cc4b12323bed8889c87e340be9895190f376a2f7e8bdc9e",
+    "scope": "off",
+    "output_sha": {
+      "A": "08970ce5a548bf15431196fd65334355c72b7f091b7105e6e7a3efea0be118ec",
+      "B": "08970ce5a548bf15431196fd65334355c72b7f091b7105e6e7a3efea0be118ec",
+      "D": "08970ce5a548bf15431196fd65334355c72b7f091b7105e6e7a3efea0be118ec"
+    },
+    "scores": {
+      "A": 248573,
+      "B": 248573,
+      "D": 248573
+    },
+    "select": false,
+    "q16": null
+  },
+  {
+    "case": "off-mid-K",
+    "input_sha": "7e4d7003ead26f8bf2b3a48005f7ae6731d3dff74125840e5071927934e29c8b",
+    "scope": "off",
+    "output_sha": {
+      "A": "48b0f1fa2e865e5d1903a3775a6cc7e05af3d891793c83016f50af738911198b",
+      "B": "48b0f1fa2e865e5d1903a3775a6cc7e05af3d891793c83016f50af738911198b",
+      "D": "48b0f1fa2e865e5d1903a3775a6cc7e05af3d891793c83016f50af738911198b"
+    },
+    "scores": {
+      "A": 235678,
+      "B": 235678,
+      "D": 235678
+    },
+    "select": false,
+    "q16": null
+  },
+  {
+    "case": "off-K6-active",
+    "input_sha": "909e3870bef3223bdc139ea60096334fbfb36fcee9f62117811d0070e1a5c3b6",
+    "scope": "off",
+    "output_sha": {
+      "A": "88a91e15ff73fff582aba43334087378c026129c2e3b0246e1f26d14108e855b",
+      "B": "88a91e15ff73fff582aba43334087378c026129c2e3b0246e1f26d14108e855b",
+      "D": "88a91e15ff73fff582aba43334087378c026129c2e3b0246e1f26d14108e855b"
+    },
+    "scores": {
+      "A": 36853,
+      "B": 36853,
+      "D": 36853
+    },
+    "select": false,
+    "q16": null
+  },
+  {
+    "case": "K4-old-on",
+    "input_sha": "b2dc1ab245b140f05ee2d28e9fb54105bb7d009172b81bdd6c4ee8e24d604d71",
+    "scope": "off",
+    "output_sha": {
+      "A": "1a435292cc4fb30b14c945e72c2a0aa5ad27f5d8a397b7b3cb15c74ecf57d649",
+      "B": "1a435292cc4fb30b14c945e72c2a0aa5ad27f5d8a397b7b3cb15c74ecf57d649",
+      "D": "1a435292cc4fb30b14c945e72c2a0aa5ad27f5d8a397b7b3cb15c74ecf57d649"
+    },
+    "scores": {
+      "A": 73111,
+      "B": 73111,
+      "D": 73111
+    },
+    "select": false,
+    "q16": null
+  },
+  {
+    "case": "K5-old-on",
+    "input_sha": "c241ea71399f36593eb82ce4a25fefb49b41265128b3154052ddd60c326047ff",
+    "scope": "off",
+    "output_sha": {
+      "A": "93ad715246228d1258d5413368bc69076f4164e6b1d7ac3a7d94f480ae9dbba1",
+      "B": "93ad715246228d1258d5413368bc69076f4164e6b1d7ac3a7d94f480ae9dbba1",
+      "D": "93ad715246228d1258d5413368bc69076f4164e6b1d7ac3a7d94f480ae9dbba1"
+    },
+    "scores": {
+      "A": 33755,
+      "B": 33755,
+      "D": 33755
+    },
+    "select": false,
+    "q16": null
+  }
+]
