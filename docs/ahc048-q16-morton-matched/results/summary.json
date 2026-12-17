@@ -1,0 +1,521 @@
+{
+  "expected_cases": 33,
+  "expected_arms": 99,
+  "processed": 33,
+  "processed_main": 27,
+  "processed_off": 6,
+  "all_status": {
+    "A": {
+      "ok": 33
+    },
+    "B": {
+      "ok": 33
+    },
+    "D": {
+      "ok": 33
+    }
+  },
+  "protocol_errors": [],
+  "pair_main": {
+    "A": {
+      "valid": 27,
+      "wins": 26,
+      "ties": 1,
+      "losses": 0,
+      "absolute_gain": 1730781,
+      "gain_without_max": 1609205,
+      "ratio_without_max": "583908413723822672403791334636263373427322426176318079333813360808571280816604807281332934139837262894101366919/54215468389515042512810496339875216041178425810246033750974348072608723559530126218902942281113360253468365728",
+      "med": "18738/41071",
+      "worst": "0",
+      "med_float": 0.45623432592340096,
+      "worst_float": 0.0,
+      "max_bad_ids": [
+        "K2-T2-D2"
+      ]
+    },
+    "B": {
+      "valid": 27,
+      "wins": 26,
+      "ties": 1,
+      "losses": 0,
+      "absolute_gain": 1731795,
+      "gain_without_max": 1610219,
+      "ratio_without_max": "27447192140353620315866087488880528749742564422456373264428328428945526504052119371269277825114580027188591/2547993582026053486949500332251387003598149849293751493347339576331785108087690579428010555116617659881632",
+      "med": "18738/41071",
+      "worst": "0",
+      "med_float": 0.45623432592340096,
+      "worst_float": 0.0,
+      "max_bad_ids": [
+        "K2-T2-D2"
+      ]
+    }
+  },
+  "pair_layers": {
+    "K0": {
+      "A": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 619940,
+        "gain_without_max": 498364,
+        "ratio_without_max": "4102775186058745886220980352312190316429/1278884491865076233360002635839472789069",
+        "med": "39461/85877",
+        "worst": "14587/88069",
+        "med_float": 0.45950603770508985,
+        "worst_float": 0.1656314934880605,
+        "max_bad_ids": [
+          "K0-T2-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 620954,
+        "gain_without_max": 499378,
+        "ratio_without_max": "385873437538700048228704098304154057/120208847187791046701895522585170922",
+        "med": "39461/85877",
+        "worst": "14587/88069",
+        "med_float": 0.45950603770508985,
+        "worst_float": 0.1656314934880605,
+        "max_bad_ids": [
+          "K0-T2-D1"
+        ]
+      }
+    },
+    "K1": {
+      "A": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 567348,
+        "gain_without_max": 478314,
+        "ratio_without_max": "2720086895874726944110660052543325983/865780819454558224549764902351753865",
+        "med": "30682/72583",
+        "worst": "26521/94139",
+        "med_float": 0.42271606298995634,
+        "worst_float": 0.2817217093871828,
+        "max_bad_ids": [
+          "K1-T2-D0"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 567348,
+        "gain_without_max": 478314,
+        "ratio_without_max": "2720086895874726944110660052543325983/865780819454558224549764902351753865",
+        "med": "30682/72583",
+        "worst": "26521/94139",
+        "med_float": 0.42271606298995634,
+        "worst_float": 0.2817217093871828,
+        "max_bad_ids": [
+          "K1-T2-D0"
+        ]
+      }
+    },
+    "K2": {
+      "A": {
+        "valid": 9,
+        "wins": 8,
+        "ties": 1,
+        "losses": 0,
+        "absolute_gain": 543493,
+        "gain_without_max": 429799,
+        "ratio_without_max": "16895467010852963503928393365161/5134772524434626676040970703328",
+        "med": "61293/130484",
+        "worst": "0",
+        "med_float": 0.46973575304251863,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K2-T2-D2"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 8,
+        "ties": 1,
+        "losses": 0,
+        "absolute_gain": 543493,
+        "gain_without_max": 429799,
+        "ratio_without_max": "16895467010852963503928393365161/5134772524434626676040970703328",
+        "med": "61293/130484",
+        "worst": "0",
+        "med_float": 0.46973575304251863,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K2-T2-D2"
+        ]
+      }
+    },
+    "T0": {
+      "A": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 758386,
+        "gain_without_max": 636810,
+        "ratio_without_max": "5658914876854777999617957486208397293/1424960959865585302271707461515696760",
+        "med": "23788/44639",
+        "worst": "48317/141951",
+        "med_float": 0.5328972423217366,
+        "worst_float": 0.34037801776669413,
+        "max_bad_ids": [
+          "K1-T0-D0"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 757913,
+        "gain_without_max": 636337,
+        "ratio_without_max": "121771066108703863446895785749033393/30677227725355170459047287553451960",
+        "med": "23788/44639",
+        "worst": "48317/141951",
+        "med_float": 0.5328972423217366,
+        "worst_float": 0.34037801776669413,
+        "max_bad_ids": [
+          "K1-T0-D0"
+        ]
+      }
+    },
+    "T1": {
+      "A": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 633277,
+        "gain_without_max": 537040,
+        "ratio_without_max": "1136473357946109527908471936565135616817/314262793704973176906866515135968232260",
+        "med": "62811/136441",
+        "worst": "61786/158573",
+        "med_float": 0.46035282649643433,
+        "worst_float": 0.38963758016812444,
+        "max_bad_ids": [
+          "K0-T1-D0"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 634764,
+        "gain_without_max": 537040,
+        "ratio_without_max": "1136473357946109527908471936565135616817/314262793704973176906866515135968232260",
+        "med": "62811/136441",
+        "worst": "61786/158573",
+        "med_float": 0.46035282649643433,
+        "worst_float": 0.38963758016812444,
+        "max_bad_ids": [
+          "K0-T1-D0"
+        ]
+      }
+    },
+    "T2": {
+      "A": {
+        "valid": 9,
+        "wins": 8,
+        "ties": 1,
+        "losses": 0,
+        "absolute_gain": 339118,
+        "gain_without_max": 268358,
+        "ratio_without_max": "7310169748247021744139521148197107/3365652304165200069187410102016416",
+        "med": "52387/162751",
+        "worst": "0",
+        "med_float": 0.32188435094100804,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K2-T2-D2"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 8,
+        "ties": 1,
+        "losses": 0,
+        "absolute_gain": 339118,
+        "gain_without_max": 268358,
+        "ratio_without_max": "7310169748247021744139521148197107/3365652304165200069187410102016416",
+        "med": "52387/162751",
+        "worst": "0",
+        "med_float": 0.32188435094100804,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K2-T2-D2"
+        ]
+      }
+    },
+    "D0": {
+      "A": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 446737,
+        "gain_without_max": 382097,
+        "ratio_without_max": "3150754104974319348582006652107975877403/1036157726074421419701741336269617214151",
+        "med": "3252/7321",
+        "worst": "16829/89189",
+        "med_float": 0.44420161180166645,
+        "worst_float": 0.18868918812858088,
+        "max_bad_ids": [
+          "K0-T2-D0"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 446264,
+        "gain_without_max": 381624,
+        "ratio_without_max": "174316313534566926757944598056771888863/57360572726853862799624972168805257154",
+        "med": "3252/7321",
+        "worst": "16829/89189",
+        "med_float": 0.44420161180166645,
+        "worst_float": 0.18868918812858088,
+        "max_bad_ids": [
+          "K0-T2-D0"
+        ]
+      }
+    },
+    "D1": {
+      "A": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 608627,
+        "gain_without_max": 512390,
+        "ratio_without_max": "13869234661994240799665029530390806245/3940469745161218445088007086139937376",
+        "med": "61293/130484",
+        "worst": "14587/88069",
+        "med_float": 0.46973575304251863,
+        "worst_float": 0.1656314934880605,
+        "max_bad_ids": [
+          "K0-T2-D1"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 9,
+        "ties": 0,
+        "losses": 0,
+        "absolute_gain": 610114,
+        "gain_without_max": 512390,
+        "ratio_without_max": "30309671402130109444285294272516149/8602208577890236164116068023610464",
+        "med": "61293/130484",
+        "worst": "14587/88069",
+        "med_float": 0.46973575304251863,
+        "worst_float": 0.1656314934880605,
+        "max_bad_ids": [
+          "K0-T2-D1"
+        ]
+      }
+    },
+    "D2": {
+      "A": {
+        "valid": 9,
+        "wins": 8,
+        "ties": 1,
+        "losses": 0,
+        "absolute_gain": 675417,
+        "gain_without_max": 553841,
+        "ratio_without_max": "1518625636281167279437970380982083/484614393297189939662947560519390",
+        "med": "35380/80811",
+        "worst": "0",
+        "med_float": 0.4378116840529136,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K2-T2-D2"
+        ]
+      },
+      "B": {
+        "valid": 9,
+        "wins": 8,
+        "ties": 1,
+        "losses": 0,
+        "absolute_gain": 675417,
+        "gain_without_max": 553841,
+        "ratio_without_max": "1518625636281167279437970380982083/484614393297189939662947560519390",
+        "med": "35380/80811",
+        "worst": "0",
+        "med_float": 0.4378116840529136,
+        "worst_float": 0.0,
+        "max_bad_ids": [
+          "K2-T2-D2"
+        ]
+      }
+    }
+  },
+  "pair_off": {
+    "A": {
+      "valid": 6,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "absolute_gain": 0,
+      "gain_without_max": 0,
+      "ratio_without_max": "0",
+      "med": "0",
+      "worst": "0",
+      "med_float": 0.0,
+      "worst_float": 0.0,
+      "max_bad_ids": [
+        "off-short",
+        "off-between",
+        "off-at-24k",
+        "off-long",
+        "off-mid-K",
+        "off-K6"
+      ]
+    },
+    "B": {
+      "valid": 6,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "absolute_gain": 0,
+      "gain_without_max": 0,
+      "ratio_without_max": "0",
+      "med": "0",
+      "worst": "0",
+      "med_float": 0.0,
+      "worst_float": 0.0,
+      "max_bad_ids": [
+        "off-short",
+        "off-between",
+        "off-at-24k",
+        "off-long",
+        "off-mid-K",
+        "off-K6"
+      ]
+    }
+  },
+  "complete_candidate": {
+    "B": 27,
+    "D": 27
+  },
+  "selected": 26,
+  "max_wall_ns": {
+    "A": 2393404479,
+    "B": 2390069101,
+    "D": 2390108656
+  },
+  "pass_gate": true,
+  "grid_completion": {
+    "arms": {
+      "B": {
+        "denominator": 27,
+        "processed": 27,
+        "complete": 27,
+        "high_K_complete": 18,
+        "high_K_selected": 0,
+        "high_K_denominator": 18,
+        "high_K_processed": 18,
+        "phase_stops": {
+          "complete": 27
+        },
+        "by_K": {
+          "K0": {
+            "n": 9,
+            "complete": 9,
+            "chosen": 0
+          },
+          "K1": {
+            "n": 9,
+            "complete": 9,
+            "chosen": 0
+          },
+          "K2": {
+            "n": 9,
+            "complete": 9,
+            "chosen": 0
+          }
+        },
+        "grid_counters": {
+          "grid_init": 1895859,
+          "grid_count": 2261214,
+          "grid_prefix": 884736,
+          "grid_scatter": 2261214,
+          "grid_merge": 168808,
+          "grid_tile": 39464,
+          "grid_tile_points": 888244,
+          "grid_occupied": 141906,
+          "grid_max_leaf": 3198,
+          "grid_box": 1375148,
+          "grid_visit": 221162,
+          "grid_leaves": 57859,
+          "grid_tile_test": 57678,
+          "grid_tile_pruned": 10556,
+          "grid_point": 2336225,
+          "grid_equal_pruned": 0,
+          "grid_coincident": 32
+        }
+      },
+      "D": {
+        "denominator": 27,
+        "processed": 27,
+        "complete": 27,
+        "high_K_complete": 18,
+        "high_K_selected": 17,
+        "high_K_denominator": 18,
+        "high_K_processed": 18,
+        "phase_stops": {
+          "complete": 27
+        },
+        "by_K": {
+          "K0": {
+            "n": 9,
+            "complete": 9,
+            "chosen": 9
+          },
+          "K1": {
+            "n": 9,
+            "complete": 9,
+            "chosen": 9
+          },
+          "K2": {
+            "n": 9,
+            "complete": 9,
+            "chosen": 8
+          }
+        },
+        "grid_counters": {
+          "grid_init": 1895859,
+          "grid_count": 2261214,
+          "grid_prefix": 884736,
+          "grid_scatter": 2261214,
+          "grid_merge": 168808,
+          "grid_tile": 39464,
+          "grid_tile_points": 888244,
+          "grid_occupied": 141906,
+          "grid_max_leaf": 3198,
+          "grid_box": 1375148,
+          "grid_visit": 221162,
+          "grid_leaves": 57859,
+          "grid_tile_test": 57678,
+          "grid_tile_pruned": 10556,
+          "grid_point": 2336225,
+          "grid_equal_pruned": 0,
+          "grid_coincident": 32
+        }
+      }
+    },
+    "required_in_each_high_K": 15,
+    "throughput_signal": true
+  },
+  "formal_opened": false,
+  "manifest_sha": "44ebf3642596bfea563d77db9032dfb82a4873322c76a78f1d4d27b9f50203e0",
+  "register_sha": "d3e92ea3ddd9ef06d431636c8b681dfe8ecc995945deb92cd4de1d97a0c21501"
+}
