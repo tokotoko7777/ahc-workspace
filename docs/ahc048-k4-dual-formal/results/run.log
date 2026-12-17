@@ -1,0 +1,179 @@
+stage/K4_DUAL_FORMAL_PROTOCOL.md: OK
+stage/k4_dual_formal_run.py: OK
+stage/k4_dual_formal_audit.py: OK
+stage/k4_dual_formal_solo_plan.py: OK
+stage/run_k4_dual_formal.sh: OK
+stage/replay.py: OK
+stage/replay_bits.py: OK
+stage/cases.py: OK
+stage/k4-guard-v3-frozen.sha256: OK
+run/k4_dual.cpp: OK
+bin/k4_dual: OK
+official/tools/target/release/vis: OK
+official/tools/target/release/gen: OK
+run/render-formal/archive/seeds: OK
+run/render-formal/archive/inputs: OK
+run/render-formal/archive/scores: OK
+run/render-formal/archive/ranks: OK
+run/render-formal/verified-cases.csv: OK
+run/render-formal/gen-current.csv: OK
+run/render-formal/scored/audit.json: OK
+run/render-formal/scored/audit-0000.csv: OK
+run/render-formal/scored/audit-0100.csv: OK
+run/render-formal/scored/audit-0200.csv: OK
+run/render-formal/scored/audit-0300.csv: OK
+run/render-formal/scored/audit-0400.csv: OK
+run/render-formal/scored/audit-0500.csv: OK
+run/render-formal/scored/audit-0600.csv: OK
+run/render-formal/scored/audit-0700.csv: OK
+run/render-formal/scored/audit-0800.csv: OK
+run/render-formal/scored/audit-0900.csv: OK
+run/render-formal/scored/audit-1000.csv: OK
+run/render-formal/scored/audit-1100.csv: OK
+run/render-formal/scored/audit-1200.csv: OK
+run/render-formal/scored/audit-1300.csv: OK
+run/render-formal/scored/audit-1400.csv: OK
+run/render-formal/scored/audit-1500.csv: OK
+run/render-formal/scored/audit-1600.csv: OK
+run/render-formal/scored/audit-1700.csv: OK
+run/render-formal/scored/audit-1800.csv: OK
+run/render-formal/scored/audit-1900.csv: OK
+run/k4-dual-formal-prereg/solo9.csv: OK
+run/k4-dual-formal-solo-boundary/meta.csv: OK
+run/k4-dual-formal-solo-eligible/meta.csv: OK
+run/k4-dual-formal-solo-short/meta.csv: OK
+run/k4-dual-formal-solo-edge/meta.csv: OK
+run/k4-dual-formal-solo-k20/meta.csv: OK
+run/k4-dual-formal-solo-boundary/seeds.txt: OK
+run/k4-dual-formal-solo-eligible/seeds.txt: OK
+run/k4-dual-formal-solo-short/seeds.txt: OK
+run/k4-dual-formal-solo-edge/seeds.txt: OK
+run/k4-dual-formal-solo-k20/seeds.txt: OK
+run/k4-dual-formal-solo-boundary/in/0000.txt: OK
+run/k4-dual-formal-solo-boundary/in/0001.txt: OK
+run/k4-dual-formal-solo-boundary/in/0002.txt: OK
+run/k4-dual-formal-solo-eligible/in/0000.txt: OK
+run/k4-dual-formal-solo-eligible/in/0001.txt: OK
+run/k4-dual-formal-solo-eligible/in/0002.txt: OK
+run/k4-dual-formal-solo-short/in/0000.txt: OK
+run/k4-dual-formal-solo-edge/in/0000.txt: OK
+run/k4-dual-formal-solo-k20/in/0000.txt: OK
+run/k4-guard-v3/summary.json: OK
+run/k4-guard-v3/audit_readback.json: OK
+2026-12-17T17:00:18+09:00
+{
+  "n": 2000,
+  "public_rows": 1205,
+  "public_original_winner": [
+    "montplusa",
+    1129730769846
+  ],
+  "old114_abs": 345698375,
+  "old114_relative": 235398547610,
+  "old114_rank": 114,
+  "archive_sha": {
+    "seeds": "e93b5367e87f49c8fe325dbeb0f8daa331d23481c1eb533ff032c7978e39ae04",
+    "inputs": "c4064cc9e3d27cf176f1b3d14ab610a9c4834b51d0998b76858738c479c8447d",
+    "scores": "94707ef0dc8cdf6d2fac510234b75854a6f5b1aff78687d4210d00d9a23ab715",
+    "ranks": "f508689778e04cca6609c574c666ef7087a53449580666b782b72afe030a81ac",
+    "ordered_inputs": "3d91fa81c7754e84a9be15f1eadae75f1d60ee32d28bc4d9ac50bf1a3dc97408"
+  },
+  "eligible": 76,
+  "one_old_column": "new_abs_valid from previous audit blocks"
+}
+2026-12-17T17:00:20+09:00
+cpu 6 9 / 9
+{
+  "n": 9,
+  "valid": 9,
+  "max_wall": 2.360206617,
+  "max_cpu": 2.34597,
+  "max_rss_child_kib": 15348,
+  "pass": true
+}
+2026-12-17T17:00:42+09:00
+cpu 5 25 / 285
+cpu 1 25 / 286
+cpu 3 25 / 286
+cpu 4 25 / 286
+cpu 6 25 / 285
+cpu 2 25 / 286
+cpu 0 25 / 286
+cpu 1 50 / 286
+cpu 5 50 / 285
+cpu 6 50 / 285
+cpu 3 50 / 286
+cpu 4 50 / 286
+cpu 0 50 / 286
+cpu 2 50 / 286
+cpu 1 75 / 286
+cpu 5 75 / 285
+cpu 6 75 / 285
+cpu 4 75 / 286
+cpu 3 75 / 286
+cpu 0 75 / 286
+cpu 2 75 / 286
+cpu 5 100 / 285
+cpu 1 100 / 286
+cpu 6 100 / 285
+cpu 3 100 / 286
+cpu 4 100 / 286
+cpu 0 100 / 286
+cpu 2 100 / 286
+cpu 5 125 / 285
+cpu 1 125 / 286
+cpu 6 125 / 285
+cpu 3 125 / 286
+cpu 0 125 / 286
+cpu 4 125 / 286
+cpu 2 125 / 286
+cpu 5 150 / 285
+cpu 1 150 / 286
+cpu 6 150 / 285
+cpu 3 150 / 286
+cpu 0 150 / 286
+cpu 4 150 / 286
+cpu 2 150 / 286
+cpu 5 175 / 285
+cpu 1 175 / 286
+cpu 6 175 / 285
+cpu 0 175 / 286
+cpu 3 175 / 286
+cpu 4 175 / 286
+cpu 2 175 / 286
+cpu 5 200 / 285
+cpu 1 200 / 286
+cpu 6 200 / 285
+cpu 3 200 / 286
+cpu 0 200 / 286
+cpu 4 200 / 286
+cpu 2 200 / 286
+cpu 5 225 / 285
+cpu 1 225 / 286
+cpu 3 225 / 286
+cpu 0 225 / 286
+cpu 6 225 / 285
+cpu 4 225 / 286
+cpu 2 225 / 286
+cpu 5 250 / 285
+cpu 1 250 / 286
+cpu 0 250 / 286
+cpu 6 250 / 285
+cpu 3 250 / 286
+cpu 2 250 / 286
+cpu 4 250 / 286
+cpu 5 275 / 285
+cpu 1 275 / 286
+cpu 0 275 / 286
+cpu 3 275 / 286
+cpu 6 275 / 285
+cpu 2 275 / 286
+cpu 4 275 / 286
+cpu 5 285 / 285
+cpu 6 285 / 285
+cpu 1 286 / 286
+cpu 0 286 / 286
+cpu 3 286 / 286
+cpu 2 286 / 286
+cpu 4 286 / 286
+2026-12-17T17:12:21+09:00

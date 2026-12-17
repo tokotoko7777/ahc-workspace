@@ -1,0 +1,15 @@
+--- stage/k4_dual_formal_audit.py	2026-12-17 16:59:16.242867004 +0900
++++ stage/k4_dual_formal_audit_recovery.py	2026-12-17 17:12:54.537891504 +0900
+@@ -117,9 +117,9 @@
+     leader=max(scores,key=scores.get)
+     o=all_rel(old,joint);s=all_rel(new,joint)
+     rnk=lambda s:1+sum(x>s for x in scores.values())
+-    for r,m,a,b in zip(rows,joint,old,new,strict=True):
+-        r.update(joint_min=m,old114_joint_relative=R(a,m),new_joint_relative=R(b,m),
+-                 archive_winner_joint_relative=R(r['archive_leader_cost'],m),absolute_gain=a-b if b>0 else '')
++    for r,m,cost_old,cost_new in zip(rows,joint,old,new,strict=True):
++        r.update(joint_min=m,old114_joint_relative=R(cost_old,m),new_joint_relative=R(cost_new,m),
++                 archive_winner_joint_relative=R(r['archive_leader_cost'],m),absolute_gain=cost_old-cost_new if cost_new>0 else '')
+     def stats(g):
+         dx=[r['old114_abs']-r['new_abs_valid'] for r in g if r['new_abs_valid']>0]
+         dr=[r['new_joint_relative']-r['old114_joint_relative'] for r in g]

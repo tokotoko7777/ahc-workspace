@@ -1,0 +1,13 @@
+diff --git a/run/k4_dual.cpp b/artifacts/k4-dual-formal-delivery/submit.cpp
+index ec37c47..155296e 100644
+--- a/run/k4_dual.cpp
++++ b/artifacts/k4-dual-formal-delivery/submit.cpp
+@@ -2207,7 +2207,7 @@ int main(int argc,char**argv) {
+     const int work=argc>=3?atoi(argv[2]):0;
+     assert(work>=0);
+     const auto prefix=argc==4?std::string(argv[3]):std::string{};
+-    const std::string choice=argc==1?"render":argv[1];
++    const std::string choice=argc==1?"dual-portfolio":argv[1];
+     const int dual=choice=="dual-shadow"?1:choice=="dual19"?2:choice=="dual-portfolio"?3:choice=="dual-probe19"?4:choice=="dual-probe38"?5:0;
+     const std::string mode=dual?"render":choice;
+     assert(mode=="old"||mode=="shadow"||mode=="render");

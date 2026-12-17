@@ -1,0 +1,13 @@
+Frozen stage/k4_dual_formal_audit.py in run_k4_dual_formal.sh: A log from command session
+At 2026-12-17 17:12:21 JST all seven workers and their CSVs finished (2,000).
+The subsequent audit raised AttributeError: 'int' object has no attribute 'batch'
+at output(a.batch/'audit-cases.csv',rows), line 150.
+The same function used the name 'a' as both argparse Namespace and old cost in
+'for r,m,a,b in zip(rows,joint,old,new,strict=True):'. Preflight branch returns
+before this loop and was unaffected. No solver invocation, score, input or
+official/independent scoring log was changed. Re-executed only postprocessing
+using the isolated var rename in audit-recovery.diff. The original freeze and
+its script remain intact. Presence of run.json with all seven exit 0, matching
+all raw SHA and independent divmod readback demonstrate complete collection.
+The wrapper's trailing lock-end stamp was not executed under set -e; direct
+try-lock succeeded at 17:12:54 JST after it exited.
