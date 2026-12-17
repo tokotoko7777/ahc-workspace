@@ -1,0 +1,91 @@
+{
+  "guard_short": false,
+  "arms": {
+    "q19-prefix15": {
+      "q": 19,
+      "capacity": 15,
+      "body_spine": 6,
+      "P": 2,
+      "B_need": 2,
+      "O_at_P": 10,
+      "Dmin": 2,
+      "V": 2,
+      "ending_q_units": 0,
+      "full_lots": 2,
+      "chunks": 4,
+      "E": 0.0,
+      "math_err_round": [
+        0,
+        0
+      ],
+      "material_cost": 0,
+      "absolute_interval": [
+        1,
+        1
+      ],
+      "O": 10,
+      "plan_counts_ok": true,
+      "status": "planned",
+      "output_sha": "0c44a90987a4b4964411b267d5d81413fe0810add16ef7de36390fff5e206103"
+    },
+    "q24-full15": {
+      "q": 24,
+      "capacity": 15,
+      "body_spine": 6,
+      "P": 2,
+      "B_need": 2,
+      "O_at_P": 10,
+      "Dmin": 2,
+      "V": 2,
+      "ending_q_units": 0,
+      "full_lots": 2,
+      "chunks": 4,
+      "E": 0.005833333333333334,
+      "math_err_round": [
+        58,
+        58
+      ],
+      "material_cost": 0,
+      "absolute_interval": [
+        59,
+        59
+      ],
+      "O": 10,
+      "plan_counts_ok": true,
+      "status": "planned",
+      "output_sha": "010e17a98f983689b83fdb4e34073d88e0b81e9f29fc904c288ea3569d27f282"
+    },
+    "q19-native20": {
+      "q": 19,
+      "capacity": 20,
+      "body_spine": 0,
+      "P": 2,
+      "B_need": 2,
+      "O_at_P": 10,
+      "Dmin": 2,
+      "V": 2,
+      "ending_q_units": 0,
+      "full_lots": 2,
+      "chunks": 4,
+      "E": 0.0,
+      "math_err_round": [
+        0,
+        0
+      ],
+      "material_cost": 0,
+      "absolute_interval": [
+        1,
+        1
+      ],
+      "O": 10,
+      "plan_counts_ok": true,
+      "status": "planned",
+      "uses_output_of": "q19-prefix15",
+      "output_sha": "0c44a90987a4b4964411b267d5d81413fe0810add16ef7de36390fff5e206103"
+    }
+  },
+  "tapes_sha": {
+    "19": "56f40f8d76d0e001744d60ff7017ad3a8ac857c5cda43b29f1c5cc6ee12249ee",
+    "24": "1ba4bd74efea1cf9457336292ebdefac192baa19fcc16bbf646886a1c3ec0a2f"
+  }
+}

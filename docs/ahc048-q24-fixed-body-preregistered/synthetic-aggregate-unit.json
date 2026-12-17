@@ -1,0 +1,113 @@
+{
+  "main": {
+    "denominator": 16,
+    "processed": 4,
+    "not_inspected": 12,
+    "same_body": {
+      "both": 2,
+      "q19_only": 0,
+      "q24_only": 0,
+      "neither": 2
+    },
+    "whole_board": {
+      "both": 2,
+      "q19_only": 1,
+      "q24_only": 0,
+      "neither": 1
+    },
+    "outcome_reason_counts": {
+      "q19-native20:capacity": 1,
+      "q19-native20:official+integer": 3,
+      "q19-prefix15:capacity": 2,
+      "q19-prefix15:official+integer": 2,
+      "q24-full15:capacity": 2,
+      "q24-full15:official+integer": 2
+    },
+    "both_common_ops19_min_med_max": [
+      40,
+      40,
+      40
+    ],
+    "both_common_ops24_min_med_max": [
+      39,
+      40,
+      41
+    ],
+    "both_common_ops_delta24_minus19": [
+      -1,
+      0,
+      1
+    ],
+    "both_common_material_cost_delta19to24": [
+      0,
+      0,
+      0
+    ],
+    "both_whole_actual_pair": {
+      "pairs": 2,
+      "wins": 1,
+      "ties": 0,
+      "losses": 1
+    },
+    "common_pairs": 2,
+    "pairs_by_band": {
+      "01": 2
+    },
+    "true_q24_wins": 1,
+    "true_q24_ties": 0,
+    "true_q24_losses": 1,
+    "median_relative": 0,
+    "max_adverse_relative": 0.1,
+    "without_best_sum": -0.1,
+    "research_only_oracle_min_of_legal_arms_on_whole_pair": {
+      "pairs": 2,
+      "mean_relative": 0.05
+    },
+    "gate_open": false
+  },
+  "side": {
+    "denominator": 4,
+    "processed": 1,
+    "not_inspected": 3,
+    "same_body": {
+      "both": 0,
+      "q19_only": 0,
+      "q24_only": 0,
+      "neither": 1
+    },
+    "whole_board": {
+      "both": 0,
+      "q19_only": 0,
+      "q24_only": 0,
+      "neither": 1
+    },
+    "outcome_reason_counts": {
+      "q19-native20:capacity": 1,
+      "q19-prefix15:capacity": 1,
+      "q24-full15:capacity": 1
+    },
+    "both_common_ops19_min_med_max": null,
+    "both_common_ops24_min_med_max": null,
+    "both_common_ops_delta24_minus19": null,
+    "both_common_material_cost_delta19to24": null,
+    "both_whole_actual_pair": {
+      "pairs": 0,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    "common_pairs": 0,
+    "pairs_by_band": {},
+    "true_q24_wins": 0,
+    "true_q24_ties": 0,
+    "true_q24_losses": 0,
+    "median_relative": null,
+    "max_adverse_relative": null,
+    "without_best_sum": null,
+    "research_only_oracle_min_of_legal_arms_on_whole_pair": {
+      "pairs": 0,
+      "mean_relative": null
+    },
+    "gate_open": false
+  }
+}
