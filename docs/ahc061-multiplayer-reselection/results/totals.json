@@ -1,0 +1,156 @@
+{
+  "baseline": {
+    "outputs": 63,
+    "max_wall": 1.1603089,
+    "arms": {
+      "old": 3536657,
+      "adapt": 3707983,
+      "strong": 3557352
+    }
+  },
+  "coupling": {
+    "outputs": 144,
+    "max_wall": 0.5900104,
+    "arms": {
+      "both": 2831226,
+      "mixed": 2808665,
+      "greedy": 2723074,
+      "future": 2757018,
+      "cv": 2935773,
+      "cvhalf": 2937592,
+      "cvweak": 2832463,
+      "weak": 2711618
+    }
+  },
+  "front0": {
+    "outputs": 40,
+    "max_wall": 1.1424238,
+    "arms": {
+      "old": 652405,
+      "adapt": 607243,
+      "strong": 655297,
+      "shadow": 655297,
+      "proxy": 655297,
+      "root": 645392,
+      "eps": 688890,
+      "tactic": 640636
+    }
+  },
+  "front12": {
+    "outputs": 40,
+    "max_wall": 1.2689731,
+    "arms": {
+      "old": 1042234,
+      "adapt": 1036377,
+      "strong": 828054,
+      "shadow": 832087,
+      "proxy": 825447,
+      "root": 992046,
+      "eps": 929469,
+      "tactic": 1068953
+    }
+  },
+  "front18": {
+    "outputs": 32,
+    "max_wall": 1.2256032,
+    "arms": {
+      "old": 552668,
+      "adapt": 638010,
+      "strong": 530903,
+      "shadow": 530903,
+      "proxy": 548402,
+      "root": 556065,
+      "eps": 523538,
+      "tactic": 518688
+    }
+  },
+  "front24": {
+    "outputs": 48,
+    "max_wall": 1.2552776,
+    "arms": {
+      "old": 1152630,
+      "adapt": 1140895,
+      "strong": 1239082,
+      "shadow": 1239082,
+      "proxy": 1206926,
+      "root": 1050719,
+      "eps": 1079951,
+      "tactic": 1105954
+    }
+  },
+  "front30": {
+    "outputs": 48,
+    "max_wall": 1.0799928,
+    "arms": {
+      "old": 728893,
+      "adapt": 901591,
+      "strong": 920470,
+      "shadow": 920470,
+      "proxy": 900357,
+      "root": 855571,
+      "eps": 796018,
+      "tactic": 885816
+    }
+  },
+  "front6": {
+    "outputs": 48,
+    "max_wall": 1.2580216,
+    "arms": {
+      "old": 918929,
+      "adapt": 972770,
+      "strong": 1012353,
+      "shadow": 1012353,
+      "proxy": 1001499,
+      "root": 882364,
+      "eps": 1117186,
+      "tactic": 960058
+    }
+  },
+  "initial": {
+    "outputs": 144,
+    "max_wall": 0.6528576,
+    "arms": {
+      "old32": 2768996,
+      "shadow": 2768996,
+      "root": 2817784,
+      "eps": 2783601,
+      "both": 2831226,
+      "frozenlead": 2821458,
+      "reserve": 2739184,
+      "mean": 2833084
+    }
+  },
+  "pilot": {
+    "outputs": 216,
+    "max_wall": 0.9197079,
+    "arms": {
+      "old44": 6462184,
+      "shadow": 6462184,
+      "root": 6813098,
+      "eps": 6857993,
+      "both": 6231027,
+      "frozenlead": 6649648
+    }
+  },
+  "speed": {
+    "outputs": 26,
+    "max_wall": 0.4192431,
+    "arms": {
+      "early": 1880990,
+      "fast": 1880990
+    }
+  },
+  "tactics": {
+    "outputs": 126,
+    "max_wall": 1.155526,
+    "arms": {
+      "both": 2831226,
+      "max": 3276496,
+      "geo": 2742569,
+      "mix": 3053783,
+      "leader": 3117550,
+      "roots": 2729006,
+      "weak": 2808267
+    }
+  }
+}
