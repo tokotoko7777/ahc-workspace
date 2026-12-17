@@ -1,0 +1,575 @@
+{
+  "scope": "pure in-memory artificial designs only; no official input, scoring, compilation or clocks",
+  "directions": [
+    "E",
+    "S",
+    "W",
+    "N"
+  ],
+  "motif": {
+    "walls": [
+      "0,0-0,1",
+      "1,1-1,2"
+    ],
+    "old": "FFRR",
+    "pairBest": "LL",
+    "widerBest": "FLL",
+    "start": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "oldEnd": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        3
+      ]
+    ],
+    "pairEnd": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "widerEnd": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        3
+      ]
+    ]
+  },
+  "open_grid_replays": [
+    {
+      "label": "old_fixed",
+      "code": "FFFMFFFMRFRFRRPRFRFFRRPRFRFFFRRSFFS",
+      "T": 37,
+      "A": 35,
+      "E": 37,
+      "final": [
+        3,
+        2,
+        0
+      ],
+      "cut": false,
+      "sw": [
+        "3,0",
+        "3,2"
+      ],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            2,
+            1,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            2,
+            3,
+            0
+          ]
+        }
+      ],
+      "found": true,
+      "placed": [
+        "3,2"
+      ]
+    },
+    {
+      "label": "new_fixed",
+      "code": "FFFMFFMRFRFRRPRFRFFRRPRFRFFFRRSFFS",
+      "T": 37,
+      "A": 34,
+      "E": 34,
+      "final": [
+        3,
+        2,
+        0
+      ],
+      "cut": false,
+      "sw": [
+        "3,0",
+        "3,2"
+      ],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            2,
+            1,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            2,
+            3,
+            0
+          ]
+        }
+      ],
+      "found": true,
+      "placed": [
+        "3,2"
+      ]
+    },
+    {
+      "label": "new_reroute",
+      "code": "FFFMFFMRFRFRRPRFRFFRRPRFRFFFRRSPS",
+      "T": 37,
+      "A": 33,
+      "E": 34,
+      "final": [
+        3,
+        2,
+        0
+      ],
+      "cut": false,
+      "sw": [
+        "3,0",
+        "3,2"
+      ],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            2,
+            1,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            3,
+            0,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            3,
+            2,
+            0
+          ]
+        }
+      ],
+      "found": true,
+      "placed": [
+        "3,2"
+      ]
+    },
+    {
+      "label": "same_reroute_with_old_macro_cut",
+      "code": "FFFMFFFMRFRFRRPRFRFFRRPRFRFFFRRSPS",
+      "T": 37,
+      "A": 34,
+      "E": 37,
+      "final": [
+        3,
+        3,
+        0
+      ],
+      "cut": true,
+      "sw": [
+        "3,0"
+      ],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            2,
+            1,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            3,
+            0,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            3,
+            3,
+            0
+          ]
+        }
+      ],
+      "found": false,
+      "placed": []
+    },
+    {
+      "label": "same_reroute_with_old_macro_wrong_basket",
+      "code": "FFFMFFFMRFRFRRPRFRFFRRPRFRFFFRRSPS",
+      "T": 38,
+      "A": 34,
+      "E": 38,
+      "final": [
+        3,
+        3,
+        0
+      ],
+      "cut": false,
+      "sw": [
+        "3,0",
+        "3,3"
+      ],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            2,
+            1,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            3,
+            0,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            3,
+            3,
+            0
+          ]
+        }
+      ],
+      "found": false,
+      "placed": [
+        "3,3"
+      ]
+    },
+    {
+      "label": "descendant_original",
+      "code": "FFFMFFFMRFRFRRMPMRFFRFFFRRP",
+      "T": 60,
+      "A": 27,
+      "E": 27,
+      "final": [
+        3,
+        3,
+        0
+      ],
+      "cut": false,
+      "sw": [],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            3,
+            0,
+            0
+          ],
+          "word": "FFF",
+          "end": [
+            3,
+            3,
+            0
+          ]
+        }
+      ],
+      "found": false,
+      "placed": []
+    },
+    {
+      "label": "descendant_replaced",
+      "code": "FFFMFFMRFRFRRMPMRFFRFFFRRP",
+      "T": 60,
+      "A": 26,
+      "E": 24,
+      "final": [
+        3,
+        2,
+        0
+      ],
+      "cut": false,
+      "sw": [],
+      "shots": [
+        {
+          "start": [
+            1,
+            2,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "start": [
+            3,
+            0,
+            0
+          ],
+          "word": "FF",
+          "end": [
+            3,
+            2,
+            0
+          ]
+        }
+      ],
+      "found": false,
+      "placed": []
+    }
+  ],
+  "stronger_nondeletion_motif": {
+    "wallList": [
+      "0,0-0,1",
+      "1,1-1,2"
+    ],
+    "w": "LFRFL",
+    "pair": "LF",
+    "short": "FLF",
+    "pos": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "w_end": [
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "pair_end": [
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "v_end": [
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "allShorterSubseqs": 26
+  }
+}
