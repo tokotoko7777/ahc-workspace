@@ -1,0 +1,134 @@
+{
+  "binary_sha256": "c48bc7826c13d30d77a7922dc5fbae431da1df642a66c4a9202260f5c8c9684c",
+  "input_sha256": "3dfdb7341fef16672c27f0aeaa168685a3a6391efb34edc8489698b618525bbc",
+  "negative": {
+    "empty_serve": {
+      "old_kept": 1,
+      "phase": "integer",
+      "reason": "integer_serve_units"
+    },
+    "head_aliased_hub": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_head_to_bus"
+    },
+    "initial_same_count": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_initial_mismatch"
+    },
+    "nonadjacent": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "nonadjacent_wall"
+    },
+    "not_dry": {
+      "old_kept": 1,
+      "phase": "integer",
+      "reason": "integer_not_dry"
+    },
+    "operation_cap": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "operation_cap"
+    },
+    "out_of_lane": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_wall_off"
+    },
+    "padding": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_padding_off"
+    },
+    "permanent_bus": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_wall_off"
+    },
+    "pour_off": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_pour_off"
+    },
+    "serve_off": {
+      "old_kept": 1,
+      "phase": "topology",
+      "reason": "shape_serve_off"
+    }
+  },
+  "positive": {
+    "cycle_two_gates": {
+      "H": 1,
+      "O": 10,
+      "V": 1,
+      "both_hi": 1,
+      "both_lo": 1,
+      "checked_cells": 4400,
+      "frames": 11,
+      "hub0": 100,
+      "hub_max": 110,
+      "integer_hi": 1,
+      "integer_lo": 1,
+      "join": 2,
+      "neutral_close": 2,
+      "neutral_open": 2,
+      "official": 0,
+      "parsed_hi": 1,
+      "parsed_lo": 1,
+      "split": 2
+    },
+    "saved_mixed6": {
+      "H": 6,
+      "O": 74,
+      "V": 8,
+      "both_hi": 241,
+      "both_lo": 241,
+      "checked_cells": 30000,
+      "frames": 75,
+      "hub0": 100,
+      "hub_max": 129,
+      "integer_hi": 241,
+      "integer_lo": 241,
+      "join": 30,
+      "neutral_close": 0,
+      "neutral_open": 0,
+      "official": 0,
+      "parsed_hi": 241,
+      "parsed_lo": 241,
+      "split": 30
+    },
+    "two_lanes_gray64": {
+      "H": 1,
+      "O": 66,
+      "V": 1,
+      "both_hi": 1,
+      "both_lo": 1,
+      "checked_cells": 26800,
+      "frames": 67,
+      "hub0": 100,
+      "hub_max": 120,
+      "integer_hi": 1,
+      "integer_lo": 1,
+      "join": 27,
+      "neutral_close": 5,
+      "neutral_open": 5,
+      "official": 0,
+      "parsed_hi": 1,
+      "parsed_lo": 1,
+      "split": 27
+    }
+  },
+  "scope": "topology artificial fixed work only, no official or deployment",
+  "total": {
+    "adopted": 0,
+    "neutral_explicit": 4,
+    "official": 0,
+    "old_kept": 11,
+    "positive_control": 1,
+    "positives": 3,
+    "step_frames": 153,
+    "subsets": 64
+  }
+}

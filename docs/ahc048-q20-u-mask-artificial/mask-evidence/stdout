@@ -1,0 +1,15 @@
+CASE saved_mixed6 O=74 V=8 H=6 frames=75 checked_cells=30000 integer_lo=241 integer_hi=241 parsed_lo=241 parsed_hi=241 both_lo=241 both_hi=241 join=30 split=30 neutral_open=0 neutral_close=0 hub0=100 hub_max=129 official=0
+CASE cycle_two_gates O=10 V=1 H=1 frames=11 checked_cells=4400 integer_lo=1 integer_hi=1 parsed_lo=1 parsed_hi=1 both_lo=1 both_hi=1 join=2 split=2 neutral_open=2 neutral_close=2 hub0=100 hub_max=110 official=0
+CASE two_lanes_gray64 O=66 V=1 H=1 frames=67 checked_cells=26800 integer_lo=1 integer_hi=1 parsed_lo=1 parsed_hi=1 both_lo=1 both_hi=1 join=27 split=27 neutral_open=5 neutral_close=5 hub0=100 hub_max=120 official=0
+REJECT initial_same_count phase=topology reason=shape_initial_mismatch old_kept=1
+REJECT padding phase=topology reason=shape_padding_off old_kept=1
+REJECT permanent_bus phase=topology reason=shape_wall_off old_kept=1
+REJECT out_of_lane phase=topology reason=shape_wall_off old_kept=1
+REJECT nonadjacent phase=topology reason=nonadjacent_wall old_kept=1
+REJECT serve_off phase=topology reason=shape_serve_off old_kept=1
+REJECT pour_off phase=topology reason=shape_pour_off old_kept=1
+REJECT head_aliased_hub phase=topology reason=shape_head_to_bus old_kept=1
+REJECT empty_serve phase=integer reason=integer_serve_units old_kept=1
+REJECT not_dry phase=integer reason=integer_not_dry old_kept=1
+REJECT operation_cap phase=topology reason=operation_cap old_kept=1
+TOPOLOGY_SELFTEST positives=3 step_frames=153 subsets=64 neutral_explicit=4 old_kept=11 positive_control=1 adopted=0 official=0
