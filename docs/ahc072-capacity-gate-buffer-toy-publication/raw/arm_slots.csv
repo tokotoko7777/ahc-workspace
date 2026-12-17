@@ -1,0 +1,81 @@
+case,arm,slot,action,status,local_moves,scope
+positive,old-whole,0,AB,unreachable,,whole
+positive,old-whole,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+positive,old-whole,2,none,unused,,no event
+positive,old-whole,3,none,unused,,no event
+positive,old-split,0,AB,complete,16,small-exact/full-witness
+positive,old-split,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+positive,old-split,2,none,unused,,no event
+positive,old-split,3,none,unused,,no event
+positive,old-event-grid,0,AB,complete,16,small-exact/full-witness
+positive,old-event-grid,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+positive,old-event-grid,2,none,unused,,no event
+positive,old-event-grid,3,none,unused,,no event
+positive,park-only,0,park-8-12,complete,14,same physical unit path as independently replayed
+positive,park-only,1,none,unused,,no further promotion
+positive,park-only,2,none,unused,,no further promotion
+positive,park-only,3,none,unused,,no further promotion
+positive,grid-with-park,0,AB,complete,16,small-exact/full-witness
+positive,grid-with-park,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+positive,grid-with-park,2,park-8-12,complete,14,same physical unit path as independently replayed
+positive,grid-with-park,3,none,unused,,no further promotion
+no-pocket,old-whole,0,AB,unreachable,,whole
+no-pocket,old-whole,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+no-pocket,old-whole,2,none,unused,,no event
+no-pocket,old-whole,3,none,unused,,no event
+no-pocket,old-split,0,AB,complete,16,small-exact/full-witness
+no-pocket,old-split,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+no-pocket,old-split,2,none,unused,,no event
+no-pocket,old-split,3,none,unused,,no event
+no-pocket,old-event-grid,0,AB,complete,16,small-exact/full-witness
+no-pocket,old-event-grid,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+no-pocket,old-event-grid,2,none,unused,,no event
+no-pocket,old-event-grid,3,none,unused,,no event
+no-pocket,park-only,0,none,unused,,no further promotion
+no-pocket,park-only,1,none,unused,,no further promotion
+no-pocket,park-only,2,none,unused,,no further promotion
+no-pocket,park-only,3,none,unused,,no further promotion
+no-pocket,grid-with-park,0,AB,complete,16,small-exact/full-witness
+no-pocket,grid-with-park,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+no-pocket,grid-with-park,2,none,unused,,no further promotion
+no-pocket,grid-with-park,3,none,unused,,no further promotion
+long-detour,old-whole,0,AB,unreachable,,whole
+long-detour,old-whole,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+long-detour,old-whole,2,none,unused,,no event
+long-detour,old-whole,3,none,unused,,no event
+long-detour,old-split,0,AB,complete,14,small-exact/full-witness
+long-detour,old-split,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+long-detour,old-split,2,none,unused,,no event
+long-detour,old-split,3,none,unused,,no event
+long-detour,old-event-grid,0,AB,complete,14,small-exact/full-witness
+long-detour,old-event-grid,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+long-detour,old-event-grid,2,none,unused,,no event
+long-detour,old-event-grid,3,none,unused,,no event
+long-detour,park-only,0,park-5-12,out-of-scope,,B size=1 below branch's preset 5; force-replay only
+long-detour,park-only,1,none,unused,,no further promotion
+long-detour,park-only,2,none,unused,,no further promotion
+long-detour,park-only,3,none,unused,,no further promotion
+long-detour,grid-with-park,0,AB,complete,14,small-exact/full-witness
+long-detour,grid-with-park,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+long-detour,grid-with-park,2,park-5-12,out-of-scope,,B size=1 below branch's preset 5; force-replay only
+long-detour,grid-with-park,3,none,unused,,no further promotion
+over-capacity,old-whole,0,AB,unreachable,,whole
+over-capacity,old-whole,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+over-capacity,old-whole,2,none,unused,,no event
+over-capacity,old-whole,3,none,unused,,no event
+over-capacity,old-split,0,AB,complete,16,small-exact/full-witness
+over-capacity,old-split,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+over-capacity,old-split,2,none,unused,,no event
+over-capacity,old-split,3,none,unused,,no event
+over-capacity,old-event-grid,0,AB,complete,16,small-exact/full-witness
+over-capacity,old-event-grid,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+over-capacity,old-event-grid,2,none,unused,,no event
+over-capacity,old-event-grid,3,none,unused,,no event
+over-capacity,park-only,0,none,unused,,no further promotion
+over-capacity,park-only,1,none,unused,,no further promotion
+over-capacity,park-only,2,none,unused,,no further promotion
+over-capacity,park-only,3,none,unused,,no further promotion
+over-capacity,grid-with-park,0,AB,complete,16,small-exact/full-witness
+over-capacity,grid-with-park,1,BA,unreachable,,reduced exact and whole A8 blocks B last passage
+over-capacity,grid-with-park,2,none,unused,,no further promotion
+over-capacity,grid-with-park,3,none,unused,,no further promotion

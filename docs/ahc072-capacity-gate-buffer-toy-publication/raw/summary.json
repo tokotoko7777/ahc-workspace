@@ -1,0 +1,933 @@
+{
+  "candidate_slots": 80,
+  "cases": {
+    "long-detour": {
+      "cut_geometry": {
+        "reason_B_before_A": "S cannot receive a slab and jumping over it leaves an undelivered blue east of S",
+        "sole_west_ingress": [
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "tail_cuts": 7
+      },
+      "forced_detour": {
+        "after_finish": "94534b6e41a5f4b517513820965d461c21d0c327cdc6bcdf9e3d7c4d9c3f6c44",
+        "after_window": "313265cbf9b20e8eeaf471a51e73c6b8662ae6eae5144e2c2d6a6d9536899d56",
+        "complete": true,
+        "prefix": 62,
+        "residual": 0,
+        "suffix": 2,
+        "total": 80,
+        "window": 16
+      },
+      "forced_detour_grid_diagnostic": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            11,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ],
+          [
+            "00",
+            "P(5, 12)-A0",
+            2,
+            "B to empty q"
+          ],
+          [
+            "P(5, 12)-A0",
+            "P(5, 12)-A1",
+            9,
+            "A home, reserved q"
+          ],
+          [
+            "P(5, 12)-A1",
+            "11",
+            5,
+            "B q to its home"
+          ]
+        ],
+        "optimal_local_moves": 14,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      },
+      "old": {
+        "after_finish": "94534b6e41a5f4b517513820965d461c21d0c327cdc6bcdf9e3d7c4d9c3f6c44",
+        "after_window": "313265cbf9b20e8eeaf471a51e73c6b8662ae6eae5144e2c2d6a6d9536899d56",
+        "complete": true,
+        "prefix": 62,
+        "residual": 0,
+        "suffix": 2,
+        "total": 78,
+        "window": 14
+      },
+      "old_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            11,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 14,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      },
+      "pockets": [
+        [
+          5,
+          12
+        ]
+      ],
+      "retained": "old",
+      "small_count_oracle": {
+        "split/0/AB": {
+          "first": {
+            "cost": 6,
+            "edges": 108343,
+            "moves": [
+              [
+                7,
+                11,
+                1,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                1,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                1,
+                "U",
+                1
+              ],
+              [
+                6,
+                12,
+                0,
+                "R",
+                1
+              ],
+              [
+                6,
+                13,
+                0,
+                "R",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 5907
+          },
+          "second": {
+            "cost": 3,
+            "edges": 13,
+            "moves": [
+              [
+                7,
+                12,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                10,
+                0,
+                "L",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 8
+          },
+          "status": "exact",
+          "total": 9
+        },
+        "split/1/BA": {
+          "first": {
+            "edges": 8,
+            "status": "unreachable",
+            "visited": 5
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/0/AB": {
+          "first": {
+            "edges": 4,
+            "status": "unreachable",
+            "visited": 3
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/1/BA": {
+          "first": {
+            "edges": 8,
+            "status": "unreachable",
+            "visited": 5
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        }
+      },
+      "with_park_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            11,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 14,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      }
+    },
+    "no-pocket": {
+      "cut_geometry": {
+        "A_to_gate_moves_lower_bound": 3,
+        "B_after_A_moves_lower_bound": 3,
+        "gate_to_corner_moves_lower_bound": 3,
+        "positive_serial_lower_bound": 16,
+        "reason_B_before_A": "S cannot receive a slab and jumping over it leaves an undelivered blue east of S",
+        "sole_west_ingress": [
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "tail_cuts": 7
+      },
+      "old": {
+        "after_finish": "def3c8e2d0e4588e4af5156d420ca7c82fcddf90f005f111f9f3946354577cfd",
+        "after_window": "cfcec86fb3a0dfadb8a1dabca9ada074f1020e65b16f770c5186a61d9c326781",
+        "complete": true,
+        "prefix": 80,
+        "residual": 0,
+        "suffix": 2,
+        "total": 98,
+        "window": 16
+      },
+      "old_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            13,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 16,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      },
+      "pockets": [],
+      "retained": "old",
+      "small_count_oracle": {
+        "split/0/AB": {
+          "first": {
+            "cost": 8,
+            "edges": 44588,
+            "moves": [
+              [
+                7,
+                11,
+                5,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                2,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                6,
+                12,
+                0,
+                "R",
+                1
+              ],
+              [
+                6,
+                13,
+                0,
+                "R",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 2743
+          },
+          "second": {
+            "cost": 3,
+            "edges": 1252,
+            "moves": [
+              [
+                7,
+                12,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                10,
+                0,
+                "L",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 116
+          },
+          "status": "exact",
+          "total": 11
+        },
+        "split/1/BA": {
+          "first": {
+            "edges": 1809,
+            "status": "unreachable",
+            "visited": 246
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/0/AB": {
+          "first": {
+            "edges": 4,
+            "status": "unreachable",
+            "visited": 3
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/1/BA": {
+          "first": {
+            "edges": 6,
+            "status": "unreachable",
+            "visited": 4
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        }
+      },
+      "with_park_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            13,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 16,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      }
+    },
+    "over-capacity": {
+      "cut_geometry": {
+        "reason_B_before_A": "S cannot receive a slab and jumping over it leaves an undelivered blue east of S",
+        "sole_west_ingress": [
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "tail_cuts": 7
+      },
+      "old": {
+        "after_finish": "db46b74863b899a12fe3dee63939f51ad7b293916759367fdddab265c1b49dcd",
+        "after_window": "e38900163809d58f9db8776342f953e698be43a29f5a8f4a5186671425dbe549",
+        "complete": false,
+        "prefix": 90,
+        "residual": 4,
+        "suffix": 2,
+        "total": 108,
+        "window": 16
+      },
+      "old_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            13,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 16,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      },
+      "pockets": [],
+      "rejects": [
+        {
+          "height_before_home": 9,
+          "q_is_B_home": false,
+          "same_state": true,
+          "status": "refused"
+        },
+        {
+          "height_before_home": 9,
+          "q_is_B_home": true,
+          "same_state": true,
+          "status": "refused"
+        }
+      ],
+      "retained": "no replacement; capacity fixture only",
+      "small_count_oracle": {
+        "split/0/AB": {
+          "first": {
+            "cost": 8,
+            "edges": 99791,
+            "moves": [
+              [
+                7,
+                11,
+                5,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                2,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                6,
+                12,
+                0,
+                "R",
+                1
+              ],
+              [
+                6,
+                13,
+                0,
+                "R",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 5712
+          },
+          "second": {
+            "cost": 3,
+            "edges": 2143,
+            "moves": [
+              [
+                7,
+                12,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                10,
+                0,
+                "L",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 175
+          },
+          "status": "exact",
+          "total": 11
+        },
+        "split/1/BA": {
+          "first": {
+            "edges": 3896,
+            "status": "unreachable",
+            "visited": 455
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/0/AB": {
+          "first": {
+            "edges": 4,
+            "status": "unreachable",
+            "visited": 3
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/1/BA": {
+          "first": {
+            "edges": 6,
+            "status": "unreachable",
+            "visited": 4
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        }
+      },
+      "with_park_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            13,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 16,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      }
+    },
+    "positive": {
+      "cut_geometry": {
+        "A_to_gate_moves_lower_bound": 3,
+        "B_after_A_moves_lower_bound": 3,
+        "gate_to_corner_moves_lower_bound": 3,
+        "positive_serial_lower_bound": 16,
+        "reason_B_before_A": "S cannot receive a slab and jumping over it leaves an undelivered blue east of S",
+        "sole_west_ingress": [
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "tail_cuts": 7
+      },
+      "new": {
+        "after_finish": "def3c8e2d0e4588e4af5156d420ca7c82fcddf90f005f111f9f3946354577cfd",
+        "after_window": "cfcec86fb3a0dfadb8a1dabca9ada074f1020e65b16f770c5186a61d9c326781",
+        "complete": true,
+        "prefix": 80,
+        "residual": 0,
+        "suffix": 2,
+        "total": 96,
+        "window": 14
+      },
+      "old": {
+        "after_finish": "def3c8e2d0e4588e4af5156d420ca7c82fcddf90f005f111f9f3946354577cfd",
+        "after_window": "cfcec86fb3a0dfadb8a1dabca9ada074f1020e65b16f770c5186a61d9c326781",
+        "complete": true,
+        "prefix": 80,
+        "residual": 0,
+        "suffix": 2,
+        "total": 98,
+        "window": 16
+      },
+      "old_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            13,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ]
+        ],
+        "optimal_local_moves": 16,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "A home, split allowed",
+          "B home"
+        ]
+      },
+      "pockets": [
+        [
+          8,
+          12
+        ]
+      ],
+      "retained": "park",
+      "small_count_oracle": {
+        "split/0/AB": {
+          "first": {
+            "cost": 8,
+            "edges": 98630,
+            "moves": [
+              [
+                7,
+                11,
+                5,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                2,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "R",
+                1
+              ],
+              [
+                7,
+                12,
+                5,
+                "U",
+                1
+              ],
+              [
+                6,
+                12,
+                0,
+                "R",
+                1
+              ],
+              [
+                6,
+                13,
+                0,
+                "R",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 5818
+          },
+          "second": {
+            "cost": 3,
+            "edges": 2098,
+            "moves": [
+              [
+                7,
+                12,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                11,
+                0,
+                "L",
+                1
+              ],
+              [
+                7,
+                10,
+                0,
+                "L",
+                1
+              ]
+            ],
+            "status": "exact",
+            "visited": 176
+          },
+          "status": "exact",
+          "total": 11
+        },
+        "split/1/BA": {
+          "first": {
+            "edges": 3701,
+            "status": "unreachable",
+            "visited": 456
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/0/AB": {
+          "first": {
+            "edges": 4,
+            "status": "unreachable",
+            "visited": 3
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        },
+        "whole/1/BA": {
+          "first": {
+            "edges": 8,
+            "status": "unreachable",
+            "visited": 5
+          },
+          "second": null,
+          "status": "unreachable",
+          "total": null
+        }
+      },
+      "with_park_event_grid": {
+        "arcs": [
+          [
+            "00",
+            "10",
+            13,
+            "A home, split allowed"
+          ],
+          [
+            "10",
+            "11",
+            3,
+            "B home"
+          ],
+          [
+            "00",
+            "P(8, 12)-A0",
+            1,
+            "B to empty q"
+          ],
+          [
+            "P(8, 12)-A0",
+            "P(8, 12)-A1",
+            9,
+            "A home, reserved q"
+          ],
+          [
+            "P(8, 12)-A1",
+            "11",
+            4,
+            "B q to its home"
+          ]
+        ],
+        "optimal_local_moves": 14,
+        "unreachable_from_start": [
+          "01"
+        ],
+        "used_events": [
+          "B to empty q",
+          "A home, reserved q",
+          "B q to its home"
+        ]
+      }
+    }
+  },
+  "fixed_document_sha256": {
+    "ARTIFICIAL_FIXED.md": "3dfc074af8d5b8b94ce3fc4445eb29f96bd90c2f9a74b3a9bcf9b7075d0ef1f1",
+    "CAPACITY_GATE_BUFFER.md": "8c8d2a6cb70dc07a7604b65494efbcac139b6297417ab538306acb4f0b8cd87e",
+    "QA_RULES.md": "c6411be17508d04dcd9b24784f111fdac2c372f807c048c2f4bb090d160ca1a7"
+  },
+  "legal_transitions": 1092,
+  "rejected_transitions": 2,
+  "replay_log_rows": 1110,
+  "status": "PASS-artificial-only"
+}
