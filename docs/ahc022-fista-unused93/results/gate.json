@@ -1,0 +1,206 @@
+{
+  "checks": {
+    "low_identical": true,
+    "natural_no_severe_case": true,
+    "natural_old": true,
+    "natural_shadow": true,
+    "natural_uniform": true,
+    "natural_wrong_limit": true,
+    "stress_no_severe_case": false,
+    "stress_old": true,
+    "stress_wrong_limit": true,
+    "uniform_non_tie_wins": true,
+    "wall": true
+  },
+  "low": {
+    "candidate": {
+      "absolute": 380671660,
+      "measure_cost": 4232300,
+      "placement": 53137420,
+      "queries": 3781,
+      "wrong": 0
+    },
+    "old": {
+      "absolute": 380671660,
+      "measure_cost": 4232300,
+      "placement": 53137420,
+      "queries": 3781,
+      "wrong": 0
+    },
+    "shadow": {
+      "absolute": 380671660,
+      "measure_cost": 4232300,
+      "placement": 53137420,
+      "queries": 3781,
+      "wrong": 0
+    },
+    "uniform": {
+      "absolute": 380671660,
+      "measure_cost": 4232300,
+      "placement": 53137420,
+      "queries": 3781,
+      "wrong": 0
+    },
+    "vs_old": {
+      "geometric_drop_best": 1.0,
+      "geometric_ratio": 1.0,
+      "worst_file": "0087",
+      "worst_ratio": 1.0,
+      "wtl": [
+        0,
+        6,
+        0
+      ]
+    },
+    "vs_shadow": {
+      "geometric_drop_best": 1.0,
+      "geometric_ratio": 1.0,
+      "worst_file": "0087",
+      "worst_ratio": 1.0,
+      "wtl": [
+        0,
+        6,
+        0
+      ]
+    },
+    "vs_uniform": {
+      "geometric_drop_best": 1.0,
+      "geometric_ratio": 1.0,
+      "worst_file": "0087",
+      "worst_ratio": 1.0,
+      "wtl": [
+        0,
+        6,
+        0
+      ]
+    }
+  },
+  "natural": {
+    "candidate": {
+      "absolute": 209990488,
+      "measure_cost": 320148600,
+      "placement": 3494017476,
+      "queries": 265627,
+      "wrong": 0
+    },
+    "old": {
+      "absolute": 166506286,
+      "measure_cost": 260826400,
+      "placement": 4870834884,
+      "queries": 216264,
+      "wrong": 0
+    },
+    "shadow": {
+      "absolute": 166506286,
+      "measure_cost": 260826400,
+      "placement": 4870834884,
+      "queries": 216264,
+      "wrong": 0
+    },
+    "uniform": {
+      "absolute": 208350032,
+      "measure_cost": 347362800,
+      "placement": 3494389238,
+      "queries": 287455,
+      "wrong": 3
+    },
+    "vs_old": {
+      "geometric_drop_best": 1.3118256091838019,
+      "geometric_ratio": 1.3155497995044552,
+      "worst_file": "0003",
+      "worst_ratio": 1.1195130376852487,
+      "wtl": [
+        63,
+        0,
+        0
+      ]
+    },
+    "vs_shadow": {
+      "geometric_drop_best": 1.3118256091838019,
+      "geometric_ratio": 1.3155497995044552,
+      "worst_file": "0003",
+      "worst_ratio": 1.1195130376852487,
+      "wtl": [
+        63,
+        0,
+        0
+      ]
+    },
+    "vs_uniform": {
+      "geometric_drop_best": 1.0079295871670109,
+      "geometric_ratio": 1.0187343868085394,
+      "worst_file": "0006",
+      "worst_ratio": 0.9750558247092347,
+      "wtl": [
+        53,
+        0,
+        10
+      ]
+    }
+  },
+  "passed": false,
+  "stress": {
+    "candidate": {
+      "absolute": 44631459,
+      "measure_cost": 257279900,
+      "placement": 2326245744,
+      "queries": 212532,
+      "wrong": 2
+    },
+    "old": {
+      "absolute": 39715527,
+      "measure_cost": 216760700,
+      "placement": 2984780222,
+      "queries": 179021,
+      "wrong": 0
+    },
+    "shadow": {
+      "absolute": 39715527,
+      "measure_cost": 216760700,
+      "placement": 2984780222,
+      "queries": 179021,
+      "wrong": 0
+    },
+    "uniform": {
+      "absolute": 44763272,
+      "measure_cost": 267536200,
+      "placement": 2325569102,
+      "queries": 220805,
+      "wrong": 2
+    },
+    "vs_old": {
+      "geometric_drop_best": 1.1582430121522582,
+      "geometric_ratio": 1.1686006892565581,
+      "worst_file": "0070",
+      "worst_ratio": 0.7516309245327003,
+      "wtl": [
+        23,
+        0,
+        1
+      ]
+    },
+    "vs_shadow": {
+      "geometric_drop_best": 1.1582430121522582,
+      "geometric_ratio": 1.1686006892565581,
+      "worst_file": "0070",
+      "worst_ratio": 0.7516309245327003,
+      "wtl": [
+        23,
+        0,
+        1
+      ]
+    },
+    "vs_uniform": {
+      "geometric_drop_best": 0.9872765237241575,
+      "geometric_ratio": 1.0063771719092234,
+      "worst_file": "0070",
+      "worst_ratio": 0.6395477583307676,
+      "wtl": [
+        17,
+        1,
+        6
+      ]
+    }
+  },
+  "wall_max": 2.4573974889935926
+}
