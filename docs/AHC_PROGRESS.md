@@ -2696,3 +2696,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC054／枝口の初視認まで保留](https://github.com/tokotoko7777/ahc-workspace/tree/9c09ab45a7317228e6de8d73424bc4ed30a71847/docs/ahc054-deferred-branch-mouth)：公開観測だけの人工テープ96本と5!の順列から得られる42条件付き履歴を照合。候補が初めて見える前後を分ける手法の人工確認のみ。正式265位相当は変更なし。
 
 - [AHC066／実行姿勢だけを保つマクロ短縮](https://github.com/tokotoko7777/ahc-workspace/tree/0449ee373e638643addd89712d16faa279d6f698/docs/ahc066-pose-contract-design)：積BFSと独立全列挙の人工4,235件が一致。実3姿勢を保つ5→3は元語の単純削除では得られない。別盤では固定置換35→34キー、新しいP辺も再探索すると33。祖先マクロと打切りの反例を併記。正式298位相当の版やソルバは未変更。
+
+### 12月17日 23:50 JST：微量塗料の包絡と実行姿勢の契約
+
+- [AHC048](https://github.com/tokotoko7777/ahc-workspace/tree/9ddac4caa7806a03064dc472732b294b2a9c2edd/docs/ahc048-q20-float-mass-artificial)：真の残量0g／機械残量2^-51gの移送・容量1補充を独立参照と照合し、得点[1,1]。以前の混色例[241,241]。丸めの境界例は[2,3]で拒否。公式Rustのソースは確認したがネイティブ6件は未実行。次は隔離したC++23人工版。正式105位相当を維持。
+- [AHC066](https://github.com/tokotoko7777/ahc-workspace/tree/359d8382a38db7ac518562f527fd8b41e8f6fc5f/docs/ahc066-pose-contract-cpp23)：人工の同配送で35/37→固定34/34→新P辺を使う再経路33/34（キー数／展開数）。短語4,235、制約つき経路4,800、実行解釈18,662を独立照合。上限9種と同点で旧を保持。正式298位相当のソルバは変更なし。
