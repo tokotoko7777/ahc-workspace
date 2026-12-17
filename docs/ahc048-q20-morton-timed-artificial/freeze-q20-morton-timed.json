@@ -1,0 +1,65 @@
+{
+  "status": "STATIC_SOURCE_ASSEMBLED_ONLY_NATIVE_COMPILE_AND_RUN_NOT_STARTED",
+  "files_sha256_bytes": {
+    "METHOD_Q20_MORTON_TIMED_JA.md": [
+      "a48b1306f81b3f90fc6278a6b6593b00703ff31464bae30d123cc83ef42ae388",
+      7186
+    ],
+    "bundle_q20_morton_timed.py": [
+      "86f4a9cc371a5f068d30178036347f9f63eba8eaa14a4cb5caf513ec655572b9",
+      7756
+    ],
+    "q20_morton_timed_driver.inc": [
+      "78a0994e7133bb05521b7254c809120ab429665a06cbc117bdafa3b6531378cc",
+      9980
+    ],
+    "run_q20_morton_timed.py": [
+      "9ebf3ab85bf413acbe85a5e8506e9b4c9dfb8129d2ed2a4fd73577407c8804bf",
+      14078
+    ]
+  },
+  "assembled_sha256_bytes": [
+    "6dab5543866ec49987f7eb2f6aba2128954237e453da24e9ebfaa9734b03b473",
+    250238
+  ],
+  "dependencies": {
+    "ahc048-q20-live-protected-v1.cpp": "3993c718c27f49e494e5e358edd1940f27d7543d351937d1f0de317461c745a1",
+    "morton-nearest-3d.hpp": "dbff92fc6d54c3975f267f1e4d58db57158cffdaa38908ff3d99a383df96d88d",
+    "q20_morton_cache.inc": "640d73f6a429498dad33cd0481227d19e801ffeb4b0f38edc20fe05c6bfc625c"
+  },
+  "frozen_adapter_note": "/agent_notes/ahc048-max-q20-morton-artificial-20261217-adapter.json",
+  "recovered_adapter_relative": "q20-morton-art.tTp71TPc/q20_morton_cache.inc",
+  "timing": {
+    "slice_ms": 480,
+    "v1_old_capture_ms": 1870,
+    "outside_shared_cap_s": 105,
+    "primary_trials": 24,
+    "synthetic_boundary_trials": 16
+  },
+  "fixtures": [
+    "mono15",
+    "space15",
+    "cluster15",
+    "mono20",
+    "space20",
+    "cluster20"
+  ],
+  "boundary": [
+    [
+      "mono15",
+      "w17"
+    ],
+    [
+      "cluster20",
+      "w17"
+    ],
+    [
+      "mono15",
+      "w18"
+    ],
+    [
+      "cluster20",
+      "w18"
+    ]
+  ]
+}
