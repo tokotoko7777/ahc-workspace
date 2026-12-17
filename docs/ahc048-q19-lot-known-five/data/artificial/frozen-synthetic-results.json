@@ -1,0 +1,1210 @@
+{
+  "synthetic_tests": {
+    "single_spill_and_terminal_same_lot": {
+      "lanes": 2,
+      "weights": [
+        [
+          5,
+          14,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          15
+        ]
+      ],
+      "render": {
+        "H": 3,
+        "B": 4,
+        "C": 6,
+        "E": 0,
+        "R": 4,
+        "spills": 1,
+        "reloads": 1,
+        "pours": 5,
+        "predicted_ops": 38,
+        "ops": 38,
+        "peak_slots": 2,
+        "terminal_units": 19,
+        "total_waste_units": 38,
+        "events": [
+          {
+            "kind": "gap",
+            "key": [
+              1,
+              0
+            ],
+            "t": 0,
+            "remaining": 5,
+            "discard_at": 8
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              0,
+              0
+            ],
+            "t": 1,
+            "remaining": 9,
+            "discard_at": 17
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              2,
+              0
+            ],
+            "t": 1,
+            "remaining": 5,
+            "discard_at": 20
+          },
+          {
+            "kind": "restore",
+            "key": [
+              1,
+              0
+            ],
+            "t": 2,
+            "remaining": 5,
+            "discard_at": 24,
+            "pour_at": 22
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              1,
+              0
+            ],
+            "t": 2,
+            "remaining": 1,
+            "discard_at": 33
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              3,
+              0
+            ],
+            "t": 2,
+            "remaining": 4,
+            "discard_at": 36
+          }
+        ],
+        "no_spill_same_tape_ops": 31,
+        "no_spill_same_tape_pours": 4
+      },
+      "independent": {
+        "pours": 5,
+        "discards": 6,
+        "served": 3,
+        "walls": 24,
+        "total_waste_units": 38,
+        "ops": 38
+      }
+    },
+    "wrap_two_mandatory_no_spill": {
+      "lanes": 2,
+      "weights": [
+        [
+          5,
+          14,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          0,
+          0
+        ]
+      ],
+      "render": {
+        "H": 2,
+        "B": 3,
+        "C": 4,
+        "E": 1,
+        "R": 2,
+        "spills": 0,
+        "reloads": 0,
+        "pours": 3,
+        "predicted_ops": 19,
+        "ops": 19,
+        "peak_slots": 2,
+        "terminal_units": 19,
+        "total_waste_units": 19,
+        "events": [
+          {
+            "kind": "terminal",
+            "key": [
+              1,
+              0
+            ],
+            "t": 0,
+            "remaining": 5,
+            "discard_at": 8
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              0,
+              1
+            ],
+            "t": 1,
+            "remaining": 14,
+            "discard_at": 17
+          }
+        ],
+        "no_spill_same_tape_ops": 19,
+        "no_spill_same_tape_pours": 3
+      },
+      "independent": {
+        "pours": 3,
+        "discards": 2,
+        "served": 2,
+        "walls": 12,
+        "total_waste_units": 19,
+        "ops": 19
+      }
+    },
+    "restore_then_wrap": {
+      "lanes": 3,
+      "weights": [
+        [
+          5,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          12,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          14
+        ],
+        [
+          19,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "render": {
+        "H": 4,
+        "B": 6,
+        "C": 8,
+        "E": 2,
+        "R": 4,
+        "spills": 1,
+        "reloads": 1,
+        "pours": 7,
+        "predicted_ops": 45,
+        "ops": 45,
+        "peak_slots": 3,
+        "terminal_units": 38,
+        "total_waste_units": 57,
+        "events": [
+          {
+            "kind": "gap",
+            "key": [
+              0,
+              0
+            ],
+            "t": 0,
+            "remaining": 14,
+            "discard_at": 8
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              2,
+              0
+            ],
+            "t": 1,
+            "remaining": 12,
+            "discard_at": 18
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              3,
+              0
+            ],
+            "t": 1,
+            "remaining": 7,
+            "discard_at": 21
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              4,
+              0
+            ],
+            "t": 2,
+            "remaining": 5,
+            "discard_at": 30
+          },
+          {
+            "kind": "restore",
+            "key": [
+              0,
+              0
+            ],
+            "t": 3,
+            "remaining": 14,
+            "discard_at": 34,
+            "pour_at": 32
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              0,
+              1
+            ],
+            "t": 3,
+            "remaining": 14,
+            "discard_at": 43
+          }
+        ],
+        "no_spill_same_tape_ops": 38,
+        "no_spill_same_tape_pours": 6
+      },
+      "independent": {
+        "pours": 7,
+        "discards": 6,
+        "served": 4,
+        "walls": 28,
+        "total_waste_units": 57,
+        "ops": 45
+      }
+    },
+    "two_spills_same_logical_lot": {
+      "lanes": 2,
+      "weights": [
+        [
+          7,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "render": {
+        "H": 5,
+        "B": 8,
+        "C": 10,
+        "E": 1,
+        "R": 7,
+        "spills": 2,
+        "reloads": 2,
+        "pours": 10,
+        "predicted_ops": 68,
+        "ops": 68,
+        "peak_slots": 2,
+        "terminal_units": 57,
+        "total_waste_units": 95,
+        "events": [
+          {
+            "kind": "gap",
+            "key": [
+              0,
+              0
+            ],
+            "t": 0,
+            "remaining": 12,
+            "discard_at": 8
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              1,
+              0
+            ],
+            "t": 0,
+            "remaining": 7,
+            "discard_at": 11
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              2,
+              0
+            ],
+            "t": 1,
+            "remaining": 11,
+            "discard_at": 21
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              3,
+              0
+            ],
+            "t": 1,
+            "remaining": 8,
+            "discard_at": 24
+          },
+          {
+            "kind": "restore",
+            "key": [
+              0,
+              0
+            ],
+            "t": 2,
+            "remaining": 12,
+            "discard_at": 28,
+            "pour_at": 26
+          },
+          {
+            "kind": "gap",
+            "key": [
+              0,
+              0
+            ],
+            "t": 2,
+            "remaining": 7,
+            "discard_at": 37
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              4,
+              0
+            ],
+            "t": 2,
+            "remaining": 5,
+            "discard_at": 40
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              5,
+              0
+            ],
+            "t": 3,
+            "remaining": 10,
+            "discard_at": 50
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              6,
+              0
+            ],
+            "t": 3,
+            "remaining": 9,
+            "discard_at": 53
+          },
+          {
+            "kind": "restore",
+            "key": [
+              0,
+              0
+            ],
+            "t": 4,
+            "remaining": 7,
+            "discard_at": 57,
+            "pour_at": 55
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              7,
+              0
+            ],
+            "t": 4,
+            "remaining": 7,
+            "discard_at": 66
+          }
+        ],
+        "no_spill_same_tape_ops": 54,
+        "no_spill_same_tape_pours": 8
+      },
+      "independent": {
+        "pours": 10,
+        "discards": 11,
+        "served": 5,
+        "walls": 42,
+        "total_waste_units": 95,
+        "ops": 68
+      }
+    },
+    "consecutive_reuse": {
+      "lanes": 3,
+      "weights": [
+        [
+          7,
+          12,
+          0
+        ],
+        [
+          6,
+          0,
+          13
+        ],
+        [
+          6,
+          7,
+          6
+        ]
+      ],
+      "render": {
+        "H": 3,
+        "B": 3,
+        "C": 7,
+        "E": 3,
+        "R": 0,
+        "spills": 0,
+        "reloads": 0,
+        "pours": 3,
+        "predicted_ops": 20,
+        "ops": 20,
+        "peak_slots": 3,
+        "terminal_units": 0,
+        "total_waste_units": 0,
+        "events": [],
+        "no_spill_same_tape_ops": 20,
+        "no_spill_same_tape_pours": 3
+      },
+      "independent": {
+        "pours": 3,
+        "discards": 0,
+        "served": 3,
+        "walls": 14,
+        "total_waste_units": 0,
+        "ops": 20
+      }
+    },
+    "all_20_physical_rows": {
+      "lanes": 20,
+      "weights": [
+        [
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          10
+        ],
+        [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          9
+        ]
+      ],
+      "render": {
+        "H": 21,
+        "B": 21,
+        "C": 42,
+        "E": 21,
+        "R": 0,
+        "spills": 1,
+        "reloads": 1,
+        "pours": 22,
+        "predicted_ops": 133,
+        "ops": 133,
+        "peak_slots": 20,
+        "terminal_units": 0,
+        "total_waste_units": 19,
+        "events": [
+          {
+            "kind": "gap",
+            "key": [
+              19,
+              0
+            ],
+            "t": 9,
+            "remaining": 9,
+            "discard_at": 71
+          },
+          {
+            "kind": "restore",
+            "key": [
+              19,
+              0
+            ],
+            "t": 20,
+            "remaining": 9,
+            "discard_at": 127,
+            "pour_at": 125
+          }
+        ]
+      },
+      "independent": {
+        "pours": 22,
+        "discards": 2,
+        "served": 21,
+        "walls": 88,
+        "total_waste_units": 19,
+        "ops": 133
+      }
+    }
+  },
+  "negative_tests": {
+    "mandatory_overflow": "turn 1: 3 mandatory lots exceed 2 free-slot capacity",
+    "budget_guard": "candidate would emit 38 > 37, all or nothing",
+    "wrong_restored_tube": "independent integer replay rejected",
+    "omitted_restore_prefix_discard": "independent integer replay rejected"
+  },
+  "official_format_for_later": {
+    "padded_lowD_single": {
+      "K": 5,
+      "T": 6400,
+      "D": 25,
+      "exact_replay": {
+        "pours": 1002,
+        "discards": 6,
+        "served": 1000,
+        "walls": 2018,
+        "total_waste_units": 38,
+        "ops": 4026
+      },
+      "render": {
+        "H": 1000,
+        "B": 1001,
+        "C": 1003,
+        "E": 997,
+        "R": 4,
+        "spills": 1,
+        "reloads": 1,
+        "pours": 1002,
+        "predicted_ops": 4026,
+        "ops": 4026,
+        "peak_slots": 2,
+        "terminal_units": 19,
+        "total_waste_units": 38,
+        "events": [
+          {
+            "kind": "gap",
+            "key": [
+              1,
+              0
+            ],
+            "t": 0,
+            "remaining": 5,
+            "discard_at": 8
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              0,
+              0
+            ],
+            "t": 1,
+            "remaining": 9,
+            "discard_at": 17
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              2,
+              0
+            ],
+            "t": 1,
+            "remaining": 5,
+            "discard_at": 20
+          },
+          {
+            "kind": "restore",
+            "key": [
+              1,
+              0
+            ],
+            "t": 2,
+            "remaining": 5,
+            "discard_at": 24,
+            "pour_at": 22
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              1,
+              0
+            ],
+            "t": 2,
+            "remaining": 1,
+            "discard_at": 33
+          },
+          {
+            "kind": "terminal",
+            "key": [
+              3,
+              0
+            ],
+            "t": 2,
+            "remaining": 4,
+            "discard_at": 36
+          }
+        ]
+      },
+      "relative_to_unlimited_stored_tape_tube_cost": 25,
+      "official_judge_run": false
+    },
+    "padded_highD_20lanes": {
+      "K": 20,
+      "T": 6400,
+      "D": 6750,
+      "exact_replay": {
+        "pours": 1001,
+        "discards": 2,
+        "served": 1000,
+        "walls": 2046,
+        "total_waste_units": 19,
+        "ops": 4049
+      },
+      "render": {
+        "H": 1000,
+        "B": 1000,
+        "C": 1021,
+        "E": 1000,
+        "R": 0,
+        "spills": 1,
+        "reloads": 1,
+        "pours": 1001,
+        "predicted_ops": 4049,
+        "ops": 4049,
+        "peak_slots": 20,
+        "terminal_units": 0,
+        "total_waste_units": 19,
+        "events": [
+          {
+            "kind": "gap",
+            "key": [
+              19,
+              0
+            ],
+            "t": 9,
+            "remaining": 9,
+            "discard_at": 71
+          },
+          {
+            "kind": "restore",
+            "key": [
+              19,
+              0
+            ],
+            "t": 20,
+            "remaining": 9,
+            "discard_at": 127,
+            "pour_at": 125
+          }
+        ]
+      },
+      "relative_to_unlimited_stored_tape_tube_cost": 6750,
+      "official_judge_run": false
+    }
+  },
+  "fixed_tape_only": true,
+  "official_runtime_scored": false,
+  "etc": "No existing recorded tape or formal input opened"
+}

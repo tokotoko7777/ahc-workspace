@@ -1,0 +1,136 @@
+{
+  "case": {
+    "batch": 0,
+    "file_index": 51,
+    "stream_index": 51,
+    "seed": 5891197466792106840,
+    "K": 19,
+    "T": 18858,
+    "D": 1625,
+    "case": "20-2",
+    "layer": "20",
+    "input_sha256": "f6b6e1dea6530d90c51c731b508dd7f093e7ab0f74e91dac7da02decd901f17a",
+    "input_relative": "gen0/0051.txt"
+  },
+  "predicted": {
+    "input_sha256": "f6b6e1dea6530d90c51c731b508dd7f093e7ab0f74e91dac7da02decd901f17a",
+    "tape_sha256": "a9db7ab6964f65d70c4ea94ee0ad62dca9b80a6fbcd46840f342c91cb1e1cd6c",
+    "K": 19,
+    "T": 18858,
+    "H": 1000,
+    "q": 19,
+    "D": 1625,
+    "peak": 22,
+    "used_colors": 19,
+    "Dmin": 38,
+    "cap_by_color": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "mixed": 1000,
+    "direct": 0,
+    "V_mix": 1008,
+    "V": 1008,
+    "chunks": 3839,
+    "full_lots": 989,
+    "rem_units": 152,
+    "fills_by_color": [
+      64,
+      123,
+      55,
+      35,
+      55,
+      29,
+      35,
+      40,
+      42,
+      27,
+      38,
+      35,
+      103,
+      33,
+      120,
+      32,
+      58,
+      40,
+      44
+    ],
+    "pool_for_T": 22,
+    "geom_cap": 20,
+    "O_at_P": 9683,
+    "geom24_headroom_screen": false,
+    "geom38_exact_scaled_tape_witness": false,
+    "q19_abs_interval": [
+      77782,
+      77782
+    ],
+    "err_cost_interval": [
+      123084519176556,
+      123084519177556,
+      1900000000
+    ],
+    "support_headroom_interval": [
+      61636164206108,
+      61636164208108,
+      1900000000
+    ],
+    "one_extra_gram_headroom_gate": true,
+    "arms": {
+      "ded-min": {
+        "reserved_slots": 38,
+        "area": 742,
+        "reuse_detaches": 970,
+        "opens": 3839,
+        "cuts": 2850,
+        "O": 9667,
+        "reason": "capacity"
+      },
+      "pool-equal": {
+        "reserved_slots": 38,
+        "area": 742,
+        "reuse_detaches": 970,
+        "opens": 3839,
+        "cuts": 2850,
+        "O": 9667,
+        "reason": "capacity"
+      },
+      "pool-minT": {
+        "reserved_slots": 22,
+        "area": 438,
+        "reuse_detaches": 986,
+        "opens": 3839,
+        "cuts": 2850,
+        "O": 9683,
+        "reason": "capacity"
+      }
+    }
+  },
+  "replays": {
+    "ded-min": {
+      "status": "capacity"
+    },
+    "pool-equal": {
+      "status": "capacity"
+    },
+    "pool-minT": {
+      "status": "capacity"
+    }
+  }
+}
