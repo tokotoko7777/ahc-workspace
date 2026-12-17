@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bash reproduce.sh {check|build|proof|dev|triangle|cover} TOOLS WORK CPU
+# bash reproduce.sh {check|build|proof|dev|triangle|cover|cover-study} TOOLS WORK CPU
 set -euo pipefail
 h=$(cd "$(dirname "$0")" && pwd)
 s=${1:-check}
@@ -38,6 +38,7 @@ dev)
   make_input dev 8
   bash "$h/run.sh" "$tools" "$b" "$out" dev "$cpu" 0 8
   python3 -B "$h/stats.py" "$out/dev" pair >"$out/dev/summary.json"
+  python3 -B "$h/objective_audit.py" "$out/dev" pair >"$out/dev/objective_audit.json"
   ;;
 triangle)
   [[ -x $b/study ]] || bash "$h/build_arms.sh" "$b" "$cpu"
@@ -49,6 +50,8 @@ cover)
   python3 -B "$h/build_cover.py" "$b/tri.cpp" "$b/covered.cpp"
   g++ -std=gnu++23 -I"$b" "$h/test_cover.cpp" -o "$b/test_cover"
   "$b/test_cover"
+  g++ -std=gnu++23 "$h/example_pair_cover.cpp" -o "$b/example_cover"
+  "$b/example_cover"
   # Reuse the reproduced dev-shadow outputs if available.
   if test -d "$out/dev/results";then
     for i in $(seq 0 7);do
@@ -56,6 +59,16 @@ cover)
       "$b/test_cover" "$out/dev/results/batch-$i/$f-shadow.out" "$i" <"$out/dev/in/$f.txt"
     done
   fi
+  ;;
+cover-study)
+  [[ -x $b/study ]] || bash "$h/build_arms.sh" "$b" "$cpu"
+  python3 -B "$h/build_tri.py" "$b/kernel.cpp" "$b/tri.cpp"
+  python3 -B "$h/build_cover.py" "$b/tri.cpp" "$b/cover-study.cpp"
+  g++ -std=gnu++23 "$b/cover-study.cpp" -DAHC017_DIAG -DAHC017_STUDY -DAHC017_TOTAL_MS=4450 -DAHC017_REPAIR_MS=700 -o "$b/cover-study"
+  make_input later 6
+  bash "$h/cover_trial.sh" "$tools" "$b" "$out" "$cpu" 0 6
+  python3 -B "$h/stats.py" "$out/later" cover >"$out/later/summary.json"
+  python3 -B "$h/objective_audit.py" "$out/later" cover >"$out/later/objective_audit.json"
   ;;
 *) exit 2;;
 esac

@@ -1,0 +1,2622 @@
+{
+  "all": {
+    "n": 6,
+    "arms": {
+      "old": {
+        "score": 94300551,
+        "max_wall": 3.54659875,
+        "mean_wall": 3.5147306499999997,
+        "telemetry": {
+          "proposals": 534315,
+          "checked": 506192,
+          "accepted": 4817
+        }
+      },
+      "hard": {
+        "score": 94141899,
+        "max_wall": 4.33639599,
+        "mean_wall": 4.273014193333333,
+        "telemetry": {
+          "proposals": 632964,
+          "checked": 599622,
+          "accepted": 5158
+        }
+      },
+      "pair": {
+        "score": 94251080,
+        "max_wall": 4.02240928,
+        "mean_wall": 3.8580010133333333,
+        "telemetry": {
+          "pair_plan": 678,
+          "pair_jobs": 80,
+          "pair_scout": 80,
+          "pair_tried": 55,
+          "pair_all": 55,
+          "pair_accept": 13,
+          "pair_no_gain": 42,
+          "pair_timeout": 0,
+          "pair_samemove": 2,
+          "pair_miss": 11,
+          "pair_sample_regret": 50,
+          "pair_double": 0,
+          "pair_roots": 73450,
+          "pair_sample_gain": -14961552038,
+          "pair_true_gain": 629047568,
+          "pair_opportunity": 629047568,
+          "pair_plan_us": 82103,
+          "pair_us": 1744479,
+          "pair_queries": 83829,
+          "pair_exact": 78734,
+          "pair_skips": 38184,
+          "pair_nonfinite": 3,
+          "pair_fallback": 5092,
+          "pair_tight_vertices": 1872347,
+          "pair_dist_changes": 1872347,
+          "pair_scan_edges": 19388,
+          "pair_single": 91146,
+          "pair_single_touches": 1175389,
+          "pair_full_pops": 533639,
+          "cover_us": 46893,
+          "covered_eval_us": 1611508,
+          "cover_endpoints": 848,
+          "cover_roots": 22839,
+          "cover_full_roots": 73450,
+          "cover_q": 83829,
+          "cover_full_q": 440700,
+          "cover_complete": 55,
+          "proposals": 548858,
+          "checked": 519679,
+          "accepted": 4819
+        }
+      },
+      "pairshadow": {
+        "score": 94395443,
+        "max_wall": 4.09858216,
+        "mean_wall": 3.904757141666667,
+        "telemetry": {
+          "pair_plan": 678,
+          "pair_jobs": 77,
+          "pair_scout": 77,
+          "pair_tried": 56,
+          "pair_all": 56,
+          "pair_accept": 15,
+          "pair_no_gain": 41,
+          "pair_timeout": 0,
+          "pair_samemove": 3,
+          "pair_miss": 12,
+          "pair_sample_regret": 51,
+          "pair_double": 0,
+          "pair_roots": 74780,
+          "pair_sample_gain": -14727155328,
+          "pair_true_gain": 974928648,
+          "pair_opportunity": 974928648,
+          "pair_plan_us": 110020,
+          "pair_us": 2008771,
+          "pair_queries": 89063,
+          "pair_exact": 84354,
+          "pair_skips": 37181,
+          "pair_nonfinite": 3,
+          "pair_fallback": 4706,
+          "pair_tight_vertices": 1973944,
+          "pair_dist_changes": 1973944,
+          "pair_scan_edges": 16711,
+          "pair_single": 96507,
+          "pair_single_touches": 1218843,
+          "pair_full_pops": 523862,
+          "cover_us": 55156,
+          "covered_eval_us": 1838462,
+          "cover_endpoints": 852,
+          "cover_roots": 24197,
+          "cover_full_roots": 74780,
+          "cover_q": 89063,
+          "cover_full_q": 448680,
+          "cover_complete": 56,
+          "proposals": 547729,
+          "checked": 519450,
+          "accepted": 4955
+        }
+      },
+      "tri": {
+        "score": 94328538,
+        "max_wall": 4.44341206,
+        "mean_wall": 4.059499903333333,
+        "telemetry": {
+          "pair_plan": 678,
+          "pair_jobs": 89,
+          "pair_scout": 76,
+          "pair_tried": 32,
+          "pair_all": 31,
+          "pair_accept": 11,
+          "pair_no_gain": 20,
+          "pair_timeout": 1,
+          "pair_samemove": 0,
+          "pair_miss": 11,
+          "pair_sample_regret": 30,
+          "pair_double": 0,
+          "pair_roots": 62550,
+          "pair_sample_gain": -16554222934,
+          "pair_true_gain": 703321482,
+          "pair_opportunity": 703321482,
+          "pair_plan_us": 95614,
+          "pair_us": 2929807,
+          "pair_queries": 209792,
+          "pair_exact": 198235,
+          "pair_skips": 95242,
+          "pair_nonfinite": 20,
+          "pair_fallback": 11537,
+          "pair_tight_vertices": 6336052,
+          "pair_dist_changes": 6336052,
+          "pair_scan_edges": 46990,
+          "pair_single": 162281,
+          "pair_single_touches": 2438758,
+          "pair_full_pops": 1812945,
+          "cover_us": 62606,
+          "covered_eval_us": 2690596,
+          "cover_endpoints": 1086,
+          "cover_roots": 27279,
+          "cover_full_roots": 64728,
+          "cover_q": 209792,
+          "cover_full_q": 970920,
+          "cover_complete": 31,
+          "proposals": 543303,
+          "checked": 514708,
+          "accepted": 4848
+        }
+      },
+      "trishadow": {
+        "score": 94473300,
+        "max_wall": 4.35169773,
+        "mean_wall": 4.02259306,
+        "telemetry": {
+          "pair_plan": 678,
+          "pair_jobs": 88,
+          "pair_scout": 78,
+          "pair_tried": 29,
+          "pair_all": 29,
+          "pair_accept": 11,
+          "pair_no_gain": 18,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 11,
+          "pair_sample_regret": 29,
+          "pair_double": 0,
+          "pair_roots": 59127,
+          "pair_sample_gain": -13894222952,
+          "pair_true_gain": 538875120,
+          "pair_opportunity": 538875120,
+          "pair_plan_us": 76973,
+          "pair_us": 2736622,
+          "pair_queries": 203615,
+          "pair_exact": 195097,
+          "pair_skips": 83668,
+          "pair_nonfinite": 20,
+          "pair_fallback": 8498,
+          "pair_tight_vertices": 5384048,
+          "pair_dist_changes": 5384048,
+          "pair_scan_edges": 32736,
+          "pair_single": 160486,
+          "pair_single_touches": 2073157,
+          "pair_full_pops": 1308182,
+          "cover_us": 61908,
+          "covered_eval_us": 2519594,
+          "cover_endpoints": 999,
+          "cover_roots": 26995,
+          "cover_full_roots": 59127,
+          "cover_q": 203615,
+          "cover_full_q": 886905,
+          "cover_complete": 29,
+          "proposals": 545805,
+          "checked": 517064,
+          "accepted": 4851
+        }
+      }
+    },
+    "pairs": {
+      "pair-old": {
+        "delta": 49471,
+        "gain": 0.0005246098721098671,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -23672,
+        "geomean": -0.0007445211253100936,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18155000,
+          18121543,
+          -33457
+        ],
+        "worst_ratio": [
+          "0005",
+          0.003930760761156726
+        ]
+      },
+      "pair-hard": {
+        "delta": -109181,
+        "gain": -0.0011597492844286049,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -189542,
+        "geomean": 0.00046154056331038085,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33796144,
+          33586414,
+          -209730
+        ],
+        "worst_ratio": [
+          "0003",
+          0.006244489215192717
+        ]
+      },
+      "pair-pairshadow": {
+        "delta": 144363,
+        "gain": 0.0015293428942327228,
+        "wtl": [
+          5,
+          0,
+          1
+        ],
+        "without_best": 73287,
+        "geomean": 0.0014937470275665499,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          5159945,
+          5155749,
+          -4196
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0008138487734759003
+        ]
+      },
+      "pair-tri": {
+        "delta": 77458,
+        "gain": 0.0008211512829765261,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "without_best": 211,
+        "geomean": -0.0007297539609469883,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3650357,
+          -28733
+        ],
+        "worst_ratio": [
+          "0005",
+          0.007871284918160137
+        ]
+      },
+      "pair-trishadow": {
+        "delta": 222220,
+        "gain": 0.002352198981087778,
+        "wtl": [
+          5,
+          0,
+          1
+        ],
+        "without_best": 99443,
+        "geomean": 0.001541678360627019,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3662374,
+          -16716
+        ],
+        "worst_ratio": [
+          "0005",
+          0.004564252585891104
+        ]
+      },
+      "pairshadow-old": {
+        "delta": -94892,
+        "gain": -0.0010062719569899439,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -120281,
+        "geomean": -0.0022416165609513428,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18179567,
+          18121543,
+          -58024
+        ],
+        "worst_ratio": [
+          "0002",
+          0.008205639071411808
+        ]
+      },
+      "pairshadow-hard": {
+        "delta": -253544,
+        "gain": -0.002693211021800187,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -302481,
+        "geomean": -0.0010337506261812734,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33867220,
+          33586414,
+          -280806
+        ],
+        "worst_ratio": [
+          "0003",
+          0.00836070203862782
+        ]
+      },
+      "pairshadow-pair": {
+        "delta": -144363,
+        "gain": -0.0015316853663639716,
+        "wtl": [
+          1,
+          0,
+          5
+        ],
+        "without_best": -148559,
+        "geomean": -0.0014959816457029707,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33867220,
+          33796144,
+          -71076
+        ],
+        "worst_ratio": [
+          "0002",
+          0.004597911713481562
+        ]
+      },
+      "pairshadow-tri": {
+        "delta": -66905,
+        "gain": -0.0007092763379837393,
+        "wtl": [
+          2,
+          0,
+          4
+        ],
+        "without_best": -73428,
+        "geomean": -0.0022268273051813114,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6865831,
+          6829204,
+          -36627
+        ],
+        "worst_ratio": [
+          "0005",
+          0.00896569842346917
+        ]
+      },
+      "pairshadow-trishadow": {
+        "delta": 77857,
+        "gain": 0.000824116443481915,
+        "wtl": [
+          5,
+          0,
+          1
+        ],
+        "without_best": 26156,
+        "geomean": 4.800303745500223e-05,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3683085,
+          3662374,
+          -20711
+        ],
+        "worst_ratio": [
+          "0005",
+          0.0056550750960988605
+        ]
+      },
+      "tri-old": {
+        "delta": -27987,
+        "gain": -0.0002967851163457147,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -55985,
+        "geomean": -1.4756395824822022e-05,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18171932,
+          18121543,
+          -50389
+        ],
+        "worst_ratio": [
+          "0002",
+          0.002827186274908522
+        ]
+      },
+      "tri-hard": {
+        "delta": -186639,
+        "gain": -0.001982528523245532,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "without_best": -272203,
+        "geomean": 0.0011904258063099027,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33873391,
+          33586414,
+          -286977
+        ],
+        "worst_ratio": [
+          "0003",
+          0.008544437045288511
+        ]
+      },
+      "tri-pair": {
+        "delta": -77458,
+        "gain": -0.0008218261265547302,
+        "wtl": [
+          2,
+          0,
+          4
+        ],
+        "without_best": -106191,
+        "geomean": 0.000729221808443703,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33873391,
+          33796144,
+          -77247
+        ],
+        "worst_ratio": [
+          "0003",
+          0.0022856749574744484
+        ]
+      },
+      "tri-pairshadow": {
+        "delta": 66905,
+        "gain": 0.0007087736216249337,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "without_best": 30278,
+        "geomean": 0.002221879563101492,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          5162272,
+          5155749,
+          -6523
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0012651895970885452
+        ]
+      },
+      "tri-trishadow": {
+        "delta": 144762,
+        "gain": 0.0015323059531105615,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "without_best": 99232,
+        "geomean": 0.00226977594358857,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18171932,
+          18179772,
+          7840
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.0004312485327098159
+        ]
+      },
+      "trishadow-old": {
+        "delta": -172749,
+        "gain": -0.001831898097817053,
+        "wtl": [
+          1,
+          0,
+          5
+        ],
+        "without_best": -175060,
+        "geomean": -0.002289729512377825,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18179772,
+          18121543,
+          -58229
+        ],
+        "worst_ratio": [
+          "0002",
+          0.00846995815388385
+        ]
+      },
+      "trishadow-hard": {
+        "delta": -331401,
+        "gain": -0.0035202285435096225,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -378538,
+        "geomean": -0.0010818055935906123,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33586414,
+          -332507
+        ],
+        "worst_ratio": [
+          "0003",
+          0.009900044702599198
+        ]
+      },
+      "trishadow-pair": {
+        "delta": -222220,
+        "gain": -0.002357744866159624,
+        "wtl": [
+          1,
+          0,
+          5
+        ],
+        "without_best": -238936,
+        "geomean": -0.0015440588026707225,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33796144,
+          -122777
+        ],
+        "worst_ratio": [
+          "0002",
+          0.00486128496590843
+        ]
+      },
+      "trishadow-pairshadow": {
+        "delta": -77857,
+        "gain": -0.0008247961715694262,
+        "wtl": [
+          1,
+          0,
+          5
+        ],
+        "without_best": -98568,
+        "geomean": -4.8005341857226824e-05,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33867220,
+          -51701
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0030375799908024526
+        ]
+      },
+      "trishadow-tri": {
+        "delta": -144762,
+        "gain": -0.0015346575179613195,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -136922,
+        "geomean": -0.0022749395466445943,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33873391,
+          -45530
+        ],
+        "worst_ratio": [
+          "0002",
+          0.005626863687188122
+        ]
+      }
+    }
+  },
+  "D5-13": {
+    "n": 4,
+    "arms": {
+      "old": {
+        "score": 83825915,
+        "max_wall": 3.50311328,
+        "mean_wall": 3.5005363025,
+        "telemetry": {
+          "proposals": 400611,
+          "checked": 375733,
+          "accepted": 2591
+        }
+      },
+      "hard": {
+        "score": 83562777,
+        "max_wall": 4.25664919,
+        "mean_wall": 4.251670772500001,
+        "telemetry": {
+          "proposals": 468858,
+          "checked": 439431,
+          "accepted": 2796
+        }
+      },
+      "pair": {
+        "score": 83737583,
+        "max_wall": 3.97379893,
+        "mean_wall": 3.83010799,
+        "telemetry": {
+          "pair_plan": 143,
+          "pair_jobs": 56,
+          "pair_scout": 56,
+          "pair_tried": 37,
+          "pair_all": 37,
+          "pair_accept": 8,
+          "pair_no_gain": 29,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 8,
+          "pair_sample_regret": 34,
+          "pair_double": 0,
+          "pair_roots": 47190,
+          "pair_sample_gain": -11889144312,
+          "pair_true_gain": 346306422,
+          "pair_opportunity": 346306422,
+          "pair_plan_us": 41737,
+          "pair_us": 1113638,
+          "pair_queries": 54594,
+          "pair_exact": 52109,
+          "pair_skips": 24528,
+          "pair_nonfinite": 3,
+          "pair_fallback": 2482,
+          "pair_tight_vertices": 1224794,
+          "pair_dist_changes": 1224794,
+          "pair_scan_edges": 9259,
+          "pair_single": 60736,
+          "pair_single_touches": 748624,
+          "pair_full_pops": 336081,
+          "cover_us": 31220,
+          "covered_eval_us": 1038168,
+          "cover_endpoints": 576,
+          "cover_roots": 15227,
+          "cover_full_roots": 47190,
+          "cover_q": 54594,
+          "cover_full_q": 283140,
+          "cover_complete": 37,
+          "proposals": 418667,
+          "checked": 392646,
+          "accepted": 2613
+        }
+      },
+      "pairshadow": {
+        "score": 83846527,
+        "max_wall": 4.09858216,
+        "mean_wall": 3.8729470525,
+        "telemetry": {
+          "pair_plan": 143,
+          "pair_jobs": 55,
+          "pair_scout": 55,
+          "pair_tried": 38,
+          "pair_all": 38,
+          "pair_accept": 10,
+          "pair_no_gain": 28,
+          "pair_timeout": 0,
+          "pair_samemove": 1,
+          "pair_miss": 9,
+          "pair_sample_regret": 35,
+          "pair_double": 0,
+          "pair_roots": 48520,
+          "pair_sample_gain": -11404534466,
+          "pair_true_gain": 430868544,
+          "pair_opportunity": 430868544,
+          "pair_plan_us": 68623,
+          "pair_us": 1271831,
+          "pair_queries": 60354,
+          "pair_exact": 57968,
+          "pair_skips": 25036,
+          "pair_nonfinite": 3,
+          "pair_fallback": 2383,
+          "pair_tight_vertices": 1433219,
+          "pair_dist_changes": 1433219,
+          "pair_scan_edges": 8920,
+          "pair_single": 66351,
+          "pair_single_touches": 850677,
+          "pair_full_pops": 358476,
+          "cover_us": 32869,
+          "covered_eval_us": 1167276,
+          "cover_endpoints": 592,
+          "cover_roots": 16655,
+          "cover_full_roots": 48520,
+          "cover_q": 60354,
+          "cover_full_q": 291120,
+          "cover_complete": 38,
+          "proposals": 394184,
+          "checked": 369664,
+          "accepted": 2583
+        }
+      },
+      "tri": {
+        "score": 83848977,
+        "max_wall": 4.44341206,
+        "mean_wall": 4.0138008974999995,
+        "telemetry": {
+          "pair_plan": 143,
+          "pair_jobs": 64,
+          "pair_scout": 54,
+          "pair_tried": 20,
+          "pair_all": 19,
+          "pair_accept": 7,
+          "pair_no_gain": 12,
+          "pair_timeout": 1,
+          "pair_samemove": 0,
+          "pair_miss": 7,
+          "pair_sample_regret": 18,
+          "pair_double": 0,
+          "pair_roots": 36210,
+          "pair_sample_gain": -11129247454,
+          "pair_true_gain": 303793648,
+          "pair_opportunity": 303793648,
+          "pair_plan_us": 61664,
+          "pair_us": 1826628,
+          "pair_queries": 125647,
+          "pair_exact": 117625,
+          "pair_skips": 52285,
+          "pair_nonfinite": 15,
+          "pair_fallback": 8007,
+          "pair_tight_vertices": 4161052,
+          "pair_dist_changes": 4161052,
+          "pair_scan_edges": 32680,
+          "pair_single": 101979,
+          "pair_single_touches": 1540745,
+          "pair_full_pops": 1315851,
+          "cover_us": 37477,
+          "covered_eval_us": 1671712,
+          "cover_endpoints": 687,
+          "cover_roots": 17173,
+          "cover_full_roots": 38388,
+          "cover_q": 125647,
+          "cover_full_q": 575820,
+          "cover_complete": 19,
+          "proposals": 404461,
+          "checked": 379327,
+          "accepted": 2581
+        }
+      },
+      "trishadow": {
+        "score": 83943295,
+        "max_wall": 4.30296169,
+        "mean_wall": 3.9656724125,
+        "telemetry": {
+          "pair_plan": 143,
+          "pair_jobs": 64,
+          "pair_scout": 57,
+          "pair_tried": 18,
+          "pair_all": 18,
+          "pair_accept": 8,
+          "pair_no_gain": 10,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 8,
+          "pair_sample_regret": 18,
+          "pair_double": 0,
+          "pair_roots": 34842,
+          "pair_sample_gain": -9986485662,
+          "pair_true_gain": 422750060,
+          "pair_opportunity": 422750060,
+          "pair_plan_us": 41613,
+          "pair_us": 1648703,
+          "pair_queries": 115828,
+          "pair_exact": 110784,
+          "pair_skips": 44557,
+          "pair_nonfinite": 20,
+          "pair_fallback": 5024,
+          "pair_tight_vertices": 3489176,
+          "pair_dist_changes": 3489176,
+          "pair_scan_edges": 19432,
+          "pair_single": 97354,
+          "pair_single_touches": 1309440,
+          "pair_full_pops": 936139,
+          "cover_us": 37329,
+          "covered_eval_us": 1515489,
+          "cover_endpoints": 633,
+          "cover_roots": 16473,
+          "cover_full_roots": 34842,
+          "cover_q": 115828,
+          "cover_full_q": 522630,
+          "cover_complete": 18,
+          "proposals": 402757,
+          "checked": 377530,
+          "accepted": 2568
+        }
+      }
+    },
+    "pairs": {
+      "pair-old": {
+        "delta": 88332,
+        "gain": 0.0010537552736525453,
+        "wtl": [
+          3,
+          0,
+          1
+        ],
+        "without_best": 15189,
+        "geomean": 0.0007603041010227907,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18155000,
+          18121543,
+          -33457
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0018462555865137453
+        ]
+      },
+      "pair-hard": {
+        "delta": -174806,
+        "gain": -0.0020919122876924016,
+        "wtl": [
+          2,
+          0,
+          2
+        ],
+        "without_best": -228507,
+        "geomean": -0.0012273634579686998,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33796144,
+          33586414,
+          -209730
+        ],
+        "worst_ratio": [
+          "0003",
+          0.006244489215192717
+        ]
+      },
+      "pair-pairshadow": {
+        "delta": 108944,
+        "gain": 0.0012993263274935646,
+        "wtl": [
+          3,
+          0,
+          1
+        ],
+        "without_best": 37868,
+        "geomean": 0.0008237934598431806,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          5159945,
+          5155749,
+          -4196
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0008138487734759003
+        ]
+      },
+      "pair-tri": {
+        "delta": 111394,
+        "gain": 0.0013285075618752033,
+        "wtl": [
+          4,
+          0,
+          0
+        ],
+        "without_best": 34147,
+        "geomean": 0.0010557238291468707,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          5159945,
+          5162272,
+          2327
+        ],
+        "worst_ratio": [
+          "0001",
+          -0.00045077051344832864
+        ]
+      },
+      "pair-trishadow": {
+        "delta": 205712,
+        "gain": 0.0024506066863351026,
+        "wtl": [
+          4,
+          0,
+          0
+        ],
+        "without_best": 82935,
+        "geomean": 0.0022378843730506137,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          5159945,
+          5171410,
+          11465
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.001362613348506292
+        ]
+      },
+      "pairshadow-old": {
+        "delta": -20612,
+        "gain": -0.0002458905459009902,
+        "wtl": [
+          3,
+          0,
+          1
+        ],
+        "without_best": -46001,
+        "geomean": -6.354170406064341e-05,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18179567,
+          18121543,
+          -58024
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0032019348462766217
+        ]
+      },
+      "pairshadow-hard": {
+        "delta": -283750,
+        "gain": -0.0033956506735050226,
+        "wtl": [
+          2,
+          0,
+          2
+        ],
+        "without_best": -319954,
+        "geomean": -0.0020528480406016847,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33867220,
+          33586414,
+          -280806
+        ],
+        "worst_ratio": [
+          "0003",
+          0.00836070203862782
+        ]
+      },
+      "pairshadow-pair": {
+        "delta": -108944,
+        "gain": -0.001301016772839025,
+        "wtl": [
+          1,
+          0,
+          3
+        ],
+        "without_best": -113140,
+        "geomean": -0.0008244726550241666,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33867220,
+          33796144,
+          -71076
+        ],
+        "worst_ratio": [
+          "0003",
+          0.002103080162044524
+        ]
+      },
+      "pairshadow-tri": {
+        "delta": 2450,
+        "gain": 2.9219199657021455e-05,
+        "wtl": [
+          2,
+          0,
+          2
+        ],
+        "without_best": -4073,
+        "geomean": 0.00023212158955110418,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18179567,
+          18171932,
+          -7635
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0004201534542391805
+        ]
+      },
+      "pairshadow-trishadow": {
+        "delta": 96768,
+        "gain": 0.0011527781938986312,
+        "wtl": [
+          4,
+          0,
+          0
+        ],
+        "without_best": 45067,
+        "geomean": 0.0014152567924969883,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18179567,
+          18179772,
+          205
+        ],
+        "worst_ratio": [
+          "0000",
+          -1.1276269031301744e-05
+        ]
+      },
+      "tri-old": {
+        "delta": -23062,
+        "gain": -0.0002751177842794797,
+        "wtl": [
+          2,
+          0,
+          2
+        ],
+        "without_best": -51060,
+        "geomean": -0.00029573193937970643,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18171932,
+          18121543,
+          -50389
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0027806131078351726
+        ]
+      },
+      "tri-hard": {
+        "delta": -286200,
+        "gain": -0.0034249699480427753,
+        "wtl": [
+          2,
+          0,
+          2
+        ],
+        "without_best": -325013,
+        "geomean": -0.0022855001440791334,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33873391,
+          33586414,
+          -286977
+        ],
+        "worst_ratio": [
+          "0003",
+          0.008544437045288511
+        ]
+      },
+      "tri-pair": {
+        "delta": -111394,
+        "gain": -0.0013302748420622554,
+        "wtl": [
+          0,
+          0,
+          4
+        ],
+        "without_best": -109067,
+        "geomean": -0.001056839559853806,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33873391,
+          33796144,
+          -77247
+        ],
+        "worst_ratio": [
+          "0003",
+          0.0022856749574744484
+        ]
+      },
+      "tri-pairshadow": {
+        "delta": -2450,
+        "gain": -2.9220053443597012e-05,
+        "wtl": [
+          2,
+          0,
+          2
+        ],
+        "without_best": -10085,
+        "geomean": -0.00023217548249321318,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          5162272,
+          5155749,
+          -6523
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0012651895970885452
+        ]
+      },
+      "tri-trishadow": {
+        "delta": 94318,
+        "gain": 0.0011235918246954686,
+        "wtl": [
+          4,
+          0,
+          0
+        ],
+        "without_best": 48788,
+        "geomean": 0.0011834098979326413,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18171932,
+          18179772,
+          7840
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.0004312485327098159
+        ]
+      },
+      "trishadow-old": {
+        "delta": -117380,
+        "gain": -0.001400282955455959,
+        "wtl": [
+          0,
+          0,
+          4
+        ],
+        "without_best": -113568,
+        "geomean": -0.00148089434233456,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          18179772,
+          18121543,
+          -58229
+        ],
+        "worst_ratio": [
+          "0000",
+          0.003213247348749393
+        ]
+      },
+      "trishadow-hard": {
+        "delta": -380518,
+        "gain": -0.004553678248390428,
+        "wtl": [
+          1,
+          0,
+          3
+        ],
+        "without_best": -387521,
+        "geomean": -0.003473020048312625,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33586414,
+          -332507
+        ],
+        "worst_ratio": [
+          "0003",
+          0.009900044702599198
+        ]
+      },
+      "trishadow-pair": {
+        "delta": -205712,
+        "gain": -0.00245662691267313,
+        "wtl": [
+          0,
+          0,
+          4
+        ],
+        "without_best": -194247,
+        "geomean": -0.002242903732263324,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33796144,
+          -122777
+        ],
+        "worst_ratio": [
+          "0003",
+          0.003632870069437466
+        ]
+      },
+      "trishadow-pairshadow": {
+        "delta": -96768,
+        "gain": -0.0011541086251551003,
+        "wtl": [
+          0,
+          0,
+          4
+        ],
+        "without_best": -96563,
+        "geomean": -0.0014172625829944607,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33867220,
+          -51701
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0030375799908024526
+        ]
+      },
+      "trishadow-tri": {
+        "delta": -94318,
+        "gain": -0.0011248557033677346,
+        "wtl": [
+          0,
+          0,
+          4
+        ],
+        "without_best": -86478,
+        "geomean": -0.0011848120161996878,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          33918921,
+          33873391,
+          -45530
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0017701508173144642
+        ]
+      }
+    }
+  },
+  "D14-22": {
+    "n": 1,
+    "arms": {
+      "old": {
+        "score": 3664685,
+        "max_wall": 3.53963994,
+        "mean_wall": 3.53963994,
+        "telemetry": {
+          "proposals": 76843,
+          "checked": 74734,
+          "accepted": 1143
+        }
+      },
+      "hard": {
+        "score": 3664354,
+        "max_wall": 4.33639599,
+        "mean_wall": 4.33639599,
+        "telemetry": {
+          "proposals": 94366,
+          "checked": 91855,
+          "accepted": 1295
+        }
+      },
+      "pair": {
+        "score": 3679090,
+        "max_wall": 3.80516484,
+        "mean_wall": 3.80516484,
+        "telemetry": {
+          "pair_plan": 210,
+          "pair_jobs": 9,
+          "pair_scout": 9,
+          "pair_tried": 8,
+          "pair_all": 8,
+          "pair_accept": 1,
+          "pair_no_gain": 7,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 8,
+          "pair_double": 0,
+          "pair_roots": 10960,
+          "pair_sample_gain": -847755208,
+          "pair_true_gain": 83031880,
+          "pair_opportunity": 83031880,
+          "pair_plan_us": 13954,
+          "pair_us": 217210,
+          "pair_queries": 9737,
+          "pair_exact": 9182,
+          "pair_skips": 5835,
+          "pair_nonfinite": 0,
+          "pair_fallback": 555,
+          "pair_tight_vertices": 214178,
+          "pair_dist_changes": 214178,
+          "pair_scan_edges": 3307,
+          "pair_single": 10320,
+          "pair_single_touches": 146779,
+          "pair_full_pops": 52937,
+          "cover_us": 7191,
+          "covered_eval_us": 195408,
+          "cover_endpoints": 126,
+          "cover_roots": 2580,
+          "cover_full_roots": 10960,
+          "cover_q": 9737,
+          "cover_full_q": 65760,
+          "cover_complete": 8,
+          "proposals": 72846,
+          "checked": 70817,
+          "accepted": 1072
+        }
+      },
+      "pairshadow": {
+        "score": 3683085,
+        "max_wall": 3.86596024,
+        "mean_wall": 3.86596024,
+        "telemetry": {
+          "pair_plan": 210,
+          "pair_jobs": 10,
+          "pair_scout": 10,
+          "pair_tried": 8,
+          "pair_all": 8,
+          "pair_accept": 2,
+          "pair_no_gain": 6,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 2,
+          "pair_sample_regret": 8,
+          "pair_double": 0,
+          "pair_roots": 10960,
+          "pair_sample_gain": -1535903224,
+          "pair_true_gain": 64169196,
+          "pair_opportunity": 64169196,
+          "pair_plan_us": 22768,
+          "pair_us": 271260,
+          "pair_queries": 8968,
+          "pair_exact": 8729,
+          "pair_skips": 5995,
+          "pair_nonfinite": 0,
+          "pair_fallback": 239,
+          "pair_tight_vertices": 151148,
+          "pair_dist_changes": 151148,
+          "pair_scan_edges": 1200,
+          "pair_single": 10400,
+          "pair_single_touches": 138671,
+          "pair_full_pops": 41814,
+          "cover_us": 10374,
+          "covered_eval_us": 237021,
+          "cover_endpoints": 124,
+          "cover_roots": 2600,
+          "cover_full_roots": 10960,
+          "cover_q": 8968,
+          "cover_full_q": 65760,
+          "cover_complete": 8,
+          "proposals": 94820,
+          "checked": 92221,
+          "accepted": 1284
+        }
+      },
+      "tri": {
+        "score": 3650357,
+        "max_wall": 3.9858037,
+        "mean_wall": 3.9858037,
+        "telemetry": {
+          "pair_plan": 210,
+          "pair_jobs": 9,
+          "pair_scout": 8,
+          "pair_tried": 5,
+          "pair_all": 5,
+          "pair_accept": 2,
+          "pair_no_gain": 3,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 2,
+          "pair_sample_regret": 5,
+          "pair_double": 0,
+          "pair_roots": 10275,
+          "pair_sample_gain": -919586836,
+          "pair_true_gain": 83724194,
+          "pair_opportunity": 83724194,
+          "pair_plan_us": 14104,
+          "pair_us": 395277,
+          "pair_queries": 31231,
+          "pair_exact": 30065,
+          "pair_skips": 18670,
+          "pair_nonfinite": 0,
+          "pair_fallback": 1166,
+          "pair_tight_vertices": 710486,
+          "pair_dist_changes": 710486,
+          "pair_scan_edges": 5854,
+          "pair_single": 23550,
+          "pair_single_touches": 334321,
+          "pair_full_pops": 153436,
+          "cover_us": 10136,
+          "covered_eval_us": 362140,
+          "cover_endpoints": 174,
+          "cover_roots": 3925,
+          "cover_full_roots": 10275,
+          "cover_q": 31231,
+          "cover_full_q": 154125,
+          "cover_complete": 5,
+          "proposals": 86935,
+          "checked": 84530,
+          "accepted": 1182
+        }
+      },
+      "trishadow": {
+        "score": 3662374,
+        "max_wall": 3.92117098,
+        "mean_wall": 3.92117098,
+        "telemetry": {
+          "pair_plan": 210,
+          "pair_jobs": 8,
+          "pair_scout": 8,
+          "pair_tried": 4,
+          "pair_all": 4,
+          "pair_accept": 2,
+          "pair_no_gain": 2,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 2,
+          "pair_sample_regret": 4,
+          "pair_double": 0,
+          "pair_roots": 8220,
+          "pair_sample_gain": -761426584,
+          "pair_true_gain": 93463954,
+          "pair_opportunity": 93463954,
+          "pair_plan_us": 14628,
+          "pair_us": 337108,
+          "pair_queries": 23172,
+          "pair_exact": 22338,
+          "pair_skips": 13944,
+          "pair_nonfinite": 0,
+          "pair_fallback": 834,
+          "pair_tight_vertices": 539073,
+          "pair_dist_changes": 539073,
+          "pair_scan_edges": 4150,
+          "pair_single": 16746,
+          "pair_single_touches": 253994,
+          "pair_full_pops": 107135,
+          "cover_us": 10369,
+          "covered_eval_us": 303751,
+          "cover_endpoints": 144,
+          "cover_roots": 2791,
+          "cover_full_roots": 8220,
+          "cover_q": 23172,
+          "cover_full_q": 123300,
+          "cover_complete": 4,
+          "proposals": 85962,
+          "checked": 83609,
+          "accepted": 1209
+        }
+      }
+    },
+    "pairs": {
+      "pair-old": {
+        "delta": -14405,
+        "gain": -0.003930760761156825,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.003930760761156726,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3664685,
+          -14405
+        ],
+        "worst_ratio": [
+          "0005",
+          0.003930760761156726
+        ]
+      },
+      "pair-hard": {
+        "delta": -14736,
+        "gain": -0.0040214455262783015,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.004021445526278367,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3664354,
+          -14736
+        ],
+        "worst_ratio": [
+          "0005",
+          0.004021445526278367
+        ]
+      },
+      "pair-pairshadow": {
+        "delta": 3995,
+        "gain": 0.001084688515198536,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0010846885151984953,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3683085,
+          3995
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.0010846885151984953
+        ]
+      },
+      "pair-tri": {
+        "delta": -28733,
+        "gain": -0.00787128491816006,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.007871284918160137,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3650357,
+          -28733
+        ],
+        "worst_ratio": [
+          "0005",
+          0.007871284918160137
+        ]
+      },
+      "pair-trishadow": {
+        "delta": -16716,
+        "gain": -0.00456425258589101,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.004564252585891104,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3679090,
+          3662374,
+          -16716
+        ],
+        "worst_ratio": [
+          "0005",
+          0.004564252585891104
+        ]
+      },
+      "pairshadow-old": {
+        "delta": -18400,
+        "gain": -0.005020895383914307,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.00502089538391437,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3683085,
+          3664685,
+          -18400
+        ],
+        "worst_ratio": [
+          "0005",
+          0.00502089538391437
+        ]
+      },
+      "pairshadow-hard": {
+        "delta": -18731,
+        "gain": -0.005111678620569956,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.005111678620570048,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3683085,
+          3664354,
+          -18731
+        ],
+        "worst_ratio": [
+          "0005",
+          0.005111678620570048
+        ]
+      },
+      "pairshadow-pair": {
+        "delta": -3995,
+        "gain": -0.0010858663419486883,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.001085866341948627,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3683085,
+          3679090,
+          -3995
+        ],
+        "worst_ratio": [
+          "0005",
+          0.001085866341948627
+        ]
+      },
+      "pairshadow-tri": {
+        "delta": -32728,
+        "gain": -0.008965698423469266,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.00896569842346917,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3683085,
+          3650357,
+          -32728
+        ],
+        "worst_ratio": [
+          "0005",
+          0.00896569842346917
+        ]
+      },
+      "pairshadow-trishadow": {
+        "delta": -20711,
+        "gain": -0.005655075096098869,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0056550750960988605,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3683085,
+          3662374,
+          -20711
+        ],
+        "worst_ratio": [
+          "0005",
+          0.0056550750960988605
+        ]
+      },
+      "tri-old": {
+        "delta": 14328,
+        "gain": 0.00390974940547414,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.003909749405474172,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3650357,
+          3664685,
+          14328
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.003909749405474172
+        ]
+      },
+      "tri-hard": {
+        "delta": 13997,
+        "gain": 0.0038197728712891822,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0038197728712892065,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3650357,
+          3664354,
+          13997
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.0038197728712892065
+        ]
+      },
+      "tri-pair": {
+        "delta": 28733,
+        "gain": 0.0078098116653846465,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.007809811665384636,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3650357,
+          3679090,
+          28733
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.007809811665384636
+        ]
+      },
+      "tri-pairshadow": {
+        "delta": 32728,
+        "gain": 0.008886028967563877,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.008886028967563853,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3650357,
+          3683085,
+          32728
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.008886028967563853
+        ]
+      },
+      "tri-trishadow": {
+        "delta": 12017,
+        "gain": 0.003281205032582691,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.003281205032582668,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3650357,
+          3662374,
+          12017
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.003281205032582668
+        ]
+      },
+      "trishadow-old": {
+        "delta": 2311,
+        "gain": 0.0006306135452296719,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0006306135452296413,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3662374,
+          3664685,
+          2311
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.0006306135452296413
+        ]
+      },
+      "trishadow-hard": {
+        "delta": 1980,
+        "gain": 0.0005403408076839738,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0005403408076839478,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3662374,
+          3664354,
+          1980
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.0005403408076839478
+        ]
+      },
+      "trishadow-pair": {
+        "delta": 16716,
+        "gain": 0.0045435148365492554,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.004543514836549245,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3662374,
+          3679090,
+          16716
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.004543514836549245
+        ]
+      },
+      "trishadow-pairshadow": {
+        "delta": 20711,
+        "gain": 0.005623275053385952,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.005623275053386001,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3662374,
+          3683085,
+          20711
+        ],
+        "worst_ratio": [
+          "0005",
+          -0.005623275053386001
+        ]
+      },
+      "trishadow-tri": {
+        "delta": -12017,
+        "gain": -0.0032920067818024376,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0032920067818025256,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          3662374,
+          3650357,
+          -12017
+        ],
+        "worst_ratio": [
+          "0005",
+          0.0032920067818025256
+        ]
+      }
+    }
+  },
+  "D23-30": {
+    "n": 1,
+    "arms": {
+      "old": {
+        "score": 6809951,
+        "max_wall": 3.54659875,
+        "mean_wall": 3.54659875,
+        "telemetry": {
+          "proposals": 56861,
+          "checked": 55725,
+          "accepted": 1083
+        }
+      },
+      "hard": {
+        "score": 6914768,
+        "max_wall": 4.29500608,
+        "mean_wall": 4.29500608,
+        "telemetry": {
+          "proposals": 69740,
+          "checked": 68336,
+          "accepted": 1067
+        }
+      },
+      "pair": {
+        "score": 6834407,
+        "max_wall": 4.02240928,
+        "mean_wall": 4.02240928,
+        "telemetry": {
+          "pair_plan": 325,
+          "pair_jobs": 15,
+          "pair_scout": 15,
+          "pair_tried": 10,
+          "pair_all": 10,
+          "pair_accept": 4,
+          "pair_no_gain": 6,
+          "pair_timeout": 0,
+          "pair_samemove": 2,
+          "pair_miss": 2,
+          "pair_sample_regret": 8,
+          "pair_double": 0,
+          "pair_roots": 15300,
+          "pair_sample_gain": -2224652518,
+          "pair_true_gain": 199709266,
+          "pair_opportunity": 199709266,
+          "pair_plan_us": 26412,
+          "pair_us": 413631,
+          "pair_queries": 19498,
+          "pair_exact": 17443,
+          "pair_skips": 7821,
+          "pair_nonfinite": 0,
+          "pair_fallback": 2055,
+          "pair_tight_vertices": 433375,
+          "pair_dist_changes": 433375,
+          "pair_scan_edges": 6822,
+          "pair_single": 20090,
+          "pair_single_touches": 279986,
+          "pair_full_pops": 144621,
+          "cover_us": 8482,
+          "covered_eval_us": 377932,
+          "cover_endpoints": 146,
+          "cover_roots": 5032,
+          "cover_full_roots": 15300,
+          "cover_q": 19498,
+          "cover_full_q": 91800,
+          "cover_complete": 10,
+          "proposals": 57345,
+          "checked": 56216,
+          "accepted": 1134
+        }
+      },
+      "pairshadow": {
+        "score": 6865831,
+        "max_wall": 4.0707944,
+        "mean_wall": 4.0707944,
+        "telemetry": {
+          "pair_plan": 325,
+          "pair_jobs": 12,
+          "pair_scout": 12,
+          "pair_tried": 10,
+          "pair_all": 10,
+          "pair_accept": 3,
+          "pair_no_gain": 7,
+          "pair_timeout": 0,
+          "pair_samemove": 2,
+          "pair_miss": 1,
+          "pair_sample_regret": 8,
+          "pair_double": 0,
+          "pair_roots": 15300,
+          "pair_sample_gain": -1786717638,
+          "pair_true_gain": 479890908,
+          "pair_opportunity": 479890908,
+          "pair_plan_us": 18629,
+          "pair_us": 465680,
+          "pair_queries": 19741,
+          "pair_exact": 17657,
+          "pair_skips": 6150,
+          "pair_nonfinite": 0,
+          "pair_fallback": 2084,
+          "pair_tight_vertices": 389577,
+          "pair_dist_changes": 389577,
+          "pair_scan_edges": 6591,
+          "pair_single": 19756,
+          "pair_single_touches": 229495,
+          "pair_full_pops": 123572,
+          "cover_us": 11913,
+          "covered_eval_us": 434165,
+          "cover_endpoints": 136,
+          "cover_roots": 4942,
+          "cover_full_roots": 15300,
+          "cover_q": 19741,
+          "cover_full_q": 91800,
+          "cover_complete": 10,
+          "proposals": 58725,
+          "checked": 57565,
+          "accepted": 1088
+        }
+      },
+      "tri": {
+        "score": 6829204,
+        "max_wall": 4.31599213,
+        "mean_wall": 4.31599213,
+        "telemetry": {
+          "pair_plan": 325,
+          "pair_jobs": 16,
+          "pair_scout": 14,
+          "pair_tried": 7,
+          "pair_all": 7,
+          "pair_accept": 2,
+          "pair_no_gain": 5,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 2,
+          "pair_sample_regret": 7,
+          "pair_double": 0,
+          "pair_roots": 16065,
+          "pair_sample_gain": -4505388644,
+          "pair_true_gain": 315803640,
+          "pair_opportunity": 315803640,
+          "pair_plan_us": 19846,
+          "pair_us": 707902,
+          "pair_queries": 52914,
+          "pair_exact": 50545,
+          "pair_skips": 24287,
+          "pair_nonfinite": 5,
+          "pair_fallback": 2364,
+          "pair_tight_vertices": 1464514,
+          "pair_dist_changes": 1464514,
+          "pair_scan_edges": 8456,
+          "pair_single": 36752,
+          "pair_single_touches": 563692,
+          "pair_full_pops": 343658,
+          "cover_us": 14993,
+          "covered_eval_us": 656744,
+          "cover_endpoints": 225,
+          "cover_roots": 6181,
+          "cover_full_roots": 16065,
+          "cover_q": 52914,
+          "cover_full_q": 240975,
+          "cover_complete": 7,
+          "proposals": 51907,
+          "checked": 50851,
+          "accepted": 1085
+        }
+      },
+      "trishadow": {
+        "score": 6867631,
+        "max_wall": 4.35169773,
+        "mean_wall": 4.35169773,
+        "telemetry": {
+          "pair_plan": 325,
+          "pair_jobs": 16,
+          "pair_scout": 13,
+          "pair_tried": 7,
+          "pair_all": 7,
+          "pair_accept": 1,
+          "pair_no_gain": 6,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 7,
+          "pair_double": 0,
+          "pair_roots": 16065,
+          "pair_sample_gain": -3146310706,
+          "pair_true_gain": 22661106,
+          "pair_opportunity": 22661106,
+          "pair_plan_us": 20732,
+          "pair_us": 750811,
+          "pair_queries": 64615,
+          "pair_exact": 61975,
+          "pair_skips": 25167,
+          "pair_nonfinite": 0,
+          "pair_fallback": 2640,
+          "pair_tight_vertices": 1355799,
+          "pair_dist_changes": 1355799,
+          "pair_scan_edges": 9154,
+          "pair_single": 46386,
+          "pair_single_touches": 509723,
+          "pair_full_pops": 264908,
+          "cover_us": 14210,
+          "covered_eval_us": 700354,
+          "cover_endpoints": 222,
+          "cover_roots": 7731,
+          "cover_full_roots": 16065,
+          "cover_q": 64615,
+          "cover_full_q": 240975,
+          "cover_complete": 7,
+          "proposals": 57086,
+          "checked": 55925,
+          "accepted": 1074
+        }
+      }
+    },
+    "pairs": {
+      "pair-old": {
+        "delta": -24456,
+        "gain": -0.0035912152671876787,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.003591215267187753,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6834407,
+          6809951,
+          -24456
+        ],
+        "worst_ratio": [
+          "0002",
+          0.003591215267187753
+        ]
+      },
+      "pair-hard": {
+        "delta": 80361,
+        "gain": 0.011621648043723232,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.011621648043723232,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6834407,
+          6914768,
+          80361
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.011621648043723232
+        ]
+      },
+      "pair-pairshadow": {
+        "delta": 31424,
+        "gain": 0.004576867679964742,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.004576867679964791,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6834407,
+          6865831,
+          31424
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.004576867679964791
+        ]
+      },
+      "pair-tri": {
+        "delta": -5203,
+        "gain": -0.0007618750296520648,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0007618750296520815,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6834407,
+          6829204,
+          -5203
+        ],
+        "worst_ratio": [
+          "0002",
+          0.0007618750296520815
+        ]
+      },
+      "pair-trishadow": {
+        "delta": 33224,
+        "gain": 0.004837767200946003,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.004837767200945975,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6834407,
+          6867631,
+          33224
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.004837767200945975
+        ]
+      },
+      "pairshadow-old": {
+        "delta": -55880,
+        "gain": -0.008205639071411822,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.008205639071411808,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6865831,
+          6809951,
+          -55880
+        ],
+        "worst_ratio": [
+          "0002",
+          0.008205639071411808
+        ]
+      },
+      "pairshadow-hard": {
+        "delta": 48937,
+        "gain": 0.00707717164191192,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.007077171641911906,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6865831,
+          6914768,
+          48937
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.007077171641911906
+        ]
+      },
+      "pairshadow-pair": {
+        "delta": -31424,
+        "gain": -0.004597911713481506,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.004597911713481562,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6865831,
+          6834407,
+          -31424
+        ],
+        "worst_ratio": [
+          "0002",
+          0.004597911713481562
+        ]
+      },
+      "pairshadow-tri": {
+        "delta": -36627,
+        "gain": -0.005363289777256617,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.005363289777256641,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6865831,
+          6829204,
+          -36627
+        ],
+        "worst_ratio": [
+          "0002",
+          0.005363289777256641
+        ]
+      },
+      "pairshadow-trishadow": {
+        "delta": 1800,
+        "gain": 0.0002620991139448232,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.00026209911394481367,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6865831,
+          6867631,
+          1800
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.00026209911394481367
+        ]
+      },
+      "tri-old": {
+        "delta": -19253,
+        "gain": -0.002827186274908586,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.002827186274908522,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6829204,
+          6809951,
+          -19253
+        ],
+        "worst_ratio": [
+          "0002",
+          0.002827186274908522
+        ]
+      },
+      "tri-hard": {
+        "delta": 85564,
+        "gain": 0.0123740955589544,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.012374095558954412,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6829204,
+          6914768,
+          85564
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.012374095558954412
+        ]
+      },
+      "tri-pair": {
+        "delta": 5203,
+        "gain": 0.0007612950179876615,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0007612950179876066,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6829204,
+          6834407,
+          5203
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.0007612950179876066
+        ]
+      },
+      "tri-pairshadow": {
+        "delta": 36627,
+        "gain": 0.005334678351389657,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.005334678351389677,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6829204,
+          6865831,
+          36627
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.005334678351389677
+        ]
+      },
+      "tri-trishadow": {
+        "delta": 38427,
+        "gain": 0.005595379250865401,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0055953792508653954,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6829204,
+          6867631,
+          38427
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.0055953792508653954
+        ]
+      },
+      "trishadow-old": {
+        "delta": -57680,
+        "gain": -0.008469958153883926,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.00846995815388385,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6867631,
+          6809951,
+          -57680
+        ],
+        "worst_ratio": [
+          "0002",
+          0.00846995815388385
+        ]
+      },
+      "trishadow-hard": {
+        "delta": 47137,
+        "gain": 0.006816859220728736,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0068168592207287215,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6867631,
+          6914768,
+          47137
+        ],
+        "worst_ratio": [
+          "0002",
+          -0.0068168592207287215
+        ]
+      },
+      "trishadow-pair": {
+        "delta": -33224,
+        "gain": -0.004861284965908527,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.00486128496590843,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6867631,
+          6834407,
+          -33224
+        ],
+        "worst_ratio": [
+          "0002",
+          0.00486128496590843
+        ]
+      },
+      "trishadow-pairshadow": {
+        "delta": -1800,
+        "gain": -0.00026216782790022065,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0002621678279002282,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6867631,
+          6865831,
+          -1800
+        ],
+        "worst_ratio": [
+          "0002",
+          0.0002621678279002282
+        ]
+      },
+      "trishadow-tri": {
+        "delta": -38427,
+        "gain": -0.005626863687188141,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.005626863687188122,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          6867631,
+          6829204,
+          -38427
+        ],
+        "worst_ratio": [
+          "0002",
+          0.005626863687188122
+        ]
+      }
+    }
+  }
+}

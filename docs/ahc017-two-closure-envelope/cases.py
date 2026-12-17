@@ -8,6 +8,9 @@ assert tag in ('proof','dev','later','natural','tight')
 exclude=set(map(int,(stage/'excluded.txt').read_text().split()))
 for p in base.glob('*/manifest.json'):
     if p.parent.name!=tag:exclude|={x['seed'] for x in json.loads(p.read_text())}
+for p in (stage/'results').glob('*-manifest.json'):
+    if p.name!=tag+'-manifest.json':
+        exclude|={x['seed'] for x in json.loads(p.read_text())}
 root=base/tag
 root.mkdir(parents=True,exist_ok=True)
 def seed(j):return int.from_bytes(hashlib.sha256(f'AHC017-20261217/envelope-repair/{tag}/v1/{j}'.encode()).digest()[:8],'little')

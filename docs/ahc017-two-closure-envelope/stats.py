@@ -8,6 +8,8 @@ tables=root/'results'
 arms=('old','hard','exact','shadow','proxy','direct')
 if sys.argv[2] == 'tri':
     arms=('old','hard','tri','trishadow','triproxy','tridirect')
+if sys.argv[2]=='cover':
+    arms=('old','hard','pair','pairshadow','tri','trishadow')
 files=list(csv.DictReader(open(root/'cohort.csv'))) if (root/'cohort.csv').exists() else json.loads((root/'manifest.json').read_text())
 manifest={x['file']:x for x in files}
 nested=defaultdict(dict)
@@ -43,7 +45,7 @@ def measures(pack):
         wall=[float(x['wall']) for x in data]
         for v in data:
             for k,d in v['numeric'].items():
-                if k.startswith('pair_') or k in ('checked','accepted','proposals'):turns[k]+=d
+                if k.startswith(('pair_','cover_','covered_')) or k in ('checked','accepted','proposals'):turns[k]+=d
         out[a]=dict(score=sum(int(r['score']) for r in data),max_wall=max(wall),mean_wall=st.mean(wall),telemetry=dict(turns))
     return out
 def cmp(a,b,pack):

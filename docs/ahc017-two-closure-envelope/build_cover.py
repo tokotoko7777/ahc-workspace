@@ -37,8 +37,11 @@ sub('        return {dense.sum,dense.connected,false};','''        if(!roots||!d
         I64 sum=t.sum;
         if(dense.changed)for(int v=0;v<g.n;v++)if(use(v))sum+=2LL*(dense.dist[v]-t.dist[v]);
         return {sum,true,false};''')
-inc=(h/'shortest_pair_cover.hpp').read_text().replace('#pragma once\n','')+(h/'cover.inc').read_text()
+inc=(h/'shortest_pair_cover.hpp').read_text().replace('#pragma once\n','')+(h/'cover.inc').read_text()+((h/'covered_driver.inc').read_text() if (h/'covered_driver.inc').exists() else '')
 mark='\n#ifndef AHC017_NO_MAIN\nint main'
 sub(mark,'\n'+inc+mark)
 sub('    repair17::print();\n','    repair17::print();\n    cover17::print();\n')
+if (h/'covered_driver.inc').exists():
+    mark='            res=triangle17::improve(g,r,xy,std::move(res),end-std::chrono::milliseconds(12),repair17::arm);'
+    sub(mark,mark+'\n        else if(repair17::arm>=11 && repair17::arm<=15)\n            res=covered_driver17::solve(g,r,xy,res,end-std::chrono::milliseconds(12),repair17::arm);')
 Path(sys.argv[2]).write_text(s)
