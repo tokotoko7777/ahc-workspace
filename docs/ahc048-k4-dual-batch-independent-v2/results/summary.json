@@ -1,0 +1,169 @@
+{
+  "all_applicable_conditions": true,
+  "complete": true,
+  "eligible": {
+    "A": {
+      "groups": {
+        "boundary": {
+          "candidate": 477177,
+          "gain": 1528921,
+          "gain_pct": 76.2136745064299,
+          "losses": 0,
+          "max_drop": 0,
+          "max_excluded": 1169564,
+          "reference": 2006098,
+          "ties": 0,
+          "wins": 8
+        },
+        "expensive": {
+          "candidate": 653269,
+          "gain": 2078889,
+          "gain_pct": 76.08963317641219,
+          "losses": 0,
+          "max_drop": 0,
+          "max_excluded": 1735404,
+          "reference": 2732158,
+          "ties": 0,
+          "wins": 8
+        },
+        "nat": {
+          "candidate": 1364954,
+          "gain": 4320947,
+          "gain_pct": 75.99405969256236,
+          "losses": 0,
+          "max_drop": 0,
+          "max_excluded": 4065022,
+          "reference": 5685901,
+          "ties": 0,
+          "wins": 24
+        }
+      },
+      "ok": true,
+      "pooled": {
+        "candidate": 2495400,
+        "gain": 7928757,
+        "gain_pct": 76.0613735959656,
+        "losses": 0,
+        "max_drop": 0,
+        "max_excluded": 7569400,
+        "reference": 10424157,
+        "ties": 0,
+        "wins": 40
+      }
+    },
+    "B": {
+      "groups": {
+        "boundary": {
+          "candidate": 477177,
+          "gain": 1528921,
+          "gain_pct": 76.2136745064299,
+          "losses": 0,
+          "max_drop": 0,
+          "max_excluded": 1169564,
+          "reference": 2006098,
+          "ties": 0,
+          "wins": 8
+        },
+        "expensive": {
+          "candidate": 653269,
+          "gain": 2078889,
+          "gain_pct": 76.08963317641219,
+          "losses": 0,
+          "max_drop": 0,
+          "max_excluded": 1735404,
+          "reference": 2732158,
+          "ties": 0,
+          "wins": 8
+        },
+        "nat": {
+          "candidate": 1364954,
+          "gain": 4321518,
+          "gain_pct": 75.99647021914467,
+          "losses": 0,
+          "max_drop": 0,
+          "max_excluded": 4065593,
+          "reference": 5686472,
+          "ties": 0,
+          "wins": 24
+        }
+      },
+      "ok": true,
+      "pooled": {
+        "candidate": 2495400,
+        "gain": 7929328,
+        "gain_pct": 76.06268480098474,
+        "losses": 0,
+        "max_drop": 0,
+        "max_excluded": 7569971,
+        "reference": 10424728,
+        "ties": 0,
+        "wins": 40
+      }
+    }
+  },
+  "guard_dispersion": {
+    "mean": -0.0014724477889789256,
+    "upper95": 0.0
+  },
+  "guard_fixed_identical": true,
+  "guard_local": {
+    "edge": {
+      "A_A_raw": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "abs_A_A_max": 0,
+      "abs_A_A_min": 0,
+      "local_tail": 0.0
+    },
+    "klong": {
+      "A_A_raw": [
+        0,
+        0,
+        0,
+        -3655
+      ],
+      "abs_A_A_max": 3655,
+      "abs_A_A_min": 0,
+      "local_tail": 0.0
+    },
+    "kshort": {
+      "A_A_raw": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "abs_A_A_max": 0,
+      "abs_A_A_min": 0,
+      "local_tail": 0.0
+    },
+    "short": {
+      "A_A_raw": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "abs_A_A_max": 0,
+      "abs_A_A_min": 0,
+      "local_tail": 0.0
+    }
+  },
+  "guard_max_tail": 0.0,
+  "guard_mean": {
+    "mean": 0.0007362238944894628,
+    "upper95": 0.0022086716834683884
+  },
+  "guard_pass": false,
+  "guard_zero": true,
+  "independent_pass": false,
+  "max_build": 63715,
+  "max_live_wall": 2.389913849,
+  "max_wall": 2.389913849,
+  "positive_same_run_gain": 2291709,
+  "positive_same_run_wins": 40,
+  "rows": 216
+}
