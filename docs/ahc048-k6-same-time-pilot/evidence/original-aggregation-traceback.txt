@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8f8fad9a9fb7/ahc048_k6_same_time_prereg_20261217/tools/run_small_pilot.py", line 265, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/8f8fad9a9fb7/ahc048_k6_same_time_prereg_20261217/tools/run_small_pilot.py", line 264, in main
+    summarize(p,pos,off,fixes,refs,clocks)
+  File "/workspace/scratch/8f8fad9a9fb7/ahc048_k6_same_time_prereg_20261217/tools/run_small_pilot.py", line 159, in summarize
+    key=r['case'];live=pos[r];a,b,d=[live[k] for k in 'ABD'];z=ref[key]
+        ~^^^^^^^^
+TypeError: string indices must be integers, not 'str'

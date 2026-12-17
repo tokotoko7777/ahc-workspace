@@ -1,0 +1,19 @@
+layer,selected_index,live_order,fixed,logical_clock
+natural,0,A B D,B work1 with prefix,
+natural,1,B D A,B work1 with prefix,
+natural,2,D A B,B work1 with prefix,
+natural,3,A B D,B work1 with prefix,
+boundary,0,B D A,B work1 with prefix,B-record B-replay D-replay
+boundary,1,D A B,B work1 with prefix,
+boundary,2,A B D,B work1 with prefix,
+boundary,3,B D A,B work1 with prefix,
+highD,0,D A B,B work1 with prefix,
+highD,1,A B D,B work1 with prefix,
+highD,2,B D A,B work1 with prefix,
+highD,3,D A B,B work1 with prefix,
+off-k5-boundary,0,A1 D1 D2 A2,A D work30,A-record A-replay D-replay
+off-k5-boundary,1,D2 A2 A1 D1,A D work30,
+off-k6-minus,0,A1 D1 D2 A2,A D work30,A-record A-replay D-replay
+off-k6-minus,1,D2 A2 A1 D1,A D work30,
+off-k6-short,0,A1 D1 D2 A2,A D work30,A-record A-replay D-replay
+off-k6-short,1,D2 A2 A1 D1,A D work30,

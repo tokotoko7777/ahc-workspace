@@ -1,0 +1,11 @@
+--- run_small_pilot.py (original, executed)
++++ run_small_pilot.py (reporting-only correction, not executed)
+@@ -156,7 +156,7 @@
+ def summarize(p,pos,off,fixed,ref,clocks):
+     ds=[]
+     for r in pos:
+-        key=r['case'];live=pos[r];a,b,d=[live[k] for k in 'ABD'];z=ref[key]
++        key=r;live=pos[r];a,b,d=[live[k] for k in 'ABD'];z=ref[key]
+         good=all(sound(j) for j in (a,b,d,z))
+         same_work=candidate_equal(b,d,z)
+         chosen=(d.get('k6') or {}).get('chosen')

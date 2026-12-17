@@ -1,0 +1,19 @@
+case,seed,K,T,D,subgroup,ordinal,sha256,input_path,eligible,layer,selected_index,live_order,fixed,logical_clock
+natural-00,14557350255974755471,6,39129,17,natural,1,7ecec8ee90b82913775aa39d539a24378c5e5205b4e3bb6064295e2f04a19ca7,generated/natural/in/0001.txt,1,natural,0,A B D,B work1 with prefix,
+natural-01,35428929312204564,6,16364,39,natural,2,3f4f6fb2bd5a03a0994026fa486f02364c9a1097379e4736d4a4b0cc8a3fc688,generated/natural/in/0002.txt,1,natural,1,B D A,B work1 with prefix,
+natural-02,1604703911624120805,6,60080,317,natural,7,7ddffa8c21ca88e3248c1b70d9e3206c34ad13a19d192a502f472bfb5cecf198,generated/natural/in/0007.txt,1,natural,2,D A B,B work1 with prefix,
+natural-03,4222509903367044971,6,18616,6102,natural,8,3ab6db5b7652c62eea485c6d1dcd61674c0788bf8275ff1099f5cf132d14b662,generated/natural/in/0008.txt,1,natural,3,A B D,B work1 with prefix,
+boundary-00,1320424541040470115,6,16006,8074,boundary,0,c3091a08cbd7b8385f8dc7746021988c6faf9037082a58ffe26fa72889958c0c,generated/boundary/in/0000.txt,1,boundary,0,B D A,B work1 with prefix,B-record B-replay D-replay
+boundary-01,16615334676630876304,6,16006,3268,boundary,1,4445c814cc004524b6e49e77df61e2969e1e78d88aa76b399ac0a16b05f4c38f,generated/boundary/in/0001.txt,1,boundary,1,D A B,B work1 with prefix,
+boundary-02,11356326148187575701,6,16006,88,boundary,2,8c629e771f425daa32b0d3b15e3b1652a481bb28eea257a4033db3873ec25ef5,generated/boundary/in/0002.txt,1,boundary,2,A B D,B work1 with prefix,
+boundary-03,10024770953795808436,6,16006,6164,boundary,3,1f37647f88609d861625d6ace66c57a702bbf1b8d30f2f12036f5b8e42d1458e,generated/boundary/in/0003.txt,1,boundary,3,B D A,B work1 with prefix,
+highD-00,6610513787256509103,6,16006,10000,highD-boundary,0,41fb0c9132cfbabbc1f28b0cd2af18146d6b54968e741b6de8ed82eb46eb4135,generated/highD-boundary/in/0000.txt,1,highD,0,D A B,B work1 with prefix,
+highD-01,2722985374638771407,6,16006,10000,highD-boundary,1,baedd98beb821e46b70bb638a36bda5736adbeff138aa1dba6975d41f508fc11,generated/highD-boundary/in/0001.txt,1,highD,1,A B D,B work1 with prefix,
+highD-02,17556468902905538580,6,64000,10000,highD-long,0,c0a41d99e0ad075b71a8b246ce46809ce60c832096751d72d0e3fd27c441eb99,generated/highD-long/in/0000.txt,1,highD,2,B D A,B work1 with prefix,
+highD-03,5057838358927007787,6,64000,10000,highD-long,1,8cd7a2b194ae6fc2e30344add73ccad1ea05fdd117b09563279761f5b82750dd,generated/highD-long/in/0001.txt,1,highD,3,D A B,B work1 with prefix,
+off-k5-boundary-00,5582294871938170249,5,14005,11,off-k5-boundary,0,5d48d359d8d9a7285a20b5318e68d1247aff041cb7b004566dbcc8119c771787,generated/off-k5-boundary/in/0000.txt,0,off-k5-boundary,0,A1 D1 D2 A2,A D work30,A-record A-replay D-replay
+off-k5-boundary-01,3754022318268363789,5,14005,442,off-k5-boundary,1,48c6b3904196b2ae7084e3c7a5cd493f9f3fbca9bacfa831b54d1c24fae90b0c,generated/off-k5-boundary/in/0001.txt,0,off-k5-boundary,1,D2 A2 A1 D1,A D work30,
+off-k6-minus-00,18376735129204590039,6,16005,4526,off-k6-minus,0,81f15996e16d9eae41815f466bd304700c81f99bc54f29eb93eb9e30ff48ed58,generated/off-k6-minus/in/0000.txt,0,off-k6-minus,0,A1 D1 D2 A2,A D work30,A-record A-replay D-replay
+off-k6-minus-01,10196889101152002266,6,16005,2154,off-k6-minus,1,51705da85777e11bcc16d25e751e5c09a215251362d30a4ba8022c22367994f3,generated/off-k6-minus/in/0001.txt,0,off-k6-minus,1,D2 A2 A1 D1,A D work30,
+off-k6-short-00,7032035151997732033,6,4000,1699,off-k6-short,0,dd9217dc9c0a097c8316537fb493d8b0851016674e3ab7d00bea2c9394c1063c,generated/off-k6-short/in/0000.txt,0,off-k6-short,0,A1 D1 D2 A2,A D work30,A-record A-replay D-replay
+off-k6-short-01,8928478143357721404,6,4000,682,off-k6-short,1,e081892118d07a4afc4755bd48de5f699a4cf1508f6e01d8cf51a5e908f87027,generated/off-k6-short/in/0001.txt,0,off-k6-short,1,D2 A2 A1 D1,A D work30,
