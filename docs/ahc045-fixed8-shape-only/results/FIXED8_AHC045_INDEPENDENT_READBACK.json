@@ -1,0 +1,42 @@
+{
+  "readback_cases": 8,
+  "weighted5_total": 3323,
+  "strong_leaf4_total": 36762,
+  "strong_leaf5_total": 6637,
+  "fewer_than_two_large_groups": 5,
+  "by_trial": {
+    "q3-v3_nat": {
+      "rows": 3,
+      "wpositive": 2,
+      "leaf4positive": 2,
+      "leaf5positive": 2
+    },
+    "q3-v3_pack": {
+      "rows": 5,
+      "wpositive": 0,
+      "leaf4positive": 1,
+      "leaf5positive": 0
+    }
+  },
+  "extra_leaf_only_row": [
+    {
+      "trial": "q3-v3_pack",
+      "file": "0002",
+      "per_large_group_counts": [
+        {
+          "inferred_size": 15,
+          "rooted_singleton_leaves": 5,
+          "rooted_two_city_branches": 3,
+          "same_parent_leaf_pairs": 0
+        },
+        {
+          "inferred_size": 11,
+          "rooted_singleton_leaves": 4,
+          "rooted_two_city_branches": 3,
+          "same_parent_leaf_pairs": 0
+        }
+      ]
+    }
+  ],
+  "master_denominator_retained": 8
+}
