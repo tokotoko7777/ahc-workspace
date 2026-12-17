@@ -2719,3 +2719,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - [AHC066／除外台帳と3腕規約](https://github.com/tokotoko7777/ahc-workspace/tree/3f09fca306d86c6ebd46a9086a23c239f549e47d/docs/ahc066-three-arm-preregistered)：既存3,567 seed番号、2,404生入力SHAを除外。既出非正式164件はseedのみ、公式配布の完全対応表も未確認で未使用入力の発行は保留。別扱いの既出開発6件のみ、旧版のマクロをそのまま使う短縮は0/6。次は最初の登録と配送経路をまとめて動かす仮説。298位相当とmainは未変更。
 
 - [AHC066／既出6件の固定置換詳細](https://github.com/tokotoko7777/ahc-workspace/tree/92311b784a5e552877d5e1eb7a905eb2c087fcb6/docs/ahc066-swapdev-pose-diagnostic)：0/6のうち3件は登録時点だけで短語を排除、別2件は少なくとも実P26/24回の制約を外す必要。残りは特定姿勢3出現が短語を阻害。旧solver再起動、採点なし。[登録位置とマクロを一緒に動かす人工検証](https://github.com/tokotoko7777/ahc-workspace/tree/ef5df67c3d24cc946be6e9128ab10abddb9efa76/docs/ahc066-registration-move-toy)では、同じ基本9で配送まで11→9キー、独立BFS216照合。旧マクロも登録を移せば同点になる負例は不採用、回収場所改変は拒否。現298位相当は不変。
+
+### 12月18日 0:38 JST：人工シャドー480msと研究枝の区切り
+
+- [AHC048／480ms人工シャドーv2](https://github.com/tokotoko7777/ahc-workspace/tree/595680dc85075d700bd1156e0b4288604ff32b4b/docs/ahc048-q20-480-shadow-pin-v2)：初回はspace15の旧FNV誤記で2腕とも時計以前に停止し全分母で棄却、[失敗を保存](https://github.com/tokotoko7777/ahc-workspace/tree/4767fb1251b613a790c2f467dad08602d1513f1b/docs/ahc048-q20-480-shadow-attempt1)。同一pinの無時計6件と故意拒否1件を追加したv2は全12腕で旧stdout、全6対で候補raw一致。非単色4件は旧証明が微量で停止、新証明は100.216〜212.869msでモデル上の厳密改善を確認。単色2件は同点。公式ビルドpinがないので採用0、正式105位相当据え置き。
+- [AHC054／末端1枚の全対話](https://github.com/tokotoko7777/ahc-workspace/tree/24b0a6276fe1efe64cd288e3f5bfdb152bc84190/docs/ahc054-leaf-cap-full-history)：人工144組・432対話、独立22,116手一致。対象壁の視認は遅らせたが全件で旧より2手短く、比較用の別末端には合計312手増。幹逆歩は同数で、旧末端の往復だけが消えた。弱い対照だけでの誤採用を避けて終了。265位相当据え置き。
+- [AHC066／登録移動の既出6件](https://github.com/tokotoko7777/ahc-workspace/tree/4767fb1251b613a790c2f467dad08602d1513f1b/docs/ahc066-registration-four-arm)：人工の四腕432は独立照合。既出6のうち5件は初回配送より後のP制約だけで短語なし、残る1件は基本操作112が上限96を超え未解決。四腕の経路比較は未起動、正式298位相当据え置き。
