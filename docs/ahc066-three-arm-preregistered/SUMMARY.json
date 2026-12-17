@@ -1,0 +1,165 @@
+{
+  "additional_result_only_seeds": 0,
+  "archive_ledgers_without_seed": [
+    "docs/ahc066-delivery-order-beam/case-results/beam_ablation.csv",
+    "docs/ahc066-delivery-order-beam/case-results/speed_dev.csv",
+    "docs/ahc066-delayed-first-registration/fixed-portfolio.csv",
+    "docs/ahc066-delayed-first-registration/merge-seed-benchmark.csv"
+  ],
+  "complete_unseen_proof": false,
+  "contests_runs_performed": 0,
+  "inherited_numeric_guard_not_verified_as_inputs": 1000,
+  "nonformal_distinct_raw_input_sha": 403,
+  "nonformal_observed_seed": 567,
+  "nonformal_seed_with_raw_sha": 403,
+  "nonformal_seed_without_raw_sha": 164,
+  "official_distinct_raw_input_sha": 2000,
+  "official_distinct_seed": 2000,
+  "official_seed_text_encoding": {
+    "ends_in_line_ending": true,
+    "line_ending": "\n",
+    "sha256": "d88ec61a00aa2dfb0be89801a7320e56550cf9c71cc2e6959f79c5eb057cf9ae"
+  },
+  "prior_guard_rebuilt_exactly": true,
+  "prior_guard_seed_count": 1561,
+  "registered_sha_conflicts": 0,
+  "sources": {
+    "atlas/dev": {
+      "role": "development",
+      "seed_count": 32,
+      "seed_with_raw_sha": 32,
+      "seed_without_raw_sha": 0
+    },
+    "atlas/extra": {
+      "role": "former_holdout",
+      "seed_count": 32,
+      "seed_with_raw_sha": 32,
+      "seed_without_raw_sha": 0
+    },
+    "atlas/fixed": {
+      "role": "fixed_work",
+      "seed_count": 12,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 12
+    },
+    "atlas/hold": {
+      "role": "former_holdout",
+      "seed_count": 48,
+      "seed_with_raw_sha": 48,
+      "seed_without_raw_sha": 0
+    },
+    "atlas/openpilot": {
+      "role": "development",
+      "seed_count": 26,
+      "seed_with_raw_sha": 26,
+      "seed_without_raw_sha": 0
+    },
+    "atlas/pilot": {
+      "role": "development",
+      "seed_count": 24,
+      "seed_with_raw_sha": 24,
+      "seed_without_raw_sha": 0
+    },
+    "beam/blind": {
+      "role": "former_holdout",
+      "seed_count": 24,
+      "seed_with_raw_sha": 24,
+      "seed_without_raw_sha": 0
+    },
+    "beam/dev": {
+      "role": "development",
+      "seed_count": 16,
+      "seed_with_raw_sha": 16,
+      "seed_without_raw_sha": 0
+    },
+    "beam/full": {
+      "role": "former_holdout",
+      "seed_count": 12,
+      "seed_with_raw_sha": 12,
+      "seed_without_raw_sha": 0
+    },
+    "delayed/dev": {
+      "role": "development",
+      "seed_count": 28,
+      "seed_with_raw_sha": 28,
+      "seed_without_raw_sha": 0
+    },
+    "delayed/extra": {
+      "role": "former_holdout",
+      "seed_count": 32,
+      "seed_with_raw_sha": 32,
+      "seed_without_raw_sha": 0
+    },
+    "delayed/finaldev": {
+      "role": "development",
+      "seed_count": 26,
+      "seed_with_raw_sha": 26,
+      "seed_without_raw_sha": 0
+    },
+    "delayed/held": {
+      "role": "former_holdout",
+      "seed_count": 48,
+      "seed_with_raw_sha": 48,
+      "seed_without_raw_sha": 0
+    },
+    "delayed/pilot": {
+      "role": "development",
+      "seed_count": 30,
+      "seed_with_raw_sha": 30,
+      "seed_without_raw_sha": 0
+    },
+    "delayed/third": {
+      "role": "development",
+      "seed_count": 19,
+      "seed_with_raw_sha": 19,
+      "seed_without_raw_sha": 0
+    },
+    "legacy-first/dev": {
+      "role": "development",
+      "seed_count": 28,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 28
+    },
+    "legacy-first/holdout": {
+      "role": "former_holdout",
+      "seed_count": 28,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 28
+    },
+    "legacy-joint/dev": {
+      "role": "development",
+      "seed_count": 16,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 16
+    },
+    "legacy-joint/holdout": {
+      "role": "former_holdout",
+      "seed_count": 24,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 24
+    },
+    "legacy-template/dev": {
+      "role": "development",
+      "seed_count": 28,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 28
+    },
+    "legacy-template/holdout": {
+      "role": "former_holdout",
+      "seed_count": 28,
+      "seed_with_raw_sha": 0,
+      "seed_without_raw_sha": 28
+    },
+    "swap-window/dev-capture": {
+      "role": "development_only",
+      "seed_count": 6,
+      "seed_with_raw_sha": 6,
+      "seed_without_raw_sha": 0
+    }
+  },
+  "swap_development_captures": 12,
+  "synthetic_sha_without_generator_seed": 1,
+  "total_numeric_exclusions": 3567,
+  "total_sha_exclusions": 2404,
+  "verified_archive_git_ledger_blobs": 126
+}

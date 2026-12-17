@@ -1,0 +1,52 @@
+{
+  "state": "frozen_protocol_only_no_authorization_no_inputs_issued",
+  "complete_unseen_proof": false,
+  "formal_cases_allowed": false,
+  "rank_comparison_allowed": false,
+  "exclusion_snapshot": {
+    "seed_sha256": "5ec63c3a7dbca2f42c98c74e2e1fda1783589b57b2c75f74f6aedec8559da65f",
+    "raw_input_sha_list_sha256": "ed4b0d406a13010390fd399f69a7e07d23beabfb51bcfad5be9d8ee4fa02e7fc",
+    "summary_sha256": "4cebba7fe389d26f8ba5184b19b3747a72c10f27e749aaa19d4b5fa90270c13b",
+    "missing_known_nonformal_raw_sha": 164,
+    "official_public_distribution_sha_coverage": "not_verified"
+  },
+  "protected": {
+    "source_git_blob": "56a0a18a52c1078af8f3e5335f32ffdbb3fc647a",
+    "source_sha256": "da7f0d915fdc3a751632da7d11c061f05410d91dfb120a7500f76b325197737a",
+    "sha256_official_tools_zip": "a320640f3cf55504c29e1083e4c030cbcaf09fd681b42f10f2b21035a2011505"
+  },
+  "planned_roster": {
+    "total": 24,
+    "representative": 12,
+    "large_N_gte_18": 12,
+    "proposal_cap": 512,
+    "seed_vector": null,
+    "source": "future_nonformal_gen_only_after_separate_authorization"
+  },
+  "previously_used_swap_capture_cases": 6,
+  "comparison_arms": [
+    "fixed_contract_only",
+    "old_P_same_budget",
+    "new_P_same_budget"
+  ],
+  "common_reference_O_not_an_arm": true,
+  "working_guard": {
+    "main_ms": 840,
+    "extra_ms": 60,
+    "solo_wall_seconds": 1.75,
+    "product_rounds": 6,
+    "product_states_and_pops_max_each": 50000,
+    "route_states_and_pops_max_each": 8192,
+    "leg_count": 1
+  },
+  "D": "(A_F-A_P_new)-(A_O-A_P_old)",
+  "gate": {
+    "sum_D_positive": true,
+    "leave_largest_D_out_stays_positive": true,
+    "each_stratum_D_sum_nonnegative": true,
+    "min_cases_D_positive_and_new_edge": 2,
+    "verify_all_official_absolute_and_independent": true,
+    "dev_only": true
+  },
+  "no_roster_or_candidate_sha_advertised": true
+}
