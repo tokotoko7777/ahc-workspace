@@ -1,0 +1,12 @@
+# AHC045 initial ordinal fit: live development criteria (premeasurement)
+
+Only the initial particle fit changes, during the incumbent's original 78 ms window. Initial old question selection and budget, group/wiring routines, later observation/planning, objective, and output are otherwise unchanged. Replace only after all 8 particles each completed 1,600 legal single-axis update opportunities; otherwise use the unmodified panel. Arms:
+0. Preserved original fitting (8×56 gradient).
+1. Strong old method, same existing elapsed cap and unchanged first 56 steps, extended to 112.
+2. Uniform local rejection conditional on the observed ordinal constraints, matched 1,600×8 and elapsed cap.
+3. Conservative integer-axis domain and exact check, 1,600×8 and elapsed cap.
+4. Same domain and exact complete work as 3; discard the resulting draw and continue with original fit (calculation-only shadow).
+
+These 20 new official-generator dev cases and three disjoint labels are frozen before official scoring: natural12, M85 L8 W2250×4, M14 L9 W2450×4. No official 3,000 inputs or previous seed reused. Record every elapsed duration, query count, early prefix SHA, fit time, actual application, official/independent agreement, WTL, largest improvement removed, worst case, and CPU under shared exclusive scheduling. Active natural rows must be at least 5; otherwise more independently planned development required, not a pass. Arm 3 and shadow share the work and attempt caps.
+
+To earn an independent unused test, require all 100 exact legal, arm3 max wall <= 1.85 s in this environment, each prefix equal to same-case stock except a proven deadline-cut strict prefix (label and report separately), at least 90% of intended active candidate/paired shadow each complete all 8 or revisit the implementation. Arm3 natural total (active-only and overall) and medium total must each improve vs 0, 1, 2, 4 and stay positive after dropping the largest gain against each. Giant total must not worsen >0.25% against any, and the per-case worst regression is at most 2% in natural & medium and 3% for giant, relative to each. The 2/3% gates are decision criteria, not official timing limits. Same sequential CPU8, alternating complete arm order each case. Record uncertainty rather than infer rank from a fixed learning/wiring micro-experiment. An independently generated holdout and repeat-capped stronger controls are still compulsory after these exploratory results.
