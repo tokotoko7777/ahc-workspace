@@ -627,3 +627,5 @@
 |---|---|---|---|---|
 | AHC045 | MSTの切断と比較証拠 | 複数グループを問い合わせ直す回数を抑えたい | 旧グループを結ぶ木と同じ辺を外し、サイズを保てるときだけ分割の合計非悪化を保証 | [汎用例とテスト](https://github.com/tokotoko7777/ahc-workspace/tree/d64bdc0e74bd6b3138b647f9299aec7f870fa5ea/docs/ahc045-query-flow/LIBRARY_FEEDBACK.md)。3群案は本番62位相当の版に使用。 |
 | AHC061 | 連結性キャッシュ・抽選 | 盤面の取得・喪失のたびに連結性を再探索した。先読みの乱数抽選にも偏りがあった | 保証が失効する更新だけを追い、分布からの抽選を独立計算とで検査 | [汎用提案・検証](https://github.com/tokotoko7777/ahc-workspace/tree/728428d83c29a23c4f066d670a0163ecf5da2f4a/docs/ahc061-multiplayer-reselection/LIBRARY_FEEDBACK.md)。抽選は正しくなったが得点の採用条件には未達。 |
+
+AHC061の[来襲の単独・複数を分けた比較](https://github.com/tokotoko7777/ahc-workspace/tree/2dd3b81d48f279e02e22d106c093a15f83607e84/docs/ahc061-held-attack/README.md)を追加。乱択の予測だけでなく、同時間の得点と最初に手が変わった局面も照合。開発段階で不採用、本番は再実行しない。
