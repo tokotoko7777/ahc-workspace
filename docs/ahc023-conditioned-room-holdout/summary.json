@@ -1,0 +1,172 @@
+{
+  "passed": false,
+  "checks": {
+    "graph": {
+      "gain": false,
+      "wins": false,
+      "largest_excluded": false,
+      "worst": true,
+      "strata": true,
+      "replication": true
+    },
+    "longtail": {
+      "gain": true,
+      "wins": true,
+      "largest_excluded": true,
+      "worst": true,
+      "strata": true,
+      "replication": true
+    },
+    "shadow": {
+      "gain": false,
+      "wins": false,
+      "largest_excluded": false,
+      "worst": true,
+      "strata": true,
+      "replication": true
+    },
+    "wall": true
+  },
+  "cohorts": {
+    "holdout": {
+      "graph": {
+        "points": 64588800,
+        "wall_max": 1.73229875,
+        "late_diff": -64950,
+        "late_ratio_diff": -0.0010055923008323424,
+        "W": 27,
+        "T": 0,
+        "L": 53,
+        "late_minus_largest": -69225,
+        "worst": -0.006993888223804423,
+        "strata": {
+          "1": -0.0010305629254204478,
+          "2": -0.0005649927402302694,
+          "3": -0.0010176213217068942,
+          "4": -0.0014072666693354437
+        }
+      },
+      "longtail": {
+        "points": 64481925,
+        "wall_max": 1.72611478,
+        "late_diff": 41925,
+        "late_ratio_diff": 0.0006501822022217854,
+        "W": 42,
+        "T": 2,
+        "L": 36,
+        "late_minus_largest": 33200,
+        "worst": -0.004612575675069669,
+        "strata": {
+          "1": -0.000675274457547798,
+          "2": 9.758394542734023e-05,
+          "3": 0.002304599467717844,
+          "4": 0.0008533700400759854
+        }
+      },
+      "shadow": {
+        "points": 64526925,
+        "wall_max": 1.76523778,
+        "late_diff": -3075,
+        "late_ratio_diff": -4.76545256108206e-05,
+        "W": 38,
+        "T": 0,
+        "L": 42,
+        "late_minus_largest": -7525,
+        "worst": -0.007707246025003034,
+        "strata": {
+          "1": -8.622270855313593e-05,
+          "2": -4.336452998270065e-05,
+          "3": 0.0007094025134439487,
+          "4": -0.0007703305642517317
+        }
+      },
+      "late": {
+        "points": 64523850,
+        "wall_max": 1.78494433,
+        "late_diff": 0,
+        "late_ratio_diff": 0.0,
+        "W": 0,
+        "T": 80,
+        "L": 0,
+        "late_minus_largest": 0,
+        "worst": 0.0,
+        "strata": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        }
+      }
+    },
+    "stress": {
+      "graph": {
+        "points": 25897400,
+        "wall_max": 1.71953181,
+        "late_diff": 2625,
+        "late_ratio_diff": 0.0001013615266397399,
+        "W": 19,
+        "T": 0,
+        "L": 13,
+        "late_minus_largest": -50,
+        "worst": -0.0033193518211171126,
+        "strata": {
+          "1": 7.594076620236216e-05,
+          "2": -0.00022801637157547912,
+          "3": -0.00010630300913446571,
+          "4": 0.0006713895448441913
+        }
+      },
+      "longtail": {
+        "points": 25861675,
+        "wall_max": 1.71308979,
+        "late_diff": 38350,
+        "late_ratio_diff": 0.001482889256013,
+        "W": 21,
+        "T": 0,
+        "L": 11,
+        "late_minus_largest": 32375,
+        "worst": -0.0023747560182173066,
+        "strata": {
+          "1": -0.0003036477685884374,
+          "2": 0.000947380436023285,
+          "3": 0.001532511683975556,
+          "4": 0.0037077173155817015
+        }
+      },
+      "shadow": {
+        "points": 25894050,
+        "wall_max": 1.7147878,
+        "late_diff": 5975,
+        "late_ratio_diff": 0.00023074799036844373,
+        "W": 15,
+        "T": 1,
+        "L": 16,
+        "late_minus_largest": 1850,
+        "worst": -0.0031689503229311283,
+        "strata": {
+          "1": -0.00041547152022627216,
+          "2": 0.00047536831537074926,
+          "3": 0.0004520400682238624,
+          "4": 0.00038188698459722494
+        }
+      },
+      "late": {
+        "points": 25900025,
+        "wall_max": 1.71255593,
+        "late_diff": 0,
+        "late_ratio_diff": 0.0,
+        "W": 0,
+        "T": 32,
+        "L": 0,
+        "late_minus_largest": 0,
+        "worst": 0.0,
+        "strata": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        }
+      }
+    }
+  }
+}
