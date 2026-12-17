@@ -17,6 +17,7 @@
 | 差分更新・巻き戻し・ビーム | [RollbackArray](#rollbackarray)、[更新の検査](#差分更新とapplyrevertの検査)、[PrefixReplay](#行動列を途中からだけ再生する)、[SimpleBeamSearch](#simplebeamsearch)、[TreeBeamSearch](#treebeamsearch) |
 | 幾何・配置 | [Point2D](#point2d)、[AxisAlignedRectangle](#axisalignedrectangle)、[最大の空き長方形](#指定セルを含む最大の空き長方形)、[Convex Hull](#convex-hull) |
 | 重複を含む被覆・確率的な行動列評価 | [CoverageCounter](#coveragecounter)、[ForwardBackwardDP](#forwardbackwarddp) |
+| 比較予算つきの整列 | [合併挿入法](#比較予算つきの合併挿入法) |
 | 比較しかできない品の二分割 | [符号付き束](#比較だけで二分割する) |
 | 追加の探索・補助部品 | [ActionBeam・LNS・ILS・Chokudai・MCTS・照合・計測](#追加の探索補助部品) |
 
@@ -2047,3 +2048,26 @@ ID昇順で初期化したグラフは、期限切れ辺を `erase_next(id,u,v)`
 `ask(a,b)` は左が軽ければ −1、同じなら0、重ければ1を返し、実際に新しい質問をした場合だけ
 `remaining` を減らします。2品以上、最低でも品数−1問が必要。探索オブジェクトは実行ごとに作ります。
 GNU C++23、例外、コンパイラの符号なし128ビット整数を使用します。
+
+## 比較予算つきの合併挿入法
+
+[実装](../library/merge-insertion-order.hpp) / [最小例](../examples/merge_insertion_order.cpp) / [単体検証](../tests/merge_insertion_order_test.cpp) / [実際のAHC025](../problems/ahc025/README.md#解法)
+
+~~~cpp
+#include "library/merge-insertion-order.hpp"
+
+// 残り回数が足りなければ部分順位など別の処理へ。
+if (ahc::merge_insertion_bound(n) <= remaining) {
+    auto result = ahc::merge_insertion_order(n, [&](int i, int j) {
+        return compare_with_judge(i, j); // 小さい -1、同じ 0、大きい +1
+    });
+    auto ranked = result.buckets();
+    // result.calls は実際に比較器を呼んだ回数。
+    // result.ids は昇順、同じ値の中はID昇順。
+    // result.compare(i,j) は追加の通信なしに三方比較を返す。
+}
+~~~
+
+入力は0からn−1までの整数ID。関数の戻り値は厳密な三方比較であること。真偽だけを返す less、誤差を含む観測、比較結果の不明を0として返す関数は利用不可。要素の値が変化しないことも必要。残り回数から比較回数を差し引くのは、通信関数か呼出側のどちらか一方だけで行う。
+
+整列そのものの上界を確認してから呼ぶ。400個程度の比較で十分な問題でも、条件が悪いと上界に達する可能性がある。補助メモリと配列挿入・上限位置の検索は O(n²)、通信は O(n log n)。比較が安い通常の大規模ソートには使わない。比較の費用や制限回数が支配的な小さい問題向け。AHC025では n≤100 の範囲を検証した。

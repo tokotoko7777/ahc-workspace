@@ -3495,8 +3495,237 @@ int solve(int n,int q){
 }
 }
 
+// https://github.com/tokotoko7777/ahc-workspace
+// Comparison-budgeted stable sorting of opaque IDs. C++20 or later.
+
+#include <algorithm>
+#include <bit>
+#include <cassert>
+#include <numeric>
+#include <vector>
+namespace ahc {
+constexpr int merge_insertion_bound(int n) {
+    int q = 0;
+    for (int i = 1; i <= n; ++i) q += std::bit_width((3u*i - 1u) / 4u);
+    return q;
+}
+struct certified_order {
+    std::vector<int> ids;    // Increasing order, ties by increasing ID.
+    std::vector<int> rank;   // Equal rank iff the observed values tie.
+    int calls = 0;
+    int compare(int i, int j) const { return (rank[i] > rank[j]) - (rank[i] < rank[j]); }
+    std::vector<std::vector<int>> buckets() const {
+        std::vector<std::vector<int>> r;
+        for (int i : ids) {
+            if (rank[i] == int(r.size())) r.emplace_back();
+            r.back().push_back(i);
+        }
+        return r;
+    }
+};
+// Compare must be a consistent *three-way* comparison on IDs 0,...,n-1.
+// It may perform an expensive physical query. It must never return an unknown sign.
+// Intended for small n: O(n²) auxiliary bookkeeping, <= merge_insertion_bound(n) calls.
+template<class Compare>
+certified_order merge_insertion_order(int n, Compare compare) {
+    assert(n >= 0);
+    certified_order out;
+    out.ids.resize(n); out.rank.assign(n,0);
+    std::iota(out.ids.begin(),out.ids.end(),0);
+    std::vector<signed char> edge(std::size_t(n)*n,2);
+    auto lt=[&](int i,int j) {
+        assert(i!=j && edge[i*n+j]==2);
+        const int s=compare(i,j);
+        assert(-1<=s && s<=1);
+        edge[i*n+j]=s; edge[j*n+i]=-s;
+        ++out.calls;
+        return s<0 || (s==0 && i<j);
+    };
+    using List=std::vector<int>;
+    auto rec=[&](auto&& self,List ids)->List {
+        const int m=int(ids.size());
+        if (m<=1) return ids;
+        const int start=out.calls;
+        List maxima, mate(n,-1);
+        for(int k=1;k<m;k+=2) {
+            int x=ids[k-1], y=ids[k];
+            if(lt(y,x)) std::swap(x,y);
+            maxima.push_back(y); mate[y]=x;
+        }
+        auto upper=self(self,std::move(maxima));
+        List delayed;
+        for(int y:upper) delayed.push_back(mate[y]);
+        if(m%2) delayed.push_back(ids.back());
+        List chain=upper;
+        chain.insert(chain.begin(),delayed[0]);
+        for(int a=1,b=3;a<int(delayed.size());) {
+            for(int j=std::min(b,int(delayed.size()))-1;j>=a;--j) {
+                int lo=0,hi=int(chain.size());
+                if(j<int(upper.size())) {
+                    const auto at=std::find(chain.begin(),chain.end(),upper[j]);
+                    assert(at!=chain.end());
+                    hi=int(at-chain.begin()); // delayed[j] < upper[j] already known.
+                }
+                while(lo<hi) {
+                    const int t=(lo+hi)/2;
+                    if(lt(delayed[j],chain[t])) hi=t;
+                    else lo=t+1;
+                }
+                chain.insert(chain.begin()+lo,delayed[j]);
+            }
+            const int c=b+2*a; a=b; b=c;
+        }
+        assert(out.calls-start<=merge_insertion_bound(m));
+        return chain;
+    };
+    out.ids=rec(rec,std::move(out.ids));
+    // Any adjacent pair must have been compared directly: otherwise a strict
+    // total order swapping just those two has exactly the same answers.
+    for(int k=1;k<n;++k) {
+        int i=out.ids[k-1],j=out.ids[k];
+        int s=edge[i*n+j];
+        assert(s==-1 || (s==0 && i<j));
+        out.rank[j]=out.rank[i]+(s!=0);
+    }
+    return out;
+}
+} // namespace ahc
+
+namespace pivot25 {
+using namespace std;
+struct Audit { int real=0,synthetic=0,unsettled=0,reserved=0,used=0,success=0,probes=0; } audit;
+template<class Query>
+vector<vector<int>> replay(vector<int> ids,int capacity,Query physical,cert::Book& book,mt19937& rng) {
+    const int n=ids.size();
+    assert(capacity>=ahc::merge_insertion_bound(n));
+    // The new physical queries do not touch Book. Its exact hot set and
+    // insertion order are constructed by replaying the previous *singletons*.
+    const auto facts=ahc::merge_insertion_order(n,physical);
+    audit.real=facts.calls;
+    auto old=[&](int i,int j) {
+        ++audit.synthetic;
+        int v=facts.compare(i,j);
+        book.remember(cert::Set::one(i),cert::Set::one(j),v);
+        return v;
+    };
+    auto buckets=budgeted_order_buckets(std::move(ids),capacity,old,rng);
+    for(auto& g:buckets)
+        for(int i:g)if(facts.compare(i,g[0])!=0){++audit.unsettled;break;}
+    return buckets;
+}
+}
+
+// The old schedule finishes first. A move P replacing A within A|B improves
+// the sum of squares iff (A-P)*(P-B)>0, *without knowing whether A>B*.
+// Use remaining comparisons in a small auction over several pairs.
+namespace pivot25 {
+using cert::Set;
+using cert::unknown;
+void auction(Balancer& b,Scale& sc,cert::Book& book,mt19937& rng,cert::Clock::time_point stop) {
+    auto& model=*sc.model;
+    using Gain=forest025::JointGain;
+    struct Slot { shared25::Pool p; int misses=0; };
+    vector<Slot> pools(b.d*b.d);
+    int limit=3*sc.queries+8,bonus=-1;
+    const auto sync=[&]{
+        fill(b.load.begin(),b.load.end(),0.);
+        for(int i=0;i<b.n;++i) {
+            b.w[i]=max(.0001,model.mean[i]);
+            b.load[b.where[i]]+=b.w[i];
+        }
+    };
+    auto cmp=[&](pair<Set,Set> x){return book.infer(x.first,x.second);};
+    auto call=[&](pair<Set,Set> x){
+        assert(sc.queries>0);
+        ++audit.probes;
+        return sc.cmp(x.first.items(),x.second.items());
+    };
+    for(int it=0;it<limit&&sc.queries&&cert::Clock::now()<stop;++it){
+        sync();
+        vector<pair<double,int>> bid;
+        for(int i=0;i<b.d;++i)for(int j=i+1;j<b.d;++j){
+            int id=i*b.d+j;auto& s=pools[id];
+            if(s.p.i!=b.version[i]||s.p.j!=b.version[j]){
+                s.p=shared25::Pool{};s.misses=0;
+                Set x=Set::from(b.group[i]),y=Set::from(b.group[j]);
+                if(b.load[i]<b.load[j])swap(x,y);
+                s.p.update(b.version[i],b.version[j],x,y);
+            }
+            if(s.misses>=9)continue;
+            const double g=b.load[i]-b.load[j];
+            const double risk=forest025::contrastVar(s.p.H,s.p.L,model);
+            const double key=(g*g+.52*risk)/(1+.41*s.misses);
+            bid.emplace_back(id==bonus?key*3+.0000005:key,id);
+        }
+        bonus=-1;
+        const int k=min<int>(7,bid.size());
+        if(!k)break;
+        partial_sort(bid.begin(),bid.begin()+k,bid.end(),greater<>());
+        int id=-1,j=-1,side=-1;
+        double score=-1.;
+        for(int t=0;t<k;++t){
+            if(cert::Clock::now()>=stop)break;
+            const int idx=bid[t].second,x=idx/b.d,y=idx%b.d;
+            auto& s=pools[idx];auto& p=s.p;int h=x,l=y;
+            if(Set::from(b.group[h])!=p.H)swap(h,l);
+            if(p.node.empty())shared25::create(p,b,h,l,rng,true,false,&model);
+            const double vg=forest025::contrastVar(p.H,p.L,model);
+            bool ready=false;
+            for(int z=0;z<p.size();++z){
+                auto a=shared25::expression(p,z,0),c=shared25::expression(p,z,1);
+                const int u=cmp(a),v=cmp(c);
+                if(!u||!v||(u!=unknown&&v!=unknown&&u!=v))continue;
+                int need=(u==unknown)+(v==unknown);
+                ready=true;
+                const double mt=shared25::total(a.first,b)-shared25::total(a.second,b);
+                const double mf=shared25::total(c.first,b)-shared25::total(c.second,b);
+                const double vt=forest025::contrastVar(a.first,a.second,model);
+                const double vf=forest025::contrastVar(c.first,c.second,model);
+                const double st=sqrt(vt),sf=sqrt(vf);
+                const double corr=clamp((vg-vt-vf)/2/st/sf,-.998,.998);
+                const double zt=mt/st,zf=mf/sf;
+                // G = T+F. A positive or a negative joint quadrant works.
+                double expected=0;
+                for(int dir:{-1,1}){
+                    if((u!=unknown&&u!=dir)||(v!=unknown&&v!=dir))continue;
+                    const double norm=(u==unknown?1.:Gain::Phi(zt*dir))*(v==unknown?1.:Gain::Phi(zf*dir));
+                    expected+=st*sf*Gain::quadrant(dir*zt,dir*zf,corr)/max(.025,norm);
+                }
+                const double val=need==0?1.e6+expected:expected/(need==2?2.15:1.);
+                if(val>score){
+                    score=val;id=idx;j=z;
+                    side=u!=unknown?1:v!=unknown?0:(abs(zt)<abs(zf)?0:1);
+                }
+            }
+            if(!ready)s.misses=12;
+        }
+        if(id<0)continue;
+        if(cert::Clock::now()>=stop)break;
+        auto& s=pools[id];auto& p=s.p;
+        auto a=shared25::expression(p,j,0),c=shared25::expression(p,j,1);
+        int u=cmp(a),v=cmp(c);
+        if(u==unknown||v==unknown){
+            int& answer=side==0?u:v;
+            assert(answer==unknown);answer=call(side==0?a:c);
+            if(u==unknown||v==unknown){if(answer!=0)bonus=id;else ++s.misses;continue;}
+        }
+        if(u==0||u!=v){++s.misses;continue;}
+        int h=id/b.d,l=id%b.d;
+        if(Set::from(b.group[h])!=p.H)swap(h,l);
+        const auto P=p.node[j].p,Q=p.all.cut(P);
+        if(u==1)shared25::signedInstall(b,h,l,p.H,p.L,P,Q);
+        else shared25::signedInstall(b,l,h,p.L,p.H,Q,P);
+        ++audit.success;
+    }
+    sync();
+}
+}
+
 #ifndef AHC025_CERT_TEST
 int main() {
+    std::unique_ptr<Moments> tail;
+    int bank=0;
+
     std::ios::sync_with_stdio(false);std::cin.tie(nullptr);
     int n,d,q;
     if(!(std::cin>>n>>d>>q)) return 1;
@@ -3537,8 +3766,19 @@ int main() {
         }
         book.rankDag=&graph->reach;
     }
-    auto ordered=low?std::vector<std::vector<int>>{std::move(items)}:
-        budgeted_order_buckets(std::move(items),q-reserve,askOrder,rng);
+    std::vector<std::vector<int>> ordered;
+    if(low) ordered.emplace_back(std::move(items));
+    else {
+        scale.memory=nullptr;
+        ordered=pivot25::replay(std::move(items),q-reserve,askOrder,book,rng);
+        scale.memory=&book;
+        assert(scale.queries==q-pivot25::audit.real);
+        {
+            bank=std::max(0,pivot25::audit.synthetic-pivot25::audit.real);
+            scale.queries-=bank;
+            pivot25::audit.reserved=bank;
+        }
+    }
     if(hinge::exact)hinge::moment=std::make_unique<ahc::truncated_order_exp>(n,double(n)/d);
     Balancer b(n,d);
     b.initialize(ordered,rng);
@@ -3602,6 +3842,7 @@ int main() {
           if(endbank)two25::run(b,scale,book,rng,stop,H25_TWOBAG);
           if(tri)multi025::run(b,scale,book,rng,stop);
           scale.model=nullptr;
+          if(bank>0)tail=std::move(model);
         }else chain025::run(b,scale,book,rng,stop);
         if(scale.queries>=2&&cert::Clock::now()<stop)b.balance(scale,rng,stop);
       }else if(low){
@@ -3614,6 +3855,18 @@ int main() {
       }else b.balance(scale,rng,stop);
     }
 #endif
+    if(bank>0&&tail&&cert::Clock::now()<stop){
+        const int extra=scale.queries;
+        scale.queries=bank;
+        scale.model=tail.get();
+        const int prev=shared25::stat.realized;
+        pivot25::auction(b,scale,book,rng,stop);
+        scale.model=nullptr;
+        pivot25::audit.used=bank-scale.queries;
+        pivot25::audit.success=shared25::stat.realized-prev;
+        scale.queries+=extra;
+    }else scale.queries+=bank;
+
     cert::stats.used=cert::stats.remaining-scale.queries;
     cert::stats.dummy=scale.queries;
     scale.memory=nullptr;
