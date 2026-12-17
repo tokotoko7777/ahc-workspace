@@ -1,0 +1,67 @@
+{
+  "scope": "all synthetic, no contest inputs, timing, rendering, generator or standings",
+  "counts": {
+    "invocations": 156,
+    "small_masks": 365,
+    "small_mask_rows": 1342,
+    "fully_infeasible_small": 6,
+    "pure_shortcuts_small": 109,
+    "kd_ban_pruned_small": 695,
+    "nontrivial_no_group_saving": 15,
+    "non_synthetic_guard_rejections": 1
+  },
+  "highk": {
+    "19": {
+      "masks": 171,
+      "kd_queries": 7,
+      "unique_complete_tapes": 6,
+      "complete_assignment_groups": 7,
+      "total_recipe_universe_with_pure": 151354,
+      "per_mask_material_tapes": 171,
+      "grouped_material_tapes": 6,
+      "per_mask_term_additions": 340,
+      "grouped_term_additions": 10,
+      "stored_layout_bytes": {
+        "choice": 24,
+        "root_interval": 16,
+        "mask_ledger": 256,
+        "point": 24,
+        "kd_node": 44,
+        "tape_ids": 342,
+        "observed_extra_root_intervals": 112
+      }
+    },
+    "20": {
+      "masks": 1140,
+      "kd_queries": 10,
+      "unique_complete_tapes": 8,
+      "complete_assignment_groups": 9,
+      "total_recipe_universe_with_pure": 177860,
+      "per_mask_material_tapes": 1140,
+      "grouped_material_tapes": 8,
+      "per_mask_term_additions": 2244,
+      "grouped_term_additions": 14,
+      "stored_layout_bytes": {
+        "choice": 24,
+        "root_interval": 16,
+        "mask_ledger": 256,
+        "point": 24,
+        "kd_node": 44,
+        "tape_ids": 2280,
+        "observed_extra_root_intervals": 144
+      }
+    },
+    "material_reverses_global_mask": {
+      "colour_best": 0,
+      "colour_best_absolute": 201,
+      "material_best_colour": 105,
+      "material_best_absolute": 106
+    },
+    "sqrt_rounding": {
+      "near_half_certified": 18000,
+      "half_up_certified": 1,
+      "refined_masks": 10,
+      "grouped_refinements": 1
+    }
+  }
+}
