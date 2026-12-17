@@ -1,0 +1,880 @@
+{
+  "pass_gate": false,
+  "checks": {
+    "same-run-safe": true,
+    "same-run-no-dose": true,
+    "same-run-shadow-and-old": true,
+    "wall-2.55": true,
+    "own-all-.5pct-and-10-win": true,
+    "own-all-exclude-largest": true,
+    "old-all-.5pct-and-10-win": false,
+    "old-all-exclude-largest": true,
+    "old-r0-worst-3-pct": false,
+    "shadow-all-.5pct-and-10-win": false,
+    "shadow-all-exclude-largest": true,
+    "shadow-r0-worst-3-pct": false,
+    "own-natural-.2pct-and-6-win": true,
+    "own-natural-exclude-largest": true,
+    "old-natural-.2pct-and-6-win": false,
+    "old-natural-exclude-largest": false,
+    "shadow-natural-.2pct-and-6-win": false,
+    "shadow-natural-exclude-largest": false,
+    "old-high-nonworse-and-wins": true,
+    "shadow-high-nonworse-and-wins": true,
+    "old-short-r0-not-worse-.2pct": true,
+    "shadow-short-r0-not-worse-.2pct": true,
+    "short-medians-.2pct-and-worst3pct": true
+  },
+  "source_protocol_sha": "19a860ffc579385f453505ab821e521ad6fb30cbacbaecbb03b900a1e0b21e6f",
+  "separate_raw_short": [
+    {
+      "case": "indep-early-short4.0000",
+      "seed": "14505267008493136637",
+      "variants": 1,
+      "details": {
+        "early.r0": {
+          "cost": 297234,
+          "wall": 2.315528909,
+          "cpu": 2.304106,
+          "complete": 345,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        },
+        "old.r0": {
+          "cost": 297234,
+          "wall": 2.316476169,
+          "cpu": 2.304461,
+          "complete": 339,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        },
+        "shadow.r0": {
+          "cost": 297234,
+          "wall": 2.314217918,
+          "cpu": 2.303916,
+          "complete": 361,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        },
+        "early.r1": {
+          "cost": 297234,
+          "wall": 2.314624222,
+          "cpu": 2.30503,
+          "complete": 358,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        },
+        "old.r1": {
+          "cost": 297234,
+          "wall": 2.313836408,
+          "cpu": 2.30198,
+          "complete": 362,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        },
+        "old.r2": {
+          "cost": 297234,
+          "wall": 2.317411653,
+          "cpu": 2.295669,
+          "complete": 357,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        },
+        "early.r2": {
+          "cost": 297234,
+          "wall": 2.323818874,
+          "cpu": 2.307246,
+          "complete": 345,
+          "sha256": "48979e3bee123bf8c4334ac6e43cfafdf175e4d79c00074355757a95cd365256"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short4.0001",
+      "seed": "6071489377119291994",
+      "variants": 1,
+      "details": {
+        "early.r0": {
+          "cost": 328197,
+          "wall": 2.330958984,
+          "cpu": 2.307983,
+          "complete": 361,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        },
+        "shadow.r0": {
+          "cost": 328197,
+          "wall": 2.319560473,
+          "cpu": 2.30471,
+          "complete": 345,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        },
+        "old.r0": {
+          "cost": 328197,
+          "wall": 2.315831673,
+          "cpu": 2.304383,
+          "complete": 349,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        },
+        "old.r1": {
+          "cost": 328197,
+          "wall": 2.314763683,
+          "cpu": 2.303907,
+          "complete": 357,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        },
+        "early.r1": {
+          "cost": 328197,
+          "wall": 2.317720348,
+          "cpu": 2.306084,
+          "complete": 347,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        },
+        "early.r2": {
+          "cost": 328197,
+          "wall": 2.321904436,
+          "cpu": 2.292113,
+          "complete": 342,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        },
+        "old.r2": {
+          "cost": 328197,
+          "wall": 2.332519855,
+          "cpu": 2.312106,
+          "complete": 357,
+          "sha256": "4b1eb579864bb91fa898cfa9c2aea5aab2790be9fa893c07fafddc4a790347eb"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short4.0002",
+      "seed": "9216650035210818025",
+      "variants": 1,
+      "details": {
+        "shadow.r0": {
+          "cost": 266062,
+          "wall": 2.324087719,
+          "cpu": 2.307499,
+          "complete": 381,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        },
+        "early.r0": {
+          "cost": 266062,
+          "wall": 2.324785901,
+          "cpu": 2.309671,
+          "complete": 388,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        },
+        "old.r0": {
+          "cost": 266062,
+          "wall": 2.325987575,
+          "cpu": 2.315687,
+          "complete": 390,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        },
+        "early.r1": {
+          "cost": 266062,
+          "wall": 2.319304149,
+          "cpu": 2.304322,
+          "complete": 375,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        },
+        "old.r1": {
+          "cost": 266062,
+          "wall": 2.319104923,
+          "cpu": 2.30737,
+          "complete": 382,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        },
+        "old.r2": {
+          "cost": 266062,
+          "wall": 2.322054344,
+          "cpu": 2.311711,
+          "complete": 391,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        },
+        "early.r2": {
+          "cost": 266062,
+          "wall": 2.320570893,
+          "cpu": 2.300193,
+          "complete": 383,
+          "sha256": "5e898bf2ed7423c759ec19ac887c812085f5d67adf9dc6dc186b1eada6a19f2b"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short4.0003",
+      "seed": "5865580165530402750",
+      "variants": 1,
+      "details": {
+        "shadow.r0": {
+          "cost": 259834,
+          "wall": 2.316538891,
+          "cpu": 2.303849,
+          "complete": 359,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        },
+        "old.r0": {
+          "cost": 259834,
+          "wall": 2.313862329,
+          "cpu": 2.3015,
+          "complete": 363,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        },
+        "early.r0": {
+          "cost": 259834,
+          "wall": 2.313693139,
+          "cpu": 2.301822,
+          "complete": 372,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        },
+        "old.r1": {
+          "cost": 259834,
+          "wall": 2.311530373,
+          "cpu": 2.298697,
+          "complete": 369,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        },
+        "early.r1": {
+          "cost": 259834,
+          "wall": 2.311424443,
+          "cpu": 2.299586,
+          "complete": 360,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        },
+        "early.r2": {
+          "cost": 259834,
+          "wall": 2.313458026,
+          "cpu": 2.300322,
+          "complete": 345,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        },
+        "old.r2": {
+          "cost": 259834,
+          "wall": 2.326644513,
+          "cpu": 2.303902,
+          "complete": 364,
+          "sha256": "5291e1666d9902aedc3901aa7dd79af42333b6520d3bc59df831497f89739f96"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short12.0000",
+      "seed": "814973012329749466",
+      "variants": 1,
+      "details": {
+        "old.r0": {
+          "cost": 196594,
+          "wall": 2.364296866,
+          "cpu": 2.345414,
+          "complete": 149,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        },
+        "shadow.r0": {
+          "cost": 196594,
+          "wall": 2.356370853,
+          "cpu": 2.344263,
+          "complete": 157,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        },
+        "early.r0": {
+          "cost": 196594,
+          "wall": 2.356335595,
+          "cpu": 2.344375,
+          "complete": 152,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        },
+        "early.r1": {
+          "cost": 196594,
+          "wall": 2.356294769,
+          "cpu": 2.344632,
+          "complete": 147,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        },
+        "old.r1": {
+          "cost": 196594,
+          "wall": 2.367874494,
+          "cpu": 2.367112,
+          "complete": 141,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        },
+        "old.r2": {
+          "cost": 196594,
+          "wall": 2.372027151,
+          "cpu": 2.365901,
+          "complete": 147,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        },
+        "early.r2": {
+          "cost": 196594,
+          "wall": 2.376222203,
+          "cpu": 2.332134,
+          "complete": 147,
+          "sha256": "0fe054a12bb84966f326c0b19eb31206bf47e8c5d2f52fe00f3f17c4847468a0"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short12.0001",
+      "seed": "11183905315798403574",
+      "variants": 1,
+      "details": {
+        "old.r0": {
+          "cost": 183606,
+          "wall": 2.373681442,
+          "cpu": 2.340317,
+          "complete": 156,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        },
+        "early.r0": {
+          "cost": 183606,
+          "wall": 2.367054904,
+          "cpu": 2.351629,
+          "complete": 161,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        },
+        "shadow.r0": {
+          "cost": 183606,
+          "wall": 2.362158044,
+          "cpu": 2.346562,
+          "complete": 165,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        },
+        "old.r1": {
+          "cost": 183606,
+          "wall": 2.385126088,
+          "cpu": 2.308139,
+          "complete": 163,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        },
+        "early.r1": {
+          "cost": 183606,
+          "wall": 2.366503694,
+          "cpu": 2.348355,
+          "complete": 165,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        },
+        "early.r2": {
+          "cost": 183606,
+          "wall": 2.361838271,
+          "cpu": 2.345424,
+          "complete": 166,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        },
+        "old.r2": {
+          "cost": 183606,
+          "wall": 2.369495786,
+          "cpu": 2.351207,
+          "complete": 167,
+          "sha256": "056581c16f458f4c0a17fb6ffe7b818a852264967d1f5fc2d0d7f3543c5c9373"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short12.0002",
+      "seed": "16664495335752092522",
+      "variants": 1,
+      "details": {
+        "early.r0": {
+          "cost": 186261,
+          "wall": 2.371154399,
+          "cpu": 2.341154,
+          "complete": 160,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        },
+        "old.r0": {
+          "cost": 186261,
+          "wall": 2.365077788,
+          "cpu": 2.31764,
+          "complete": 160,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        },
+        "shadow.r0": {
+          "cost": 186261,
+          "wall": 2.386549599,
+          "cpu": 2.345784,
+          "complete": 159,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        },
+        "early.r1": {
+          "cost": 186261,
+          "wall": 2.371006054,
+          "cpu": 2.331039,
+          "complete": 157,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        },
+        "old.r1": {
+          "cost": 186261,
+          "wall": 2.439811929,
+          "cpu": 2.367114,
+          "complete": 148,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        },
+        "old.r2": {
+          "cost": 186261,
+          "wall": 2.380165724,
+          "cpu": 2.364878,
+          "complete": 162,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        },
+        "early.r2": {
+          "cost": 186261,
+          "wall": 2.377638458,
+          "cpu": 2.340481,
+          "complete": 154,
+          "sha256": "ff15e477f09a1a0c66da6b4525caeb6387e7986677ee3c1fc6b9d2cf3f082d76"
+        }
+      }
+    },
+    {
+      "case": "indep-early-short12.0003",
+      "seed": "16581879787301210701",
+      "variants": 1,
+      "details": {
+        "early.r0": {
+          "cost": 203568,
+          "wall": 2.382600338,
+          "cpu": 2.360737,
+          "complete": 144,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        },
+        "shadow.r0": {
+          "cost": 203568,
+          "wall": 2.371651126,
+          "cpu": 2.359402,
+          "complete": 148,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        },
+        "old.r0": {
+          "cost": 203568,
+          "wall": 2.375395458,
+          "cpu": 2.364125,
+          "complete": 153,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        },
+        "old.r1": {
+          "cost": 203568,
+          "wall": 2.376958086,
+          "cpu": 2.364841,
+          "complete": 158,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        },
+        "early.r1": {
+          "cost": 203568,
+          "wall": 2.376634768,
+          "cpu": 2.352322,
+          "complete": 148,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        },
+        "early.r2": {
+          "cost": 203568,
+          "wall": 2.370915597,
+          "cpu": 2.358686,
+          "complete": 156,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        },
+        "old.r2": {
+          "cost": 203568,
+          "wall": 2.375279037,
+          "cpu": 2.362321,
+          "complete": 159,
+          "sha256": "253d430b7d89873a44cec40d79cb2c8950724267d4f9af8126e7ac54a540452c"
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_wall": 2.482798677,
+    "max_cpu": 2.409056
+  },
+  "unique_replayed": 94,
+  "stats": {
+    "all": {
+      "count": 58,
+      "old": {
+        "cost": 10441930,
+        "common": 10441930,
+        "integer": 12091642,
+        "ops": 608369,
+        "pours": 62108,
+        "dose": 20,
+        "dp_us": 0,
+        "maxwall": 2.482798677,
+        "average_cpu": 2.3280226724137933,
+        "policies": 211.05172413793105
+      },
+      "shadow": {
+        "cost": 10441930,
+        "common": 10441930,
+        "integer": 12096876,
+        "ops": 608369,
+        "pours": 62108,
+        "dose": 20,
+        "dp_us": 42729,
+        "maxwall": 2.417301129,
+        "average_cpu": 2.325840327586207,
+        "policies": 209.6206896551724
+      },
+      "early": {
+        "cost": 10410874,
+        "common": 10562282,
+        "integer": 12089945,
+        "ops": 595667,
+        "pours": 62246,
+        "dose": 19,
+        "dp_us": 41978,
+        "maxwall": 2.412967392,
+        "average_cpu": 2.3266825172413794,
+        "policies": 210.05172413793105
+      },
+      "against-own": {
+        "score": 10410874,
+        "control": 10562282,
+        "delta": -151408,
+        "pct": -1.4334781063410351,
+        "W": 14,
+        "T": 44,
+        "L": 0,
+        "largest_gain": 25753,
+        "delta_excluding_maximum_gain": -125655,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "against-old": {
+        "score": 10410874,
+        "control": 10441930,
+        "delta": -31056,
+        "pct": -0.2974162822390114,
+        "W": 15,
+        "T": 42,
+        "L": 1,
+        "largest_gain": 25753,
+        "delta_excluding_maximum_gain": -5303,
+        "max_regression": 121381,
+        "max_regression_pct": 296.68076161611225,
+        "worst_allowed": false
+      },
+      "against-shadow": {
+        "score": 10410874,
+        "control": 10441930,
+        "delta": -31056,
+        "pct": -0.2974162822390114,
+        "W": 15,
+        "T": 42,
+        "L": 1,
+        "largest_gain": 25753,
+        "delta_excluding_maximum_gain": -5303,
+        "max_regression": 121381,
+        "max_regression_pct": 296.68076161611225,
+        "worst_allowed": false
+      }
+    },
+    "natural": {
+      "count": 42,
+      "old": {
+        "cost": 7621425,
+        "common": 7621425,
+        "integer": 8525193,
+        "ops": 336213,
+        "pours": 45916,
+        "dose": 12,
+        "dp_us": 0,
+        "maxwall": 2.482798677,
+        "average_cpu": 2.3237661904761904,
+        "policies": 205.57142857142858
+      },
+      "shadow": {
+        "cost": 7621425,
+        "common": 7621425,
+        "integer": 8530427,
+        "ops": 336213,
+        "pours": 45916,
+        "dose": 12,
+        "dp_us": 38169,
+        "maxwall": 2.417301129,
+        "average_cpu": 2.3204006904761907,
+        "policies": 204.64285714285714
+      },
+      "early": {
+        "cost": 7695269,
+        "common": 7741777,
+        "integer": 8526596,
+        "ops": 324083,
+        "pours": 46092,
+        "dose": 11,
+        "dp_us": 41466,
+        "maxwall": 2.412967392,
+        "average_cpu": 2.3206234285714284,
+        "policies": 204.9047619047619
+      },
+      "against-own": {
+        "score": 7695269,
+        "control": 7741777,
+        "delta": -46508,
+        "pct": -0.600740630994667,
+        "W": 6,
+        "T": 36,
+        "L": 0,
+        "largest_gain": 19502,
+        "delta_excluding_maximum_gain": -27006,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "against-old": {
+        "score": 7695269,
+        "control": 7621425,
+        "delta": 73844,
+        "pct": 0.9689001728679348,
+        "W": 7,
+        "T": 34,
+        "L": 1,
+        "largest_gain": 19502,
+        "delta_excluding_maximum_gain": 93346,
+        "max_regression": 121381,
+        "max_regression_pct": 296.68076161611225,
+        "worst_allowed": false
+      },
+      "against-shadow": {
+        "score": 7695269,
+        "control": 7621425,
+        "delta": 73844,
+        "pct": 0.9689001728679348,
+        "W": 7,
+        "T": 34,
+        "L": 1,
+        "largest_gain": 19502,
+        "delta_excluding_maximum_gain": 93346,
+        "max_regression": 121381,
+        "max_regression_pct": 296.68076161611225,
+        "worst_allowed": false
+      }
+    },
+    "high": {
+      "count": 8,
+      "old": {
+        "cost": 899149,
+        "common": 899149,
+        "integer": 1645093,
+        "ops": 256058,
+        "pours": 8184,
+        "dose": 8,
+        "dp_us": 0,
+        "maxwall": 2.396084636,
+        "average_cpu": 2.3542009999999998,
+        "policies": 193.5
+      },
+      "shadow": {
+        "cost": 899149,
+        "common": 899149,
+        "integer": 1645093,
+        "ops": 256058,
+        "pours": 8184,
+        "dose": 8,
+        "dp_us": 42729,
+        "maxwall": 2.396955989,
+        "average_cpu": 2.353240625,
+        "policies": 186
+      },
+      "early": {
+        "cost": 794249,
+        "common": 899149,
+        "integer": 1641993,
+        "ops": 255486,
+        "pours": 8146,
+        "dose": 8,
+        "dp_us": 41978,
+        "maxwall": 2.397685531,
+        "average_cpu": 2.357490625,
+        "policies": 186.75
+      },
+      "against-own": {
+        "score": 794249,
+        "control": 899149,
+        "delta": -104900,
+        "pct": -11.666586961671536,
+        "W": 8,
+        "T": 0,
+        "L": 0,
+        "largest_gain": 25753,
+        "delta_excluding_maximum_gain": -79147,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "against-old": {
+        "score": 794249,
+        "control": 899149,
+        "delta": -104900,
+        "pct": -11.666586961671536,
+        "W": 8,
+        "T": 0,
+        "L": 0,
+        "largest_gain": 25753,
+        "delta_excluding_maximum_gain": -79147,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "against-shadow": {
+        "score": 794249,
+        "control": 899149,
+        "delta": -104900,
+        "pct": -11.666586961671536,
+        "W": 8,
+        "T": 0,
+        "L": 0,
+        "largest_gain": 25753,
+        "delta_excluding_maximum_gain": -79147,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      }
+    },
+    "short": {
+      "count": 8,
+      "old": {
+        "cost": 1921356,
+        "common": 1921356,
+        "integer": 1921356,
+        "ops": 16098,
+        "pours": 8008,
+        "dose": 0,
+        "dp_us": 0,
+        "maxwall": 2.375395458,
+        "average_cpu": 2.324190875,
+        "policies": 257.375
+      },
+      "shadow": {
+        "cost": 1921356,
+        "common": 1921356,
+        "integer": 1921356,
+        "ops": 16098,
+        "pours": 8008,
+        "dose": 0,
+        "dp_us": 0,
+        "maxwall": 2.386549599,
+        "average_cpu": 2.3269981250000003,
+        "policies": 259.375
+      },
+      "early": {
+        "cost": 1921356,
+        "common": 1921356,
+        "integer": 1921356,
+        "ops": 16098,
+        "pours": 8008,
+        "dose": 0,
+        "dp_us": 0,
+        "maxwall": 2.382600338,
+        "average_cpu": 2.327684625,
+        "policies": 260.375
+      },
+      "against-own": {
+        "score": 1921356,
+        "control": 1921356,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 8,
+        "L": 0,
+        "largest_gain": 0,
+        "delta_excluding_maximum_gain": 0,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "against-old": {
+        "score": 1921356,
+        "control": 1921356,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 8,
+        "L": 0,
+        "largest_gain": 0,
+        "delta_excluding_maximum_gain": 0,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "against-shadow": {
+        "score": 1921356,
+        "control": 1921356,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 8,
+        "L": 0,
+        "largest_gain": 0,
+        "delta_excluding_maximum_gain": 0,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      },
+      "short-median-old": {
+        "score": 1921356,
+        "control": 1921356,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 8,
+        "L": 0,
+        "largest_gain": 0,
+        "delta_excluding_maximum_gain": 0,
+        "max_regression": 0,
+        "max_regression_pct": 0,
+        "worst_allowed": true
+      }
+    }
+  },
+  "extremes": {
+    "own": {
+      "min": {
+        "case": "indep-early-high20.0003",
+        "seed": "6242421286558491978",
+        "cost": 117190,
+        "baseline": 142943,
+        "delta": -25753,
+        "pct": -18.016272220395543
+      },
+      "max": {
+        "case": "indep-early-natural.0000",
+        "seed": "13730852798569121859",
+        "cost": 177210,
+        "baseline": 177210,
+        "delta": 0,
+        "pct": 0.0
+      }
+    },
+    "old": {
+      "min": {
+        "case": "indep-early-high20.0003",
+        "seed": "6242421286558491978",
+        "cost": 117190,
+        "baseline": 142943,
+        "delta": -25753,
+        "pct": -18.016272220395543
+      },
+      "max": {
+        "case": "indep-early-natural.0008",
+        "seed": "3695757251164220662",
+        "cost": 162294,
+        "baseline": 40913,
+        "delta": 121381,
+        "pct": 296.68076161611225
+      }
+    },
+    "shadow": {
+      "min": {
+        "case": "indep-early-high20.0003",
+        "seed": "6242421286558491978",
+        "cost": 117190,
+        "baseline": 142943,
+        "delta": -25753,
+        "pct": -18.016272220395543
+      },
+      "max": {
+        "case": "indep-early-natural.0008",
+        "seed": "3695757251164220662",
+        "cost": 162294,
+        "baseline": 40913,
+        "delta": 121381,
+        "pct": 296.68076161611225
+      }
+    }
+  }
+}
