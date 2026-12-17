@@ -1,0 +1,104 @@
+{
+  "table": {
+    "15": {
+      "one_spine_constructed": 25,
+      "best_found_spine": 4,
+      "general_single_collector_port_bound": 25
+    },
+    "16": {
+      "one_spine_constructed": 23,
+      "best_found_spine": 3,
+      "general_single_collector_port_bound": 24
+    },
+    "17": {
+      "one_spine_constructed": 22,
+      "best_found_spine": 2,
+      "general_single_collector_port_bound": 22
+    },
+    "18": {
+      "one_spine_constructed": 21,
+      "best_found_spine": 1,
+      "general_single_collector_port_bound": 21
+    },
+    "19": {
+      "one_spine_constructed": 20,
+      "best_found_spine": 0,
+      "general_single_collector_port_bound": 20
+    }
+  },
+  "q16_area": 388,
+  "q16_unused": 12,
+  "q17_min_area_for_23": 402,
+  "min_collector_to_feed_23": 11,
+  "legal_pressure": {
+    "capacity23": {
+      "P": 23,
+      "B_need": 23,
+      "V": 23,
+      "ending_q_units": 192,
+      "Dmin": 23,
+      "draw_chunks": 26,
+      "direct": 0,
+      "material_cost": 444,
+      "error_term_interval": [
+        0,
+        0
+      ],
+      "mathematical_cost_interval": [
+        445,
+        445
+      ],
+      "reuse_detaches": 0,
+      "opens": 26,
+      "cuts": 23,
+      "O": 83,
+      "status": "planned",
+      "out_sha256": "c13ff73efe8765f3c3bd066fb88d46966f0533e6e806ecdf4ea985f13a52fb6a"
+    },
+    "capacity23-direct-all20": {
+      "P": 23,
+      "B_need": 23,
+      "V": 43,
+      "ending_q_units": 192,
+      "Dmin": 23,
+      "draw_chunks": 26,
+      "direct": 20,
+      "material_cost": 444,
+      "error_term_interval": [
+        0,
+        0
+      ],
+      "mathematical_cost_interval": [
+        445,
+        445
+      ],
+      "reuse_detaches": 0,
+      "opens": 26,
+      "cuts": 23,
+      "O": 123,
+      "status": "planned",
+      "out_sha256": "f307fb09ad4476a8c348be0682809d639867b8a008af938ddf70b6d6977e9559"
+    }
+  },
+  "illegal_counterexample": {
+    "receiver_volume": [
+      5,
+      9
+    ],
+    "official_expected": "Cannot deliver (<1g)",
+    "shortage_is_legal_tolerance_hack": false,
+    "q16_layout22_deficit": 1
+  },
+  "other_q_pressure": {
+    "17": {
+      "P": 23,
+      "supported": false,
+      "constructed": 22
+    },
+    "19": {
+      "P": 23,
+      "supported": false,
+      "constructed": 20
+    }
+  }
+}
