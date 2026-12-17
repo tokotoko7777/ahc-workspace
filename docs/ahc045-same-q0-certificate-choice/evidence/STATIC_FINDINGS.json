@@ -1,0 +1,946 @@
+{
+  "static_natural_prefix": [
+    {
+      "slot": 3,
+      "q0": 331,
+      "old_group": [
+        115,
+        118,
+        493
+      ],
+      "old_gid": 230,
+      "singleton_gid": 195,
+      "old_singleton": 236,
+      "leave": 115,
+      "leave_degree_q0": 1,
+      "new_group": [
+        118,
+        236,
+        493
+      ],
+      "witness_serials": [
+        31
+      ],
+      "any_witness_includes_whole_pair": false,
+      "oldMST": [
+        [
+          115,
+          118
+        ],
+        [
+          118,
+          493
+        ]
+      ],
+      "alternateMST": [
+        [
+          118,
+          236
+        ],
+        [
+          118,
+          493
+        ]
+      ],
+      "removed": [
+        [
+          115,
+          118
+        ]
+      ],
+      "added": [
+        [
+          118,
+          236
+        ]
+      ],
+      "naive_bounds": [
+        -1384,
+        762
+      ],
+      "difference_bounds": [
+        -1384,
+        762
+      ],
+      "lower_proof": [
+        {
+          "removed": [
+            115,
+            118
+          ],
+          "added": [
+            118,
+            236
+          ],
+          "lb": -1384,
+          "interval": -1384,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "upper_proof": [
+        {
+          "removed": [
+            118,
+            236
+          ],
+          "added": [
+            115,
+            118
+          ],
+          "lb": -762,
+          "interval": -762,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "legacy_leaf_opportunity": {
+        "anchor": 118,
+        "incoming": [
+          118,
+          236
+        ],
+        "old_edge": [
+          115,
+          118
+        ],
+        "bound": {
+          "lb": -1384,
+          "interval": -1384,
+          "path_delta": null,
+          "bound_path": []
+        },
+        "tree_is_old_constructive_replacement": true
+      },
+      "old_final": "same_old",
+      "old_final_groups": [
+        [
+          115,
+          118,
+          493
+        ],
+        [
+          236
+        ]
+      ],
+      "later_query_same_alternative": [],
+      "prefix_answers": 331,
+      "ordinal_nodes": 1534,
+      "ordinal_links": 1845
+    },
+    {
+      "slot": 4,
+      "q0": 276,
+      "old_group": [
+        78,
+        90,
+        256
+      ],
+      "old_gid": 330,
+      "singleton_gid": 4,
+      "old_singleton": 466,
+      "leave": 78,
+      "leave_degree_q0": 1,
+      "new_group": [
+        90,
+        256,
+        466
+      ],
+      "witness_serials": [
+        66,
+        182
+      ],
+      "any_witness_includes_whole_pair": true,
+      "oldMST": [
+        [
+          78,
+          256
+        ],
+        [
+          90,
+          256
+        ]
+      ],
+      "alternateMST": [
+        [
+          90,
+          466
+        ],
+        [
+          256,
+          466
+        ]
+      ],
+      "removed": [
+        [
+          78,
+          256
+        ],
+        [
+          90,
+          256
+        ]
+      ],
+      "added": [
+        [
+          90,
+          466
+        ],
+        [
+          256,
+          466
+        ]
+      ],
+      "naive_bounds": [
+        -1355,
+        925
+      ],
+      "difference_bounds": [
+        -604,
+        925
+      ],
+      "lower_proof": [
+        {
+          "removed": [
+            78,
+            256
+          ],
+          "added": [
+            256,
+            466
+          ],
+          "lb": -605,
+          "interval": -605,
+          "path_delta": null,
+          "bound_path": []
+        },
+        {
+          "removed": [
+            90,
+            256
+          ],
+          "added": [
+            90,
+            466
+          ],
+          "lb": 1,
+          "interval": -466,
+          "path_delta": 1,
+          "bound_path": [
+            {
+              "smaller": [
+                90,
+                466
+              ],
+              "larger": [
+                90,
+                256
+              ],
+              "serial": 66,
+              "integer_delta": 1
+            }
+          ]
+        }
+      ],
+      "upper_proof": [
+        {
+          "removed": [
+            90,
+            466
+          ],
+          "added": [
+            78,
+            256
+          ],
+          "lb": -434,
+          "interval": -434,
+          "path_delta": null,
+          "bound_path": []
+        },
+        {
+          "removed": [
+            256,
+            466
+          ],
+          "added": [
+            90,
+            256
+          ],
+          "lb": -491,
+          "interval": -491,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "legacy_leaf_opportunity": {
+        "anchor": 256,
+        "incoming": [
+          256,
+          466
+        ],
+        "old_edge": [
+          78,
+          256
+        ],
+        "bound": {
+          "lb": -605,
+          "interval": -605,
+          "path_delta": null,
+          "bound_path": []
+        },
+        "tree_is_old_constructive_replacement": false
+      },
+      "old_final": "different_final",
+      "old_final_groups": [
+        [
+          78,
+          256,
+          466
+        ],
+        [
+          90
+        ]
+      ],
+      "later_query_same_alternative": [],
+      "prefix_answers": 276,
+      "ordinal_nodes": 9469,
+      "ordinal_links": 41401
+    },
+    {
+      "slot": 4,
+      "q0": 276,
+      "old_group": [
+        78,
+        90,
+        256
+      ],
+      "old_gid": 330,
+      "singleton_gid": 4,
+      "old_singleton": 466,
+      "leave": 90,
+      "leave_degree_q0": 1,
+      "new_group": [
+        78,
+        256,
+        466
+      ],
+      "witness_serials": [
+        66,
+        182
+      ],
+      "any_witness_includes_whole_pair": true,
+      "oldMST": [
+        [
+          78,
+          256
+        ],
+        [
+          90,
+          256
+        ]
+      ],
+      "alternateMST": [
+        [
+          78,
+          256
+        ],
+        [
+          256,
+          466
+        ]
+      ],
+      "removed": [
+        [
+          90,
+          256
+        ]
+      ],
+      "added": [
+        [
+          256,
+          466
+        ]
+      ],
+      "naive_bounds": [
+        -620,
+        491
+      ],
+      "difference_bounds": [
+        1,
+        491
+      ],
+      "lower_proof": [
+        {
+          "removed": [
+            90,
+            256
+          ],
+          "added": [
+            256,
+            466
+          ],
+          "lb": 1,
+          "interval": -391,
+          "path_delta": 1,
+          "bound_path": [
+            {
+              "smaller": [
+                256,
+                466
+              ],
+              "larger": [
+                90,
+                256
+              ],
+              "serial": 66,
+              "integer_delta": 1
+            }
+          ]
+        }
+      ],
+      "upper_proof": [
+        {
+          "removed": [
+            256,
+            466
+          ],
+          "added": [
+            90,
+            256
+          ],
+          "lb": -491,
+          "interval": -491,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "legacy_leaf_opportunity": {
+        "anchor": 256,
+        "incoming": [
+          256,
+          466
+        ],
+        "old_edge": [
+          90,
+          256
+        ],
+        "bound": {
+          "lb": 1,
+          "interval": -391,
+          "path_delta": 1,
+          "bound_path": [
+            {
+              "smaller": [
+                256,
+                466
+              ],
+              "larger": [
+                90,
+                256
+              ],
+              "serial": 66,
+              "integer_delta": 1
+            }
+          ]
+        },
+        "tree_is_old_constructive_replacement": true
+      },
+      "old_final": "same_candidate",
+      "old_final_groups": [
+        [
+          78,
+          256,
+          466
+        ],
+        [
+          90
+        ]
+      ],
+      "later_query_same_alternative": [
+        322
+      ],
+      "prefix_answers": 276,
+      "ordinal_nodes": 9469,
+      "ordinal_links": 41401
+    },
+    {
+      "slot": 7,
+      "q0": 266,
+      "old_group": [
+        115,
+        361,
+        456,
+        467,
+        537,
+        576,
+        739
+      ],
+      "old_gid": 38,
+      "singleton_gid": 41,
+      "old_singleton": 758,
+      "leave": 456,
+      "leave_degree_q0": 1,
+      "new_group": [
+        115,
+        361,
+        467,
+        537,
+        576,
+        739,
+        758
+      ],
+      "witness_serials": [
+        251
+      ],
+      "any_witness_includes_whole_pair": false,
+      "oldMST": [
+        [
+          115,
+          537
+        ],
+        [
+          361,
+          537
+        ],
+        [
+          361,
+          739
+        ],
+        [
+          456,
+          739
+        ],
+        [
+          467,
+          537
+        ],
+        [
+          467,
+          576
+        ]
+      ],
+      "alternateMST": [
+        [
+          115,
+          537
+        ],
+        [
+          115,
+          758
+        ],
+        [
+          361,
+          537
+        ],
+        [
+          361,
+          739
+        ],
+        [
+          467,
+          537
+        ],
+        [
+          467,
+          576
+        ]
+      ],
+      "removed": [
+        [
+          456,
+          739
+        ]
+      ],
+      "added": [
+        [
+          115,
+          758
+        ]
+      ],
+      "naive_bounds": [
+        -4160,
+        3229
+      ],
+      "difference_bounds": [
+        -3597,
+        1282
+      ],
+      "lower_proof": [
+        {
+          "removed": [
+            456,
+            739
+          ],
+          "added": [
+            115,
+            758
+          ],
+          "lb": -3597,
+          "interval": -3597,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "upper_proof": [
+        {
+          "removed": [
+            115,
+            758
+          ],
+          "added": [
+            456,
+            739
+          ],
+          "lb": -1282,
+          "interval": -1282,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "legacy_leaf_opportunity": {
+        "anchor": 739,
+        "incoming": [
+          739,
+          758
+        ],
+        "old_edge": [
+          456,
+          739
+        ],
+        "bound": {
+          "lb": -4853,
+          "interval": -4853,
+          "path_delta": null,
+          "bound_path": []
+        },
+        "tree_is_old_constructive_replacement": false
+      },
+      "old_final": "same_old",
+      "old_final_groups": [
+        [
+          115,
+          361,
+          456,
+          467,
+          537,
+          576,
+          739
+        ],
+        [
+          758
+        ]
+      ],
+      "later_query_same_alternative": [],
+      "prefix_answers": 266,
+      "ordinal_nodes": 4298,
+      "ordinal_links": 10672
+    },
+    {
+      "slot": 9,
+      "q0": 330,
+      "old_group": [
+        237,
+        261,
+        341,
+        524
+      ],
+      "old_gid": 257,
+      "singleton_gid": 172,
+      "old_singleton": 313,
+      "leave": 341,
+      "leave_degree_q0": 1,
+      "new_group": [
+        237,
+        261,
+        313,
+        524
+      ],
+      "witness_serials": [
+        65
+      ],
+      "any_witness_includes_whole_pair": false,
+      "oldMST": [
+        [
+          237,
+          261
+        ],
+        [
+          237,
+          341
+        ],
+        [
+          237,
+          524
+        ]
+      ],
+      "alternateMST": [
+        [
+          237,
+          261
+        ],
+        [
+          237,
+          524
+        ],
+        [
+          261,
+          313
+        ]
+      ],
+      "removed": [
+        [
+          237,
+          341
+        ]
+      ],
+      "added": [
+        [
+          261,
+          313
+        ]
+      ],
+      "naive_bounds": [
+        -1583,
+        874
+      ],
+      "difference_bounds": [
+        -1238,
+        874
+      ],
+      "lower_proof": [
+        {
+          "removed": [
+            237,
+            341
+          ],
+          "added": [
+            261,
+            313
+          ],
+          "lb": -1238,
+          "interval": -1238,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "upper_proof": [
+        {
+          "removed": [
+            261,
+            313
+          ],
+          "added": [
+            237,
+            341
+          ],
+          "lb": -874,
+          "interval": -874,
+          "path_delta": null,
+          "bound_path": []
+        }
+      ],
+      "legacy_leaf_opportunity": {
+        "anchor": 237,
+        "incoming": [
+          237,
+          313
+        ],
+        "old_edge": [
+          237,
+          341
+        ],
+        "bound": {
+          "lb": -1239,
+          "interval": -1239,
+          "path_delta": null,
+          "bound_path": []
+        },
+        "tree_is_old_constructive_replacement": false
+      },
+      "old_final": "same_old",
+      "old_final_groups": [
+        [
+          237,
+          261,
+          341,
+          524
+        ],
+        [
+          313
+        ]
+      ],
+      "later_query_same_alternative": [],
+      "prefix_answers": 330,
+      "ordinal_nodes": 4399,
+      "ordinal_links": 11227
+    }
+  ],
+  "artificial": {
+    "nonleaf": {
+      "whole_reply": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "q0_reply": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alt_tree": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "costs": [
+        6,
+        4
+      ],
+      "bound": [
+        2,
+        9
+      ],
+      "proof": [
+        {
+          "removed": [
+            0,
+            1
+          ],
+          "added": [
+            0,
+            3
+          ],
+          "lb": 1,
+          "interval": -3,
+          "path_delta": 1,
+          "bound_path": [
+            {
+              "smaller": [
+                0,
+                3
+              ],
+              "larger": [
+                0,
+                1
+              ],
+              "serial": 1,
+              "integer_delta": 1
+            }
+          ]
+        },
+        {
+          "removed": [
+            1,
+            2
+          ],
+          "added": [
+            2,
+            3
+          ],
+          "lb": 1,
+          "interval": -2,
+          "path_delta": 1,
+          "bound_path": [
+            {
+              "smaller": [
+                2,
+                3
+              ],
+              "larger": [
+                1,
+                2
+              ],
+              "serial": 1,
+              "integer_delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ambiguity": {
+      "replies": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "true_arithmetic": [
+        [
+          12,
+          18,
+          -6
+        ],
+        [
+          18,
+          12,
+          6
+        ]
+      ],
+      "bound": [
+        -6,
+        6
+      ]
+    },
+    "leaf_overlap": {
+      "q0_reply": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alt_tree": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "costs": [
+        4,
+        2
+      ]
+    }
+  }
+}

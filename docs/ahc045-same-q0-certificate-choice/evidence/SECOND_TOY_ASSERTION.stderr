@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8f8fad9a9fb7/ahc045_same_q0_certificate_choice_20261217/checkpoints/publish-git/ahc045-same-q0-certificate-choice/src/read_known_five.py", line 279, in <module>
+    print(json.dumps(dict(static_natural_prefix=audit(m.frozen_natural12_root),artificial=toy()),indent=2))
+                                                                                          ^^^^^
+  File "/workspace/scratch/8f8fad9a9fb7/ahc045_same_q0_certificate_choice_20261217/checkpoints/publish-git/ahc045-same-q0-certificate-choice/src/read_known_five.py", line 271, in toy
+    assert C==4 and D==2 and set(W)==(set(T)-{(1,2)})|{(1,3)}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

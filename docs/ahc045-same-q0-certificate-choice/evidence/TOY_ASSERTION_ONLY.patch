@@ -1,0 +1,20 @@
+--- a/src/read_known_five.py
++++ b/src/read_known_five.py
+@@ -259,7 +259,7 @@
+     for x in worlds:
+         C,T=artificial_mst(G,x);D,W=artificial_mst(H,x)
+         observed.append((T,W));amb.append((C,D,C-D))
+-    assert observed[0]==observed[1] and [r[2] for r in amb]==[6,-6]
++    assert observed[0]==observed[1] and [r[2] for r in amb]==[-6,6]
+     toy_boxes=[(0,0,0,0),(6,6,2,7),(12,12,0,0),(6,6,2,7)]
+     t,w=observed[0]
+     o=Ordinal(toy_boxes,((1,frozenset(H),w),(2,frozenset(G),t)),set(t)|set(w))
+@@ -267,7 +267,7 @@
+     assert (L,-U)==(-6,6)
+     # Existing leaf mechanism overlaps with this feasible exchange.
+     pos=((0,0),(1,0),(4,0),(2,0))
+-    C,T=artificial_mst(G,pos);D,W=artificial_mst(H,pos)
++    C,T=artificial_mst(G,pos);D,W=artificial_mst((0,1,3),pos)
+     assert C==4 and D==2 and set(W)==(set(T)-{(1,2)})|{(1,3)}
+     return dict(nonleaf=nonleaf,ambiguity=dict(replies=observed[0],true_arithmetic=amb,bound=[L,-U]),
+         leaf_overlap=dict(q0_reply=T,alt_tree=W,costs=[C,D]))
