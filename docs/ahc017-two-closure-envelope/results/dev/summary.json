@@ -1,0 +1,2494 @@
+{
+  "all": {
+    "n": 8,
+    "arms": {
+      "old": {
+        "score": 104321941,
+        "max_wall": 3.52708001,
+        "mean_wall": 3.503489855,
+        "telemetry": {
+          "proposals": 849764,
+          "checked": 798458,
+          "accepted": 6369
+        }
+      },
+      "hard": {
+        "score": 103323746,
+        "max_wall": 4.27747887,
+        "mean_wall": 4.25336738875,
+        "telemetry": {
+          "proposals": 996483,
+          "checked": 935790,
+          "accepted": 6079
+        }
+      },
+      "exact": {
+        "score": 104205445,
+        "max_wall": 3.6392611,
+        "mean_wall": 3.315924145,
+        "telemetry": {
+          "pair_plan": 597,
+          "pair_jobs": 97,
+          "pair_scout": 97,
+          "pair_tried": 28,
+          "pair_all": 28,
+          "pair_accept": 6,
+          "pair_no_gain": 22,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 6,
+          "pair_sample_regret": 27,
+          "pair_double": 0,
+          "pair_roots": 35932,
+          "pair_sample_gain": -7067290394,
+          "pair_true_gain": 238373890,
+          "pair_opportunity": 238373890,
+          "pair_plan_us": 114489,
+          "pair_us": 2481244,
+          "pair_queries": 215016,
+          "pair_exact": 205140,
+          "pair_skips": 140097,
+          "pair_nonfinite": 0,
+          "pair_fallback": 9876,
+          "pair_tight_vertices": 1783241,
+          "pair_dist_changes": 1783239,
+          "pair_scan_edges": 39453,
+          "pair_single": 143728,
+          "pair_single_touches": 1059756,
+          "pair_full_pops": 365405,
+          "proposals": 726428,
+          "checked": 682245,
+          "accepted": 5928
+        }
+      },
+      "shadow": {
+        "score": 104655716,
+        "max_wall": 3.4985743,
+        "mean_wall": 3.2922563350000003,
+        "telemetry": {
+          "pair_plan": 597,
+          "pair_jobs": 94,
+          "pair_scout": 94,
+          "pair_tried": 27,
+          "pair_all": 27,
+          "pair_accept": 0,
+          "pair_no_gain": 21,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 6,
+          "pair_sample_regret": 27,
+          "pair_double": 0,
+          "pair_roots": 34208,
+          "pair_sample_gain": -5277836910,
+          "pair_true_gain": 0,
+          "pair_opportunity": 206627952,
+          "pair_plan_us": 78604,
+          "pair_us": 2310356,
+          "pair_queries": 204672,
+          "pair_exact": 195412,
+          "pair_skips": 129128,
+          "pair_nonfinite": 0,
+          "pair_fallback": 9260,
+          "pair_tight_vertices": 1783354,
+          "pair_dist_changes": 1783341,
+          "pair_scan_edges": 33475,
+          "pair_single": 136832,
+          "pair_single_touches": 999204,
+          "pair_full_pops": 343127,
+          "proposals": 726887,
+          "checked": 682763,
+          "accepted": 5937
+        }
+      },
+      "proxy": {
+        "score": 106033486,
+        "max_wall": 3.49532256,
+        "mean_wall": 3.2814321175,
+        "telemetry": {
+          "pair_plan": 597,
+          "pair_jobs": 95,
+          "pair_scout": 95,
+          "pair_tried": 26,
+          "pair_all": 26,
+          "pair_accept": 26,
+          "pair_no_gain": 19,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 7,
+          "pair_sample_regret": 23,
+          "pair_double": 15,
+          "pair_roots": 32842,
+          "pair_sample_gain": -5817938188,
+          "pair_true_gain": -5817938188,
+          "pair_opportunity": 361782986,
+          "pair_plan_us": 85607,
+          "pair_us": 2207201,
+          "pair_queries": 196476,
+          "pair_exact": 183708,
+          "pair_skips": 122787,
+          "pair_nonfinite": 0,
+          "pair_fallback": 12768,
+          "pair_tight_vertices": 1729576,
+          "pair_dist_changes": 1729576,
+          "pair_scan_edges": 45972,
+          "pair_single": 131368,
+          "pair_single_touches": 977774,
+          "pair_full_pops": 395781,
+          "proposals": 716845,
+          "checked": 673602,
+          "accepted": 5902
+        }
+      },
+      "direct": {
+        "score": 104270931,
+        "max_wall": 3.46626706,
+        "mean_wall": 3.29263518375,
+        "telemetry": {
+          "pair_plan": 597,
+          "pair_jobs": 94,
+          "pair_scout": 94,
+          "pair_tried": 26,
+          "pair_all": 26,
+          "pair_accept": 5,
+          "pair_no_gain": 21,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 5,
+          "pair_sample_regret": 25,
+          "pair_double": 0,
+          "pair_roots": 33040,
+          "pair_sample_gain": -6110257672,
+          "pair_true_gain": 198760676,
+          "pair_opportunity": 198760676,
+          "pair_plan_us": 81296,
+          "pair_us": 2293007,
+          "pair_queries": 197664,
+          "pair_exact": 0,
+          "pair_skips": 0,
+          "pair_nonfinite": 0,
+          "pair_fallback": 197664,
+          "pair_tight_vertices": 0,
+          "pair_dist_changes": 0,
+          "pair_scan_edges": 0,
+          "pair_single": 0,
+          "pair_single_touches": 0,
+          "pair_full_pops": 2654895,
+          "proposals": 724265,
+          "checked": 680252,
+          "accepted": 6006
+        }
+      }
+    },
+    "pairs": {
+      "exact-old": {
+        "delta": 116496,
+        "gain": 0.0011166970139100461,
+        "wtl": [
+          4,
+          0,
+          4
+        ],
+        "without_best": -41321,
+        "geomean": 0.0006715716395540028,
+        "same": 0,
+        "worst_absolute": [
+          "0007",
+          13071362,
+          13031532,
+          -39830
+        ],
+        "worst_ratio": [
+          "0007",
+          0.0030564326588768953
+        ]
+      },
+      "exact-hard": {
+        "delta": -881699,
+        "gain": -0.00853336269863851,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -876489,
+        "geomean": -0.007604273785013715,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          32793235,
+          32472149,
+          -321086
+        ],
+        "worst_ratio": [
+          "0007",
+          0.015692168710414345
+        ]
+      },
+      "exact-shadow": {
+        "delta": 450271,
+        "gain": 0.0043024023647212925,
+        "wtl": [
+          5,
+          0,
+          3
+        ],
+        "without_best": 86923,
+        "geomean": 0.0027308491958338843,
+        "same": 0,
+        "worst_absolute": [
+          "0006",
+          14365735,
+          14356290,
+          -9445
+        ],
+        "worst_ratio": [
+          "0006",
+          0.0006578997777280104
+        ]
+      },
+      "exact-proxy": {
+        "delta": 1828041,
+        "gain": 0.017240223527122366,
+        "wtl": [
+          8,
+          0,
+          0
+        ],
+        "without_best": 1324249,
+        "geomean": 0.016911186432825964,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6536136,
+          6629017,
+          92881
+        ],
+        "worst_ratio": [
+          "0007",
+          -0.01325765725124195
+        ]
+      },
+      "exact-direct": {
+        "delta": 65486,
+        "gain": 0.0006280369741783546,
+        "wtl": [
+          3,
+          0,
+          5
+        ],
+        "without_best": -43705,
+        "geomean": 0.0009824362854894408,
+        "same": 0,
+        "worst_absolute": [
+          "0007",
+          13071362,
+          13028925,
+          -42437
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0042938198955746465
+        ]
+      },
+      "shadow-old": {
+        "delta": -333775,
+        "gain": -0.003199470761380868,
+        "wtl": [
+          1,
+          0,
+          7
+        ],
+        "without_best": -344697,
+        "geomean": -0.0020649165319304164,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32951052,
+          -205531
+        ],
+        "worst_ratio": [
+          "0004",
+          0.006237463981423108
+        ]
+      },
+      "shadow-hard": {
+        "delta": -1331970,
+        "gain": -0.012891228314544461,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -1321948,
+        "geomean": -0.010363423928749338,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32472149,
+          -684434
+        ],
+        "worst_ratio": [
+          "0004",
+          0.021077570197155726
+        ]
+      },
+      "shadow-exact": {
+        "delta": -450271,
+        "gain": -0.004320993015288213,
+        "wtl": [
+          3,
+          0,
+          5
+        ],
+        "without_best": -459716,
+        "geomean": -0.0027383271543413024,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32793235,
+          -363348
+        ],
+        "worst_ratio": [
+          "0004",
+          0.011079968170264465
+        ]
+      },
+      "shadow-proxy": {
+        "delta": 1377770,
+        "gain": 0.012993725397276857,
+        "wtl": [
+          8,
+          0,
+          0
+        ],
+        "without_best": 981949,
+        "geomean": 0.014219167639505814,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          7078545,
+          7163829,
+          85284
+        ],
+        "worst_ratio": [
+          "0004",
+          -0.004217914109869381
+        ]
+      },
+      "shadow-direct": {
+        "delta": -384785,
+        "gain": -0.0036902422977310905,
+        "wtl": [
+          1,
+          0,
+          7
+        ],
+        "without_best": -459027,
+        "geomean": -0.0017532006368938813,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32859603,
+          -296980
+        ],
+        "worst_ratio": [
+          "0004",
+          0.009037845040306802
+        ]
+      },
+      "proxy-old": {
+        "delta": -1711545,
+        "gain": -0.016406376104524358,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -1632797,
+        "geomean": -0.01651897017762405,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          16367506,
+          15949357,
+          -418149
+        ],
+        "worst_ratio": [
+          "0005",
+          0.026217295154908227
+        ]
+      },
+      "proxy-hard": {
+        "delta": -2709740,
+        "gain": -0.026225723562132562,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -2605822,
+        "geomean": -0.02493717747523161,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33297027,
+          32472149,
+          -824878
+        ],
+        "worst_ratio": [
+          "0005",
+          0.03581891177129681
+        ]
+      },
+      "proxy-exact": {
+        "delta": -1828041,
+        "gain": -0.017542662957775384,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -1735160,
+        "geomean": -0.017202094255821088,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33297027,
+          32793235,
+          -503792
+        ],
+        "worst_ratio": [
+          "0005",
+          0.02451954323126615
+        ]
+      },
+      "proxy-shadow": {
+        "delta": -1377770,
+        "gain": -0.013164784998461049,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -1292486,
+        "geomean": -0.014424268734722245,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          16367506,
+          15971685,
+          -395821
+        ],
+        "worst_ratio": [
+          "0005",
+          0.024782670081459734
+        ]
+      },
+      "proxy-direct": {
+        "delta": -1762555,
+        "gain": -0.016903608542633997,
+        "wtl": [
+          0,
+          0,
+          8
+        ],
+        "without_best": -1747127,
+        "geomean": -0.016202758008748486,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33297027,
+          32859603,
+          -437424
+        ],
+        "worst_ratio": [
+          "0005",
+          0.026104258298197847
+        ]
+      },
+      "direct-old": {
+        "delta": 51010,
+        "gain": 0.0004889671291679667,
+        "wtl": [
+          4,
+          0,
+          4
+        ],
+        "without_best": -40439,
+        "geomean": -0.0003111703509790509,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6824865,
+          -63320
+        ],
+        "worst_ratio": [
+          "0003",
+          0.009277839195354076
+        ]
+      },
+      "direct-hard": {
+        "delta": -947185,
+        "gain": -0.009167156986352391,
+        "wtl": [
+          1,
+          0,
+          7
+        ],
+        "without_best": -964093,
+        "geomean": -0.00859515426192936,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          32859603,
+          32472149,
+          -387454
+        ],
+        "worst_ratio": [
+          "0003",
+          0.016888787714518294
+        ]
+      },
+      "direct-exact": {
+        "delta": -65486,
+        "gain": -0.0006284316524918635,
+        "wtl": [
+          5,
+          0,
+          3
+        ],
+        "without_best": -107923,
+        "geomean": -0.0009834024157058252,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6778994,
+          -109191
+        ],
+        "worst_ratio": [
+          "0003",
+          0.016107257212500947
+        ]
+      },
+      "direct-shadow": {
+        "delta": 384785,
+        "gain": 0.0036766744780571754,
+        "wtl": [
+          7,
+          0,
+          1
+        ],
+        "without_best": 87805,
+        "geomean": 0.0017501323038241479,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6813943,
+          -74242
+        ],
+        "worst_ratio": [
+          "0003",
+          0.010895600388791005
+        ]
+      },
+      "direct-proxy": {
+        "delta": 1762555,
+        "gain": 0.016622626176790983,
+        "wtl": [
+          8,
+          0,
+          0
+        ],
+        "without_best": 1325131,
+        "geomean": 0.015944414518710648,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6903613,
+          15428
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.002234771850623707
+        ]
+      }
+    }
+  },
+  "D5-13": {
+    "n": 6,
+    "arms": {
+      "old": {
+        "score": 90968636,
+        "max_wall": 3.5062204,
+        "mean_wall": 3.4958867483333336,
+        "telemetry": {
+          "proposals": 695679,
+          "checked": 648875,
+          "accepted": 4266
+        }
+      },
+      "hard": {
+        "score": 90024863,
+        "max_wall": 4.25749961,
+        "mean_wall": 4.246147036666667,
+        "telemetry": {
+          "proposals": 822868,
+          "checked": 767291,
+          "accepted": 4026
+        }
+      },
+      "exact": {
+        "score": 90890315,
+        "max_wall": 3.49830182,
+        "mean_wall": 3.267707098333333,
+        "telemetry": {
+          "pair_plan": 239,
+          "pair_jobs": 75,
+          "pair_scout": 75,
+          "pair_tried": 20,
+          "pair_all": 20,
+          "pair_accept": 4,
+          "pair_no_gain": 16,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 4,
+          "pair_sample_regret": 19,
+          "pair_double": 0,
+          "pair_roots": 24364,
+          "pair_sample_gain": -5094367064,
+          "pair_true_gain": 122974024,
+          "pair_opportunity": 122974024,
+          "pair_plan_us": 87171,
+          "pair_us": 1616542,
+          "pair_queries": 145608,
+          "pair_exact": 137883,
+          "pair_skips": 93093,
+          "pair_nonfinite": 0,
+          "pair_fallback": 7725,
+          "pair_tight_vertices": 1220961,
+          "pair_dist_changes": 1220961,
+          "pair_scan_edges": 31469,
+          "pair_single": 97456,
+          "pair_single_touches": 740306,
+          "pair_full_pops": 235212,
+          "proposals": 599987,
+          "checked": 559494,
+          "accepted": 4055
+        }
+      },
+      "shadow": {
+        "score": 91306652,
+        "max_wall": 3.43379849,
+        "mean_wall": 3.25913921,
+        "telemetry": {
+          "pair_plan": 239,
+          "pair_jobs": 74,
+          "pair_scout": 74,
+          "pair_tried": 20,
+          "pair_all": 20,
+          "pair_accept": 0,
+          "pair_no_gain": 15,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 5,
+          "pair_sample_regret": 20,
+          "pair_double": 0,
+          "pair_roots": 24364,
+          "pair_sample_gain": -4604844642,
+          "pair_true_gain": 0,
+          "pair_opportunity": 107407252,
+          "pair_plan_us": 52639,
+          "pair_us": 1577341,
+          "pair_queries": 145608,
+          "pair_exact": 139444,
+          "pair_skips": 93261,
+          "pair_nonfinite": 0,
+          "pair_fallback": 6164,
+          "pair_tight_vertices": 1265452,
+          "pair_dist_changes": 1265452,
+          "pair_scan_edges": 21982,
+          "pair_single": 97456,
+          "pair_single_touches": 724766,
+          "pair_full_pops": 225684,
+          "proposals": 593800,
+          "checked": 553557,
+          "accepted": 4024
+        }
+      },
+      "proxy": {
+        "score": 92500856,
+        "max_wall": 3.3440406,
+        "mean_wall": 3.2422899216666665,
+        "telemetry": {
+          "pair_plan": 239,
+          "pair_jobs": 75,
+          "pair_scout": 75,
+          "pair_tried": 19,
+          "pair_all": 19,
+          "pair_accept": 19,
+          "pair_no_gain": 14,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 5,
+          "pair_sample_regret": 16,
+          "pair_double": 10,
+          "pair_roots": 22998,
+          "pair_sample_gain": -4418219226,
+          "pair_true_gain": -4418219226,
+          "pair_opportunity": 167103110,
+          "pair_plan_us": 58687,
+          "pair_us": 1465574,
+          "pair_queries": 137412,
+          "pair_exact": 128475,
+          "pair_skips": 84194,
+          "pair_nonfinite": 0,
+          "pair_fallback": 8937,
+          "pair_tight_vertices": 1147745,
+          "pair_dist_changes": 1147745,
+          "pair_scan_edges": 30889,
+          "pair_single": 91992,
+          "pair_single_touches": 653440,
+          "pair_full_pops": 214097,
+          "proposals": 583475,
+          "checked": 544141,
+          "accepted": 4002
+        }
+      },
+      "direct": {
+        "score": 90874555,
+        "max_wall": 3.45733848,
+        "mean_wall": 3.27217339,
+        "telemetry": {
+          "pair_plan": 239,
+          "pair_jobs": 74,
+          "pair_scout": 74,
+          "pair_tried": 20,
+          "pair_all": 20,
+          "pair_accept": 2,
+          "pair_no_gain": 18,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 2,
+          "pair_sample_regret": 20,
+          "pair_double": 0,
+          "pair_roots": 24364,
+          "pair_sample_gain": -5591571864,
+          "pair_true_gain": 9396966,
+          "pair_opportunity": 9396966,
+          "pair_plan_us": 54828,
+          "pair_us": 1643323,
+          "pair_queries": 145608,
+          "pair_exact": 0,
+          "pair_skips": 0,
+          "pair_nonfinite": 0,
+          "pair_fallback": 145608,
+          "pair_tight_vertices": 0,
+          "pair_dist_changes": 0,
+          "pair_scan_edges": 0,
+          "pair_single": 0,
+          "pair_single_touches": 0,
+          "pair_full_pops": 2077885,
+          "proposals": 586751,
+          "checked": 546750,
+          "accepted": 4019
+        }
+      }
+    },
+    "pairs": {
+      "exact-old": {
+        "delta": 78321,
+        "gain": 0.0008609670700130097,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": -79496,
+        "geomean": -3.1887426975352184e-05,
+        "same": 0,
+        "worst_absolute": [
+          "0007",
+          13071362,
+          13031532,
+          -39830
+        ],
+        "worst_ratio": [
+          "0007",
+          0.0030564326588768953
+        ]
+      },
+      "exact-hard": {
+        "delta": -865452,
+        "gain": -0.009613477556750072,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -841580,
+        "geomean": -0.009737970205780044,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          32793235,
+          32472149,
+          -321086
+        ],
+        "worst_ratio": [
+          "0007",
+          0.015692168710414345
+        ]
+      },
+      "exact-shadow": {
+        "delta": 416337,
+        "gain": 0.004559766357439105,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "without_best": 52989,
+        "geomean": 0.0028109983927080417,
+        "same": 0,
+        "worst_absolute": [
+          "0006",
+          14365735,
+          14356290,
+          -9445
+        ],
+        "worst_ratio": [
+          "0006",
+          0.0006578997777280104
+        ]
+      },
+      "exact-proxy": {
+        "delta": 1610541,
+        "gain": 0.01741109293085893,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "without_best": 1106749,
+        "geomean": 0.01720362493504557,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          7064468,
+          7163829,
+          99361
+        ],
+        "worst_ratio": [
+          "0007",
+          -0.01325765725124195
+        ]
+      },
+      "exact-direct": {
+        "delta": -15760,
+        "gain": -0.00017342588362606013,
+        "wtl": [
+          2,
+          0,
+          4
+        ],
+        "without_best": -82128,
+        "geomean": -0.0006386922794141547,
+        "same": 0,
+        "worst_absolute": [
+          "0007",
+          13071362,
+          13028925,
+          -42437
+        ],
+        "worst_ratio": [
+          "0007",
+          0.0032571374844816425
+        ]
+      },
+      "shadow-old": {
+        "delta": -338016,
+        "gain": -0.0037157422037195323,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -333350,
+        "geomean": -0.002850899694141207,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32951052,
+          -205531
+        ],
+        "worst_ratio": [
+          "0004",
+          0.006237463981423108
+        ]
+      },
+      "shadow-hard": {
+        "delta": -1281789,
+        "gain": -0.014238166627368263,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -1267362,
+        "geomean": -0.012584343166903489,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32472149,
+          -684434
+        ],
+        "worst_ratio": [
+          "0004",
+          0.021077570197155726
+        ]
+      },
+      "shadow-exact": {
+        "delta": -416337,
+        "gain": -0.004580653065180817,
+        "wtl": [
+          2,
+          0,
+          4
+        ],
+        "without_best": -425782,
+        "geomean": -0.002818922378984512,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32793235,
+          -363348
+        ],
+        "worst_ratio": [
+          "0004",
+          0.011079968170264465
+        ]
+      },
+      "shadow-proxy": {
+        "delta": 1194204,
+        "gain": 0.012910194041880001,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "without_best": 798383,
+        "geomean": 0.014433198239390155,
+        "same": 0,
+        "worst_absolute": [
+          "0002",
+          7078545,
+          7163829,
+          85284
+        ],
+        "worst_ratio": [
+          "0004",
+          -0.004217914109869381
+        ]
+      },
+      "shadow-direct": {
+        "delta": -432097,
+        "gain": -0.004754873352612291,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -431497,
+        "geomean": -0.0034594150823583636,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33156583,
+          32859603,
+          -296980
+        ],
+        "worst_ratio": [
+          "0004",
+          0.009037845040306802
+        ]
+      },
+      "proxy-old": {
+        "delta": -1532220,
+        "gain": -0.01684338764846381,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -1433414,
+        "geomean": -0.017537216049338555,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          16367506,
+          15949357,
+          -418149
+        ],
+        "worst_ratio": [
+          "0005",
+          0.026217295154908227
+        ]
+      },
+      "proxy-hard": {
+        "delta": -2475993,
+        "gain": -0.02750343535651923,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -2318736,
+        "geomean": -0.027413201579060686,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33297027,
+          32472149,
+          -824878
+        ],
+        "worst_ratio": [
+          "0005",
+          0.03581891177129681
+        ]
+      },
+      "proxy-exact": {
+        "delta": -1610541,
+        "gain": -0.017719610719800015,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -1511180,
+        "geomean": -0.01750477044027421,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33297027,
+          32793235,
+          -503792
+        ],
+        "worst_ratio": [
+          "0005",
+          0.02451954323126615
+        ]
+      },
+      "proxy-shadow": {
+        "delta": -1194204,
+        "gain": -0.013079047077533847,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -1108920,
+        "geomean": -0.014644566165993744,
+        "same": 0,
+        "worst_absolute": [
+          "0005",
+          16367506,
+          15971685,
+          -395821
+        ],
+        "worst_ratio": [
+          "0005",
+          0.024782670081459734
+        ]
+      },
+      "proxy-direct": {
+        "delta": -1626301,
+        "gain": -0.017896109642572666,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -1525358,
+        "geomean": -0.018154642881421434,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          33297027,
+          32859603,
+          -437424
+        ],
+        "worst_ratio": [
+          "0005",
+          0.026104258298197847
+        ]
+      },
+      "direct-old": {
+        "delta": 94081,
+        "gain": 0.001034213594232632,
+        "wtl": [
+          3,
+          0,
+          3
+        ],
+        "without_best": 2632,
+        "geomean": 0.0006064175382390902,
+        "same": 0,
+        "worst_absolute": [
+          "0006",
+          14348826,
+          14342227,
+          -6599
+        ],
+        "worst_ratio": [
+          "0001",
+          0.0005329352266121301
+        ]
+      },
+      "direct-hard": {
+        "delta": -849692,
+        "gain": -0.009438414807695958,
+        "wtl": [
+          0,
+          0,
+          6
+        ],
+        "without_best": -842729,
+        "geomean": -0.009093469997285553,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          32859603,
+          32472149,
+          -387454
+        ],
+        "worst_ratio": [
+          "0002",
+          0.012904137573663599
+        ]
+      },
+      "direct-exact": {
+        "delta": 15760,
+        "gain": 0.00017339581230409423,
+        "wtl": [
+          4,
+          0,
+          2
+        ],
+        "without_best": -26677,
+        "geomean": 0.0006382846119603602,
+        "same": 0,
+        "worst_absolute": [
+          "0004",
+          32859603,
+          32793235,
+          -66368
+        ],
+        "worst_ratio": [
+          "0004",
+          0.002023832049506513
+        ]
+      },
+      "direct-shadow": {
+        "delta": 432097,
+        "gain": 0.004732371525351734,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "without_best": 135117,
+        "geomean": 0.0034474887876499993,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          7633511,
+          7634111,
+          600
+        ],
+        "worst_ratio": [
+          "0001",
+          -7.859461304660087e-05
+        ]
+      },
+      "direct-proxy": {
+        "delta": 1626301,
+        "gain": 0.017581469732561177,
+        "wtl": [
+          6,
+          0,
+          0
+        ],
+        "without_best": 1188877,
+        "geomean": 0.01783092873794001,
+        "same": 0,
+        "worst_absolute": [
+          "0001",
+          7633511,
+          7734454,
+          100943
+        ],
+        "worst_ratio": [
+          "0001",
+          -0.01305108285601031
+        ]
+      }
+    }
+  },
+  "D14-22": {
+    "n": 1,
+    "arms": {
+      "old": {
+        "score": 6528440,
+        "max_wall": 3.52708001,
+        "mean_wall": 3.52708001,
+        "telemetry": {
+          "proposals": 76580,
+          "checked": 73908,
+          "accepted": 989
+        }
+      },
+      "hard": {
+        "score": 6525099,
+        "max_wall": 4.27747887,
+        "mean_wall": 4.27747887,
+        "telemetry": {
+          "proposals": 78862,
+          "checked": 76046,
+          "accepted": 976
+        }
+      },
+      "exact": {
+        "score": 6536136,
+        "max_wall": 3.6392611,
+        "mean_wall": 3.6392611,
+        "telemetry": {
+          "pair_plan": 105,
+          "pair_jobs": 12,
+          "pair_scout": 12,
+          "pair_tried": 4,
+          "pair_all": 4,
+          "pair_accept": 1,
+          "pair_no_gain": 3,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 4,
+          "pair_double": 0,
+          "pair_roots": 6896,
+          "pair_sample_gain": -1263022878,
+          "pair_true_gain": 12269582,
+          "pair_opportunity": 12269582,
+          "pair_plan_us": 15702,
+          "pair_us": 606825,
+          "pair_queries": 41376,
+          "pair_exact": 40716,
+          "pair_skips": 27308,
+          "pair_nonfinite": 0,
+          "pair_fallback": 660,
+          "pair_tight_vertices": 349845,
+          "pair_dist_changes": 349843,
+          "pair_scan_edges": 2844,
+          "pair_single": 27584,
+          "pair_single_touches": 196500,
+          "pair_full_pops": 78210,
+          "proposals": 60018,
+          "checked": 57873,
+          "accepted": 865
+        }
+      },
+      "shadow": {
+        "score": 6535121,
+        "max_wall": 3.4985743,
+        "mean_wall": 3.4985743,
+        "telemetry": {
+          "pair_plan": 105,
+          "pair_jobs": 11,
+          "pair_scout": 11,
+          "pair_tried": 3,
+          "pair_all": 3,
+          "pair_accept": 0,
+          "pair_no_gain": 3,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 0,
+          "pair_sample_regret": 3,
+          "pair_double": 0,
+          "pair_roots": 5172,
+          "pair_sample_gain": -281779670,
+          "pair_true_gain": 0,
+          "pair_opportunity": 0,
+          "pair_plan_us": 14824,
+          "pair_us": 470245,
+          "pair_queries": 31032,
+          "pair_exact": 29794,
+          "pair_skips": 19422,
+          "pair_nonfinite": 0,
+          "pair_fallback": 1238,
+          "pair_tight_vertices": 293736,
+          "pair_dist_changes": 293736,
+          "pair_scan_edges": 5600,
+          "pair_single": 20688,
+          "pair_single_touches": 159972,
+          "pair_full_pops": 79360,
+          "proposals": 63686,
+          "checked": 61453,
+          "accepted": 889
+        }
+      },
+      "proxy": {
+        "score": 6629017,
+        "max_wall": 3.49532256,
+        "mean_wall": 3.49532256,
+        "telemetry": {
+          "pair_plan": 105,
+          "pair_jobs": 10,
+          "pair_scout": 10,
+          "pair_tried": 3,
+          "pair_all": 3,
+          "pair_accept": 3,
+          "pair_no_gain": 2,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 3,
+          "pair_double": 2,
+          "pair_roots": 5172,
+          "pair_sample_gain": -630783144,
+          "pair_true_gain": -630783144,
+          "pair_opportunity": 91565426,
+          "pair_plan_us": 14781,
+          "pair_us": 465201,
+          "pair_queries": 31032,
+          "pair_exact": 28556,
+          "pair_skips": 20966,
+          "pair_nonfinite": 0,
+          "pair_fallback": 2476,
+          "pair_tight_vertices": 350042,
+          "pair_dist_changes": 350042,
+          "pair_scan_edges": 10668,
+          "pair_single": 20688,
+          "pair_single_touches": 198288,
+          "pair_full_pops": 128842,
+          "proposals": 63360,
+          "checked": 61102,
+          "accepted": 871
+        }
+      },
+      "direct": {
+        "score": 6508191,
+        "max_wall": 3.46626706,
+        "mean_wall": 3.46626706,
+        "telemetry": {
+          "pair_plan": 105,
+          "pair_jobs": 9,
+          "pair_scout": 9,
+          "pair_tried": 3,
+          "pair_all": 3,
+          "pair_accept": 1,
+          "pair_no_gain": 2,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 3,
+          "pair_double": 0,
+          "pair_roots": 5172,
+          "pair_sample_gain": -375759738,
+          "pair_true_gain": 53471962,
+          "pair_opportunity": 53471962,
+          "pair_plan_us": 13798,
+          "pair_us": 440221,
+          "pair_queries": 31032,
+          "pair_exact": 0,
+          "pair_skips": 0,
+          "pair_nonfinite": 0,
+          "pair_fallback": 31032,
+          "pair_tight_vertices": 0,
+          "pair_dist_changes": 0,
+          "pair_scan_edges": 0,
+          "pair_single": 0,
+          "pair_single_touches": 0,
+          "pair_full_pops": 395438,
+          "proposals": 67493,
+          "checked": 65104,
+          "accepted": 931
+        }
+      }
+    },
+    "pairs": {
+      "exact-old": {
+        "delta": -7696,
+        "gain": -0.001178842112357623,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0011788421123575255,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6536136,
+          6528440,
+          -7696
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0011788421123575255
+        ]
+      },
+      "exact-hard": {
+        "delta": -11037,
+        "gain": -0.0016914685892122096,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0016914685892122083,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6536136,
+          6525099,
+          -11037
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0016914685892122083
+        ]
+      },
+      "exact-shadow": {
+        "delta": -1015,
+        "gain": -0.00015531464528353799,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0001553146452835108,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6536136,
+          6535121,
+          -1015
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0001553146452835108
+        ]
+      },
+      "exact-proxy": {
+        "delta": 92881,
+        "gain": 0.014011277991895329,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.014011277991895277,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6536136,
+          6629017,
+          92881
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.014011277991895277
+        ]
+      },
+      "exact-direct": {
+        "delta": -27945,
+        "gain": -0.004293819895574669,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0042938198955746465,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6536136,
+          6508191,
+          -27945
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0042938198955746465
+        ]
+      },
+      "shadow-old": {
+        "delta": -6681,
+        "gain": -0.001023368522954948,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.001023368522955037,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6535121,
+          6528440,
+          -6681
+        ],
+        "worst_ratio": [
+          "0000",
+          0.001023368522955037
+        ]
+      },
+      "shadow-hard": {
+        "delta": -10022,
+        "gain": -0.0015359153937741022,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0015359153937741787,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6535121,
+          6525099,
+          -10022
+        ],
+        "worst_ratio": [
+          "0000",
+          0.0015359153937741787
+        ]
+      },
+      "shadow-exact": {
+        "delta": 1015,
+        "gain": 0.00015529052639051574,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.00015529052639051688,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6535121,
+          6536136,
+          1015
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.00015529052639051688
+        ]
+      },
+      "shadow-proxy": {
+        "delta": 93896,
+        "gain": 0.01416439269955108,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.014164392699551054,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6535121,
+          6629017,
+          93896
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.014164392699551054
+        ]
+      },
+      "shadow-direct": {
+        "delta": -26930,
+        "gain": -0.004137862579632343,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.004137862579632445,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6535121,
+          6508191,
+          -26930
+        ],
+        "worst_ratio": [
+          "0000",
+          0.004137862579632445
+        ]
+      },
+      "proxy-old": {
+        "delta": -100577,
+        "gain": -0.01540597753827867,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.015405977538278659,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6629017,
+          6528440,
+          -100577
+        ],
+        "worst_ratio": [
+          "0000",
+          0.015405977538278659
+        ]
+      },
+      "proxy-hard": {
+        "delta": -103918,
+        "gain": -0.015925888634026854,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.015925888634026775,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6629017,
+          6525099,
+          -103918
+        ],
+        "worst_ratio": [
+          "0000",
+          0.015925888634026775
+        ]
+      },
+      "proxy-exact": {
+        "delta": -92881,
+        "gain": -0.014210383627268466,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.014210383627268452,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6629017,
+          6536136,
+          -92881
+        ],
+        "worst_ratio": [
+          "0000",
+          0.014210383627268452
+        ]
+      },
+      "proxy-shadow": {
+        "delta": -93896,
+        "gain": -0.014367905353244417,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.014367905353244392,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6629017,
+          6535121,
+          -93896
+        ],
+        "worst_ratio": [
+          "0000",
+          0.014367905353244392
+        ]
+      },
+      "proxy-direct": {
+        "delta": -120826,
+        "gain": -0.018565220350785647,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.01856522035078556,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6629017,
+          6508191,
+          -120826
+        ],
+        "worst_ratio": [
+          "0000",
+          0.01856522035078556
+        ]
+      },
+      "direct-old": {
+        "delta": 20249,
+        "gain": 0.00310165981459583,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0031016598145958696,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6508191,
+          6528440,
+          20249
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.0031016598145958696
+        ]
+      },
+      "direct-hard": {
+        "delta": 16908,
+        "gain": 0.0025912250526773616,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0025912250526773928,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6508191,
+          6525099,
+          16908
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.0025912250526773928
+        ]
+      },
+      "direct-exact": {
+        "delta": 27945,
+        "gain": 0.0042754618324955295,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.004275461832495497,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6508191,
+          6536136,
+          27945
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.004275461832495497
+        ]
+      },
+      "direct-shadow": {
+        "delta": 26930,
+        "gain": 0.004120811229049929,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.004120811229049948,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6508191,
+          6535121,
+          26930
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.004120811229049948
+        ]
+      },
+      "direct-proxy": {
+        "delta": 120826,
+        "gain": 0.018226835140112026,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.01822683514011203,
+        "same": 0,
+        "worst_absolute": [
+          "0000",
+          6508191,
+          6629017,
+          120826
+        ],
+        "worst_ratio": [
+          "0000",
+          -0.01822683514011203
+        ]
+      }
+    }
+  },
+  "D23-30": {
+    "n": 1,
+    "arms": {
+      "old": {
+        "score": 6824865,
+        "max_wall": 3.52551834,
+        "mean_wall": 3.52551834,
+        "telemetry": {
+          "proposals": 77505,
+          "checked": 75675,
+          "accepted": 1114
+        }
+      },
+      "hard": {
+        "score": 6773784,
+        "max_wall": 4.27257802,
+        "mean_wall": 4.27257802,
+        "telemetry": {
+          "proposals": 94753,
+          "checked": 92453,
+          "accepted": 1077
+        }
+      },
+      "exact": {
+        "score": 6778994,
+        "max_wall": 3.28188947,
+        "mean_wall": 3.28188947,
+        "telemetry": {
+          "pair_plan": 253,
+          "pair_jobs": 10,
+          "pair_scout": 10,
+          "pair_tried": 4,
+          "pair_all": 4,
+          "pair_accept": 1,
+          "pair_no_gain": 3,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 4,
+          "pair_double": 0,
+          "pair_roots": 4672,
+          "pair_sample_gain": -709900452,
+          "pair_true_gain": 103130284,
+          "pair_opportunity": 103130284,
+          "pair_plan_us": 11616,
+          "pair_us": 257877,
+          "pair_queries": 28032,
+          "pair_exact": 26541,
+          "pair_skips": 19696,
+          "pair_nonfinite": 0,
+          "pair_fallback": 1491,
+          "pair_tight_vertices": 212435,
+          "pair_dist_changes": 212435,
+          "pair_scan_edges": 5140,
+          "pair_single": 18688,
+          "pair_single_touches": 122950,
+          "pair_full_pops": 51983,
+          "proposals": 66423,
+          "checked": 64878,
+          "accepted": 1008
+        }
+      },
+      "shadow": {
+        "score": 6813943,
+        "max_wall": 3.28464112,
+        "mean_wall": 3.28464112,
+        "telemetry": {
+          "pair_plan": 253,
+          "pair_jobs": 9,
+          "pair_scout": 9,
+          "pair_tried": 4,
+          "pair_all": 4,
+          "pair_accept": 0,
+          "pair_no_gain": 3,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 4,
+          "pair_double": 0,
+          "pair_roots": 4672,
+          "pair_sample_gain": -391212598,
+          "pair_true_gain": 0,
+          "pair_opportunity": 99220700,
+          "pair_plan_us": 11141,
+          "pair_us": 262770,
+          "pair_queries": 28032,
+          "pair_exact": 26174,
+          "pair_skips": 16445,
+          "pair_nonfinite": 0,
+          "pair_fallback": 1858,
+          "pair_tight_vertices": 224166,
+          "pair_dist_changes": 224153,
+          "pair_scan_edges": 5893,
+          "pair_single": 18688,
+          "pair_single_touches": 114466,
+          "pair_full_pops": 38083,
+          "proposals": 69401,
+          "checked": 67753,
+          "accepted": 1024
+        }
+      },
+      "proxy": {
+        "score": 6903613,
+        "max_wall": 3.30239485,
+        "mean_wall": 3.30239485,
+        "telemetry": {
+          "pair_plan": 253,
+          "pair_jobs": 10,
+          "pair_scout": 10,
+          "pair_tried": 4,
+          "pair_all": 4,
+          "pair_accept": 4,
+          "pair_no_gain": 3,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 1,
+          "pair_sample_regret": 4,
+          "pair_double": 3,
+          "pair_roots": 4672,
+          "pair_sample_gain": -768935818,
+          "pair_true_gain": -768935818,
+          "pair_opportunity": 103114450,
+          "pair_plan_us": 12139,
+          "pair_us": 276426,
+          "pair_queries": 28032,
+          "pair_exact": 26677,
+          "pair_skips": 17627,
+          "pair_nonfinite": 0,
+          "pair_fallback": 1355,
+          "pair_tight_vertices": 231789,
+          "pair_dist_changes": 231789,
+          "pair_scan_edges": 4415,
+          "pair_single": 18688,
+          "pair_single_touches": 126046,
+          "pair_full_pops": 52842,
+          "proposals": 70010,
+          "checked": 68359,
+          "accepted": 1029
+        }
+      },
+      "direct": {
+        "score": 6888185,
+        "max_wall": 3.24177407,
+        "mean_wall": 3.24177407,
+        "telemetry": {
+          "pair_plan": 253,
+          "pair_jobs": 11,
+          "pair_scout": 11,
+          "pair_tried": 3,
+          "pair_all": 3,
+          "pair_accept": 2,
+          "pair_no_gain": 1,
+          "pair_timeout": 0,
+          "pair_samemove": 0,
+          "pair_miss": 2,
+          "pair_sample_regret": 2,
+          "pair_double": 0,
+          "pair_roots": 3504,
+          "pair_sample_gain": -142926070,
+          "pair_true_gain": 135891748,
+          "pair_opportunity": 135891748,
+          "pair_plan_us": 12670,
+          "pair_us": 209463,
+          "pair_queries": 21024,
+          "pair_exact": 0,
+          "pair_skips": 0,
+          "pair_nonfinite": 0,
+          "pair_fallback": 21024,
+          "pair_tight_vertices": 0,
+          "pair_dist_changes": 0,
+          "pair_scan_edges": 0,
+          "pair_single": 0,
+          "pair_single_touches": 0,
+          "pair_full_pops": 181572,
+          "proposals": 70021,
+          "checked": 68398,
+          "accepted": 1056
+        }
+      }
+    },
+    "pairs": {
+      "exact-old": {
+        "delta": 45871,
+        "gain": 0.00672115858701967,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0067211585870197155,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6778994,
+          6824865,
+          45871
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.0067211585870197155
+        ]
+      },
+      "exact-hard": {
+        "delta": -5210,
+        "gain": -0.0007691417382071823,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0007691417382071908,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6778994,
+          6773784,
+          -5210
+        ],
+        "worst_ratio": [
+          "0003",
+          0.0007691417382071908
+        ]
+      },
+      "exact-shadow": {
+        "delta": 34949,
+        "gain": 0.005129042024566393,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0051290420245664325,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6778994,
+          6813943,
+          34949
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.0051290420245664325
+        ]
+      },
+      "exact-proxy": {
+        "delta": 124619,
+        "gain": 0.01805127257278182,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.01805127257278183,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6778994,
+          6903613,
+          124619
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.01805127257278183
+        ]
+      },
+      "exact-direct": {
+        "delta": 109191,
+        "gain": 0.015851926160519787,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.01585192616051978,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6778994,
+          6888185,
+          109191
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.01585192616051978
+        ]
+      },
+      "shadow-old": {
+        "delta": 10922,
+        "gain": 0.0016003246950672284,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.0016003246950672123,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6813943,
+          6824865,
+          10922
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.0016003246950672123
+        ]
+      },
+      "shadow-hard": {
+        "delta": -40159,
+        "gain": -0.005928591759052252,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.00592859175905236,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6813943,
+          6773784,
+          -40159
+        ],
+        "worst_ratio": [
+          "0003",
+          0.00592859175905236
+        ]
+      },
+      "shadow-exact": {
+        "delta": -34949,
+        "gain": -0.00515548472236441,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0051554847223644895,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6813943,
+          6778994,
+          -34949
+        ],
+        "worst_ratio": [
+          "0003",
+          0.0051554847223644895
+        ]
+      },
+      "shadow-proxy": {
+        "delta": 89670,
+        "gain": 0.012988850910385619,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.012988850910385596,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6813943,
+          6903613,
+          89670
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.012988850910385596
+        ]
+      },
+      "shadow-direct": {
+        "delta": 74242,
+        "gain": 0.010778165801295987,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.01077816580129598,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6813943,
+          6888185,
+          74242
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.01077816580129598
+        ]
+      },
+      "proxy-old": {
+        "delta": -78748,
+        "gain": -0.011538396730191733,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.011538396730191636,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6903613,
+          6824865,
+          -78748
+        ],
+        "worst_ratio": [
+          "0003",
+          0.011538396730191636
+        ]
+      },
+      "proxy-hard": {
+        "delta": -129829,
+        "gain": -0.01916639207863729,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.01916639207863735,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6903613,
+          6773784,
+          -129829
+        ],
+        "worst_ratio": [
+          "0003",
+          0.01916639207863735
+        ]
+      },
+      "proxy-exact": {
+        "delta": -124619,
+        "gain": -0.018383111122387778,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.018383111122387774,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6903613,
+          6778994,
+          -124619
+        ],
+        "worst_ratio": [
+          "0003",
+          0.018383111122387774
+        ]
+      },
+      "proxy-shadow": {
+        "delta": -89670,
+        "gain": -0.013159781348332383,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.0131597813483324,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6903613,
+          6813943,
+          -89670
+        ],
+        "worst_ratio": [
+          "0003",
+          0.0131597813483324
+        ]
+      },
+      "proxy-direct": {
+        "delta": -15428,
+        "gain": -0.0022397772417552665,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.002239777241755281,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6903613,
+          6888185,
+          -15428
+        ],
+        "worst_ratio": [
+          "0003",
+          0.002239777241755281
+        ]
+      },
+      "direct-old": {
+        "delta": -63320,
+        "gain": -0.009277839195354047,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.009277839195354076,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6824865,
+          -63320
+        ],
+        "worst_ratio": [
+          "0003",
+          0.009277839195354076
+        ]
+      },
+      "direct-hard": {
+        "delta": -114401,
+        "gain": -0.016888787714518207,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.016888787714518294,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6773784,
+          -114401
+        ],
+        "worst_ratio": [
+          "0003",
+          0.016888787714518294
+        ]
+      },
+      "direct-exact": {
+        "delta": -109191,
+        "gain": -0.016107257212500854,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.016107257212500947,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6778994,
+          -109191
+        ],
+        "worst_ratio": [
+          "0003",
+          0.016107257212500947
+        ]
+      },
+      "direct-shadow": {
+        "delta": -74242,
+        "gain": -0.010895600388791043,
+        "wtl": [
+          0,
+          0,
+          1
+        ],
+        "without_best": 0,
+        "geomean": -0.010895600388791005,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6813943,
+          -74242
+        ],
+        "worst_ratio": [
+          "0003",
+          0.010895600388791005
+        ]
+      },
+      "direct-proxy": {
+        "delta": 15428,
+        "gain": 0.002234771850623724,
+        "wtl": [
+          1,
+          0,
+          0
+        ],
+        "without_best": 0,
+        "geomean": 0.002234771850623707,
+        "same": 0,
+        "worst_absolute": [
+          "0003",
+          6888185,
+          6903613,
+          15428
+        ],
+        "worst_ratio": [
+          "0003",
+          -0.002234771850623707
+        ]
+      }
+    }
+  }
+}
