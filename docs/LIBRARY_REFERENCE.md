@@ -17,6 +17,7 @@
 | 差分更新・巻き戻し・ビーム | [RollbackArray](#rollbackarray)、[更新の検査](#差分更新とapplyrevertの検査)、[PrefixReplay](#行動列を途中からだけ再生する)、[SimpleBeamSearch](#simplebeamsearch)、[TreeBeamSearch](#treebeamsearch) |
 | 幾何・配置 | [Point2D](#point2d)、[AxisAlignedRectangle](#axisalignedrectangle)、[最大の空き長方形](#指定セルを含む最大の空き長方形)、[Convex Hull](#convex-hull) |
 | 重複を含む被覆・確率的な行動列評価 | [CoverageCounter](#coveragecounter)、[ForwardBackwardDP](#forwardbackwarddp) |
+| 比較しかできない品の二分割 | [符号付き束](#比較だけで二分割する) |
 | 追加の探索・補助部品 | [ActionBeam・LNS・ILS・Chokudai・MCTS・照合・計測](#追加の探索補助部品) |
 
 ## CoverageCounter
@@ -2028,3 +2029,21 @@ ID昇順で初期化したグラフは、期限切れ辺を `erase_next(id,u,v)`
 [使用例](../examples/weighted_bottleneck_witness_usage.cpp)、
 [乱択照合](../tests/weighted_bottleneck_witness_test.cpp)、
 [AHC007での利用](../problems/ahc007/solver.cpp)。
+
+## 比較だけで二分割する
+
+ヘッダ: [`signed-comparison-partition.hpp`](../library/signed-comparison-partition.hpp)。
+[5品の例](../examples/signed_comparison_partition.cpp) /
+[全探索との比較](../tests/signed_comparison_partition_optimal_test.cpp) /
+[AHC025の使用箇所](../problems/ahc025/README.md#解法)。
+
+品の重さは正だが、値を読めず二つの互いに素な集合の和だけ比較できる場合向けです。
+集合型に、空集合のデフォルト構築、集合和 `a | b`、差 `a.cut(b)`、同一判定、
+空でないかの真偽判定を実装します。重さが数値として分かる場合は通常の差分法の方が簡単です。
+
+品を `polar::Piece<Set>{単品集合, {}}` にして、比較関数と残り質問数を渡します。
+`polar::Search<Set, decltype(ask)> search(ask, remaining);` の
+`search.run(pieces, 3, 6)` が返す `pos` と `neg` が分割です。
+`ask(a,b)` は左が軽ければ −1、同じなら0、重ければ1を返し、実際に新しい質問をした場合だけ
+`remaining` を減らします。2品以上、最低でも品数−1問が必要。探索オブジェクトは実行ごとに作ります。
+GNU C++23、例外、コンパイラの符号なし128ビット整数を使用します。
