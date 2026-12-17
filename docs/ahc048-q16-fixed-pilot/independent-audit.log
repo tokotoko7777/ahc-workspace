@@ -1,0 +1,31 @@
+manifest 4feade25c1ebfc5d97cf143c486e106c4010a7a48e77cca04ab6fee31d312ee1 old frozen 1d8eef5c31a9abbded45f9a0ba9de600a5b6ca80678abdc119e5d74aa5a916e4 summary 5f1085525ff6d078f79c5eee1eaf4617cf5105a5b76ef42021185eb14477ce43 table c53edb15212fa5e834d225fd7884733a4d24e8b0b392f688ef3b539e5bb9b930
+stratified selected 22 issued 512 excluded 9010 3584 guard [('off-short', True), ('off-above-guarantee', True), ('off-mid-K', True), ('off-K6-active', True)]
+uniques Counter({'old': 22, 'q16': 18}) main {'n': 18, 'w': 10, 'ti': 0, 'l': 8, 'median': Fraction(30419011, 848569095), 'worst': Fraction(-29293, 37754), 'absdiff': 475814, 'abs_ex': 371040, 'rel_ex': Fraction(-170544388426643079505416361778761942245908848506524492384614749677, 269168046655041490783252795835309011076386987408570740663995456055), 'parts': {'old_cost': 1925076, 'old_material': 121662, 'old_error': 1803396, 'old_pours': 18680, 'old_ops': 153397, 'q16_cost': 1449262, 'q16_material': 154615, 'q16_error': 1294629, 'q16_pours': 18144, 'q16_ops': 172716}, 'worst_ids': ['K2-T1-D0'], 'best_id': 'K0-T0-D1', 'P': Counter({21: 4, 19: 3, 18: 3, 23: 3, 22: 3, 20: 2}), 'V_range': [1006, 1011], 'O_range': [9563, 9641], 'status': Counter({('official+bfs+bits', 'official+exact'): 18})} gate False
+K0 wins/tie/loss 4 0 2 med 0.23201854408418088 worst -0.41544914612008954 delta 228250
+K1 wins/tie/loss 3 0 3 med -0.01189958362377808 worst -0.5492839404746345 delta 158112
+K2 wins/tie/loss 3 0 3 med -0.21065885285026725 worst -0.7758912962864862 delta 89452
+T0 wins/tie/loss 9 0 0 med 0.46388435811872447 worst 0.07154210583170013 delta 667591
+T1 wins/tie/loss 1 0 8 med -0.45141906957409017 worst -0.7758912962864862 delta -191777
+D0 wins/tie/loss 3 0 3 med -0.0009846941870889773 worst -0.7758912962864862 delta 95178
+D1 wins/tie/loss 3 0 3 med -0.10445538950260763 worst -0.654328096295687 delta 145243
+D2 wins/tie/loss 4 0 2 med 0.19457848222192287 worst -0.5492839404746345 delta 235393
+K0-T0-D0 16 15806 66 old,new 133654 71654 signed-new parts E/M/O -44906 -17094 7310 P 19
+K0-T0-D1 15 15431 355 old,new 203645 98871 signed-new parts E/M/O -100514 -4260 7577 P 18
+K0-T0-D2 16 14478 1242 old,new 193445 91372 signed-new parts E/M/O -110767 8694 7570 P 19
+K0-T1-D0 16 27177 24 old,new 56741 80314 signed-new parts E/M/O 23597 -24 -2677 P 19
+K0-T1-D1 16 27987 604 old,new 60766 77808 signed-new parts E/M/O 18250 -1208 -2505 P 18
+K0-T1-D2 15 24947 5327 old,new 117855 117837 signed-new parts E/M/O -15999 15981 -1219 P 18
+K1-T0-D0 18 21176 47 old,new 112756 66432 signed-new parts E/M/O -46512 188 -884 P 21
+K1-T0-D1 18 16829 344 old,new 170264 69635 signed-new parts E/M/O -93061 -7568 7524 P 21
+K1-T0-D2 18 15182 6524 old,new 219630 134193 signed-new parts E/M/O -137629 52192 7598 P 21
+K1-T1-D0 17 27861 13 old,new 50799 71769 signed-new parts E/M/O 20944 26 -2701 P 20
+K1-T1-D1 17 29292 354 old,new 52922 76812 signed-new parts E/M/O 23182 708 -2750 P 20
+K1-T1-D2 18 40599 1878 old,new 53557 82975 signed-new parts E/M/O 25662 3756 -2784 P 21
+K2-T0-D0 20 18251 56 old,new 132684 71994 signed-new parts E/M/O -45626 -15064 7340 P 23
+K2-T0-D1 19 22749 395 old,new 64801 60165 signed-new parts E/M/O -3846 -790 -1559 P 22
+K2-T0-D2 19 17854 1560 old,new 179154 78126 signed-new parts E/M/O -97908 -3120 277 P 22
+K2-T1-D0 20 27890 13 old,new 37754 67047 signed-new parts E/M/O 29267 26 -3076 P 23
+K2-T1-D1 20 49135 170 old,new 36471 60335 signed-new parts E/M/O 23354 510 -2880 P 23
+K2-T1-D2 19 34491 1224 old,new 48178 71923 signed-new parts E/M/O 23745 0 -2842 P 22
+q16-support<=3 ideal zero-extra-material cannot strictly improve A ['K0-T1-D0', 'K0-T1-D1', 'K1-T1-D0', 'K1-T1-D1', 'K1-T1-D2', 'K2-T1-D0', 'K2-T1-D1', 'K2-T1-D2']
+q16 gains sign Counter({(-1, -1): 6, (1, 1): 5, (-1, 1): 4, (1, -1): 2, (1, 0): 1})
