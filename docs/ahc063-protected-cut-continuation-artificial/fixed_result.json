@@ -1,0 +1,1211 @@
+{
+  "candidate_requests_per_arm": 92240,
+  "families": 9,
+  "families_report": {
+    "exact_terminal_time": {
+      "F": 28,
+      "T_cap": 40,
+      "depth": 3,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 170,
+          "refusal_hit": 0,
+          "requests": 170,
+          "step_attempts": 280,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 170,
+          "refusal_hit": 0,
+          "requests": 170,
+          "step_attempts": 280,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 170,
+          "refusal_hit": 0,
+          "requests": 170,
+          "step_attempts": 280,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "fast-prefinish": {
+          "E_F": 0,
+          "T": 24,
+          "best": [
+            26,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 7,
+            "floor": 27,
+            "neck": 35,
+            "ok": 16
+          },
+          "h": 3
+        },
+        "slow-prefinish": {
+          "E_F": 0,
+          "T": 26,
+          "best": [
+            28,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 7,
+            "floor": 27,
+            "neck": 35,
+            "ok": 16
+          },
+          "h": 3
+        }
+      },
+      "stop_counts": {
+        "boundary": 14,
+        "floor": 54,
+        "horizon": 0,
+        "neck": 70,
+        "ok": 32,
+        "ok_cut": 0
+      },
+      "trace_sha256": "f6962400809970cdb2a2dee82341fcd7c7571d35fd151c23430cbbed6fd7f168"
+    },
+    "fork": {
+      "F": 7,
+      "T_cap": 100,
+      "depth": 7,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 43690,
+          "refusal_hit": 0,
+          "requests": 43690,
+          "step_attempts": 122600,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 21845,
+          "hit_no_cut": 0,
+          "literal": 21845,
+          "refusal_hit": 20871,
+          "requests": 43690,
+          "step_attempts": 61300,
+          "valid_cut_hit": 140,
+          "valid_hit": 974
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 20252,
+          "literal": 23438,
+          "refusal_hit": 19418,
+          "requests": 43690,
+          "step_attempts": 68087,
+          "valid_cut_hit": 0,
+          "valid_hit": 834
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 21845,
+        "refused": 20871,
+        "valid": 974,
+        "valid_cut": 140
+      },
+      "roots": {
+        "A": {
+          "E_F": 1,
+          "T": 16,
+          "best": [
+            410023,
+            "RDDDDDD"
+          ],
+          "counts": {
+            "boundary": 4224,
+            "floor": 1322,
+            "neck": 15325,
+            "ok": 974,
+            "ok_cut": 140
+          },
+          "h": 7
+        },
+        "B": {
+          "E_F": 1,
+          "T": 14,
+          "best": [
+            410021,
+            "RDDDDDD"
+          ],
+          "counts": {
+            "boundary": 4224,
+            "floor": 1322,
+            "neck": 15325,
+            "ok": 974,
+            "ok_cut": 140
+          },
+          "h": 7
+        }
+      },
+      "stop_counts": {
+        "boundary": 8448,
+        "floor": 2644,
+        "horizon": 0,
+        "neck": 30650,
+        "ok": 1948,
+        "ok_cut": 280
+      },
+      "trace_sha256": "a8cbb80f88ce5331d429ab5bf95a8853258d46d063df4abf185a654489e3cad5"
+    },
+    "full_equal_control": {
+      "F": 7,
+      "T_cap": 100,
+      "depth": 3,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 85,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 85,
+          "refusal_hit": 55,
+          "requests": 170,
+          "step_attempts": 176,
+          "valid_cut_hit": 0,
+          "valid_hit": 30
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 85,
+          "hit_no_cut": 0,
+          "literal": 85,
+          "refusal_hit": 55,
+          "requests": 170,
+          "step_attempts": 176,
+          "valid_cut_hit": 0,
+          "valid_hit": 30
+        },
+        "no_cut_sync": {
+          "hit_exact": 85,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 85,
+          "refusal_hit": 55,
+          "requests": 170,
+          "step_attempts": 176,
+          "valid_cut_hit": 0,
+          "valid_hit": 30
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 85,
+        "refused": 55,
+        "valid": 30,
+        "valid_cut": 0
+      },
+      "roots": {
+        "A": {
+          "E_F": 1,
+          "T": 16,
+          "best": [
+            440018,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 9,
+            "floor": 2,
+            "neck": 44,
+            "ok": 30
+          },
+          "h": 3
+        },
+        "A-clone": {
+          "E_F": 1,
+          "T": 16,
+          "best": [
+            440018,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 9,
+            "floor": 2,
+            "neck": 44,
+            "ok": 30
+          },
+          "h": 3
+        }
+      },
+      "stop_counts": {
+        "boundary": 18,
+        "floor": 4,
+        "horizon": 0,
+        "neck": 88,
+        "ok": 60,
+        "ok_cut": 0
+      },
+      "trace_sha256": "c677b86b8ee360ca6f30f60c3e11aeb9218510acb88b0594b61b484377b27851"
+    },
+    "same_geometry_different_live_tail": {
+      "F": 5,
+      "T_cap": 100,
+      "depth": 5,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 2730,
+          "refusal_hit": 0,
+          "requests": 2730,
+          "step_attempts": 7304,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 2730,
+          "refusal_hit": 0,
+          "requests": 2730,
+          "step_attempts": 7304,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 1282,
+          "literal": 1448,
+          "refusal_hit": 1131,
+          "requests": 2730,
+          "step_attempts": 4041,
+          "valid_cut_hit": 0,
+          "valid_hit": 151
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "A": {
+          "E_F": 0,
+          "T": 16,
+          "best": [
+            440018,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 241,
+            "neck": 913,
+            "ok": 211,
+            "ok_cut": 60
+          },
+          "h": 5
+        },
+        "B": {
+          "E_F": 0,
+          "T": 14,
+          "best": [
+            440016,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 241,
+            "neck": 913,
+            "ok": 211,
+            "ok_cut": 60
+          },
+          "h": 5
+        }
+      },
+      "stop_counts": {
+        "boundary": 482,
+        "floor": 0,
+        "horizon": 0,
+        "neck": 1826,
+        "ok": 422,
+        "ok_cut": 120
+      },
+      "trace_sha256": "a539ca0de537c0072fff7c33e203a2f10614e82699664512512f8bceb29fcd28"
+    },
+    "same_head_different_body": {
+      "F": 7,
+      "T_cap": 100,
+      "depth": 4,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 682,
+          "refusal_hit": 0,
+          "requests": 682,
+          "step_attempts": 1688,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 682,
+          "refusal_hit": 0,
+          "requests": 682,
+          "step_attempts": 1688,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 682,
+          "refusal_hit": 0,
+          "requests": 682,
+          "step_attempts": 1688,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "A-pre": {
+          "E_F": 1,
+          "T": 8,
+          "best": [
+            420012,
+            "RDDL"
+          ],
+          "counts": {
+            "boundary": 1,
+            "floor": 30,
+            "neck": 211,
+            "ok": 99,
+            "ok_cut": 26
+          },
+          "h": 4
+        },
+        "B-pre": {
+          "E_F": 1,
+          "T": 6,
+          "best": [
+            410010,
+            "DDRR"
+          ],
+          "counts": {
+            "boundary": 1,
+            "floor": 30,
+            "neck": 211,
+            "ok": 99,
+            "ok_cut": 13
+          },
+          "h": 4
+        }
+      },
+      "stop_counts": {
+        "boundary": 2,
+        "floor": 60,
+        "horizon": 0,
+        "neck": 422,
+        "ok": 198,
+        "ok_cut": 39
+      },
+      "trace_sha256": "088ccbad2e8daf9711bc9771a38d9b360aa40d71eda65e36b6ee34aad979bd03"
+    },
+    "same_occupied_food_cells_different_colors": {
+      "F": 5,
+      "T_cap": 100,
+      "depth": 4,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 682,
+          "refusal_hit": 0,
+          "requests": 682,
+          "step_attempts": 1736,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 682,
+          "refusal_hit": 0,
+          "requests": 682,
+          "step_attempts": 1736,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 682,
+          "refusal_hit": 0,
+          "requests": 682,
+          "step_attempts": 1736,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "A-cut": {
+          "E_F": 0,
+          "T": 20,
+          "best": [
+            450023,
+            "DDD"
+          ],
+          "counts": {
+            "boundary": 26,
+            "neck": 217,
+            "ok": 98,
+            "ok_cut": 5
+          },
+          "h": 4
+        },
+        "B-cut": {
+          "E_F": 0,
+          "T": 18,
+          "best": [
+            450021,
+            "DDD"
+          ],
+          "counts": {
+            "boundary": 26,
+            "neck": 217,
+            "ok": 98,
+            "ok_cut": 5
+          },
+          "h": 4
+        }
+      },
+      "stop_counts": {
+        "boundary": 52,
+        "floor": 0,
+        "horizon": 0,
+        "neck": 434,
+        "ok": 196,
+        "ok_cut": 10
+      },
+      "trace_sha256": "e70c07f35620dc50eef0a4772806fa62321e0ac4e641bfb46dbe661286a36c70"
+    },
+    "tail_overlap_boundary_neck": {
+      "F": 5,
+      "T_cap": 100,
+      "depth": 4,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 341,
+          "refusal_hit": 0,
+          "requests": 341,
+          "step_attempts": 664,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 341,
+          "refusal_hit": 0,
+          "requests": 341,
+          "step_attempts": 664,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 341,
+          "refusal_hit": 0,
+          "requests": 341,
+          "step_attempts": 664,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "initial": {
+          "E_F": 0,
+          "T": 0,
+          "best": [
+            440004,
+            "RRRR"
+          ],
+          "counts": {
+            "boundary": 114,
+            "neck": 166,
+            "ok": 61
+          },
+          "h": 4
+        }
+      },
+      "stop_counts": {
+        "boundary": 114,
+        "floor": 0,
+        "horizon": 0,
+        "neck": 166,
+        "ok": 61,
+        "ok_cut": 0
+      },
+      "trace_sha256": "615a5f10de52e207ad6b116bf08fe371ec5af9d161cb744505fbcbc36bee86a5"
+    },
+    "terminal_at_cap": {
+      "F": 28,
+      "T_cap": 26,
+      "depth": 3,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 85,
+          "refusal_hit": 0,
+          "requests": 85,
+          "step_attempts": 124,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 85,
+          "refusal_hit": 0,
+          "requests": 85,
+          "step_attempts": 124,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 85,
+          "refusal_hit": 0,
+          "requests": 85,
+          "step_attempts": 124,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "fast-prefinish": {
+          "E_F": 0,
+          "T": 24,
+          "best": [
+            26,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 5,
+            "floor": 26,
+            "horizon": 16,
+            "neck": 31,
+            "ok": 7
+          },
+          "h": 2
+        }
+      },
+      "stop_counts": {
+        "boundary": 5,
+        "floor": 26,
+        "horizon": 16,
+        "neck": 31,
+        "ok": 7,
+        "ok_cut": 0
+      },
+      "trace_sha256": "2df55df9842703fddc76b240ccbd1fb76ece305ff0da95a72ffd7cdd9dca8e66"
+    },
+    "unequal_remaining_operation_budget": {
+      "F": 7,
+      "T_cap": 17,
+      "depth": 7,
+      "engine_work": {
+        "complete": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 43690,
+          "refusal_hit": 0,
+          "requests": 43690,
+          "step_attempts": 70980,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "floor_key": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 43690,
+          "refusal_hit": 0,
+          "requests": 43690,
+          "step_attempts": 70980,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        },
+        "no_cut_sync": {
+          "hit_exact": 0,
+          "hit_floor": 0,
+          "hit_no_cut": 0,
+          "literal": 43690,
+          "refusal_hit": 0,
+          "requests": 43690,
+          "step_attempts": 70980,
+          "valid_cut_hit": 0,
+          "valid_hit": 0
+        }
+      },
+      "quotient_oracle_pairs": {
+        "all": 0,
+        "refused": 0,
+        "valid": 0,
+        "valid_cut": 0
+      },
+      "roots": {
+        "A": {
+          "E_F": 0,
+          "T": 16,
+          "best": [
+            440016,
+            ""
+          ],
+          "counts": {
+            "horizon": 16380,
+            "neck": 5461,
+            "ok": 4
+          },
+          "h": 1
+        },
+        "B": {
+          "E_F": 2,
+          "T": 14,
+          "best": [
+            450016,
+            "RD"
+          ],
+          "counts": {
+            "boundary": 2729,
+            "floor": 682,
+            "horizon": 6120,
+            "neck": 12284,
+            "ok": 30
+          },
+          "h": 3
+        }
+      },
+      "stop_counts": {
+        "boundary": 2729,
+        "floor": 682,
+        "horizon": 22500,
+        "neck": 17745,
+        "ok": 34,
+        "ok_cut": 0
+      },
+      "trace_sha256": "eed72fa4222843c8f6ff6ccfd075f96f8fe5ca7ed2a35606f09553b684395e2a"
+    }
+  },
+  "scope": "artificial_only_no_wall_no_official_no_solver",
+  "status": "pass",
+  "witness": {
+    "boundary": {
+      "K": 5,
+      "T_accepted_end": 0,
+      "cost": 500000,
+      "cuts": [],
+      "errors": 0,
+      "feed": [],
+      "missing": 25,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "boundary",
+      "word": "L"
+    },
+    "budget": [
+      {
+        "K": 8,
+        "T_accepted_end": 17,
+        "cost": 440017,
+        "cuts": [],
+        "errors": 0,
+        "feed": [],
+        "missing": 22,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "horizon",
+        "word": "UU"
+      },
+      {
+        "K": 8,
+        "T_accepted_end": 16,
+        "cost": 460016,
+        "cuts": [],
+        "errors": 2,
+        "feed": [],
+        "missing": 22,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "UU"
+      }
+    ],
+    "correct_full": [
+      {
+        "K": 30,
+        "T_accepted_end": 26,
+        "cost": 26,
+        "cuts": [],
+        "errors": 0,
+        "feed": [
+          [
+            1,
+            69,
+            4
+          ],
+          [
+            2,
+            79,
+            2
+          ]
+        ],
+        "missing": 0,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "RD"
+      },
+      {
+        "K": 30,
+        "T_accepted_end": 28,
+        "cost": 28,
+        "cuts": [],
+        "errors": 0,
+        "feed": [
+          [
+            1,
+            69,
+            4
+          ],
+          [
+            2,
+            79,
+            2
+          ]
+        ],
+        "missing": 0,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "RD"
+      }
+    ],
+    "correct_full_then_extra": {
+      "K": 30,
+      "T_accepted_end": 27,
+      "cost": 27,
+      "cuts": [],
+      "errors": 0,
+      "feed": [
+        [
+          1,
+          69,
+          4
+        ],
+        [
+          2,
+          79,
+          2
+        ]
+      ],
+      "missing": 0,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "ok",
+      "word": "RDD"
+    },
+    "floor_refuses": [
+      {
+        "K": 8,
+        "T_accepted_end": 19,
+        "cost": 450019,
+        "cuts": [],
+        "errors": 1,
+        "feed": [],
+        "missing": 22,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 5,
+        "status": "floor",
+        "word": "URDLD"
+      },
+      {
+        "K": 8,
+        "T_accepted_end": 17,
+        "cost": 450017,
+        "cuts": [],
+        "errors": 1,
+        "feed": [],
+        "missing": 22,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 5,
+        "status": "floor",
+        "word": "URDLD"
+      }
+    ],
+    "full_at_cap": {
+      "K": 30,
+      "T_accepted_end": 26,
+      "cost": 26,
+      "cuts": [],
+      "errors": 0,
+      "feed": [
+        [
+          1,
+          69,
+          4
+        ],
+        [
+          2,
+          79,
+          2
+        ]
+      ],
+      "missing": 0,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "ok",
+      "word": "RD"
+    },
+    "full_plus_one_rejected": {
+      "K": 30,
+      "T_accepted_end": 26,
+      "cost": 26,
+      "cuts": [],
+      "errors": 0,
+      "feed": [
+        [
+          1,
+          69,
+          4
+        ],
+        [
+          2,
+          79,
+          2
+        ]
+      ],
+      "missing": 0,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "horizon",
+      "word": "RDD"
+    },
+    "full_wrong": {
+      "K": 30,
+      "T_accepted_end": 27,
+      "cost": 20027,
+      "cuts": [],
+      "errors": 2,
+      "feed": [
+        [
+          2,
+          79,
+          2
+        ],
+        [
+          3,
+          69,
+          4
+        ]
+      ],
+      "missing": 0,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "ok",
+      "word": "DRU"
+    },
+    "head_matches_new_tail_without_cut": {
+      "K": 5,
+      "T_accepted_end": 4,
+      "cost": 500004,
+      "cuts": [],
+      "errors": 0,
+      "feed": [],
+      "missing": 25,
+      "neutral_tail_matches": 1,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "ok",
+      "word": "RDLU"
+    },
+    "move_to_old_tail_legal": {
+      "K": 6,
+      "T_accepted_end": 8,
+      "cost": 480008,
+      "cuts": [],
+      "errors": 0,
+      "feed": [],
+      "missing": 24,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 2,
+      "refused_length": 0,
+      "status": "ok",
+      "word": "UULDDR"
+    },
+    "neck": {
+      "K": 5,
+      "T_accepted_end": 0,
+      "cost": 500000,
+      "cuts": [],
+      "errors": 0,
+      "feed": [],
+      "missing": 25,
+      "neutral_tail_matches": 0,
+      "old_tail_hits": 0,
+      "refused_length": 0,
+      "status": "neck",
+      "word": "U"
+    },
+    "p_filter": {
+      "can_reuse_legacy_policy_with_floor_key": false,
+      "legacy_local_gate": [
+        true,
+        false
+      ],
+      "legal_feed": [
+        [
+          [
+            1,
+            39,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            39,
+            3
+          ]
+        ]
+      ],
+      "new_K": [
+        9,
+        9
+      ],
+      "p": [
+        6,
+        5
+      ]
+    },
+    "safe": [
+      {
+        "K": 8,
+        "T_accepted_end": 23,
+        "cost": 450023,
+        "cuts": [
+          [
+            6,
+            7,
+            [
+              [
+                38,
+                4
+              ]
+            ]
+          ]
+        ],
+        "errors": 1,
+        "feed": [
+          [
+            7,
+            38,
+            4
+          ]
+        ],
+        "missing": 22,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "UURDDLD"
+      },
+      {
+        "K": 8,
+        "T_accepted_end": 21,
+        "cost": 450021,
+        "cuts": [
+          [
+            6,
+            7,
+            [
+              [
+                38,
+                4
+              ]
+            ]
+          ]
+        ],
+        "errors": 1,
+        "feed": [
+          [
+            7,
+            38,
+            4
+          ]
+        ],
+        "missing": 22,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "UURDDLD"
+      }
+    ],
+    "same_word_outside_floor": [
+      {
+        "K": 6,
+        "T_accepted_end": 21,
+        "cost": 480021,
+        "cuts": [
+          [
+            4,
+            5,
+            [
+              [
+                38,
+                2
+              ],
+              [
+                48,
+                3
+              ],
+              [
+                58,
+                4
+              ]
+            ]
+          ]
+        ],
+        "errors": 0,
+        "feed": [
+          [
+            5,
+            38,
+            2
+          ]
+        ],
+        "missing": 24,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "URDLD"
+      },
+      {
+        "K": 6,
+        "T_accepted_end": 19,
+        "cost": 490019,
+        "cuts": [
+          [
+            4,
+            5,
+            [
+              [
+                38,
+                3
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                58,
+                4
+              ]
+            ]
+          ]
+        ],
+        "errors": 1,
+        "feed": [
+          [
+            5,
+            38,
+            3
+          ]
+        ],
+        "missing": 24,
+        "neutral_tail_matches": 0,
+        "old_tail_hits": 0,
+        "refused_length": 0,
+        "status": "ok",
+        "word": "URDLD"
+      }
+    ]
+  },
+  "worlds": 3
+}
