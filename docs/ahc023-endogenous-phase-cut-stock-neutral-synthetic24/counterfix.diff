@@ -1,0 +1,11 @@
+--- phase_cut_24.cpp	2026-12-17 20:40:11.288851987 +0900
++++ phase_cut_24_counterfix.cpp	2026-12-17 20:42:59.660632828 +0900
+@@ -677,7 +677,7 @@
+     auto operator<=>(const Count&) const=default;
+ };
+ static int total_scans(const Count& n) {
+-    return n.raw_scan+n.repair_pass+n.repair_slot+n.fill_pass+n.fill_slot;
++    return n.raw_scan+n.repair_pass+n.repair_slot+n.fill_slot;
+ }
+ static void stock_audit(const Book& b,const Assets& x,const vector<Job>& a,Count& n) {
+     ++n.inventory;
