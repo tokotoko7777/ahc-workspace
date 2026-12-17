@@ -1,0 +1,91 @@
+{
+  "counterexamples": {
+    "filled_cage_only_pure": {
+      "prefix_P": 20,
+      "r": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "next_max_old_top3": 6,
+      "pure_does_not_dry": true
+    },
+    "terminal_multiple_still_P_gt20": {
+      "P": 21,
+      "V": 21,
+      "H": 21,
+      "r": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "after_not_peak": {
+      "peak": 3,
+      "after": 2
+    },
+    "pure_direct_residue": [
+      18,
+      1
+    ],
+    "mod_same_material_colors": {
+      "terminal_r": [
+        17,
+        2
+      ],
+      "V": 3,
+      "by_color_A": [
+        1,
+        2
+      ],
+      "by_color_B": [
+        2,
+        1
+      ]
+    },
+    "excluded_unique_pure": {
+      "near_exact_original": 0.042105263157894736,
+      "allowed_only": 5263.2,
+      "all_pure": 4736.8,
+      "pure_target_error": 0
+    }
+  },
+  "dp_comparison": {
+    "checked": 108,
+    "mod_can_return_nonzero_exact": 14
+  }
+}
