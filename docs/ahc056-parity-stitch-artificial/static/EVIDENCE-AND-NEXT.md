@@ -1,0 +1,14 @@
+# 出典と次の最小段（未実行）
+
+## 読んだ既存の自作記録
+- [正式40位相当・得点・原本](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-capacity-formal/RESULT.md)（Git blob `8d6539af4be47402967a1b9b83b8a047c557a905`）、[GNU C++23原本](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-capacity-formal/source/new.cpp)（Git blob `b2ec8056ecead0fd30c5a99c6801add64b7b624a`、241–296行の位相/順列/最終番号付けと1209–1213行の実呼出）。正式は同2,000、歴史1,105人再集計、共通最小値更新0、4,000合法・最短・公式/独立一致。C+Q 91,178→89,976。元版差は最大80msの追加も含むため等時間効果と混同しない。
+- [容量採用前の最強同時間](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-capacity-confirmation/RESULT.md) `d88b69341cf539730ed618157f430b8e97463e02`：旧増量に自然2,950→2,919、長2,378→2,352、52勝40分0敗。次段は既に改善したf3338を基準にし、過去の弱い旧へ置き換えない。
+- [共同経路の棄却](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-joint-label-routes/STUDY.md) `5045e7b9294835961235557262795fbbc0ed88e5`：未使用76は同じ容量だけに自然+1・長+1。自然28の固定経路・固定状態の色下限は586対571、18/28一致。既存[NEXT](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-joint-label-routes/NEXT.md) `148776175633789de2db842c49af63dafb5b2326` の分割/再併合を、任意局所窓ではなく盤の絶対二部性による二表の厳密割当に絞った具体化。分割自体を今回初提案とは言わない。
+- [完成表の旧強制商](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/problems/ahc056/predictive_compilation/README.md) `78f643437c4c318dedc300a095d5b345c535f1ea`：全ラベル同時併合の固定閉包45,804試行が方向矛盾。規則を作る段の予測共有の改善とは別。今回は固定軌跡だが、元の同名を片側ずつ塗り分けられる。
+- [+2余剰](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-slack-route/RESULT.md) `0716cfe5c7b685589f83af9adf615dc8c1ed3ca4`：強い最短増量2,299、混合2,299、+2多層2,301。[停止S](https://github.com/tokotoko7777/ahc-workspace/blob/research/ahc-playbook/docs/ahc056-stationary-probe/RESULT.md) `2184bd9021f5abad43754312360f44a2e1ad9d06`：旧同時間528、採用S0。今回は+2もSも使わない。
+- [二窓純構造](https://github.com/tokotoko7777/ahc-workspace/blob/13ea9bee179e61ddbc2c56290c9a163dbf0aeaca/docs/ahc056-two-window-natural24-structural-result/README.md) `a1344457ad177d01ae8d61931b4c08a8e5860b48`：24件7,156対、G/F/L=0。[Q1の24固定端点](https://github.com/tokotoko7777/ahc-workspace/blob/04d54c30dcf32e8a48ab358438ed819900d1aab7/docs/ahc056-q1-existing24-count-only/README.md) `2dda6057a71837411933cf3a7bbb06a489e82f17`：旧888→Q1厳密19,784、0勝。短窓/状態全消去を再試験せず、過去の24の実体は読まない。
+
+## 次回は人工だけ
+- 固定7手の両パレットと両C+Q内訳、旧のglobal quotient、片軸だけの完全分離腕、旧 `FlatCompile` Q2周期とQ2区間を両方用意。独立器は両軸の全部分対応を素朴に列挙し、表ではなく実盤面上の生コピーを試し全時刻の実移動を検証。2×2の各軸は部分対応7通り＝49組。実装の方は発火キーのバケツと含意で解き、同じ候補集合で到達・最小C+Q・構成・矛盾理由を完全照合。旧を真似ていないという証人と、旧より点数が高い証人を混ぜない。
+- 8手の両者4、終端ワイルドカード、衝突の二段連鎖、開始番号の付け直し、範囲/不動拒否、固定上限で最後の原本を返す、を全例分母に残す。小人工の規約とC/C++ログの凍結は次の指示時の作業であり、ここでは実行不可。Q2周期だけでなくQ2区間の手計算と、正常な強い原本へのフォールバックを忘れない。
+- 両軸の実候補が見つからないか、見つかっても同じ合法最短の強い旧を越せる独立機構がないなら、自然へ進まず停止。後続段が別途許される場合にも、最初は新対象での安いLBの被覆だけ（過去24や本番は開かない）。さらに時間段では、同一元版と同一総時間で旧の候補追加と本処理計算影、同じ経路＋同じ観測の旧再コンパイルを置く。合法・最短・全ケースのC+Q、最大改善除外、悪化、未完を先に固定し、実時間の勝利がないまま本番2,000へ行かない。

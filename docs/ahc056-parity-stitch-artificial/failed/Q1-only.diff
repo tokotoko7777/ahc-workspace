@@ -1,0 +1,30 @@
+--- failed/stitch.cpp.pre-repair	2026-12-18 00:50:31.303616117 +0900
++++ src/stitch.cpp	2026-12-18 00:50:31.360810413 +0900
+@@ -105,13 +105,21 @@
+  std::vector<std::string> z;
+  for(auto x:v){bool ext=false;for(auto y:v)if(x!=y&&y.starts_with(x))ext=true;
+                if(!ext)z.push_back(x);}
+- Vi color,states(m,0);
+- for(auto x:words){
+-    auto it=find_if(z.begin(),z.end(),[&](const auto& y){return y.starts_with(x);});
+-    assert(it!=z.end());color.push_back(it-z.begin());
++ auto extension=[&](const std::string& w){
++    auto i=find_if(z.begin(),z.end(),[&](const auto& y){return y.starts_with(w);});
++    assert(i!=z.end());return int(i-z.begin());
++ };
++ // A short observed suffix does not choose its next representative afresh:
++ // the deterministic rule must advance its CURRENT maximal representative.
++ Program f{int(z.size()),1,Vi(n*n,-1),{}};
++ for(int i=0;i<m;++i){
++    const int p=t.p.positions[i];
++    if(f.initial[p]<0)f.initial[p]=extension(words[i]);
+  }
+- auto f=emit(t,color,states);
+- assert(ok(f)&&f.C==int(z.size()));return f;
++ for(auto& x:f.initial)if(x<0)x=0;
++ for(int c=0;c<f.C;++c)
++     f.rules.push_back({c,0,extension(z[c].substr(1)),0,int(z[c][0]-'a')});
++ return f;
+ }
+ Ans exact_sched(const T& t,const Program& seed,int mode){
+  const int m=t.p.positions.size();

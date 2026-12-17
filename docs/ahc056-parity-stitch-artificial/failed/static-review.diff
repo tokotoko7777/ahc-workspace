@@ -1,0 +1,33 @@
+--- draft/audit-before-static-review.py	2026-12-18 00:48:17.687212278 +0900
++++ src/audit.py	2026-12-18 00:48:17.687854640 +0900
+@@ -156,14 +156,18 @@
+ def manual_guards(f,tl,pr):
+     path=literal(f,tl,pr)
+     first=path[0];last=path[-1]
+-    assert path.count(last)==1
++    last_only=path.count(last)==1
+     k=next(j for j,x in enumerate(pr[3]) if tuple(x[:2])==last)
+     h=next(j for j,x in enumerate(pr[3]) if tuple(x[:2])==first)
+     ok=deepcopy(pr)
+     ok[3][k][2]=(ok[3][k][2]+1)%ok[0]
+-    ok[3][k][3]=(ok[3][k][3]+1)%ok[1]
+-    literal(f,tl,ok) # terminal unread paint and state can independently differ
++    if last_only:ok[3][k][3]=(ok[3][k][3]+1)%ok[1]
++    literal(f,tl,ok) # paint always unread in these two paths; next state only if terminal-only key
+     bad=[]
++    if not last_only:
++        bad_state=deepcopy(pr)
++        bad_state[3][k][3]=(bad_state[3][k][3]+1)%bad_state[1]
++        bad.append(bad_state) # terminal event doesn't release this key's earlier next-state demand
+     b=deepcopy(pr);del b[3][k];bad.append(b) # observed undefined rule
+     b=deepcopy(pr);b[3][h][4]=4;bad.append(b) # stationary forbidden in this model
+     b=deepcopy(pr);b[3][h][4]=(b[3][h][4]+1)%4;bad.append(b)
+@@ -171,7 +175,7 @@
+         try:literal(f,tl,x)
+         except (AssertionError,KeyError):pass
+         else:raise AssertionError("independent guard accepted invalid program")
+-    return 4
++    return 1+len(bad)
+ 
+ def prog_cost(p):return p[0]+p[1]
+ 
