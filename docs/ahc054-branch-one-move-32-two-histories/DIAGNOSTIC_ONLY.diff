@@ -1,0 +1,70 @@
+--- qa_two_histories.v1.py
++++ qa_two_histories.v2.py
+@@ -112,7 +112,14 @@
+     assert tuple((v,v in BASE) for v in old_rays) == tuple((v,v in ALT) for v in alt_rays)
+     assert k==kk and e==ee and pp==qq and d==dd and M not in k
+     movements={d[x[-1]] for x in pp}
+-    assert movements=={V}
++    if movements!={V}:
++        # A real tape taking V is not proof that public state forces V.
++        assert V in movements
++        refresh_waiting=(3,1)
++        assert any(xs[-1]==refresh_waiting for xs in world_paths)
++        assert refresh_waiting in k and refresh_waiting not in BASE
++        assert SIDE in e and d[SIDE]==(2,2)
++        return movements,None,None,None,None
+     a,k0,e0,d0,pp0=literal_predict(V,k,BASE,pp)
+     b,k1,e1,d1,pp1=literal_predict(V,k,ALT,pp)
+     c0=tuple((q,q in BASE) for q in a);c1=tuple((q,q in ALT) for q in b)
+@@ -128,12 +135,12 @@
+     assert physical=={CUT}
+     # (4,1) is the first step towards this ray's mouth, not the mouth itself.
+     gain=sum(d1.get(q)==(4,1) and d0[q]!=(4,1) for q in retained)
+-    return retained,loss,physical,gain
++    return movements,retained,loss,physical,gain
+ 
+ 
+ def expected_compare(tape,literal_old,literal_early,decision):
+-    assert decision.reason=="potential-destination-lost"
+-    assert decision.directions==(V,)
++    assert decision.reason in {"next-position-not-unique","potential-destination-lost"}
++    assert (decision.reason=="potential-destination-lost")== (decision.directions==(V,))
+     # Calculation shadow and D are the same in the two negative cases; both
+     # rerun the pre-action checks but install only BASE's permitted changes.
+     assert len(literal_early)==len(literal_old)
+@@ -166,19 +173,28 @@
+         p,real,H,worlds=observer_to_lead(base)
+         assert p.p==P
+         distinct.add(p.seen)
+-        held,ll,physical,gain=independent_lead(p,real,worlds)
++        directions,held,ll,physical,gain=independent_lead(p,real,worlds)
+         d=gate(G,p,real,BASE,ALT,H,P,V,M,(4,1))
+-        assert (d.baseline_hold,d.logical_loss,d.physical_loss,d.branch_gain)==(held,ll,physical,gain)
+-        assert d.physical_loss=={CUT} and X in d.baseline_hold
++        assert set(d.directions)==directions
++        if directions=={V}:
++            assert (d.baseline_hold,d.logical_loss,d.physical_loss,d.branch_gain)==(held,ll,physical,gain)
++            assert d.physical_loss=={CUT} and X in d.baseline_hold
++            assert d.reason=="potential-destination-lost"
++        else:
++            assert directions=={(2,2),V}
++            assert d.reason=="next-position-not-unique"
++            assert not d.baseline_hold and not d.logical_loss and not d.physical_loss
+         seen_x=[t for t,(ss,_,_) in enumerate(base) if ss.p==V]
+         assert len(seen_x)==1
+         assert expected_compare(tape,base,eager,d)==V
+         ret.append(dict(history=name,public_prefix_positions=positions,lead_observation_count=len(p.seen),
+                         lead_support=len(H),prefix_possible_histories=len(worlds),
+-                        forced_next=V,first_changed_ray_cell=M,
+-                        protected_old_targets=len(d.baseline_hold),logical_loss=len(d.logical_loss),
+-                        actual_open_loss=list(sorted(d.physical_loss)),
+-                        first_direction_gain_on_kept_model=d.branch_gain,
++                        possible_public_next=sorted(directions),observed_next=V,
++                        first_static_ray_difference=M,lead_forced=(directions=={V}),
++                        protected_old_targets=None if held is None else len(held),
++                        logical_loss=None if ll is None else len(ll),
++                        actual_open_loss=None if physical is None else list(sorted(physical)),
++                        first_direction_gain_on_kept_model=gain,
+                         early_static_legal=True,reservation=d.reason,
+                         noop_shadow_delayed_equal=True))
+     assert len(distinct)==2

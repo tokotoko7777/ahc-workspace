@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "qa_two_histories.py", line 192, in <module>
+    main()
+  File "qa_two_histories.py", line 169, in main
+    held,ll,physical,gain=independent_lead(p,real,worlds)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "qa_two_histories.py", line 115, in independent_lead
+    assert movements=={V}
+           ^^^^^^^^^^^^^^
+AssertionError
