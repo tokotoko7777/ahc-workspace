@@ -1,0 +1,177 @@
+pid 57's current affinity list: 8
+pid 57's new affinity list: 8
+hold waiting 2026-12-17T03:51:52Z
+hold/start 2026-12-17T03:51:52.951530+00:00 (1.3701171875, 1.59228515625, 1.625)
+hold-natural all 144 a212dc4b80e32b1bd0ae2a9eb3fde28780b5d899f4fdd790560b986e48c7a8fb
+hold-eligible eligible 96 1f146cc977fa83017a0a5a2527aab82b0c64a6feb5b549ae3836460f3580098a
+stress 36 388ad664faefcb454e2679b57ccd57402351b63669b146591133b146b1ff96e7
+guard 16 85bfc4910b7ff507a0cb5ca9b7b5c608fe894504ed729b794310f27a1bb62679
+distinct cases 292
+hold-natural 0 25 {'base': 9848231, 'oldwork': 9830674, 'extension': 9821328, 'strong': 9815358, 'solver': 9794806}
+hold-natural 0 50 {'base': 16166733, 'oldwork': 16168580, 'extension': 16097410, 'strong': 16113975, 'solver': 15999136}
+hold-natural 0 75 {'base': 21797424, 'oldwork': 21728107, 'extension': 21671882, 'strong': 21654291, 'solver': 21517127}
+hold-natural 0 100 {'base': 27445283, 'oldwork': 27380101, 'extension': 27311120, 'strong': 27300461, 'solver': 27135462}
+hold-natural 0 125 {'base': 29417653, 'oldwork': 29326502, 'extension': 29187719, 'strong': 29153961, 'solver': 28940783}
+OK hold-natural {'base': 34372076, 'oldwork': 34267500, 'extension': 34129193, 'strong': 34083890, 'solver': 33857524}
+hold-natural 2026-12-17T03:54:05.728594+00:00 (1.5556640625, 1.61181640625, 1.63134765625)
+hold-eligible 0 25 {'base': 679907, 'oldwork': 575422, 'extension': 620502, 'strong': 533720, 'solver': 473848}
+hold-eligible 0 50 {'base': 1240198, 'oldwork': 1187425, 'extension': 1117994, 'strong': 1013228, 'solver': 838786}
+hold-eligible 0 75 {'base': 3282586, 'oldwork': 3228450, 'extension': 3091813, 'strong': 2971847, 'solver': 2722066}
+OK hold-eligible {'base': 5651675, 'oldwork': 5663669, 'extension': 5413853, 'strong': 5354254, 'solver': 4922593}
+hold-eligible 2026-12-17T03:55:53.282669+00:00 (1.2978515625, 1.51171875, 1.59423828125)
+stress 0 25 {'base': 1533997, 'oldwork': 1585300, 'extension': 1442391, 'strong': 1522889, 'solver': 1390766}
+OK stress {'base': 2575389, 'oldwork': 2513519, 'extension': 2221227, 'strong': 2225726, 'solver': 1757318}
+stress 2026-12-17T03:57:05.245429+00:00 (1.48779296875, 1.52392578125, 1.59228515625)
+OK guard {'base': 4180378, 'oldwork': 4180378, 'extension': 4180378, 'strong': 4180378, 'solver': 4180378}
+guard 2026-12-17T03:57:24.090283+00:00 (1.4169921875, 1.505859375, 1.58447265625)
+{
+  "eligible": true,
+  "checks": {
+    "base_hold-natural": true,
+    "base_hold-eligible": true,
+    "base_active": true,
+    "base_unchanged": true,
+    "oldwork_hold-natural": true,
+    "oldwork_hold-eligible": true,
+    "oldwork_active": true,
+    "oldwork_unchanged": true,
+    "extension_hold-natural": true,
+    "extension_hold-eligible": true,
+    "extension_active": true,
+    "extension_unchanged": true,
+    "strong_hold-natural": true,
+    "strong_hold-eligible": true,
+    "strong_active": true,
+    "strong_unchanged": true,
+    "endpoint": true,
+    "timeout": true,
+    "matched": true
+  },
+  "aggregate": {
+    "base": {
+      "n": 155,
+      "base": 12006626,
+      "candidate": 10762992,
+      "delta": -1243634,
+      "trim": -1131320,
+      "absolute_ratio": 0.8964210261900387,
+      "geo": 0.6842675583669416,
+      "win": 107,
+      "tie": 48,
+      "loss": 0,
+      "best": -112314,
+      "worst": 0,
+      "maxwall": 0.963136,
+      "wall_old": 29.08833,
+      "wall_new": 34.667449,
+      "cpu_old": 27.834356,
+      "cpu_new": 33.352039,
+      "same": 0,
+      "p95": 0,
+      "p99": 0,
+      "top5_bad": 0,
+      "distinct_old": 184458,
+      "Q_old": 186755,
+      "distinct_new": 184088,
+      "Q_new": 186755,
+      "distinct_ratio": 0.9979941233234666,
+      "cpu_ratio": 1.19823282421192
+    },
+    "oldwork": {
+      "n": 155,
+      "base": 11914044,
+      "candidate": 10762992,
+      "delta": -1151052,
+      "trim": -1022366,
+      "absolute_ratio": 0.903386960800212,
+      "geo": 0.7559342985619988,
+      "win": 100,
+      "tie": 3,
+      "loss": 52,
+      "best": -128686,
+      "worst": 56109,
+      "maxwall": 1.218627,
+      "wall_old": 36.013228,
+      "wall_new": 34.667449,
+      "cpu_old": 34.691627,
+      "cpu_new": 33.352039,
+      "same": 0,
+      "p95": 7792,
+      "p99": 33248,
+      "top5_bad": 138566,
+      "distinct_old": 185386,
+      "Q_old": 186755,
+      "distinct_new": 184088,
+      "Q_new": 186755,
+      "distinct_ratio": 0.9929983925431263,
+      "cpu_ratio": 0.9613858410272889
+    },
+    "extension": {
+      "n": 155,
+      "base": 11525921,
+      "candidate": 10762992,
+      "delta": -762929,
+      "trim": -678923,
+      "absolute_ratio": 0.9338075456182634,
+      "geo": 0.7769777668224758,
+      "win": 97,
+      "tie": 45,
+      "loss": 13,
+      "best": -84006,
+      "worst": 17273,
+      "maxwall": 0.963136,
+      "wall_old": 30.60832,
+      "wall_new": 34.667449,
+      "cpu_old": 29.4393,
+      "cpu_new": 33.352039,
+      "same": 3,
+      "p95": 229,
+      "p99": 1650,
+      "top5_bad": 22396,
+      "distinct_old": 183874,
+      "Q_old": 186755,
+      "distinct_new": 184088,
+      "Q_new": 186755,
+      "distinct_ratio": 1.0011638404559644,
+      "cpu_ratio": 1.1329086968779827
+    },
+    "strong": {
+      "n": 155,
+      "base": 11421019,
+      "candidate": 10762992,
+      "delta": -658027,
+      "trim": -556915,
+      "absolute_ratio": 0.9423845630586903,
+      "geo": 0.856952168289372,
+      "win": 95,
+      "tie": 2,
+      "loss": 58,
+      "best": -101112,
+      "worst": 56109,
+      "maxwall": 1.326235,
+      "wall_old": 37.501391,
+      "wall_new": 34.667449,
+      "cpu_old": 36.176865,
+      "cpu_new": 33.352039,
+      "same": 0,
+      "p95": 9035,
+      "p99": 33263,
+      "top5_bad": 139154,
+      "distinct_old": 185113,
+      "Q_old": 186755,
+      "distinct_new": 184088,
+      "Q_new": 186755,
+      "distinct_ratio": 0.9944628416156618,
+      "cpu_ratio": 0.921916230165328
+    }
+  },
+  "maxwall": {
+    "base": 1.334126,
+    "oldwork": 1.336688,
+    "extension": 1.337258,
+    "strong": 1.341323,
+    "solver": 1.334281
+  }
+}
+hold/finish 2026-12-17T03:57:30.042616+00:00 (1.4638671875, 1.51416015625, 1.5869140625)
+hold released 2026-12-17T03:57:30Z

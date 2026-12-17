@@ -1,0 +1,29 @@
+pid 52's current affinity list: 0-8
+pid 52's new affinity list: 8
+Thu Dec 17 03:48:36 UTC 2026
+480877f3efac66df9aabefefbd26ef23b66257eee3d8d0a53b784cbe50c8c360  extension.cpp
+a040365864109aec4d063f9a13a16b5f5360aca14644517872844eb38d7db958  incumbent.cpp
+67ff69b0dec8dc42f4cf1632f018eccdda3cb6ffa3f7d680b1d5b3c340d40799  oldwork.cpp
+9fe9db66d9043306314132781a10b39d702de7d168d9baa2625c7a5e7e8b091f  solver.cpp
+6b267595ac3f0d12a629c4b92c969fd5f14aaba74344c63cd0bcbe163a8c9971  strong.cpp
+70e6ff48b729eec0020c4313a45894f3bef49a8e5afc46969321eb778e2af619  build/base
+99ea18e8f427482f6444fbcb81e840afcc4a0c204297060e01d1bf54cad1ad49  build/extension
+7e0cd5d3dd3e0bbaf70bbccf3b295ad83948e63a1fffde5cec5a271948f48e08  build/oldwork
+8975a9c46695b501b956d4018f484817dd8aeb2aa6eeea6b7607f184c6458402  build/solver
+806015e9361f4ba7c32027f1841e5b8d2af7ef91a80447224bfd4ca7a8eca7d1  build/strong
+joined-A 0 25 {'solver': 3127217, 'oldwork': 3406750, 'extension': 3356930, 'strong': 3354535}
+joined-A 0 50 {'solver': 3465211, 'oldwork': 4026593, 'extension': 3877355, 'strong': 3888798}
+OK joined-A {'solver': 4231108, 'oldwork': 4852358, 'extension': 4666892, 'strong': 4684133}
+all   solver   solver      60   4231108→  4231108 Δ       +0 tr       +0 geo1.0000   0W 60T  0L cpu 12.13×1.00 max1.245 worst      +0 same 60
+all   solver   oldwork     60   4231108→  4852358 Δ  +621250 tr  +635223 geo1.6737  13W  1T 46L cpu 12.62×1.04 max1.326 worst  +87028 same  0
+all   solver   extension   60   4231108→  4666892 Δ  +435784 tr  +449059 geo1.3665   4W 16T 40L cpu 11.08×0.91 max1.331 worst  +78858 same  0
+all   solver   strong      60   4231108→  4684133 Δ  +453025 tr  +466998 geo1.4701  16W  1T 43L cpu 13.29×1.10 max1.330 worst  +78858 same  0
+joined-B 0 25 {'solver': 1883629, 'oldwork': 2060490, 'extension': 1961047, 'strong': 2016055}
+joined-B 0 50 {'solver': 3829985, 'oldwork': 4513034, 'extension': 4085650, 'strong': 4171938}
+joined-B 0 75 {'solver': 4039626, 'oldwork': 4900819, 'extension': 4363738, 'strong': 4464121}
+OK joined-B {'solver': 4927415, 'oldwork': 5712945, 'extension': 5385236, 'strong': 5214128}
+all   solver   solver      96   4927415→  4927415 Δ       +0 tr       +0 geo1.0000   0W 96T  0L cpu 20.80×1.00 max1.015 worst      +0 same 96
+all   solver   oldwork     96   4927415→  5712945 Δ  +785530 tr  +968943 geo1.5725  16W  2T 78L cpu 20.99×1.01 max1.035 worst +137838 same  0
+all   solver   extension   96   4927415→  5385236 Δ  +457821 tr  +460248 geo1.2353  16W 28T 52L cpu 18.50×0.89 max0.927 worst  +58626 same  4
+all   solver   strong      96   4927415→  5214128 Δ  +286713 tr  +475218 geo1.3574  21W  2T 73L cpu 22.31×1.07 max1.073 worst  +40779 same  0
+Thu Dec 17 03:51:52 UTC 2026
