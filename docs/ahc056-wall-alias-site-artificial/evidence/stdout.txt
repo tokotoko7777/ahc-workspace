@@ -1,0 +1,13 @@
+PROTOCOL.md: OK
+IMPLEMENTATION.md: OK
+TINY-REGRESSION.json: OK
+src/sites.cpp: OK
+src/generate.py: OK
+src/audit.py: OK
+src/regression_ref.py: OK
+src/frozen40.cpp: OK
+reproduce-artificial.sh: OK
+CASES.json: OK
+INVENTORY.json: OK
+synthetic.in: OK
+{"comparison_by_shape": {"elbow-tree": {"D_vs_old_control_union": {"best": -1, "delta": -3, "exclude_one_max_gain": -2, "worst": 1}, "accept_candidate": {"no_strict": 28, "strict": 4}, "n": 32, "old": 156, "slots": 178, "sum": {"D": 150, "R": 153, "S": 154}, "without_slots": 0}, "h-tree": {"D_vs_old_control_union": {"best": -1, "delta": -1, "exclude_one_max_gain": 0, "worst": 0}, "accept_candidate": {"no_strict": 31, "unproven": 1}, "n": 32, "old": 166, "slots": 106, "sum": {"D": 150, "R": 151, "S": 164}, "without_slots": 0}, "outer-ring": {"D_vs_old_control_union": {"best": -1, "delta": -1, "exclude_one_max_gain": 0, "worst": 0}, "accept_candidate": {"no_strict": 31, "strict": 1}, "n": 32, "old": 162, "slots": 154, "sum": {"D": 152, "R": 153, "S": 156}, "without_slots": 0}}, "comparison_by_slack": {"1": {"D_vs_old_control_union": {"best": -1, "delta": -2, "exclude_one_max_gain": -1, "worst": 0}, "accept_candidate": {"no_strict": 46, "strict": 2}, "n": 48, "old": 242, "slots": 219, "sum": {"D": 226, "R": 228, "S": 237}, "without_slots": 0}, "2": {"D_vs_old_control_union": {"best": -1, "delta": -3, "exclude_one_max_gain": -2, "worst": 1}, "accept_candidate": {"no_strict": 44, "strict": 3, "unproven": 1}, "n": 48, "old": 242, "slots": 219, "sum": {"D": 226, "R": 229, "S": 237}, "without_slots": 0}}, "fixed_work": {"D_checks": 4098946, "D_n_full": 418, "D_nodes": 2366752, "D_old_reuse_checks": 352188, "R_checks": 4201470, "R_n_full": 421, "R_nodes": 1896939, "R_old_reuse_checks": 370368, "S_checks": 7506162, "S_n_full": 417, "S_nodes": 3582989, "S_old_reuse_checks": 455186}, "gate_artificial": true, "independent_replays": 319, "same_slots_and_counters": {"R_fallback_same_route": 211, "R_new_distinct": 227, "requested": 438, "unavailable_from_six": 138}, "strong_strict_shapes": ["elbow-tree", "outer-ring"], "summary": {"D_vs_old_control_union": {"best": -1, "delta": -5, "exclude_one_max_gain": -4, "worst": 1}, "accept_candidate": {"no_strict": 90, "strict": 5, "unproven": 1}, "n": 96, "old": 484, "slots": 438, "sum": {"D": 452, "R": 457, "S": 474}, "without_slots": 0}}
