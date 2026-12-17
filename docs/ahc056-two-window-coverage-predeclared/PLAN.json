@@ -1,0 +1,15 @@
+{
+  "status": "proposal_only_no_natural_run_no_compile",
+  "contest": "ahc056",
+  "research_branch_readback": "b4a16a2bdc2fa0005258386d3fcd7b3e92694c8c",
+  "incumbent_source_sha256": "f3338c6933bbda16e733eb057de56665a964bf3803e3d7fb48d01308b1ffa26d",
+  "seed_domain": "ahc056/two-window-cover/gate-v1/",
+  "sample": {"natural": 24, "followup_seed_domain": null, "old_runs_per_case": 1},
+  "invariants": {"retirement": "one_state_pair_merge", "fixed_initial_colours": true, "windows_max": 2, "windows_primary": 2, "max_window_width": 24, "min_frozen_gap": 1, "exact_old_shortest_moves": true, "exact_milestones": true},
+  "limits_per_case": {"pair_colour_checks": 1000000, "exact_geometry_pairs": 32, "geometry_starts": 100000, "occurrence_updates_plus_witness_reads": 1200000, "dag_edges": 2000000, "constructive_windows_per_pair": 12},
+  "advance_only_if": {"all_24_incumbents_legal_and_shortest": true, "all_geometry_positive_rechecked": true, "min_complete_pair_screen_cases": 20, "min_F_cases": 6, "min_L_cases": 3},
+  "same_tape_contrasts_next_only": ["joint", "fixed_route", "fixed_labels", "path_first_two_orders", "compute_only_shadow"],
+  "translation": {"G": "at_least_one_nontrivial_two_window_exterior_cover", "F": "G_with_exact_shortest_alternative", "L": "F_with_witnessed_candidate_cross_window_read_link"},
+  "if_gate_fails": "stop_same_representation_no_seed_replacement_window_widening_or_threshold_retune",
+  "current_actions_not_authorized": ["generation", "natural_solver_or_analysis", "compilation", "timing", "official_or_formal", "git_write"]
+}
