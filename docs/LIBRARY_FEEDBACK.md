@@ -649,3 +649,5 @@ AHC061の[来襲の単独・複数を分けた比較](https://github.com/tokotok
 追試：[人工固定の旧専用対新Morton、96/96起動](https://github.com/tokotoko7777/ahc-workspace/tree/f68fd7e0c4d75826bad42aae38b0598caaac32c0/docs/ahc048-morton-native-timing)。検索単体は通常3本で11〜14%改善、構築は13〜22%悪化。1構築＋1,000検索の3本計は79.247→88.999msと12.31%遅いので既存ソルバに入れない。次は両腕に同じ既製点を渡し、配合生成から切り離して構築を測る。
 
 構築の切り分け：[既製点の固定96起動](https://github.com/tokotoko7777/ahc-workspace/tree/f3b497226ea0009bf4bd4cedaeeec19a37bccfe1/docs/ahc048-morton-precomputed-timing)。通常3本の構築は47.599→46.374ms、検索16.605→14.348ms。生成込みの不採用は維持。入力変換・生成・外接箱の取得が同時に異なるため、次は一時配列を避ける入口を一因子で試す。
+
+[一時配列とcount融合の人工C++23 QA](https://github.com/tokotoko7777/ahc-workspace/tree/65ff088442731d7f0c2b4087585751598ce20461/docs/ahc048-morton-nearest-3d-stream-build-probe)：17形状で各392問い合わせ、順・slot 27,228レコードを照合。発生器の失敗39、中断43、確保失敗24では以前の索引を保持。元ヘッダ不変。次は同じ人工6本で構築／破棄／検索を分離して性能を比較する。
