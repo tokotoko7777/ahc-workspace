@@ -1,0 +1,302 @@
+{
+  "scope": "all synthetic; no real inputs, generator, scorer, timing or standings",
+  "branch": {
+    "counts": {
+      "targets": 156,
+      "mask_rows": 2847,
+      "queries": 1786,
+      "pure_root": 6,
+      "multiple_candidates": 150
+    },
+    "max_queries": {
+      "2": 13,
+      "3": 33
+    },
+    "complete_mask_tapes_material_checked": 949
+  },
+  "bound_cases": {
+    "19": {
+      "masks": 171,
+      "queries": 6,
+      "representatives": 6,
+      "distinct_support_leaders": 1159,
+      "misleading_prefix": 128,
+      "exact_candidate_count": 151354
+    },
+    "20": {
+      "masks": 1140,
+      "queries": 9,
+      "representatives": 8,
+      "distinct_support_leaders": 1350,
+      "misleading_prefix": 128,
+      "exact_candidate_count": 177860
+    },
+    "bad_coord_dedup": {
+      "full_row": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "full_squared": 0,
+      "collapsed_squared": 29241000000
+    }
+  },
+  "fee_changes_mask": {
+    "A": {
+      "score": 201,
+      "E_round": 0,
+      "fee": 200,
+      "V": 3,
+      "rem": [
+        1,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "P": 3
+    },
+    "B": {
+      "score": 106,
+      "E_round": 105,
+      "fee": 0,
+      "V": 2,
+      "rem": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "P": 2
+    },
+    "A_tape": [
+      [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          10
+        ]
+      ]
+    ],
+    "B_tape": [
+      [
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      [
+        [
+          0,
+          9
+        ],
+        [
+          2,
+          10
+        ]
+      ]
+    ]
+  },
+  "dropping_least_frequency": {
+    "raw": [
+      [
+        159,
+        0,
+        0
+      ],
+      [
+        913,
+        0,
+        0
+      ],
+      [
+        1138,
+        0,
+        0
+      ],
+      [
+        1803,
+        0,
+        0
+      ],
+      [
+        1897,
+        0,
+        0
+      ]
+    ],
+    "goals": [
+      [
+        1780,
+        0,
+        0
+      ],
+      [
+        1212,
+        0,
+        0
+      ],
+      [
+        893,
+        0,
+        0
+      ],
+      [
+        1445,
+        0,
+        0
+      ],
+      [
+        1327,
+        0,
+        0
+      ],
+      [
+        631,
+        0,
+        0
+      ],
+      [
+        1215,
+        0,
+        0
+      ],
+      [
+        1592,
+        0,
+        0
+      ]
+    ],
+    "freq": [
+      4,
+      3,
+      4,
+      6,
+      6
+    ],
+    "units": [
+      11,
+      7,
+      11,
+      13,
+      14
+    ],
+    "A_omitted": [
+      0,
+      1
+    ],
+    "global_ban": [
+      1,
+      3
+    ],
+    "sum_raw_norm_A": 2604,
+    "sum_raw_norm_best": 588
+  },
+  "pair_dynamics": {
+    "exhaustive_cases": 80,
+    "exhaustive_tapes": 5573,
+    "same_support_nearest": {
+      "score": 201,
+      "E_round": 0,
+      "fee": 200,
+      "V": 3,
+      "rem": [
+        1,
+        18
+      ],
+      "P": 3
+    },
+    "one_quantum": {
+      "score": 101,
+      "E_round": 100,
+      "fee": 0,
+      "V": 2,
+      "rem": [
+        0,
+        0
+      ],
+      "P": 2
+    },
+    "pair_exchange_baseline": 301,
+    "best_single": [
+      401,
+      401
+    ],
+    "pair_score": 201,
+    "pair_tape": [
+      [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          9
+        ]
+      ]
+    ]
+  }
+}
