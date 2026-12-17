@@ -1,7 +1,7 @@
 #ifndef AHC_MASKED_BFS_WORKSPACE_HPP
 #define AHC_MASKED_BFS_WORKSPACE_HPP
 // Source basis: https://github.com/tokotoko7777/ahc-workspace/blob/codex/ahc054-official-audit-20261121/library/masked-bfs-workspace.hpp
-// Research extension. Use the URL of the published exact version if a contest requires it.
+// Published implementation: https://github.com/tokotoko7777/ahc-workspace/blob/4614006780319399cfe71a2741fac76d4aaa7273/library/masked-bfs-workspace.hpp
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
