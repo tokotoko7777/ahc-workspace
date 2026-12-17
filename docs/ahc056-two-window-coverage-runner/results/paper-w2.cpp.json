@@ -1,0 +1,245 @@
+{
+  "C": 4,
+  "F_case": 1,
+  "G_case": 1,
+  "K": 5,
+  "L_case": 1,
+  "N": 4,
+  "Q": 2,
+  "T": 7,
+  "X": 7,
+  "arrivals": [
+    0,
+    2,
+    3,
+    5,
+    7
+  ],
+  "attempted_pairs": [
+    {
+      "conflicts": 1,
+      "geometry_completed": 1,
+      "i": 0,
+      "j": 1,
+      "lb": 1,
+      "one": "yes",
+      "one_certificate": [
+        2,
+        4
+      ],
+      "two": "yes",
+      "two_certificate": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "witnesses": [
+        {
+          "add": 0,
+          "drop": 0,
+          "fork": 0,
+          "links": [],
+          "windows": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "add": 0,
+          "drop": 0,
+          "fork": 1,
+          "links": [],
+          "windows": [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "add": 0,
+          "drop": 0,
+          "fork": 1,
+          "links": [],
+          "windows": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        },
+        {
+          "add": 0,
+          "drop": 0,
+          "fork": 0,
+          "links": [],
+          "windows": [
+            [
+              0,
+              2
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "add": 1,
+          "drop": 0,
+          "fork": 1,
+          "links": [
+            [
+              0,
+              4,
+              6,
+              8
+            ]
+          ],
+          "windows": [
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "bridge_add": 1,
+  "bridge_drop": 0,
+  "dag_capped": 0,
+  "e0_pairs": 0,
+  "edit_lb_min": 1,
+  "eligible_pairs": 1,
+  "exact_geometry_no": 0,
+  "full_1win_true": 1,
+  "full_2win_true": 1,
+  "gap": 1,
+  "geometry_capped": 0,
+  "geometry_unknown": 0,
+  "pair_screen_complete": 1,
+  "rejected_L48": 0,
+  "rejected_support": 0,
+  "replay_status": "shortest",
+  "tested_window_pairs": 5,
+  "total_pairs": 1,
+  "trace": [
+    [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      4,
+      8,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      2,
+      8,
+      4,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      5,
+      0,
+      1,
+      0,
+      0,
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      5,
+      9,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      4
+    ],
+    [
+      5,
+      9,
+      8,
+      3,
+      0,
+      3,
+      1,
+      2,
+      4,
+      4
+    ],
+    [
+      6,
+      8,
+      12,
+      2,
+      1,
+      0,
+      0,
+      1,
+      4,
+      5
+    ]
+  ],
+  "two_required": 0,
+  "visited_pairs": 1,
+  "width": 2,
+  "work_dag_edges": 52,
+  "work_geo_start": 9,
+  "work_grid_bfs_edges": 384,
+  "work_occurrence_touches": 28,
+  "work_pair_colour": 4,
+  "work_witness_reads": 9
+}
