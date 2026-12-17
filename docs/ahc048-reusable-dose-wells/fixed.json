@@ -1,0 +1,334 @@
+{
+  "fixtures": {
+    "pool": {
+      "q": 4,
+      "deliveries": 6,
+      "ops": 34,
+      "V": 6,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "chunks": 13,
+        "depleted": 6,
+        "reuse": 2
+      },
+      "count": {
+        "1": 6,
+        "2": 6,
+        "4": 22
+      },
+      "checkpoints": 25,
+      "peak_and_ongoing": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "input_sha256": "e8f4afdbe44c003ed239fe7702e9eb552297ce46f83891ae4b4a1e09221f5317",
+      "output_sha256": "1a22192483a59bd8ed20596373c19de1898a733c78a40d8a758d54f13bcbd475"
+    },
+    "ten-tiles": {
+      "q": 96,
+      "deliveries": 12,
+      "ops": 604,
+      "V": 12,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "splits": 120,
+        "served_fragments": 156,
+        "reuse": 2
+      },
+      "count": {
+        "1": 12,
+        "2": 12,
+        "4": 580
+      },
+      "checkpoints": 11896,
+      "input_sha256": "14a5b6ba6413d4529f8666d3e2af471bf98d7030e4112916ca14d2b589d4364d",
+      "output_sha256": "2a4abae96fffb55db58e531401c5dca2d3bd655a83b625dcd2c55a11e6fe5f25"
+    },
+    "lazy-retained": {
+      "q": 96,
+      "deliveries": 3,
+      "ops": 62,
+      "V": 3,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "splits": 8,
+        "served_fragments": 17
+      },
+      "count": {
+        "1": 3,
+        "2": 3,
+        "4": 56
+      },
+      "checkpoints": 371,
+      "input_sha256": "02dae41820e623fd0a5b847435bb8db4a64decb82f3c799c16a608f211da7e78",
+      "output_sha256": "f0c24b4f9e31d959805037081c47dc23c2649a13846901c913b176832db404f7"
+    },
+    "full-retained": {
+      "q": 96,
+      "deliveries": 3,
+      "ops": 150,
+      "V": 3,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "splits": 30,
+        "served_fragments": 39
+      },
+      "count": {
+        "1": 3,
+        "2": 3,
+        "4": 144
+      },
+      "checkpoints": 1113,
+      "input_sha256": "02dae41820e623fd0a5b847435bb8db4a64decb82f3c799c16a608f211da7e78",
+      "output_sha256": "4c57a01ee80bede0dc1e7e1463aee9f90a01945e2c511a7a057435ee8bf03fbf"
+    },
+    "fresh-discard": {
+      "q": 96,
+      "deliveries": 3,
+      "ops": 253,
+      "V": 6,
+      "D": 100,
+      "removal_units": 288,
+      "end_units": 0,
+      "E": 0,
+      "score": 301,
+      "counters": {
+        "splits": 60,
+        "served_fragments": 26,
+        "discard_fragments": 52,
+        "reuse": 4
+      },
+      "count": {
+        "1": 6,
+        "2": 3,
+        "3": 52,
+        "4": 192
+      },
+      "checkpoints": 1625,
+      "input_sha256": "02dae41820e623fd0a5b847435bb8db4a64decb82f3c799c16a608f211da7e78",
+      "output_sha256": "9ee4e61e524a45aff8de3a1bae6d81983f1326599da53cf5580b9d34a6bf3182"
+    }
+  },
+  "rounding_examples": [
+    {
+      "q": 12,
+      "squares": [
+        0,
+        0
+      ],
+      "rounded": 0
+    },
+    {
+      "q": 12,
+      "squares": [
+        3600
+      ],
+      "rounded": 1
+    },
+    {
+      "q": 12,
+      "squares": [
+        3599
+      ],
+      "rounded": 0
+    },
+    {
+      "q": 12,
+      "squares": [
+        961,
+        961
+      ],
+      "rounded": 1
+    },
+    {
+      "q": 12,
+      "squares": [
+        14401
+      ],
+      "rounded": 1
+    }
+  ],
+  "first_subsets": {
+    "0": {
+      "q": 3,
+      "slots": 3,
+      "exact_fresh_amounts": 4
+    },
+    "1": {
+      "q": 6,
+      "slots": 5,
+      "exact_fresh_amounts": 7
+    },
+    "2": {
+      "q": 12,
+      "slots": 7,
+      "exact_fresh_amounts": 13
+    },
+    "3": {
+      "q": 24,
+      "slots": 9,
+      "exact_fresh_amounts": 25
+    },
+    "4": {
+      "q": 48,
+      "slots": 11,
+      "exact_fresh_amounts": 49
+    },
+    "5": {
+      "q": 96,
+      "slots": 13,
+      "exact_fresh_amounts": 97
+    },
+    "6": {
+      "q": 192,
+      "slots": 15,
+      "exact_fresh_amounts": 193
+    },
+    "7": {
+      "q": 384,
+      "slots": 17,
+      "exact_fresh_amounts": 385
+    },
+    "8": {
+      "q": 768,
+      "slots": 19,
+      "exact_fresh_amounts": 769
+    }
+  },
+  "chronological_failures": {
+    "1": {
+      "q": 6,
+      "demands": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "residual_multisets_by_step": [
+        [
+          [
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ],
+        []
+      ]
+    },
+    "2": {
+      "q": 12,
+      "demands": [
+        3,
+        3,
+        3
+      ],
+      "residual_multisets_by_step": [
+        [
+          [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        []
+      ]
+    }
+  }
+}

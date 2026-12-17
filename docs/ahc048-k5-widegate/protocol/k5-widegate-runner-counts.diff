@@ -1,0 +1,90 @@
+--- stage/run_k5_smallind.py	2026-12-17 17:36:47.689097881 +0900
++++ stage/run_k5_widegate.py	2026-12-17 17:45:51.651044947 +0900
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One-shot independent small pilot. Do not promote to a genuine evaluation."""
++"""One-shot preregistered wide gate. Never execute a genuine evaluation."""
+ from pathlib import Path
+ import argparse,collections,csv,hashlib,json,math,os,random,re,statistics,struct,subprocess,time
+ from run_k5_live_pilot import one,exact,trace,sha,F,P,V,FIELDS,MODE
+@@ -34,7 +34,7 @@
+             assert sc==r['score'] and n==r['pours'] and ops==r['ops']<=min(14005,int(x['T']))
+             data[(x['file'],q)]=dict(file=x['file'],seed=x['seed'],input_sha=x['sha256'],
+                                     **r,official=sc,out_sha=sha(z.stdout),judge_sha=j)
+-    assert len(data)==24
++    assert len(data)==96
+     write_csv(d/'fixed_recipes.csv',list(data.values()))
+     return data
+ def poslive(d,bins,vis,rows,qref):
+@@ -52,7 +52,7 @@
+                         r['status']='fixed-output-mismatch'
+                 w.writerow(r);h.flush();tab.append(r)
+                 print('pos',x['file'],c,r['status'],r['cost'],r['wall'],flush=True)
+-    assert len(tab)==36
++    assert len(tab)==144
+     return tab
+ def off(d,x,tag,label,binary,vis,work=0,clock=None,path=None,max_seconds=3.2):
+     pin,raw=check_input(x)
+@@ -123,7 +123,7 @@
+         item.update(clock_equal=ctrl,clock_positions=len(ts),tape_sha=sha(t))
+         clocked.extend([a,b,c]);print('clock',key,ctrl,len(ts),flush=True)
+     for n,o in [('off_live.json',all_live),('off_fixed.json',fixed),('off_clock.json',clocked),('off_proof.json',proof)]:dump(d/n,o)
+-    assert len(all_live)==32 and len(fixed)==16 and len(clocked)==12
++    assert len(all_live)==192 and len(fixed)==96 and len(clocked)==12
+     return all_live,proof
+ def stat(groups,key):
+     rng=random.Random(660482019)
+@@ -154,10 +154,10 @@
+                           D_byte_eq=b['D1']['output_sha']==b['D2']['output_sha']))
+     if diffs:write_csv(d/'off_diffs.csv',diffs)
+     result=dict(valid=valid,fixed=fixed,clock=bool(clk),maxwall=mx,comparison_cases=len(diffs),pass_gate=False)
+-    if len(diffs)!=8:return result
++    if len(diffs)!=48:return result
+     gr=collections.defaultdict(list)
+     for r in diffs:gr[r['cohort']].append(r)
+-    assert len(gr)==4 and all(len(r)==2 for r in gr.values())
++    assert len(gr)==4 and all(len(r)==12 for r in gr.values())
+     g=[gr[q] for q in sorted(gr)]
+     m=stat(g,'delta');w=stat(g,'width');ta=max(z['tail'] for z in diffs)
+     result.update(logmean=m,logwidth=w,logtail=ta,
+@@ -168,7 +168,7 @@
+     by=collections.defaultdict(dict)
+     for r in z:by[r['file']][r['arm']]=r
+     rlog=[]
+-    assert len(by)==12
++    assert len(by)==48
+     cohorts={x['file']:x['cohort'] for x in plan}
+     for k,g in by.items():
+         if any(g[a]['status']!='ok' for a in ('A','B','D')):continue
+@@ -194,7 +194,7 @@
+                        wins=sum(x>0 for x in v),ties=sum(x==0 for x in v),losses=sum(x<0 for x in v))
+         bycol[gr]=z0
+     mx=max(float(r['wall']) for r in z)
+-    ready=len(rlog)==12 and all(r['same'] and r['complete'] for r in rlog)
++    ready=len(rlog)==48 and all(r['same'] and r['complete'] for r in rlog)
+     check=all(v['min']>=0 and v['gain']>0 and v['max_excluded']>0 for g in bycol.values() for v in g.values())
+     return dict(valid=sum(r['status']=='ok' for r in z),maxwall=mx,eligible=bycol,matching=ready,
+                 q38_selected=sum(r['D_chosen']==38 for r in rlog),
+@@ -208,9 +208,9 @@
+     assert os.sched_getaffinity(0)=={6}
+     freeze=a.plan.resolve()
+     rows=csv_read(freeze);d=a.output.resolve();d.mkdir()
+-    assert len(rows)==len({r['seed'] for r in rows})==len({r['sha256'] for r in rows})==20
++    assert len(rows)==len({r['seed'] for r in rows})==len({r['sha256'] for r in rows})==96
+     pos=[r for r in rows if int(r['eligible'])];neg=[r for r in rows if not int(r['eligible'])]
+-    assert len(pos)==12 and len(neg)==8 and all(check_input(r) for r in rows)
++    assert len(pos)==48 and len(neg)==48 and all(check_input(r) for r in rows)
+     abc=checked('bin/k4_dual',F);new=checked('bin/k5_live_pilot',P)
+     cl=(checked('bin/k4_dual-smallind-clock',CLOCK_A),checked('bin/k5_live_pilot-smallind-clock',CLOCK_D))
+     bins={'A':abc,'B':new,'D':new}
+@@ -220,8 +220,8 @@
+     tbl=poslive(d,bins,vis,pos,qref)
+     outside,proof=offtests(d,bins,cl,vis,neg)
+     x=positive(tbl,qref,pos,d);y=guard(outside,proof,d)
+-    result=dict(positive=x,negative=y,small_pass=x['pass_gate'] and y['pass_gate'],n_validation=len(rows),
+-                no_official_2000=True,no_submit=True,not_final_gate=True,plan_sha=sha(freeze.read_bytes()))
++    result=dict(positive=x,negative=y,wide_gate_pass=x['pass_gate'] and y['pass_gate'],n_validation=len(rows),
++                no_official_2000=True,no_submit=True,formal_needs_parent_audit=True,plan_sha=sha(freeze.read_bytes()))
+     dump(d/'summary.json',result)
+     print(json.dumps(result,indent=2),flush=True)
+ if __name__=='__main__':main()

@@ -1,0 +1,133 @@
+{
+  "formal_needs_parent_audit": true,
+  "n_validation": 96,
+  "negative": {
+    "clock": true,
+    "comparison_cases": 48,
+    "fixed": true,
+    "logmean": {
+      "mean": -0.013069880389452079,
+      "upper95": 0.0
+    },
+    "logtail": 0.0,
+    "logwidth": {
+      "mean": -0.026139760778904158,
+      "upper95": 0.0
+    },
+    "maxwall": 2.398169076,
+    "pass_gate": true,
+    "valid": true
+  },
+  "no_official_2000": true,
+  "no_submit": true,
+  "plan_sha": "a9df44d5b8a0cbb32c154d43ca49350e7f66d48d3687fb127a3ca470d3173e87",
+  "positive": {
+    "eligible": {
+      "all": {
+        "A": {
+          "gain": 11175779,
+          "losses": 0,
+          "max_excluded": 10845253,
+          "min": 117592,
+          "n": 48,
+          "new": 2045008,
+          "old": 13220787,
+          "ties": 0,
+          "wins": 48
+        },
+        "B": {
+          "gain": 11167997,
+          "losses": 0,
+          "max_excluded": 10837471,
+          "min": 117592,
+          "n": 48,
+          "new": 2045008,
+          "old": 13213005,
+          "ties": 0,
+          "wins": 48
+        }
+      },
+      "boundary": {
+        "A": {
+          "gain": 2784327,
+          "losses": 0,
+          "max_excluded": 2495219,
+          "min": 174793,
+          "n": 12,
+          "new": 494522,
+          "old": 3278849,
+          "ties": 0,
+          "wins": 12
+        },
+        "B": {
+          "gain": 2777663,
+          "losses": 0,
+          "max_excluded": 2488555,
+          "min": 174793,
+          "n": 12,
+          "new": 494522,
+          "old": 3272185,
+          "ties": 0,
+          "wins": 12
+        }
+      },
+      "high-d": {
+        "A": {
+          "gain": 3229955,
+          "losses": 0,
+          "max_excluded": 2899429,
+          "min": 117592,
+          "n": 12,
+          "new": 714134,
+          "old": 3944089,
+          "ties": 0,
+          "wins": 12
+        },
+        "B": {
+          "gain": 3228837,
+          "losses": 0,
+          "max_excluded": 2898311,
+          "min": 117592,
+          "n": 12,
+          "new": 714134,
+          "old": 3942971,
+          "ties": 0,
+          "wins": 12
+        }
+      },
+      "natural-long": {
+        "A": {
+          "gain": 5161497,
+          "losses": 0,
+          "max_excluded": 4867660,
+          "min": 122649,
+          "n": 24,
+          "new": 836352,
+          "old": 5997849,
+          "ties": 0,
+          "wins": 24
+        },
+        "B": {
+          "gain": 5161497,
+          "losses": 0,
+          "max_excluded": 4867660,
+          "min": 122649,
+          "n": 24,
+          "new": 836352,
+          "old": 5997849,
+          "ties": 0,
+          "wins": 24
+        }
+      }
+    },
+    "matching": true,
+    "maxwall": 2.388716108,
+    "only_q19_official": 4249843,
+    "only_q38_official": 2045008,
+    "pass_gate": true,
+    "q19_selected": 0,
+    "q38_selected": 48,
+    "valid": 144
+  },
+  "wide_gate_pass": true
+}
