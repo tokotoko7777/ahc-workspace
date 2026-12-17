@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "src/synthetic.py", line 150, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "src/synthetic.py", line 125, in main
+    full_synthetic(probe,inp,snap,out)
+  File "src/pipeline.py", line 62, in full_synthetic
+    fixed_tape(inp,snap,out/'ROOT_RECEIPT.json',out)
+  File "src/stages.py", line 203, in fixed_tape
+    else:raise ValueError('cut tape too few distinct feasible-label swaps')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cut tape too few distinct feasible-label swaps

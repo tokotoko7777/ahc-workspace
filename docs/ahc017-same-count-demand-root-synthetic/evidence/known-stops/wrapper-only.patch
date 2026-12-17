@@ -1,0 +1,13 @@
+--- ahc017_demand_strata_synthetic_20261217/checkpoints/first-synth-wrapper-only/stages.original.py	2026-12-17 19:54:18.859123541 +0900
++++ ahc017_demand_strata_synthetic_20261217/checkpoints/publish-git/ahc017-same-count-demand-root-synthetic/src/stages.py	2026-12-17 19:54:18.911663503 +0900
+@@ -204,8 +204,8 @@
+     attempts.update(cut_x=tr[0],cut_y=tr[1])
+     assert len(picked)==12
+     put(out/'tape.json',dict(candidates=picked,receipt_sha=sha(root_receipt),attempts=attempts))
+-    with (out/'tape.txt').open('x') as f:
+-        f.write('12\n'+''.join(f"{r['a']} {r['b']} {0 if r['layer']=='legacy' else 1}\n" for r in picked))
++    with (out/'tape.txt').open('x') as fout:
++        fout.write('12\n'+''.join(f"{r['a']} {r['b']} {0 if r['layer']=='legacy' else 1}\n" for r in picked))
+     put(out/'TAPE_RECEIPT.json',dict(input_sha=sha(inp),snapshot_sha=sha(snap),roots_sha=f['roots_sha'],
+       root_table_sha=f['root_table_sha'],tape_sha=sha(out/'tape.json'),tape_table_sha=sha(out/'tape.txt'),
+       no_predictions_computed=True))

@@ -1,0 +1,45 @@
+{
+  "artifact_scope": "synthetic, not score nor wall time",
+  "checks": [
+    {
+      "candidate_tape_sha": "62f072e3d9c3c79a4e3abc541f9e1438dc35d8557e57dce4f03094f1700c8f1f",
+      "disconnected": 1,
+      "freeze_order": true,
+      "independent_floyd": true,
+      "legal": 11,
+      "name": "grid",
+      "roots_sha": "81f03c7d9450efa0cc7ed52716a4cf20c2410432c29e1dcf913a3836d4adf97c"
+    },
+    {
+      "candidate_tape_sha": "1056d9d4109563448861bcbbab6f47563dae5e513589984263d873f4ed197162",
+      "disconnected": 0,
+      "freeze_order": true,
+      "independent_floyd": true,
+      "legal": 12,
+      "name": "seam",
+      "roots_sha": "5689ac313fdb9103aa11c5a22a52be092fdc018357075e605823518366dbeca8"
+    },
+    {
+      "candidate_tape_sha": "65ae4267f7a6edaf8a3015760ba136cafe4e698c579b87523556943fe9719123",
+      "disconnected": 1,
+      "freeze_order": true,
+      "independent_floyd": true,
+      "legal": 11,
+      "name": "tight",
+      "roots_sha": "fa29a50884782ffe873e2ae888c8d72c9ccc8123f37d87505f644539d6be5f06"
+    },
+    {
+      "candidate_tape_sha": "2c4d8fef6d1913c05e17daf2485ecebaad6ceae772b91baa62394da963549b4d",
+      "disconnected": 5,
+      "freeze_order": true,
+      "independent_floyd": true,
+      "legal": 7,
+      "name": "forced_disconnect",
+      "roots_sha": "de715562e4ab95549581f4a423040141f2645705e5c08d9cdc1fc5017f56c72a"
+    }
+  ],
+  "metadata_only_roots": true,
+  "metric_qa_passed": true,
+  "receipt_tamper_rejected": true,
+  "underpowered_tape_rejected": true
+}
