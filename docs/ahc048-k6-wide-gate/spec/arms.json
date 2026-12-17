@@ -1,0 +1,33 @@
+{
+  "state": "draft / no measured inputs / wait for parent",
+  "A": {
+    "cli": ["k5-portfolio", "0"],
+    "source": "3d4b8fcac6c8722643e51f2bd155e3c1524edea9711ef5cd01fcd226dcffe589",
+    "candidate_binary": "deb17cb4dd902e1ba7965cdc24775c2c6796af1b972dc9baf1acc8064b362767"
+  },
+  "B": {
+    "cli": ["k6-shadow", "0"],
+    "source": "c66a9be2d18df6abcae7b46edabd3321748ae28039623d8ee3caeb6ff7982919",
+    "candidate_binary": "61f3368e1ee59d170eea1693bfd847ca36890091c2483b4dc41cce6b43e20490"
+  },
+  "D": {
+    "cli": ["k6-portfolio", "0"],
+    "exact_same_executable_as": "B"
+  },
+  "limits": {
+    "engine_ms": 2400,
+    "k6_frontend_ms": 160,
+    "k6_min_turns": 16006,
+    "solo_wall_guard_s": 2.60
+  },
+  "planned_counts": {
+    "seed_pool_after_approval": 200,
+    "applicable": 48,
+    "non_applicable": 48,
+    "live": 336,
+    "fixed_old_compatibility": 96,
+    "fixed_candidate": 48,
+    "clock": 18,
+    "total_solver_calls": 498
+  }
+}
