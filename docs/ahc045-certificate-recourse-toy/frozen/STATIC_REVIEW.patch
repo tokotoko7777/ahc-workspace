@@ -1,0 +1,24 @@
+--- a/src/assert_claims.py
++++ b/src/assert_claims.py
+@@ -1,7 +1,6 @@
+ #!/usr/bin/env python3
+ """Frozen arithmetic claims and shape checks over independently matched TSV."""
+ from collections import Counter
+-from fractions import Fraction
+ from pathlib import Path
+ import sys
+ 
+@@ -17,11 +16,11 @@
+     assert cases["six", 1][1] == 10 and cases["eight", 2][1] == cases["eight", 3][1] == 280
+ 
+     arm = {(f, int(b), name): (q, int(v), int(used))
+-           for ty, f, b, name, q, v, used in rows if ty == "ARM"}
++           for ty, f, b, name, q, v, used in (x for x in rows if x[0] == "ARM")}
+     plan = {(f, int(b), q): (status, int(soft), None if hard == "_" else int(hard), fall,
+                               int(leaves), None if n == "_" else int(n),
+                               None if old == "_" else int(old), None if nu == "_" else int(nu))
+-            for ty, f, b, q, status, soft, hard, fall, leaves, n, old, nu in rows if ty == "PLAN"}
++            for ty, f, b, q, status, soft, hard, fall, leaves, n, old, nu in (x for x in rows if x[0] == "PLAN")}
+     play = {(x[1], int(x[2]), x[3], int(x[4])): x[5:] for x in rows if x[0] == "PLAY"}
+     assert len(arm) == count["ARM"] and len(plan) == count["PLAN"] and len(play) == count["PLAY"]
+     assert all(int(x[-1]) <= b for (_, b, _, _), x in play.items())

@@ -1,0 +1,8 @@
+shape cases=18 plans=83 legal_full_replays=264 fixture_world_rows=66
+six_b1 FIXED=81/2 GEO_EAGER=82/2 GEO_SAFE=81/2 CERT=77/2 actual_questions_each=1
+credit_b1 geometry=40 CERT=4; forced_old_same_query=40 actual_questions_each=1
+parity single=14 pair=11/2-queries mixed=11/1-query
+parity_reserve_b2 pair=NO_SAFE mixed=16/2-total-queries; old=19/1-total-query
+guard_b2 panel_hard=4 BUT_NO_SAFE worst_reply_uncovered_before_ask
+lemma_proper_subsets checks/connected/substantive: 658 268 74
+stop_cuts actual_prefixes arbitrary_prefixes unseen_full_replies unsafe_finite_only: 166 446 9418 9261 2
