@@ -1,0 +1,17 @@
+all
+strong	741478932	723	57	17.478932	1	1.436687	0	0	0	0
+shadow	741478932	723	57	17.478932	1	1.497802	65	43	43	40
+dense	739237971	729	44	10.23797	0	1.551907	61	32	32	25
+mitm	744478932	726	57	17.478932	1	1.499942	60	0	0	0
+natural
+strong	116071721	108	31	8.07172	0	0.681543	0	0	0	0
+shadow	116071721	108	31	8.07172	0	0.691744	4	2	2	2
+dense	115883546	109	30	6.883545	0	0.689475	4	2	2	2
+mitm	118071721	110	31	8.07172	0	0.709859	4	0	0	0
+stress
+strong	625407211	615	26	9.407211	1	1.436687	0	0	0	0
+shadow	625407211	615	26	9.407211	1	1.497802	61	41	41	38
+dense	623354425	620	14	3.354425	0	1.551907	57	30	30	23
+mitm	626407211	616	26	9.407211	1	1.499942	56	0	0	0
+vs {"strong": {"win": 2, "tie": 4, "loss": 2, "worst": 0.053475935828877, "worst_case": ["live-high18", "0001"], "actions_same": 2}, "shadow": {"win": 2, "tie": 4, "loss": 2, "worst": 0.053475935828877, "worst_case": ["live-high18", "0001"], "actions_same": 2}, "mitm": {"win": 3, "tie": 3, "loss": 2, "worst": 0.0478723404255319, "worst_case": ["live-high18", "0001"], "actions_same": 2}}
+gate {"action_replacements_two_cases": true, "all_valid_under_3s": true, "beats_strong_shadow_mitm": true, "natural_and_stress_not_worse": true, "worst_regression_le_15_percent": true} pass True
