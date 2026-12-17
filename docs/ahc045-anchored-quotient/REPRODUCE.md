@@ -59,4 +59,6 @@ D1の診断ソースは、後続の変更が入る前の単体を別に残した
     g++ -std=gnu++23 tests/solver_rss.cpp -o bin/solver_rss
     official/tester bin/solver_rss bin/deferred_submit < dev/d1_l5/in/0001.txt
 
-新規開発比較に進む場合は d3_natural、d3_l4a、d3_l4b、d3_l5、d3_l6、d3_l7 を公式生成器で生成後、 ./compile.sh deferred deferred_control、./run_dev3.sh。D2と独立。宣言済みの比較を見るには python3 tests/conclude.py d3 --out results/d3-summary.json、python3 tests/pair_tape_diagnosis.py d3 --out results/tape-d3.csv を使う。既知の動作確認は採否に使わない。
+この新規開発比較を再現する場合は d3_natural、d3_l4a、d3_l4b、d3_l5、d3_l6、d3_l7 を公式生成器で生成後、 ./compile.sh deferred deferred_control、./run_dev3.sh。D2と独立。宣言済みの比較を見るには python3 tests/conclude.py d3 --out results/d3-summary.json、python3 tests/pair_tape_diagnosis.py d3 --out results/tape-d3.csv を使う。既知の動作確認は採否に使わない。
+
+実際に発行した混合質問の、切り出し・連結・定員・根・費用相殺ごとの失敗を数えるなら python3 tests/active_failure.py d2 --out results/d2-active-failure.json（順延は d3）。入力と全対話がある作業コピーで実行する補助診断であり、候補選定や公式の点数には使わない。

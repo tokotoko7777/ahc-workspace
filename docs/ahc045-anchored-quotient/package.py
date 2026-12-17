@@ -13,10 +13,10 @@ if not x.allow_pending:
  assert (r/'README.md').is_file() and (r/'results/d2-summary.json').is_file()
  assert sum(sum(1 for _ in csv.DictReader(z.open())) for z in (r/'results').glob('d2-*.csv'))==108
 for pat in ['src/*.py','src/*.inc','library/*.hpp','examples/*.cpp','tests/*.py','tests/*.cpp',
-            'results/d1r-*.csv','results/d2-*.csv','results/d3-*.csv','results/tape-*.csv','results/*summary.json','results/d1-*.json',
+            'results/d1r-*.csv','results/d2-*.csv','results/d3-*.csv','results/tape-*.csv','results/*summary.json','results/d1-*.json','results/d2-active-failure.json','results/d3-active-failure.json',
             'dev/*.py','dev/*.json','dev/*/manifest.json','dev/*/seeds.txt','dev/*/meta.csv',
             'history/excluded-used-seeds.txt','history/d1-original/src/diagnose.cpp','checkpoints/d*-source.sha256',
-            'logs/d1r.log','logs/d2.log','logs/d3.log','logs/d1-*.log','logs/sort.log','logs/smoke*.log']:
+            'logs/d1r.log','logs/d2.log','logs/d3.log','logs/d2-conclusion.log','logs/d3-conclusion.log','logs/d1-*.log','logs/d2-active-failure.log','logs/d3-active-failure.log','logs/deferred-submit-check.log','logs/sort.log','logs/smoke*.log']:
  common.extend(str(z.relative_to(r)) for z in sorted(r.glob(pat)))
 common += [f'src/{k}.cpp' for k in ('incumbent','mix','mix_shadow','mix_near','receipt','deferred','deferred_control')]
 common += ['official/seeds.txt']
