@@ -1,0 +1,89 @@
+[
+  {
+    "H": 1000,
+    "O": 2003,
+    "V": 1000,
+    "expected_official": 1,
+    "hashes": [
+      "fbe0e72ca5ff18e343ebc36fec6a900cb4dcd82894ed79b7d7df1612493d86d4",
+      "2cd857dd9ee42c1830580a14bfbb448fdeb709d128b72e2451441c4c92aacb15"
+    ],
+    "id": "dry",
+    "software": [
+      1,
+      1
+    ]
+  },
+  {
+    "H": 1000,
+    "O": 2040,
+    "V": 1000,
+    "expected_official": 1,
+    "hashes": [
+      "f5e74516e4d5ca64fae5c4336b73f474036ed81764665f918613ed422a225558",
+      "01874b282aa5193df1acf4c47f42cb1cf8cae1be31656433d4f33b420bcaf194"
+    ],
+    "id": "ghost_transfer",
+    "software": [
+      1,
+      1
+    ]
+  },
+  {
+    "H": 1000,
+    "O": 2039,
+    "V": 1000,
+    "expected_official": 1,
+    "hashes": [
+      "f5e74516e4d5ca64fae5c4336b73f474036ed81764665f918613ed422a225558",
+      "ce2ede9dc41e5d6653385dc275ed2d56084bac47b74227c415f29ac4abf7ac81"
+    ],
+    "id": "ghost_capped",
+    "software": [
+      1,
+      1
+    ]
+  },
+  {
+    "H": 1000,
+    "O": 2062,
+    "V": 1002,
+    "expected_official": 241,
+    "hashes": [
+      "885f485299f43bd862db8875a1e6ca2f767f3091fa2466bbc269acec152ccbb1",
+      "458fbb96ba894a9c915337b144b1251823dc7ce0b799843066fc5eeda99e3d99"
+    ],
+    "id": "mixed6_padded",
+    "software": [
+      241,
+      241
+    ]
+  },
+  {
+    "H": 1000,
+    "O": 2000,
+    "V": 1000,
+    "expected_official": 2,
+    "hashes": [
+      "2577dd0721cee3aea49d9ced542b79b33c0abb19c17f78a397361798ef9a7006",
+      "aa82e64478bac7f068b8fc9e299d567ff838f5e9b98a99b89dd1d3183cad21fc"
+    ],
+    "id": "half_padded",
+    "software": [
+      2,
+      2
+    ]
+  },
+  {
+    "H": 1000,
+    "O": 2003,
+    "V": 1000,
+    "expected_official": 1,
+    "hashes": [
+      "fbe0e72ca5ff18e343ebc36fec6a900cb4dcd82894ed79b7d7df1612493d86d4",
+      "4e3093972135907152dee683c7693132c4d1f71eb8f034d8aa64b4a5f21d66e5"
+    ],
+    "id": "nonintegral_domain",
+    "software": "not in certificate domain"
+  }
+]
