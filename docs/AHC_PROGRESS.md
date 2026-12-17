@@ -2,6 +2,9 @@
 
 ## 2026-12-17：順位比較を優先して3件並行
 
+- **次の3件**：AHC031の配置構造、AHC045の観測済み接続、AHC048の高分解能配合。どれも先に固定比較を行い、基準を通過するまで本番採点は開かない。
+- **AHC031（102位相当、460,317,859,562点）**：日別に室数を変える版を保護。本番2,000件で旧134位相当→102位相当。首位saharan 1,722,250,219,489点。未使用76件で同時間の旧比費用−12.56%。[コード・全件・再現](https://github.com/tokotoko7777/ahc-workspace/tree/research/ahc-playbook/docs/ahc031-flexible-rails)。次は帯ごとの室数変更と異なる配置表現を比較。
+
 - **AHC017（14位相当、1,852,697,050,188点）**：地理帯の4日交換は新規6件で改善なし。現工事下で初めて現れる迂回路の2本交換も、8根の代理評価と全点評価が逆転し不採用。[地理帯と迂回分析](https://github.com/tokotoko7777/ahc-workspace/tree/14f5bbf0e739e667a54109b1bf15da413d691db4/docs/ahc017-regional-bundle-and-detour-width)／[全点の比較](https://github.com/tokotoko7777/ahc-workspace/tree/3caa532f7efdf761ac77771b1ee03a553a113f22/docs/ahc017-conditional-path-packages)。次は候補生成を変える前に、少数根で取りこぼす不満の方向を計測。
 - **AHC030（35位相当、755,011,944,030点）**：共通混入ペアは同費用の別方向2問に負けた。局所掘削との順序比較も該当4点しかなく、差の83%が1点に集中したため不採用。[混入ペア](https://github.com/tokotoko7777/ahc-workspace/tree/43c441c78d0a143f0a7f5f4baf2f19295d632153/docs/ahc030-shared-noise)／[質問順](https://github.com/tokotoko7777/ahc-workspace/tree/43c441c78d0a143f0a7f5f4baf2f19295d632153/docs/ahc030-fixed-action-order)。次は観測後の候補刈り込みで積集合の問い合わせ費を抑えられるかを調べる。
 - **AHC023（52位相当、1,614,347,600点）**：固定作物の共同選択も、空の盤面からの全季節DPも採用せず030へ。全季節DPは小さな反例で固定木を上回ったが、実盤面の候補数が大きすぎる。[固定作物の切断証明](https://github.com/tokotoko7777/ahc-workspace/tree/ce9128003aaddb9d51bf9f548a4b509b2e4d4899/docs/ahc023-separator-catalogue)／[全季節DP](https://github.com/tokotoko7777/ahc-workspace/tree/53d3f867955cb031bf85240111beedd1ff833cb4/docs/ahc023-seasonal-frontier)。
