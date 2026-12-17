@@ -1,0 +1,385 @@
+stage/K4_LIFT_PROTOCOL.md: OK
+stage/k4_lift.inc: OK
+stage/mk_k4_lift.py: OK
+stage/run_k4_lift.py: OK
+stage/k4_lift_gate.py: OK
+stage/run_k4_lift.sh: OK
+stage/strip_path.hpp: OK
+stage/tetra48.hpp: OK
+stage/replay.py: OK
+stage/render_replay.py: OK
+run/render_only.cpp: OK
+run/k4_lift.cpp: OK
+bin/render_only: OK
+bin/k4_lift: OK
+official/tools/target/release/gen: OK
+official/tools/target/release/vis: OK
+run/k4-lift-nat/meta.csv: OK
+run/k4-lift-short/meta.csv: OK
+run/k4-lift-expensive/meta.csv: OK
+k4-lift-nat.0000.A 304649 2.3062 304649 -1 -1 0
+k4-lift-nat.0000.B 304649 2.3022 304649 828922 779845 0
+k4-lift-nat.0000.C 304649 2.3075 304649 828922 779845 0
+k4-lift-nat.0000.D 304649 2.3019 304649 828922 779845 0
+k4-lift-short.0000.B 178844 2.3017 178844 1589456 1581673 0
+k4-lift-short.0000.C 178844 2.3026 178844 1589456 1581673 0
+k4-lift-short.0000.D 178844 2.2996 178844 1589456 1581673 0
+k4-lift-short.0000.A 178844 2.2996 178844 -1 -1 0
+k4-lift-expensive.0000.C 412703 2.3125 412703 968422 894516 0
+k4-lift-expensive.0000.D 412703 2.3135 412703 968422 894516 0
+k4-lift-expensive.0000.A 412703 2.316 412703 -1 -1 0
+k4-lift-expensive.0000.B 412703 2.3182 412703 968422 894516 0
+k4-lift-nat.0001.D 166912 2.3096 166912 493440 460060 0
+k4-lift-nat.0001.A 166912 2.3104 166912 -1 -1 0
+k4-lift-nat.0001.B 166912 2.3104 166912 493440 460060 0
+k4-lift-nat.0001.C 166912 2.3142 166912 493440 460060 0
+k4-lift-short.0001.A 253074 2.3351 253074 -1 -1 0
+k4-lift-short.0001.B 253074 2.3232 253074 2376498 2367012 0
+k4-lift-short.0001.C 253074 2.3234 253074 2376498 2367012 0
+k4-lift-short.0001.D 253074 2.3216 253074 2376498 2367012 0
+k4-lift-expensive.0001.B 253222 2.3486 253222 589169 563397 0
+k4-lift-expensive.0001.C 253222 2.3412 253222 589169 563397 0
+k4-lift-expensive.0001.D 253222 2.3392 253222 589169 563397 0
+k4-lift-expensive.0001.A 253222 2.3393 253222 -1 -1 0
+k4-lift-nat.0002.C 181717 2.3195 181717 810735 792559 0
+k4-lift-nat.0002.D 181717 2.3102 181717 810735 792559 0
+k4-lift-nat.0002.A 181717 2.3054 181717 -1 -1 0
+k4-lift-nat.0002.B 181717 2.3088 181717 810735 792559 0
+k4-lift-short.0002.D 212174 2.2992 212174 1939051 1929629 0
+k4-lift-short.0002.A 212174 2.2992 212174 -1 -1 0
+k4-lift-short.0002.B 212174 2.3014 212174 1939051 1929629 0
+k4-lift-short.0002.C 212174 2.3006 212174 1939051 1929629 0
+k4-lift-expensive.0002.A 283599 2.3184 283599 -1 -1 0
+k4-lift-expensive.0002.B 283599 2.3188 283599 1289212 1267487 0
+k4-lift-expensive.0002.C 283599 2.316 283599 1289212 1267487 0
+k4-lift-expensive.0002.D 283599 2.3213 283599 1289212 1267487 0
+k4-lift-nat.0003.B 134224 2.3045 134224 475121 442784 0
+k4-lift-nat.0003.C 134224 2.3018 134224 475121 442784 0
+k4-lift-nat.0003.D 134224 2.3277 134224 475121 442784 0
+k4-lift-nat.0003.A 134224 2.3121 134224 -1 -1 0
+k4-lift-nat.0004.C 170706 2.3213 170706 476643 456194 0
+k4-lift-nat.0004.D 170706 2.3653 170706 476643 456194 0
+k4-lift-nat.0004.A 170706 2.3081 170706 -1 -1 0
+k4-lift-nat.0004.B 170706 2.3139 170706 476643 456194 0
+k4-lift-nat.0005.D 216575 2.3085 216575 695004 643854 0
+k4-lift-nat.0005.A 216575 2.305 216575 -1 -1 0
+k4-lift-nat.0005.B 216575 2.3022 216575 695004 643854 0
+k4-lift-nat.0005.C 216575 2.3043 216575 695004 643854 0
+{
+  "arms": {
+    "C": {
+      "against": {
+        "A": {
+          "full": {
+            "base": 2768399,
+            "gain": 0,
+            "losses": 0,
+            "max_excluded": 0,
+            "pct": 0.0,
+            "ties": 12,
+            "trial": 2768399,
+            "wins": 0,
+            "worst_case": "k4-lift-nat.0000",
+            "worst_pct": 0
+          },
+          "groups": {
+            "expensive": {
+              "base": 949524,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 949524,
+              "wins": 0,
+              "worst_case": "k4-lift-expensive.0000",
+              "worst_pct": 0
+            },
+            "nat": {
+              "base": 1174783,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 6,
+              "trial": 1174783,
+              "wins": 0,
+              "worst_case": "k4-lift-nat.0000",
+              "worst_pct": 0
+            },
+            "short": {
+              "base": 644092,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 644092,
+              "wins": 0,
+              "worst_case": "k4-lift-short.0000",
+              "worst_pct": 0
+            }
+          },
+          "passed": false
+        },
+        "B": {
+          "full": {
+            "base": 2768399,
+            "gain": 0,
+            "losses": 0,
+            "max_excluded": 0,
+            "pct": 0.0,
+            "ties": 12,
+            "trial": 2768399,
+            "wins": 0,
+            "worst_case": "k4-lift-nat.0000",
+            "worst_pct": 0
+          },
+          "groups": {
+            "expensive": {
+              "base": 949524,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 949524,
+              "wins": 0,
+              "worst_case": "k4-lift-expensive.0000",
+              "worst_pct": 0
+            },
+            "nat": {
+              "base": 1174783,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 6,
+              "trial": 1174783,
+              "wins": 0,
+              "worst_case": "k4-lift-nat.0000",
+              "worst_pct": 0
+            },
+            "short": {
+              "base": 644092,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 644092,
+              "wins": 0,
+              "worst_case": "k4-lift-short.0000",
+              "worst_pct": 0
+            }
+          },
+          "passed": false
+        }
+      },
+      "pass_basic": false
+    },
+    "D": {
+      "against": {
+        "A": {
+          "full": {
+            "base": 2768399,
+            "gain": 0,
+            "losses": 0,
+            "max_excluded": 0,
+            "pct": 0.0,
+            "ties": 12,
+            "trial": 2768399,
+            "wins": 0,
+            "worst_case": "k4-lift-nat.0000",
+            "worst_pct": 0
+          },
+          "groups": {
+            "expensive": {
+              "base": 949524,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 949524,
+              "wins": 0,
+              "worst_case": "k4-lift-expensive.0000",
+              "worst_pct": 0
+            },
+            "nat": {
+              "base": 1174783,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 6,
+              "trial": 1174783,
+              "wins": 0,
+              "worst_case": "k4-lift-nat.0000",
+              "worst_pct": 0
+            },
+            "short": {
+              "base": 644092,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 644092,
+              "wins": 0,
+              "worst_case": "k4-lift-short.0000",
+              "worst_pct": 0
+            }
+          },
+          "passed": false
+        },
+        "B": {
+          "full": {
+            "base": 2768399,
+            "gain": 0,
+            "losses": 0,
+            "max_excluded": 0,
+            "pct": 0.0,
+            "ties": 12,
+            "trial": 2768399,
+            "wins": 0,
+            "worst_case": "k4-lift-nat.0000",
+            "worst_pct": 0
+          },
+          "groups": {
+            "expensive": {
+              "base": 949524,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 949524,
+              "wins": 0,
+              "worst_case": "k4-lift-expensive.0000",
+              "worst_pct": 0
+            },
+            "nat": {
+              "base": 1174783,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 6,
+              "trial": 1174783,
+              "wins": 0,
+              "worst_case": "k4-lift-nat.0000",
+              "worst_pct": 0
+            },
+            "short": {
+              "base": 644092,
+              "gain": 0,
+              "losses": 0,
+              "max_excluded": 0,
+              "pct": 0.0,
+              "ties": 3,
+              "trial": 644092,
+              "wins": 0,
+              "worst_case": "k4-lift-short.0000",
+              "worst_pct": 0
+            }
+          },
+          "passed": false
+        }
+      },
+      "pass_basic": false
+    }
+  },
+  "b_vs_a": {
+    "base": 2768399,
+    "gain": 0,
+    "losses": 0,
+    "max_excluded": 0,
+    "pct": 0.0,
+    "ties": 12,
+    "trial": 2768399,
+    "wins": 0,
+    "worst_case": "k4-lift-nat.0000",
+    "worst_pct": 0
+  },
+  "budget_pass": true,
+  "d_same_run": {
+    "better": 0,
+    "coarse": 2768399,
+    "delta": 0,
+    "fine": 2768399
+  },
+  "d_vs_c": {
+    "base": 2768399,
+    "gain": 0,
+    "losses": 0,
+    "max_excluded": 0,
+    "pct": 0.0,
+    "ties": 12,
+    "trial": 2768399,
+    "wins": 0,
+    "worst_case": "k4-lift-nat.0000",
+    "worst_pct": 0
+  },
+  "max_wall_pass": true,
+  "modes": {
+    "A": {
+      "chosen": 0,
+      "complete": 0,
+      "finite": 0,
+      "integer": 2768399,
+      "max_build_us": 0,
+      "max_complete": 0,
+      "median_wall": 2.3092516805,
+      "min_complete": 0,
+      "total_ops": 25168,
+      "total_pours": 13034,
+      "total_score": 2768399,
+      "worst_wall": 2.339261092
+    },
+    "B": {
+      "chosen": 0,
+      "complete": 12,
+      "finite": 12,
+      "integer": 2768399,
+      "max_build_us": 9788,
+      "max_complete": 1000,
+      "median_wall": 2.309605571,
+      "min_complete": 1000,
+      "total_ops": 25168,
+      "total_pours": 13034,
+      "total_score": 2768399,
+      "worst_wall": 2.3486070700000004
+    },
+    "C": {
+      "chosen": 0,
+      "complete": 12,
+      "finite": 12,
+      "integer": 2768399,
+      "max_build_us": 10587,
+      "max_complete": 1000,
+      "median_wall": 2.3133429450000005,
+      "min_complete": 1000,
+      "total_ops": 25168,
+      "total_pours": 13034,
+      "total_score": 2768399,
+      "worst_wall": 2.341247232
+    },
+    "D": {
+      "chosen": 0,
+      "complete": 12,
+      "finite": 12,
+      "integer": 2768399,
+      "max_build_us": 12072,
+      "max_complete": 1000,
+      "median_wall": 2.3118477815,
+      "min_complete": 1000,
+      "total_ops": 25168,
+      "total_pours": 13034,
+      "total_score": 2768399,
+      "worst_wall": 2.365341575
+    }
+  },
+  "rows": 48,
+  "selected": "none"
+}
