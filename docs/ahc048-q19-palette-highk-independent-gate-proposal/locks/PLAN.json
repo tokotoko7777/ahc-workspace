@@ -1,0 +1,89 @@
+{
+  "status": "proposal only; no seed generation, runs, timing, or official 2000 access",
+  "cohort": {
+    "K": [
+      19,
+      20
+    ],
+    "H": 1000,
+    "default_generator_only": true,
+    "min_T": 14005,
+    "D_bins": [
+      [
+        10,
+        99
+      ],
+      [
+        100,
+        999
+      ],
+      [
+        1000,
+        10000
+      ]
+    ],
+    "per_K_D": 6,
+    "rows": 36,
+    "K18": "excluded from main; optional separate later predeclared 18 cases (D bins x6)",
+    "seed_stream": "LE64(first 8 bytes of SHA256(ASCII AHC048:static17-highk-long:independent:v1\\x00 || LE64(i)))",
+    "metadata_blocks": [
+      512,
+      1024,
+      1536,
+      2048
+    ],
+    "freeze_selected_before_case_solver": true,
+    "D_only_for_stratification": true
+  },
+  "arms": [
+    {
+      "name": "A",
+      "version": "protected completed no-argument C++ submission from 106-equivalent run",
+      "reuse_prior_judge": "none for these new cases",
+      "solver_cpu": 3,
+      "solver_wall": 5,
+      "physical": "native"
+    },
+    {
+      "name": "A2",
+      "version": "frequency-fixed static17, same exact full-palette nearest and tie",
+      "solver_cpu": "shared single frozen palette invocation with B",
+      "physical": "q19,20 mixed lanes"
+    },
+    {
+      "name": "B",
+      "version": "all admissible static 17 masks; minimize rounded colour plus exact material on per-target nearest recipes",
+      "solver_cpu": 12,
+      "solver_wall": 22,
+      "mode": "masked-kd/per-mask",
+      "physical": "q19,20 mixed lanes"
+    }
+  ],
+  "q19_B_and_A2_physical_render_cpu_limit": 3,
+  "independent_and_official_cpu_limit_each": 3,
+  "physical_each_wall_limit": 8,
+  "per_case_child_cpu_bound": 39,
+  "per_case_individual_child_wall_sum_bound": 91,
+  "batches": 6,
+  "strata_per_batch": 6,
+  "outer_batch_wall_limit": 260,
+  "outer_batch_force_kill_grace": 4,
+  "dedicated_affinity": [
+    6
+  ],
+  "per_batch_child_cpu_bound": 234,
+  "whole_suite_child_cpu_bound": 1404,
+  "gen_child_cpu_limit_if_approved": 8,
+  "gen_child_wall_limit_if_approved": 20,
+  "gen_child_count_bound_if_approved": 4,
+  "physical_board_legal_required_all_three_arms": true,
+  "gate": {
+    "full_case_rows": 36,
+    "no_missing_timeout_or_judge_disagreement": true,
+    "B_not_worse_for_each_case_vs_A_and_A2": true,
+    "strict_gain_in_both_K_values_vs_both": true,
+    "raw_and_normalized_gain_still_strict_after_dropping_own_largest_gain_vs_both": true,
+    "no_posthoc_portfolio_counted_as_pass": true,
+    "passing_is_quality_only_not_speed_rank_or_deployment": true
+  }
+}
