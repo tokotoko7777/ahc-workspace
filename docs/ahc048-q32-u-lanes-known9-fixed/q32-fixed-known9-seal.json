@@ -1,0 +1,354 @@
+{
+  "arm_order": [
+    "K0-T1-D0_Q16",
+    "K0-T1-D0_Q32",
+    "K0-T1-D1_Q32",
+    "K0-T1-D1_Q16",
+    "K0-T1-D2_Q16",
+    "K0-T1-D2_Q32",
+    "K1-T1-D0_Q32",
+    "K1-T1-D0_Q16",
+    "K1-T1-D1_Q16",
+    "K1-T1-D1_Q32",
+    "K1-T1-D2_Q32",
+    "K1-T1-D2_Q16",
+    "K2-T1-D0_Q16",
+    "K2-T1-D0_Q32",
+    "K2-T1-D1_Q32",
+    "K2-T1-D1_Q16",
+    "K2-T1-D2_Q16",
+    "K2-T1-D2_Q32"
+  ],
+  "baseline": "same U/no-wrap greedy even Q16; old 106 is context and current 105 longT is not rerun",
+  "case_rows": [
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 56573,
+        "cost": 56741,
+        "error": 56572,
+        "extra_pours": 7,
+        "material": 168,
+        "ops": 12240,
+        "out_sha": "811d502d5b5f9424daa5700c626053213344ab2eb1f1f9813073479113b44cc3",
+        "pours": 1007,
+        "spare_ops": 14937,
+        "status": "official+bfs+bits"
+      },
+      "D": 24,
+      "H": 1000,
+      "K": 16,
+      "N": 20,
+      "T": 27177,
+      "different_prior_q16_renderer_not_a_control": 80314,
+      "id": "K0-T1-D0",
+      "input_file": "frozen/cases/K0-T1-D0.txt",
+      "input_sha": "9e6b55742536979b9d6872d1ff0bf11c4547d254df7a4366cc0badcd9089e09e",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        9944,
+        9944
+      ],
+      "seed": 4340549275767951984
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 55330,
+        "cost": 60766,
+        "error": 55329,
+        "extra_pours": 9,
+        "material": 5436,
+        "ops": 12120,
+        "out_sha": "29ae579dd057af8a74d2bfea365a1a4c9430d6494ffef1e0004ea2dda7c22cfd",
+        "pours": 1009,
+        "spare_ops": 15867,
+        "status": "official+bfs+bits"
+      },
+      "D": 604,
+      "H": 1000,
+      "K": 16,
+      "N": 20,
+      "T": 27987,
+      "different_prior_q16_renderer_not_a_control": 77808,
+      "id": "K0-T1-D1",
+      "input_file": "frozen/cases/K0-T1-D1.txt",
+      "input_sha": "38b11bf376dd07e32c59e72ee5a09858fa4b90a93d127eae8f24844448cd330d",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        9316,
+        9316
+      ],
+      "seed": 12896932571456487132
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 96547,
+        "cost": 117855,
+        "error": 96546,
+        "extra_pours": 4,
+        "material": 21308,
+        "ops": 10806,
+        "out_sha": "0646d20dc4841e760fd460166f3b62d2129d5f7803f06f2bbde4854335742bb2",
+        "pours": 1004,
+        "spare_ops": 14141,
+        "status": "official+bfs+bits"
+      },
+      "D": 5327,
+      "H": 1000,
+      "K": 15,
+      "N": 20,
+      "T": 24947,
+      "different_prior_q16_renderer_not_a_control": 117837,
+      "id": "K0-T1-D2",
+      "input_file": "frozen/cases/K0-T1-D2.txt",
+      "input_sha": "8792584545268438973f5b9e3a361898af139ea4272d19bde8868a3cb87939e2",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        11179,
+        11179
+      ],
+      "seed": 14466425181038816376
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 50708,
+        "cost": 50799,
+        "error": 50707,
+        "extra_pours": 7,
+        "material": 91,
+        "ops": 12319,
+        "out_sha": "c1acb3d4ef45abc1584ef86f5861d2509806fe9995808c07deb7ad2e355e7a4c",
+        "pours": 1007,
+        "spare_ops": 15542,
+        "status": "official+bfs+bits"
+      },
+      "D": 13,
+      "H": 1000,
+      "K": 17,
+      "N": 20,
+      "T": 27861,
+      "different_prior_q16_renderer_not_a_control": 71769,
+      "id": "K1-T1-D0",
+      "input_file": "frozen/cases/K1-T1-D0.txt",
+      "input_sha": "0de5300d895d3d2f3024460be57e778f98167eaf363fb3c5075fcac80a341a6e",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        8253,
+        8253
+      ],
+      "seed": 8461571215200294967
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 50444,
+        "cost": 52922,
+        "error": 50443,
+        "extra_pours": 7,
+        "material": 2478,
+        "ops": 12317,
+        "out_sha": "94a225cd3c9ba64e4c94289cedf9a485e4678b2d11e05374e486838a64eba6a6",
+        "pours": 1007,
+        "spare_ops": 16975,
+        "status": "official+bfs+bits"
+      },
+      "D": 354,
+      "H": 1000,
+      "K": 17,
+      "N": 20,
+      "T": 29292,
+      "different_prior_q16_renderer_not_a_control": 76812,
+      "id": "K1-T1-D1",
+      "input_file": "frozen/cases/K1-T1-D1.txt",
+      "input_sha": "d730df1e7359ed265f5479572f8206bc8d9fb2a554b452c21e647d55a2308dee",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        7554,
+        7554
+      ],
+      "seed": 14247329636346132794
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 42289,
+        "cost": 53557,
+        "error": 42288,
+        "extra_pours": 6,
+        "material": 11268,
+        "ops": 12378,
+        "out_sha": "fb10f81b0b496eeae599b97f8384bcbccd48e7f08246057bb91e4c11dcb8ad99",
+        "pours": 1006,
+        "spare_ops": 28221,
+        "status": "official+bfs+bits"
+      },
+      "D": 1878,
+      "H": 1000,
+      "K": 18,
+      "N": 20,
+      "T": 40599,
+      "different_prior_q16_renderer_not_a_control": 82975,
+      "id": "K1-T1-D2",
+      "input_file": "frozen/cases/K1-T1-D2.txt",
+      "input_sha": "cefd028fb34853d0cd84ecbb495d1064968b9e236508c0b5b877468f377ddc52",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        5753,
+        5753
+      ],
+      "seed": 12175548578381317315
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 37663,
+        "cost": 37754,
+        "error": 37662,
+        "extra_pours": 7,
+        "material": 91,
+        "ops": 12648,
+        "out_sha": "42995c22859c57fc7edde685ff05f898b2bfe66a588fcbe79a051ac9ff8f8c77",
+        "pours": 1007,
+        "spare_ops": 15242,
+        "status": "official+bfs+bits"
+      },
+      "D": 13,
+      "H": 1000,
+      "K": 20,
+      "N": 20,
+      "T": 27890,
+      "different_prior_q16_renderer_not_a_control": 67047,
+      "id": "K2-T1-D0",
+      "input_file": "frozen/cases/K2-T1-D0.txt",
+      "input_sha": "e92ce82deab40f4bd418f1bf781d27f889eb4fe0facc8465145d4377f2e09218",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        5743,
+        5743
+      ],
+      "seed": 16867039421376950377
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 35281,
+        "cost": 36471,
+        "error": 35280,
+        "extra_pours": 7,
+        "material": 1190,
+        "ops": 12500,
+        "out_sha": "3ea75318194df2e4a6446352fa8aae69aa14265f340d33ac629b40f69c142de8",
+        "pours": 1007,
+        "spare_ops": 36635,
+        "status": "official+bfs+bits"
+      },
+      "D": 170,
+      "H": 1000,
+      "K": 20,
+      "N": 20,
+      "T": 49135,
+      "different_prior_q16_renderer_not_a_control": 60335,
+      "id": "K2-T1-D1",
+      "input_file": "frozen/cases/K2-T1-D1.txt",
+      "input_sha": "4af983fd7aa70c60b00f5602d9c4f629ef8871b9dfd4cd513482b10984282f8a",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        4341,
+        4341
+      ],
+      "seed": 8915285607735075576
+    },
+    {
+      "106_capture_not_remeasured": {
+        "color_only": 37162,
+        "cost": 48178,
+        "error": 37161,
+        "extra_pours": 9,
+        "material": 11016,
+        "ops": 12426,
+        "out_sha": "5cdf18a59f5d275a241d959fcff7919f785df17f94f8cb0c26d8dbdb6427f834",
+        "pours": 1009,
+        "spare_ops": 22065,
+        "status": "official+bfs+bits"
+      },
+      "D": 1224,
+      "H": 1000,
+      "K": 19,
+      "N": 20,
+      "T": 34491,
+      "different_prior_q16_renderer_not_a_control": 71923,
+      "id": "K2-T1-D2",
+      "input_file": "frozen/cases/K2-T1-D2.txt",
+      "input_sha": "7f029b7fbc4d5334fb6b094a4b826fd202c447ca80c680d330b37c130c84f5aa",
+      "prior_ideal_four_cost": [
+        1,
+        1
+      ],
+      "prior_ideal_three_cost": [
+        5319,
+        5319
+      ],
+      "seed": 10083112573135897312
+    }
+  ],
+  "cpu": 7,
+  "engine_operational_stop_seconds": 25,
+  "engine_processes": 1,
+  "error_enclosure_root_scale": 1000000000000,
+  "fixed_limits": [
+    -1,
+    -1,
+    -1
+  ],
+  "label": "fixed-work mechanism only; all nine reused, no acceptance or rank",
+  "legacy_solver_processes": 0,
+  "native_artificial_streams": {
+    "nearest": "aebe22cb2a3bbb26559c4a7752d2bcaa82c52c0182db68a90dfc5055cff0fc07",
+    "study": "c4a5405b1ce4f12f2319134cb7edfbd2f035e8ba9f5dc6c09595f7ff48544e13",
+    "tapes": "c00bde664e42ed37048732090ddf0e8cccf26a1e0be04b226ed134efb81dec7a"
+  },
+  "official_local_vis_processes_max": 18,
+  "one_vis_operational_stop_seconds": 5,
+  "pins": {
+    "eval": {
+      "bin/official-vis": "8be0b5885eb0a13bf7114f5d2e0b0f84e62632b312a7fe16a06b2a5c5b02a102",
+      "src/replay.py": "da25a67c84c62bda7ee7a588f757b444f2a16fd96201b7735026128a509a1906",
+      "src/replay_bits.py": "b9c87c7cf32b2d0ad7bd878658cada6324e5021afa277b7a5de2e567ae7b157e"
+    },
+    "known_geometry": {
+      "known9-metadata.json": "9ca9c2a91b7a702a14a78583dfa78610ee0645291aea217c2f692bfafebef27b",
+      "run/report.json": "59dcfd9259830f3e338f04eafb1ad02dd1f4fca624c4309d1a5ef5e50d16c3dd"
+    },
+    "native": {
+      "native.log": "586adf55d6eca62e55746dcf0a446a87ba20a7a6c2d72e92c04f55fa96bf5e5b",
+      "q32_u_physical.py": "fc2f4625a76db7ea7ddaf5ec647364595b190984bb8de18247e5cd52b41e26b0",
+      "q32_u_port": "774187ad71001ec2881d3f75a2f7c0fc89e53837a732d9825a431274d39eb688",
+      "q32_u_port.cpp": "ab1223d1a68267503a3935639d9ca3e471f693444205e6d62ef731c6f15668eb"
+    },
+    "pilot": {
+      "frozen/manifest.json": "4feade25c1ebfc5d97cf143c486e106c4010a7a48e77cca04ab6fee31d312ee1",
+      "incumbent/frozen-capture.json": "1d8eef5c31a9abbded45f9a0ba9de600a5b6ca80678abdc119e5d74aa5a916e4",
+      "paired/cases.csv": "c53edb15212fa5e834d225fd7884733a4d24e8b0b392f688ef3b539e5bb9b930"
+    }
+  },
+  "version": 1
+}
