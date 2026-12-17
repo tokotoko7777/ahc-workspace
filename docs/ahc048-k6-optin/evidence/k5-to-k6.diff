@@ -1,0 +1,308 @@
+--- k5_frozen.cpp
++++ k6_optin_single.cpp
+@@ -2437,6 +2437,277 @@
+ }
+ } // namespace k5pilot48
+ 
++#include <bits/stdc++.h>
++namespace k6 {
++using namespace std;
++using I=int64_t;using J=__int128_t;
++using V=array<I,3>;using W=array<int,6>;using T=array<V,6>;
++struct Ans{I e=numeric_limits<I>::max();W w{}; friend bool operator==(Ans,Ans)=default;};
++struct PlaneLog {uint64_t outer=0,slab=0,slab_kept=0,root=0,z=0,line=0,line_eval=0,points=0;};
++struct TreeLog {uint64_t boxes=0,cut=0,points=0;};
++inline V minusv(V a,V b){for(int d=0;d<3;++d)a[d]-=b[d];return a;}
++inline V madd(V a,V b,I w){for(int d=0;d<3;++d)a[d]+=w*b[d];return a;}
++inline V mul(V a,I x){for(auto& y:a)y*=x;return a;}
++inline I dot(V a,V b){I c=0;for(int i=0;i<3;++i)c+=a[i]*b[i];return c;}
++inline J dotJ(V a,V b){J c=0;for(int i=0;i<3;++i)c+=J(a[i])*b[i];return c;}
++inline V cross(V a,V b){return {a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};}
++inline I err(V r){return dot(r,r);}
++inline void offer(Ans& a,I e,W w){if(e<a.e||(e==a.e&&w>a.w))a={e,w};}
++inline Ans initial(const T& t,V g,int q){
++    Ans a;
++    for(int i=0;i<6;++i){W w{};w[i]=q;offer(a,err(mul(minusv(t[i],g),q)),w);}
++    return a;
++}
++inline I check(const T& t,V g,int q,W w){
++    V d=mul(g,-q);int n=0;
++    for(int i=0;i<6;++i){assert(w[i]>=0);n+=w[i];d=madd(d,t[i],w[i]);}
++    assert(n==q);return err(d);
++}
++template<class Z>int round_clamp(Z n,Z d,int m){
++    assert(d>0&&m>=0);
++    if(n<=0)return 0;
++    if(n>=d*m)return m;
++    return int(n/d+(2*(n%d)>=d));
++}
++inline I floordiv(I n,I d){assert(d>0);return n/d-(n%d<0);}
++inline I ceildiv(I n,I d){return -floordiv(-n,d);}
++inline I floor_sqrt(J x){
++    assert(x>=0);I m=I(sqrtl(static_cast<long double>(x)));
++    while(J(m)*m>x)--m;
++    while(J(m+1)*(m+1)<=x)++m;
++    return m;
++}
++struct Axis{
++    int ia,ib,iz,il,iu,im;
++    V a,b,z,l,u,n,ln; // Outer ia,ib,iz, inner il,iu,im; iu < im for last tie.
++    I na,nb,nz,uu,lu;
++    J nn,LL;
++};
++inline Axis prepare_plane(const T& t){
++    long double peak=-1., secondary=-1.;
++    Axis out{};
++    for(int i=0;i<6;++i)for(int j=i+1;j<6;++j)for(int k=j+1;k<6;++k){
++        array<int,3> in={i,j,k},other{};
++        for(int h=0,z=0;h<6;++h)if(h!=i&&h!=j&&h!=k)other[z++]=h;
++        for(int ii=0;ii<3;++ii){
++            int l=in[ii],u=in[(ii+1)%3],m=in[(ii+2)%3];if(u>m)swap(u,m);
++            const V vl=minusv(t[l],t[m]),vu=minusv(t[u],t[m]),n=cross(vl,vu);
++            const J nn=dotJ(n,n);const I uu=dot(vu,vu);
++            for(int zz=0;zz<3;++zz){
++                int z=other[zz],a=other[(zz+1)%3],b=other[(zz+2)%3];if(a>b)swap(a,b);
++                const V va=minusv(t[a],t[m]),vb=minusv(t[b],t[m]),vz=minusv(t[z],t[m]);
++                const I na=dot(n,va),nb=dot(n,vb),nz=dot(n,vz);
++                const long double p=nn>0?static_cast<long double>(nz)*nz/static_cast<long double>(nn):0.L;
++                const long double s=static_cast<long double>(nn)+uu;
++                if(p>peak||(p==peak&&s>secondary)){
++                    peak=p;secondary=s;out={a,b,z,l,u,m,va,vb,vz,vl,vu,n,n,na,nb,nz,uu,dot(vl,vu),nn,nn};
++                }
++            }
++        }
++    }
++    return out;
++}
++inline uint64_t charge(const PlaneLog& l){return l.outer+l.z+l.line_eval+l.points;}
++template<class Continue>
++optional<Ans> plane_guarded(const T& t,const Axis& h,V g,int q,PlaneLog& log,Continue keep){
++    if(!keep(log))return nullopt;
++    assert(1<=q&&q<=30);
++    auto best=initial(t,g,q);
++    const V d=mul(minusv(t[h.im],g),q);
++    I plane_best=-1,width=0;
++    const I nd=dot(h.n,d);
++    for(int x=0;x<=q;++x){
++        const V dx=madd(d,h.a,x);const I n0=nd+h.na*x;
++        for(int y=0;y<=q-x;++y){
++            if(!(log.outer&15U)&&!keep(log))return nullopt;
++            ++log.outer;
++            const int r=q-x-y;
++            int lo=0,hi=r;
++            if(h.nn){
++                ++log.slab;
++                if(plane_best!=best.e){plane_best=best.e;width=floor_sqrt(J(plane_best)*h.nn);++log.root;}
++                I c=n0+h.nb*y,s=h.nz;
++                if(s<0){c=-c;s=-s;}
++                if(!s){
++                    if(c< -width||c>width)continue;
++                }else{
++                    const I a=max<I>(0,ceildiv(-width-c,s)),b=min<I>(r,floordiv(width-c,s));
++                    if(a>b)continue;
++                    lo=int(a);hi=int(b);
++                }
++            }
++            log.slab_kept+=hi-lo+1;
++            const V dy=madd(dx,h.b,y);
++            V dz=madd(dy,h.z,lo);
++            for(int z=lo;z<=hi;++z,dz=madd(dz,h.z,1)){
++                ++log.z;
++                const int left=r-z;
++                int a=0,b=left;
++                if(h.uu){
++                    ++log.line;
++                    const V cr=cross(dz,h.u);
++                    const J f0=dotJ(cr,cr),f1=dotJ(cr,h.ln),limit=J(best.e)*h.uu;
++                    auto F=[&](int v){++log.line_eval;return (h.LL*v+2*f1)*v+f0;};
++                    if(h.LL==0){if(F(0)>limit)continue;}
++                    else{
++                        const int c=round_clamp(-f1,h.LL,left);
++                        if(F(c)>limit)continue;
++                        if(a<c&&F(a)>limit){int x0=a,x1=c;while(x1-x0>1){int k=(x0+x1)/2;if(F(k)<=limit)x1=k;else x0=k;}a=x1;}
++                        if(c<b&&F(b)>limit){int x0=c,x1=b;while(x1-x0>1){int k=(x0+x1)/2;if(F(k)<=limit)x0=k;else x1=k;}b=x0;}
++                    }
++                }
++                auto dl=madd(dz,h.l,a);I num=-dot(dl,h.u);
++                for(int l=a;l<=b;++l,dl=madd(dl,h.l,1),num-=h.lu){
++                    ++log.points;
++                    const int L=left-l;
++                    const int u=h.uu?round_clamp(num,h.uu,L):L;
++                    const V v=madd(dl,h.u,u);
++                    W w{};w[h.ia]=x;w[h.ib]=y;w[h.iz]=z;w[h.il]=l;w[h.iu]=u;w[h.im]=L-u;
++                    offer(best,err(v),w);
++                }
++            }
++        }
++    }
++    if(!keep(log))return nullopt;
++    assert(best.e==check(t,g,q,best.w));
++    return best;
++}
++} // namespace k6
++
++// q30 older legitimate primary exact kernel/body: AHC048 K6 research.
++// No other mode calls this namespace's construction function.
++namespace k6pilot48 {
++using namespace std;
++using Clock=chrono::steady_clock;
++constexpr int Q=30,K=6,N=20,H=1000;
++constexpr int LIMIT=k4dual48::sufficient(H,K);
++static_assert(LIMIT==16006);
++inline bool eligible(int n,int k,int h,int t){return n==N&&k==K&&h==H&&t>=LIMIT;}
++
++// For a nonconstant collinear tube set use endpoints only if the orthogonal
++// projection of the goal is outside that segment (including its endpoints).
++// Achieving a scalar endpoint can only use its duplicate tubes; all of the
++// dose goes to the earliest label to preserve the original lexicographic tie.
++struct Endpoints {
++    k6::V anchor{},direction{};
++    k6::I low=0,high=0;
++    int first_low=0,first_high=0;
++    bool line=true,point=true;
++    explicit Endpoints(const k6::T& t):anchor(t[0]){
++        for(int i=1;i<K;++i)if(t[i]!=anchor){direction=k6::minusv(t[i],anchor);point=false;break;}
++        if(point)return;
++        for(int i=0;i<K;++i){
++            const auto v=k6::minusv(t[i],anchor);
++            if(k6::cross(direction,v)!=k6::V{}){line=false;return;}
++            const auto q=k6::dot(v,direction);
++            if(q<low){low=q;first_low=i;}
++            if(q>high){high=q;first_high=i;}
++        }
++    }
++    int pure(k6::V g)const{
++        if(!line)return -1;
++        if(point)return 0;
++        const auto a=k6::dot(k6::minusv(g,anchor),direction);
++        return a<=low?first_low:a>=high?first_high:-1;
++    }
++};
++struct Pick {
++    long long score=LLONG_MAX;
++    int done=0,operations=0,pours=0,wraps=0,shortcuts=0,spine=-1;
++    uint64_t polls=0;
++    string_view stop="before-plan";
++    uint64_t hash=14695981039346656037ULL;
++    k6::PlaneLog work;
++    k4dual48::Plan plan;
++    vector<k6::W> trace;
++};
++inline uint64_t fingerprint(uint64_t r,const k6::Ans& a){
++    r=(r^uint64_t(a.e))*1099511628211ULL;
++    for(int c:a.w)r=(r^uint64_t(c))*1099511628211ULL;
++    return r;
++}
++template<class Solver>
++Pick build(const Solver& s,Clock::time_point cut,bool force,bool trace,
++           uint64_t node_limit=numeric_limits<uint64_t>::max()){
++    assert(eligible(s.n,s.k,s.h,s.t));
++    Pick z;
++    const auto soon=[&](int margin){
++        return !force&&Clock::now()+chrono::milliseconds(margin)>=cut;
++    };
++    if(soon(4)){z.stop="deadline-before-plan";return z;}
++    const auto keep=[&](const k6::PlaneLog& log) {
++        ++z.polls;
++        if(k6::charge(log)>node_limit){z.stop="counter-cap";return false;}
++        if(soon(4)){z.stop="deadline-during-plane";return false;}
++        return true;
++    };
++    k6::T tubes{};
++    const auto convert=[](const auto& x){
++        k6::V v{};for(int j=0;j<3;++j){v[j]=llround(x[j]*100000);assert(0<=v[j]&&v[j]<=100000);}
++        return v;
++    };
++    for(int c=0;c<K;++c)tubes[c]=convert(s.tube[c]);
++    const Endpoints special(tubes);
++    const auto geom=k6::prepare_plane(tubes);
++    vector<path_cross48::Request> recipe;recipe.reserve(H);
++    if(trace)z.trace.reserve(H);
++    long double err=0.L;
++    for(int i=0;i<H;++i){
++        if(soon(4)){z.stop="deadline-before-target";break;}
++        auto g=convert(s.target[i]);
++        k6::Ans a;
++        if(const int c=special.pure(g);c>=0){
++            a.w[c]=Q;a.e=k6::err(k6::mul(k6::minusv(tubes[c],g),Q));++z.shortcuts;
++        }else{
++            auto exact=k6::plane_guarded(tubes,geom,g,Q,z.work,keep);
++            if(!exact)break;
++            a=*exact;
++        }
++        z.hash=fingerprint(z.hash,a);
++        if(trace)z.trace.push_back(a.w);
++        const auto pure=find(a.w.begin(),a.w.end(),Q);
++        if(pure!=a.w.end())recipe.push_back({int(pure-a.w.begin()),vector<int>(K,0)});
++        else recipe.push_back({-1,{a.w.begin(),a.w.end()}});
++        err+=sqrtl(a.e)/(Q*1e5L);
++    }
++    z.done=int(recipe.size());
++    if(z.done!=H)return z;
++    if(soon(3)){z.stop="deadline-before-render";return z;}
++    const auto layout=pathdose48::path_layout(N,2*K,Q,3);
++    if(int(layout.paths.size())!=2*K)return z;
++    const auto stat=path_cross48::size_of(Q,K,recipe);
++    if(stat.ops>LIMIT||stat.ops>s.t||stat.pours>H+5)return z;
++    auto& p=z.plan;
++    p.N=N;p.K=K;p.H=H;p.T=s.t;p.D=s.d;p.q=Q;
++    path_cross48::emit(p,stat,layout,recipe);
++    z.operations=stat.ops;z.pours=stat.pours;z.wraps=stat.wraps;z.spine=layout.spine;
++    if(!soon(0)){
++        z.score=1+1LL*s.d*(stat.pours-H)+llround(1e4L*err);z.stop="complete";
++    }else z.stop="deadline-after-render";
++    return z;
++}
++inline bool select(const Pick& a,int arm,long long old,const string& prefix){
++    assert(arm==1||arm==2);
++    assert(!arm||old<LLONG_MAX); // existing legal fallback, even if this candidate is partial
++    const bool complete=a.score<LLONG_MAX;
++    if(complete&&!prefix.empty()){
++        ofstream os(prefix+".k6.out");assert(os);a.plan.print(os);
++        ofstream rx(prefix+".k6.dose");assert(rx&&a.trace.size()==H);
++        rx<<H<<' '<<Q<<'\n';
++        for(auto w:a.trace){for(int c=0;c<K;++c)rx<<w[c]<<(c+1==K?'\n':' ');}
++    }
++    const bool chosen=arm==2&&complete&&a.score<old;
++    cerr<<"K6PILOT arm "<<arm<<" old "<<old<<" ready "<<complete<<" score "<<a.score
++        <<" done "<<a.done<<" hash "<<a.hash<<" ops "<<a.operations<<" pours "<<a.pours
++        <<" wraps "<<a.wraps<<" shortcuts "<<a.shortcuts<<" spine "<<a.spine
++        <<" outer "<<a.work.outer<<" line "<<a.work.line_eval<<" leaf "<<a.work.points
++        <<" charge "<<k6::charge(a.work)<<" polls "<<a.polls<<" stop "<<a.stop<<" chosen "<<(chosen?Q:0)<<" actual "<<(chosen?a.score:old)<<'\n';
++    if(chosen)a.plan.print(cout);
++    return chosen;
++}
++} // namespace k6pilot48
++
++
+ static void print_fraction(std::ostream& out,const dose48::Plate& p){
+     auto* dst=std::cout.rdbuf(out.rdbuf());p.print();std::cout.rdbuf(dst);
+ }
+@@ -2447,7 +2718,8 @@
+     assert(work>=0);
+     const auto prefix=argc==4?std::string(argv[3]):std::string{};
+     const std::string requested=argc==1?"render":argv[1];
+-    const int k5arm=requested=="k5-shadow"?1:requested=="k5-q19"?2:requested=="k5-portfolio"?3:0;
++    const int k6arm=requested=="k6-shadow"?1:requested=="k6-portfolio"?2:0;
++    const int k5arm=requested=="k5-shadow"?1:requested=="k5-q19"?2:(requested=="k5-portfolio"||k6arm)?3:0;
+     const std::string choice=k5arm?"dual-portfolio":requested;
+     const int dual=choice=="dual-shadow"?1:choice=="dual19"?2:choice=="dual-portfolio"?3:choice=="dual-probe19"?4:choice=="dual-probe38"?5:0;
+     const std::string mode=dual?"render":choice;
+@@ -2472,6 +2744,9 @@
+     std::optional<k5pilot48::Both> k5candidate;
+     if(k5arm&&s.k==5&&s.t>=k5pilot48::LIMIT)
+         k5candidate.emplace(k5pilot48::build(s,start,bool(work)));
++    std::optional<k6pilot48::Pick> k6candidate;
++    if(k6arm&&k6pilot48::eligible(s.n,s.k,s.h,s.t))
++        k6candidate.emplace(k6pilot48::build(s,start+std::chrono::milliseconds(160),bool(work),!prefix.empty()));
+     long long dose_score=LLONG_MAX,proposed=LLONG_MAX;
+     dose48::Plate dose;
+     int legacy_us=0,draw_us=0;
+@@ -2640,6 +2915,7 @@
+         if(select){c.p.print(std::cout);return 0;}
+     }
+     if(k5candidate&&k5pilot48::select(*k5candidate,k5arm,std::min(dose_score,best.absolute)))return 0;
++    if(k6candidate&&k6pilot48::select(*k6candidate,k6arm,std::min(dose_score,best.absolute),prefix))return 0;
+     if(dose_score<best.absolute){
+         dose.print();
+ #ifdef AHC048_DIAGNOSTIC
