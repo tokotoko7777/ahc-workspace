@@ -1,0 +1,195 @@
+stage/K4_DUAL_GUARD_DIAGNOSTIC_PROTOCOL.md: OK
+stage/diagnose_k4_guard_timing.py: OK
+stage/run_k4_guard_diagnostic.sh: OK
+stage/replay.py: OK
+stage/render_replay.py: OK
+run/render_only.cpp: OK
+run/k4_dual.cpp: OK
+bin/render_only: OK
+bin/k4_dual: OK
+official/tools/target/release/vis: OK
+run/k4-dual-hold-short/in/0000.txt: OK
+run/k4-dual-hold48/summary.json: OK
+timed.00.A.00 262271 543 5240348096291003449 2.322 2.3065
+timed.00.A.01 262271 545 5240348096291003449 2.3252 2.2828
+timed.01.A.02 262271 575 5240348096291003449 2.3215 2.306
+timed.01.D.03 262271 584 5240348096291003449 2.3219 2.3075
+timed.02.D.04 262271 571 5240348096291003449 2.3182 2.3037
+timed.02.D.05 262271 566 5240348096291003449 2.3293 2.298
+timed.03.D.06 262271 588 5240348096291003449 2.325 2.3039
+timed.03.A.07 262271 543 5240348096291003449 2.3285 2.2962
+timed.04.D.08 262271 552 5240348096291003449 2.326 2.271
+timed.04.D.09 262271 550 5240348096291003449 2.3204 2.3055
+timed.05.D.10 262271 562 5240348096291003449 2.3192 2.3033
+timed.05.A.11 262271 553 5240348096291003449 2.3165 2.3023
+timed.06.A.12 262271 568 5240348096291003449 2.3167 2.3036
+timed.06.A.13 262271 557 5240348096291003449 2.3253 2.31
+timed.07.A.14 262271 546 5240348096291003449 2.3279 2.3176
+timed.07.D.15 262271 592 5240348096291003449 2.3168 2.3092
+fixed.01.A.16 315302 19 2047326109146388219 0.0659 0.0655
+fixed.01.D.17 315302 19 2047326109146388219 0.065 0.0646
+fixed.12.D.18 315302 30 2047326109146388219 0.0799 0.0795
+fixed.12.A.19 315302 30 2047326109146388219 0.0826 0.0822
+fixed.30.D.20 293811 48 10087863232367670008 0.172 0.1714
+fixed.30.A.21 293811 48 10087863232367670008 0.1758 0.1754
+{
+  "pairs": [
+    {
+      "kind": "AA",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "543",
+        "545"
+      ],
+      "same": true
+    },
+    {
+      "kind": "AD",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "575",
+        "584"
+      ],
+      "same": true
+    },
+    {
+      "kind": "DD",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "571",
+        "566"
+      ],
+      "same": true
+    },
+    {
+      "kind": "DA",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "588",
+        "543"
+      ],
+      "same": true
+    },
+    {
+      "kind": "DD",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "552",
+        "550"
+      ],
+      "same": true
+    },
+    {
+      "kind": "DA",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "562",
+        "553"
+      ],
+      "same": true
+    },
+    {
+      "kind": "AA",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "568",
+        "557"
+      ],
+      "same": true
+    },
+    {
+      "kind": "AD",
+      "work": 0,
+      "score": [
+        262271,
+        262271
+      ],
+      "completed": [
+        "546",
+        "592"
+      ],
+      "same": true
+    },
+    {
+      "kind": "fixed",
+      "work": 1,
+      "score": [
+        315302,
+        315302
+      ],
+      "completed": [
+        "19",
+        "19"
+      ],
+      "same": true
+    },
+    {
+      "kind": "fixed",
+      "work": 12,
+      "score": [
+        315302,
+        315302
+      ],
+      "completed": [
+        "30",
+        "30"
+      ],
+      "same": true
+    },
+    {
+      "kind": "fixed",
+      "work": 30,
+      "score": [
+        293811,
+        293811
+      ],
+      "completed": [
+        "48",
+        "48"
+      ],
+      "same": true
+    }
+  ],
+  "fixed_identical": true,
+  "timed_AA_mismatch": 0,
+  "timed_AD_mismatch": 0,
+  "timed_DD_mismatch": 0,
+  "timed_unique_hashes": {
+    "A": 1,
+    "D": 1
+  },
+  "old_only_scores": [
+    262271
+  ],
+  "protected_portfolio_scores": [
+    262271
+  ]
+}
