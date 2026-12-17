@@ -1,0 +1,11 @@
+# First artificial run, kept as a failed run
+- New genuine lock ID 65040:1222241; pinned CPU8. Lock operations were logged, not timed for comparison.
+- Local staging basename: ahc054-deferred-branch-artificial.zOfJtdOp.
+- Original 4-source SHA256SUMS SHA-256: 95f514d74e20c36b7991f5346c4bd8649769c047e13ea8506dd621fd5ac452de. All 4 passed.
+- Exit 1 at the old_moves equality inside assert_fork. Before that the preceding witness checks ran, but the later independent suite did not complete. No score, time comparison, actual inputs, or Git.
+- Exact original stdout has zero bytes (SHA below); no note needed to represent an empty body. The original local stage and source notes are unchanged. The parent approved a one-line expectation-only change: a mapping can retain a zero-mass LEFT label, while DOWN alone has positive mass.
+- lock.log, SHA-256 1a9233e23a10407cbf7bca6f2be9de8b270b714eab84dcd5f5a3eb7baaf43e73
+- SHA_CHECK.stdout, SHA-256 5f6eedc8f326e143071f9e324fc4f485e463b61428aa4192b1a033c6bed49d54
+- qa.stdout, SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+- qa.stderr, SHA-256 c475069de29935cf9a2f04b9e7da56ed21e9c84c9e29b2bd1ffcb3817055e40b
+- qa.exit, SHA-256 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865

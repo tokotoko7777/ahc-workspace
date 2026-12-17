@@ -1,0 +1,11 @@
+--- qa.v1.py
++++ qa.v2.py
+@@ -254,7 +254,7 @@
+     old_moves,eo,_ = next_move_mass(G,start.public(),start.real,stop.edits,p0)
+     fresh_moves,en,mass = next_move_mass(G,start.public(),start.real,act.edits,p0)
+     assert eo == e_old and en == e_new
+-    assert old_moves == {DOWN:Fraction(1)}      # current latent Q or HR
++    assert old_moves == {DOWN:Fraction(1), L1:Fraction(0)}  # positive DOWN; zero-mass LEFT is retained
+     assert sum(fresh_moves.values()) == 1 and M in fresh_moves
+     assert mass[HR] > Fraction(1,2)
+     assert all(type(w) is Fraction for w in mass.values())
