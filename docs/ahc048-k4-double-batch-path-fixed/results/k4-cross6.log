@@ -1,0 +1,103 @@
+stage/K4_CROSS_FIXED_PROTOCOL.md: OK
+stage/K4_DOUBLE_PATH_IDEA.md: OK
+stage/k4_cross_fixture.cpp: OK
+stage/path_cross48.hpp: OK
+stage/unit_path_cross.cpp: OK
+stage/unit_path.cpp: OK
+stage/check_k4_cross.py: OK
+stage/run_k4_cross.sh: OK
+stage/tetra48.hpp: OK
+stage/strip48.hpp: OK
+stage/strip_path.hpp: OK
+stage/batch_lane.hpp: OK
+stage/replay.py: OK
+stage/render_replay.py: OK
+run/early_solver.cpp: OK
+bin/k4_cross_fixture: OK
+bin/unit_path_cross: OK
+bin/tetra48_tape: OK
+official/tools/target/release/gen: OK
+official/tools/target/release/vis: OK
+run/k4-cross-nat/meta.csv: OK
+run/k4-cross-wide/meta.csv: OK
+run/k4-cross-short/meta.csv: OK
+ledgers 5218, layouts 10436, exact deliveries 41718, wrap chunks 8722, simultaneous wrap requests 195
+k4-cross-nat.0000 [('coarse-single', 687051, 834, 8078, 0), ('coarse-double', 687051, 834, 8078, 0), ('free19', 82906, 1000, 10935, 788), ('free38', 41205, 1000, 11491, 913)]
+k4-cross-nat.0001 [('coarse-single', 674821, 903, 8786, 0), ('coarse-double', 674821, 903, 8786, 0), ('free19', 131101, 999, 11011, 806), ('free38', 64693, 1000, 11465, 890)]
+k4-cross-wide.0000 [('coarse-single', 800800, 889, 8562, 0), ('coarse-double', 800800, 889, 8562, 0), ('free19', 152009, 1000, 11031, 807), ('free38', 72694, 1000, 11512, 900)]
+k4-cross-wide.0001 [('coarse-single', 498462, 920, 8769, 0), ('coarse-double', 498462, 920, 8769, 0), ('free19', 111829, 999, 10965, 818), ('free38', 61708, 999, 11470, 903)]
+k4-cross-short.0000 [('coarse-single', 1086557, 268, 4000, 0), ('coarse-double', 1086557, 268, 4000, 0), ('free19', 938136, 238, 4000, 176), ('free38', 953892, 220, 3995, 185)]
+k4-cross-short.0001 [('coarse-single', 1480122, 269, 4000, 0), ('coarse-double', 1480122, 269, 4000, 0), ('free19', 1300967, 246, 4000, 169), ('free38', 1333257, 223, 3998, 183)]
+{
+  "modes": {
+    "coarse-double": {
+      "color_error": 520.2181218120477,
+      "full_color_error": 61.459240046536664,
+      "full_cost": 652926,
+      "full_feasible": 0,
+      "full_over_cap": 2,
+      "materials": 25626,
+      "max_chunks_per_target": 4,
+      "max_component_diff": 3.3306690738754696e-16,
+      "max_ops": 8786,
+      "mixed": 4083,
+      "ops": 42195,
+      "pours": 6006,
+      "score": 5227813,
+      "walls": 30189,
+      "wraps": 0
+    },
+    "coarse-single": {
+      "color_error": 520.2181218120477,
+      "full_color_error": 61.459240046536664,
+      "full_cost": 652926,
+      "full_feasible": 0,
+      "full_over_cap": 2,
+      "materials": 25626,
+      "max_chunks_per_target": 4,
+      "max_component_diff": 8.881784197001252e-16,
+      "max_ops": 8786,
+      "mixed": 4083,
+      "ops": 42195,
+      "pours": 6006,
+      "score": 5227813,
+      "walls": 30189,
+      "wraps": 0
+    },
+    "free19": {
+      "color_error": 267.86142554690764,
+      "full_color_error": 61.459240046536664,
+      "full_cost": 652926,
+      "full_feasible": 4,
+      "full_over_cap": 2,
+      "materials": 38329,
+      "max_chunks_per_target": 7,
+      "max_component_diff": 4.440892098500626e-16,
+      "max_ops": 11031,
+      "mixed": 4482,
+      "ops": 51942,
+      "pours": 6013,
+      "score": 2716948,
+      "walls": 39929,
+      "wraps": 3564
+    },
+    "free38": {
+      "color_error": 250.17407175305038,
+      "full_color_error": 30.506791694776965,
+      "full_cost": 330825,
+      "full_feasible": 4,
+      "full_over_cap": 2,
+      "materials": 25702,
+      "max_chunks_per_target": 7,
+      "max_component_diff": 1.4155343563970746e-15,
+      "max_ops": 11512,
+      "mixed": 4442,
+      "ops": 53931,
+      "pours": 6009,
+      "score": 2527449,
+      "walls": 41922,
+      "wraps": 3974
+    }
+  },
+  "outputs": 24
+}
