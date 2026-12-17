@@ -2,10 +2,11 @@
 
 ## 2026-12-17：順位比較を優先して3件並行
 
-- **AHC022（184位相当、489,622,993,592点）**：トーラス上の温度配置を分離DFTで高速化。開発8件で旧23,428,303→修復付き29,725,115（誤同定0）、同費用一律に7勝1敗。未使用93件をスコアを見ず固定。旧・同費用・計算影との対照を実行待ち。[公式検証・単一C++23・凍結条件](https://github.com/tokotoko7777/ahc-workspace/tree/08eb1a6fdecb770836314cdc195d983773ddd632/docs/ahc022-fista-quantized-repair)
-- **AHC054（265位相当、879,929,320,642点）**：同時間で閉路交換より旧型の候補路を増やす方が有効。危険な単発悪化を候補選択の検証で抑える厳格版を選び、既定版・強い増量旧・多く探索して追加路を使わない対照と未使用112件を比較中。[開発比較・再現](https://github.com/tokotoko7777/ahc-workspace/tree/cd348fbceef0307a49c7e833da6aa4c4e3a58979/docs/ahc054-visibility-and-cycle)
-- **AHC051（76位相当、515,283,410,018点）**：処理順を固定して外側2台の型を選べば内側2台は別々に最適化できる。小規模610件で全列挙一致。公開開発18件の改善は一部のみで、厳密化と計算予算の効果を切り分け中。[正式版・全件・再現](https://github.com/tokotoko7777/ahc-workspace/tree/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc051-dag-augmentation)
-- **AHC063（274位相当、1,528,231,254,924点）**：尾の反転は未使用20件、同時間旧比で費用−0.183%・2勝18分と小さく不採用。切断後専用の経路選択も強い通常再探索に負けた。ベストを保持して051へ交代。[同時間比較](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-timed)／[切断後の厳密対照](https://github.com/tokotoko7777/ahc-workspace/tree/f13e9b5196b66d4956f18656907dffe5463a83e5/docs/ahc063-cut-replan-fixed)
+- **AHC022（184位相当、489,622,993,592点）**：高速化した温度盤は未使用通常63件すべてで旧版より改善。ケース比幾何平均は旧比+31.55%、同配置費比+1.87%。ストレス24件の最悪−24.84%で事前基準を通らず、既定を維持。次は識別の弱いペアと測定を止める基準を別々に見直す。[公式・独立372件と再現](https://github.com/tokotoko7777/ahc-workspace/tree/5b4b81f8263e2f7a3fc33526443f7a09dba42a4f/docs/ahc022-fista-unused93)
+- **AHC054（265位相当、879,929,320,642点）**：未使用通常88件で厳格20本版は旧比+77.12%、強い影比+11.05%。ストレスで旧比最悪−60.70%、強い影にも大幅悪化5件で不採用。次は平均と下位の期待値を旧・影の両方に対して比較する。[448件の採否・再現](https://github.com/tokotoko7777/ahc-workspace/tree/983e49596b5252e9dd51bb068611e3447c575d86/docs/ahc054-strict-portfolio)
+- **AHC048（116位相当、234,169,781,763点）**：公式本番2,000件の凍結版を保持。色2種類の総使用数を固定し、個々の残量の剰余と使用済みフラグを状態として、全手順の誤差・注入コストを最適化できるか検証。[正式版と全件測定](https://github.com/tokotoko7777/ahc-workspace/tree/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc048-fractional-valves)
+- **AHC051（76位相当、515,283,410,018点）**：4台の型を厳密に割り当てるカーネルは固定仕事で1.47〜2.28倍。得点増は一部のみ。3台の構造、4ポート独立も強い対照に十分勝てず、既定版を保持して048へ交代。[4台の型と速度](https://github.com/tokotoko7777/ahc-workspace/tree/10c85c6ebfdcad4e31affa2dfddc40f00b1dd933/docs/ahc051-exact-mixed-diamond)／[4ポートの採否](https://github.com/tokotoko7777/ahc-workspace/tree/c09d6211e30df55e3b06e0fcede90470b139e484/docs/ahc051-independent-four-ports)
+- **AHC063（274位相当、1,528,231,254,924点）**：尾の反転は未使用20件、同時間旧比で費用−0.183%・2勝18分で不採用。[同時間比較](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-timed)／[切断後の厳密対照](https://github.com/tokotoko7777/ahc-workspace/tree/f13e9b5196b66d4956f18656907dffe5463a83e5/docs/ahc063-cut-replan-fixed)
 - **AHC025**：検証済みの1位相当版を [PR #5](https://github.com/tokotoko7777/ahc-workspace/pull/5) でmainに統合済み。追加改善の [PR #6](https://github.com/tokotoko7777/ahc-workspace/pull/6) はマージ待ち。
 
 ## AHC010〜075：初回比較が一巡（2026-12-15 JST）
