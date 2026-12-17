@@ -1,0 +1,300 @@
+{
+  "cpu": 7,
+  "current_rank_reference_not_remeasured": {
+    "105_equivalent": 244566103916
+  },
+  "formal_rank_recomputed": false,
+  "order": [
+    [
+      "K0-T1-D0",
+      10
+    ],
+    [
+      "K0-T1-D0",
+      20
+    ],
+    [
+      "K0-T1-D1",
+      20
+    ],
+    [
+      "K0-T1-D1",
+      10
+    ],
+    [
+      "K0-T1-D2",
+      10
+    ],
+    [
+      "K0-T1-D2",
+      20
+    ],
+    [
+      "K1-T1-D0",
+      20
+    ],
+    [
+      "K1-T1-D0",
+      10
+    ],
+    [
+      "K1-T1-D1",
+      10
+    ],
+    [
+      "K1-T1-D1",
+      20
+    ],
+    [
+      "K1-T1-D2",
+      20
+    ],
+    [
+      "K1-T1-D2",
+      10
+    ],
+    [
+      "K2-T1-D0",
+      10
+    ],
+    [
+      "K2-T1-D0",
+      20
+    ],
+    [
+      "K2-T1-D1",
+      20
+    ],
+    [
+      "K2-T1-D1",
+      10
+    ],
+    [
+      "K2-T1-D2",
+      10
+    ],
+    [
+      "K2-T1-D2",
+      20
+    ]
+  ],
+  "phase": "fixed complete work, no engine clock, fallback always excluded as candidate",
+  "pin": {
+    "artificial": {
+      "native.stdout": "90cf28d9e6461b345f994ca5319818c4568f0131adcbf7fa7cef1decf193ae1a",
+      "q20_u_wrap.py": "a97c846837d3196ee9c079e60b470a74f12b9344f9bf9f59986184ed1e21405a",
+      "q20_u_wrap_port": "a2e9e76b50f44459ae7bc50efc789ab8ed8709e7c00a81553d2470e610c98718",
+      "q20_u_wrap_port.cpp": "edf6ae13a1bba88b1984ea67d7e4882e941974c18370bf639c903416f4cc14ae",
+      "q32_u_nearest.py": "02c52e3b84b84a90169b298c6efcb07ca2bc3c76ae7b08bcb3bc04bdbc069874"
+    },
+    "geometry": {
+      "known9-metadata.json": "9ca9c2a91b7a702a14a78583dfa78610ee0645291aea217c2f692bfafebef27b",
+      "run/report.json": "59dcfd9259830f3e338f04eafb1ad02dd1f4fca624c4309d1a5ef5e50d16c3dd"
+    },
+    "judge": {
+      "bin/official-vis": "8be0b5885eb0a13bf7114f5d2e0b0f84e62632b312a7fe16a06b2a5c5b02a102",
+      "src/replay.py": "da25a67c84c62bda7ee7a588f757b444f2a16fd96201b7735026128a509a1906",
+      "src/replay_bits.py": "b9c87c7cf32b2d0ad7bd878658cada6324e5021afa277b7a5de2e567ae7b157e"
+    },
+    "no_wrap": {
+      "q32-fixed-known9-seal.json": "246b344ca19be442de7c2c0ce0efc09985271f6fc9a91699014cd7ffb26134d8",
+      "q32_u_known9.py": "0c81df65b78e08d24675b7f671b92469d978d7e145227e51a157b41fdeb2a6f4",
+      "run/report.json": "ac9b63df3b6f7dfb44217b360be845cd431db9f7463cf8c9c016071af0a37b39"
+    },
+    "pilot": {
+      "frozen/manifest.json": "4feade25c1ebfc5d97cf143c486e106c4010a7a48e77cca04ab6fee31d312ee1",
+      "incumbent/frozen-capture.json": "1d8eef5c31a9abbded45f9a0ba9de600a5b6ca80678abdc119e5d74aa5a916e4",
+      "paired/cases.csv": "c53edb15212fa5e834d225fd7884733a4d24e8b0b392f688ef3b539e5bb9b930"
+    }
+  },
+  "primitive": {
+    "Q10": {
+      "bound_poly_eval_upper_excluding_line_rechecks": 63000000,
+      "distance_eval_upper_before_prune": 114800000,
+      "pair_lines": 1321000,
+      "pure_points": 158000,
+      "triple_lines_upper_before_prune": 56000000,
+      "triple_supports": 7000000,
+      "unpruned_flat_bank_point_checks": 264047000
+    },
+    "Q20": {
+      "bound_poly_eval_upper_excluding_line_rechecks": 91000000,
+      "distance_eval_upper_before_prune": 254800000,
+      "pair_lines": 1321000,
+      "pure_points": 158000,
+      "triple_lines_upper_before_prune": 126000000,
+      "triple_supports": 7000000,
+      "unpruned_flat_bank_point_checks": 1222257000
+    }
+  },
+  "quality_or_speed_gate": false,
+  "roster": "all nine reused longT from original pilot and no-wrap diagnostic",
+  "rows": [
+    {
+      "D": 24,
+      "H": 1000,
+      "K": 16,
+      "N": 20,
+      "T": 27177,
+      "captured_106_not_current_105": 56741,
+      "id": "K0-T1-D0",
+      "input_file": "frozen/cases/K0-T1-D0.txt",
+      "input_sha": "9e6b55742536979b9d6872d1ff0bf11c4547d254df7a4366cc0badcd9089e09e",
+      "known_continuous_three_ideal": [
+        9944,
+        9944
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 1867323,
+      "previous_no_wrap_Unrelated_Physical_Q32": 2508907,
+      "seed": 4340549275767951984
+    },
+    {
+      "D": 604,
+      "H": 1000,
+      "K": 16,
+      "N": 20,
+      "T": 27987,
+      "captured_106_not_current_105": 60766,
+      "id": "K0-T1-D1",
+      "input_file": "frozen/cases/K0-T1-D1.txt",
+      "input_sha": "38b11bf376dd07e32c59e72ee5a09858fa4b90a93d127eae8f24844448cd330d",
+      "known_continuous_three_ideal": [
+        9316,
+        9316
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 1166940,
+      "previous_no_wrap_Unrelated_Physical_Q32": 1139902,
+      "seed": 12896932571456487132
+    },
+    {
+      "D": 5327,
+      "H": 1000,
+      "K": 15,
+      "N": 20,
+      "T": 24947,
+      "captured_106_not_current_105": 117855,
+      "id": "K0-T1-D2",
+      "input_file": "frozen/cases/K0-T1-D2.txt",
+      "input_sha": "8792584545268438973f5b9e3a361898af139ea4272d19bde8868a3cb87939e2",
+      "known_continuous_three_ideal": [
+        11179,
+        11179
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 1875824,
+      "previous_no_wrap_Unrelated_Physical_Q32": 1964094,
+      "seed": 14466425181038816376
+    },
+    {
+      "D": 13,
+      "H": 1000,
+      "K": 17,
+      "N": 20,
+      "T": 27861,
+      "captured_106_not_current_105": 50799,
+      "id": "K1-T1-D0",
+      "input_file": "frozen/cases/K1-T1-D0.txt",
+      "input_sha": "0de5300d895d3d2f3024460be57e778f98167eaf363fb3c5075fcac80a341a6e",
+      "known_continuous_three_ideal": [
+        8253,
+        8253
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 1769211,
+      "previous_no_wrap_Unrelated_Physical_Q32": 1862190,
+      "seed": 8461571215200294967
+    },
+    {
+      "D": 354,
+      "H": 1000,
+      "K": 17,
+      "N": 20,
+      "T": 29292,
+      "captured_106_not_current_105": 52922,
+      "id": "K1-T1-D1",
+      "input_file": "frozen/cases/K1-T1-D1.txt",
+      "input_sha": "d730df1e7359ed265f5479572f8206bc8d9fb2a554b452c21e647d55a2308dee",
+      "known_continuous_three_ideal": [
+        7554,
+        7554
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 2175496,
+      "previous_no_wrap_Unrelated_Physical_Q32": 2210698,
+      "seed": 14247329636346132794
+    },
+    {
+      "D": 1878,
+      "H": 1000,
+      "K": 18,
+      "N": 20,
+      "T": 40599,
+      "captured_106_not_current_105": 53557,
+      "id": "K1-T1-D2",
+      "input_file": "frozen/cases/K1-T1-D2.txt",
+      "input_sha": "cefd028fb34853d0cd84ecbb495d1064968b9e236508c0b5b877468f377ddc52",
+      "known_continuous_three_ideal": [
+        5753,
+        5753
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 2477698,
+      "previous_no_wrap_Unrelated_Physical_Q32": 2538254,
+      "seed": 12175548578381317315
+    },
+    {
+      "D": 13,
+      "H": 1000,
+      "K": 20,
+      "N": 20,
+      "T": 27890,
+      "captured_106_not_current_105": 37754,
+      "id": "K2-T1-D0",
+      "input_file": "frozen/cases/K2-T1-D0.txt",
+      "input_sha": "e92ce82deab40f4bd418f1bf781d27f889eb4fe0facc8465145d4377f2e09218",
+      "known_continuous_three_ideal": [
+        5743,
+        5743
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 1710152,
+      "previous_no_wrap_Unrelated_Physical_Q32": 1694845,
+      "seed": 16867039421376950377
+    },
+    {
+      "D": 170,
+      "H": 1000,
+      "K": 20,
+      "N": 20,
+      "T": 49135,
+      "captured_106_not_current_105": 36471,
+      "id": "K2-T1-D1",
+      "input_file": "frozen/cases/K2-T1-D1.txt",
+      "input_sha": "4af983fd7aa70c60b00f5602d9c4f629ef8871b9dfd4cd513482b10984282f8a",
+      "known_continuous_three_ideal": [
+        4341,
+        4341
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 2148171,
+      "previous_no_wrap_Unrelated_Physical_Q32": 2088392,
+      "seed": 8915285607735075576
+    },
+    {
+      "D": 1224,
+      "H": 1000,
+      "K": 19,
+      "N": 20,
+      "T": 34491,
+      "captured_106_not_current_105": 48178,
+      "id": "K2-T1-D2",
+      "input_file": "frozen/cases/K2-T1-D2.txt",
+      "input_sha": "7f029b7fbc4d5334fb6b094a4b826fd202c447ca80c680d330b37c130c84f5aa",
+      "known_continuous_three_ideal": [
+        5319,
+        5319
+      ],
+      "previous_no_wrap_Unrelated_Physical_Q16": 1719570,
+      "previous_no_wrap_Unrelated_Physical_Q32": 1774957,
+      "seed": 10083112573135897312
+    }
+  ],
+  "solver_operational_watchdog_seconds": 12,
+  "solver_ops_per_arm_upper": 24060,
+  "source_sha": "29cb6c010a9ae8d8aca7a0b8ae51705efb8565e128571e34990979c3819c0e97",
+  "version": 1
+}

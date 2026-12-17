@@ -1,0 +1,371 @@
+{
+  "aggregate": {
+    "Q20_wins_ties_losses": [
+      9,
+      0,
+      0
+    ],
+    "absolute_gain_drop_max_1": 287888,
+    "absolute_gain_sum": 342235,
+    "median_relative": "32911/90010",
+    "peak_slots": {
+      "Q10": 23,
+      "Q20": 23
+    },
+    "relative_gain_drop_max_1": "45592463780526140674349980138287097205/16019546948939299311934180113818555982",
+    "relative_gain_sum": "10780641783401997629738773841925577567447/3334354272086365585355442917976233723682",
+    "row_strict_color_gain": 6901,
+    "sums": {
+      "Q10": {
+        "O": 84315,
+        "V": 9069,
+        "absolute_cost": 954884,
+        "direct": 0,
+        "error": 876161,
+        "material": 78714,
+        "wraps": 6304
+      },
+      "Q20": {
+        "O": 149164,
+        "V": 9075,
+        "absolute_cost": 612649,
+        "direct": 0,
+        "error": 544960,
+        "material": 67680,
+        "wraps": 7576
+      }
+    },
+    "work": {
+      "Q10": {
+        "bound_values": 7661507,
+        "candidates": 2774924,
+        "draw": 220451,
+        "lines": 142913,
+        "mix": 18911840,
+        "setup": 8330
+      },
+      "Q20": {
+        "bound_values": 7804132,
+        "candidates": 2802887,
+        "draw": 351527,
+        "lines": 130344,
+        "mix": 19074887,
+        "setup": 8330
+      }
+    },
+    "worst_relative": "35529/110297"
+  },
+  "complete_comparison_pairs": 9,
+  "first_resource_counts": {},
+  "fixed_expected": 9,
+  "rank_and_speed_tested": false,
+  "rows": [
+    {
+      "D": 24,
+      "K": 16,
+      "Q10": {
+        "O": 9324,
+        "V": 1005,
+        "absolute_cost": 112189,
+        "direct": 0,
+        "error": 112068,
+        "material": 120,
+        "slots_used": 19,
+        "status": "complete",
+        "wraps": 685
+      },
+      "Q20": {
+        "O": 16709,
+        "V": 1009,
+        "absolute_cost": 68755,
+        "direct": 0,
+        "error": 68538,
+        "material": 216,
+        "slots_used": 19,
+        "status": "complete",
+        "wraps": 852
+      },
+      "T": 27177,
+      "captured_106_not_current_105": 56741,
+      "delta_cost_Q10_minus_Q20": 43434,
+      "id": "K0-T1-D0",
+      "same_state_quantization": {
+        "strictly_better": 767,
+        "tied": 233
+      }
+    },
+    {
+      "D": 604,
+      "K": 16,
+      "Q10": {
+        "O": 9324,
+        "V": 1005,
+        "absolute_cost": 103257,
+        "direct": 0,
+        "error": 100236,
+        "material": 3020,
+        "slots_used": 18,
+        "status": "complete",
+        "wraps": 683
+      },
+      "Q20": {
+        "O": 16581,
+        "V": 1009,
+        "absolute_cost": 67553,
+        "direct": 0,
+        "error": 62116,
+        "material": 5436,
+        "slots_used": 19,
+        "status": "complete",
+        "wraps": 830
+      },
+      "T": 27987,
+      "captured_106_not_current_105": 60766,
+      "delta_cost_Q10_minus_Q20": 35704,
+      "id": "K0-T1-D1",
+      "same_state_quantization": {
+        "strictly_better": 790,
+        "tied": 210
+      }
+    },
+    {
+      "D": 5327,
+      "K": 15,
+      "Q10": {
+        "O": 9370,
+        "V": 1008,
+        "absolute_cost": 156193,
+        "direct": 0,
+        "error": 113576,
+        "material": 42616,
+        "slots_used": 18,
+        "status": "complete",
+        "wraps": 701
+      },
+      "Q20": {
+        "O": 16727,
+        "V": 1006,
+        "absolute_cost": 101846,
+        "direct": 0,
+        "error": 69883,
+        "material": 31962,
+        "slots_used": 18,
+        "status": "complete",
+        "wraps": 858
+      },
+      "T": 24947,
+      "captured_106_not_current_105": 117855,
+      "delta_cost_Q10_minus_Q20": 54347,
+      "id": "K0-T1-D2",
+      "same_state_quantization": {
+        "strictly_better": 793,
+        "tied": 207
+      }
+    },
+    {
+      "D": 13,
+      "K": 17,
+      "Q10": {
+        "O": 9362,
+        "V": 1006,
+        "absolute_cost": 99095,
+        "direct": 0,
+        "error": 99016,
+        "material": 78,
+        "slots_used": 19,
+        "status": "complete",
+        "wraps": 705
+      },
+      "Q20": {
+        "O": 16487,
+        "V": 1009,
+        "absolute_cost": 61397,
+        "direct": 0,
+        "error": 61279,
+        "material": 117,
+        "slots_used": 20,
+        "status": "complete",
+        "wraps": 842
+      },
+      "T": 27861,
+      "captured_106_not_current_105": 50799,
+      "delta_cost_Q10_minus_Q20": 37698,
+      "id": "K1-T1-D0",
+      "same_state_quantization": {
+        "strictly_better": 767,
+        "tied": 233
+      }
+    },
+    {
+      "D": 354,
+      "K": 17,
+      "Q10": {
+        "O": 9408,
+        "V": 1007,
+        "absolute_cost": 107267,
+        "direct": 0,
+        "error": 104788,
+        "material": 2478,
+        "slots_used": 20,
+        "status": "complete",
+        "wraps": 718
+      },
+      "Q20": {
+        "O": 16535,
+        "V": 1008,
+        "absolute_cost": 67444,
+        "direct": 0,
+        "error": 64611,
+        "material": 2832,
+        "slots_used": 20,
+        "status": "complete",
+        "wraps": 826
+      },
+      "T": 29292,
+      "captured_106_not_current_105": 52922,
+      "delta_cost_Q10_minus_Q20": 39823,
+      "id": "K1-T1-D1",
+      "same_state_quantization": {
+        "strictly_better": 766,
+        "tied": 234
+      }
+    },
+    {
+      "D": 1878,
+      "K": 18,
+      "Q10": {
+        "O": 9359,
+        "V": 1010,
+        "absolute_cost": 110297,
+        "direct": 0,
+        "error": 91516,
+        "material": 18780,
+        "slots_used": 20,
+        "status": "complete",
+        "wraps": 697
+      },
+      "Q20": {
+        "O": 16471,
+        "V": 1009,
+        "absolute_cost": 74768,
+        "direct": 0,
+        "error": 57865,
+        "material": 16902,
+        "slots_used": 21,
+        "status": "complete",
+        "wraps": 837
+      },
+      "T": 40599,
+      "captured_106_not_current_105": 53557,
+      "delta_cost_Q10_minus_Q20": 35529,
+      "id": "K1-T1-D2",
+      "same_state_quantization": {
+        "strictly_better": 756,
+        "tied": 244
+      }
+    },
+    {
+      "D": 13,
+      "K": 20,
+      "Q10": {
+        "O": 9422,
+        "V": 1010,
+        "absolute_cost": 90010,
+        "direct": 0,
+        "error": 89879,
+        "material": 130,
+        "slots_used": 23,
+        "status": "complete",
+        "wraps": 725
+      },
+      "Q20": {
+        "O": 16486,
+        "V": 1009,
+        "absolute_cost": 57099,
+        "direct": 0,
+        "error": 56981,
+        "material": 117,
+        "slots_used": 23,
+        "status": "complete",
+        "wraps": 844
+      },
+      "T": 27890,
+      "captured_106_not_current_105": 37754,
+      "delta_cost_Q10_minus_Q20": 32911,
+      "id": "K2-T1-D0",
+      "same_state_quantization": {
+        "strictly_better": 756,
+        "tied": 244
+      }
+    },
+    {
+      "D": 170,
+      "K": 20,
+      "Q10": {
+        "O": 9365,
+        "V": 1010,
+        "absolute_cost": 82847,
+        "direct": 0,
+        "error": 81146,
+        "material": 1700,
+        "slots_used": 22,
+        "status": "complete",
+        "wraps": 695
+      },
+      "Q20": {
+        "O": 16606,
+        "V": 1009,
+        "absolute_cost": 52167,
+        "direct": 0,
+        "error": 50636,
+        "material": 1530,
+        "slots_used": 23,
+        "status": "complete",
+        "wraps": 833
+      },
+      "T": 49135,
+      "captured_106_not_current_105": 36471,
+      "delta_cost_Q10_minus_Q20": 30680,
+      "id": "K2-T1-D1",
+      "same_state_quantization": {
+        "strictly_better": 763,
+        "tied": 237
+      }
+    },
+    {
+      "D": 1224,
+      "K": 19,
+      "Q10": {
+        "O": 9381,
+        "V": 1008,
+        "absolute_cost": 93729,
+        "direct": 0,
+        "error": 83936,
+        "material": 9792,
+        "slots_used": 22,
+        "status": "complete",
+        "wraps": 695
+      },
+      "Q20": {
+        "O": 16562,
+        "V": 1007,
+        "absolute_cost": 61620,
+        "direct": 0,
+        "error": 53051,
+        "material": 8568,
+        "slots_used": 22,
+        "status": "complete",
+        "wraps": 854
+      },
+      "T": 34491,
+      "captured_106_not_current_105": 48178,
+      "delta_cost_Q10_minus_Q20": 32109,
+      "id": "K2-T1-D2",
+      "same_state_quantization": {
+        "strictly_better": 743,
+        "tied": 257
+      }
+    }
+  ],
+  "status": "fixed_mechanism_only"
+}

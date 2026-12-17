@@ -1,0 +1,16 @@
+--- q20_fixed_entry_smoke.v1.py	2026-12-17 22:09:45.119132300 +0900
++++ q20_fixed_entry_smoke.py	2026-12-17 22:09:45.159414439 +0900
+@@ -73,9 +73,12 @@
+     req(rows["genuine_wrap"]["lot_crosses"]==[[1,2,3,2,12,4]],"does not prove real-entry true wrap")
+     req(rows["fallback_at_O4"]["cap"]["O"]==4 and rows["fallback_at_O4"]["header"]["O"]==4,
+         "real entry did not preserve completed old at native cap")
++    valid=data(p0,y0,24000)
++    malformed=valid.replace(b"0.07000",b"0.0700",1)
++    req(malformed!=valid,"negative fixture must change bytes")
+     bad=[
+         (["--grid","16"],data(p0,y0,24000)),
+-        (["--grid","20"],data(p0,y0,24000).replace(b"0.00700",b"0.0070",1)),
++        (["--grid","20"],malformed),
+         (["--grid","20"],data(p0,y0,24000)+b"0.12345\n"),
+     ]
+     for args,bytes_ in bad:
