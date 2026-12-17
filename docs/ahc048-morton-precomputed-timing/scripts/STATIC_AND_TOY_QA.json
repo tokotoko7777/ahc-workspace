@@ -1,0 +1,29 @@
+{
+  "allowed_static_jobs": 96,
+  "arithmetic_toys": [
+    "build and query independent",
+    "normalize by actual queries",
+    "all 96 required",
+    "no adoption gate",
+    "cross-window only and overlap refused"
+  ],
+  "exact_sources": 13,
+  "execution": "none: no subprocess, clocks, CPU lock, compiler, RSS or solver",
+  "rejected_command_toys": [
+    "native old",
+    "native new",
+    "tape no-clock",
+    "wide",
+    "flat",
+    "memory",
+    "small N",
+    "alternate binary",
+    "extra argument",
+    "query order changed",
+    "unbound digest shape",
+    "flip old/new",
+    "arm label/command mismatch",
+    "changed work"
+  ],
+  "source_checks": "read-only frozen plan/binary/tapes/exact logs"
+}

@@ -1,0 +1,3443 @@
+{
+  "cohorts": {
+    "stress": [
+      "q16-k20-slim.m3t",
+      "q16-k20-hot.m3t",
+      "q16-k20-same.m3t"
+    ],
+    "typical": [
+      "q16-k15-cloud.m3t",
+      "q16-k17-corners.m3t",
+      "q16-k20-cloud.m3t"
+    ]
+  },
+  "fixed_native_population": [
+    "q16-k15-cloud.m3t",
+    "q16-k17-corners.m3t",
+    "q16-k20-cloud.m3t",
+    "q16-k20-slim.m3t",
+    "q16-k20-hot.m3t",
+    "q16-k20-same.m3t"
+  ],
+  "purpose": "paired precomputed tape contrast only; original native result remains unmodified",
+  "q16_exact_readback": {
+    "q16-k15-cloud.m3t": {
+      "digest": {
+        "first": "3eb2bfa4b97755d",
+        "forward": "93cd09426b146007",
+        "reverse": "5697c5ffd561bf8b"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0"
+    },
+    "q16-k17-corners.m3t": {
+      "digest": {
+        "first": "e6f7cc70d8fe03a",
+        "forward": "272ca8b0d9052a18",
+        "reverse": "4c973ee98ca3812e"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d"
+    },
+    "q16-k20-cloud.m3t": {
+      "digest": {
+        "first": "a279b3e50232fe62",
+        "forward": "41ec95a7ea280f53",
+        "reverse": "863df992fc1deeab"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96"
+    },
+    "q16-k20-hot.m3t": {
+      "digest": {
+        "first": "f841dd8405856d93",
+        "forward": "20154a226bf4f184",
+        "reverse": "b1fd8d397029996a"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55"
+    },
+    "q16-k20-same.m3t": {
+      "digest": {
+        "first": "af63be6f41142aef",
+        "forward": "4bc4c9e1c8caf505",
+        "reverse": "4bc4c9e1c8caf505"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5"
+    },
+    "q16-k20-slim.m3t": {
+      "digest": {
+        "first": "2ee73d92d509c5c7",
+        "forward": "554b8bd9978dff41",
+        "reverse": "8cc5cf747b3306fd"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050"
+    }
+  },
+  "static_logical_counts_not_measurements": [
+    {
+      "cohort": "typical",
+      "logical_leaf_checks_tiles_old_and_new": {
+        "new": 65536,
+        "old": 32768
+      },
+      "max_leaf_points": 59,
+      "new_native_and_tape_bounds_input_elements": 49365,
+      "new_native_recipe_enumerations": 49365,
+      "nominal_middle_vector_native_new_16N_bytes": 789840,
+      "nominal_new_rank_sidecar_4N_bytes": 197460,
+      "nominal_old_tmp_native_and_tape_16N_bytes": 789840,
+      "occupied_cells": 3949,
+      "old_native_bounds_input_elements": 15,
+      "old_native_recipe_enumerations": 49365,
+      "old_tape_bounds_input_elements": 49365,
+      "precomputed_entries_N": 49365,
+      "q16_native_tubes_K": 15,
+      "recipe_enumerations_inside_old_or_new_tape_build": 0,
+      "tape": "q16-k15-cloud.m3t"
+    },
+    {
+      "cohort": "typical",
+      "logical_leaf_checks_tiles_old_and_new": {
+        "new": 65536,
+        "old": 32768
+      },
+      "max_leaf_points": 47,
+      "new_native_and_tape_bounds_input_elements": 73457,
+      "new_native_recipe_enumerations": 73457,
+      "nominal_middle_vector_native_new_16N_bytes": 1175312,
+      "nominal_new_rank_sidecar_4N_bytes": 293828,
+      "nominal_old_tmp_native_and_tape_16N_bytes": 1175312,
+      "occupied_cells": 13759,
+      "old_native_bounds_input_elements": 17,
+      "old_native_recipe_enumerations": 73457,
+      "old_tape_bounds_input_elements": 73457,
+      "precomputed_entries_N": 73457,
+      "q16_native_tubes_K": 17,
+      "recipe_enumerations_inside_old_or_new_tape_build": 0,
+      "tape": "q16-k17-corners.m3t"
+    },
+    {
+      "cohort": "typical",
+      "logical_leaf_checks_tiles_old_and_new": {
+        "new": 65536,
+        "old": 32768
+      },
+      "max_leaf_points": 117,
+      "new_native_and_tape_bounds_input_elements": 122570,
+      "new_native_recipe_enumerations": 122570,
+      "nominal_middle_vector_native_new_16N_bytes": 1961120,
+      "nominal_new_rank_sidecar_4N_bytes": 490280,
+      "nominal_old_tmp_native_and_tape_16N_bytes": 1961120,
+      "occupied_cells": 5647,
+      "old_native_bounds_input_elements": 20,
+      "old_native_recipe_enumerations": 122570,
+      "old_tape_bounds_input_elements": 122570,
+      "precomputed_entries_N": 122570,
+      "q16_native_tubes_K": 20,
+      "recipe_enumerations_inside_old_or_new_tape_build": 0,
+      "tape": "q16-k20-cloud.m3t"
+    },
+    {
+      "cohort": "stress",
+      "logical_leaf_checks_tiles_old_and_new": {
+        "new": 65536,
+        "old": 32768
+      },
+      "max_leaf_points": 9063,
+      "new_native_and_tape_bounds_input_elements": 122570,
+      "new_native_recipe_enumerations": 122570,
+      "nominal_middle_vector_native_new_16N_bytes": 1961120,
+      "nominal_new_rank_sidecar_4N_bytes": 490280,
+      "nominal_old_tmp_native_and_tape_16N_bytes": 1961120,
+      "occupied_cells": 36,
+      "old_native_bounds_input_elements": 20,
+      "old_native_recipe_enumerations": 122570,
+      "old_tape_bounds_input_elements": 122570,
+      "precomputed_entries_N": 122570,
+      "q16_native_tubes_K": 20,
+      "recipe_enumerations_inside_old_or_new_tape_build": 0,
+      "tape": "q16-k20-slim.m3t"
+    },
+    {
+      "cohort": "stress",
+      "logical_leaf_checks_tiles_old_and_new": {
+        "new": 65536,
+        "old": 32768
+      },
+      "max_leaf_points": 73457,
+      "new_native_and_tape_bounds_input_elements": 122570,
+      "new_native_recipe_enumerations": 122570,
+      "nominal_middle_vector_native_new_16N_bytes": 1961120,
+      "nominal_new_rank_sidecar_4N_bytes": 490280,
+      "nominal_old_tmp_native_and_tape_16N_bytes": 1961120,
+      "occupied_cells": 489,
+      "old_native_bounds_input_elements": 20,
+      "old_native_recipe_enumerations": 122570,
+      "old_tape_bounds_input_elements": 122570,
+      "precomputed_entries_N": 122570,
+      "q16_native_tubes_K": 20,
+      "recipe_enumerations_inside_old_or_new_tape_build": 0,
+      "tape": "q16-k20-hot.m3t"
+    },
+    {
+      "cohort": "stress",
+      "logical_leaf_checks_tiles_old_and_new": {
+        "new": 65536,
+        "old": 32768
+      },
+      "max_leaf_points": 122570,
+      "new_native_and_tape_bounds_input_elements": 122570,
+      "new_native_recipe_enumerations": 122570,
+      "nominal_middle_vector_native_new_16N_bytes": 1961120,
+      "nominal_new_rank_sidecar_4N_bytes": 490280,
+      "nominal_old_tmp_native_and_tape_16N_bytes": 1961120,
+      "occupied_cells": 1,
+      "old_native_bounds_input_elements": 20,
+      "old_native_recipe_enumerations": 122570,
+      "old_tape_bounds_input_elements": 122570,
+      "precomputed_entries_N": 122570,
+      "q16_native_tubes_K": 20,
+      "recipe_enumerations_inside_old_or_new_tape_build": 0,
+      "tape": "q16-k20-same.m3t"
+    }
+  ],
+  "status": "static subset; no benchmark process, clock or RSS",
+  "timing_rows": [
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 0
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 1
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 48
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 2
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 3
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 49
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 4
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 5
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 50
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 6
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 7
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 51
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 8
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 9
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 52
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 10
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 11
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 53
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 12
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 13
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "16",
+            "af63be6f41142aef"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 68
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 14
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 15
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "16",
+            "f841dd8405856d93"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 69
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 16
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 17
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 70
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 18
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 19
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "a279b3e50232fe62"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 71
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 20
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 21
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 72
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 22
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 23
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 73
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 24
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 25
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "16",
+            "af63be6f41142aef"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 81
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 26
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 27
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "16",
+            "f841dd8405856d93"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 82
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 28
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 29
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 83
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 30
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 31
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "a279b3e50232fe62"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 84
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 32
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 33
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 85
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 34
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 35
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 86
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 36
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          "serial": 37
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "3eb2bfa4b97755d"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 87
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 38
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          "serial": 39
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "16",
+            "e6f7cc70d8fe03a"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 88
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 40
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          "serial": 41
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "16",
+            "a279b3e50232fe62"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "16",
+            "a279b3e50232fe62"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 89
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 42
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          "serial": 43
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "16",
+            "2ee73d92d509c5c7"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 90
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 44
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          "serial": 45
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "16",
+            "f841dd8405856d93"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "16",
+            "f841dd8405856d93"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 91
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 46
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          "serial": 47
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "16",
+            "af63be6f41142aef"
+          ],
+          [
+            "./bench_morton_3d",
+            "build",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "16",
+            "af63be6f41142aef"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "build",
+        "query_order": null,
+        "repetitions": 16,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 92
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ],
+          "serial": 48
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ],
+          "serial": 49
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 100
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ],
+          "serial": 50
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ],
+          "serial": 51
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 101
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ],
+          "serial": 52
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ],
+          "serial": 53
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 102
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ],
+          "serial": 54
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ],
+          "serial": 55
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 103
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ],
+          "serial": 56
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ],
+          "serial": 57
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 104
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 58
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 59
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 0,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 105
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 60
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 61
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 120
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ],
+          "serial": 62
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ],
+          "serial": 63
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 121
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ],
+          "serial": 64
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ],
+          "serial": 65
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 122
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ],
+          "serial": 66
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ],
+          "serial": 67
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 123
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ],
+          "serial": 68
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ],
+          "serial": 69
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 124
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ],
+          "serial": 70
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ],
+          "serial": 71
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 1,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 125
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 72
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 73
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "4bc4c9e1c8caf505"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 133
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ],
+          "serial": 74
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ],
+          "serial": 75
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "20154a226bf4f184"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 134
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ],
+          "serial": 76
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ],
+          "serial": 77
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "554b8bd9978dff41"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 135
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ],
+          "serial": 78
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ],
+          "serial": 79
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "41ec95a7ea280f53"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 136
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ],
+          "serial": 80
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ],
+          "serial": 81
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "272ca8b0d9052a18"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 137
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ],
+          "serial": 82
+        },
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ],
+          "serial": 83
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 2,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "forward",
+            "93cd09426b146007"
+          ]
+        ],
+        "order": [
+          "new-tape-c64-live",
+          "old-tape-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "forward",
+        "repetitions": 24,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 138
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ],
+          "serial": 84
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ],
+          "serial": 85
+        }
+      ],
+      "exact_verifier_stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k15-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "5697c5ffd561bf8b"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k15-cloud.m3t",
+        "tape_sha": "08cc02e83041f339bd11ea560b668944826f1652bd7ae6c290fc7d873d2c7e6b"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "be52c23cdedcc4c29323487aed44725245f805f08b11433b3ed33550400293fa",
+      "same_ranked_point_bytes": "d428c23b4e6d595f6147394795076575bbc2b83c25b85c266c02e58fee216ff0",
+      "same_warm_ordinal_bytes": "93f73f9ba2474d3c0f5dc6650e265c08ca152c44f128aa563538256e58358fa3",
+      "upstream_timing_index": 139
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ],
+          "serial": 86
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ],
+          "serial": 87
+        }
+      ],
+      "exact_verifier_stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k17-corners.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "4c973ee98ca3812e"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k17-corners.m3t",
+        "tape_sha": "ff548482bf2d7c340297121dcac5948f9f93ab7b279b192d82eb5287d665bc08"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "ae3931d9b8dd22ed61e3770090ab4bc8290ce35ddd78fbf917bb7f97ea949194",
+      "same_ranked_point_bytes": "d553b0e0df855df609ee8a51ef5c00af5938653529f9ede164ea33472f8d6b6a",
+      "same_warm_ordinal_bytes": "3ef6f38adb85f46f95c0597848fda1b8e74e65c025e441c66700d9802fa6e085",
+      "upstream_timing_index": 140
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ],
+          "serial": 88
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ],
+          "serial": 89
+        }
+      ],
+      "exact_verifier_stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-cloud.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "863df992fc1deeab"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-cloud.m3t",
+        "tape_sha": "00716184974c6fdd1bab66f928774692f46072dbf8e7fa70f64cf4e7c5eb1c8f"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "52a4d777eea94c965f370b9ed1adf903f219da9654bdf3974e720be8c3b4b318",
+      "same_ranked_point_bytes": "fbd550025a07bf66633e6bf6dfdda173324ac5c8e7943f57e4862387372c88ec",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 141
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ],
+          "serial": 90
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ],
+          "serial": 91
+        }
+      ],
+      "exact_verifier_stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-slim.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "8cc5cf747b3306fd"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-slim.m3t",
+        "tape_sha": "d649009ee993a5dc0a81598d8a2d6a9756d6c9dc3b6c7e79a190d89f113852ab"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "8072e47125f45fe03fa78753f1d3bfd4fbc7a821a887be076860b2088cadaf60",
+      "same_ranked_point_bytes": "c8f34b33ff189d455df5fd5e8e6e1cfe2f4efca81f9794f37a4236e623fcfbff",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 142
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ],
+          "serial": 92
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ],
+          "serial": 93
+        }
+      ],
+      "exact_verifier_stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-hot.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "b1fd8d397029996a"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-hot.m3t",
+        "tape_sha": "ffdbfd2019f2b66e92be8d1a7a1ca7e23d3f24f5806a04b4d315ae0458cd26f2"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "3a396a1c87752d9994acbe91cea71f58ec1d0feed3618772b32ad734171ec509",
+      "same_ranked_point_bytes": "9994f6d1073427e108602153f7117777bd2085898d12a18e3b9db893b6b396d0",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 143
+    },
+    {
+      "comparison_native_same_block": [
+        {
+          "arm": "old-native-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-native-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 94
+        },
+        {
+          "arm": "new-native-c64-live",
+          "command": [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-native-c64-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ],
+          "serial": 95
+        }
+      ],
+      "exact_verifier_stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5",
+      "frozen_row": {
+        "block": 3,
+        "commands": [
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "old-tape-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ],
+          [
+            "./bench_morton_3d",
+            "query",
+            "tapes/q16-k20-same.m3t",
+            "new-tape-c64-live",
+            "24",
+            "reverse",
+            "4bc4c9e1c8caf505"
+          ]
+        ],
+        "order": [
+          "old-tape-live",
+          "new-tape-c64-live"
+        ],
+        "pair": "tape-live",
+        "phase": "query",
+        "query_order": "reverse",
+        "repetitions": 24,
+        "tape": "q16-k20-same.m3t",
+        "tape_sha": "d6bc0df8a1bf0dcc0520e8993f2bdbb40ad88e8da5b787887e4b3734947fa1da"
+      },
+      "queries_per_pass": 1000,
+      "same_query_bytes": "f2c28ec7a5d4af76efb28bbf542e7e03ceb43f42bb4a097310af2d72da13e28d",
+      "same_ranked_point_bytes": "3efb41b884088c40eb2dce4c67c0012760095589aca78cbc7f59ae4001d11107",
+      "same_warm_ordinal_bytes": "a9551fcf2864b95f8f2422220d046cb5d775ebbfdcacbedf132e3b06de46f3c5",
+      "upstream_timing_index": 144
+    }
+  ],
+  "timing_scope_for_future_approval_only": {
+    "cpu": 6,
+    "pairs": 48,
+    "query_normalization": 1000,
+    "separate_memory": true,
+    "subprocesses": 96
+  },
+  "upstream_sha256": {
+    "BENCHMARK_PROTOCOL.md": "cf395191712136fc71ba803cb591021ddcb6063936c0d1e3b84d378853c54fe4",
+    "EXACT_FREEZE.sha256": "f63f2c83510aa7bcc71ba524925c83d17686c53ff5f14f97a1450312e10cd8a7",
+    "SHA256SUMS": "66f7534b964ca310744553b0de06c06de3ec7c81b8e2f12ca61721832d38937f",
+    "bench_morton_3d": "1a8c036ad89ceb85643d99c345337f4b2b73797dca4b278fb2f8d4fb3b25f3d7",
+    "bench_morton_3d.cpp": "9ddade96edcd7d40e79f042183bb06e8e8991640612bf13d797885a73727e747",
+    "bound-plan.json": "60f0b44996673453f8bc45222a4549549e4a0bb5e8a1d86ef96fc80b4936650e",
+    "exact-lock.log": "424d04f870e6d5feabe25dff638ad76d64aefe1b02990cfad3f8f90d9e5008a4",
+    "tapes/manifest.json": "7e7c7f6878bc163942ce049ae56213693a4838f3ec28ba3710057c45319d8199"
+  }
+}
