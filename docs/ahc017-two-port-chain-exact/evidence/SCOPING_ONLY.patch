@@ -1,0 +1,23 @@
+--- a/src/artificial_oracle.py
++++ b/src/artificial_oracle.py
+@@ -344,9 +344,9 @@
+ def main():
+     p=ArgumentParser()
+     p.add_argument("fixtures",type=Path)
+-    a=p.parse_args()
++    args=p.parse_args()
+     stats=Counter();families=[]
+-    for case in json.loads(a.fixtures.read_text()):
++    for case in json.loads(args.fixtures.read_text()):
+         C=Counter()
+         n=case["n"]; e=case["edges"];weights=case["weighted"]
+         for mask in range(1<<len(e)):
+@@ -381,7 +381,7 @@
+         abstract_counterexample=arbitrary_region_counterexample(),
+         proof_example=dict(same_chain_direct=8,same_chain_use_shortcut=3,
+                            midpoint_tie=5,unreachable_penalty=PENALTY))
+-    named=json.loads(a.fixtures.read_text())
++    named=json.loads(args.fixtures.read_text())
+     t=Day(5,[(i,*e) for i,e in enumerate(named[0]["edges"])])
+     assert t.dist(2,3)==3
+     t=Day(5,[(i,*e) for i,e in enumerate(named[1]["edges"])])

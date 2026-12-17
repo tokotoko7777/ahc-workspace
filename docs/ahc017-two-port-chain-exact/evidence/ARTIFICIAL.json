@@ -1,0 +1,221 @@
+{
+  "abstract_counterexample": {
+    "internal_pair_distances": [
+      2,
+      1
+    ],
+    "port_profiles": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "counts": {
+    "disconnected_shape_cases": 553,
+    "pure_cycle_descriptors": 85,
+    "raw_pairs_exact": 17206,
+    "returning_ear_descriptors": 633,
+    "shape_cases": 1868,
+    "weight_comparisons": 3733
+  },
+  "families": [
+    {
+      "disconnected_shape_cases": 46,
+      "name": "theta_shortcut",
+      "pure_cycle_descriptors": 4,
+      "raw_pairs_exact": 640,
+      "returning_ear_descriptors": 6,
+      "shape_cases": 64,
+      "weight_comparisons": 128
+    },
+    {
+      "disconnected_shape_cases": 46,
+      "name": "theta_equal_exit",
+      "pure_cycle_descriptors": 4,
+      "raw_pairs_exact": 640,
+      "returning_ear_descriptors": 6,
+      "shape_cases": 64,
+      "weight_comparisons": 128
+    },
+    {
+      "disconnected_shape_cases": 86,
+      "name": "parallel_ties",
+      "pure_cycle_descriptors": 9,
+      "raw_pairs_exact": 1280,
+      "returning_ear_descriptors": 24,
+      "shape_cases": 128,
+      "weight_comparisons": 256
+    },
+    {
+      "disconnected_shape_cases": 26,
+      "name": "pure_cycle",
+      "pure_cycle_descriptors": 1,
+      "raw_pairs_exact": 320,
+      "returning_ear_descriptors": 0,
+      "shape_cases": 32,
+      "weight_comparisons": 64
+    },
+    {
+      "disconnected_shape_cases": 1,
+      "name": "double_edge_cycle",
+      "pure_cycle_descriptors": 1,
+      "raw_pairs_exact": 4,
+      "returning_ear_descriptors": 0,
+      "shape_cases": 4,
+      "weight_comparisons": 8
+    },
+    {
+      "disconnected_shape_cases": 32,
+      "name": "returning_ear_isolate",
+      "pure_cycle_descriptors": 2,
+      "raw_pairs_exact": 480,
+      "returning_ear_descriptors": 2,
+      "shape_cases": 32,
+      "weight_comparisons": 64
+    },
+    {
+      "disconnected_shape_cases": 4,
+      "name": "two_components",
+      "pure_cycle_descriptors": 0,
+      "raw_pairs_exact": 24,
+      "returning_ear_descriptors": 0,
+      "shape_cases": 4,
+      "weight_comparisons": 8
+    },
+    {
+      "disconnected_shape_cases": 26,
+      "name": "dense_k4",
+      "pure_cycle_descriptors": 7,
+      "raw_pairs_exact": 384,
+      "returning_ear_descriptors": 12,
+      "shape_cases": 64,
+      "weight_comparisons": 128
+    },
+    {
+      "disconnected_shape_cases": 16,
+      "name": "artificial_raw_loop",
+      "pure_cycle_descriptors": 10,
+      "raw_pairs_exact": 96,
+      "returning_ear_descriptors": 0,
+      "shape_cases": 16,
+      "weight_comparisons": 32
+    },
+    {
+      "disconnected_shape_cases": 270,
+      "name": "all_base3_multigraphs",
+      "pure_cycle_descriptors": 47,
+      "raw_pairs_exact": 8742,
+      "returning_ear_descriptors": 583,
+      "shape_cases": 1457,
+      "weight_comparisons": 2914
+    }
+  ],
+  "fixed_scales": [
+    {
+      "buckets": 1,
+      "core_arc_scans": 4,
+      "core_edges": 1,
+      "full_pair_restoration": 2016,
+      "name": "unit_path_64",
+      "nonempty_chains": 1,
+      "old_edges": 63,
+      "original_arc_scans": 8064,
+      "pieces": {
+        "different_chain": 0,
+        "disconnected": 0,
+        "port_chain": 3906,
+        "port_port": 63,
+        "same_chain": 39711
+      },
+      "ports": 2,
+      "rules_bucketwise": {
+        "binary_prefix_lookups": 2,
+        "port_objects": 2,
+        "same_path_items": 62
+      },
+      "rules_chainwise": {
+        "binary_prefix_lookups": 2,
+        "port_objects": 2,
+        "same_path_items": 62
+      },
+      "total": 43680,
+      "vertices": 64
+    },
+    {
+      "buckets": 1,
+      "core_arc_scans": 4,
+      "core_edges": 1,
+      "full_pair_restoration": 2145,
+      "name": "parallel_middle_64",
+      "nonempty_chains": 64,
+      "old_edges": 128,
+      "original_arc_scans": 16896,
+      "pieces": {
+        "different_chain": 4032,
+        "disconnected": 0,
+        "port_chain": 128,
+        "port_port": 2,
+        "same_chain": 0
+      },
+      "ports": 2,
+      "rules_bucketwise": {
+        "binary_prefix_lookups": 2,
+        "port_objects": 2,
+        "same_path_items": 64,
+        "same_routed_items": 128,
+        "same_routed_threshold_steps": 128
+      },
+      "rules_chainwise": {
+        "binary_prefix_lookups": 2144,
+        "cross_items_scanned": 2016,
+        "cross_objects": 2016,
+        "port_objects": 128,
+        "same_path_items": 64
+      },
+      "total": 4162,
+      "vertices": 66
+    },
+    {
+      "buckets": 18,
+      "core_arc_scans": 432,
+      "core_edges": 18,
+      "full_pair_restoration": 435,
+      "name": "subdivided_prism_6",
+      "nonempty_chains": 18,
+      "old_edges": 36,
+      "original_arc_scans": 2160,
+      "pieces": {
+        "different_chain": 672,
+        "disconnected": 0,
+        "port_chain": 864,
+        "port_port": 288,
+        "same_chain": 0
+      },
+      "ports": 12,
+      "rules_bucketwise": {
+        "binary_prefix_lookups": 369,
+        "cross_items_scanned": 153,
+        "cross_objects": 153,
+        "port_objects": 216,
+        "same_path_items": 18
+      },
+      "rules_chainwise": {
+        "binary_prefix_lookups": 369,
+        "cross_items_scanned": 153,
+        "cross_objects": 153,
+        "port_objects": 216,
+        "same_path_items": 18
+      },
+      "total": 1824,
+      "vertices": 30
+    }
+  ],
+  "proof_example": {
+    "midpoint_tie": 5,
+    "same_chain_direct": 8,
+    "same_chain_use_shortcut": 3,
+    "unreachable_penalty": 1000000000
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8f8fad9a9fb7/ahc017_two_port_chain_20261217/checkpoints/publish-git/ahc017-two-port-chain-exact/src/artificial_oracle.py", line 391, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/8f8fad9a9fb7/ahc017_two_port_chain_20261217/checkpoints/publish-git/ahc017-two-port-chain-exact/src/artificial_oracle.py", line 384, in main
+    named=json.loads(a.fixtures.read_text())
+                     ^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'fixtures'
