@@ -1,0 +1,408 @@
+{
+  "schema": "ahc045-weighted-root-cut-artificial-v1",
+  "official_reference": "https://atcoder.jp/contests/ahc045/tasks/ahc045_a?lang=en",
+  "roles": "a,b,x,y,z,u,w; x has one fixed child; u,w used by the independently chosen leaf control",
+  "readonly_protected": {
+    "commit": "d64bdc0e74bd6b3138b647f9299aec7f870fa5ea",
+    "source_sha256": "6f5e8ce44d5d88474de6b424514e6709e328abf8e949ad6df9157781933be5db"
+  },
+  "named": [
+    {
+      "name": "strict-edge-id",
+      "p": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          19,
+          0
+        ]
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "boxes": "wide",
+      "expect": [
+        "accept",
+        55,
+        4
+      ]
+    },
+    {
+      "name": "strict-unproved-relabel",
+      "p": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          19,
+          0
+        ]
+      ],
+      "ids": [
+        4,
+        3,
+        2,
+        0,
+        1,
+        6,
+        7
+      ],
+      "boxes": "wide",
+      "expect": [
+        "keep-unproved",
+        55,
+        4
+      ]
+    },
+    {
+      "name": "strict-proved-by-public-bands",
+      "p": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          19,
+          0
+        ]
+      ],
+      "ids": [
+        4,
+        3,
+        2,
+        0,
+        1,
+        6,
+        7
+      ],
+      "boxes": "point",
+      "expect": [
+        "accept",
+        55,
+        4
+      ]
+    },
+    {
+      "name": "true-tie-crossing",
+      "p": [
+        [
+          16,
+          19
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "ids": [
+        4,
+        3,
+        1,
+        2,
+        0,
+        6,
+        7
+      ],
+      "boxes": "wide",
+      "expect": [
+        "keep-unproved",
+        19,
+        19
+      ]
+    },
+    {
+      "name": "noncross-worse",
+      "p": [
+        [
+          4,
+          3
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "boxes": "wide",
+      "expect": [
+        "reject-noncross",
+        12,
+        13
+      ]
+    },
+    {
+      "name": "strong-leaf-active",
+      "p": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          19,
+          0
+        ]
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "boxes": "unit",
+      "expect": [
+        "reject-no-cut",
+        38,
+        null
+      ],
+      "expect_strong": [
+        37,
+        4
+      ]
+    }
+  ],
+  "grid": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "assignment": "all injective permutations of five roles in listed point order; 720",
+    "control_extra": [
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "boxes": "wide"
+  },
+  "weak_rule_triangle": {
+    "p": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "old": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "expected_both": 4
+  },
+  "reuse": {
+    "endpoints_from": "strict-edge-id",
+    "outside_points": [
+      [
+        40,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "id": 99
+  },
+  "independent_arms": {
+    "keep": "old legal snapshot without a new oracle call",
+    "shadow": "same paid five-terminal answer as weighted; never commits a change",
+    "leaf_same_p": "same paid answer; only actual singleton child roots allowed, so the selected P has no old-A leaf",
+    "strong_leaf": "independently rank {a,b,u,v,w} with v,w two of the three B leaves by public center's best admissible crossing-cut cost improvement, then sorted query IDs; listen to at most one five-terminal oracle answer; only choose a strict certified leaf exchange from it",
+    "weighted": "one paid question if eligible, same prefix and answer as shadow; only complete branch vs two leaves"
+  },
+  "limits": {
+    "L": 5,
+    "Q": 400,
+    "paid_extra_max": 1,
+    "uses_real_cases": false,
+    "measures_wall_time": false,
+    "official_scorer": false
+  }
+}
