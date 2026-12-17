@@ -1,0 +1,744 @@
+{
+  "pass_gate": true,
+  "checks": {
+    "max-wall-2.55": true,
+    "own-all-.75pct-and-8Wins": true,
+    "own-all-max-excluded": true,
+    "old-all-.75pct-and-8Wins": true,
+    "old-all-worst3": true,
+    "old-all-max-excluded": true,
+    "shadow-all-.75pct-and-8Wins": true,
+    "shadow-all-worst3": true,
+    "shadow-all-max-excluded": true,
+    "own-natural-.15pct-and-4Wins": true,
+    "own-nat-max-excluded": true,
+    "old-natural-.15pct-and-4Wins": true,
+    "old-nat-max-excluded": true,
+    "shadow-natural-.15pct-and-4Wins": true,
+    "shadow-nat-max-excluded": true,
+    "own-highD-2pct-and-5Wins": true,
+    "own-high-max-excluded": true,
+    "old-highD-2pct-and-5Wins": true,
+    "old-high-max-excluded": true,
+    "shadow-highD-2pct-and-5Wins": true,
+    "shadow-high-max-excluded": true,
+    "old-short-r0-.2pct-limit": true,
+    "shadow-short-r0-.2pct-limit": true,
+    "old-short-median-.2pct-and-worst3": true
+  },
+  "slices": {
+    "all": {
+      "count": 48,
+      "old": {
+        "cost": 7457196,
+        "common": 7457196,
+        "integer": 9355148,
+        "ops": 662388,
+        "pours": 51475,
+        "legacy": 24,
+        "moving": 0,
+        "legacy_ops_total": 680626,
+        "moving_ops_total": 0,
+        "max_wall": 2.422224239,
+        "max_draw_us": 0,
+        "mean_policies": 178.20833333333334
+      },
+      "shadow": {
+        "cost": 7459630,
+        "common": 7459630,
+        "integer": 9356927,
+        "ops": 662415,
+        "pours": 51499,
+        "legacy": 24,
+        "moving": 24,
+        "legacy_ops_total": 680626,
+        "moving_ops_total": 292891,
+        "max_wall": 2.409754886,
+        "max_draw_us": 782,
+        "mean_policies": 177.47916666666666
+      },
+      "render": {
+        "cost": 6963062,
+        "common": 7457196,
+        "integer": 9355148,
+        "ops": 316210,
+        "pours": 51166,
+        "legacy": 24,
+        "moving": 24,
+        "legacy_ops_total": 680626,
+        "moving_ops_total": 292891,
+        "max_wall": 2.462427697,
+        "max_draw_us": 1149,
+        "mean_policies": 177.9375
+      },
+      "vs-own": {
+        "score": 6963062,
+        "ref": 7457196,
+        "delta": -494134,
+        "pct": -6.626270785962982,
+        "W": 20,
+        "T": 28,
+        "L": 0,
+        "greatest": 70000,
+        "delta_after_greatest": -424134,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-old": {
+        "score": 6963062,
+        "ref": 7457196,
+        "delta": -494134,
+        "pct": -6.626270785962982,
+        "W": 20,
+        "T": 28,
+        "L": 0,
+        "greatest": 70000,
+        "delta_after_greatest": -424134,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-shadow": {
+        "score": 6963062,
+        "ref": 7459630,
+        "delta": -496568,
+        "pct": -6.656737666613491,
+        "W": 22,
+        "T": 26,
+        "L": 0,
+        "greatest": 70000,
+        "delta_after_greatest": -426568,
+        "worst_pct": 0,
+        "all_worst3": true
+      }
+    },
+    "nat": {
+      "count": 34,
+      "old": {
+        "cost": 5120847,
+        "common": 5120847,
+        "integer": 6245879,
+        "ops": 394366,
+        "pours": 37295,
+        "legacy": 16,
+        "moving": 0,
+        "legacy_ops_total": 424697,
+        "moving_ops_total": 0,
+        "max_wall": 2.422224239,
+        "max_draw_us": 0,
+        "mean_policies": 162.38235294117646
+      },
+      "shadow": {
+        "cost": 5121935,
+        "common": 5121935,
+        "integer": 6246967,
+        "ops": 394392,
+        "pours": 37319,
+        "legacy": 16,
+        "moving": 16,
+        "legacy_ops_total": 424697,
+        "moving_ops_total": 186418,
+        "max_wall": 2.399699576,
+        "max_draw_us": 782,
+        "mean_policies": 162.05882352941177
+      },
+      "render": {
+        "cost": 5026713,
+        "common": 5120847,
+        "integer": 6245879,
+        "ops": 197644,
+        "pours": 37114,
+        "legacy": 16,
+        "moving": 16,
+        "legacy_ops_total": 424697,
+        "moving_ops_total": 186418,
+        "max_wall": 2.414139148,
+        "max_draw_us": 1149,
+        "mean_policies": 162.35294117647058
+      },
+      "vs-own": {
+        "score": 5026713,
+        "ref": 5120847,
+        "delta": -94134,
+        "pct": -1.838250586279965,
+        "W": 12,
+        "T": 22,
+        "L": 0,
+        "greatest": 51442,
+        "delta_after_greatest": -42692,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-old": {
+        "score": 5026713,
+        "ref": 5120847,
+        "delta": -94134,
+        "pct": -1.838250586279965,
+        "W": 12,
+        "T": 22,
+        "L": 0,
+        "greatest": 51442,
+        "delta_after_greatest": -42692,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-shadow": {
+        "score": 5026713,
+        "ref": 5121935,
+        "delta": -95222,
+        "pct": -1.8591020776327696,
+        "W": 13,
+        "T": 21,
+        "L": 0,
+        "greatest": 51442,
+        "delta_after_greatest": -43780,
+        "worst_pct": 0,
+        "all_worst3": true
+      }
+    },
+    "high": {
+      "count": 8,
+      "old": {
+        "cost": 868173,
+        "common": 868173,
+        "integer": 1641093,
+        "ops": 255929,
+        "pours": 8175,
+        "legacy": 8,
+        "moving": 0,
+        "legacy_ops_total": 255929,
+        "moving_ops_total": 0,
+        "max_wall": 2.403332146,
+        "max_draw_us": 0,
+        "mean_policies": 190.375
+      },
+      "shadow": {
+        "cost": 868173,
+        "common": 868173,
+        "integer": 1640438,
+        "ops": 255929,
+        "pours": 8175,
+        "legacy": 8,
+        "moving": 8,
+        "legacy_ops_total": 255929,
+        "moving_ops_total": 106473,
+        "max_wall": 2.409754886,
+        "max_draw_us": 746,
+        "mean_policies": 187.5
+      },
+      "render": {
+        "cost": 468173,
+        "common": 868173,
+        "integer": 1641093,
+        "ops": 106473,
+        "pours": 8047,
+        "legacy": 8,
+        "moving": 8,
+        "legacy_ops_total": 255929,
+        "moving_ops_total": 106473,
+        "max_wall": 2.462427697,
+        "max_draw_us": 928,
+        "mean_policies": 188
+      },
+      "vs-own": {
+        "score": 468173,
+        "ref": 868173,
+        "delta": -400000,
+        "pct": -46.073766403700645,
+        "W": 8,
+        "T": 0,
+        "L": 0,
+        "greatest": 70000,
+        "delta_after_greatest": -330000,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-old": {
+        "score": 468173,
+        "ref": 868173,
+        "delta": -400000,
+        "pct": -46.073766403700645,
+        "W": 8,
+        "T": 0,
+        "L": 0,
+        "greatest": 70000,
+        "delta_after_greatest": -330000,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-shadow": {
+        "score": 468173,
+        "ref": 868173,
+        "delta": -400000,
+        "pct": -46.073766403700645,
+        "W": 8,
+        "T": 0,
+        "L": 0,
+        "greatest": 70000,
+        "delta_after_greatest": -330000,
+        "worst_pct": 0,
+        "all_worst3": true
+      }
+    },
+    "short": {
+      "count": 6,
+      "old": {
+        "cost": 1468176,
+        "common": 1468176,
+        "integer": 1468176,
+        "ops": 12093,
+        "pours": 6005,
+        "legacy": 0,
+        "moving": 0,
+        "legacy_ops_total": 0,
+        "moving_ops_total": 0,
+        "max_wall": 2.383723285,
+        "max_draw_us": 0,
+        "mean_policies": 251.66666666666666
+      },
+      "shadow": {
+        "cost": 1469522,
+        "common": 1469522,
+        "integer": 1469522,
+        "ops": 12094,
+        "pours": 6005,
+        "legacy": 0,
+        "moving": 0,
+        "legacy_ops_total": 0,
+        "moving_ops_total": 0,
+        "max_wall": 2.37927135,
+        "max_draw_us": 0,
+        "mean_policies": 251.5
+      },
+      "render": {
+        "cost": 1468176,
+        "common": 1468176,
+        "integer": 1468176,
+        "ops": 12093,
+        "pours": 6005,
+        "legacy": 0,
+        "moving": 0,
+        "legacy_ops_total": 0,
+        "moving_ops_total": 0,
+        "max_wall": 2.392228945,
+        "max_draw_us": 0,
+        "mean_policies": 252.83333333333334
+      },
+      "vs-own": {
+        "score": 1468176,
+        "ref": 1468176,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 6,
+        "L": 0,
+        "greatest": 0,
+        "delta_after_greatest": 0,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-old": {
+        "score": 1468176,
+        "ref": 1468176,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 6,
+        "L": 0,
+        "greatest": 0,
+        "delta_after_greatest": 0,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "vs-shadow": {
+        "score": 1468176,
+        "ref": 1469522,
+        "delta": -1346,
+        "pct": -0.09159440961074418,
+        "W": 1,
+        "T": 5,
+        "L": 0,
+        "greatest": 1346,
+        "delta_after_greatest": 0,
+        "worst_pct": 0,
+        "all_worst3": true
+      },
+      "short-medians": {
+        "score": 1468176,
+        "ref": 1468176,
+        "delta": 0,
+        "pct": 0.0,
+        "W": 0,
+        "T": 6,
+        "L": 0,
+        "greatest": 0,
+        "delta_after_greatest": 0,
+        "worst_pct": 0,
+        "all_worst3": true
+      }
+    }
+  },
+  "extremes": {
+    "old": {
+      "worst": {
+        "case": "rendholdnat.0000",
+        "seed": "1209924163842638340",
+        "cost": 166171,
+        "control": 166171,
+        "pct": 0.0
+      },
+      "best": {
+        "case": "rendholdhigh20.0003",
+        "seed": "591299891675900768",
+        "cost": 61329,
+        "control": 131329,
+        "pct": -53.30125105650694
+      }
+    },
+    "shadow": {
+      "worst": {
+        "case": "rendholdnat.0000",
+        "seed": "1209924163842638340",
+        "cost": 166171,
+        "control": 166171,
+        "pct": 0.0
+      },
+      "best": {
+        "case": "rendholdhigh20.0003",
+        "seed": "591299891675900768",
+        "cost": 61329,
+        "control": 131329,
+        "pct": -53.30125105650694
+      }
+    },
+    "own": {
+      "worst": {
+        "case": "rendholdnat.0000",
+        "seed": "1209924163842638340",
+        "cost": 166171,
+        "control": 166171,
+        "pct": 0.0
+      },
+      "best": {
+        "case": "rendholdhigh20.0003",
+        "seed": "591299891675900768",
+        "cost": 61329,
+        "control": 131329,
+        "pct": -53.30125105650694
+      }
+    }
+  },
+  "short": {
+    "rendholdshort4.0000": {
+      "old.0": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.287872,
+        "wall": 2.321554358,
+        "policies": 363
+      },
+      "shadow.0": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.288952,
+        "wall": 2.32250569,
+        "policies": 354
+      },
+      "render.0": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.303873,
+        "wall": 2.320674056,
+        "policies": 372
+      },
+      "render.1": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.293598,
+        "wall": 2.323035603,
+        "policies": 345
+      },
+      "old.1": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.293914,
+        "wall": 2.32256241,
+        "policies": 358
+      },
+      "old.2": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.301954,
+        "wall": 2.325802193,
+        "policies": 362
+      },
+      "render.2": {
+        "cost": 300831,
+        "sha256": "52461e8e645ff818a932ac3aa0d2bcc85fff822e09413f6fb351b09bb251dd97",
+        "cpu": 2.299773,
+        "wall": 2.315678243,
+        "policies": 360
+      }
+    },
+    "rendholdshort4.0001": {
+      "old.0": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.315569,
+        "wall": 2.326563928,
+        "policies": 367
+      },
+      "render.0": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.294762,
+        "wall": 2.342180657,
+        "policies": 345
+      },
+      "shadow.0": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.325536,
+        "wall": 2.340312849,
+        "policies": 361
+      },
+      "old.1": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.312726,
+        "wall": 2.327323641,
+        "policies": 364
+      },
+      "render.1": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.325199,
+        "wall": 2.325911693,
+        "policies": 366
+      },
+      "render.2": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.311369,
+        "wall": 2.325034647,
+        "policies": 356
+      },
+      "old.2": {
+        "cost": 265728,
+        "sha256": "3ba9936018f3b680febbec8d4e6660c9072a84e12a528ba9ab6d1878523851e0",
+        "cpu": 2.320387,
+        "wall": 2.335882964,
+        "policies": 357
+      }
+    },
+    "rendholdshort4.0002": {
+      "render.0": {
+        "cost": 312190,
+        "sha256": "411a52a1631102f6babdc8f74a548f3264b9f7d5e6aa5a97aa14d095675123f2",
+        "cpu": 2.32221,
+        "wall": 2.324693736,
+        "policies": 343
+      },
+      "old.0": {
+        "cost": 312190,
+        "sha256": "411a52a1631102f6babdc8f74a548f3264b9f7d5e6aa5a97aa14d095675123f2",
+        "cpu": 2.318596,
+        "wall": 2.321438923,
+        "policies": 328
+      },
+      "shadow.0": {
+        "cost": 313536,
+        "sha256": "0c2528d654c751da759f5078cd8a5721d260215cbd62d52169cd523d5cc88d16",
+        "cpu": 2.321318,
+        "wall": 2.334651827,
+        "policies": 363
+      },
+      "render.1": {
+        "cost": 312190,
+        "sha256": "411a52a1631102f6babdc8f74a548f3264b9f7d5e6aa5a97aa14d095675123f2",
+        "cpu": 2.289187,
+        "wall": 2.333111627,
+        "policies": 345
+      },
+      "old.1": {
+        "cost": 312190,
+        "sha256": "411a52a1631102f6babdc8f74a548f3264b9f7d5e6aa5a97aa14d095675123f2",
+        "cpu": 2.311645,
+        "wall": 2.330069923,
+        "policies": 343
+      },
+      "old.2": {
+        "cost": 312190,
+        "sha256": "411a52a1631102f6babdc8f74a548f3264b9f7d5e6aa5a97aa14d095675123f2",
+        "cpu": 2.306966,
+        "wall": 2.333306564,
+        "policies": 324
+      },
+      "render.2": {
+        "cost": 312190,
+        "sha256": "411a52a1631102f6babdc8f74a548f3264b9f7d5e6aa5a97aa14d095675123f2",
+        "cpu": 2.317758,
+        "wall": 2.318712549,
+        "policies": 307
+      }
+    },
+    "rendholdshort9.0000": {
+      "render.0": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.365502,
+        "wall": 2.366429043,
+        "policies": 147
+      },
+      "shadow.0": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.353728,
+        "wall": 2.369804303,
+        "policies": 134
+      },
+      "old.0": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.366562,
+        "wall": 2.367310421,
+        "policies": 147
+      },
+      "old.1": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.360463,
+        "wall": 2.36149995,
+        "policies": 127
+      },
+      "render.1": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.359276,
+        "wall": 2.360178257,
+        "policies": 164
+      },
+      "render.2": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.381654,
+        "wall": 2.382536128,
+        "policies": 160
+      },
+      "old.2": {
+        "cost": 185183,
+        "sha256": "7da780ca85af2224f2b0d003e2682b47a40630257e580214c39d2fbebdd907af",
+        "cpu": 2.374609,
+        "wall": 2.391008627,
+        "policies": 160
+      }
+    },
+    "rendholdshort9.0001": {
+      "shadow.0": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.364886,
+        "wall": 2.37752306,
+        "policies": 152
+      },
+      "render.0": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.364486,
+        "wall": 2.392228945,
+        "policies": 159
+      },
+      "old.0": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.356913,
+        "wall": 2.383723285,
+        "policies": 160
+      },
+      "render.1": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.361744,
+        "wall": 2.375827848,
+        "policies": 162
+      },
+      "old.1": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.36396,
+        "wall": 2.383190032,
+        "policies": 152
+      },
+      "old.2": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.361511,
+        "wall": 2.375351577,
+        "policies": 162
+      },
+      "render.2": {
+        "cost": 194440,
+        "sha256": "6669dbb781d20155717ae0ca80e5b05c435df3b5791bc22858fd35021466c410",
+        "cpu": 2.372139,
+        "wall": 2.373969991,
+        "policies": 156
+      }
+    },
+    "rendholdshort9.0002": {
+      "shadow.0": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.363913,
+        "wall": 2.37927135,
+        "policies": 145
+      },
+      "old.0": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.352268,
+        "wall": 2.365937354,
+        "policies": 145
+      },
+      "render.0": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.361928,
+        "wall": 2.362524447,
+        "policies": 151
+      },
+      "old.1": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.351302,
+        "wall": 2.367798313,
+        "policies": 144
+      },
+      "render.1": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.349828,
+        "wall": 2.366634374,
+        "policies": 146
+      },
+      "render.2": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.345237,
+        "wall": 2.370680474,
+        "policies": 145
+      },
+      "old.2": {
+        "cost": 209804,
+        "sha256": "9db0206866f62c9db4f3cf8a16dc786135e26f29908f5d9d2ae3a4438f56c224",
+        "cpu": 2.374091,
+        "wall": 2.391277634,
+        "policies": 145
+      }
+    }
+  },
+  "diag": {
+    "legal_unique": 99,
+    "max_wall": 2.462427697,
+    "max_draw_us": 1149,
+    "readiness_disagreement": 0
+  }
+}
