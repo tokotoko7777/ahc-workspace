@@ -1,0 +1,3373 @@
+{
+  "by_tape": {
+    "q16-k15-cloud.m3t": {
+      "arm_4block_medians": {
+        "new-native-c64-live": {
+          "build_cpu_ns": {
+            "approx": 15580511.5,
+            "exact": "31161023/2"
+          },
+          "build_wall_ns": {
+            "approx": 15580274.25,
+            "exact": "62321097/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 20154722.645833332,
+            "exact": "967426687/48"
+          },
+          "combo_wall_ns": {
+            "approx": 20154577.458333332,
+            "exact": "483709859/24"
+          },
+          "drop_cpu_ns": {
+            "approx": 136617.75,
+            "exact": "546471/4"
+          },
+          "drop_wall_ns": {
+            "approx": 136148.75,
+            "exact": "544595/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 4458127.895833333,
+            "exact": "213990139/48"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 4458731.083333333,
+            "exact": "53504773/12"
+          }
+        },
+        "old-native-live": {
+          "build_cpu_ns": {
+            "approx": 13615623.5,
+            "exact": "27231247/2"
+          },
+          "build_wall_ns": {
+            "approx": 13614014.5,
+            "exact": "27228029/2"
+          },
+          "combo_cpu_ns": {
+            "approx": 18796090.625,
+            "exact": "150368725/8"
+          },
+          "combo_wall_ns": {
+            "approx": 18794793.583333332,
+            "exact": "225537523/12"
+          },
+          "drop_cpu_ns": {
+            "approx": 135273.5,
+            "exact": "270547/2"
+          },
+          "drop_wall_ns": {
+            "approx": 134746.25,
+            "exact": "538985/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 5180467.125,
+            "exact": "41443737/8"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 5180779.083333333,
+            "exact": "62169349/12"
+          }
+        }
+      },
+      "cohort": "typical",
+      "median_of_paired_ratios": {
+        "cpu": {
+          "approx": 1.0863953360230678,
+          "exact": "105558719333636339/97164186768374508"
+        },
+        "wall": {
+          "approx": 1.0864021209191996,
+          "exact": "52770741365944703/48573857091972195"
+        }
+      },
+      "per_block": [
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 15515512.5,
+                "exact": "31031025/2"
+              },
+              "build_wall_ns": {
+                "approx": 15513698.5,
+                "exact": "31027397/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 19826762.666666668,
+                "exact": "59480288/3"
+              },
+              "combo_wall_ns": {
+                "approx": 19825160.541666668,
+                "exact": "475803853/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 105401.5,
+                "exact": "210803/2"
+              },
+              "drop_wall_ns": {
+                "approx": 104968.5,
+                "exact": "209937/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4311250.166666667,
+                "exact": "25867501/6"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4311462.041666667,
+                "exact": "103475089/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 13305087.5,
+                "exact": "26610175/2"
+              },
+              "build_wall_ns": {
+                "approx": 13304018.5,
+                "exact": "26608037/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 18457120.041666668,
+                "exact": "442970881/24"
+              },
+              "combo_wall_ns": {
+                "approx": 18456461.208333332,
+                "exact": "442955069/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 95682.0,
+                "exact": "95682"
+              },
+              "drop_wall_ns": {
+                "approx": 95269.0,
+                "exact": "95269"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5152032.541666667,
+                "exact": "123648781/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5152442.708333333,
+                "exact": "123658625/24"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 0,
+          "cpu_paired_ratio": {
+            "approx": 1.0742067354987155,
+            "exact": "475842304/442970881"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.0741582754073868,
+            "exact": "475803853/442955069"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 15228481.5,
+                "exact": "30456963/2"
+              },
+              "build_wall_ns": {
+                "approx": 15226418.5,
+                "exact": "30452837/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 20080893.833333332,
+                "exact": "120485363/6"
+              },
+              "combo_wall_ns": {
+                "approx": 20079339.833333332,
+                "exact": "120476039/6"
+              },
+              "drop_cpu_ns": {
+                "approx": 138640.5,
+                "exact": "277281/2"
+              },
+              "drop_wall_ns": {
+                "approx": 138134.0,
+                "exact": "138134"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4852412.333333333,
+                "exact": "14557237/3"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4852921.333333333,
+                "exact": "14558764/3"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 12226938.0,
+                "exact": "12226938"
+              },
+              "build_wall_ns": {
+                "approx": 12224561.5,
+                "exact": "24449123/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 18278889.0,
+                "exact": "18278889"
+              },
+              "combo_wall_ns": {
+                "approx": 18276442.5,
+                "exact": "36552885/2"
+              },
+              "drop_cpu_ns": {
+                "approx": 115496.5,
+                "exact": "230993/2"
+              },
+              "drop_wall_ns": {
+                "approx": 114949.0,
+                "exact": "114949"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 6051951.0,
+                "exact": "6051951"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 6051881.0,
+                "exact": "6051881"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 1,
+          "cpu_paired_ratio": {
+            "approx": 1.09858393654742,
+            "exact": "120485363/109673334"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.0986459664310126,
+            "exact": "120476039/109658655"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 17169211.5,
+                "exact": "34338423/2"
+              },
+              "build_wall_ns": {
+                "approx": 17171559.0,
+                "exact": "17171559"
+              },
+              "combo_cpu_ns": {
+                "approx": 21502426.333333332,
+                "exact": "64507279/3"
+              },
+              "combo_wall_ns": {
+                "approx": 21506056.083333332,
+                "exact": "258072673/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 187718.5,
+                "exact": "375437/2"
+              },
+              "drop_wall_ns": {
+                "approx": 187313.0,
+                "exact": "187313"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4333214.833333333,
+                "exact": "25999289/6"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4334497.083333333,
+                "exact": "52013965/12"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 13926159.5,
+                "exact": "27852319/2"
+              },
+              "build_wall_ns": {
+                "approx": 13924010.5,
+                "exact": "27848021/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 19135061.208333332,
+                "exact": "459241469/24"
+              },
+              "combo_wall_ns": {
+                "approx": 19133125.958333332,
+                "exact": "459195023/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 155050.5,
+                "exact": "310101/2"
+              },
+              "drop_wall_ns": {
+                "approx": 154543.5,
+                "exact": "309087/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5208901.708333333,
+                "exact": "125013641/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5209115.458333333,
+                "exact": "125018771/24"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 2,
+          "cpu_paired_ratio": {
+            "approx": 1.123718711909268,
+            "exact": "516058232/459241469"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.1240220824431715,
+            "exact": "22441102/19965001"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 15645510.5,
+                "exact": "31291021/2"
+              },
+              "build_wall_ns": {
+                "approx": 15646850.0,
+                "exact": "15646850"
+              },
+              "combo_cpu_ns": {
+                "approx": 20228551.458333332,
+                "exact": "485485235/24"
+              },
+              "combo_wall_ns": {
+                "approx": 20229815.083333332,
+                "exact": "242757781/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 134595.0,
+                "exact": "134595"
+              },
+              "drop_wall_ns": {
+                "approx": 134163.5,
+                "exact": "268327/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4583040.958333333,
+                "exact": "109992983/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4582965.083333333,
+                "exact": "54995581/12"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 16189183.0,
+                "exact": "16189183"
+              },
+              "build_wall_ns": {
+                "approx": 16202524.0,
+                "exact": "16202524"
+              },
+              "combo_cpu_ns": {
+                "approx": 21253013.166666668,
+                "exact": "127518079/6"
+              },
+              "combo_wall_ns": {
+                "approx": 21266252.666666668,
+                "exact": "63798758/3"
+              },
+              "drop_cpu_ns": {
+                "approx": 159807.5,
+                "exact": "319615/2"
+              },
+              "drop_wall_ns": {
+                "approx": 159365.5,
+                "exact": "318731/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5063830.166666667,
+                "exact": "30382981/6"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5063728.666666667,
+                "exact": "15191186/3"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 3,
+          "cpu_paired_ratio": {
+            "approx": 0.9517968722693823,
+            "exact": "485485235/510072316"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 0.9512637416860059,
+            "exact": "242757781/255195032"
+          }
+        }
+      ],
+      "ratio_of_arm_medians": {
+        "cpu": {
+          "approx": 1.0722826915415202,
+          "exact": "967426687/902212350"
+        },
+        "wall": {
+          "approx": 1.0723489656308764,
+          "exact": "483709859/451075046"
+        }
+      }
+    },
+    "q16-k17-corners.m3t": {
+      "arm_4block_medians": {
+        "new-native-c64-live": {
+          "build_cpu_ns": {
+            "approx": 21707522.0,
+            "exact": "21707522"
+          },
+          "build_wall_ns": {
+            "approx": 21710523.0,
+            "exact": "21710523"
+          },
+          "combo_cpu_ns": {
+            "approx": 26043591.9375,
+            "exact": "416697471/16"
+          },
+          "combo_wall_ns": {
+            "approx": 26058311.75,
+            "exact": "104233247/4"
+          },
+          "drop_cpu_ns": {
+            "approx": 176023.5,
+            "exact": "352047/2"
+          },
+          "drop_wall_ns": {
+            "approx": 175520.25,
+            "exact": "702081/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 4183694.2083333335,
+            "exact": "100408661/24"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 4183559.625,
+            "exact": "33468477/8"
+          }
+        },
+        "old-native-live": {
+          "build_cpu_ns": {
+            "approx": 19078593.75,
+            "exact": "76314375/4"
+          },
+          "build_wall_ns": {
+            "approx": 19233912.75,
+            "exact": "76935651/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 23926919.1875,
+            "exact": "382830707/16"
+          },
+          "combo_wall_ns": {
+            "approx": 24082441.958333332,
+            "exact": "577978607/24"
+          },
+          "drop_cpu_ns": {
+            "approx": 178519.75,
+            "exact": "714079/4"
+          },
+          "drop_wall_ns": {
+            "approx": 177966.5,
+            "exact": "355933/2"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 4848325.4375,
+            "exact": "77573207/16"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 4848529.208333333,
+            "exact": "116364701/24"
+          }
+        }
+      },
+      "cohort": "typical",
+      "median_of_paired_ratios": {
+        "cpu": {
+          "approx": 1.0788249637545972,
+          "exact": "355222726861119771/329268174908421068"
+        },
+        "wall": {
+          "approx": 1.0722161276075486,
+          "exact": "39718178274837181/37043071123599797"
+        }
+      },
+      "per_block": [
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 20704755.5,
+                "exact": "41409511/2"
+              },
+              "build_wall_ns": {
+                "approx": 20702708.5,
+                "exact": "41405417/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 24620463.291666668,
+                "exact": "590891119/24"
+              },
+              "combo_wall_ns": {
+                "approx": 24618305.25,
+                "exact": "98473221/4"
+              },
+              "drop_cpu_ns": {
+                "approx": 134234.5,
+                "exact": "268469/2"
+              },
+              "drop_wall_ns": {
+                "approx": 133882.0,
+                "exact": "133882"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 3915707.7916666665,
+                "exact": "93976987/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 3915596.75,
+                "exact": "15662387/4"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 18230591.5,
+                "exact": "36461183/2"
+              },
+              "build_wall_ns": {
+                "approx": 18229027.5,
+                "exact": "36458055/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 23004246.541666668,
+                "exact": "552101917/24"
+              },
+              "combo_wall_ns": {
+                "approx": 23002615.875,
+                "exact": "184020927/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 130464.0,
+                "exact": "130464"
+              },
+              "drop_wall_ns": {
+                "approx": 129981.5,
+                "exact": "259963/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4773655.041666667,
+                "exact": "114567721/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4773588.375,
+                "exact": "38188707/8"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 0,
+          "cpu_paired_ratio": {
+            "approx": 1.0702573217111289,
+            "exact": "590891119/552101917"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.0702393755466735,
+            "exact": "65648814/61340309"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 20598570.5,
+                "exact": "41197141/2"
+              },
+              "build_wall_ns": {
+                "approx": 20597432.5,
+                "exact": "41194865/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 25065921.458333332,
+                "exact": "601582115/24"
+              },
+              "combo_wall_ns": {
+                "approx": 25087494.333333332,
+                "exact": "75262483/3"
+              },
+              "drop_cpu_ns": {
+                "approx": 162616.0,
+                "exact": "162616"
+              },
+              "drop_wall_ns": {
+                "approx": 162110.0,
+                "exact": "162110"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4467350.958333333,
+                "exact": "107216423/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4490061.833333333,
+                "exact": "26940371/6"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 17040816.0,
+                "exact": "17040816"
+              },
+              "build_wall_ns": {
+                "approx": 17105014.0,
+                "exact": "17105014"
+              },
+              "combo_cpu_ns": {
+                "approx": 22489812.333333332,
+                "exact": "67469437/3"
+              },
+              "combo_wall_ns": {
+                "approx": 22553966.041666668,
+                "exact": "541295185/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 142241.0,
+                "exact": "142241"
+              },
+              "drop_wall_ns": {
+                "approx": 141754.5,
+                "exact": "283509/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5448996.333333333,
+                "exact": "16346989/3"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5448952.041666667,
+                "exact": "130774849/24"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 1,
+          "cpu_paired_ratio": {
+            "approx": 1.1145456034411552,
+            "exact": "601582115/539755496"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.112331830551938,
+            "exact": "602099864/541295185"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 22982528.0,
+                "exact": "22982528"
+              },
+              "build_wall_ns": {
+                "approx": 23019351.5,
+                "exact": "46038703/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 27038942.5,
+                "exact": "54077885/2"
+              },
+              "combo_wall_ns": {
+                "approx": 27075679.083333332,
+                "exact": "324908149/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 191414.0,
+                "exact": "191414"
+              },
+              "drop_wall_ns": {
+                "approx": 190958.5,
+                "exact": "381917/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4056414.5,
+                "exact": "8112829/2"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4056327.5833333335,
+                "exact": "48675931/12"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 21449748.5,
+                "exact": "42899497/2"
+              },
+              "build_wall_ns": {
+                "approx": 21450319.5,
+                "exact": "42900639/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 26040086.541666668,
+                "exact": "624962077/24"
+              },
+              "combo_wall_ns": {
+                "approx": 26041103.875,
+                "exact": "208328831/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 214798.5,
+                "exact": "429597/2"
+              },
+              "drop_wall_ns": {
+                "approx": 214178.5,
+                "exact": "428357/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4590338.041666667,
+                "exact": "110168113/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4590784.375,
+                "exact": "36726275/8"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 2,
+          "cpu_paired_ratio": {
+            "approx": 1.0383583962647385,
+            "exact": "648934620/624962077"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.039728546581566,
+            "exact": "15849178/15243573"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 22710288.5,
+                "exact": "45420577/2"
+              },
+              "build_wall_ns": {
+                "approx": 22718337.5,
+                "exact": "45436675/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 27021262.416666668,
+                "exact": "324255149/12"
+              },
+              "combo_wall_ns": {
+                "approx": 27029129.166666668,
+                "exact": "162174775/6"
+              },
+              "drop_cpu_ns": {
+                "approx": 189431.0,
+                "exact": "189431"
+              },
+              "drop_wall_ns": {
+                "approx": 188930.5,
+                "exact": "377861/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4310973.916666667,
+                "exact": "51731687/12"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4310791.666666667,
+                "exact": "12932375/3"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 19926596.0,
+                "exact": "19926596"
+              },
+              "build_wall_ns": {
+                "approx": 20238798.0,
+                "exact": "20238798"
+              },
+              "combo_cpu_ns": {
+                "approx": 24849591.833333332,
+                "exact": "149097551/6"
+              },
+              "combo_wall_ns": {
+                "approx": 25162268.041666668,
+                "exact": "603894433/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 237448.0,
+                "exact": "237448"
+              },
+              "drop_wall_ns": {
+                "approx": 236807.5,
+                "exact": "473615/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4922995.833333333,
+                "exact": "29537975/6"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4923470.041666667,
+                "exact": "118163281/24"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 3,
+          "cpu_paired_ratio": {
+            "approx": 1.0873926057980656,
+            "exact": "324255149/298195102"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.0741928796684237,
+            "exact": "648699100/603894433"
+          }
+        }
+      ],
+      "ratio_of_arm_medians": {
+        "cpu": {
+          "approx": 1.0884640740169258,
+          "exact": "416697471/382830707"
+        },
+        "wall": {
+          "approx": 1.0820460730305197,
+          "exact": "625399482/577978607"
+        }
+      }
+    },
+    "q16-k20-cloud.m3t": {
+      "arm_4block_medians": {
+        "new-native-c64-live": {
+          "build_cpu_ns": {
+            "approx": 36803610.5,
+            "exact": "73607221/2"
+          },
+          "build_wall_ns": {
+            "approx": 36802877.75,
+            "exact": "147211511/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 42786127.125,
+            "exact": "342289017/8"
+          },
+          "combo_wall_ns": {
+            "approx": 42785806.479166664,
+            "exact": "2053718711/48"
+          },
+          "drop_cpu_ns": {
+            "approx": 264039.5,
+            "exact": "528079/2"
+          },
+          "drop_wall_ns": {
+            "approx": 263515.5,
+            "exact": "527031/2"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 5615714.333333333,
+            "exact": "16847143/3"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 5616251.833333333,
+            "exact": "33697511/6"
+          }
+        },
+        "old-native-live": {
+          "build_cpu_ns": {
+            "approx": 30084763.75,
+            "exact": "120339055/4"
+          },
+          "build_wall_ns": {
+            "approx": 30084404.25,
+            "exact": "120337617/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 36369818.958333336,
+            "exact": "872875655/24"
+          },
+          "combo_wall_ns": {
+            "approx": 36369995.291666664,
+            "exact": "872879887/24"
+          },
+          "drop_cpu_ns": {
+            "approx": 235071.0,
+            "exact": "235071"
+          },
+          "drop_wall_ns": {
+            "approx": 234454.25,
+            "exact": "937817/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 6285055.208333333,
+            "exact": "150841325/24"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 6285591.041666667,
+            "exact": "150854185/24"
+          }
+        }
+      },
+      "cohort": "typical",
+      "median_of_paired_ratios": {
+        "cpu": {
+          "approx": 1.1770009086337143,
+          "exact": "300824257879571675/255585408365380437"
+        },
+        "wall": {
+          "approx": 1.1770709832350807,
+          "exact": "257834442442922557/219047488312290420"
+        }
+      },
+      "per_block": [
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 35758705.5,
+                "exact": "71517411/2"
+              },
+              "build_wall_ns": {
+                "approx": 35755598.0,
+                "exact": "35755598"
+              },
+              "combo_cpu_ns": {
+                "approx": 40717919.166666664,
+                "exact": "244307515/6"
+              },
+              "combo_wall_ns": {
+                "approx": 40715025.958333336,
+                "exact": "977160623/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 226156.0,
+                "exact": "226156"
+              },
+              "drop_wall_ns": {
+                "approx": 225676.0,
+                "exact": "225676"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 4959213.666666667,
+                "exact": "14877641/3"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 4959427.958333333,
+                "exact": "119026271/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 29496483.0,
+                "exact": "29496483"
+              },
+              "build_wall_ns": {
+                "approx": 29498165.5,
+                "exact": "58996331/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 35790398.416666664,
+                "exact": "429484781/12"
+              },
+              "combo_wall_ns": {
+                "approx": 35792817.875,
+                "exact": "286342543/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 215750.0,
+                "exact": "215750"
+              },
+              "drop_wall_ns": {
+                "approx": 215185.5,
+                "exact": "430371/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 6293915.416666667,
+                "exact": "75526985/12"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 6294652.375,
+                "exact": "50357219/8"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 0,
+          "cpu_paired_ratio": {
+            "approx": 1.1376771695200067,
+            "exact": "488615030/429484781"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.137519434779437,
+            "exact": "977160623/859027629"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 35875443.0,
+                "exact": "35875443"
+              },
+              "build_wall_ns": {
+                "approx": 35877242.0,
+                "exact": "35877242"
+              },
+              "combo_cpu_ns": {
+                "approx": 41342332.958333336,
+                "exact": "992215991/24"
+              },
+              "combo_wall_ns": {
+                "approx": 41344854.541666664,
+                "exact": "992276509/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 202065.0,
+                "exact": "202065"
+              },
+              "drop_wall_ns": {
+                "approx": 201524.5,
+                "exact": "403049/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5466889.958333333,
+                "exact": "131205359/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5467612.541666667,
+                "exact": "131222701/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 29034227.0,
+                "exact": "29034227"
+              },
+              "build_wall_ns": {
+                "approx": 29032516.5,
+                "exact": "58065033/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 35421512.625,
+                "exact": "283372101/8"
+              },
+              "combo_wall_ns": {
+                "approx": 35420174.125,
+                "exact": "283361393/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 209300.5,
+                "exact": "418601/2"
+              },
+              "drop_wall_ns": {
+                "approx": 208845.5,
+                "exact": "417691/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 6387285.625,
+                "exact": "51098285/8"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 6387657.625,
+                "exact": "51101261/8"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 1,
+          "cpu_paired_ratio": {
+            "approx": 1.1671532324442435,
+            "exact": "992215991/850116303"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.1672685288264846,
+            "exact": "141753787/121440597"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 38838355.5,
+                "exact": "77676711/2"
+              },
+              "build_wall_ns": {
+                "approx": 38835386.0,
+                "exact": "38835386"
+              },
+              "combo_cpu_ns": {
+                "approx": 44602894.208333336,
+                "exact": "1070469461/24"
+              },
+              "combo_wall_ns": {
+                "approx": 44600277.125,
+                "exact": "356802217/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 301923.0,
+                "exact": "301923"
+              },
+              "drop_wall_ns": {
+                "approx": 301355.0,
+                "exact": "301355"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5764538.708333333,
+                "exact": "138348929/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5764891.125,
+                "exact": "46119129/8"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 31782210.0,
+                "exact": "31782210"
+              },
+              "build_wall_ns": {
+                "approx": 31779012.0,
+                "exact": "31779012"
+              },
+              "combo_cpu_ns": {
+                "approx": 37580947.375,
+                "exact": "300647579/8"
+              },
+              "combo_wall_ns": {
+                "approx": 37577955.416666664,
+                "exact": "450935465/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 309930.0,
+                "exact": "309930"
+              },
+              "drop_wall_ns": {
+                "approx": 309287.0,
+                "exact": "309287"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 5798737.375,
+                "exact": "46389899/8"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 5798943.416666667,
+                "exact": "69587321/12"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 2,
+          "cpu_paired_ratio": {
+            "approx": 1.186848584823185,
+            "exact": "1070469461/901942737"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.186873437643677,
+            "exact": "1070406651/901870930"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 37731778.0,
+                "exact": "37731778"
+              },
+              "build_wall_ns": {
+                "approx": 37728513.5,
+                "exact": "75457027/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 44229921.291666664,
+                "exact": "1061518111/24"
+              },
+              "combo_wall_ns": {
+                "approx": 44226758.416666664,
+                "exact": "530721101/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 303115.0,
+                "exact": "303115"
+              },
+              "drop_wall_ns": {
+                "approx": 302602.0,
+                "exact": "302602"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 6498143.291666667,
+                "exact": "155955439/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 6498244.916666667,
+                "exact": "77978939/12"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 30673044.5,
+                "exact": "61346089/2"
+              },
+              "build_wall_ns": {
+                "approx": 30670643.0,
+                "exact": "30670643"
+              },
+              "combo_cpu_ns": {
+                "approx": 36949239.5,
+                "exact": "73898479/2"
+              },
+              "combo_wall_ns": {
+                "approx": 36947172.708333336,
+                "exact": "886732145/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 254392.0,
+                "exact": "254392"
+              },
+              "drop_wall_ns": {
+                "approx": 253723.0,
+                "exact": "253723"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 6276195.0,
+                "exact": "6276195"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 6276529.708333333,
+                "exact": "150636713/24"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 3,
+          "cpu_paired_ratio": {
+            "approx": 1.1970455113607052,
+            "exact": "1061518111/886781748"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.1970268676794162,
+            "exact": "1061442202/886732145"
+          }
+        }
+      ],
+      "ratio_of_arm_medians": {
+        "cpu": {
+          "approx": 1.176418479674519,
+          "exact": "1026867051/872875655"
+        },
+        "wall": {
+          "approx": 1.176403959803922,
+          "exact": "186701701/158705434"
+        }
+      }
+    },
+    "q16-k20-hot.m3t": {
+      "arm_4block_medians": {
+        "new-native-c64-live": {
+          "build_cpu_ns": {
+            "approx": 37831996.5,
+            "exact": "75663993/2"
+          },
+          "build_wall_ns": {
+            "approx": 37837931.5,
+            "exact": "75675863/2"
+          },
+          "combo_cpu_ns": {
+            "approx": 176364095.20833334,
+            "exact": "4232738285/24"
+          },
+          "combo_wall_ns": {
+            "approx": 176914729.125,
+            "exact": "1415317833/8"
+          },
+          "drop_cpu_ns": {
+            "approx": 266955.75,
+            "exact": "1067823/4"
+          },
+          "drop_wall_ns": {
+            "approx": 266352.75,
+            "exact": "1065411/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 139299206.95833334,
+            "exact": "3343180967/24"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 139847469.875,
+            "exact": "1118779759/8"
+          }
+        },
+        "old-native-live": {
+          "build_cpu_ns": {
+            "approx": 29709326.75,
+            "exact": "118837307/4"
+          },
+          "build_wall_ns": {
+            "approx": 29707817.25,
+            "exact": "118831269/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 188395896.8125,
+            "exact": "3014334349/16"
+          },
+          "combo_wall_ns": {
+            "approx": 188966732.625,
+            "exact": "1511733861/8"
+          },
+          "drop_cpu_ns": {
+            "approx": 210557.5,
+            "exact": "421115/2"
+          },
+          "drop_wall_ns": {
+            "approx": 210069.75,
+            "exact": "840279/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 157494115.8125,
+            "exact": "2519905853/16"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 158061268.625,
+            "exact": "1264490149/8"
+          }
+        }
+      },
+      "cohort": "stress",
+      "median_of_paired_ratios": {
+        "cpu": {
+          "approx": 0.9605616230803541,
+          "exact": "11984483760812108011/12476538176051582260"
+        },
+        "wall": {
+          "approx": 0.9591711077032957,
+          "exact": "36246315051970682015/37789206493887534096"
+        }
+      },
+      "per_block": [
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 38256466.5,
+                "exact": "76512933/2"
+              },
+              "build_wall_ns": {
+                "approx": 38261390.5,
+                "exact": "76522781/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 187551547.79166666,
+                "exact": "4501237147/24"
+              },
+              "combo_wall_ns": {
+                "approx": 188478968.08333334,
+                "exact": "2261747617/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 286795.5,
+                "exact": "573591/2"
+              },
+              "drop_wall_ns": {
+                "approx": 286067.5,
+                "exact": "572135/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 149295081.29166666,
+                "exact": "3583081951/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 150217577.58333334,
+                "exact": "1802610931/12"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 29647232.0,
+                "exact": "29647232"
+              },
+              "build_wall_ns": {
+                "approx": 29646555.0,
+                "exact": "29646555"
+              },
+              "combo_cpu_ns": {
+                "approx": 189366647.08333334,
+                "exact": "2272399765/12"
+              },
+              "combo_wall_ns": {
+                "approx": 190158352.45833334,
+                "exact": "4563800459/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 212635.5,
+                "exact": "425271/2"
+              },
+              "drop_wall_ns": {
+                "approx": 212220.5,
+                "exact": "424441/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 159719415.08333334,
+                "exact": "1916632981/12"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 160511797.45833334,
+                "exact": "3852283139/24"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 0,
+          "cpu_paired_ratio": {
+            "approx": 0.9904148944937072,
+            "exact": "4501237147/4544799530"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 0.9911684953445945,
+            "exact": "4523495234/4563800459"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 36722250.0,
+                "exact": "36722250"
+              },
+              "build_wall_ns": {
+                "approx": 36720046.0,
+                "exact": "36720046"
+              },
+              "combo_cpu_ns": {
+                "approx": 177204818.375,
+                "exact": "1417638547/8"
+              },
+              "combo_wall_ns": {
+                "approx": 177614398.79166666,
+                "exact": "4262745571/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 247116.0,
+                "exact": "247116"
+              },
+              "drop_wall_ns": {
+                "approx": 246638.0,
+                "exact": "246638"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 140482568.375,
+                "exact": "1123860547/8"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 140894352.79166666,
+                "exact": "3381464467/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 29771421.5,
+                "exact": "59542843/2"
+              },
+              "build_wall_ns": {
+                "approx": 29769079.5,
+                "exact": "59538159/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 188086442.75,
+                "exact": "752345771/4"
+              },
+              "combo_wall_ns": {
+                "approx": 188815416.79166666,
+                "exact": "4531570003/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 184439.0,
+                "exact": "184439"
+              },
+              "drop_wall_ns": {
+                "approx": 183843.5,
+                "exact": "367687/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 158315021.25,
+                "exact": "633260085/4"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 159046337.29166666,
+                "exact": "3817112095/24"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 1,
+          "cpu_paired_ratio": {
+            "approx": 0.9421456208331634,
+            "exact": "1417638547/1504691542"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 0.9406774182409116,
+            "exact": "4262745571/4531570003"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 38712283.0,
+                "exact": "38712283"
+              },
+              "build_wall_ns": {
+                "approx": 38708965.0,
+                "exact": "38708965"
+              },
+              "combo_cpu_ns": {
+                "approx": 169113449.70833334,
+                "exact": "4058722793/24"
+              },
+              "combo_wall_ns": {
+                "approx": 169850887.20833334,
+                "exact": "4076421293/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 296174.5,
+                "exact": "592349/2"
+              },
+              "drop_wall_ns": {
+                "approx": 295441.5,
+                "exact": "590883/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 130401166.70833333,
+                "exact": "3129628001/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 131141922.20833333,
+                "exact": "3147406133/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 29400721.5,
+                "exact": "58801443/2"
+              },
+              "build_wall_ns": {
+                "approx": 29403222.5,
+                "exact": "58806445/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 172744958.95833334,
+                "exact": "4145879015/24"
+              },
+              "combo_wall_ns": {
+                "approx": 173731209.0,
+                "exact": "173731209"
+              },
+              "drop_cpu_ns": {
+                "approx": 208479.5,
+                "exact": "416959/2"
+              },
+              "drop_wall_ns": {
+                "approx": 207919.0,
+                "exact": "207919"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 143344237.45833334,
+                "exact": "3440261699/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 144327986.5,
+                "exact": "288655973/2"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 2,
+          "cpu_paired_ratio": {
+            "approx": 0.9789776253275447,
+            "exact": "4058722793/4145879015"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 0.9776647971656799,
+            "exact": "4076421293/4169549016"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 37407526.5,
+                "exact": "74815053/2"
+              },
+              "build_wall_ns": {
+                "approx": 37414472.5,
+                "exact": "74828945/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 175523372.04166666,
+                "exact": "4212560929/24"
+              },
+              "combo_wall_ns": {
+                "approx": 176215059.45833334,
+                "exact": "4229161427/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 223887.5,
+                "exact": "447775/2"
+              },
+              "drop_wall_ns": {
+                "approx": 223442.5,
+                "exact": "446885/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 138115845.54166666,
+                "exact": "3314780293/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 138800586.95833334,
+                "exact": "3331214087/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 32032140.5,
+                "exact": "64064281/2"
+              },
+              "build_wall_ns": {
+                "approx": 32041848.5,
+                "exact": "64083697/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 188705350.875,
+                "exact": "1509642807/8"
+              },
+              "combo_wall_ns": {
+                "approx": 189118048.45833334,
+                "exact": "4538833163/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 251252.5,
+                "exact": "502505/2"
+              },
+              "drop_wall_ns": {
+                "approx": 250608.0,
+                "exact": "250608"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 156673210.375,
+                "exact": "1253385683/8"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 157076199.95833334,
+                "exact": "3769828799/24"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 3,
+          "cpu_paired_ratio": {
+            "approx": 0.9301451772712837,
+            "exact": "4212560929/4528928421"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 0.9317728312808664,
+            "exact": "4229161427/4538833163"
+          }
+        }
+      ],
+      "ratio_of_arm_medians": {
+        "cpu": {
+          "approx": 0.9361355432483689,
+          "exact": "8465476570/9043003047"
+        },
+        "wall": {
+          "approx": 0.9362215595698693,
+          "exact": "52419179/55990143"
+        }
+      }
+    },
+    "q16-k20-same.m3t": {
+      "arm_4block_medians": {
+        "new-native-c64-live": {
+          "build_cpu_ns": {
+            "approx": 32808418.0,
+            "exact": "32808418"
+          },
+          "build_wall_ns": {
+            "approx": 32808530.75,
+            "exact": "131234123/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 33608144.25,
+            "exact": "134432577/4"
+          },
+          "combo_wall_ns": {
+            "approx": 33608283.645833336,
+            "exact": "1613197615/48"
+          },
+          "drop_cpu_ns": {
+            "approx": 205550.0,
+            "exact": "205550"
+          },
+          "drop_wall_ns": {
+            "approx": 205177.75,
+            "exact": "820711/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 823753.7916666666,
+            "exact": "19770091/24"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 823791.5416666666,
+            "exact": "19770997/24"
+          }
+        },
+        "old-native-live": {
+          "build_cpu_ns": {
+            "approx": 26520094.25,
+            "exact": "106080377/4"
+          },
+          "build_wall_ns": {
+            "approx": 26518175.0,
+            "exact": "26518175"
+          },
+          "combo_cpu_ns": {
+            "approx": 27292257.229166668,
+            "exact": "1310028347/48"
+          },
+          "combo_wall_ns": {
+            "approx": 27290252.0,
+            "exact": "27290252"
+          },
+          "drop_cpu_ns": {
+            "approx": 197874.25,
+            "exact": "791497/4"
+          },
+          "drop_wall_ns": {
+            "approx": 197428.75,
+            "exact": "789715/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 764162.6458333334,
+            "exact": "36679807/48"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 764127.3333333334,
+            "exact": "2292382/3"
+          }
+        }
+      },
+      "cohort": "stress",
+      "median_of_paired_ratios": {
+        "cpu": {
+          "approx": 1.2412246887934235,
+          "exact": "524095989706574672/422241028911566997"
+        },
+        "wall": {
+          "approx": 1.2413198517184991,
+          "exact": "174686854675692875/140726706685512324"
+        }
+      },
+      "per_block": [
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 34973017.0,
+                "exact": "34973017"
+              },
+              "build_wall_ns": {
+                "approx": 34970103.5,
+                "exact": "69940207/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 35783990.375,
+                "exact": "286271923/8"
+              },
+              "combo_wall_ns": {
+                "approx": 35781000.291666664,
+                "exact": "858744007/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 258634.0,
+                "exact": "258634"
+              },
+              "drop_wall_ns": {
+                "approx": 258100.0,
+                "exact": "258100"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 810973.375,
+                "exact": "6487787/8"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 810896.7916666666,
+                "exact": "19461523/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 26953365.0,
+                "exact": "26953365"
+              },
+              "build_wall_ns": {
+                "approx": 26950970.5,
+                "exact": "53901941/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 27657900.833333332,
+                "exact": "165947405/6"
+              },
+              "combo_wall_ns": {
+                "approx": 27655428.083333332,
+                "exact": "331865137/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 217272.5,
+                "exact": "434545/2"
+              },
+              "drop_wall_ns": {
+                "approx": 216753.0,
+                "exact": "216753"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 704535.8333333334,
+                "exact": "4227215/6"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 704457.5833333334,
+                "exact": "8453491/12"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 0,
+          "cpu_paired_ratio": {
+            "approx": 1.2938071689039066,
+            "exact": "23211237/17940260"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.2938147326394216,
+            "exact": "858744007/663730274"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 32421909.5,
+                "exact": "64843819/2"
+              },
+              "build_wall_ns": {
+                "approx": 32424413.0,
+                "exact": "32424413"
+              },
+              "combo_cpu_ns": {
+                "approx": 33184827.791666668,
+                "exact": "796435867/24"
+              },
+              "combo_wall_ns": {
+                "approx": 33187232.5,
+                "exact": "66374465/2"
+              },
+              "drop_cpu_ns": {
+                "approx": 206221.0,
+                "exact": "206221"
+              },
+              "drop_wall_ns": {
+                "approx": 205836.0,
+                "exact": "205836"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 762918.2916666666,
+                "exact": "18310039/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 762819.5,
+                "exact": "1525639/2"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 26116688.0,
+                "exact": "26116688"
+              },
+              "build_wall_ns": {
+                "approx": 26114876.0,
+                "exact": "26114876"
+              },
+              "combo_cpu_ns": {
+                "approx": 26911668.458333332,
+                "exact": "645880043/24"
+              },
+              "combo_wall_ns": {
+                "approx": 26909639.25,
+                "exact": "107638557/4"
+              },
+              "drop_cpu_ns": {
+                "approx": 157293.0,
+                "exact": "157293"
+              },
+              "drop_wall_ns": {
+                "approx": 156822.0,
+                "exact": "156822"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 794980.4583333334,
+                "exact": "19079531/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 794763.25,
+                "exact": "3179053/4"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 1,
+          "cpu_paired_ratio": {
+            "approx": 1.2331018362182156,
+            "exact": "796435867/645880043"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.2332841845882418,
+            "exact": "132748930/107638557"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 31814823.5,
+                "exact": "63629647/2"
+              },
+              "build_wall_ns": {
+                "approx": 31812664.0,
+                "exact": "31812664"
+              },
+              "combo_cpu_ns": {
+                "approx": 32736186.916666668,
+                "exact": "392834243/12"
+              },
+              "combo_wall_ns": {
+                "approx": 32733809.875,
+                "exact": "261870479/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 184583.5,
+                "exact": "369167/2"
+              },
+              "drop_wall_ns": {
+                "approx": 184073.5,
+                "exact": "368147/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 921363.4166666666,
+                "exact": "11056361/12"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 921145.875,
+                "exact": "7369167/8"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 26611783.0,
+                "exact": "26611783"
+              },
+              "build_wall_ns": {
+                "approx": 26609501.5,
+                "exact": "53219003/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 27345127.833333332,
+                "exact": "164070767/6"
+              },
+              "combo_wall_ns": {
+                "approx": 27342992.916666668,
+                "exact": "328115915/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 207824.0,
+                "exact": "207824"
+              },
+              "drop_wall_ns": {
+                "approx": 207344.0,
+                "exact": "207344"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 733344.8333333334,
+                "exact": "4400069/6"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 733491.4166666666,
+                "exact": "8801897/12"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 2,
+          "cpu_paired_ratio": {
+            "approx": 1.1971487979939779,
+            "exact": "392834243/328141534"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 1.1971553360951723,
+            "exact": "785611437/656231830"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 33194926.5,
+                "exact": "66389853/2"
+              },
+              "build_wall_ns": {
+                "approx": 33192648.5,
+                "exact": "66385297/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 34031460.708333336,
+                "exact": "816755057/24"
+              },
+              "combo_wall_ns": {
+                "approx": 34029334.791666664,
+                "exact": "816704035/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 204879.0,
+                "exact": "204879"
+              },
+              "drop_wall_ns": {
+                "approx": 204519.5,
+                "exact": "409039/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 836534.2083333334,
+                "exact": "20076821/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 836686.2916666666,
+                "exact": "20080471/24"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 26428405.5,
+                "exact": "52856811/2"
+              },
+              "build_wall_ns": {
+                "approx": 26426848.5,
+                "exact": "52853697/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 27239386.625,
+                "exact": "217915093/8"
+              },
+              "combo_wall_ns": {
+                "approx": 27237511.083333332,
+                "exact": "326850133/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 187924.5,
+                "exact": "375849/2"
+              },
+              "drop_wall_ns": {
+                "approx": 187513.5,
+                "exact": "375027/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 810981.125,
+                "exact": "6487849/8"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 810662.5833333334,
+                "exact": "9727951/12"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 3,
+          "cpu_paired_ratio": {
+            "approx": 1.2493475413686315,
+            "exact": "816755057/653745279"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 1.2493555188487564,
+            "exact": "816704035/653700266"
+          }
+        }
+      ],
+      "ratio_of_arm_medians": {
+        "cpu": {
+          "approx": 1.2314168068914313,
+          "exact": "1613190924/1310028347"
+        },
+        "wall": {
+          "approx": 1.2315123966547958,
+          "exact": "1613197615/1309932096"
+        }
+      }
+    },
+    "q16-k20-slim.m3t": {
+      "arm_4block_medians": {
+        "new-native-c64-live": {
+          "build_cpu_ns": {
+            "approx": 37495765.5,
+            "exact": "74991531/2"
+          },
+          "build_wall_ns": {
+            "approx": 37493315.5,
+            "exact": "74986631/2"
+          },
+          "combo_cpu_ns": {
+            "approx": 369525193.5833333,
+            "exact": "4434302323/12"
+          },
+          "combo_wall_ns": {
+            "approx": 370648097.875,
+            "exact": "2965184783/8"
+          },
+          "drop_cpu_ns": {
+            "approx": 247417.0,
+            "exact": "247417"
+          },
+          "drop_wall_ns": {
+            "approx": 246757.75,
+            "exact": "987031/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 331803352.3333333,
+            "exact": "995410057/3"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 332681393.625,
+            "exact": "2661451149/8"
+          }
+        },
+        "old-native-live": {
+          "build_cpu_ns": {
+            "approx": 31296388.75,
+            "exact": "125185555/4"
+          },
+          "build_wall_ns": {
+            "approx": 31301258.25,
+            "exact": "125205033/4"
+          },
+          "combo_cpu_ns": {
+            "approx": 451683797.4166667,
+            "exact": "5420205569/12"
+          },
+          "combo_wall_ns": {
+            "approx": 453965930.6458333,
+            "exact": "21790364671/48"
+          },
+          "drop_cpu_ns": {
+            "approx": 266488.0,
+            "exact": "266488"
+          },
+          "drop_wall_ns": {
+            "approx": 265596.25,
+            "exact": "1062385/4"
+          },
+          "query_count": {
+            "approx": 24000.0,
+            "exact": "24000"
+          },
+          "query_cpu_ns_per_1000": {
+            "approx": 420177281.9166667,
+            "exact": "5042127383/12"
+          },
+          "query_passes": {
+            "approx": 24.0,
+            "exact": "24"
+          },
+          "query_wall_ns_per_1000": {
+            "approx": 422458120.3958333,
+            "exact": "20277989779/48"
+          }
+        }
+      },
+      "cohort": "stress",
+      "median_of_paired_ratios": {
+        "cpu": {
+          "approx": 0.8185597380480801,
+          "exact": "96017489614846836853/117300528173799584952"
+        },
+        "wall": {
+          "approx": 0.81845115039355,
+          "exact": "96647319460540722207/118085629684884823237"
+        }
+      },
+      "per_block": [
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 39089162.5,
+                "exact": "78178325/2"
+              },
+              "build_wall_ns": {
+                "approx": 39088831.0,
+                "exact": "39088831"
+              },
+              "combo_cpu_ns": {
+                "approx": 383159834.4166667,
+                "exact": "4597918013/12"
+              },
+              "combo_wall_ns": {
+                "approx": 384443917.375,
+                "exact": "3075551339/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 333980.5,
+                "exact": "667961/2"
+              },
+              "drop_wall_ns": {
+                "approx": 333254.0,
+                "exact": "333254"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 344070671.9166667,
+                "exact": "4128848063/12"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 345355086.375,
+                "exact": "2762840691/8"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 31714749.5,
+                "exact": "63429499/2"
+              },
+              "build_wall_ns": {
+                "approx": 31711405.0,
+                "exact": "31711405"
+              },
+              "combo_cpu_ns": {
+                "approx": 452628249.0416667,
+                "exact": "10863077977/24"
+              },
+              "combo_wall_ns": {
+                "approx": 455256835.7083333,
+                "exact": "10926164057/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 255614.5,
+                "exact": "511229/2"
+              },
+              "drop_wall_ns": {
+                "approx": 254975.5,
+                "exact": "509951/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 420913499.5416667,
+                "exact": "10101923989/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 423545430.7083333,
+                "exact": "10165090337/24"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 0,
+          "cpu_paired_ratio": {
+            "approx": 0.8465221409134694,
+            "exact": "9195836026/10863077977"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 0.8444550135679882,
+            "exact": "9226654017/10926164057"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 36354520.0,
+                "exact": "36354520"
+              },
+              "build_wall_ns": {
+                "approx": 36373752.5,
+                "exact": "72747505/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 355890552.75,
+                "exact": "1423562211/4"
+              },
+              "combo_wall_ns": {
+                "approx": 356303708.0833333,
+                "exact": "4275644497/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 229721.5,
+                "exact": "459443/2"
+              },
+              "drop_wall_ns": {
+                "approx": 228936.5,
+                "exact": "457873/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 319536032.75,
+                "exact": "1278144131/4"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 319929955.5833333,
+                "exact": "3839159467/12"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 31298281.5,
+                "exact": "62596563/2"
+              },
+              "build_wall_ns": {
+                "approx": 31304215.5,
+                "exact": "62608431/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 450739345.7916667,
+                "exact": "10817744299/24"
+              },
+              "combo_wall_ns": {
+                "approx": 452675025.5833333,
+                "exact": "5432100307/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 203287.0,
+                "exact": "203287"
+              },
+              "drop_wall_ns": {
+                "approx": 202656.0,
+                "exact": "202656"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 419441064.2916667,
+                "exact": "10066585543/24"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 421370810.0833333,
+                "exact": "5056449721/12"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 1,
+          "cpu_paired_ratio": {
+            "approx": 0.7895706378259996,
+            "exact": "8541373266/10817744299"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 0.7871070590302338,
+            "exact": "4275644497/5432100307"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 36847131.0,
+                "exact": "36847131"
+              },
+              "build_wall_ns": {
+                "approx": 36844577.5,
+                "exact": "73689155/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 355705987.0833333,
+                "exact": "4268471845/12"
+              },
+              "combo_wall_ns": {
+                "approx": 356852278.375,
+                "exact": "2854818227/8"
+              },
+              "drop_cpu_ns": {
+                "approx": 254452.5,
+                "exact": "508905/2"
+              },
+              "drop_wall_ns": {
+                "approx": 253799.0,
+                "exact": "253799"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 318858856.0833333,
+                "exact": "3826306273/12"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 320007700.875,
+                "exact": "2560061607/8"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 31294496.0,
+                "exact": "31294496"
+              },
+              "build_wall_ns": {
+                "approx": 31298301.0,
+                "exact": "31298301"
+              },
+              "combo_cpu_ns": {
+                "approx": 449920549.0,
+                "exact": "449920549"
+              },
+              "combo_wall_ns": {
+                "approx": 450316739.2083333,
+                "exact": "10807601741/24"
+              },
+              "drop_cpu_ns": {
+                "approx": 277361.5,
+                "exact": "554723/2"
+              },
+              "drop_wall_ns": {
+                "approx": 276217.0,
+                "exact": "276217"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 418626053.0,
+                "exact": "418626053"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 419018438.2083333,
+                "exact": "10056442517/24"
+              }
+            }
+          },
+          "arms_order": [
+            "new-native-c64-live",
+            "old-native-live"
+          ],
+          "block": 2,
+          "cpu_paired_ratio": {
+            "approx": 0.7905973351826909,
+            "exact": "4268471845/5399046588"
+          },
+          "query_order": "forward",
+          "wall_paired_ratio": {
+            "approx": 0.7924472872191118,
+            "exact": "8564454681/10807601741"
+          }
+        },
+        {
+          "arms": {
+            "new-native-c64-live": {
+              "build_cpu_ns": {
+                "approx": 38144400.0,
+                "exact": "38144400"
+              },
+              "build_wall_ns": {
+                "approx": 38142053.5,
+                "exact": "76284107/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 387527185.25,
+                "exact": "1550108741/4"
+              },
+              "combo_wall_ns": {
+                "approx": 388260891.75,
+                "exact": "1553043567/4"
+              },
+              "drop_cpu_ns": {
+                "approx": 240381.5,
+                "exact": "480763/2"
+              },
+              "drop_wall_ns": {
+                "approx": 239716.5,
+                "exact": "479433/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 349382785.25,
+                "exact": "1397531141/4"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 350118838.25,
+                "exact": "1400475353/4"
+              }
+            },
+            "old-native-live": {
+              "build_cpu_ns": {
+                "approx": 30726784.0,
+                "exact": "30726784"
+              },
+              "build_wall_ns": {
+                "approx": 30724750.5,
+                "exact": "61449501/2"
+              },
+              "combo_cpu_ns": {
+                "approx": 456379099.6666667,
+                "exact": "1369137299/3"
+              },
+              "combo_wall_ns": {
+                "approx": 458647077.5833333,
+                "exact": "5503764931/12"
+              },
+              "drop_cpu_ns": {
+                "approx": 289700.0,
+                "exact": "289700"
+              },
+              "drop_wall_ns": {
+                "approx": 288786.5,
+                "exact": "577573/2"
+              },
+              "query_count": {
+                "approx": 24000.0,
+                "exact": "24000"
+              },
+              "query_cpu_ns_per_1000": {
+                "approx": 425652315.6666667,
+                "exact": "1276956947/3"
+              },
+              "query_passes": {
+                "approx": 24.0,
+                "exact": "24"
+              },
+              "query_wall_ns_per_1000": {
+                "approx": 427922327.0833333,
+                "exact": "5135067925/12"
+              }
+            }
+          },
+          "arms_order": [
+            "old-native-live",
+            "new-native-c64-live"
+          ],
+          "block": 3,
+          "cpu_paired_ratio": {
+            "approx": 0.8491343830886313,
+            "exact": "4650326223/5476549196"
+          },
+          "query_order": "reverse",
+          "wall_paired_ratio": {
+            "approx": 0.8465351917116607,
+            "exact": "4659130701/5503764931"
+          }
+        }
+      ],
+      "ratio_of_arm_medians": {
+        "cpu": {
+          "approx": 0.8181059309560663,
+          "exact": "4434302323/5420205569"
+        },
+        "wall": {
+          "approx": 0.8164667717414357,
+          "exact": "17791108698/21790364671"
+        }
+      }
+    }
+  },
+  "gate": {
+    "stress_per_tape_wall_arm_median_ratio_le_1_10": {
+      "q16-k20-hot.m3t": true,
+      "q16-k20-same.m3t": false,
+      "q16-k20-slim.m3t": true
+    },
+    "typical_cpu_lt_1": false,
+    "typical_per_tape_paired_median_wall_le_1": {
+      "q16-k15-cloud.m3t": false,
+      "q16-k17-corners.m3t": false,
+      "q16-k20-cloud.m3t": false
+    },
+    "typical_wall_le_0_97": false
+  },
+  "proof": {
+    "aggregator_sha256": "214518770bd91ffb457f51bde69b19ba35db0f704332fc885836c73a87ea303d",
+    "exact_13_immutable_logs": {
+      "q16-k15-cloud.m3t": {
+        "digest": {
+          "first": "3eb2bfa4b97755d",
+          "forward": "93cd09426b146007",
+          "reverse": "5697c5ffd561bf8b"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c7daaed4a1a2a82762abef9d968257fe2108b218ff0bc62439f08da56a07d7e0"
+      },
+      "q16-k17-corners.m3t": {
+        "digest": {
+          "first": "e6f7cc70d8fe03a",
+          "forward": "272ca8b0d9052a18",
+          "reverse": "4c973ee98ca3812e"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "27b71d002e1beb0a16e389ef190040ace91b182a1f622d30cc52c3721963856d"
+      },
+      "q16-k20-cloud.m3t": {
+        "digest": {
+          "first": "a279b3e50232fe62",
+          "forward": "41ec95a7ea280f53",
+          "reverse": "863df992fc1deeab"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "1f72f6c4393f6b9cc5d1c221a8713ef4f90bb9cd11ccd49597927c04b0632d96"
+      },
+      "q16-k20-hot.m3t": {
+        "digest": {
+          "first": "f841dd8405856d93",
+          "forward": "20154a226bf4f184",
+          "reverse": "b1fd8d397029996a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "484ae36628ab47acdcea2a4274d4ea4d5a8996b4b749620fb87d47ec8ea60e55"
+      },
+      "q16-k20-same.m3t": {
+        "digest": {
+          "first": "af63be6f41142aef",
+          "forward": "4bc4c9e1c8caf505",
+          "reverse": "4bc4c9e1c8caf505"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "59ed2921f1c79af2fb7238bfb9b55fabc9bdf6294fe61b9c9299b4302e0873d5"
+      },
+      "q16-k20-slim.m3t": {
+        "digest": {
+          "first": "2ee73d92d509c5c7",
+          "forward": "554b8bd9978dff41",
+          "reverse": "8cc5cf747b3306fd"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5394b4cf361508518b62af137edcf2fb7c3f102155e3bd5a22814be8ab5d7050"
+      },
+      "tiny-hot32.m3t": {
+        "digest": {
+          "first": "166120275623710e",
+          "forward": "913a02b79c0cb818",
+          "reverse": "ceec3e20eae00b46"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c70c010cbfd7c41f1e7a09ca7d7f6ea80377620fb5e26dc52d1da72b67d11efa"
+      },
+      "tiny-hot33.m3t": {
+        "digest": {
+          "first": "272f4906d4e94df7",
+          "forward": "f10d6ccd5f02e51c",
+          "reverse": "8555b5add34ad386"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4fabee813ddebfc35484344f07c1664892391f6835f844f066631952f4550fa7"
+      },
+      "tiny-n1.m3t": {
+        "digest": {
+          "first": "33b181c869599493",
+          "forward": "40021c5fdc016d25",
+          "reverse": "40021c5fdc016d25"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f9d75ac6b31ec1b79417be9e7a9d762f47f2cfaf71b8371ece5353009f514ef7"
+      },
+      "tiny-n1024.m3t": {
+        "digest": {
+          "first": "6e1d470b8098a253",
+          "forward": "b230cafc5446c477",
+          "reverse": "42916fdefa85f13b"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "2e431b72ffcc64742cc17e4294271aab598d9ca95e76da767b78aa847043d0f7"
+      },
+      "tiny-n128.m3t": {
+        "digest": {
+          "first": "fd06d2cd694ef4d9",
+          "forward": "9ae35f19981a8fa4",
+          "reverse": "8c5e6323f55930e"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8c8a065637430ab97f1bf7ddbec14c5b33c70b16840793a88311e2a5d39e8267"
+      },
+      "tiny-n8.m3t": {
+        "digest": {
+          "first": "48d80ba570f0ac72",
+          "forward": "e1e27a070726394b",
+          "reverse": "84caec50b1fef587"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a48c679c8699598cf1fe141c03c11ba1bd12aba50c2facb017106b1a64ab5621"
+      },
+      "tiny-n8192.m3t": {
+        "digest": {
+          "first": "1a03bbeaaea2c661",
+          "forward": "377b2f8e47b2b36d",
+          "reverse": "caeeebf18ae8e309"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "289fa883aadadf1eab2425c54f7bfedca2464ec306d4fc2258640e71c209ecca"
+      }
+    },
+    "expected_jobs": 96,
+    "missing_slots": [],
+    "notes": "Public record omits machine names, paths and boot identity. Sources and stdout/stderr of all C++ arms retained.",
+    "problems": [],
+    "runner_hashes": {
+      "native_common.py": "0a69c4abe9cfdcacca1cc588a01dfa09deede2929be482f3921160c0d354464c",
+      "run_native_window.py": "270a26526107240d7c9b41f0cc650bb271fd57464b8be4dcff77ec5e66e4193b"
+    },
+    "scope": "artificial q16, exact nearest-neighbor native-live; no contest inference",
+    "source_hashes": {
+      "BENCHMARK_PROTOCOL.md": "cf395191712136fc71ba803cb591021ddcb6063936c0d1e3b84d378853c54fe4",
+      "EXACT_FREEZE.sha256": "f63f2c83510aa7bcc71ba524925c83d17686c53ff5f14f97a1450312e10cd8a7",
+      "SHA256SUMS": "66f7534b964ca310744553b0de06c06de3ec7c81b8e2f12ca61721832d38937f",
+      "bench_morton_3d": "1a8c036ad89ceb85643d99c345337f4b2b73797dca4b278fb2f8d4fb3b25f3d7",
+      "bench_morton_3d.cpp": "9ddade96edcd7d40e79f042183bb06e8e8991640612bf13d797885a73727e747",
+      "bound-plan.json": "60f0b44996673453f8bc45222a4549549e4a0bb5e8a1d86ef96fc80b4936650e",
+      "exact-lock.log": "424d04f870e6d5feabe25dff638ad76d64aefe1b02990cfad3f8f90d9e5008a4",
+      "tapes/manifest.json": "7e7c7f6878bc163942ce049ae56213693a4838f3ec28ba3710057c45319d8199"
+    },
+    "valid_checked_jobs": 96,
+    "windows": [
+      {
+        "acquired": {
+          "mono_ns": 123291366470503,
+          "unix_ns": 1797513579632441601
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "first_serial": 0,
+        "last_serial": 47,
+        "phase": "build",
+        "planned": 48,
+        "raw_journal_sha256": "90e69391039f68bc86bc5c7371746e2a0d7190c2f99fb87c68343769a448a857",
+        "released": {
+          "mono_ns": 123317012342078,
+          "unix_ns": 1797513605278313045
+        },
+        "root_hashes": {
+          "BENCHMARK_PROTOCOL.md": "cf395191712136fc71ba803cb591021ddcb6063936c0d1e3b84d378853c54fe4",
+          "EXACT_FREEZE.sha256": "f63f2c83510aa7bcc71ba524925c83d17686c53ff5f14f97a1450312e10cd8a7",
+          "SHA256SUMS": "66f7534b964ca310744553b0de06c06de3ec7c81b8e2f12ca61721832d38937f",
+          "bench_morton_3d": "1a8c036ad89ceb85643d99c345337f4b2b73797dca4b278fb2f8d4fb3b25f3d7",
+          "bench_morton_3d.cpp": "9ddade96edcd7d40e79f042183bb06e8e8991640612bf13d797885a73727e747",
+          "bound-plan.json": "60f0b44996673453f8bc45222a4549549e4a0bb5e8a1d86ef96fc80b4936650e",
+          "exact-lock.log": "424d04f870e6d5feabe25dff638ad76d64aefe1b02990cfad3f8f90d9e5008a4",
+          "tapes/manifest.json": "7e7c7f6878bc163942ce049ae56213693a4838f3ec28ba3710057c45319d8199"
+        },
+        "window_id": "primary-build"
+      },
+      {
+        "acquired": {
+          "mono_ns": 123320415518545,
+          "unix_ns": 1797513608681489603
+        },
+        "blocks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "first_serial": 48,
+        "last_serial": 95,
+        "phase": "query",
+        "planned": 48,
+        "raw_journal_sha256": "6ad31fe9b9cbf0ea329123392f100de2d416230effaacb5fae5cdb4b8a232704",
+        "released": {
+          "mono_ns": 123432637385813,
+          "unix_ns": 1797513720903356871
+        },
+        "root_hashes": {
+          "BENCHMARK_PROTOCOL.md": "cf395191712136fc71ba803cb591021ddcb6063936c0d1e3b84d378853c54fe4",
+          "EXACT_FREEZE.sha256": "f63f2c83510aa7bcc71ba524925c83d17686c53ff5f14f97a1450312e10cd8a7",
+          "SHA256SUMS": "66f7534b964ca310744553b0de06c06de3ec7c81b8e2f12ca61721832d38937f",
+          "bench_morton_3d": "1a8c036ad89ceb85643d99c345337f4b2b73797dca4b278fb2f8d4fb3b25f3d7",
+          "bench_morton_3d.cpp": "9ddade96edcd7d40e79f042183bb06e8e8991640612bf13d797885a73727e747",
+          "bound-plan.json": "60f0b44996673453f8bc45222a4549549e4a0bb5e8a1d86ef96fc80b4936650e",
+          "exact-lock.log": "424d04f870e6d5feabe25dff638ad76d64aefe1b02990cfad3f8f90d9e5008a4",
+          "tapes/manifest.json": "7e7c7f6878bc163942ce049ae56213693a4838f3ec28ba3710057c45319d8199"
+        },
+        "window_id": "primary-query"
+      }
+    ]
+  },
+  "status": "failed_prespecified_artificial_gate",
+  "typical": {
+    "cpu_ratio": {
+      "approx": 1.1250633349599917,
+      "exact": "4271253202/3796455781"
+    },
+    "sums_ns": {
+      "new-native-c64-live": {
+        "combo_cpu_ns": {
+          "approx": 88984441.70833333,
+          "exact": "2135626601/24"
+        },
+        "combo_wall_ns": {
+          "approx": 88998695.6875,
+          "exact": "1423979131/16"
+        }
+      },
+      "old-native-live": {
+        "combo_cpu_ns": {
+          "approx": 79092828.77083333,
+          "exact": "3796455781/48"
+        },
+        "combo_wall_ns": {
+          "approx": 79247230.83333333,
+          "exact": "475483385/6"
+        }
+      }
+    },
+    "wall_ratio": {
+      "approx": 1.1230511748060346,
+      "exact": "4271937393/3803867080"
+    }
+  }
+}
