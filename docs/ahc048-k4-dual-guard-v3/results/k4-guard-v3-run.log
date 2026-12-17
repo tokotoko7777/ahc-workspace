@@ -1,0 +1,663 @@
+stage/K4_DUAL_GUARD_V3_PROTOCOL.md: OK
+stage/make_k4_guard_v3.py: OK
+stage/run_k4_guard_v3.py: OK
+stage/k4_guard_v3_gate.py: OK
+stage/run_k4_guard_v3.sh: OK
+stage/plan_k4_guard_v3.py: OK
+stage/assemble_k4_guard_v3_layers.py: OK
+stage/audit_k4_guard_v3.py: OK
+stage/replay.py: OK
+stage/render_replay.py: OK
+stage/cases.py: OK
+stage/run_k4_dual_v2.py: OK
+stage/k4_dual_v2_gate.py: OK
+stage/k4-dual-v2-frozen.sha256: OK
+run/render_only.cpp: OK
+run/k4_dual.cpp: OK
+bin/render_only: OK
+bin/k4_dual: OK
+official/tools/target/release/gen: OK
+official/tools/target/release/vis: OK
+run/k4-dual-hold48/summary.json: OK
+run/k4-dual-hold48/scores.csv: OK
+run/k4-dual-v2-56/scores.csv: OK
+run/k4-dual-v2-56/summary.json: OK
+run/k4-dual-v2-56/guard_diffs.csv: OK
+run/k4-guard-v3-prereg/schedule.csv: OK
+run/k4-guard-v3-prereg/plan.json: OK
+run/k4-guard-v3-prereg/new_seeds.txt: OK
+run/k4-guard-v3-prereg/excluded_prior_seeds.txt: OK
+run/k4-dual-guard-v3-short/meta.csv: OK
+run/k4-dual-guard-v3-edge/meta.csv: OK
+run/k4-dual-guard-v3-kshort/meta.csv: OK
+run/k4-dual-guard-v3-klong/meta.csv: OK
+run/k4-dual-guard-v3-short/seeds.txt: OK
+run/k4-dual-guard-v3-edge/seeds.txt: OK
+run/k4-dual-guard-v3-kshort/seeds.txt: OK
+run/k4-dual-guard-v3-klong/seeds.txt: OK
+run/k4-dual-guard-v3-short/in/0000.txt: OK
+run/k4-dual-guard-v3-short/in/0001.txt: OK
+run/k4-dual-guard-v3-short/in/0002.txt: OK
+run/k4-dual-guard-v3-short/in/0003.txt: OK
+run/k4-dual-guard-v3-short/in/0004.txt: OK
+run/k4-dual-guard-v3-short/in/0005.txt: OK
+run/k4-dual-guard-v3-short/in/0006.txt: OK
+run/k4-dual-guard-v3-short/in/0007.txt: OK
+run/k4-dual-guard-v3-short/in/0008.txt: OK
+run/k4-dual-guard-v3-short/in/0009.txt: OK
+run/k4-dual-guard-v3-short/in/0010.txt: OK
+run/k4-dual-guard-v3-short/in/0011.txt: OK
+run/k4-dual-guard-v3-edge/in/0000.txt: OK
+run/k4-dual-guard-v3-edge/in/0001.txt: OK
+run/k4-dual-guard-v3-edge/in/0002.txt: OK
+run/k4-dual-guard-v3-edge/in/0003.txt: OK
+run/k4-dual-guard-v3-edge/in/0004.txt: OK
+run/k4-dual-guard-v3-edge/in/0005.txt: OK
+run/k4-dual-guard-v3-edge/in/0006.txt: OK
+run/k4-dual-guard-v3-edge/in/0007.txt: OK
+run/k4-dual-guard-v3-edge/in/0008.txt: OK
+run/k4-dual-guard-v3-edge/in/0009.txt: OK
+run/k4-dual-guard-v3-edge/in/0010.txt: OK
+run/k4-dual-guard-v3-edge/in/0011.txt: OK
+run/k4-dual-guard-v3-kshort/in/K13_0000.txt: OK
+run/k4-dual-guard-v3-kshort/in/K13_0001.txt: OK
+run/k4-dual-guard-v3-kshort/in/K13_0002.txt: OK
+run/k4-dual-guard-v3-kshort/in/K20_0000.txt: OK
+run/k4-dual-guard-v3-kshort/in/K20_0001.txt: OK
+run/k4-dual-guard-v3-kshort/in/K20_0002.txt: OK
+run/k4-dual-guard-v3-kshort/in/K5_0000.txt: OK
+run/k4-dual-guard-v3-kshort/in/K5_0001.txt: OK
+run/k4-dual-guard-v3-kshort/in/K5_0002.txt: OK
+run/k4-dual-guard-v3-kshort/in/K7_0000.txt: OK
+run/k4-dual-guard-v3-kshort/in/K7_0001.txt: OK
+run/k4-dual-guard-v3-kshort/in/K7_0002.txt: OK
+run/k4-dual-guard-v3-klong/in/K13_0000.txt: OK
+run/k4-dual-guard-v3-klong/in/K13_0001.txt: OK
+run/k4-dual-guard-v3-klong/in/K13_0002.txt: OK
+run/k4-dual-guard-v3-klong/in/K20_0000.txt: OK
+run/k4-dual-guard-v3-klong/in/K20_0001.txt: OK
+run/k4-dual-guard-v3-klong/in/K20_0002.txt: OK
+run/k4-dual-guard-v3-klong/in/K5_0000.txt: OK
+run/k4-dual-guard-v3-klong/in/K5_0001.txt: OK
+run/k4-dual-guard-v3-klong/in/K5_0002.txt: OK
+run/k4-dual-guard-v3-klong/in/K7_0000.txt: OK
+run/k4-dual-guard-v3-klong/in/K7_0001.txt: OK
+run/k4-dual-guard-v3-klong/in/K7_0002.txt: OK
+k4-dual-guard-v3-short.0000 negative A1 302735 2.3649 0
+k4-dual-guard-v3-short.0000 negative D1 302735 2.3742 0
+k4-dual-guard-v3-short.0000 negative A2 302735 2.3688 0
+k4-dual-guard-v3-short.0000 negative D2 302735 2.3635 0
+k4-dual-guard-v3-edge.0000 negative A1 343396 2.3622 0
+k4-dual-guard-v3-edge.0000 negative D1 343396 2.3606 0
+k4-dual-guard-v3-edge.0000 negative A2 343396 2.3633 0
+k4-dual-guard-v3-edge.0000 negative D2 343396 2.3663 0
+k4-dual-guard-v3-kshort.K5_0000 negative A1 146993 2.3045 0
+k4-dual-guard-v3-kshort.K5_0000 negative D1 146993 2.3064 0
+k4-dual-guard-v3-kshort.K5_0000 negative A2 146993 2.3054 0
+k4-dual-guard-v3-kshort.K5_0000 negative D2 146993 2.3016 0
+k4-dual-guard-v3-klong.K5_0000 negative A1 143155 2.3118 0
+k4-dual-guard-v3-klong.K5_0000 negative D1 143155 2.3115 0
+k4-dual-guard-v3-klong.K5_0000 negative A2 143155 2.312 0
+k4-dual-guard-v3-klong.K5_0000 negative D2 143155 2.3124 0
+k4-dual-guard-v3-short.0001 negative D2 153915 2.334 0
+k4-dual-guard-v3-short.0001 negative A2 153915 2.33 0
+k4-dual-guard-v3-short.0001 negative D1 153915 2.3283 0
+k4-dual-guard-v3-short.0001 negative A1 153915 2.3245 0
+k4-dual-guard-v3-edge.0001 negative D2 126712 2.2983 0
+k4-dual-guard-v3-edge.0001 negative A2 126712 2.3001 0
+k4-dual-guard-v3-edge.0001 negative D1 126712 2.299 0
+k4-dual-guard-v3-edge.0001 negative A1 126712 2.3017 0
+k4-dual-guard-v3-kshort.K5_0001 negative D2 229801 2.3065 0
+k4-dual-guard-v3-kshort.K5_0001 negative A2 229801 2.31 0
+k4-dual-guard-v3-kshort.K5_0001 negative D1 229801 2.3057 0
+k4-dual-guard-v3-kshort.K5_0001 negative A1 229801 2.3055 0
+k4-dual-guard-v3-klong.K5_0001 negative D2 250409 2.2988 0
+k4-dual-guard-v3-klong.K5_0001 negative A2 250409 2.2987 0
+k4-dual-guard-v3-klong.K5_0001 negative D1 250409 2.3043 0
+k4-dual-guard-v3-klong.K5_0001 negative A1 250409 2.2994 0
+k4-dual-guard-v3-short.0002 negative D1 295251 2.3117 0
+k4-dual-guard-v3-short.0002 negative A1 295251 2.3121 0
+k4-dual-guard-v3-short.0002 negative D2 295251 2.3118 0
+k4-dual-guard-v3-short.0002 negative A2 295251 2.3202 0
+k4-dual-guard-v3-edge.0002 negative D1 211218 2.2996 0
+k4-dual-guard-v3-edge.0002 negative A1 211218 2.2985 0
+k4-dual-guard-v3-edge.0002 negative D2 211218 2.2987 0
+k4-dual-guard-v3-edge.0002 negative A2 211218 2.2993 0
+k4-dual-guard-v3-kshort.K5_0002 negative D1 291250 2.3169 0
+k4-dual-guard-v3-kshort.K5_0002 negative A1 291250 2.3157 0
+k4-dual-guard-v3-kshort.K5_0002 negative D2 291250 2.316 0
+k4-dual-guard-v3-kshort.K5_0002 negative A2 291250 2.3148 0
+k4-dual-guard-v3-klong.K5_0002 negative D1 368331 2.3363 0
+k4-dual-guard-v3-klong.K5_0002 negative A1 368331 2.33 0
+k4-dual-guard-v3-klong.K5_0002 negative D2 368331 2.3305 0
+k4-dual-guard-v3-klong.K5_0002 negative A2 368331 2.3334 0
+k4-dual-guard-v3-short.0003 negative A2 231135 2.3226 0
+k4-dual-guard-v3-short.0003 negative D2 231135 2.3326 0
+k4-dual-guard-v3-short.0003 negative A1 231135 2.3493 0
+k4-dual-guard-v3-short.0003 negative D1 231135 2.334 0
+k4-dual-guard-v3-edge.0003 negative A2 342029 2.3105 0
+k4-dual-guard-v3-edge.0003 negative D2 334811 2.3425 0
+k4-dual-guard-v3-edge.0003 negative A1 342029 2.3114 0
+k4-dual-guard-v3-edge.0003 negative D1 342029 2.3117 0
+k4-dual-guard-v3-kshort.K7_0000 negative A2 238427 2.3394 0
+k4-dual-guard-v3-kshort.K7_0000 negative D2 235593 2.3303 0
+k4-dual-guard-v3-kshort.K7_0000 negative A1 238427 2.332 0
+k4-dual-guard-v3-kshort.K7_0000 negative D1 235593 2.3348 0
+k4-dual-guard-v3-klong.K7_0000 negative A2 298395 2.3261 0
+k4-dual-guard-v3-klong.K7_0000 negative D2 298395 2.3273 0
+k4-dual-guard-v3-klong.K7_0000 negative A1 298395 2.3284 0
+k4-dual-guard-v3-klong.K7_0000 negative D1 295026 2.3208 0
+k4-dual-guard-v3-short.0004 negative A1 213727 2.3329 0
+k4-dual-guard-v3-short.0004 negative D1 213727 2.3431 0
+k4-dual-guard-v3-short.0004 negative A2 213727 2.3399 0
+k4-dual-guard-v3-short.0004 negative D2 213727 2.3292 0
+k4-dual-guard-v3-edge.0004 negative A1 251674 2.3003 0
+k4-dual-guard-v3-edge.0004 negative D1 251674 2.3029 0
+k4-dual-guard-v3-edge.0004 negative A2 251674 2.3008 0
+k4-dual-guard-v3-edge.0004 negative D2 251674 2.2984 0
+k4-dual-guard-v3-kshort.K7_0001 negative A1 249198 2.3188 0
+k4-dual-guard-v3-kshort.K7_0001 negative D1 249198 2.307 0
+k4-dual-guard-v3-kshort.K7_0001 negative A2 249198 2.3063 0
+k4-dual-guard-v3-kshort.K7_0001 negative D2 249198 2.3202 0
+k4-dual-guard-v3-klong.K7_0001 negative A1 188932 2.3023 0
+k4-dual-guard-v3-klong.K7_0001 negative D1 188932 2.3013 0
+k4-dual-guard-v3-klong.K7_0001 negative A2 188932 2.3084 0
+k4-dual-guard-v3-klong.K7_0001 negative D2 188932 2.3087 0
+k4-dual-guard-v3-short.0005 negative D2 351293 2.3271 0
+k4-dual-guard-v3-short.0005 negative A2 351293 2.3228 0
+k4-dual-guard-v3-short.0005 negative D1 351293 2.3232 0
+k4-dual-guard-v3-short.0005 negative A1 351293 2.3186 0
+k4-dual-guard-v3-edge.0005 negative D2 226706 2.302 0
+k4-dual-guard-v3-edge.0005 negative A2 226706 2.3083 0
+k4-dual-guard-v3-edge.0005 negative D1 226706 2.3039 0
+k4-dual-guard-v3-edge.0005 negative A1 226706 2.3103 0
+k4-dual-guard-v3-kshort.K7_0002 negative D2 246724 2.3524 0
+k4-dual-guard-v3-kshort.K7_0002 negative A2 246724 2.348 0
+k4-dual-guard-v3-kshort.K7_0002 negative D1 246724 2.3482 0
+k4-dual-guard-v3-kshort.K7_0002 negative A1 246724 2.3661 0
+k4-dual-guard-v3-klong.K7_0002 negative D2 200248 2.3118 0
+k4-dual-guard-v3-klong.K7_0002 negative A2 200248 2.3135 0
+k4-dual-guard-v3-klong.K7_0002 negative D1 200248 2.3222 0
+k4-dual-guard-v3-klong.K7_0002 negative A1 200248 2.3045 0
+k4-dual-guard-v3-short.0006 negative D1 241881 2.3146 0
+k4-dual-guard-v3-short.0006 negative A1 241881 2.3143 0
+k4-dual-guard-v3-short.0006 negative D2 241881 2.3118 0
+k4-dual-guard-v3-short.0006 negative A2 245103 2.3254 0
+k4-dual-guard-v3-edge.0006 negative D1 295497 2.3242 0
+k4-dual-guard-v3-edge.0006 negative A1 295497 2.3381 0
+k4-dual-guard-v3-edge.0006 negative D2 295497 2.3261 0
+k4-dual-guard-v3-edge.0006 negative A2 297666 2.3182 0
+k4-dual-guard-v3-kshort.K13_0000 negative D1 253018 2.376 0
+k4-dual-guard-v3-kshort.K13_0000 negative A1 253018 2.3756 0
+k4-dual-guard-v3-kshort.K13_0000 negative D2 253018 2.3788 0
+k4-dual-guard-v3-kshort.K13_0000 negative A2 253018 2.3705 0
+k4-dual-guard-v3-klong.K13_0000 negative D1 199456 2.3582 0
+k4-dual-guard-v3-klong.K13_0000 negative A1 199456 2.3575 0
+k4-dual-guard-v3-klong.K13_0000 negative D2 199456 2.3771 0
+k4-dual-guard-v3-klong.K13_0000 negative A2 199456 2.3684 0
+k4-dual-guard-v3-short.0007 negative A2 253526 2.3022 0
+k4-dual-guard-v3-short.0007 negative D2 253526 2.3014 0
+k4-dual-guard-v3-short.0007 negative A1 253526 2.3039 0
+k4-dual-guard-v3-short.0007 negative D1 253526 2.3041 0
+k4-dual-guard-v3-edge.0007 negative A2 285107 2.3312 0
+k4-dual-guard-v3-edge.0007 negative D2 285107 2.333 0
+k4-dual-guard-v3-edge.0007 negative A1 285107 2.3365 0
+k4-dual-guard-v3-edge.0007 negative D1 285107 2.3344 0
+k4-dual-guard-v3-kshort.K13_0001 negative A2 154487 2.3196 0
+k4-dual-guard-v3-kshort.K13_0001 negative D2 154487 2.3209 0
+k4-dual-guard-v3-kshort.K13_0001 negative A1 154487 2.321 0
+k4-dual-guard-v3-kshort.K13_0001 negative D1 154487 2.34 0
+k4-dual-guard-v3-klong.K13_0001 negative A2 154181 2.3205 0
+k4-dual-guard-v3-klong.K13_0001 negative D2 154181 2.3172 0
+k4-dual-guard-v3-klong.K13_0001 negative A1 154181 2.3155 0
+k4-dual-guard-v3-klong.K13_0001 negative D1 154181 2.3227 0
+k4-dual-guard-v3-short.0008 negative A1 297072 2.3063 0
+k4-dual-guard-v3-short.0008 negative D1 297072 2.3028 0
+k4-dual-guard-v3-short.0008 negative A2 297072 2.3034 0
+k4-dual-guard-v3-short.0008 negative D2 297072 2.3072 0
+k4-dual-guard-v3-edge.0008 negative A1 122033 2.2992 0
+k4-dual-guard-v3-edge.0008 negative D1 122033 2.3043 0
+k4-dual-guard-v3-edge.0008 negative A2 122033 2.3022 0
+k4-dual-guard-v3-edge.0008 negative D2 122033 2.3 0
+k4-dual-guard-v3-kshort.K13_0002 negative A1 161080 2.3214 0
+k4-dual-guard-v3-kshort.K13_0002 negative D1 161080 2.3228 0
+k4-dual-guard-v3-kshort.K13_0002 negative A2 161080 2.3228 0
+k4-dual-guard-v3-kshort.K13_0002 negative D2 161080 2.3169 0
+k4-dual-guard-v3-klong.K13_0002 negative A1 233561 2.3834 0
+k4-dual-guard-v3-klong.K13_0002 negative D1 233561 2.3857 0
+k4-dual-guard-v3-klong.K13_0002 negative A2 233561 2.3885 0
+k4-dual-guard-v3-klong.K13_0002 negative D2 233561 2.3822 0
+k4-dual-guard-v3-short.0009 negative D2 216607 2.3243 0
+k4-dual-guard-v3-short.0009 negative A2 216607 2.3293 0
+k4-dual-guard-v3-short.0009 negative D1 216607 2.3285 0
+k4-dual-guard-v3-short.0009 negative A1 216607 2.3343 0
+k4-dual-guard-v3-edge.0009 negative D2 188048 2.3408 0
+k4-dual-guard-v3-edge.0009 negative A2 188048 2.333 0
+k4-dual-guard-v3-edge.0009 negative D1 188048 2.3345 0
+k4-dual-guard-v3-edge.0009 negative A1 188048 2.3324 0
+k4-dual-guard-v3-kshort.K20_0000 negative D2 189041 2.3847 0
+k4-dual-guard-v3-kshort.K20_0000 negative A2 193245 2.3821 0
+k4-dual-guard-v3-kshort.K20_0000 negative D1 189041 2.3873 0
+k4-dual-guard-v3-kshort.K20_0000 negative A1 189041 2.3866 0
+k4-dual-guard-v3-klong.K20_0000 negative D2 152399 2.3421 0
+k4-dual-guard-v3-klong.K20_0000 negative A2 152399 2.3495 0
+k4-dual-guard-v3-klong.K20_0000 negative D1 152399 2.3531 0
+k4-dual-guard-v3-klong.K20_0000 negative A1 152399 2.3452 0
+k4-dual-guard-v3-short.0010 negative D1 202724 2.3198 0
+k4-dual-guard-v3-short.0010 negative A1 203501 2.3401 0
+k4-dual-guard-v3-short.0010 negative D2 203501 2.33 0
+k4-dual-guard-v3-short.0010 negative A2 202724 2.3208 0
+k4-dual-guard-v3-edge.0010 negative D1 169380 2.3126 0
+k4-dual-guard-v3-edge.0010 negative A1 169380 2.3227 0
+k4-dual-guard-v3-edge.0010 negative D2 169380 2.3249 0
+k4-dual-guard-v3-edge.0010 negative A2 169380 2.3189 0
+k4-dual-guard-v3-kshort.K20_0001 negative D1 166922 2.3874 0
+k4-dual-guard-v3-kshort.K20_0001 negative A1 166922 2.3878 0
+k4-dual-guard-v3-kshort.K20_0001 negative D2 166922 2.3914 0
+k4-dual-guard-v3-kshort.K20_0001 negative A2 166922 2.3867 0
+k4-dual-guard-v3-klong.K20_0001 negative D1 139514 2.3847 0
+k4-dual-guard-v3-klong.K20_0001 negative A1 139514 2.3859 0
+k4-dual-guard-v3-klong.K20_0001 negative D2 139514 2.3853 0
+k4-dual-guard-v3-klong.K20_0001 negative A2 139514 2.3862 0
+k4-dual-guard-v3-short.0011 negative A2 228333 2.2987 0
+k4-dual-guard-v3-short.0011 negative D2 228333 2.2978 0
+k4-dual-guard-v3-short.0011 negative A1 228333 2.3016 0
+k4-dual-guard-v3-short.0011 negative D1 228333 2.3012 0
+k4-dual-guard-v3-edge.0011 negative A2 238922 2.3223 0
+k4-dual-guard-v3-edge.0011 negative D2 238922 2.3231 0
+k4-dual-guard-v3-edge.0011 negative A1 238922 2.3105 0
+k4-dual-guard-v3-edge.0011 negative D1 238922 2.323 0
+k4-dual-guard-v3-kshort.K20_0002 negative A2 104116 2.3404 0
+k4-dual-guard-v3-kshort.K20_0002 negative D2 104116 2.3385 0
+k4-dual-guard-v3-kshort.K20_0002 negative A1 104116 2.3351 0
+k4-dual-guard-v3-kshort.K20_0002 negative D1 104116 2.3397 0
+k4-dual-guard-v3-klong.K20_0002 negative A2 108840 2.3494 0
+k4-dual-guard-v3-klong.K20_0002 negative D2 108840 2.3475 0
+k4-dual-guard-v3-klong.K20_0002 negative A1 108840 2.3481 0
+k4-dual-guard-v3-klong.K20_0002 negative D1 108840 2.3592 0
+k4-dual-guard-v3-short.0000 fixed FA 338418 0.2307 0
+k4-dual-guard-v3-short.0000 fixed FD 338418 0.2257 0
+k4-dual-guard-v3-edge.0000 fixed FA 386690 0.2843 0
+k4-dual-guard-v3-edge.0000 fixed FD 386690 0.2482 0
+k4-dual-guard-v3-kshort.K5_0000 fixed FA 146993 0.467 0
+k4-dual-guard-v3-kshort.K5_0000 fixed FD 146993 0.4598 0
+k4-dual-guard-v3-klong.K5_0000 fixed FA 151735 0.3585 0
+k4-dual-guard-v3-klong.K5_0000 fixed FD 151735 0.3842 0
+k4-dual-guard-v3-short.0001 fixed FD 177440 0.1626 0
+k4-dual-guard-v3-short.0001 fixed FA 177440 0.163 0
+k4-dual-guard-v3-edge.0001 fixed FD 130693 0.364 0
+k4-dual-guard-v3-edge.0001 fixed FA 130693 0.389 0
+k4-dual-guard-v3-kshort.K5_0001 fixed FD 237047 0.4894 0
+k4-dual-guard-v3-kshort.K5_0001 fixed FA 237047 0.5287 0
+k4-dual-guard-v3-klong.K5_0001 fixed FD 250409 0.4444 0
+k4-dual-guard-v3-klong.K5_0001 fixed FA 250409 0.4597 0
+k4-dual-guard-v3-short.0002 fixed FA 332082 0.1648 0
+k4-dual-guard-v3-short.0002 fixed FD 332082 0.1622 0
+k4-dual-guard-v3-edge.0002 fixed FA 212295 0.3663 0
+k4-dual-guard-v3-edge.0002 fixed FD 212295 0.3533 0
+k4-dual-guard-v3-kshort.K5_0002 fixed FA 320138 0.2089 0
+k4-dual-guard-v3-kshort.K5_0002 fixed FD 320138 0.2067 0
+k4-dual-guard-v3-klong.K5_0002 fixed FA 407127 0.2123 0
+k4-dual-guard-v3-klong.K5_0002 fixed FD 407127 0.2066 0
+k4-dual-guard-v3-short.0003 fixed FD 286479 0.1488 0
+k4-dual-guard-v3-short.0003 fixed FA 286479 0.1418 0
+k4-dual-guard-v3-edge.0003 fixed FD 382257 0.2033 0
+k4-dual-guard-v3-edge.0003 fixed FA 382257 0.203 0
+k4-dual-guard-v3-kshort.K7_0000 fixed FD 260469 0.2974 0
+k4-dual-guard-v3-kshort.K7_0000 fixed FA 260469 0.2726 0
+k4-dual-guard-v3-klong.K7_0000 fixed FD 327288 0.3176 0
+k4-dual-guard-v3-klong.K7_0000 fixed FA 327288 0.3192 0
+k4-dual-guard-v3-short.0004 fixed FA 247396 0.1428 0
+k4-dual-guard-v3-short.0004 fixed FD 247396 0.1363 0
+k4-dual-guard-v3-edge.0004 fixed FA 253821 0.3468 0
+k4-dual-guard-v3-edge.0004 fixed FD 253821 0.3503 0
+k4-dual-guard-v3-kshort.K7_0001 fixed FA 265305 0.6381 0
+k4-dual-guard-v3-kshort.K7_0001 fixed FD 265305 0.6211 0
+k4-dual-guard-v3-klong.K7_0001 fixed FA 194525 0.5685 0
+k4-dual-guard-v3-klong.K7_0001 fixed FD 194525 0.5155 0
+k4-dual-guard-v3-short.0005 fixed FD 390984 0.1672 0
+k4-dual-guard-v3-short.0005 fixed FA 390984 0.1655 0
+k4-dual-guard-v3-edge.0005 fixed FD 234750 0.323 0
+k4-dual-guard-v3-edge.0005 fixed FA 234750 0.3433 0
+k4-dual-guard-v3-kshort.K7_0002 fixed FD 308073 0.2661 0
+k4-dual-guard-v3-kshort.K7_0002 fixed FA 308073 0.2263 0
+k4-dual-guard-v3-klong.K7_0002 fixed FD 202051 0.5305 0
+k4-dual-guard-v3-klong.K7_0002 fixed FA 202051 0.5412 0
+k4-dual-guard-v3-short.0006 fixed FA 262586 0.2842 0
+k4-dual-guard-v3-short.0006 fixed FD 262586 0.2942 0
+k4-dual-guard-v3-edge.0006 fixed FA 322649 0.1715 0
+k4-dual-guard-v3-edge.0006 fixed FD 322649 0.2105 0
+k4-dual-guard-v3-kshort.K13_0000 fixed FA 293655 0.4419 0
+k4-dual-guard-v3-kshort.K13_0000 fixed FD 293655 0.4355 0
+k4-dual-guard-v3-klong.K13_0000 fixed FA 219846 0.8228 0
+k4-dual-guard-v3-klong.K13_0000 fixed FD 219846 0.8907 0
+k4-dual-guard-v3-short.0007 fixed FD 280490 0.177 0
+k4-dual-guard-v3-short.0007 fixed FA 280490 0.1798 0
+k4-dual-guard-v3-edge.0007 fixed FD 352784 0.1321 0
+k4-dual-guard-v3-edge.0007 fixed FA 352784 0.1792 0
+k4-dual-guard-v3-kshort.K13_0001 fixed FD 159377 0.9755 0
+k4-dual-guard-v3-kshort.K13_0001 fixed FA 159377 1.0574 0
+k4-dual-guard-v3-klong.K13_0001 fixed FD 155083 1.0085 0
+k4-dual-guard-v3-klong.K13_0001 fixed FA 155083 0.9939 0
+k4-dual-guard-v3-short.0008 fixed FA 305697 0.371 0
+k4-dual-guard-v3-short.0008 fixed FD 305697 0.3802 0
+k4-dual-guard-v3-edge.0008 fixed FA 124008 0.3503 0
+k4-dual-guard-v3-edge.0008 fixed FD 124008 0.3507 0
+k4-dual-guard-v3-kshort.K13_0002 fixed FA 161080 0.9754 0
+k4-dual-guard-v3-kshort.K13_0002 fixed FD 161080 0.9713 0
+k4-dual-guard-v3-klong.K13_0002 fixed FA 301463 0.4005 0
+k4-dual-guard-v3-klong.K13_0002 fixed FD 301463 0.3815 0
+k4-dual-guard-v3-short.0009 fixed FD 259034 0.137 0
+k4-dual-guard-v3-short.0009 fixed FA 259034 0.1623 0
+k4-dual-guard-v3-edge.0009 fixed FD 224144 0.1548 0
+k4-dual-guard-v3-edge.0009 fixed FA 224144 0.1449 0
+k4-dual-guard-v3-kshort.K20_0000 fixed FD 209479 0.8505 0
+k4-dual-guard-v3-kshort.K20_0000 fixed FA 209479 0.7706 0
+k4-dual-guard-v3-klong.K20_0000 fixed FD 155316 1.2936 0
+k4-dual-guard-v3-klong.K20_0000 fixed FA 155316 1.4155 0
+k4-dual-guard-v3-short.0010 fixed FA 229590 0.1518 0
+k4-dual-guard-v3-short.0010 fixed FD 229590 0.1507 0
+k4-dual-guard-v3-edge.0010 fixed FA 182996 0.3184 0
+k4-dual-guard-v3-edge.0010 fixed FD 182996 0.3148 0
+k4-dual-guard-v3-kshort.K20_0001 fixed FA 184098 0.7519 0
+k4-dual-guard-v3-kshort.K20_0001 fixed FD 184098 0.7173 0
+k4-dual-guard-v3-klong.K20_0001 fixed FA 147414 1.1291 0
+k4-dual-guard-v3-klong.K20_0001 fixed FD 147414 1.0375 0
+k4-dual-guard-v3-short.0011 fixed FD 236188 0.3173 0
+k4-dual-guard-v3-short.0011 fixed FA 236188 0.3238 0
+k4-dual-guard-v3-edge.0011 fixed FD 264331 0.1605 0
+k4-dual-guard-v3-edge.0011 fixed FA 264331 0.1471 0
+k4-dual-guard-v3-kshort.K20_0002 fixed FD 104116 1.1434 0
+k4-dual-guard-v3-kshort.K20_0002 fixed FA 104116 1.2836 0
+k4-dual-guard-v3-klong.K20_0002 fixed FD 109129 1.4174 0
+k4-dual-guard-v3-klong.K20_0002 fixed FA 109129 1.3244 0
+{
+  "applicable_measured_in_this_run": 0,
+  "combined_reference_not_a_gate": true,
+  "combined_v2_v3_guard_reference": {
+    "cases": 64,
+    "count": 384,
+    "guard_and_time": true,
+    "guard_dispersion": {
+      "mean": -0.0005221269552605212,
+      "upper95": 0.0005106868653964314
+    },
+    "guard_fixed_identical": true,
+    "guard_local": {
+      "edge": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2169,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 2169,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "klong": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          -3655,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 3655,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "kshort": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4204,
+          0,
+          0
+        ],
+        "abs_A_A_max": 4204,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "short": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3222,
+          0,
+          0,
+          0,
+          -777,
+          0
+        ],
+        "abs_A_A_max": 3222,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      }
+    },
+    "guard_max_tail": 0.0,
+    "guard_mean": {
+      "mean": -0.0005904734559547542,
+      "upper95": 4.188697617868442e-06
+    },
+    "guard_pass": true,
+    "guard_zero": true,
+    "max_build": 0,
+    "max_live_wall": 2.391382328,
+    "max_wall": 2.391382328,
+    "time_ok": true
+  },
+  "new_v3_guard_only": {
+    "cases": 48,
+    "count": 288,
+    "guard_and_time": true,
+    "guard_dispersion": {
+      "mean": -0.00020535334402105312,
+      "upper95": 0.0009590493901166693
+    },
+    "guard_fixed_identical": true,
+    "guard_local": {
+      "edge": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2169,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 2169,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "klong": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 0,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "kshort": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4204,
+          0,
+          0
+        ],
+        "abs_A_A_max": 4204,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "short": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3222,
+          0,
+          0,
+          0,
+          -777,
+          0
+        ],
+        "abs_A_A_max": 3222,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      }
+    },
+    "guard_max_tail": 0.0,
+    "guard_mean": {
+      "mean": -0.0010327059061028265,
+      "upper95": -0.0003869536290148634
+    },
+    "guard_pass": true,
+    "guard_zero": true,
+    "max_build": 0,
+    "max_live_wall": 2.391382328,
+    "max_wall": 2.391382328,
+    "time_ok": true
+  },
+  "official_2000_started": false,
+  "old_v2_guard_only": {
+    "cases": 16,
+    "count": 96,
+    "guard_and_time": false,
+    "guard_dispersion": {
+      "mean": -0.0014724477889789256,
+      "upper95": 0.0
+    },
+    "guard_fixed_identical": true,
+    "guard_local": {
+      "edge": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 0,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "klong": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          -3655
+        ],
+        "abs_A_A_max": 3655,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "kshort": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 0,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      },
+      "short": {
+        "A_A_raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "abs_A_A_max": 0,
+        "abs_A_A_min": 0,
+        "local_tail": 0.0
+      }
+    },
+    "guard_max_tail": 0.0,
+    "guard_mean": {
+      "mean": 0.0007362238944894628,
+      "upper95": 0.0022086716834683884
+    },
+    "guard_pass": false,
+    "guard_zero": true,
+    "max_build": 0,
+    "max_live_wall": 2.385144544,
+    "max_wall": 2.385144544,
+    "time_ok": true
+  },
+  "prior_v1_full_pass": false,
+  "prior_v1_outside_identical": false,
+  "prior_v2_full_pass": false,
+  "v3_guard_gate_pass": true
+}

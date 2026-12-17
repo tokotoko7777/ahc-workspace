@@ -1,0 +1,29 @@
+{
+  "case_count": 48,
+  "fixed_exact_pairs": 48,
+  "live_pairwise_order_balanced_in_each_layer": true,
+  "output_count": 288,
+  "raw_clock_max": 2.391382328,
+  "readback_statistics": {
+    "combined_v2_v3_guard_reference": {
+      "dispersion_upper95": 0.0005106868653964437,
+      "mean_upper95": 4.1886976179077715e-06,
+      "n": 64,
+      "tail": 0.0
+    },
+    "new_v3_guard_only": {
+      "dispersion_upper95": 0.000959049390116715,
+      "mean_upper95": -0.0003869536290148591,
+      "n": 48,
+      "tail": 0.0
+    },
+    "old_v2_guard_only": {
+      "dispersion_upper95": 0.0,
+      "mean_upper95": 0.0022086716834684344,
+      "n": 16,
+      "tail": 0.0
+    }
+  },
+  "schedule_exact": true,
+  "verified_rust_output_count": 288
+}
