@@ -1,0 +1,163 @@
+pid 17's current affinity list: 8
+pid 17's new affinity list: 8
+hold waiting 2026-12-17T03:18:07Z
+hold/start 2026-12-17T03:18:08.006672+00:00 (0.4931640625, 1.39306640625, 1.7275390625)
+hold-natural all 120 2562b0c6f7e91c3d2396e81b07e6df5539fd5c855aece17849d8f7327cc0434b
+hold-eligible d2 144 2f09d20f33301ee90bac17fa5c27c8370b2d48711560c579cd55a5c5a9ec6369
+stress 48 2533540e76d3676cd82155ce7c755cbe2a81e2e13a68065565ec2c90f7ac5241
+guard 16 581ed615408c9a1bd2f95da9126675d4e4ec689ccd02432566062156a1c7f0ed
+distinct cases 328
+hold-natural 0 25 {'base': 2337976, 'mid2': 2337576, 'matched': 2337576, 'solver': 2337576}
+hold-natural 0 50 {'base': 6116482, 'mid2': 6116082, 'matched': 5836482, 'solver': 5802382}
+hold-natural 0 75 {'base': 12612782, 'mid2': 12612382, 'matched': 12296782, 'solver': 12249882}
+hold-natural 0 100 {'base': 20507000, 'mid2': 20506600, 'matched': 20169800, 'solver': 20122900}
+OK hold-natural {'base': 26700366, 'mid2': 26699966, 'matched': 26346466, 'solver': 26299366}
+hold-natural 2026-12-17T03:19:35.607636+00:00 (1.11328125, 1.34912109375, 1.6796875)
+hold-eligible 0 25 {'base': 589775, 'mid2': 591375, 'matched': 238075, 'solver': 357775}
+hold-eligible 0 50 {'base': 1248200, 'mid2': 1253000, 'matched': 346100, 'solver': 436800}
+hold-eligible 0 75 {'base': 1639725, 'mid2': 1644125, 'matched': 402525, 'solver': 506125}
+hold-eligible 0 100 {'base': 2300250, 'mid2': 2295950, 'matched': 500050, 'solver': 606250}
+hold-eligible 0 125 {'base': 2986925, 'mid2': 2977525, 'matched': 540525, 'solver': 658925}
+OK hold-eligible {'base': 3309194, 'mid2': 3312194, 'matched': 564294, 'solver': 677294}
+hold-eligible 2026-12-17T03:20:44.513168+00:00 (1.0859375, 1.2890625, 1.63134765625)
+stress 0 25 {'base': 3118925, 'mid2': 3120325, 'matched': 563025, 'solver': 903925}
+OK stress {'base': 4067548, 'mid2': 4081148, 'matched': 625648, 'solver': 995648}
+stress 2026-12-17T03:21:07.403613+00:00 (1.06103515625, 1.26953125, 1.61767578125)
+OK guard {'base': 5709538, 'mid2': 5709538, 'matched': 5709538, 'solver': 5709538}
+guard 2026-12-17T03:21:30.904223+00:00 (1.0390625, 1.2470703125, 1.6005859375)
+{
+  "eligible": true,
+  "checks": {
+    "base_low": true,
+    "base_mid": true,
+    "base_high": true,
+    "base_active": true,
+    "base_targeted": true,
+    "base_unchanged": true,
+    "mid2_low": true,
+    "mid2_mid": true,
+    "mid2_high": true,
+    "mid2_active": true,
+    "mid2_targeted": true,
+    "mid2_unchanged": true,
+    "matched_unchanged": true,
+    "endpoint": true,
+    "timeout": true,
+    "matched": true
+  },
+  "aggregate": {
+    "base": {
+      "n": 152,
+      "base": 3719702,
+      "candidate": 686802,
+      "delta": -3032900,
+      "trim": -2752100,
+      "absolute_ratio": 0.18463898452080302,
+      "geo": 0.03435156621893522,
+      "win": 137,
+      "tie": 9,
+      "loss": 6,
+      "best": -280800,
+      "worst": 67100,
+      "maxwall": 1.074873,
+      "wall_old": 33.520538,
+      "wall_new": 1.850729,
+      "cpu_old": 32.731133,
+      "cpu_new": 1.470226,
+      "same": 0,
+      "p95": 0,
+      "p99": 46100,
+      "top5_bad": 149200,
+      "losses_100k": 0,
+      "losses_500k": 0,
+      "distinct_old": 83788,
+      "Q_old": 92231,
+      "lower_old": 4,
+      "parity_old": 4,
+      "distinct_new": 77666,
+      "Q_new": 92231,
+      "lower_new": 74,
+      "parity_new": 74,
+      "distinct_ratio": 0.9269346445791761,
+      "cpu_ratio": 0.04491827398703247
+    },
+    "mid2": {
+      "n": 152,
+      "base": 3722302,
+      "candidate": 686802,
+      "delta": -3035500,
+      "trim": -2754700,
+      "absolute_ratio": 0.18451001557638258,
+      "geo": 0.0353979744639104,
+      "win": 135,
+      "tie": 10,
+      "loss": 7,
+      "best": -280800,
+      "worst": 67100,
+      "maxwall": 0.987346,
+      "wall_old": 32.662712,
+      "wall_new": 1.850729,
+      "cpu_old": 31.85708,
+      "cpu_new": 1.470226,
+      "same": 0,
+      "p95": 0,
+      "p99": 46100,
+      "top5_bad": 149200,
+      "losses_100k": 0,
+      "losses_500k": 0,
+      "distinct_old": 83098,
+      "Q_old": 92231,
+      "lower_old": 9,
+      "parity_old": 9,
+      "distinct_new": 77666,
+      "Q_new": 92231,
+      "lower_new": 74,
+      "parity_new": 74,
+      "distinct_ratio": 0.9346313990709765,
+      "cpu_ratio": 0.04615068298789469
+    },
+    "matched": {
+      "n": 152,
+      "base": 620902,
+      "candidate": 686802,
+      "delta": 65900,
+      "trim": 106600,
+      "absolute_ratio": 1.1061359119474572,
+      "geo": 0.9608946280210794,
+      "win": 24,
+      "tie": 112,
+      "loss": 16,
+      "best": -40700,
+      "worst": 96000,
+      "maxwall": 0.055925,
+      "wall_old": 1.84091,
+      "wall_new": 1.850729,
+      "cpu_old": 1.428996,
+      "cpu_new": 1.470226,
+      "same": 0,
+      "p95": 7100,
+      "p99": 51300,
+      "top5_bad": 206100,
+      "losses_100k": 0,
+      "losses_500k": 0,
+      "distinct_old": 77724,
+      "Q_old": 92231,
+      "lower_old": 75,
+      "parity_old": 75,
+      "distinct_new": 77666,
+      "Q_new": 92231,
+      "lower_new": 74,
+      "parity_new": 74,
+      "distinct_ratio": 0.9992537697493695,
+      "cpu_ratio": 1.0288524250592725
+    }
+  },
+  "maxwall": {
+    "base": 1.337957,
+    "mid2": 1.337878,
+    "matched": 1.331662,
+    "solver": 1.330807
+  }
+}
+hold/finish 2026-12-17T03:21:34.619752+00:00 (1.03564453125, 1.24267578125, 1.59716796875)
+hold released 2026-12-17T03:21:34Z
