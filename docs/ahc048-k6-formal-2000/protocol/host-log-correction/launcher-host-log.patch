@@ -1,0 +1,13 @@
+--- checkpoints/preflight-host-log-correction/run_approved.original.sh	2026-12-17 18:56:31.424012869 +0900
++++ tools/run_approved.sh	2026-12-17 18:56:31.483465837 +0900
+@@ -15,8 +15,8 @@
+ export K6_FORMAL_APPROVAL=approved K6_FORMAL_LOCK=held
+ log="$run/approval.lock.log"; (set -o noclobber; echo "acquired_jst=$(TZ=Asia/Tokyo date --iso-8601=ns)" >"$log")
+ trap 'result=$?; flock -u 9; echo "released_jst=$(TZ=Asia/Tokyo date --iso-8601=ns) exit=$result" | tee -a "$log"; exit "$result"' EXIT
+-echo "parent_approved=K6_wide; solo=core6; formal=core0-6; proc_mask=$(taskset -pc $$); clock=$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)" | tee -a "$log"
+-printf 'cpu_setup: '; lscpu | grep -E '^Model name:|^CPU\(s\):|^Thread\(s\) per core:|^Hypervisor vendor:' | tee -a "$log"
++echo "parent_approved=K6_wide; solo=core6; formal=core0-6" | tee -a "$log"
++python3 -B -c 'import json,os,platform,time; d={"affinity": sorted(os.sched_getaffinity(0)), "machine":platform.machine(),"monotonic":vars(time.get_clock_info("monotonic"))}; print("cpu_setup:",json.dumps(d,sort_keys=True))' | tee -a "$log"
+ python3 -B tools/audit_formal.py preflight "$reference/render-formal" "$reference/k5-formal-2000" "$run/verified"
+ python3 -B tools/generate_solo9.py "$run/preregistered" "$run/solo-gen"
+ echo "solo_start_jst=$(TZ=Asia/Tokyo date --iso-8601=ns)" | tee -a "$log"

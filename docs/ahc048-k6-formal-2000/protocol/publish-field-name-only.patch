@@ -1,0 +1,11 @@
+--- checkpoints/formal-evidence/publish-original.py	2026-12-17 19:09:44.839653934 +0900
++++ checkpoints/staging-tools/publish.py	2026-12-17 19:09:44.841819216 +0900
+@@ -23,7 +23,7 @@
+     return '| '+' | '.join([key,str(x['n']),str(x['valid']),f"{x['abs_sum_old']:,}",f"{x['abs_sum_new_valid']:,}",
+      '/'.join(map(str,x['abs_wtl'])),f"{x['relative_delta']:+,}",str(x['q30_complete']),str(x['q30_chosen'])])+' |'
+ a=j(batch/'audit.json');solo=j(run/'solo-run/solo.json');read=j(verify_file)
+-assert solo['pass_solo'] and read['matches_1205x2000'] and a['cases']==read['cases']==2000
++assert solo['pass_solo'] and read['matches_1205x2000'] and a['n']==read['cases']==2000
+ assert read['raw_members_verified']==6000 and read['input_members_verified']==2000
+ assert read['new_common']==a['new_relative_on_common_min'] and read['rank_equivalent']==a['new_rank_equivalent']
+ o=a['slices']['off'];allx=a['slices']['all']

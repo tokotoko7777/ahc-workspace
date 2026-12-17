@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "checkpoints/staging-tools/publish.py", line 26, in <module>
+    assert solo['pass_solo'] and read['matches_1205x2000'] and a['cases']==read['cases']==2000
+                                                               ~^^^^^^^^^
+KeyError: 'cases'
