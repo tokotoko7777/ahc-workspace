@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "tools/verify_saved.py", line 57, in <module>
+    json.dump(verify(),sys.stdout,ensure_ascii=True,indent=2,sort_keys=True)
+              ^^^^^^^^
+  File "tools/verify_saved.py", line 21, in verify
+    raise ValueError("saved readback changed")
+ValueError: saved readback changed

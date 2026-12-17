@@ -1,0 +1,12 @@
+--- verify_saved-original.py
++++ verify_saved.py
+@@ -17,7 +17,8 @@
+     spec.loader.exec_module(rd)
+     sealed=json.loads((FROZEN/"protocol/SEAL.json").read_text())
+     readback=json.loads((E/"READBACK.json").read_text())
+-    if rd.verify(E,sealed)!=readback:
++    # Normalize the Python tuples in ordered_slots to their serialized arrays.
++    if json.loads(json.dumps(rd.verify(E,sealed)))!=readback:
+         raise ValueError("saved readback changed")
+     dec=json.loads((E/"DECISION.json").read_text())
+     body=json.loads((E/"PRIMARY.json").read_text())

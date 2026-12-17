@@ -1,0 +1,79 @@
+{
+  "case_denominator": 3,
+  "case_quantities": [
+    {
+      "H": 8021646,
+      "R": 8548724,
+      "S": 527078,
+      "X": 68943,
+      "box_denominator": 527078,
+      "box_numerator": 68943,
+      "box_risk": false,
+      "case": "0000",
+      "closed_days": [
+        1,
+        5,
+        10
+      ],
+      "nonpositive_savings": false
+    },
+    {
+      "H": 6394172,
+      "R": 7455942,
+      "S": 1061770,
+      "X": 159705,
+      "box_denominator": 1061770,
+      "box_numerator": 159705,
+      "box_risk": false,
+      "case": "0001",
+      "closed_days": [
+        1,
+        7,
+        13
+      ],
+      "nonpositive_savings": false
+    },
+    {
+      "H": 2347036,
+      "R": 2762534,
+      "S": 415498,
+      "X": 68294,
+      "box_denominator": 415498,
+      "box_numerator": 68294,
+      "box_risk": false,
+      "case": "0003",
+      "closed_days": [
+        1,
+        8,
+        16
+      ],
+      "nonpositive_savings": false
+    }
+  ],
+  "closed_day_denominator": 9,
+  "closed_rows_done": 9,
+  "closed_totals": {
+    "H": 16762854,
+    "R": 18767200,
+    "S": 2004346,
+    "X": 296942
+  },
+  "conditions": {
+    "box_75pct_risk_at_most_one": true,
+    "closed_denominators_positive": true,
+    "combined_15pct": false,
+    "daily_10pct_6_of_9": true,
+    "no_negative": true
+  },
+  "manual_next_stage_only": true,
+  "negative_rows": [],
+  "open_controls_denominator": 3,
+  "open_rows_done": 3,
+  "pass_gate": false,
+  "performance_claim": false,
+  "rank_update": false,
+  "risky_cases": 0,
+  "rows_done": 12,
+  "status": "FAIL_CORE_SHRINK",
+  "ten_pct_days": 6
+}

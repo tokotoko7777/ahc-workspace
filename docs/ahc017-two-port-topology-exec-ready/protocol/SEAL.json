@@ -1,0 +1,121 @@
+{
+  "cases_denominator": 3,
+  "closed_day_denominator": 9,
+  "data_bodies_opened_or_hashed": 0,
+  "formal_seed_and_input_overlap": 0,
+  "gen_invocations": 0,
+  "leaves_would_not_be_cast_to_claim_performance": true,
+  "metadata_pins": {
+    "ahc017_cut_holes_20261216/checkpoints/ahc017-monotone-closure-construction/monotone-wide-flags.txt": "b6759ce57855035541c9f5178dc9d0b15a232eb01b14e7e1f30c2059c0de4f83",
+    "ahc017_cut_holes_20261216/formal-narrow/preflight/identity.json": "b6b0fdbd761430f94b0f26451b0c820c3a8cc59556c936e98531081e54987557",
+    "ahc017_cut_holes_20261216/formal-narrow/preflight/manifest.csv": "5f9b3d0d62f7bead0438e968de624682bc89ae09324be7436fa9a54e1ccf17f5",
+    "ahc017_cut_holes_20261216/official/seeds": "0522b6c3da4e413908209488368988ebce3b3809c0d9278dc9adaf804896fa23",
+    "ahc017_cut_holes_20261216/publication/engine-monotone-alldays.cpp": "415cf119477d97662a73cfe2d21a8e62713ef1e7b171be799d7d2cda4deb5fc4",
+    "ahc017_cut_holes_20261216/run/dev/manifest.json": "efa4863fcec08c3e0759e10c4c0a32c092584467e287d9dee1fc1317b9ab0448",
+    "ahc017_cut_holes_20261216/run/dev/mono-alldays-init-dev.shards/plan.json": "5282dd903992c1e16230098c449986f8db1a3137492aba3bffcff0ee8b2a3140",
+    "ahc017_cut_holes_20261216/run/dev/mono-alldays-init-dev.wall.json": "306700977478b101030ec20dbf256e6e3aa9851438d388b992445619354664d8",
+    "ahc017_cut_holes_20261216/run/dev/seeds.txt": "153967147b9ea59132d75bc8f61c5e64914adf20be9af4585e71d43c975c93fd",
+    "ahc017_cut_holes_20261216/run/monowide-init": "3ea24424a5424b1a33cedfed120d9e2b19b65bebe4ed7830eb826156143c74bc",
+    "ahc017_envelope_repair_20261217/stage/frozen14.cpp": "1f432a4ea38f93610c7210821cf3c3fb48b8e8b4213122a73db5bde7d86541d6",
+    "ahc017_two_port_chain_20261217/checkpoints/publish-git/ahc017-two-port-chain-exact/SHA256SUMS": "270249a4058d09b1e30ca89923f3c00f9f03df3926091cf3b9b9abb77671baee",
+    "ahc017_two_port_chain_20261217/checkpoints/publish-git/ahc017-two-port-chain-exact/TOPOLOGY_GATE.md": "ee62af068df071f90bacdef020e89768224f42d06369bbd5f0aba35c61b98487"
+  },
+  "open_control_denominator": 3,
+  "optional_next_run_requires_parent": true,
+  "previous_data_can_only_be_a_dependence_diagnostic": true,
+  "scorer_invocations": 0,
+  "selected": [
+    {
+      "D": 10,
+      "K": 402,
+      "M": 2079,
+      "N": 758,
+      "closed_days_1_based": [
+        1,
+        5,
+        10
+      ],
+      "completion": {
+        "greedy_compared": 0,
+        "greedy_edges": 2079,
+        "greedy_fallback": 0,
+        "greedy_selected": 1,
+        "init": 1,
+        "proposals": 0
+      },
+      "file": "0000",
+      "future_input_path": "ahc017_cut_holes_20261216/run/dev/in/0000.txt",
+      "future_schedule_path": "ahc017_cut_holes_20261216/run/dev/0000.old.mono-alldays-init-dev.out",
+      "historical_receipt_path": "ahc017_cut_holes_20261216/run/dev/mono-alldays-init-dev.shards/0000.old.json",
+      "historical_receipt_sha256": "c1e64d3e1d526d81c02b3648805c83b1e437e8870d95126483f2b8c064a8735e",
+      "order": 1,
+      "previous_input_sha256": "bf5e462336440e8fdd62a4605313a943b5581c11dd737a706e52ab027d2f40bd",
+      "previous_schedule_sha256": "3e66948654c0b5736ab3e8d72f1823bdb1d42d1efee7c5fd994726da3a39f842",
+      "seed": 6479924032145619941,
+      "separate_open_day": 0
+    },
+    {
+      "D": 13,
+      "K": 215,
+      "M": 1648,
+      "N": 817,
+      "closed_days_1_based": [
+        1,
+        7,
+        13
+      ],
+      "completion": {
+        "greedy_compared": 0,
+        "greedy_edges": 1648,
+        "greedy_fallback": 0,
+        "greedy_selected": 1,
+        "init": 1,
+        "proposals": 0
+      },
+      "file": "0001",
+      "future_input_path": "ahc017_cut_holes_20261216/run/dev/in/0001.txt",
+      "future_schedule_path": "ahc017_cut_holes_20261216/run/dev/0001.old.mono-alldays-init-dev.out",
+      "historical_receipt_path": "ahc017_cut_holes_20261216/run/dev/mono-alldays-init-dev.shards/0001.old.json",
+      "historical_receipt_sha256": "7feac0026fb7193c9c2d1b1878e13f3c572a823880b0a592f0347e4049c17c7c",
+      "order": 2,
+      "previous_input_sha256": "4eee1dccfa9a1a8a0273cb4b73c73ca42cf53025587d0e65051d060b7072d57e",
+      "previous_schedule_sha256": "7f0d0cc612f59cf3d483128ad7affa68dfe234b695788085b6eec56d116e5b0f",
+      "seed": 8523121299679447158,
+      "separate_open_day": 0
+    },
+    {
+      "D": 16,
+      "K": 114,
+      "M": 950,
+      "N": 527,
+      "closed_days_1_based": [
+        1,
+        8,
+        16
+      ],
+      "completion": {
+        "greedy_compared": 0,
+        "greedy_edges": 950,
+        "greedy_fallback": 0,
+        "greedy_selected": 1,
+        "init": 1,
+        "proposals": 0
+      },
+      "file": "0003",
+      "future_input_path": "ahc017_cut_holes_20261216/run/dev/in/0003.txt",
+      "future_schedule_path": "ahc017_cut_holes_20261216/run/dev/0003.old.mono-alldays-init-dev.out",
+      "historical_receipt_path": "ahc017_cut_holes_20261216/run/dev/mono-alldays-init-dev.shards/0003.old.json",
+      "historical_receipt_sha256": "a313db60ae1baa0f94a3833bc9925cc34469c8922fe30b410c7c776813f38fc9",
+      "order": 3,
+      "previous_input_sha256": "2b7a93a83a5eec9bd4063deca18e55f41ea70862b18920afa39ed516d5735443",
+      "previous_schedule_sha256": "48f094ac3de31cfe6cfbd686eb0cd8fcf617d5e48b1e09a6c18e64debfcc7430",
+      "seed": 7880721783473194999,
+      "separate_open_day": 0
+    }
+  ],
+  "selection": "First three integer generator file indices in pinned historical 12-case dev manifest; no exclusion after selection",
+  "solver_invocations": 0,
+  "source_difference": "protected input is historical src + exactly 8 header lines; bodies byte identical",
+  "status": "SEALED_RECEIPT_ONLY_UNRUN",
+  "topology_runs": 0
+}

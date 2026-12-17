@@ -1,0 +1,130 @@
+{
+  "fixture_checks": [
+    {
+      "fixture": "path",
+      "matched": true,
+      "wanted": {
+        "H": 4,
+        "R": 60,
+        "X": 2,
+        "buckets": 1,
+        "core_edges": 1,
+        "interior": 4,
+        "m": 5,
+        "p": 2
+      }
+    },
+    {
+      "fixture": "pure_cycle",
+      "matched": true,
+      "wanted": {
+        "H": 0,
+        "R": 50,
+        "X": 1,
+        "buckets": 1,
+        "core_edges": 0,
+        "ears": 0,
+        "interior": 4,
+        "p": 1,
+        "pure_cycle": 1
+      }
+    },
+    {
+      "fixture": "returning_ear",
+      "matched": true,
+      "wanted": {
+        "H": 12,
+        "R": 50,
+        "X": 3,
+        "buckets": 1,
+        "core_edges": 2,
+        "ears": 1,
+        "interior": 2,
+        "p": 3,
+        "pure_cycle": 0
+      }
+    },
+    {
+      "fixture": "parallel_bucket",
+      "matched": true,
+      "wanted": {
+        "H": 4,
+        "R": 40,
+        "X": 2,
+        "buckets": 1,
+        "core_edges": 1,
+        "interior": 2,
+        "nonempty_chains": 2,
+        "p": 2
+      }
+    },
+    {
+      "fixture": "two_parallel_cycle",
+      "matched": true,
+      "wanted": {
+        "H": 0,
+        "R": 8,
+        "ears": 0,
+        "interior": 1,
+        "p": 1,
+        "pure_cycle": 1
+      }
+    },
+    {
+      "fixture": "two_parallel_cut",
+      "matched": true,
+      "wanted": {
+        "H": 4,
+        "R": 4,
+        "core_edges": 1,
+        "interior": 0,
+        "p": 2,
+        "pure_cycle": 0
+      }
+    },
+    {
+      "fixture": "disconnected",
+      "matched": true,
+      "wanted": {
+        "H": 4,
+        "R": 30,
+        "components": 2,
+        "disconnected_pairs": 9,
+        "interior": 3,
+        "p": 3
+      }
+    },
+    {
+      "fixture": "edgeless",
+      "matched": true,
+      "wanted": {
+        "H": 0,
+        "R": 0,
+        "X": 0,
+        "components": 4,
+        "disconnected_pairs": 6,
+        "interior": 0,
+        "isolated": 4,
+        "p": 4
+      }
+    },
+    {
+      "fixture": "distinct_short_buckets",
+      "matched": true,
+      "wanted": {
+        "H": 48,
+        "R": 240,
+        "X": 39,
+        "bucket_pairs": 15,
+        "buckets": 6,
+        "core_edges": 6,
+        "interior": 6,
+        "p": 4
+      }
+    }
+  ],
+  "gate_boundary_checks": 7,
+  "ok": true,
+  "parser_negative_checks": 14,
+  "random_small_shapes": 384
+}
