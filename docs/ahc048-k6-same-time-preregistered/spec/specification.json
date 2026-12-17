@@ -1,0 +1,68 @@
+{
+  "active": {
+    "boundary": 4,
+    "highD_boundary": 2,
+    "highD_long": 2,
+    "natural_rule": "first 4 of 16, gen order, T>=16006",
+    "other": {
+      "K5_T14005": 2,
+      "K6_T16005": 2,
+      "K6_T4000": 2
+    }
+  },
+  "counts": {
+    "applicable_cases": 12,
+    "clock_outputs": 12,
+    "fixed_candidate_outputs": 12,
+    "fixed_off_outputs": 12,
+    "live_outputs": 60,
+    "off_cases": 6,
+    "seed_plan": 30
+  },
+  "formal_seed_digest": "e93b5367e87f49c8fe325dbeb0f8daa331d23481c1eb533ff032c7978e39ae04",
+  "independent_sources": {
+    "bfs_py": "da25a67c84c62bda7ee7a588f757b444f2a16fd96201b7735026128a509a1906",
+    "bitset_py": "b9c87c7cf32b2d0ad7bd878658cada6324e5021afa277b7a5de2e567ae7b157e"
+  },
+  "official_tools_zip_sha": "109dae9526eb761204d32060e6c8ef791688809be9eea5d1d9821ff1e5c402eb",
+  "solvers": {
+    "A": {
+      "cli": [
+        "k5-portfolio",
+        "0"
+      ],
+      "pinned_binary": "deb17cb4dd902e1ba7965cdc24775c2c6796af1b972dc9baf1acc8064b362767",
+      "source_sha": "3d4b8fcac6c8722643e51f2bd155e3c1524edea9711ef5cd01fcd226dcffe589"
+    },
+    "B": {
+      "binary": "freeze after explicit approval",
+      "cli": [
+        "k6-shadow",
+        "0"
+      ],
+      "source_sha": "c66a9be2d18df6abcae7b46edabd3321748ae28039623d8ee3caeb6ff7982919"
+    },
+    "D": {
+      "binary": "identical file to B",
+      "cli": [
+        "k6-portfolio",
+        "0"
+      ],
+      "source_sha": "c66a9be2d18df6abcae7b46edabd3321748ae28039623d8ee3caeb6ff7982919"
+    }
+  },
+  "state": "UNRUN / wait for parent approval after K5 formal",
+  "tag": "AHC048/K6-q30-optin/same-boundary-pilot/v1/20261217",
+  "time_policy": {
+    "bootstrap_reps": 20000,
+    "bootstrap_seed": 660482019,
+    "k6_candidate_prefix_ms": 160,
+    "pilot_live_guard_s": 2.6,
+    "ratio_gates": [
+      0.002,
+      0.002,
+      0.02
+    ],
+    "solver_deadline_ms": 2400
+  }
+}
