@@ -57,6 +57,8 @@ Windowsの既存クローンで改行差分が出る場合は [改行の確認](
 
 ## 目的別の入口
 
+同じグラフで通行する頂点だけを変えてBFSを繰り返すときは、[マスク付きBFSの再利用案](docs/library-improvements/masked-bfs/README.md) を参照してください。
+
 | 目的 | 開くもの |
 |---|---|
 | 自分の問題用のmain.cppを書き始める | [手法別の雛形](template/README.md) |

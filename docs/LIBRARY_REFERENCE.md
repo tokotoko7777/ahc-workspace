@@ -1,5 +1,7 @@
 # ライブラリAPIリファレンス
 
+同一グラフでの繰り返し探索は [MaskedBfsWorkspace](library-improvements/masked-bfs/README.md)（距離・親／到達のみ）も利用できます。単発BFSと既存の結果型は変更しません。
+
 各ヘッダの契約と呼び出し例を調べるための資料です。
 最初の組み込み手順は [USAGE.md](../USAGE.md)、編集用のC++雛形は
 [template/README.md](../template/README.md) を参照してください。
