@@ -1,0 +1,123 @@
+{
+  "pilot_pass": true,
+  "valid": 12,
+  "n": 12,
+  "maxwall": 2.327750192,
+  "k4_exact": {
+    "outsha": "667a933bc0a8a13951ae9af9e9765a0b9d6ae39817ddc39ef872e3c62afcd076",
+    "inputsha": "1e9e5871c5cefb847590976c28105f1056160c9136b2fcc4590f491859ecbfaa",
+    "score": 81504,
+    "trace": {
+      "fixed": 30,
+      "warmed": 18,
+      "called": 48,
+      "completed": 48,
+      "candidate_hash": 7160684925789519006,
+      "integer_hash": 3643323202706924718,
+      "incumbent": 413000,
+      "finalist_events": 2002,
+      "form": 11,
+      "stop": "finite-policy-limit",
+      "dose_ready": 0,
+      "suffix": 2,
+      "reassign": 9,
+      "refit": 0
+    },
+    "same": true,
+    "arm_A_D": true,
+    "fixed": 30,
+    "K": 4,
+    "T": 12004
+  },
+  "same_compute": [
+    {
+      "file": "0000",
+      "same_plan": true,
+      "all_complete": true
+    },
+    {
+      "file": "0001",
+      "same_plan": true,
+      "all_complete": true
+    },
+    {
+      "file": "0002",
+      "same_plan": true,
+      "all_complete": true
+    }
+  ],
+  "results": [
+    {
+      "file": "0000",
+      "A": 271880,
+      "B": 271880,
+      "C": 92003,
+      "D": 39155,
+      "A_iteration": 262,
+      "A_old": 271880,
+      "B_iteration": 240,
+      "B_old": 271880,
+      "C_iteration": 247,
+      "C_old": 271880,
+      "D_iteration": 253,
+      "D_old": 271880,
+      "B_q19": 92003,
+      "B_q38": 39155,
+      "B_build_us": 13460,
+      "C_q19": 92003,
+      "C_q38": 39155,
+      "C_build_us": 13615,
+      "D_q19": 92003,
+      "D_q38": 39155,
+      "D_build_us": 15161
+    },
+    {
+      "file": "0001",
+      "A": 247905,
+      "B": 247905,
+      "C": 87661,
+      "D": 36920,
+      "A_iteration": 278,
+      "A_old": 247905,
+      "B_iteration": 259,
+      "B_old": 247905,
+      "C_iteration": 268,
+      "C_old": 247905,
+      "D_iteration": 277,
+      "D_old": 247905,
+      "B_q19": 87661,
+      "B_q38": 36920,
+      "B_build_us": 15932,
+      "C_q19": 87661,
+      "C_q38": 36920,
+      "C_build_us": 14368,
+      "D_q19": 87661,
+      "D_q38": 36920,
+      "D_build_us": 17641
+    },
+    {
+      "file": "0002",
+      "A": 146863,
+      "B": 146863,
+      "C": 42565,
+      "D": 18760,
+      "A_iteration": 337,
+      "A_old": 146863,
+      "B_iteration": 333,
+      "B_old": 146863,
+      "C_iteration": 332,
+      "C_old": 146863,
+      "D_iteration": 322,
+      "D_old": 146863,
+      "B_q19": 42565,
+      "B_q38": 18760,
+      "B_build_us": 19732,
+      "C_q19": 42565,
+      "C_q38": 18760,
+      "C_build_us": 15594,
+      "D_q19": 42565,
+      "D_q38": 18760,
+      "D_build_us": 17062
+    }
+  ]
+}
