@@ -1,0 +1,84 @@
+{
+  "F": 0,
+  "G": 0,
+  "L": 0,
+  "Q_range": [
+    2,
+    56
+  ],
+  "X_range": [
+    84,
+    6147
+  ],
+  "advance": false,
+  "all_old_legal_shortest": 24,
+  "case_min_edit_lb_range": [
+    13,
+    61
+  ],
+  "cases_reaching_exact_geometry": 3,
+  "exact_window_candidates": 12,
+  "fixed_cases": 24,
+  "fixed_strata": [
+    {
+      "cases": 4,
+      "exact_geometry_no": 6,
+      "geometry_unknown": 0,
+      "max_X": 256,
+      "min_X": 0,
+      "rejected_L48": 0,
+      "rejected_support": 17,
+      "visited_pairs": 23
+    },
+    {
+      "cases": 9,
+      "exact_geometry_no": 4,
+      "geometry_unknown": 0,
+      "max_X": 1024,
+      "min_X": 257,
+      "rejected_L48": 34,
+      "rejected_support": 435,
+      "visited_pairs": 473
+    },
+    {
+      "cases": 11,
+      "exact_geometry_no": 2,
+      "geometry_unknown": 0,
+      "max_X": null,
+      "min_X": 1025,
+      "rejected_L48": 5712,
+      "rejected_support": 946,
+      "visited_pairs": 6660
+    }
+  ],
+  "independent_state_scope_matches": 24,
+  "job_counts": {
+    "build_incumbent": 1,
+    "build_structure": 1,
+    "capture_incumbent": 24,
+    "structure": 24,
+    "verify": 24
+  },
+  "raw_internal_manifest_sha256": "21219dcb744c7ccfb713468c562eaf1ed06a37adc8e3f18a5bec9b090daa3ff1",
+  "summary_sha256": "174c3a8c7e12d11cb5c99e42e0e26af05c984dc25fae9550f5d7c4555774c0bd",
+  "totals": {
+    "dag_capped": 0,
+    "e0_pairs": 0,
+    "exact_geometry_no": 12,
+    "full_1win_true": 0,
+    "full_2win_true": 0,
+    "geometry_capped": 0,
+    "geometry_unknown": 0,
+    "negative_reference_unknown": 0,
+    "negative_reverified": 24,
+    "rejected_L48": 5746,
+    "rejected_support": 1398,
+    "total_pairs": 7156,
+    "visited_pairs": 7156,
+    "work_dag_edges": 0,
+    "work_geo_start": 204710,
+    "work_occurrence_touches": 1118034,
+    "work_pair_colour": 210361,
+    "work_witness_reads": 21433
+  }
+}
