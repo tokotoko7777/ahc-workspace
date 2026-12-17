@@ -1,0 +1,15 @@
+--- preflight-correction/assets-original.py	2026-12-17 20:48:11.250832503 +0900
++++ code/q16_morton_formal_assets.py	2026-12-17 20:48:11.287020825 +0900
+@@ -189,7 +189,11 @@
+             data[name]=row
+     assert len(data)==PEOPLE
+     mins=[min(x for x in z if x>0) for z in zip(*data.values(),strict=True)]
+-    if len(head)>2:assert list(map(int,head[2:]))==mins
++    if len(head)==N+2:
++        assert list(map(int,head[2:]))==mins
++    else:
++        # The SHA-pinned official archive has a visualizer URL, not minima, after its two fields.
++        assert head==['min',str(UNIT),'https://img.atcoder.jp/ahc048/lI5DXOAV.html']
+     own={name:total(r,mins) for name,r in data.items()}
+     assert own[WINNER]==WIN==max(own.values())
+     assert [x for x in own if own[x]==WIN]==[WINNER]
