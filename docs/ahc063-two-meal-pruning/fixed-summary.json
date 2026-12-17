@@ -1,0 +1,655 @@
+{
+  "totals": {
+    "old": {
+      "cost": 2022501,
+      "turn": 2501,
+      "error": 150,
+      "missing": 26,
+      "cuts": 11
+    },
+    "early": {
+      "cost": 2012526,
+      "turn": 2526,
+      "error": 147,
+      "missing": 27,
+      "cuts": 11
+    },
+    "late": {
+      "cost": 2012526,
+      "turn": 2526,
+      "error": 147,
+      "missing": 27,
+      "cuts": 11
+    }
+  },
+  "stats": {
+    "first": 52,
+    "first_early": 33,
+    "leaves": 201,
+    "leaves_early": 150,
+    "queue_first": 95,
+    "queue_second": 1568,
+    "K": 36,
+    "selected_union": 36,
+    "queue_suffix": {
+      "early": 722845,
+      "late": 722845
+    },
+    "children_suffix": {
+      "early": 54863,
+      "late": 54863
+    },
+    "repairs_suffix": {
+      "early": 13,
+      "late": 13
+    },
+    "new_parents": {
+      "early": 0,
+      "late": 0
+    },
+    "distinct_from_early": {
+      "early": 0,
+      "late": 0
+    },
+    "improving_leaves": {
+      "early": 1,
+      "late": 1
+    },
+    "windows": 12,
+    "different_windows": 0,
+    "truncated_windows": 6,
+    "same_solver_output": 6
+  },
+  "paired": {
+    "wins": 0,
+    "ties": 6,
+    "losses": 0,
+    "total": 0,
+    "omitting_best": 0,
+    "worst_regression": 0,
+    "pruned_witness_sufficient_only": []
+  },
+  "gate_before_pruned_witness": {
+    "wins": false,
+    "one_percent": false,
+    "omitting_best": false,
+    "largest_regression": true,
+    "suffix_queue_budget": true
+  },
+  "cases": [
+    {
+      "case": "time_natural.0000",
+      "late_minus_early": {
+        "cost": 0,
+        "turn": 0,
+        "error": 0,
+        "missing": 0,
+        "cuts": 0
+      }
+    },
+    {
+      "case": "time_natural.0001",
+      "late_minus_early": {
+        "cost": 0,
+        "turn": 0,
+        "error": 0,
+        "missing": 0,
+        "cuts": 0
+      }
+    },
+    {
+      "case": "time_natural.0002",
+      "late_minus_early": {
+        "cost": 0,
+        "turn": 0,
+        "error": 0,
+        "missing": 0,
+        "cuts": 0
+      }
+    },
+    {
+      "case": "time_dense.0000",
+      "late_minus_early": {
+        "cost": 0,
+        "turn": 0,
+        "error": 0,
+        "missing": 0,
+        "cuts": 0
+      }
+    },
+    {
+      "case": "time_dense.0001",
+      "late_minus_early": {
+        "cost": 0,
+        "turn": 0,
+        "error": 0,
+        "missing": 0,
+        "cuts": 0
+      }
+    },
+    {
+      "case": "time_dense.0002",
+      "late_minus_early": {
+        "cost": 0,
+        "turn": 0,
+        "error": 0,
+        "missing": 0,
+        "cuts": 0
+      }
+    }
+  ],
+  "evidence": {
+    "official_and_independent": 18,
+    "distinct_input_output": 7,
+    "source_sha256": "abd5132440e132619d1a4040286555de56088e6daf315eb18d928586a72dc477",
+    "executable_sha256": "849cc95d4b0e9f1c3176c70bf24dd890664178a7b766f2743ab1ce20df784636",
+    "summary_sha256": "da807dadcd60d6b09fe1d3cff4d54158e12056b9b219a4a5d3e9cf043822aafd",
+    "score_sha256": "ab688de613b3943dc4f8be24ff878b4ce520321ef614fa811c1dfbcacf1df52e"
+  },
+  "windows": [
+    {
+      "case": "time_natural.0000",
+      "focus": 10,
+      "turn": 16,
+      "first": 6,
+      "first_early": 3,
+      "leaves": 15,
+      "leaves_early": 9,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          112,
+          100,
+          1,
+          18,
+          150266,
+          48016
+        ],
+        [
+          1,
+          0,
+          112,
+          113,
+          1,
+          18,
+          220286,
+          17800
+        ],
+        [
+          2,
+          0,
+          112,
+          111,
+          1,
+          18,
+          320258,
+          19790
+        ]
+      ]
+    },
+    {
+      "case": "time_natural.0000",
+      "focus": 48,
+      "turn": 106,
+      "first": 2,
+      "first_early": 2,
+      "leaves": 6,
+      "leaves_early": 6,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          70,
+          82,
+          4,
+          108,
+          150286,
+          44821
+        ],
+        [
+          1,
+          0,
+          70,
+          83,
+          4,
+          109,
+          280238,
+          28
+        ],
+        [
+          2,
+          1,
+          82,
+          70,
+          4,
+          109,
+          160344,
+          37388
+        ]
+      ]
+    },
+    {
+      "case": "time_natural.0001",
+      "focus": 48,
+      "turn": 139,
+      "first": 6,
+      "first_early": 3,
+      "leaves": 27,
+      "leaves_early": 20,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          25,
+          75,
+          0,
+          154,
+          410283,
+          16561
+        ],
+        [
+          1,
+          1,
+          25,
+          75,
+          0,
+          156,
+          120394,
+          45927
+        ],
+        [
+          2,
+          0,
+          25,
+          11,
+          1,
+          141,
+          1010237,
+          93
+        ]
+      ]
+    },
+    {
+      "case": "time_natural.0001",
+      "focus": 62,
+      "turn": 189,
+      "first": 5,
+      "first_early": 3,
+      "leaves": 12,
+      "leaves_early": 8,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          195,
+          181,
+          2,
+          191,
+          280297,
+          29866
+        ],
+        [
+          1,
+          1,
+          167,
+          153,
+          2,
+          193,
+          290372,
+          37237
+        ],
+        [
+          2,
+          1,
+          167,
+          181,
+          2,
+          193,
+          870194,
+          7
+        ]
+      ]
+    },
+    {
+      "case": "time_natural.0002",
+      "focus": 6,
+      "turn": 5,
+      "first": 2,
+      "first_early": 2,
+      "leaves": 5,
+      "leaves_early": 5,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          61,
+          62,
+          1,
+          7,
+          500214,
+          27944
+        ],
+        [
+          1,
+          0,
+          61,
+          60,
+          1,
+          7,
+          670149,
+          10278
+        ],
+        [
+          2,
+          0,
+          61,
+          73,
+          1,
+          7,
+          430189,
+          12593
+        ]
+      ]
+    },
+    {
+      "case": "time_natural.0002",
+      "focus": 56,
+      "turn": 91,
+      "first": 2,
+      "first_early": 2,
+      "leaves": 16,
+      "leaves_early": 16,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          85,
+          90,
+          8,
+          97,
+          720138,
+          1161
+        ],
+        [
+          1,
+          1,
+          85,
+          90,
+          8,
+          99,
+          360200,
+          8406
+        ],
+        [
+          4,
+          0,
+          85,
+          99,
+          9,
+          95,
+          340230,
+          20313
+        ]
+      ]
+    },
+    {
+      "case": "time_dense.0000",
+      "focus": 23,
+      "turn": 44,
+      "first": 7,
+      "first_early": 3,
+      "leaves": 25,
+      "leaves_early": 14,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          169,
+          200,
+          0,
+          48,
+          910332,
+          21857
+        ],
+        [
+          1,
+          0,
+          169,
+          200,
+          0,
+          48,
+          1280281,
+          26926
+        ],
+        [
+          2,
+          1,
+          200,
+          169,
+          0,
+          49,
+          1250270,
+          12671
+        ]
+      ]
+    },
+    {
+      "case": "time_dense.0000",
+      "focus": 90,
+      "turn": 189,
+      "first": 7,
+      "first_early": 3,
+      "leaves": 24,
+      "leaves_early": 15,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          151,
+          119,
+          6,
+          192,
+          1680218,
+          4174
+        ],
+        [
+          1,
+          0,
+          151,
+          150,
+          7,
+          191,
+          860337,
+          11203
+        ],
+        [
+          2,
+          0,
+          151,
+          136,
+          7,
+          192,
+          1640229,
+          4435
+        ]
+      ]
+    },
+    {
+      "case": "time_dense.0001",
+      "focus": 17,
+      "turn": 34,
+      "first": 3,
+      "first_early": 3,
+      "leaves": 19,
+      "leaves_early": 19,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          69,
+          147,
+          0,
+          44,
+          1030323,
+          19497
+        ],
+        [
+          1,
+          1,
+          54,
+          70,
+          1,
+          36,
+          1900177,
+          16537
+        ],
+        [
+          2,
+          0,
+          69,
+          70,
+          1,
+          36,
+          1030369,
+          32704
+        ]
+      ]
+    },
+    {
+      "case": "time_dense.0001",
+      "focus": 96,
+      "turn": 298,
+      "first": 3,
+      "first_early": 3,
+      "leaves": 9,
+      "leaves_early": 9,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          45,
+          44,
+          11,
+          300,
+          1130404,
+          18586
+        ],
+        [
+          1,
+          1,
+          28,
+          26,
+          11,
+          301,
+          1150372,
+          13592
+        ],
+        [
+          2,
+          1,
+          28,
+          10,
+          11,
+          302,
+          1140370,
+          15032
+        ]
+      ]
+    },
+    {
+      "case": "time_dense.0002",
+      "focus": 8,
+      "turn": 15,
+      "first": 6,
+      "first_early": 3,
+      "leaves": 28,
+      "leaves_early": 14,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          19,
+          20,
+          1,
+          17,
+          1140376,
+          27834
+        ],
+        [
+          1,
+          0,
+          19,
+          37,
+          1,
+          19,
+          620478,
+          63665
+        ],
+        [
+          2,
+          0,
+          19,
+          33,
+          1,
+          19,
+          740414,
+          38443
+        ]
+      ]
+    },
+    {
+      "case": "time_dense.0002",
+      "focus": 95,
+      "turn": 221,
+      "first": 3,
+      "first_early": 3,
+      "leaves": 15,
+      "leaves_early": 15,
+      "same_attained": true,
+      "paired_terminal": [
+        [
+          0,
+          0,
+          194,
+          193,
+          14,
+          223,
+          1450283,
+          3013
+        ],
+        [
+          1,
+          1,
+          179,
+          163,
+          14,
+          223,
+          1210336,
+          11459
+        ],
+        [
+          2,
+          0,
+          194,
+          195,
+          14,
+          223,
+          1450288,
+          2988
+        ]
+      ]
+    }
+  ]
+}
