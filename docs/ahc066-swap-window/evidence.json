@@ -1,0 +1,887 @@
+{
+  "logged_arms": 36,
+  "unique_input_output_pairs": 12,
+  "totals": {
+    "windows": 117,
+    "feasible_natural": 117,
+    "feasible_reverse": 0,
+    "same_key_direct_old": 117,
+    "same_exp_direct_old": 117,
+    "same_key_swap_direct": 117,
+    "exp_saving_same_keys": 0,
+    "strict_swap_key": 0,
+    "chosen_swap_hand": 0,
+    "chosen_swap_release": 0,
+    "direct_full_local_budgets": 117,
+    "both_caps_at_swap": 117,
+    "keys_cap_at_swap": 117,
+    "exp_cap_at_swap": 117,
+    "hits_at_press_boundary": 1,
+    "hits_only_inside_macro": 12,
+    "never_hits": 104,
+    "macro_plays": 756,
+    "macro_primitives": 7352,
+    "all_primitives": 9168,
+    "direct_states": 418469,
+    "exchange_states": 375652,
+    "direct_transitions": 1618155,
+    "exchange_transitions": 1462408
+  },
+  "duplicates": {
+    "num_unique_contexts": 114,
+    "duplicates": [
+      [
+        [
+          "0001",
+          640,
+          232,
+          [
+            47,
+            18,
+            166,
+            58
+          ],
+          33,
+          113,
+          "FFFLFFFFFFF"
+        ],
+        [
+          [
+            "0001.adopted",
+            4,
+            0,
+            47,
+            80,
+            "LPRRPPLPRRFSFFPPLSPFRFRPRRSFFFLFS"
+          ],
+          [
+            "0001.formalbest",
+            4,
+            0,
+            115,
+            148,
+            "LPRRPPLPRRFSFFPPLSPFRFRPRRSFFFLFS"
+          ]
+        ]
+      ],
+      [
+        [
+          "0001",
+          664,
+          672,
+          [
+            18,
+            9,
+            58,
+            168
+          ],
+          24,
+          94,
+          "FFFLFFFFFFF"
+        ],
+        [
+          [
+            "0001.adopted",
+            0,
+            1,
+            64,
+            88,
+            "LPFRFRPRRSFFFLFSPSPPPRPS"
+          ],
+          [
+            "0001.formalbest",
+            0,
+            1,
+            132,
+            156,
+            "LPFRFRPRRSFFFLFSPSPPPRPS"
+          ]
+        ]
+      ],
+      [
+        [
+          "0001",
+          660,
+          276,
+          [
+            152,
+            123,
+            146,
+            69
+          ],
+          19,
+          69,
+          "FFFLFFFFFFF"
+        ],
+        [
+          [
+            "0001.adopted",
+            8,
+            5,
+            125,
+            144,
+            "LFSPLFFLFSPSPPLPRFS"
+          ],
+          [
+            "0001.formalbest",
+            8,
+            5,
+            51,
+            70,
+            "LFSPLFFLFSPSPPLPRFS"
+          ]
+        ]
+      ]
+    ],
+    "same_pair_duplicate": 20,
+    "unique_match_pairs": 12,
+    "total_possible": 117,
+    "expected_adjacent": 118,
+    "macro_not_reachable_group": {
+      "case": "0005.formalbest",
+      "M": 21,
+      "windows": 19,
+      "positions_M": [
+        2,
+        15
+      ],
+      "first_S": [
+        0,
+        19,
+        23,
+        27
+      ]
+    },
+    "verify_logs": {
+      "dev-smoke.jsonl": "9b620c11b96b7197cc4cd62b2a71b0285916ea61d932eb0ecde5f04f6c5fa1c4",
+      "dev-rest.jsonl": "6d27377a523cd76f468a5299e82e8bdf00a1d8f4883f3a4f34339a8b3f270349"
+    }
+  },
+  "by_capture": [
+    {
+      "case": "0000",
+      "version": "adopted",
+      "input_sha": "5eb91ed84289194f62adbb43c526b29e14c18b4877313463ec93b7c39710395c",
+      "outcome": {
+        "old": {
+          "score": 103,
+          "expand": 269,
+          "sha256": "e45264f9e317625a6f30705f7608336180ba113ade78f4ff865802e57852bc73"
+        },
+        "direct": {
+          "score": 103,
+          "expand": 269,
+          "sha256": "e45264f9e317625a6f30705f7608336180ba113ade78f4ff865802e57852bc73"
+        },
+        "exchange": {
+          "score": 103,
+          "expand": 269,
+          "sha256": "e45264f9e317625a6f30705f7608336180ba113ade78f4ff865802e57852bc73"
+        }
+      },
+      "macro": [
+        "RFFFFFR"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 651,
+      "diagnostic": {
+        "windows": 8,
+        "feasible_natural": 8,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 8,
+        "same_exp_direct_old": 8,
+        "same_key_swap_direct": 8,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 8,
+        "both_caps_at_swap": 8,
+        "keys_cap_at_swap": 8,
+        "exp_cap_at_swap": 8,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 0,
+        "never_hits": 8,
+        "macro_plays": 52,
+        "macro_primitives": 364,
+        "all_primitives": 485,
+        "direct_states": 24559,
+        "exchange_states": 22453,
+        "direct_transitions": 95892,
+        "exchange_transitions": 88594
+      },
+      "distance": {
+        "1": 1,
+        "2": 3,
+        "3": 1,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "case": "0000",
+      "version": "formalbest",
+      "input_sha": "5eb91ed84289194f62adbb43c526b29e14c18b4877313463ec93b7c39710395c",
+      "outcome": {
+        "old": {
+          "score": 100,
+          "expand": 329,
+          "sha256": "d528d84938b5a4bcba0fe16298ed7878ad43c34128fbfa26cbf6d916198c89b9"
+        },
+        "direct": {
+          "score": 100,
+          "expand": 329,
+          "sha256": "d528d84938b5a4bcba0fe16298ed7878ad43c34128fbfa26cbf6d916198c89b9"
+        },
+        "exchange": {
+          "score": 100,
+          "expand": 329,
+          "sha256": "d528d84938b5a4bcba0fe16298ed7878ad43c34128fbfa26cbf6d916198c89b9"
+        }
+      },
+      "macro": [
+        "LFFFFLFL"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 591,
+      "diagnostic": {
+        "windows": 8,
+        "feasible_natural": 8,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 8,
+        "same_exp_direct_old": 8,
+        "same_key_swap_direct": 8,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 8,
+        "both_caps_at_swap": 8,
+        "keys_cap_at_swap": 8,
+        "exp_cap_at_swap": 8,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 0,
+        "never_hits": 8,
+        "macro_plays": 61,
+        "macro_primitives": 488,
+        "all_primitives": 589,
+        "direct_states": 26744,
+        "exchange_states": 23107,
+        "direct_transitions": 104672,
+        "exchange_transitions": 91206
+      },
+      "distance": {
+        "1": 2,
+        "3": 2,
+        "4": 3,
+        "6": 1
+      }
+    },
+    {
+      "case": "0001",
+      "version": "adopted",
+      "input_sha": "ac4014e497c971ab7143de373c6f3143bdbd4b04493db17f7277fe98bb328f18",
+      "outcome": {
+        "old": {
+          "score": 156,
+          "expand": 564,
+          "sha256": "377763eda911b438a75805bb34643c9a5dbf024f12e2b0a7d4a485a2fb61bc7f"
+        },
+        "direct": {
+          "score": 156,
+          "expand": 564,
+          "sha256": "377763eda911b438a75805bb34643c9a5dbf024f12e2b0a7d4a485a2fb61bc7f"
+        },
+        "exchange": {
+          "score": 156,
+          "expand": 564,
+          "sha256": "377763eda911b438a75805bb34643c9a5dbf024f12e2b0a7d4a485a2fb61bc7f"
+        }
+      },
+      "macro": [
+        "FFFLFFFFFFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 776,
+      "diagnostic": {
+        "windows": 12,
+        "feasible_natural": 12,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 12,
+        "same_exp_direct_old": 12,
+        "same_key_swap_direct": 12,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 12,
+        "both_caps_at_swap": 12,
+        "keys_cap_at_swap": 12,
+        "exp_cap_at_swap": 12,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 1,
+        "never_hits": 11,
+        "macro_plays": 72,
+        "macro_primitives": 792,
+        "all_primitives": 980,
+        "direct_states": 44338,
+        "exchange_states": 38905,
+        "direct_transitions": 170684,
+        "exchange_transitions": 150738
+      },
+      "distance": {
+        "0": 1,
+        "1": 3,
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "6": 1,
+        "11": 1,
+        "12": 1
+      }
+    },
+    {
+      "case": "0001",
+      "version": "formalbest",
+      "input_sha": "ac4014e497c971ab7143de373c6f3143bdbd4b04493db17f7277fe98bb328f18",
+      "outcome": {
+        "old": {
+          "score": 156,
+          "expand": 594,
+          "sha256": "d00a503bf1caac703121ee6ae28b3c966ef367b8570d45c71051db83f1d028b1"
+        },
+        "direct": {
+          "score": 156,
+          "expand": 594,
+          "sha256": "d00a503bf1caac703121ee6ae28b3c966ef367b8570d45c71051db83f1d028b1"
+        },
+        "exchange": {
+          "score": 156,
+          "expand": 594,
+          "sha256": "d00a503bf1caac703121ee6ae28b3c966ef367b8570d45c71051db83f1d028b1"
+        }
+      },
+      "macro": [
+        "FFFLFFFFFFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 746,
+      "diagnostic": {
+        "windows": 12,
+        "feasible_natural": 12,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 12,
+        "same_exp_direct_old": 12,
+        "same_key_swap_direct": 12,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 12,
+        "both_caps_at_swap": 12,
+        "keys_cap_at_swap": 12,
+        "exp_cap_at_swap": 12,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 1,
+        "never_hits": 11,
+        "macro_plays": 79,
+        "macro_primitives": 869,
+        "all_primitives": 1052,
+        "direct_states": 50615,
+        "exchange_states": 46303,
+        "direct_transitions": 194909,
+        "exchange_transitions": 179359
+      },
+      "distance": {
+        "0": 1,
+        "1": 3,
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "11": 1
+      }
+    },
+    {
+      "case": "0002",
+      "version": "adopted",
+      "input_sha": "3df469e0540cf0845c9c3734e8156c5c882d8d3700797555c845ccd7d9e9bedd",
+      "outcome": {
+        "old": {
+          "score": 93,
+          "expand": 364,
+          "sha256": "c171cbf5641c2cf82a572e96e4aef7263f0f0be52a821acdc326e0a96bb30f2e"
+        },
+        "direct": {
+          "score": 93,
+          "expand": 364,
+          "sha256": "c171cbf5641c2cf82a572e96e4aef7263f0f0be52a821acdc326e0a96bb30f2e"
+        },
+        "exchange": {
+          "score": 93,
+          "expand": 364,
+          "sha256": "c171cbf5641c2cf82a572e96e4aef7263f0f0be52a821acdc326e0a96bb30f2e"
+        }
+      },
+      "macro": [
+        "RFFFRFFFFFLFFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 394,
+      "diagnostic": {
+        "windows": 4,
+        "feasible_natural": 4,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 4,
+        "same_exp_direct_old": 4,
+        "same_key_swap_direct": 4,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 4,
+        "both_caps_at_swap": 4,
+        "keys_cap_at_swap": 4,
+        "exp_cap_at_swap": 4,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 1,
+        "never_hits": 3,
+        "macro_plays": 33,
+        "macro_primitives": 462,
+        "all_primitives": 544,
+        "direct_states": 13700,
+        "exchange_states": 14310,
+        "direct_transitions": 50657,
+        "exchange_transitions": 53633
+      },
+      "distance": {
+        "0": 1,
+        "1": 2,
+        "3": 1
+      }
+    },
+    {
+      "case": "0002",
+      "version": "formalbest",
+      "input_sha": "3df469e0540cf0845c9c3734e8156c5c882d8d3700797555c845ccd7d9e9bedd",
+      "outcome": {
+        "old": {
+          "score": 84,
+          "expand": 488,
+          "sha256": "ea4459dc90b00583abd4b35afce6397e960dfe8c9aa53f6fcdd3bab9cf62138e"
+        },
+        "direct": {
+          "score": 84,
+          "expand": 488,
+          "sha256": "ea4459dc90b00583abd4b35afce6397e960dfe8c9aa53f6fcdd3bab9cf62138e"
+        },
+        "exchange": {
+          "score": 84,
+          "expand": 488,
+          "sha256": "ea4459dc90b00583abd4b35afce6397e960dfe8c9aa53f6fcdd3bab9cf62138e"
+        }
+      },
+      "macro": [
+        "RFFFFLFFFFFFFRF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 270,
+      "diagnostic": {
+        "windows": 4,
+        "feasible_natural": 4,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 4,
+        "same_exp_direct_old": 4,
+        "same_key_swap_direct": 4,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 4,
+        "both_caps_at_swap": 4,
+        "keys_cap_at_swap": 4,
+        "exp_cap_at_swap": 4,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 1,
+        "never_hits": 3,
+        "macro_plays": 47,
+        "macro_primitives": 705,
+        "all_primitives": 767,
+        "direct_states": 16545,
+        "exchange_states": 15801,
+        "direct_transitions": 61215,
+        "exchange_transitions": 59112
+      },
+      "distance": {
+        "0": 1,
+        "1": 2,
+        "5": 1
+      }
+    },
+    {
+      "case": "0003",
+      "version": "adopted",
+      "input_sha": "d06af0d5f776c11ce462852a6072b97927574b75311385582e7d81ad440e2be7",
+      "outcome": {
+        "old": {
+          "score": 114,
+          "expand": 302,
+          "sha256": "475e9c22620435ff1858c16c98f5984bb655a5f0fd56b163adda2fa632ca96f2"
+        },
+        "direct": {
+          "score": 114,
+          "expand": 302,
+          "sha256": "475e9c22620435ff1858c16c98f5984bb655a5f0fd56b163adda2fa632ca96f2"
+        },
+        "exchange": {
+          "score": 114,
+          "expand": 302,
+          "sha256": "475e9c22620435ff1858c16c98f5984bb655a5f0fd56b163adda2fa632ca96f2"
+        }
+      },
+      "macro": [
+        "FFFRFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 1470,
+      "diagnostic": {
+        "windows": 10,
+        "feasible_natural": 10,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 10,
+        "same_exp_direct_old": 10,
+        "same_key_swap_direct": 10,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 10,
+        "both_caps_at_swap": 10,
+        "keys_cap_at_swap": 10,
+        "exp_cap_at_swap": 10,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 1,
+        "never_hits": 9,
+        "macro_plays": 70,
+        "macro_primitives": 420,
+        "all_primitives": 544,
+        "direct_states": 37014,
+        "exchange_states": 27464,
+        "direct_transitions": 146516,
+        "exchange_transitions": 109544
+      },
+      "distance": {
+        "0": 1,
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 3,
+        "7": 1
+      }
+    },
+    {
+      "case": "0003",
+      "version": "formalbest",
+      "input_sha": "d06af0d5f776c11ce462852a6072b97927574b75311385582e7d81ad440e2be7",
+      "outcome": {
+        "old": {
+          "score": 113,
+          "expand": 321,
+          "sha256": "6138660fd5eef6effdfc7d0bead25aee86a2507152df8a5bb16262a76d164b6f"
+        },
+        "direct": {
+          "score": 113,
+          "expand": 321,
+          "sha256": "6138660fd5eef6effdfc7d0bead25aee86a2507152df8a5bb16262a76d164b6f"
+        },
+        "exchange": {
+          "score": 113,
+          "expand": 321,
+          "sha256": "6138660fd5eef6effdfc7d0bead25aee86a2507152df8a5bb16262a76d164b6f"
+        }
+      },
+      "macro": [
+        "FFFLFFFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 1451,
+      "diagnostic": {
+        "windows": 10,
+        "feasible_natural": 10,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 10,
+        "same_exp_direct_old": 10,
+        "same_key_swap_direct": 10,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 10,
+        "both_caps_at_swap": 10,
+        "keys_cap_at_swap": 10,
+        "exp_cap_at_swap": 10,
+        "hits_at_press_boundary": 1,
+        "hits_only_inside_macro": 2,
+        "never_hits": 7,
+        "macro_plays": 52,
+        "macro_primitives": 416,
+        "all_primitives": 550,
+        "direct_states": 31683,
+        "exchange_states": 21545,
+        "direct_transitions": 124916,
+        "exchange_transitions": 85713
+      },
+      "distance": {
+        "0": 3,
+        "2": 2,
+        "3": 1,
+        "6": 1,
+        "8": 1,
+        "9": 1,
+        "11": 1
+      }
+    },
+    {
+      "case": "0004",
+      "version": "adopted",
+      "input_sha": "79291c60c4c2e7e76f693a6e040f4f310c0aa0f0954e2496100c8d1e834a8cfa",
+      "outcome": {
+        "old": {
+          "score": 61,
+          "expand": 107,
+          "sha256": "7a3f16d8a72fe33a34e644fa386f9d11c79ecc9ea28dc4e992d8a4464b4c5525"
+        },
+        "direct": {
+          "score": 61,
+          "expand": 107,
+          "sha256": "7a3f16d8a72fe33a34e644fa386f9d11c79ecc9ea28dc4e992d8a4464b4c5525"
+        },
+        "exchange": {
+          "score": 61,
+          "expand": 107,
+          "sha256": "7a3f16d8a72fe33a34e644fa386f9d11c79ecc9ea28dc4e992d8a4464b4c5525"
+        }
+      },
+      "macro": [
+        "FFFFR"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 877,
+      "diagnostic": {
+        "windows": 5,
+        "feasible_natural": 5,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 5,
+        "same_exp_direct_old": 5,
+        "same_key_swap_direct": 5,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 5,
+        "both_caps_at_swap": 5,
+        "keys_cap_at_swap": 5,
+        "exp_cap_at_swap": 5,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 0,
+        "never_hits": 5,
+        "macro_plays": 19,
+        "macro_primitives": 95,
+        "all_primitives": 167,
+        "direct_states": 8508,
+        "exchange_states": 6350,
+        "direct_transitions": 33487,
+        "exchange_transitions": 25380
+      },
+      "distance": {
+        "1": 1,
+        "2": 4
+      }
+    },
+    {
+      "case": "0004",
+      "version": "formalbest",
+      "input_sha": "79291c60c4c2e7e76f693a6e040f4f310c0aa0f0954e2496100c8d1e834a8cfa",
+      "outcome": {
+        "old": {
+          "score": 58,
+          "expand": 140,
+          "sha256": "9da11024b86c004d94cea658e3ca4acd11514c760c45abb2de182897c62ac223"
+        },
+        "direct": {
+          "score": 58,
+          "expand": 140,
+          "sha256": "9da11024b86c004d94cea658e3ca4acd11514c760c45abb2de182897c62ac223"
+        },
+        "exchange": {
+          "score": 58,
+          "expand": 140,
+          "sha256": "9da11024b86c004d94cea658e3ca4acd11514c760c45abb2de182897c62ac223"
+        }
+      },
+      "macro": [
+        "FFFFFFRF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 844,
+      "diagnostic": {
+        "windows": 5,
+        "feasible_natural": 5,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 5,
+        "same_exp_direct_old": 5,
+        "same_key_swap_direct": 5,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 5,
+        "both_caps_at_swap": 5,
+        "keys_cap_at_swap": 5,
+        "exp_cap_at_swap": 5,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 0,
+        "never_hits": 5,
+        "macro_plays": 22,
+        "macro_primitives": 176,
+        "all_primitives": 231,
+        "direct_states": 6048,
+        "exchange_states": 3957,
+        "direct_transitions": 23695,
+        "exchange_transitions": 15737
+      },
+      "distance": {
+        "2": 1,
+        "3": 3,
+        "4": 1
+      }
+    },
+    {
+      "case": "0005",
+      "version": "adopted",
+      "input_sha": "17669f19a19781a8366c9e9ba611a67e12fd11e9376f3677c6b08b9269a07f2a",
+      "outcome": {
+        "old": {
+          "score": 274,
+          "expand": 888,
+          "sha256": "cbdae7802f503a1ab2c2a22964e373092c5d349c70b602785020913826e9f168"
+        },
+        "direct": {
+          "score": 274,
+          "expand": 888,
+          "sha256": "cbdae7802f503a1ab2c2a22964e373092c5d349c70b602785020913826e9f168"
+        },
+        "exchange": {
+          "score": 274,
+          "expand": 888,
+          "sha256": "cbdae7802f503a1ab2c2a22964e373092c5d349c70b602785020913826e9f168"
+        }
+      },
+      "macro": [
+        "FFFFFFRFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 5429,
+      "diagnostic": {
+        "windows": 20,
+        "feasible_natural": 20,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 20,
+        "same_exp_direct_old": 20,
+        "same_key_swap_direct": 20,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 20,
+        "both_caps_at_swap": 20,
+        "keys_cap_at_swap": 20,
+        "exp_cap_at_swap": 20,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 3,
+        "never_hits": 17,
+        "macro_plays": 141,
+        "macro_primitives": 1269,
+        "all_primitives": 1623,
+        "direct_states": 88489,
+        "exchange_states": 90719,
+        "direct_transitions": 341317,
+        "exchange_transitions": 352390
+      },
+      "distance": {
+        "0": 3,
+        "1": 8,
+        "2": 3,
+        "3": 3,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      }
+    },
+    {
+      "case": "0005",
+      "version": "formalbest",
+      "input_sha": "17669f19a19781a8366c9e9ba611a67e12fd11e9376f3677c6b08b9269a07f2a",
+      "outcome": {
+        "old": {
+          "score": 258,
+          "expand": 883,
+          "sha256": "e5499e25a9e9d02600e21cbe1b20ef7cac512b318a5bf56c98ff2a34adb7f6ba"
+        },
+        "direct": {
+          "score": 258,
+          "expand": 883,
+          "sha256": "e5499e25a9e9d02600e21cbe1b20ef7cac512b318a5bf56c98ff2a34adb7f6ba"
+        },
+        "exchange": {
+          "score": 258,
+          "expand": 883,
+          "sha256": "e5499e25a9e9d02600e21cbe1b20ef7cac512b318a5bf56c98ff2a34adb7f6ba"
+        }
+      },
+      "macro": [
+        "FFFFFFFLFFFF"
+      ],
+      "active_macros": 1,
+      "whole_unused_expanded": 5434,
+      "diagnostic": {
+        "windows": 19,
+        "feasible_natural": 19,
+        "feasible_reverse": 0,
+        "same_key_direct_old": 19,
+        "same_exp_direct_old": 19,
+        "same_key_swap_direct": 19,
+        "exp_saving_same_keys": 0,
+        "strict_swap_key": 0,
+        "chosen_swap_hand": 0,
+        "chosen_swap_release": 0,
+        "direct_full_local_budgets": 19,
+        "both_caps_at_swap": 19,
+        "keys_cap_at_swap": 19,
+        "exp_cap_at_swap": 19,
+        "hits_at_press_boundary": 0,
+        "hits_only_inside_macro": 2,
+        "never_hits": 17,
+        "macro_plays": 108,
+        "macro_primitives": 1296,
+        "all_primitives": 1636,
+        "direct_states": 70226,
+        "exchange_states": 64738,
+        "direct_transitions": 270195,
+        "exchange_transitions": 251002
+      },
+      "distance": {
+        "0": 2,
+        "1": 6,
+        "2": 6,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1
+      }
+    }
+  ]
+}
