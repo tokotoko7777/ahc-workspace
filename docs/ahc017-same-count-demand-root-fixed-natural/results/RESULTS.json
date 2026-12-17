@@ -1,0 +1,390 @@
+{
+  "exact_delta_and_legal_matches": 36,
+  "gen_inputs": 10,
+  "metrics": {
+    "comparators": {
+      "A": {
+        "difference_without_largest_case_gain": -4,
+        "new_penalty": 30,
+        "old_penalty": 30
+      },
+      "Arot": {
+        "difference_without_largest_case_gain": -10,
+        "new_penalty": 30,
+        "old_penalty": 20
+      },
+      "B": {
+        "difference_without_largest_case_gain": -10,
+        "new_penalty": 30,
+        "old_penalty": 20
+      }
+    },
+    "estimated_time_or_rank": false,
+    "evidence": [
+      {
+        "arms": {
+          "A": {
+            "abs_estimate_sum": "7203101000/359667",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "Arot": {
+            "abs_estimate_sum": "15282472375/719334",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "B": {
+            "abs_estimate_sum": "13719788375/719334",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 2,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "C": {
+            "abs_estimate_sum": "6279790375/359667",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          }
+        },
+        "case": "0000",
+        "count": 6,
+        "layer": 0,
+        "qualifying": 15,
+        "role": "natural",
+        "truth": {
+          "true_gain": 0,
+          "true_loss": 6,
+          "true_tie": 0
+        }
+      },
+      {
+        "arms": {
+          "A": {
+            "abs_estimate_sum": "10185706625/719334",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 10,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "Arot": {
+            "abs_estimate_sum": "8222254375/359667",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 6,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "B": {
+            "abs_estimate_sum": "3044324125/239778",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 8,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "C": {
+            "abs_estimate_sum": "1350369625/65394",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 6,
+            "regret": "0",
+            "worst_choice_harm": 0
+          }
+        },
+        "case": "0000",
+        "count": 6,
+        "layer": 1,
+        "qualifying": 15,
+        "role": "natural",
+        "truth": {
+          "true_gain": 0,
+          "true_loss": 6,
+          "true_tie": 0
+        }
+      },
+      {
+        "arms": {
+          "A": {
+            "abs_estimate_sum": "324398566000/4437051",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "Arot": {
+            "abs_estimate_sum": "146051616500/4437051",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 2,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "B": {
+            "abs_estimate_sum": "370238089000/4437051",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "C": {
+            "abs_estimate_sum": "6902648000/261003",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 6,
+            "regret": "0",
+            "worst_choice_harm": 0
+          }
+        },
+        "case": "0001",
+        "count": 6,
+        "layer": 0,
+        "qualifying": 15,
+        "role": "natural",
+        "truth": {
+          "true_gain": 0,
+          "true_loss": 6,
+          "true_tie": 0
+        }
+      },
+      {
+        "arms": {
+          "A": {
+            "abs_estimate_sum": "64773643000/1479017",
+            "choice": 9,
+            "choice_truth": "-667876000/4437051",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 2,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "Arot": {
+            "abs_estimate_sum": "102565429000/4437051",
+            "choice": 9,
+            "choice_truth": "-667876000/4437051",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 2,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "B": {
+            "abs_estimate_sum": "44215627000/1479017",
+            "choice": 9,
+            "choice_truth": "-667876000/4437051",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 0,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "C": {
+            "abs_estimate_sum": "121950476000/4437051",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 1,
+            "predicted_ties": 0,
+            "rank_penalty": 2,
+            "regret": "667876000/4437051",
+            "worst_choice_harm": 0
+          }
+        },
+        "case": "0001",
+        "count": 6,
+        "layer": 1,
+        "qualifying": 15,
+        "role": "natural",
+        "truth": {
+          "true_gain": 1,
+          "true_loss": 5,
+          "true_tie": 0
+        }
+      },
+      {
+        "arms": {
+          "A": {
+            "abs_estimate_sum": "961223210/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 6,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "Arot": {
+            "abs_estimate_sum": "92590190/3809",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 2,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "B": {
+            "abs_estimate_sum": "856734785/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 6,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "C": {
+            "abs_estimate_sum": "1033292150/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          }
+        },
+        "case": "0004",
+        "count": 6,
+        "layer": 0,
+        "qualifying": 15,
+        "role": "capacity",
+        "truth": {
+          "true_gain": 0,
+          "true_loss": 6,
+          "true_tie": 0
+        }
+      },
+      {
+        "arms": {
+          "A": {
+            "abs_estimate_sum": "468483920/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "Arot": {
+            "abs_estimate_sum": "528035165/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 4,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "B": {
+            "abs_estimate_sum": "357401345/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 0,
+            "regret": "0",
+            "worst_choice_harm": 0
+          },
+          "C": {
+            "abs_estimate_sum": "719919670/34281",
+            "choice": -1,
+            "choice_truth": "0",
+            "false_accept": 0,
+            "false_reject": 0,
+            "predicted_ties": 0,
+            "rank_penalty": 8,
+            "regret": "0",
+            "worst_choice_harm": 0
+          }
+        },
+        "case": "0004",
+        "count": 6,
+        "layer": 1,
+        "qualifying": 15,
+        "role": "capacity",
+        "truth": {
+          "true_gain": 0,
+          "true_loss": 6,
+          "true_tie": 0
+        }
+      }
+    ],
+    "failed_checks": [
+      "true_gain_underpowered",
+      "rank_improvement_A",
+      "regret_A_1",
+      "rank_improvement_Arot",
+      "rank_penalty_Arot_0",
+      "rank_penalty_Arot_1",
+      "regret_Arot_1",
+      "rank_improvement_B",
+      "rank_penalty_B_0",
+      "rank_penalty_B_1",
+      "regret_B_1"
+    ]
+  },
+  "no_formal_no_rank_no_adoption": true,
+  "pass_predeclared_fixed_gate": false,
+  "three_independent_development_cases": true
+}
