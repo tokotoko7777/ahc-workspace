@@ -1,0 +1,1176 @@
+{
+  "catalog_sha256": "21741d9928eb6138964d8b6d3049d11e3f51d55641981b83e7d268651372f150",
+  "official_count": 2000,
+  "schema": "ahc056-exclusion-v1",
+  "sources": [
+    {
+      "role": "official",
+      "rows": 2000,
+      "seed_column": "tokens",
+      "sha256": "c7a6f9526da67d83d1f8fed006e1b8f5edc8e4134444cf954e400a4dcd8bd130",
+      "source": "ahc056_live_state_20261216/tools/official-seeds.txt",
+      "unique": 2000
+    },
+    {
+      "role": "preceding-v2",
+      "rows": 408,
+      "seed_column": "tokens",
+      "sha256": "b96f856aa4a7f02e2c6c767630b37935103fd1556da3eea150d3de9d80968d6b",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/preceding-v2-seeds.txt",
+      "unique": 408
+    },
+    {
+      "role": "held",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "e4cf837183a602af297fcb845e6af7e84affb5dfe6f0fa62e92030dc9c4ba2e8",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/held-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "extra",
+      "rows": 16,
+      "seed_column": "tokens",
+      "sha256": "a6a820a4e9fe3320cb1e9e2a77657c8b81bbd157e5377b703d74df5c32532114",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/extra-seeds.txt",
+      "unique": 16
+    },
+    {
+      "role": "previous-dag",
+      "rows": 204,
+      "seed_column": "tokens",
+      "sha256": "d9e3b34f13ada1519107247820ff93c34997097286462d1c25b61159e610b4de",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/previous-dag-seeds.txt",
+      "unique": 204
+    },
+    {
+      "role": "dev-prior",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "6f9952d04e2bb36162808cebd2d5bcc4e382c0b2d3f40f3e35ec9563c5053313",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/dev-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "joint",
+      "rows": 360,
+      "seed_column": "tokens",
+      "sha256": "82625cca577e6e79db4d8c8b36cea35400ea694b2b2a82ad8b594738ed077ad7",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/all-previous-joint-block-generated-seeds.txt",
+      "unique": 360
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "69a4b4ec8a3db89d8d71a21351e2753b7151fc6969dbf5c03fbc1d95af0f0a87",
+      "source": "ahc056_joint_label_routes_20261217/dev/fixed/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "4f87c1fc61e31afce729f874d67a8b19e46a87d14927d2c904b6abfc886d8271",
+      "source": "ahc056_joint_label_routes_20261217/dev/natural/seed.txt",
+      "unique": 28
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "09025177ff22a8f38db269ceff8bd1bb9f6aef1d5306d1d13fe2d675388a5000",
+      "source": "ahc056_joint_label_routes_20261217/dev/probe/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "0987aa615a6582f31da209a0694dbfac2d96577c3981edaff3b553d9a4d69e70",
+      "source": "ahc056_joint_label_routes_20261217/dev/refine/seed.txt",
+      "unique": 32
+    },
+    {
+      "role": "joint",
+      "rows": 72,
+      "seed_column": "tokens",
+      "sha256": "a88e868b0fb4f4d5610654e494cc5ef47afc6d4ba6932f236bb5ade78216ff63",
+      "source": "ahc056_joint_label_routes_20261217/dev/refine-stress/seed.txt",
+      "unique": 72
+    },
+    {
+      "role": "joint",
+      "rows": 52,
+      "seed_column": "tokens",
+      "sha256": "227850263be4095781f7207a70e0347ad0cc463505f5b3157c798e64616762e0",
+      "source": "ahc056_joint_label_routes_20261217/dev/rep/seed.txt",
+      "unique": 52
+    },
+    {
+      "role": "joint",
+      "rows": 96,
+      "seed_column": "tokens",
+      "sha256": "f170c0bb59dee01c0515788bca1cdb46b3dccd6ac747799bb12aff769b5d6055",
+      "source": "ahc056_joint_label_routes_20261217/dev/rep-stress/seed.txt",
+      "unique": 96
+    },
+    {
+      "role": "joint",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "0c6f4c3538603c2690f93a34f0f352c764d7c9437bcb2f5b39a5e88e9dfaa15d",
+      "source": "ahc056_joint_label_routes_20261217/dev/stress/seed.txt",
+      "unique": 64
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "69a4b4ec8a3db89d8d71a21351e2753b7151fc6969dbf5c03fbc1d95af0f0a87",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/fixed-generated-seeds.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "4f87c1fc61e31afce729f874d67a8b19e46a87d14927d2c904b6abfc886d8271",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/natural-generated-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "09025177ff22a8f38db269ceff8bd1bb9f6aef1d5306d1d13fe2d675388a5000",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/probe-generated-seeds.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "0987aa615a6582f31da209a0694dbfac2d96577c3981edaff3b553d9a4d69e70",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/refine-generated-seeds.txt",
+      "unique": 32
+    },
+    {
+      "role": "joint",
+      "rows": 72,
+      "seed_column": "tokens",
+      "sha256": "a88e868b0fb4f4d5610654e494cc5ef47afc6d4ba6932f236bb5ade78216ff63",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/refine-stress-generated-seeds.txt",
+      "unique": 72
+    },
+    {
+      "role": "joint",
+      "rows": 52,
+      "seed_column": "tokens",
+      "sha256": "227850263be4095781f7207a70e0347ad0cc463505f5b3157c798e64616762e0",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/rep-generated-seeds.txt",
+      "unique": 52
+    },
+    {
+      "role": "joint",
+      "rows": 96,
+      "seed_column": "tokens",
+      "sha256": "f170c0bb59dee01c0515788bca1cdb46b3dccd6ac747799bb12aff769b5d6055",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/rep-stress-generated-seeds.txt",
+      "unique": 96
+    },
+    {
+      "role": "joint",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "0c6f4c3538603c2690f93a34f0f352c764d7c9437bcb2f5b39a5e88e9dfaa15d",
+      "source": "ahc056_joint_label_routes_20261217/checkpoints/ahc056-joint-label-routes/manifests/stress-generated-seeds.txt",
+      "unique": 64
+    },
+    {
+      "role": "joint",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "6f9952d04e2bb36162808cebd2d5bcc4e382c0b2d3f40f3e35ec9563c5053313",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/dev-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "joint",
+      "rows": 18,
+      "seed_column": "tokens",
+      "sha256": "65d9d9ebccb3aca7567ac6cf6559f002cb515d0fe2ba1ed2d70d65d4e6443935",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/dev.txt",
+      "unique": 18
+    },
+    {
+      "role": "joint",
+      "rows": 100,
+      "seed_column": "tokens",
+      "sha256": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/distributed.txt",
+      "unique": 100
+    },
+    {
+      "role": "joint",
+      "rows": 16,
+      "seed_column": "tokens",
+      "sha256": "a6a820a4e9fe3320cb1e9e2a77657c8b81bbd157e5377b703d74df5c32532114",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/extra-seeds.txt",
+      "unique": 16
+    },
+    {
+      "role": "joint",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "b8e6de1135743cedaa681cfd7c1957546c897943a6ac493ce2ea3c900386d05f",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/extra.txt",
+      "unique": 24
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "0d9e0d7d82a2624b4285927a49c79ad8e2c7ce607f086c122a9a339cb491c62d",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/first-bare.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/first-dev.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/first-dev2.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 20,
+      "seed_column": "tokens",
+      "sha256": "aa85f654c78f5ca95dc45ae9abdaed5a5a67aa972be365a73d90b65cee65f7ea",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/first-primary.txt",
+      "unique": 20
+    },
+    {
+      "role": "joint",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "e4cf837183a602af297fcb845e6af7e84affb5dfe6f0fa62e92030dc9c4ba2e8",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/held-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "joint",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "95258b90d44e4ea5857260f300266aaef385c9b017d4da7639e3c6cb176fee70",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/hold.txt",
+      "unique": 40
+    },
+    {
+      "role": "joint",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "48ac5c756fed6c75d53e1d1cb1877d3bd042bade3c5fd4abceed850974b6a59e",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/kernel.txt",
+      "unique": 8
+    },
+    {
+      "role": "joint",
+      "rows": 408,
+      "seed_column": "tokens",
+      "sha256": "b96f856aa4a7f02e2c6c767630b37935103fd1556da3eea150d3de9d80968d6b",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/preceding-v2-seeds.txt",
+      "unique": 408
+    },
+    {
+      "role": "joint",
+      "rows": 204,
+      "seed_column": "tokens",
+      "sha256": "d9e3b34f13ada1519107247820ff93c34997097286462d1c25b61159e610b4de",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/previous-dag-seeds.txt",
+      "unique": 204
+    },
+    {
+      "role": "joint",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "8efa70905fdc054c65ea681f19c3f3add0db80c4a00cefb0f9e0a7e9d26fda9f",
+      "source": "ahc056_joint_label_routes_20261217/publication/excluded/reserve.txt",
+      "unique": 32
+    },
+    {
+      "role": "capacity",
+      "rows": 128,
+      "seed_column": "tokens",
+      "sha256": "82711ec9b41b26e72274f779119bbb14f95e5126e104c41f54ad2d7818d1d1c2",
+      "source": "ahc056_capacity_confirmation_20261217/dev/long/seed.txt",
+      "unique": 128
+    },
+    {
+      "role": "capacity",
+      "rows": 60,
+      "seed_column": "tokens",
+      "sha256": "4ae0104e2ab68c6ba135719644bf27edd545c31ba7744ab26d3faa660f7500c0",
+      "source": "ahc056_capacity_confirmation_20261217/dev/natural/seed.txt",
+      "unique": 60
+    },
+    {
+      "role": "capacity",
+      "rows": 128,
+      "seed_column": "tokens",
+      "sha256": "82711ec9b41b26e72274f779119bbb14f95e5126e104c41f54ad2d7818d1d1c2",
+      "source": "ahc056_capacity_confirmation_20261217/checkpoints/ahc056-capacity-confirmation/manifests/long-generated-seeds.txt",
+      "unique": 128
+    },
+    {
+      "role": "capacity",
+      "rows": 60,
+      "seed_column": "tokens",
+      "sha256": "4ae0104e2ab68c6ba135719644bf27edd545c31ba7744ab26d3faa660f7500c0",
+      "source": "ahc056_capacity_confirmation_20261217/checkpoints/ahc056-capacity-confirmation/manifests/natural-generated-seeds.txt",
+      "unique": 60
+    },
+    {
+      "role": "capacity",
+      "rows": 18,
+      "seed_column": "tokens",
+      "sha256": "65d9d9ebccb3aca7567ac6cf6559f002cb515d0fe2ba1ed2d70d65d4e6443935",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/dev.txt",
+      "unique": 18
+    },
+    {
+      "role": "capacity",
+      "rows": 100,
+      "seed_column": "tokens",
+      "sha256": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/distributed.txt",
+      "unique": 100
+    },
+    {
+      "role": "capacity",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "b8e6de1135743cedaa681cfd7c1957546c897943a6ac493ce2ea3c900386d05f",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/extra.txt",
+      "unique": 24
+    },
+    {
+      "role": "capacity",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "0d9e0d7d82a2624b4285927a49c79ad8e2c7ce607f086c122a9a339cb491c62d",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/first-bare.txt",
+      "unique": 8
+    },
+    {
+      "role": "capacity",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/first-dev.txt",
+      "unique": 8
+    },
+    {
+      "role": "capacity",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/first-dev2.txt",
+      "unique": 8
+    },
+    {
+      "role": "capacity",
+      "rows": 20,
+      "seed_column": "tokens",
+      "sha256": "aa85f654c78f5ca95dc45ae9abdaed5a5a67aa972be365a73d90b65cee65f7ea",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/first-primary.txt",
+      "unique": 20
+    },
+    {
+      "role": "capacity",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "95258b90d44e4ea5857260f300266aaef385c9b017d4da7639e3c6cb176fee70",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/hold.txt",
+      "unique": 40
+    },
+    {
+      "role": "capacity",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "48ac5c756fed6c75d53e1d1cb1877d3bd042bade3c5fd4abceed850974b6a59e",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/kernel.txt",
+      "unique": 8
+    },
+    {
+      "role": "capacity",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "8efa70905fdc054c65ea681f19c3f3add0db80c4a00cefb0f9e0a7e9d26fda9f",
+      "source": "ahc056_capacity_confirmation_20261217/publication/excluded/reserve.txt",
+      "unique": 32
+    },
+    {
+      "role": "live",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "4d4eaeab091c22a30ede3d2720603e6753f7380e73500bece15425ea27927238",
+      "source": "ahc056_live_state_20261216/dev/fixed/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "live",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "a7aa4d9a42f6d2f29eabbc907b99e6cbba45fd092f45162113f10b9e2261c18f",
+      "source": "ahc056_live_state_20261216/dev/natural/seed.txt",
+      "unique": 28
+    },
+    {
+      "role": "live",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "f01ec1ef27ea9a2d551afbd49d588f386fe56cd167585730633b27831359a624",
+      "source": "ahc056_live_state_20261216/dev/probe/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "live",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "cf72a61409f3af74f31f7bc7f33d556990571efe7b53e6b8f3e5ab66f85fe53e",
+      "source": "ahc056_live_state_20261216/dev/rep/seed.txt",
+      "unique": 40
+    },
+    {
+      "role": "live",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "8d154b6e1997445ab6853536a583bddb51b18fc83bed28fca7cb5a33fb11a995",
+      "source": "ahc056_live_state_20261216/dev/rep-stress/seed.txt",
+      "unique": 64
+    },
+    {
+      "role": "live",
+      "rows": 56,
+      "seed_column": "tokens",
+      "sha256": "228c42668cdbe471cad315d8f6f4020f257394896dbea254851125a330b69482",
+      "source": "ahc056_live_state_20261216/dev/stress/seed.txt",
+      "unique": 56
+    },
+    {
+      "role": "live",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "6f9952d04e2bb36162808cebd2d5bcc4e382c0b2d3f40f3e35ec9563c5053313",
+      "source": "ahc056_live_state_20261216/publication/excluded/dev-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "live",
+      "rows": 18,
+      "seed_column": "tokens",
+      "sha256": "65d9d9ebccb3aca7567ac6cf6559f002cb515d0fe2ba1ed2d70d65d4e6443935",
+      "source": "ahc056_live_state_20261216/publication/excluded/dev.txt",
+      "unique": 18
+    },
+    {
+      "role": "live",
+      "rows": 100,
+      "seed_column": "tokens",
+      "sha256": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+      "source": "ahc056_live_state_20261216/publication/excluded/distributed.txt",
+      "unique": 100
+    },
+    {
+      "role": "live",
+      "rows": 16,
+      "seed_column": "tokens",
+      "sha256": "a6a820a4e9fe3320cb1e9e2a77657c8b81bbd157e5377b703d74df5c32532114",
+      "source": "ahc056_live_state_20261216/publication/excluded/extra-seeds.txt",
+      "unique": 16
+    },
+    {
+      "role": "live",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "b8e6de1135743cedaa681cfd7c1957546c897943a6ac493ce2ea3c900386d05f",
+      "source": "ahc056_live_state_20261216/publication/excluded/extra.txt",
+      "unique": 24
+    },
+    {
+      "role": "live",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "0d9e0d7d82a2624b4285927a49c79ad8e2c7ce607f086c122a9a339cb491c62d",
+      "source": "ahc056_live_state_20261216/publication/excluded/first-bare.txt",
+      "unique": 8
+    },
+    {
+      "role": "live",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_live_state_20261216/publication/excluded/first-dev.txt",
+      "unique": 8
+    },
+    {
+      "role": "live",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_live_state_20261216/publication/excluded/first-dev2.txt",
+      "unique": 8
+    },
+    {
+      "role": "live",
+      "rows": 20,
+      "seed_column": "tokens",
+      "sha256": "aa85f654c78f5ca95dc45ae9abdaed5a5a67aa972be365a73d90b65cee65f7ea",
+      "source": "ahc056_live_state_20261216/publication/excluded/first-primary.txt",
+      "unique": 20
+    },
+    {
+      "role": "live",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "e4cf837183a602af297fcb845e6af7e84affb5dfe6f0fa62e92030dc9c4ba2e8",
+      "source": "ahc056_live_state_20261216/publication/excluded/held-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "live",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "95258b90d44e4ea5857260f300266aaef385c9b017d4da7639e3c6cb176fee70",
+      "source": "ahc056_live_state_20261216/publication/excluded/hold.txt",
+      "unique": 40
+    },
+    {
+      "role": "live",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "48ac5c756fed6c75d53e1d1cb1877d3bd042bade3c5fd4abceed850974b6a59e",
+      "source": "ahc056_live_state_20261216/publication/excluded/kernel.txt",
+      "unique": 8
+    },
+    {
+      "role": "live",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "8efa70905fdc054c65ea681f19c3f3add0db80c4a00cefb0f9e0a7e9d26fda9f",
+      "source": "ahc056_live_state_20261216/publication/excluded/reserve.txt",
+      "unique": 32
+    },
+    {
+      "role": "one-gap",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "d53d497ea5827b1974e1c4d64fa9185d880bc0aaaa80e67601bfd2e55783e758",
+      "source": "ahc056_one_gap_20261216/dev/fixed/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "one-gap",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "04947e2ac887820883272702622d348f82b7c182475aecdf9bb83e4e5ba2c7b2",
+      "source": "ahc056_one_gap_20261216/dev/natural/seed.txt",
+      "unique": 28
+    },
+    {
+      "role": "one-gap",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "89eb192bf61c22a3b52ad988c9d6f8afa1cfcb6a57244d7649e78d25f9ba0fa2",
+      "source": "ahc056_one_gap_20261216/dev/probe/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "one-gap",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "e5234ebf8503eef773401b406112a20f3bb9ad9374d549f5732fb1910756c4fc",
+      "source": "ahc056_one_gap_20261216/dev/rep/seed.txt",
+      "unique": 40
+    },
+    {
+      "role": "one-gap",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "2292e3f5c3a57c72b467a831a655255ae33dce8492e1f351db284ee44106ddd4",
+      "source": "ahc056_one_gap_20261216/dev/rep-stress/seed.txt",
+      "unique": 64
+    },
+    {
+      "role": "one-gap",
+      "rows": 56,
+      "seed_column": "tokens",
+      "sha256": "04c5bcd9ce14b9a0fe68cadf3a7ab0e669569d7a7a9d556b4c8575a1dc0f485a",
+      "source": "ahc056_one_gap_20261216/dev/stress/seed.txt",
+      "unique": 56
+    },
+    {
+      "role": "one-gap",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "6f9952d04e2bb36162808cebd2d5bcc4e382c0b2d3f40f3e35ec9563c5053313",
+      "source": "ahc056_one_gap_20261216/publication/excluded/dev-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "one-gap",
+      "rows": 18,
+      "seed_column": "tokens",
+      "sha256": "65d9d9ebccb3aca7567ac6cf6559f002cb515d0fe2ba1ed2d70d65d4e6443935",
+      "source": "ahc056_one_gap_20261216/publication/excluded/dev.txt",
+      "unique": 18
+    },
+    {
+      "role": "one-gap",
+      "rows": 100,
+      "seed_column": "tokens",
+      "sha256": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+      "source": "ahc056_one_gap_20261216/publication/excluded/distributed.txt",
+      "unique": 100
+    },
+    {
+      "role": "one-gap",
+      "rows": 16,
+      "seed_column": "tokens",
+      "sha256": "a6a820a4e9fe3320cb1e9e2a77657c8b81bbd157e5377b703d74df5c32532114",
+      "source": "ahc056_one_gap_20261216/publication/excluded/extra-seeds.txt",
+      "unique": 16
+    },
+    {
+      "role": "one-gap",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "b8e6de1135743cedaa681cfd7c1957546c897943a6ac493ce2ea3c900386d05f",
+      "source": "ahc056_one_gap_20261216/publication/excluded/extra.txt",
+      "unique": 24
+    },
+    {
+      "role": "one-gap",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "0d9e0d7d82a2624b4285927a49c79ad8e2c7ce607f086c122a9a339cb491c62d",
+      "source": "ahc056_one_gap_20261216/publication/excluded/first-bare.txt",
+      "unique": 8
+    },
+    {
+      "role": "one-gap",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_one_gap_20261216/publication/excluded/first-dev.txt",
+      "unique": 8
+    },
+    {
+      "role": "one-gap",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_one_gap_20261216/publication/excluded/first-dev2.txt",
+      "unique": 8
+    },
+    {
+      "role": "one-gap",
+      "rows": 20,
+      "seed_column": "tokens",
+      "sha256": "aa85f654c78f5ca95dc45ae9abdaed5a5a67aa972be365a73d90b65cee65f7ea",
+      "source": "ahc056_one_gap_20261216/publication/excluded/first-primary.txt",
+      "unique": 20
+    },
+    {
+      "role": "one-gap",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "e4cf837183a602af297fcb845e6af7e84affb5dfe6f0fa62e92030dc9c4ba2e8",
+      "source": "ahc056_one_gap_20261216/publication/excluded/held-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "one-gap",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "95258b90d44e4ea5857260f300266aaef385c9b017d4da7639e3c6cb176fee70",
+      "source": "ahc056_one_gap_20261216/publication/excluded/hold.txt",
+      "unique": 40
+    },
+    {
+      "role": "one-gap",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "48ac5c756fed6c75d53e1d1cb1877d3bd042bade3c5fd4abceed850974b6a59e",
+      "source": "ahc056_one_gap_20261216/publication/excluded/kernel.txt",
+      "unique": 8
+    },
+    {
+      "role": "one-gap",
+      "rows": 204,
+      "seed_column": "tokens",
+      "sha256": "d9e3b34f13ada1519107247820ff93c34997097286462d1c25b61159e610b4de",
+      "source": "ahc056_one_gap_20261216/publication/excluded/previous-dag-seeds.txt",
+      "unique": 204
+    },
+    {
+      "role": "one-gap",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "8efa70905fdc054c65ea681f19c3f3add0db80c4a00cefb0f9e0a7e9d26fda9f",
+      "source": "ahc056_one_gap_20261216/publication/excluded/reserve.txt",
+      "unique": 32
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "4a0527db12d02f97df72ddf0f0b7113f6bb86831408e84c4c811f7ce3565c805",
+      "source": "ahc056_slack_route_20261217/dev/fixed/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "ce754d4837491f3126c4282429a603611b6d0331827d1e85bc3fd2c94c26247e",
+      "source": "ahc056_slack_route_20261217/dev/natural/seed.txt",
+      "unique": 24
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "18ef6cd872beca1238a633e6cd10b2f4783ec1ccd00b8755283aa692bc43e69c",
+      "source": "ahc056_slack_route_20261217/dev/probe/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "384706860db4955ddeea2eaf1214abfaec646c94321dcdaa2e2ae1baf05b9b8e",
+      "source": "ahc056_slack_route_20261217/dev/refprobe/seed.txt",
+      "unique": 12
+    },
+    {
+      "role": "slack",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "7a68c9e40c2da2af5825cd87b461a96624111d1c92214f38ef5cb6ac4c95e574",
+      "source": "ahc056_slack_route_20261217/dev/spare/seed.txt",
+      "unique": 64
+    },
+    {
+      "role": "slack",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "059f465708b244a0c340768a2f480e0e23a4048a37b732b0e61f0728a7d5079a",
+      "source": "ahc056_slack_route_20261217/dev/tight/seed.txt",
+      "unique": 64
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "4a0527db12d02f97df72ddf0f0b7113f6bb86831408e84c4c811f7ce3565c805",
+      "source": "ahc056_slack_route_20261217/checkpoints/ahc056-slack-route/manifests/fixed-generated-seeds.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "ce754d4837491f3126c4282429a603611b6d0331827d1e85bc3fd2c94c26247e",
+      "source": "ahc056_slack_route_20261217/checkpoints/ahc056-slack-route/manifests/natural-generated-seeds.txt",
+      "unique": 24
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "18ef6cd872beca1238a633e6cd10b2f4783ec1ccd00b8755283aa692bc43e69c",
+      "source": "ahc056_slack_route_20261217/checkpoints/ahc056-slack-route/manifests/probe-generated-seeds.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "384706860db4955ddeea2eaf1214abfaec646c94321dcdaa2e2ae1baf05b9b8e",
+      "source": "ahc056_slack_route_20261217/checkpoints/ahc056-slack-route/manifests/refprobe-generated-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "slack",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "7a68c9e40c2da2af5825cd87b461a96624111d1c92214f38ef5cb6ac4c95e574",
+      "source": "ahc056_slack_route_20261217/checkpoints/ahc056-slack-route/manifests/spare-generated-seeds.txt",
+      "unique": 64
+    },
+    {
+      "role": "slack",
+      "rows": 64,
+      "seed_column": "tokens",
+      "sha256": "059f465708b244a0c340768a2f480e0e23a4048a37b732b0e61f0728a7d5079a",
+      "source": "ahc056_slack_route_20261217/checkpoints/ahc056-slack-route/manifests/tight-generated-seeds.txt",
+      "unique": 64
+    },
+    {
+      "role": "slack",
+      "rows": 360,
+      "seed_column": "tokens",
+      "sha256": "82625cca577e6e79db4d8c8b36cea35400ea694b2b2a82ad8b594738ed077ad7",
+      "source": "ahc056_slack_route_20261217/publication/excluded/all-previous-joint-block-generated-seeds.txt",
+      "unique": 360
+    },
+    {
+      "role": "slack",
+      "rows": 188,
+      "seed_column": "tokens",
+      "sha256": "fb7db005f04fbdf006ee0dbf381672d8b9d1c997161f8a0e9dcc1919f5fa8d4e",
+      "source": "ahc056_slack_route_20261217/publication/excluded/capacity-confirmation-all-seed-ids.txt",
+      "unique": 188
+    },
+    {
+      "role": "slack",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "6f9952d04e2bb36162808cebd2d5bcc4e382c0b2d3f40f3e35ec9563c5053313",
+      "source": "ahc056_slack_route_20261217/publication/excluded/dev-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "slack",
+      "rows": 18,
+      "seed_column": "tokens",
+      "sha256": "65d9d9ebccb3aca7567ac6cf6559f002cb515d0fe2ba1ed2d70d65d4e6443935",
+      "source": "ahc056_slack_route_20261217/publication/excluded/dev.txt",
+      "unique": 18
+    },
+    {
+      "role": "slack",
+      "rows": 100,
+      "seed_column": "tokens",
+      "sha256": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+      "source": "ahc056_slack_route_20261217/publication/excluded/distributed.txt",
+      "unique": 100
+    },
+    {
+      "role": "slack",
+      "rows": 16,
+      "seed_column": "tokens",
+      "sha256": "a6a820a4e9fe3320cb1e9e2a77657c8b81bbd157e5377b703d74df5c32532114",
+      "source": "ahc056_slack_route_20261217/publication/excluded/extra-seeds.txt",
+      "unique": 16
+    },
+    {
+      "role": "slack",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "b8e6de1135743cedaa681cfd7c1957546c897943a6ac493ce2ea3c900386d05f",
+      "source": "ahc056_slack_route_20261217/publication/excluded/extra.txt",
+      "unique": 24
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "0d9e0d7d82a2624b4285927a49c79ad8e2c7ce607f086c122a9a339cb491c62d",
+      "source": "ahc056_slack_route_20261217/publication/excluded/first-bare.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_slack_route_20261217/publication/excluded/first-dev.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_slack_route_20261217/publication/excluded/first-dev2.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 20,
+      "seed_column": "tokens",
+      "sha256": "aa85f654c78f5ca95dc45ae9abdaed5a5a67aa972be365a73d90b65cee65f7ea",
+      "source": "ahc056_slack_route_20261217/publication/excluded/first-primary.txt",
+      "unique": 20
+    },
+    {
+      "role": "slack",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "e4cf837183a602af297fcb845e6af7e84affb5dfe6f0fa62e92030dc9c4ba2e8",
+      "source": "ahc056_slack_route_20261217/publication/excluded/held-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "slack",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "95258b90d44e4ea5857260f300266aaef385c9b017d4da7639e3c6cb176fee70",
+      "source": "ahc056_slack_route_20261217/publication/excluded/hold.txt",
+      "unique": 40
+    },
+    {
+      "role": "slack",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "48ac5c756fed6c75d53e1d1cb1877d3bd042bade3c5fd4abceed850974b6a59e",
+      "source": "ahc056_slack_route_20261217/publication/excluded/kernel.txt",
+      "unique": 8
+    },
+    {
+      "role": "slack",
+      "rows": 408,
+      "seed_column": "tokens",
+      "sha256": "b96f856aa4a7f02e2c6c767630b37935103fd1556da3eea150d3de9d80968d6b",
+      "source": "ahc056_slack_route_20261217/publication/excluded/preceding-v2-seeds.txt",
+      "unique": 408
+    },
+    {
+      "role": "slack",
+      "rows": 204,
+      "seed_column": "tokens",
+      "sha256": "d9e3b34f13ada1519107247820ff93c34997097286462d1c25b61159e610b4de",
+      "source": "ahc056_slack_route_20261217/publication/excluded/previous-dag-seeds.txt",
+      "unique": 204
+    },
+    {
+      "role": "slack",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "8efa70905fdc054c65ea681f19c3f3add0db80c4a00cefb0f9e0a7e9d26fda9f",
+      "source": "ahc056_slack_route_20261217/publication/excluded/reserve.txt",
+      "unique": 32
+    },
+    {
+      "role": "stationary",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "28a548051e4c87e0322d6931c853f4d0ac3c70c434496d43d783a5b60b34a861",
+      "source": "ahc056_stationary_probe_20261217/dev/fixed/seed.txt",
+      "unique": 8
+    },
+    {
+      "role": "stationary",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "68d7a693c5a300a699845d1bea89fc0a5db4f80790dcec5bb2018c6da98754cd",
+      "source": "ahc056_stationary_probe_20261217/dev/probe/seed.txt",
+      "unique": 12
+    },
+    {
+      "role": "stationary",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "28a548051e4c87e0322d6931c853f4d0ac3c70c434496d43d783a5b60b34a861",
+      "source": "ahc056_stationary_probe_20261217/checkpoints/ahc056-stationary-probe/manifests/fixed-generated-seeds.txt",
+      "unique": 8
+    },
+    {
+      "role": "stationary",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "68d7a693c5a300a699845d1bea89fc0a5db4f80790dcec5bb2018c6da98754cd",
+      "source": "ahc056_stationary_probe_20261217/checkpoints/ahc056-stationary-probe/manifests/probe-generated-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "stationary",
+      "rows": 360,
+      "seed_column": "tokens",
+      "sha256": "82625cca577e6e79db4d8c8b36cea35400ea694b2b2a82ad8b594738ed077ad7",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/all-previous-joint-block-generated-seeds.txt",
+      "unique": 360
+    },
+    {
+      "role": "stationary",
+      "rows": 188,
+      "seed_column": "tokens",
+      "sha256": "fb7db005f04fbdf006ee0dbf381672d8b9d1c997161f8a0e9dcc1919f5fa8d4e",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/capacity-confirmation-all-seed-ids.txt",
+      "unique": 188
+    },
+    {
+      "role": "stationary",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "6f9952d04e2bb36162808cebd2d5bcc4e382c0b2d3f40f3e35ec9563c5053313",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/dev-seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "stationary",
+      "rows": 18,
+      "seed_column": "tokens",
+      "sha256": "65d9d9ebccb3aca7567ac6cf6559f002cb515d0fe2ba1ed2d70d65d4e6443935",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/dev.txt",
+      "unique": 18
+    },
+    {
+      "role": "stationary",
+      "rows": 100,
+      "seed_column": "tokens",
+      "sha256": "6d506216aa5bad159f167e2535293b4e5ec8e1073b64449d30b66b460ebf6da0",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/distributed.txt",
+      "unique": 100
+    },
+    {
+      "role": "stationary",
+      "rows": 16,
+      "seed_column": "tokens",
+      "sha256": "a6a820a4e9fe3320cb1e9e2a77657c8b81bbd157e5377b703d74df5c32532114",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/extra-seeds.txt",
+      "unique": 16
+    },
+    {
+      "role": "stationary",
+      "rows": 24,
+      "seed_column": "tokens",
+      "sha256": "b8e6de1135743cedaa681cfd7c1957546c897943a6ac493ce2ea3c900386d05f",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/extra.txt",
+      "unique": 24
+    },
+    {
+      "role": "stationary",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "0d9e0d7d82a2624b4285927a49c79ad8e2c7ce607f086c122a9a339cb491c62d",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/first-bare.txt",
+      "unique": 8
+    },
+    {
+      "role": "stationary",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/first-dev.txt",
+      "unique": 8
+    },
+    {
+      "role": "stationary",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "7a2ff2768ad4355e25c496eb950bf6225bff587946685fb9b9247a452f596d54",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/first-dev2.txt",
+      "unique": 8
+    },
+    {
+      "role": "stationary",
+      "rows": 20,
+      "seed_column": "tokens",
+      "sha256": "aa85f654c78f5ca95dc45ae9abdaed5a5a67aa972be365a73d90b65cee65f7ea",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/first-primary.txt",
+      "unique": 20
+    },
+    {
+      "role": "stationary",
+      "rows": 28,
+      "seed_column": "tokens",
+      "sha256": "e4cf837183a602af297fcb845e6af7e84affb5dfe6f0fa62e92030dc9c4ba2e8",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/held-seeds.txt",
+      "unique": 28
+    },
+    {
+      "role": "stationary",
+      "rows": 40,
+      "seed_column": "tokens",
+      "sha256": "95258b90d44e4ea5857260f300266aaef385c9b017d4da7639e3c6cb176fee70",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/hold.txt",
+      "unique": 40
+    },
+    {
+      "role": "stationary",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "48ac5c756fed6c75d53e1d1cb1877d3bd042bade3c5fd4abceed850974b6a59e",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/kernel.txt",
+      "unique": 8
+    },
+    {
+      "role": "stationary",
+      "rows": 408,
+      "seed_column": "tokens",
+      "sha256": "b96f856aa4a7f02e2c6c767630b37935103fd1556da3eea150d3de9d80968d6b",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/preceding-v2-seeds.txt",
+      "unique": 408
+    },
+    {
+      "role": "stationary",
+      "rows": 204,
+      "seed_column": "tokens",
+      "sha256": "d9e3b34f13ada1519107247820ff93c34997097286462d1c25b61159e610b4de",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/previous-dag-seeds.txt",
+      "unique": 204
+    },
+    {
+      "role": "stationary",
+      "rows": 32,
+      "seed_column": "tokens",
+      "sha256": "8efa70905fdc054c65ea681f19c3f3add0db80c4a00cefb0f9e0a7e9d26fda9f",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/reserve.txt",
+      "unique": 32
+    },
+    {
+      "role": "stationary",
+      "rows": 180,
+      "seed_column": "tokens",
+      "sha256": "7a6959e6936848e8561a5184d5ff90fc73d071374fd4a8560d5de429b1e35f92",
+      "source": "ahc056_stationary_probe_20261217/publication/excluded/slack-block-all-gen-seeds.txt",
+      "unique": 180
+    },
+    {
+      "role": "context",
+      "rows": 12,
+      "seed_column": "tokens",
+      "sha256": "d73d6a148b1156bad855157e2ae5b1c2d833d4cfbf027a5a350650a67b6f1179",
+      "source": "ahc056_context_symbol_20261217/run/corridor/seeds.txt",
+      "unique": 12
+    },
+    {
+      "role": "context",
+      "rows": 3320,
+      "seed_column": "tokens",
+      "sha256": "ab9d1081e7c016cd6e092d271883c6cf3bc00a2201dfa7d924cff336dac4a4d3",
+      "source": "ahc056_context_symbol_20261217/run/corridor/excluded-seeds.txt",
+      "unique": 3320
+    },
+    {
+      "role": "context",
+      "rows": 8,
+      "seed_column": "tokens",
+      "sha256": "cfa4b94be9c36ececb225b3e4de579fbeb12ed5da82b5f125b4864edd154b508",
+      "source": "ahc056_context_symbol_20261217/run/discover/seeds.txt",
+      "unique": 8
+    },
+    {
+      "role": "context",
+      "rows": 3312,
+      "seed_column": "tokens",
+      "sha256": "26669fd1feb07a0c4873346af38dc68083247054bb3f3ec28575459fa32bf319",
+      "source": "ahc056_context_symbol_20261217/run/discover/excluded-seeds.txt",
+      "unique": 3312
+    }
+  ],
+  "unique_exclusions": 3490
+}
