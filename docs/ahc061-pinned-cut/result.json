@@ -1,0 +1,639 @@
+{
+  "aggregate": {
+    "counts": {
+      "old": {
+        "logged_turns": 600,
+        "observed_window_turns": 480,
+        "structural_windows": 199,
+        "known_articulation_actions": 355,
+        "common_actions": 8535,
+        "captured_articulation_actions": 341,
+        "cut_state_changes": 306,
+        "robust_lock_one_turn_bridges": 134,
+        "robust_lock_windows": 97,
+        "robust_lock_no_cost": 10,
+        "robust_lock_actual_played": 16,
+        "direct_robust_lock_windows": 16,
+        "robust_lock_cost": 310644,
+        "robust_lock_bank": 317305,
+        "best_gate_vs_actual": 5694,
+        "robust_lock_two_turn_bridges": 30,
+        "contested_or_failed_articulation_actions": 14
+      },
+      "both": {
+        "logged_turns": 1200,
+        "observed_window_turns": 960,
+        "structural_windows": 435,
+        "known_articulation_actions": 786,
+        "common_actions": 17661,
+        "captured_articulation_actions": 756,
+        "cut_state_changes": 683,
+        "robust_lock_one_turn_bridges": 274,
+        "robust_lock_windows": 202,
+        "robust_lock_no_cost": 22,
+        "robust_lock_actual_played": 36,
+        "direct_robust_lock_windows": 32,
+        "robust_lock_cost": 640803,
+        "robust_lock_bank": 695663,
+        "best_gate_vs_actual": -52682,
+        "robust_lock_two_turn_bridges": 55,
+        "contested_or_failed_articulation_actions": 30
+      },
+      "strong": {
+        "logged_turns": 600,
+        "observed_window_turns": 480,
+        "structural_windows": 236,
+        "known_articulation_actions": 431,
+        "common_actions": 9126,
+        "captured_articulation_actions": 415,
+        "cut_state_changes": 377,
+        "robust_lock_one_turn_bridges": 140,
+        "robust_lock_windows": 105,
+        "robust_lock_no_cost": 12,
+        "robust_lock_actual_played": 20,
+        "direct_robust_lock_windows": 16,
+        "robust_lock_cost": 330159,
+        "robust_lock_bank": 378358,
+        "best_gate_vs_actual": -58376,
+        "robust_lock_two_turn_bridges": 25,
+        "contested_or_failed_articulation_actions": 16
+      }
+    },
+    "correlation": {
+      "old": {
+        "n": 97,
+        "pearson": -0.11214579956738774
+      },
+      "both": {
+        "n": 202,
+        "pearson": -0.11580979171485065
+      },
+      "strong": {
+        "n": 105,
+        "pearson": -0.11817713186982864
+      }
+    },
+    "candidates_brief": {
+      "no_cost": 22,
+      "positive_cost": 180,
+      "largest_cost": {
+        "arm": "strong",
+        "file": "0006",
+        "M": 4,
+        "U": 1,
+        "turn": 89,
+        "old": 16,
+        "direct": 37,
+        "direct_score": 288116,
+        "cell": 68,
+        "rival": 3,
+        "immediate": 269564,
+        "opportunity_cost": 18552,
+        "bank": [
+          1227,
+          1227,
+          0
+        ],
+        "islands": [
+          {
+            "n": 1,
+            "valuation": 1227,
+            "pin": 2,
+            "free": 1,
+            "cells": [
+              78
+            ]
+          }
+        ],
+        "pinned_rival_root": 57,
+        "own_score": 49125,
+        "maximum_rival": 8967,
+        "official_score_is_final": false
+      },
+      "largest_bank": {
+        "arm": "strong",
+        "file": "0015",
+        "M": 8,
+        "U": 5,
+        "turn": 87,
+        "old": 13,
+        "direct": 13,
+        "direct_score": 70309,
+        "cell": 17,
+        "rival": 4,
+        "immediate": 67668,
+        "opportunity_cost": 2641,
+        "bank": [
+          22626,
+          21922,
+          0
+        ],
+        "islands": [
+          {
+            "n": 1,
+            "valuation": 704,
+            "pin": 1,
+            "free": 1,
+            "cells": [
+              18
+            ]
+          },
+          {
+            "n": 8,
+            "valuation": 21922,
+            "pin": 2,
+            "free": 1,
+            "cells": [
+              26,
+              27,
+              33,
+              34,
+              35,
+              36,
+              44,
+              45
+            ]
+          }
+        ],
+        "pinned_rival_root": 7,
+        "own_score": 48188,
+        "maximum_rival": 80521,
+        "official_score_is_final": false
+      },
+      "largest_zero_cost": {
+        "arm": "old",
+        "file": "0006",
+        "M": 4,
+        "U": 1,
+        "turn": 22,
+        "old": 63,
+        "direct": 63,
+        "direct_score": 124531,
+        "cell": 63,
+        "rival": 2,
+        "immediate": 124531,
+        "opportunity_cost": 0,
+        "bank": [
+          11285,
+          11285,
+          0
+        ],
+        "islands": [
+          {
+            "n": 14,
+            "valuation": 11285,
+            "pin": 2,
+            "free": 1,
+            "cells": [
+              0,
+              1,
+              2,
+              10,
+              11,
+              12,
+              20,
+              21,
+              31,
+              41,
+              51,
+              52,
+              61,
+              62
+            ]
+          }
+        ],
+        "pinned_rival_root": 65,
+        "own_score": 20008,
+        "maximum_rival": 14597,
+        "official_score_is_final": false
+      },
+      "cost_histogram": {
+        "0": 22,
+        "<=5000": 65,
+        "<=1000": 65,
+        ">5000": 50
+      },
+      "put_on_tape": 36,
+      "by_layer": {
+        "2-1": [
+          42,
+          122342,
+          115199
+        ],
+        "2-5": [
+          2,
+          0,
+          2058
+        ],
+        "4-1": [
+          66,
+          278057,
+          218416
+        ],
+        "4-5": [
+          1,
+          1449,
+          1000
+        ],
+        "8-1": [
+          70,
+          199452,
+          227905
+        ],
+        "8-5": [
+          21,
+          39503,
+          131085
+        ]
+      },
+      "witnesses": []
+    }
+  },
+  "traces": [
+    {
+      "file": "0005",
+      "M": 2,
+      "U": 1,
+      "seed": "7060891715973567167",
+      "arm": "old",
+      "public_sha256": "a5ab25c0c64f811fdd0ad18ec4e6d6eca7cb086f7147fb96629d8aaa67f84042",
+      "trace_sha256": "41afd97e2e9c02f4c9bf4d37e7fd897cc9da6a4a5fb19a9850c01a72866996d3",
+      "packed_log_sha256": "165fb97dd302c29db1a28be1911c204ff4d1206ade574cfa782e5775dbdd8914",
+      "archived_official": 324152,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 46,
+        "known_articulation_actions": 88,
+        "common_actions": 3165,
+        "captured_articulation_actions": 88,
+        "cut_state_changes": 86,
+        "robust_lock_one_turn_bridges": 27,
+        "robust_lock_windows": 22,
+        "robust_lock_no_cost": 0,
+        "robust_lock_actual_played": 2,
+        "direct_robust_lock_windows": 2,
+        "robust_lock_cost": 77149,
+        "robust_lock_bank": 52901,
+        "best_gate_vs_actual": -44350,
+        "robust_lock_two_turn_bridges": 5
+      }
+    },
+    {
+      "file": "0005",
+      "M": 2,
+      "U": 1,
+      "seed": "7060891715973567167",
+      "arm": "strong",
+      "public_sha256": "a5ab25c0c64f811fdd0ad18ec4e6d6eca7cb086f7147fb96629d8aaa67f84042",
+      "trace_sha256": "4c4e100a1d402c4a605edcc47b9c739957ebd0b3e966e73fa55f3ab09b5205af",
+      "packed_log_sha256": "d0b773908eef034e983b4bcf47400e298bc4c11b5bfe4b9ad8847fb149abf90e",
+      "archived_official": 255692,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 36,
+        "known_articulation_actions": 86,
+        "common_actions": 2266,
+        "captured_articulation_actions": 86,
+        "cut_state_changes": 85,
+        "robust_lock_one_turn_bridges": 27,
+        "robust_lock_windows": 20,
+        "robust_lock_no_cost": 5,
+        "robust_lock_actual_played": 4,
+        "direct_robust_lock_windows": 6,
+        "robust_lock_cost": 45193,
+        "robust_lock_bank": 62298,
+        "best_gate_vs_actual": -10495,
+        "robust_lock_two_turn_bridges": 3
+      }
+    },
+    {
+      "file": "0018",
+      "M": 2,
+      "U": 5,
+      "seed": "18218625358389016260",
+      "arm": "old",
+      "public_sha256": "2c1c4f3ce3eeea7979b464026a22009a0e988b5cf7756f7dd7810f29ea5551da",
+      "trace_sha256": "67e38adda2d88123279575bc32295df2c3e670dd94c67d2a364a0bb726c05d20",
+      "packed_log_sha256": "d918ca35713dd5ee2ac77e1dcc7368bd26a9b0fab7fea3700174fa10b09c7aeb",
+      "archived_official": 135226,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 3,
+        "known_articulation_actions": 4,
+        "common_actions": 95,
+        "captured_articulation_actions": 4,
+        "cut_state_changes": 4,
+        "robust_lock_one_turn_bridges": 1,
+        "robust_lock_windows": 1,
+        "robust_lock_no_cost": 1,
+        "robust_lock_actual_played": 1,
+        "direct_robust_lock_windows": 1,
+        "robust_lock_cost": 0,
+        "robust_lock_bank": 1029,
+        "best_gate_vs_actual": 0
+      }
+    },
+    {
+      "file": "0018",
+      "M": 2,
+      "U": 5,
+      "seed": "18218625358389016260",
+      "arm": "strong",
+      "public_sha256": "2c1c4f3ce3eeea7979b464026a22009a0e988b5cf7756f7dd7810f29ea5551da",
+      "trace_sha256": "366a794f8d961af3244cf893e389964418b9faefc0b3d3de8de9e4f90e5296ed",
+      "packed_log_sha256": "6fe340b37afabaec14ddca89a59be29dbedc3c61ec3f5dbee4975886b2b1aaa7",
+      "archived_official": 132231,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 2,
+        "known_articulation_actions": 2,
+        "common_actions": 63,
+        "captured_articulation_actions": 2,
+        "cut_state_changes": 2,
+        "robust_lock_one_turn_bridges": 1,
+        "robust_lock_windows": 1,
+        "robust_lock_no_cost": 1,
+        "robust_lock_actual_played": 1,
+        "direct_robust_lock_windows": 1,
+        "robust_lock_cost": 0,
+        "robust_lock_bank": 1029,
+        "best_gate_vs_actual": 0
+      }
+    },
+    {
+      "file": "0006",
+      "M": 4,
+      "U": 1,
+      "seed": "10969551236789923967",
+      "arm": "old",
+      "public_sha256": "35f7d8f9edd8d7af74396f044e5aed61f41078e49ce182672529542385457f15",
+      "trace_sha256": "a456e829f449a6d974657ebe245f51213c0c49433a0415e53eddf0fca2ba2171",
+      "packed_log_sha256": "e1898e3465261f853adb39fda0521e2dd4bb95195f0c6911c5d8e4d1cf85f47c",
+      "archived_official": 194943,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 53,
+        "known_articulation_actions": 111,
+        "common_actions": 2103,
+        "captured_articulation_actions": 107,
+        "cut_state_changes": 92,
+        "robust_lock_one_turn_bridges": 54,
+        "robust_lock_windows": 35,
+        "robust_lock_no_cost": 6,
+        "robust_lock_actual_played": 8,
+        "direct_robust_lock_windows": 10,
+        "robust_lock_cost": 118135,
+        "robust_lock_bank": 148133,
+        "best_gate_vs_actual": 4966,
+        "robust_lock_two_turn_bridges": 14,
+        "contested_or_failed_articulation_actions": 4
+      }
+    },
+    {
+      "file": "0006",
+      "M": 4,
+      "U": 1,
+      "seed": "10969551236789923967",
+      "arm": "strong",
+      "public_sha256": "35f7d8f9edd8d7af74396f044e5aed61f41078e49ce182672529542385457f15",
+      "trace_sha256": "c8615ce5cd9fd78188ed0cec78430c1d6e659a77968cfaa56d4a459c5a56ae3f",
+      "packed_log_sha256": "d155c5d0a35b51a03461c083a463fc58a14a43616f686e06474a09a908b8abce",
+      "archived_official": 299479,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 55,
+        "known_articulation_actions": 101,
+        "common_actions": 2678,
+        "captured_articulation_actions": 93,
+        "cut_state_changes": 77,
+        "contested_or_failed_articulation_actions": 8,
+        "robust_lock_one_turn_bridges": 41,
+        "robust_lock_windows": 31,
+        "robust_lock_no_cost": 3,
+        "robust_lock_actual_played": 5,
+        "direct_robust_lock_windows": 3,
+        "robust_lock_cost": 159922,
+        "robust_lock_bank": 70283,
+        "best_gate_vs_actual": -38625,
+        "robust_lock_two_turn_bridges": 13
+      }
+    },
+    {
+      "file": "0012",
+      "M": 4,
+      "U": 5,
+      "seed": "14939200309035262274",
+      "arm": "old",
+      "public_sha256": "5173b9ddff0d9ac12588c4ec625b37d704913382ec20863bee3397476b5a1923",
+      "trace_sha256": "a6193995fcd233f47fd0f7a6e2a0620c14bf85ea7b25e57bdc89092f6764bd36",
+      "packed_log_sha256": "1e0e8d01c052d5adb6ec9e2b55aff0a39c17ba1d3c9e7e6830797022b1ca87b4",
+      "archived_official": 99804,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80
+      }
+    },
+    {
+      "file": "0012",
+      "M": 4,
+      "U": 5,
+      "seed": "14939200309035262274",
+      "arm": "strong",
+      "public_sha256": "5173b9ddff0d9ac12588c4ec625b37d704913382ec20863bee3397476b5a1923",
+      "trace_sha256": "8af9359524b221c222e164bb56090f3e76e989e66908de659ffdec12a5b36062",
+      "packed_log_sha256": "dd53a45146daf41b4fc78e2a26bbb6b40efc8f633b3b07b953367cdc5f208c33",
+      "archived_official": 107581,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 52,
+        "known_articulation_actions": 69,
+        "common_actions": 1696,
+        "captured_articulation_actions": 69,
+        "cut_state_changes": 69,
+        "robust_lock_one_turn_bridges": 1,
+        "robust_lock_windows": 1,
+        "robust_lock_no_cost": 0,
+        "robust_lock_actual_played": 1,
+        "direct_robust_lock_windows": 0,
+        "robust_lock_cost": 1449,
+        "robust_lock_bank": 1000,
+        "best_gate_vs_actual": 0
+      }
+    },
+    {
+      "file": "0008",
+      "M": 8,
+      "U": 1,
+      "seed": "11289934206330945946",
+      "arm": "old",
+      "public_sha256": "026b082a03b9f618bdc4c8e8c95b64c127d70daa4fa0560acf8a495483ba1983",
+      "trace_sha256": "b0546ad20e9bb89e9a5754b5b57f09109c340f5f03f2ccefdd20dce49f658e83",
+      "packed_log_sha256": "36a9e1aa36ace7b4a8d5a63c3a1424c0937cf34343c98e1d707efac3ad52273e",
+      "archived_official": 195903,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 62,
+        "known_articulation_actions": 116,
+        "common_actions": 2100,
+        "captured_articulation_actions": 106,
+        "cut_state_changes": 88,
+        "contested_or_failed_articulation_actions": 10,
+        "robust_lock_one_turn_bridges": 46,
+        "robust_lock_two_turn_bridges": 11,
+        "robust_lock_windows": 33,
+        "robust_lock_no_cost": 3,
+        "robust_lock_actual_played": 4,
+        "direct_robust_lock_windows": 3,
+        "robust_lock_cost": 107380,
+        "robust_lock_bank": 82675,
+        "best_gate_vs_actual": 51422
+      }
+    },
+    {
+      "file": "0008",
+      "M": 8,
+      "U": 1,
+      "seed": "11289934206330945946",
+      "arm": "strong",
+      "public_sha256": "026b082a03b9f618bdc4c8e8c95b64c127d70daa4fa0560acf8a495483ba1983",
+      "trace_sha256": "69bc08888b51d984745ceeb89c4c8bdcccbf0b19c9dbdb00dc7da1c2770ce2b0",
+      "packed_log_sha256": "aec4e545c1f5f3e4ec685b299ef276abbbe4afe69eb3f218cd98f6793196cac5",
+      "archived_official": 181250,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 62,
+        "known_articulation_actions": 144,
+        "common_actions": 1721,
+        "captured_articulation_actions": 138,
+        "cut_state_changes": 118,
+        "robust_lock_one_turn_bridges": 55,
+        "robust_lock_windows": 37,
+        "robust_lock_no_cost": 3,
+        "robust_lock_actual_played": 5,
+        "direct_robust_lock_windows": 6,
+        "robust_lock_cost": 92072,
+        "robust_lock_bank": 145230,
+        "best_gate_vs_actual": 10800,
+        "robust_lock_two_turn_bridges": 9,
+        "contested_or_failed_articulation_actions": 6
+      }
+    },
+    {
+      "file": "0015",
+      "M": 8,
+      "U": 5,
+      "seed": "16492706124628908471",
+      "arm": "old",
+      "public_sha256": "8030f837942e6d8e93ab5f21114e82c6149ed4f4c0af5def8951707ac1811915",
+      "trace_sha256": "63aece7ae5f028e70335a6d2cddd78863145145e1db6b550e7c2b0a41bdabc17",
+      "packed_log_sha256": "19a5d4d7775a4f648124c07e61d0f91948fdadddb169173742e789d0dfc3752d",
+      "archived_official": 117697,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 35,
+        "known_articulation_actions": 36,
+        "common_actions": 1072,
+        "captured_articulation_actions": 36,
+        "cut_state_changes": 36,
+        "robust_lock_one_turn_bridges": 6,
+        "robust_lock_windows": 6,
+        "robust_lock_no_cost": 0,
+        "robust_lock_actual_played": 1,
+        "direct_robust_lock_windows": 0,
+        "robust_lock_cost": 7980,
+        "robust_lock_bank": 32567,
+        "best_gate_vs_actual": -6344
+      }
+    },
+    {
+      "file": "0015",
+      "M": 8,
+      "U": 5,
+      "seed": "16492706124628908471",
+      "arm": "strong",
+      "public_sha256": "8030f837942e6d8e93ab5f21114e82c6149ed4f4c0af5def8951707ac1811915",
+      "trace_sha256": "c720d50181057d18a374a7b77ea89d2c92e28853c1a256d3960835f6ca055bb7",
+      "packed_log_sha256": "c61aa0f6639d5cde4dea90087a82d7bdedafef1d220f8b30be4b4ba369336541",
+      "archived_official": 65266,
+      "stats": {
+        "logged_turns": 100,
+        "observed_window_turns": 80,
+        "structural_windows": 29,
+        "known_articulation_actions": 29,
+        "common_actions": 702,
+        "captured_articulation_actions": 27,
+        "cut_state_changes": 26,
+        "robust_lock_one_turn_bridges": 15,
+        "robust_lock_windows": 15,
+        "robust_lock_no_cost": 0,
+        "robust_lock_actual_played": 4,
+        "direct_robust_lock_windows": 0,
+        "robust_lock_cost": 31523,
+        "robust_lock_bank": 98518,
+        "best_gate_vs_actual": -20056,
+        "contested_or_failed_articulation_actions": 2
+      }
+    }
+  ],
+  "additional": {
+    "old": {
+      "n": 97,
+      "U1": 90,
+      "median_cost": 2115,
+      "alternative_costless": 16,
+      "matching_costless_not_default": 0,
+      "enough_two_turn_windows": 30,
+      "WTL": [
+        29,
+        16,
+        52
+      ],
+      "archived_final": 1067725
+    },
+    "strong": {
+      "n": 105,
+      "U1": 88,
+      "median_cost": 1449,
+      "alternative_costless": 16,
+      "matching_costless_not_default": 0,
+      "enough_two_turn_windows": 22,
+      "WTL": [
+        34,
+        20,
+        51
+      ],
+      "archived_final": 1041499
+    },
+    "both": {
+      "n": 202,
+      "U1": 178,
+      "median_cost": 1804,
+      "alternative_costless": 32,
+      "matching_costless_not_default": 0,
+      "enough_two_turn_windows": 52,
+      "WTL": [
+        63,
+        36,
+        103
+      ],
+      "archived_final": 2109224
+    }
+  },
+  "hashes": [
+    "429f6c557eaa3fbd5cb7024dd419279fe0b6a2da6defea289874b75306dbfd04",
+    "2f48234d784d7a859469ee524b61c234560ee29b79fd48139cfff13c0dfc7c0f  ahc061_max_rival_20261217/ref/observation/adaptive.cpp",
+    "075e7a6775e659a0dc421e049b4ffb7a3e03ba2b0dd8c737c4c1032b8cdd8413  ahc061_max_rival_20261217/stage/old.cpp",
+    "d1916c4623f6ee0d01622b6e9ffb3503336d94919e8670135559c654f2f5fc9d  ahc061_max_rival_20261217/runs/baseline/cases.csv",
+    "1ced1009e8e352b5a5bb3111b11b56c45a94e8cc06896619afb7f5cec913c685  ahc061_max_rival_20261217/inputs/dev/meta.csv"
+  ]
+}
