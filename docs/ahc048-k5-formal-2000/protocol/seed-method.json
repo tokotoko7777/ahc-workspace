@@ -1,0 +1,57 @@
+{
+  "method": "OS CSPRNG independent u64",
+  "excluded": 8248,
+  "draw_collisions": 0,
+  "spec": [
+    [
+      "k5-boundary",
+      3,
+      5,
+      14005,
+      10000
+    ],
+    [
+      "k5-long-high",
+      1,
+      5,
+      64000,
+      10000
+    ],
+    [
+      "k5-long-low",
+      1,
+      5,
+      64000,
+      10
+    ],
+    [
+      "k5-off",
+      1,
+      5,
+      14004,
+      null
+    ],
+    [
+      "k4-active",
+      1,
+      4,
+      12004,
+      null
+    ],
+    [
+      "k4-off",
+      1,
+      4,
+      4000,
+      null
+    ],
+    [
+      "k20-off",
+      1,
+      20,
+      16000,
+      null
+    ]
+  ],
+  "prior_widegate": "f3ce3f56118cb5bb9244837337f3a0470fa1f1956510d631140322910c4ee1e0"
+}

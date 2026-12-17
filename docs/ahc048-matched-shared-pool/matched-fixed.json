@@ -1,0 +1,518 @@
+{
+  "matched": {
+    "ded-2": {
+      "renderer": "ded-2",
+      "reserved_slots": 10,
+      "reserved_area": 60,
+      "common_layout_limit": 40,
+      "reuse_detaches": 0,
+      "opens": 13,
+      "cuts": 7,
+      "O": 32,
+      "q": 4,
+      "deliveries": 6,
+      "ops": 32,
+      "V": 6,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "cut": 7,
+        "open": 13
+      },
+      "count": {
+        "1": 6,
+        "2": 6,
+        "4": 20
+      },
+      "checkpoints": 31,
+      "input_sha256": "e8f4afdbe44c003ed239fe7702e9eb552297ce46f83891ae4b4a1e09221f5317",
+      "output_sha256": "ddd387ad340d502a1f590412cde4ad8426759fd5d20be86e5d472c5404c2e255"
+    },
+    "ded-min": {
+      "renderer": "ded-min",
+      "reserved_slots": 6,
+      "reserved_area": 44,
+      "common_layout_limit": 40,
+      "reuse_detaches": 0,
+      "opens": 13,
+      "cuts": 7,
+      "O": 32,
+      "q": 4,
+      "deliveries": 6,
+      "ops": 32,
+      "V": 6,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "cut": 7,
+        "open": 13
+      },
+      "count": {
+        "1": 6,
+        "2": 6,
+        "4": 20
+      },
+      "checkpoints": 31,
+      "input_sha256": "e8f4afdbe44c003ed239fe7702e9eb552297ce46f83891ae4b4a1e09221f5317",
+      "output_sha256": "eb1694a9f31e2e8a3331916b7131f433f3456dba62e2704b2f0af85373177949"
+    },
+    "pool-equal": {
+      "renderer": "pool-equal",
+      "reserved_slots": 6,
+      "reserved_area": 44,
+      "common_layout_limit": 40,
+      "reuse_detaches": 0,
+      "opens": 13,
+      "cuts": 7,
+      "O": 32,
+      "q": 4,
+      "deliveries": 6,
+      "ops": 32,
+      "V": 6,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "cut": 7,
+        "open": 13
+      },
+      "count": {
+        "1": 6,
+        "2": 6,
+        "4": 20
+      },
+      "checkpoints": 31,
+      "input_sha256": "e8f4afdbe44c003ed239fe7702e9eb552297ce46f83891ae4b4a1e09221f5317",
+      "output_sha256": "bcf377d459dfdc1b21dd83ffe3551b77c55710d2c5582aeed500d627edee54ad"
+    },
+    "pool-min": {
+      "renderer": "pool-min",
+      "reserved_slots": 4,
+      "reserved_area": 36,
+      "common_layout_limit": 40,
+      "reuse_detaches": 2,
+      "opens": 13,
+      "cuts": 7,
+      "O": 34,
+      "q": 4,
+      "deliveries": 6,
+      "ops": 34,
+      "V": 6,
+      "D": 100,
+      "removal_units": 0,
+      "end_units": 0,
+      "E": 0,
+      "score": 1,
+      "counters": {
+        "cut": 7,
+        "open": 13,
+        "detach": 2
+      },
+      "count": {
+        "1": 6,
+        "2": 6,
+        "4": 22
+      },
+      "checkpoints": 31,
+      "input_sha256": "e8f4afdbe44c003ed239fe7702e9eb552297ce46f83891ae4b4a1e09221f5317",
+      "output_sha256": "a42913a27d848cb6a241becdea03269a0de4f1a619a3273583471494429acf78"
+    }
+  },
+  "peak_examples": {
+    "peak": 4,
+    "starts": [
+      {
+        "t": 0,
+        "remaining_before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 0,
+        "new": [
+          0,
+          1
+        ],
+        "peak": 2,
+        "ongoing": 2
+      },
+      {
+        "t": 1,
+        "remaining_before": [
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 2,
+        "new": [
+          0,
+          2
+        ],
+        "peak": 4,
+        "ongoing": 3
+      },
+      {
+        "t": 2,
+        "remaining_before": [
+          3,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 3,
+        "new": [],
+        "peak": 3,
+        "ongoing": 2
+      },
+      {
+        "t": 3,
+        "remaining_before": [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 2,
+        "new": [],
+        "peak": 2,
+        "ongoing": 0
+      },
+      {
+        "t": 4,
+        "remaining_before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        "live": 0,
+        "new": [
+          3,
+          4
+        ],
+        "peak": 2,
+        "ongoing": 2
+      },
+      {
+        "t": 5,
+        "remaining_before": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        "remaining_after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 2,
+        "new": [],
+        "peak": 2,
+        "ongoing": 0
+      }
+    ],
+    "used_colors": 5,
+    "Dmin": 6,
+    "cap_by_color": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "mixed": 6,
+    "direct": 0,
+    "V_mix": 6,
+    "V": 6,
+    "chunks": 13,
+    "full_lots": 6,
+    "rem_units": 0,
+    "fills_by_color": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "spine_capacity": [
+    {
+      "q": 6,
+      "lane_capacity_one_spine": 40,
+      "spine": 6,
+      "area_limit": 63,
+      "max_palette_full_ded2": 20
+    },
+    {
+      "q": 8,
+      "lane_capacity_one_spine": 40,
+      "spine": 8,
+      "area_limit": 47,
+      "max_palette_full_ded2": 20
+    },
+    {
+      "q": 9,
+      "lane_capacity_one_spine": 40,
+      "spine": 9,
+      "area_limit": 42,
+      "max_palette_full_ded2": 20
+    },
+    {
+      "q": 10,
+      "lane_capacity_one_spine": 30,
+      "spine": 5,
+      "area_limit": 38,
+      "max_palette_full_ded2": 15
+    },
+    {
+      "q": 12,
+      "lane_capacity_one_spine": 30,
+      "spine": 6,
+      "area_limit": 31,
+      "max_palette_full_ded2": 15
+    },
+    {
+      "q": 15,
+      "lane_capacity_one_spine": 25,
+      "spine": 4,
+      "area_limit": 25,
+      "max_palette_full_ded2": 12
+    },
+    {
+      "q": 19,
+      "lane_capacity_one_spine": 20,
+      "spine": 0,
+      "area_limit": 20,
+      "max_palette_full_ded2": 10
+    },
+    {
+      "q": 24,
+      "lane_capacity_one_spine": 15,
+      "spine": 6,
+      "area_limit": 15,
+      "max_palette_full_ded2": 7
+    },
+    {
+      "q": 30,
+      "lane_capacity_one_spine": 12,
+      "spine": 3,
+      "area_limit": 12,
+      "max_palette_full_ded2": 6
+    },
+    {
+      "q": 38,
+      "lane_capacity_one_spine": 10,
+      "spine": 0,
+      "area_limit": 10,
+      "max_palette_full_ded2": 5
+    },
+    {
+      "q": 48,
+      "lane_capacity_one_spine": 7,
+      "spine": 3,
+      "area_limit": 7,
+      "max_palette_full_ded2": 3
+    }
+  ],
+  "min_pool_for_T": {
+    "31": null,
+    "32": 6,
+    "33": 5,
+    "34": 4,
+    "35": 4
+  },
+  "equal_capacity_with_pure_and_terminal_residual": {
+    "peak": 3,
+    "starts": [
+      {
+        "t": 0,
+        "remaining_before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 0,
+        "new": [
+          0,
+          1
+        ],
+        "peak": 2,
+        "ongoing": 2
+      },
+      {
+        "t": 1,
+        "remaining_before": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 2,
+        "new": [],
+        "peak": 2,
+        "ongoing": 2
+      },
+      {
+        "t": 2,
+        "remaining_before": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remaining_after": [
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "live": 2,
+        "new": [
+          1
+        ],
+        "peak": 3,
+        "ongoing": 2
+      }
+    ],
+    "used_colors": 2,
+    "Dmin": 3,
+    "cap_by_color": [
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mixed": 2,
+    "direct": 1,
+    "V_mix": 3,
+    "V": 4,
+    "chunks": 5,
+    "full_lots": 1,
+    "rem_units": 4,
+    "fills_by_color": [
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

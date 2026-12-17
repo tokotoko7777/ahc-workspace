@@ -1,0 +1,11 @@
+--- k5_live_pilot.cpp
++++ submit.cpp
+@@ -2446,7 +2446,7 @@
+     const int work=argc>=3?atoi(argv[2]):0;
+     assert(work>=0);
+     const auto prefix=argc==4?std::string(argv[3]):std::string{};
+-    const std::string requested=argc==1?"render":argv[1];
++    const std::string requested=argc==1?"k5-portfolio":argv[1];
+     const int k5arm=requested=="k5-shadow"?1:requested=="k5-q19"?2:requested=="k5-portfolio"?3:0;
+     const std::string choice=k5arm?"dual-portfolio":requested;
+     const int dual=choice=="dual-shadow"?1:choice=="dual19"?2:choice=="dual-portfolio"?3:choice=="dual-probe19"?4:choice=="dual-probe38"?5:0;
