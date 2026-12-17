@@ -2652,3 +2652,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 ### AHC023：時期別の通路切り替え
 
 実到達性を保つ二通路を試したが、同時間の強い旧版19,474,500に対して新規24件19,448,650（7勝17敗）。別の新規群でも安定せず、本番未使用、正式52位相当を維持。[実装・採否・次の仮説](https://github.com/tokotoko7777/ahc-workspace/tree/8e9bc40db101e1d5e65415618a1518ecf0feb063/docs/ahc023-phase-turnstile/CURRENT.md)。
+
+### AHC048・AHC045：12月17日 22時台の検証
+
+- AHC048: 正式105位相当は変更なし。[Q20のC++23人工試験](https://github.com/tokotoko7777/ahc-workspace/tree/4dd4be16b793e919b6ad129e7bde56bbb1df6a78/docs/ahc048-q20-u-wrap-port-artificial)では余りを捨てず3色同時補充。23枠と27枠は同一、22枠は状態を変更する前に拒否。24,000手を受理し24,001手では既存合法出力を保持。次は既出の長手数9件を全て、同じ27枠・同じ固定作業でQ10/Q20比較（未実施）。
+- AHC045: 正式62位相当は変更なし。[自然12件の観測規約](https://github.com/tokotoko7777/ahc-workspace/tree/4dd4be16b793e919b6ad129e7bde56bbb1df6a78/docs/ahc045-certificate-recourse-natural12-protocol)を固定。既知入力を除いた先頭12件、成績による選別なし。質問・配分変更の再認証必要条件を、旧対話に影響させず調べる（未実施）。
