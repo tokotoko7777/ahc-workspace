@@ -2662,3 +2662,8 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC048](https://github.com/tokotoko7777/ahc-workspace/tree/1bcaf2e06a566949db7971f9a61a5da804ba22d8/docs/ahc048-q20-u-wrap-known9-fixed)：同じU字27枠で Q10 954,884 → Q20 612,649（9W、最大利得を除いても287,888減）。OはQ20で16,471〜16,727、各Tまで8,220手以上、18件すべて公式・独立評価一致。過去106位版の515,043には1W8Lで未採用、正式105位相当は保護。次は同一物理で有望な杯だけ4色、旧3色完走を保つ。
 - [AHC045](https://github.com/tokotoko7777/ahc-workspace/tree/1bcaf2e06a566949db7971f9a61a5da804ba22d8/docs/ahc045-certificate-recourse-natural12)：自然12・4,739問が全て旧と同じ。固定ペア7件全b=1。候補57のうち既問1・包含必要条件を満たさず旧fallbackが保証不能56。直接置換を打ち切り、旧と同じ質問の応答から配分を変える候補（十分側5組）だけを次段の仮説にする。正式62位相当は保護。
+
+### 12月17日 22:24 JST：4色人工検証とライブラリ計時
+
+- [AHC048／4色Q20](https://github.com/tokotoko7777/ahc-workspace/tree/f68fd7e0c4d75826bad42aae38b0598caaac32c0/docs/ahc048-q20-select4-artificial)：C++人工33問い合わせ・334,509配合、24ロット14保留、手数境界と旧出力保持を確認。1杯変更が後続の補充に波及し80手増える反例。既出9の3色誤差を64杯だけ完全に消しても、同材料なら楽観下限549,496、旧106位の515,043には届かない。次は上位64/256比較、同じ32支持候補と全手順再生の制御で測る。正式105位は据え置き。
+- [AHC045／同じ質問の応答の再利用](https://github.com/tokotoko7777/ahc-workspace/tree/b65463dec1a33f496d0e2a8f05ce914f75e31458/docs/ahc045-same-q0-certificate-choice)：5組のうち短縮証明1は既存採用、4は未判定。追加探索は見送り、正式62位維持。
