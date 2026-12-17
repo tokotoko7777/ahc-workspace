@@ -1,0 +1,21 @@
+natural
+off cost 0 joint 0.0 field_lower 0.0 loss 4.90352751 0.985803386 0.014196614 abs 2954000000
+dig cost 12.0 joint 15.47944 field_lower 8.92679 loss 4.830305296 0.983986643 0.015964472 abs 2954000000
+matched_dig cost 3.182752 joint 4.067586 field_lower 2.353229 loss 4.88201835 0.98526374 0.014721476 abs 2954000000.0
+other cost 3.182752 joint 43.275021 field_lower 10.393011 loss 4.5738234 0.918427933 0.07574706 abs 2957182753
+periodic cost 3.182752 joint 44.081096 field_lower 10.555704 loss 4.666685673 0.946158758 0.051141836 abs 2957182753
+vs off gain [0.23684183760862174, 0.03964462744802296] [11, 0, 1] exmax 1.2022819 worst -0.0108965 natural-05
+vs dig gain [0.16361962375055927, 0.03782788427975473] [8, 0, 4] exmax 0.3236154 worst -0.0730737 natural-10
+vs matched_dig gain [0.2153326775662391, 0.039104981614146765] [10, 0, 2] exmax 0.944172 worst -0.0143748 natural-05
+vs other gain [-0.09286227299678919, -0.02773082532031924] [6, 0, 6] exmax -1.2074598 worst -0.4746961 natural-03
+stress
+off cost 0 joint 0.0 field_lower 0.0 loss 4.712423482 0.978788591 0.021211409 abs 1420000000
+dig cost 6.0 joint 8.270433 field_lower 4.72927 loss 4.66645783 0.975316922 0.023272244 abs 1420000000
+matched_dig cost 1.743923 joint 2.365621 field_lower 1.392903 loss 4.695525745 0.977413486 0.02202249 abs 1420000000.0
+other cost 1.743923 joint 27.053138 field_lower 6.481847 loss 4.223955141 0.826433506 0.172345581 abs 1421743922
+periodic cost 1.743923 joint 25.220785 field_lower 5.796569 loss 4.391871384 0.924443415 0.075686426 abs 1421743922
+vs off gain [0.32055209858890304, 0.05434517647135071] [6, 0, 0] exmax 0.4254465 worst 0.0154172 stress-02
+vs dig gain [0.2745864466991428, 0.05087350703076223] [5, 0, 1] exmax 0.2769643 worst -0.0234237 stress-02
+vs matched_dig gain [0.3036543617932957, 0.05297007123193973] [6, 0, 0] exmax 0.3749364 worst 0.0047382 stress-02
+vs other gain [-0.16791624288502102, -0.09800990851135001] [1, 0, 5] exmax -1.0084024 worst -0.8890284 stress-00
+GATE False {'other': {'joint_mi': True, 'nll': False, 'nll_outlier': False, 'brier': False, 'count': False, 'stress_brier': False, 'stress_nll_max': False}, 'matched_dig': {'joint_mi': True, 'nll': True, 'nll_outlier': True, 'brier': True, 'count': True, 'stress_brier': True, 'stress_nll_max': True}}
