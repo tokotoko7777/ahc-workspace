@@ -1,0 +1,147 @@
+{
+  "case": {
+    "batch": 0,
+    "file_index": 64,
+    "stream_index": 64,
+    "seed": 8355613513749575358,
+    "K": 8,
+    "T": 26333,
+    "D": 89,
+    "case": "01-3",
+    "layer": "01",
+    "input_sha256": "2ef7aa216c743da3a4f9e59dc97c3bee3f55f721ae3a596480a6abde0c3fc8b8",
+    "input_relative": "gen0/0064.txt"
+  },
+  "predicted": {
+    "input_sha256": "2ef7aa216c743da3a4f9e59dc97c3bee3f55f721ae3a596480a6abde0c3fc8b8",
+    "tape_sha256": "302eda9042cc5ab22fcd479eba2b070517c4f7093897066880bbcb58f4ebb17a",
+    "K": 8,
+    "T": 26333,
+    "H": 1000,
+    "q": 19,
+    "D": 89,
+    "peak": 11,
+    "used_colors": 8,
+    "Dmin": 16,
+    "cap_by_color": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "mixed": 1000,
+    "direct": 0,
+    "V_mix": 1004,
+    "V": 1004,
+    "chunks": 3822,
+    "full_lots": 996,
+    "rem_units": 76,
+    "fills_by_color": [
+      120,
+      127,
+      76,
+      151,
+      102,
+      174,
+      136,
+      118
+    ],
+    "pool_for_T": 11,
+    "geom_cap": 20,
+    "O_at_P": 9645,
+    "geom24_headroom_screen": true,
+    "geom38_exact_scaled_tape_witness": false,
+    "q19_abs_interval": [
+      191431,
+      191431
+    ],
+    "err_cost_interval": [
+      363041260067050,
+      363041260068050,
+      1900000000
+    ],
+    "support_headroom_interval": [
+      139850313167179,
+      139850313169179,
+      1900000000
+    ],
+    "one_extra_gram_headroom_gate": true,
+    "arms": {
+      "ded-min": {
+        "reserved_slots": 16,
+        "area": 324,
+        "reuse_detaches": 988,
+        "opens": 3822,
+        "cuts": 2826,
+        "O": 9640,
+        "reason": "planned",
+        "output_sha256": "f232e6d26c3cc84256b18bcbee81cd9df1ef2a1a9130022329972d55b126e67f"
+      },
+      "pool-equal": {
+        "reserved_slots": 16,
+        "area": 324,
+        "reuse_detaches": 988,
+        "opens": 3822,
+        "cuts": 2826,
+        "O": 9640,
+        "reason": "planned",
+        "output_sha256": "cc9bfa6b69c283083e1d326741f1fd283617ce21dee8c74802da9c9c0c632e76"
+      },
+      "pool-minT": {
+        "reserved_slots": 11,
+        "area": 229,
+        "reuse_detaches": 993,
+        "opens": 3822,
+        "cuts": 2826,
+        "O": 9645,
+        "reason": "planned",
+        "output_sha256": "aca67e9f4caec795de7c2b39e07cd8add6a1a29a1e0a0b7dad07b959df3dad87"
+      }
+    }
+  },
+  "replays": {
+    "ded-min": {
+      "status": "official+integer",
+      "score": 191431,
+      "integer": {
+        "V": 1004,
+        "H": 1000,
+        "O": 9640,
+        "ending_q_units": 76,
+        "score_math_estimate": 191431,
+        "error_sum": 19.10743474039734
+      },
+      "output_sha256": "f232e6d26c3cc84256b18bcbee81cd9df1ef2a1a9130022329972d55b126e67f"
+    },
+    "pool-equal": {
+      "status": "official+integer",
+      "score": 191431,
+      "integer": {
+        "V": 1004,
+        "H": 1000,
+        "O": 9640,
+        "ending_q_units": 76,
+        "score_math_estimate": 191431,
+        "error_sum": 19.10743474039734
+      },
+      "output_sha256": "cc9bfa6b69c283083e1d326741f1fd283617ce21dee8c74802da9c9c0c632e76"
+    },
+    "pool-minT": {
+      "status": "official+integer",
+      "score": 191431,
+      "integer": {
+        "V": 1004,
+        "H": 1000,
+        "O": 9645,
+        "ending_q_units": 76,
+        "score_math_estimate": 191431,
+        "error_sum": 19.10743474039734
+      },
+      "output_sha256": "aca67e9f4caec795de7c2b39e07cd8add6a1a29a1e0a0b7dad07b959df3dad87"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "case": {
+    "batch": 0,
+    "file_index": 23,
+    "stream_index": 23,
+    "seed": 648464180317709945,
+    "K": 13,
+    "T": 58195,
+    "D": 21,
+    "case": "11-1",
+    "layer": "11",
+    "input_sha256": "79ca8fe865faa01064cea397c1a4ebeb85d6836f6ecab3b475b8f36965d8b335",
+    "input_relative": "gen0/0023.txt"
+  },
+  "predicted": {
+    "input_sha256": "79ca8fe865faa01064cea397c1a4ebeb85d6836f6ecab3b475b8f36965d8b335",
+    "tape_sha256": "98f3aef21c5cdc62ed75d4ae70066ee8f9de68b5afebe1b6d8d09e27c7171724",
+    "K": 13,
+    "T": 58195,
+    "H": 1000,
+    "q": 19,
+    "D": 21,
+    "peak": 16,
+    "used_colors": 13,
+    "Dmin": 26,
+    "cap_by_color": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "mixed": 1000,
+    "direct": 0,
+    "V_mix": 1006,
+    "V": 1006,
+    "chunks": 3829,
+    "full_lots": 993,
+    "rem_units": 114,
+    "fills_by_color": [
+      48,
+      76,
+      64,
+      90,
+      115,
+      89,
+      54,
+      78,
+      144,
+      60,
+      86,
+      51,
+      51
+    ],
+    "pool_for_T": 16,
+    "geom_cap": 20,
+    "O_at_P": 9661,
+    "geom24_headroom_screen": false,
+    "geom38_exact_scaled_tape_witness": false,
+    "q19_abs_interval": [
+      77814,
+      77814
+    ],
+    "err_cost_interval": [
+      147606027394628,
+      147606027395628,
+      1900000000
+    ],
+    "support_headroom_interval": [
+      73663483363764,
+      73663483365764,
+      1900000000
+    ],
+    "one_extra_gram_headroom_gate": true,
+    "arms": {
+      "ded-min": {
+        "reserved_slots": 26,
+        "area": 514,
+        "reuse_detaches": 980,
+        "opens": 3829,
+        "cuts": 2836,
+        "O": 9651,
+        "reason": "capacity"
+      },
+      "pool-equal": {
+        "reserved_slots": 26,
+        "area": 514,
+        "reuse_detaches": 980,
+        "opens": 3829,
+        "cuts": 2836,
+        "O": 9651,
+        "reason": "capacity"
+      },
+      "pool-minT": {
+        "reserved_slots": 16,
+        "area": 324,
+        "reuse_detaches": 990,
+        "opens": 3829,
+        "cuts": 2836,
+        "O": 9661,
+        "reason": "planned",
+        "output_sha256": "ff66cb3442d169ebb730307b756fb02f1dc0d4a2d6d4311876871a85f1389a5a"
+      }
+    }
+  },
+  "replays": {
+    "ded-min": {
+      "status": "capacity"
+    },
+    "pool-equal": {
+      "status": "capacity"
+    },
+    "pool-minT": {
+      "status": "official+integer",
+      "score": 77814,
+      "integer": {
+        "V": 1006,
+        "H": 1000,
+        "O": 9661,
+        "ending_q_units": 114,
+        "score_math_estimate": 77814,
+        "error_sum": 7.768738283954708
+      },
+      "output_sha256": "ff66cb3442d169ebb730307b756fb02f1dc0d4a2d6d4311876871a85f1389a5a"
+    }
+  }
+}
