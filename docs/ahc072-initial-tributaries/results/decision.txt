@@ -1,0 +1,16 @@
+ordinary eligible 5
+0 {'prefix': 175, 'moves': 6767, 'offers': 120, 'legal': 120, 'bfs': 792, 'states': 69966, 'edges': 307676, 'arm_cpu_us': 21952}
+1 {'prefix': 217, 'moves': 6809, 'offers': 120, 'legal': 120, 'bfs': 792, 'states': 104623, 'edges': 463571, 'arm_cpu_us': 25380}
+2 {'prefix': 177, 'moves': 6769, 'offers': 120, 'legal': 120, 'bfs': 912, 'states': 74857, 'edges': 329949, 'arm_cpu_us': 27669}
+3 {'prefix': 173, 'moves': 6765, 'offers': 120, 'legal': 120, 'bfs': 912, 'states': 71213, 'edges': 313061, 'arm_cpu_us': 28275}
+dense eligible 6
+0 {'prefix': 405, 'moves': 14768, 'offers': 144, 'legal': 120, 'bfs': 984, 'states': 95455, 'edges': 368340, 'arm_cpu_us': 33890}
+1 {'prefix': 336, 'moves': 14699, 'offers': 144, 'legal': 144, 'bfs': 984, 'states': 173285, 'edges': 666533, 'arm_cpu_us': 43129}
+2 {'prefix': 398, 'moves': 14761, 'offers': 144, 'legal': 120, 'bfs': 1128, 'states': 95140, 'edges': 367211, 'arm_cpu_us': 44505}
+3 {'prefix': 395, 'moves': 14758, 'offers': 144, 'legal': 120, 'bfs': 1128, 'states': 97194, 'edges': 375853, 'arm_cpu_us': 44510}
+arm 2 ordinary net -2 wins/ties/losses 2 1 2 no_best -4 worst 4
+arm 2 dense net -134 wins/ties/losses 3 1 2 no_best -138 worst 141
+fixed_gate 2 False
+arm 3 ordinary net 2 wins/ties/losses 3 0 2 no_best -2 worst 4
+arm 3 dense net -131 wins/ties/losses 4 1 1 no_best -135 worst 141
+fixed_gate 3 False
