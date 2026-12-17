@@ -2,10 +2,11 @@
 
 ## 2026-12-17：順位比較を優先して3件並行
 
-- **AHC022（184位相当、489,622,993,592点）**：本番3,000件の最良版は維持。温度配置の高速化は開発8件の全盤面を460ms枠内で構成したが、最弱ペアの識別力が落ちる例がある。同費用配置・同じ計算をして旧盤面に戻す対照と公式対話で比較中。
-- **AHC054（265位相当、879,929,320,642点）**：新規通常8・ストレス8件で盤面の2マス交換は旧版比で改善したが、同上限の探索増量版に通常−12.93%・ストレス−35.03%で不採用。次は探索増量そのものを独立に再検証。本番3,000件は再計測前。
-- **AHC063（274位相当、1,528,231,254,924点）**：新規20件で尾の反転は同時間旧版に費用−0.183%、2勝18分。基準未達で最良版を維持。[固定仕事・差分検査](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-fixed)／[同時間・公式と独立照合](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-timed)。次は切断後に古い手順へ戻さず、新しい餌の種類・回収順から終盤を構成する。
-- **AHC025**：検証済みの1位相当版は [PR #5](https://github.com/tokotoko7777/ahc-workspace/pull/5) でmainに統合。さらに伸ばした [PR #6](https://github.com/tokotoko7777/ahc-workspace/pull/6) はマージ待ち。
+- **AHC022（184位相当、489,622,993,592点）**：トーラス上の温度配置を分離DFTで高速化。開発8件で旧23,428,303→修復付き29,725,115（誤同定0）、同費用一律に7勝1敗。未使用93件をスコアを見ず固定。旧・同費用・計算影との対照を実行待ち。[公式検証・単一C++23・凍結条件](https://github.com/tokotoko7777/ahc-workspace/tree/08eb1a6fdecb770836314cdc195d983773ddd632/docs/ahc022-fista-quantized-repair)
+- **AHC054（265位相当、879,929,320,642点）**：同時間で閉路交換より旧型の候補路を増やす方が有効。危険な単発悪化を候補選択の検証で抑える厳格版を選び、既定版・強い増量旧・多く探索して追加路を使わない対照と未使用112件を比較中。[開発比較・再現](https://github.com/tokotoko7777/ahc-workspace/tree/cd348fbceef0307a49c7e833da6aa4c4e3a58979/docs/ahc054-visibility-and-cycle)
+- **AHC051（76位相当、515,283,410,018点）**：処理順を固定して外側2台の型を選べば内側2台は別々に最適化できる。小規模610件で全列挙一致。公開開発18件の改善は一部のみで、厳密化と計算予算の効果を切り分け中。[正式版・全件・再現](https://github.com/tokotoko7777/ahc-workspace/tree/764f372353bea98153b866ebebd608f6a5b07c4f/docs/ahc051-dag-augmentation)
+- **AHC063（274位相当、1,528,231,254,924点）**：尾の反転は未使用20件、同時間旧比で費用−0.183%・2勝18分と小さく不採用。切断後専用の経路選択も強い通常再探索に負けた。ベストを保持して051へ交代。[同時間比較](https://github.com/tokotoko7777/ahc-workspace/tree/a3db33e072438a7f043dfa1dceb3eda7edb5dc2d/docs/ahc063-tail-reverse-timed)／[切断後の厳密対照](https://github.com/tokotoko7777/ahc-workspace/tree/f13e9b5196b66d4956f18656907dffe5463a83e5/docs/ahc063-cut-replan-fixed)
+- **AHC025**：検証済みの1位相当版を [PR #5](https://github.com/tokotoko7777/ahc-workspace/pull/5) でmainに統合済み。追加改善の [PR #6](https://github.com/tokotoko7777/ahc-workspace/pull/6) はマージ待ち。
 
 ## AHC010〜075：初回比較が一巡（2026-12-15 JST）
 
