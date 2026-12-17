@@ -1,0 +1,106 @@
+--- a/q20_s480_driver.inc
++++ b/q20_s480_driver.inc
+@@ -305,7 +305,7 @@
+ struct SealPin {std::string_view id,family;I64 us,value;int warm,o,v;U64 own_fnv,input_fnv;};
+ constexpr SealPin pins[]={
+     {"mono15","integer",1762595,1,18,2000,1000,17908069523497277615ULL,3326146026216164587ULL},
+-    {"space15","integer",1792684,835868,18,2296,1285,1732559915045562736ULL,5067942205230613109ULL},
++    {"space15","integer",1792684,835868,18,2296,1285,9541700058047223319ULL,5067942205230613109ULL},
+     {"cluster15","dose-moving",1811374,33281,18,5539,1004,6667344783876018886ULL,1340932119940406727ULL},
+     {"mono20","integer",1763884,1,9,2000,1000,17908069523497277615ULL,7835521119577577715ULL},
+     {"space20","dose-moving",1800438,702912,18,8782,1008,14381780504327930742ULL,4671539333000891366ULL},
+@@ -404,13 +404,33 @@
+     cpu_set_t set;CPU_ZERO(&set);
+     need(sched_getaffinity(0,sizeof(set),&set)==0&&CPU_COUNT(&set)==1&&CPU_ISSET(6,&set),"shadow_cpu6");
+ }
++struct PreparedPin {
++    Sealed old;
++    WireFP fp;
++};
++PreparedPin prepare_pin(const SealPin& expected) {
++    assert_cpu6();
++    const auto f=q20matrix::frame(q20matrix::get(expected.id));
++    auto old=q20matrix::sealed(f);
++    pin(old,expected);
++    return {std::move(old),read_fp(f)};
++}
++int pin_check(std::string_view id,bool deliberately_bad) {
++    auto expected=frozen(id);
++    if(deliberately_bad)expected.own_fnv^=U64(1);
++    const auto x=prepare_pin(expected);
++    need(!deliberately_bad,"negative_pin_was_accepted");
++    const auto& old=x.old;
++    std::cout<<"Q20S480_PIN_OK "<<expected.id<<' '<<expected.family<<' '<<expected.us
++             <<' '<<old.expected<<' '<<old.warm<<' '<<old.O<<' '<<old.V
++             <<' '<<old.fnv<<' '<<old.input_fnv<<'\n';
++    return 0;
++}
+ int probe(std::string_view id,Arm arm) {
+-    assert_cpu6();
+     const auto& frozen_case=frozen(id);
+-    const auto f=q20matrix::frame(q20matrix::get(id));
+-    const Sealed old=q20matrix::sealed(f);
+-    pin(old,frozen_case);
+-    const auto fp=read_fp(f);
++    const auto ready=prepare_pin(frozen_case);
++    const auto& old=ready.old;
++    const auto& fp=ready.fp;
+     const auto start=QClock::now();
+     Timer timer(start,cut_at(start,frozen_case.us),true);
+     auto result=run(fp,old,q20matrix::T,q20matrix::D,arm,timer);
+@@ -515,12 +535,14 @@
+         std::cout<<q20matrix::wire(q20matrix::frame(q20matrix::get(argv[2])));
+         return 0;
+     }
++    if((cmd=="pin-check"||cmd=="pin-reject")&&argc==3)
++        return q20s480::pin_check(argv[2],cmd=="pin-reject");
+     if(cmd=="probe"&&argc==4) {
+         const std::string_view a=argv[3];
+         q20pool::need(a=="L"||a=="U","shadow_arm");
+         return q20s480::probe(argv[2],a=="L"?q20s480::Arm::L:q20s480::Arm::U);
+     }
+-    throw std::runtime_error("artificial_only: unit | fixture ID | probe ID L/U");
++    throw std::runtime_error("artificial_only: unit | fixture ID | pin-check/reject ID | probe ID L/U");
+ }catch(const std::exception& e){
+     std::cerr<<"Q20S480_FATAL "<<e.what()<<'\n';return 2;
+ }catch(...){
+--- a/run_q20_s480.py
++++ b/run_q20_s480.py
+@@ -105,6 +105,29 @@
+         exclusive(here/"fixture.in",wire)
+         cases[id]=(m0,cap,old)
+     return cases
++
++
++def check_executable_pins(exe,root,cases):
++    rows=[]
++    for id,_,_,_ in ORDER:
++        m,cap,_=cases[id]
++        expected=("Q20S480_PIN_OK "+id+" "+m["old_path"]+" "+
++                  " ".join(str(m[k]) for k in ("prior_q_begin_us","old_score","warm_observed",
++                                              "old_O","old_V","old_fnv","input_fnv"))+"\n").encode()
++        rc,out,diag=command(exe,["pin-check",id],root/id/"probe-pin-check",cap)
++        rows.append({"id":id,"same_pin_as_probe":True,"ok":rc==0 and out==expected and diag==b"",
++                     "old_capsule_sha256":sha(cap),"native_check_sha256":sha(out),"expected_sha256":sha(expected),
++                     "returncode":rc})
++    bad_id="space15"
++    _,cap,_=cases[bad_id]
++    rc,out,diag=command(exe,["pin-reject",bad_id],root/bad_id/"probe-pin-reject",cap)
++    poison={"id":bad_id,"mutated_field":"expected_own_fnv","bit_xor":1,"old_capsule_sha256":sha(cap),
++            "same_pin_as_probe":True,"rejected":rc==2 and out==b"" and diag==b"Q20S480_FATAL old_pin_metadata\n",
++            "returncode":rc,"stderr_sha256":sha(diag)}
++    as_json(root/"native-pin-preflight.json",{"positive":rows,"intentional_rejection":poison,
++                                              "clock_probes_started":0})
++    need(len(rows)==6 and all(r["ok"] for r in rows) and poison["rejected"],
++         "zero-clock native pin preflight failed; do not start any clock probes")
+ 
+ 
+ def one(exe,d,m,id,arm,cap,old):
+@@ -196,6 +219,7 @@
+     need(rc==0 and out==b"" and h==b"Q20S480_UNIT" and bool(sep) and json.loads(rest)==UNIT,
+          "fixed no-clock controls")
+     cases=preflight(exe,a.old_evidence,root)
++    check_executable_pins(exe,root,cases)
+     if a.mode=="run-authorized":bench(exe,root,cases)
+     need(sha(exe.read_bytes())==binsha,"no executable replacement")
+     print(f"{a.mode}: six pinned artificial fixtures; binary {binsha}")

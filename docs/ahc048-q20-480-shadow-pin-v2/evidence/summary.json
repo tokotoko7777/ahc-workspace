@@ -1,0 +1,1711 @@
+{
+  "all_six_shadow_old_bytes_match": true,
+  "all_transports_valid": true,
+  "matched_when_both_raw": true,
+  "official_score": null,
+  "pairs": [
+    {
+      "id": "mono15",
+      "same_joint_candidate": true,
+      "same_old_bytes": true,
+      "transport_ok": true,
+      "two_complete_raws": true
+    },
+    {
+      "id": "space15",
+      "same_joint_candidate": true,
+      "same_old_bytes": true,
+      "transport_ok": true,
+      "two_complete_raws": true
+    },
+    {
+      "id": "cluster15",
+      "same_joint_candidate": true,
+      "same_old_bytes": true,
+      "transport_ok": true,
+      "two_complete_raws": true
+    },
+    {
+      "id": "mono20",
+      "same_joint_candidate": true,
+      "same_old_bytes": true,
+      "transport_ok": true,
+      "two_complete_raws": true
+    },
+    {
+      "id": "space20",
+      "same_joint_candidate": true,
+      "same_old_bytes": true,
+      "transport_ok": true,
+      "two_complete_raws": true
+    },
+    {
+      "id": "cluster20",
+      "same_joint_candidate": true,
+      "same_old_bytes": true,
+      "transport_ok": true,
+      "two_complete_raws": true
+    }
+  ],
+  "rank": null,
+  "rows": [
+    {
+      "arm": "L",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 2000,
+      "candidate_V": 1000,
+      "candidate_math_hi": 1,
+      "candidate_math_lo": 1,
+      "candidate_prefix": 0,
+      "candidate_raw_sha256": "5946b473a710161eaf5ef405d20efcebfbaacaf2c7d92a102c8dfa2747b9dac9",
+      "candidate_wall_count": 0,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_strict_screen",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "mono15",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "a26e85dc0918a48e8f63e6c54f24a9c41c6eaf7657a89dea134bb2058151cd77",
+      "ladder_done": 0,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 2000,
+      "old_V": 1000,
+      "old_expected": 1,
+      "old_family": "integer",
+      "old_hi": null,
+      "old_lo": null,
+      "old_match": false,
+      "old_proof_O": null,
+      "old_proof_V": null,
+      "old_proof_reason": "",
+      "old_proof_state": "not_attempted",
+      "old_seal_sha256": "fa8070b42b6aa44079d861c00b83bab97cb5c29040ad7ee38aa367e95ebfc541",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "95abe6644f18ba0b6c25e4653149ec2d37fed374e9dd488a6261b6ab18e17631",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 64,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 0,
+        "old-proof": 0,
+        "old-score-proof": 0,
+        "output-commit": 3,
+        "physical-render": 81,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5126,
+        "search4": 1,
+        "setup": 2078,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          4,
+          47
+        ],
+        "final-fence": [
+          21301,
+          21301
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          -1,
+          -1
+        ],
+        "proposer": [
+          47,
+          21284
+        ],
+        "seal": [
+          21284,
+          21301
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "search4",
+      "proof_engine": "q20cert-v1",
+      "proof_in_budget": false,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "not_attempted",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 0,
+      "q4_seen": 0,
+      "rank": null,
+      "raw_bytes": 15520,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "none",
+      "wall_us": 21301,
+      "warm_observed": 18
+    },
+    {
+      "arm": "U",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 2000,
+      "candidate_V": 1000,
+      "candidate_math_hi": 1,
+      "candidate_math_lo": 1,
+      "candidate_prefix": 0,
+      "candidate_raw_sha256": "5946b473a710161eaf5ef405d20efcebfbaacaf2c7d92a102c8dfa2747b9dac9",
+      "candidate_wall_count": 0,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_strict_screen",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "mono15",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "a26e85dc0918a48e8f63e6c54f24a9c41c6eaf7657a89dea134bb2058151cd77",
+      "ladder_done": 0,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 2000,
+      "old_V": 1000,
+      "old_expected": 1,
+      "old_family": "integer",
+      "old_hi": null,
+      "old_lo": null,
+      "old_match": false,
+      "old_proof_O": null,
+      "old_proof_V": null,
+      "old_proof_reason": "",
+      "old_proof_state": "not_attempted",
+      "old_seal_sha256": "fa8070b42b6aa44079d861c00b83bab97cb5c29040ad7ee38aa367e95ebfc541",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "95abe6644f18ba0b6c25e4653149ec2d37fed374e9dd488a6261b6ab18e17631",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 64,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 0,
+        "old-proof": 0,
+        "old-score-proof": 0,
+        "output-commit": 3,
+        "physical-render": 81,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5126,
+        "search4": 1,
+        "setup": 2078,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          2,
+          45
+        ],
+        "final-fence": [
+          21238,
+          21239
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          -1,
+          -1
+        ],
+        "proposer": [
+          45,
+          21223
+        ],
+        "seal": [
+          21223,
+          21238
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "search4",
+      "proof_engine": "U-mask-mass",
+      "proof_in_budget": false,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "not_attempted",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 0,
+      "q4_seen": 0,
+      "rank": null,
+      "raw_bytes": 15520,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "none",
+      "wall_us": 21239,
+      "warm_observed": 18
+    },
+    {
+      "arm": "U",
+      "both_hi": 498754,
+      "both_lo": 498754,
+      "candidate_H": 1000,
+      "candidate_O": 17388,
+      "candidate_V": 1007,
+      "candidate_math_hi": 498754,
+      "candidate_math_lo": 498754,
+      "candidate_prefix": 933,
+      "candidate_raw_sha256": "d6377ca68a8509bd43037272debe41d09f5b97dcbfde025558c9fd68f0ddbcd0",
+      "candidate_wall_count": 15381,
+      "cert_H": 1000,
+      "cert_O": 17388,
+      "cert_V": 1007,
+      "comparison": "model_strict",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "space15",
+      "ideal_hi": 498754,
+      "ideal_lo": 498754,
+      "input_sha256": "631b7b0d1a3a9ebce17749a1ad1d0ac09a734e99232f3cc95a3ddde01dc90d7d",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": true,
+      "official_score": null,
+      "old_O": 2296,
+      "old_V": 1285,
+      "old_expected": 835868,
+      "old_family": "integer",
+      "old_hi": 835868,
+      "old_lo": 835868,
+      "old_match": true,
+      "old_proof_O": 2296,
+      "old_proof_V": 1285,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "164fd3312666974279d20fabe57389bd82f2c02f5474d9eb265c84bd9aed1a72",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "f951bbb1c72a316b0fb296f39ad3313e875587cb1f6f88723fe8be598a4eab25",
+      "parsed_hi": 498754,
+      "parsed_lo": 498754,
+      "phase_polls": {
+        "accounts": 264,
+        "compare": 1,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 4426,
+        "old-proof": 1,
+        "old-score-proof": 146,
+        "output-commit": 3,
+        "physical-render": 2457,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5153,
+        "search4": 11404,
+        "setup": 2096,
+        "u-both": 1088,
+        "u-integer": 1113,
+        "u-parsed": 1088,
+        "u-topology": 1136
+      },
+      "phase_us": {
+        "compare": [
+          100213,
+          100215
+        ],
+        "convert": [
+          2,
+          45
+        ],
+        "final-fence": [
+          100215,
+          100216
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          76918,
+          78371
+        ],
+        "proposer": [
+          45,
+          76850
+        ],
+        "seal": [
+          76850,
+          76918
+        ],
+        "u-both": [
+          92569,
+          100213
+        ],
+        "u-integer": [
+          83707,
+          86459
+        ],
+        "u-parsed": [
+          86459,
+          92569
+        ],
+        "u-topology": [
+          78371,
+          83707
+        ]
+      },
+      "producer_q_phase": "physical-render",
+      "proof_engine": "U-mask-mass",
+      "proof_in_budget": true,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "singleton",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 933,
+      "q4_seen": 933,
+      "rank": null,
+      "raw_bytes": 188318,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": true,
+      "stopped_step": "none",
+      "wall_us": 100216,
+      "warm_observed": 18
+    },
+    {
+      "arm": "L",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 17388,
+      "candidate_V": 1007,
+      "candidate_math_hi": 498754,
+      "candidate_math_lo": 498754,
+      "candidate_prefix": 933,
+      "candidate_raw_sha256": "d6377ca68a8509bd43037272debe41d09f5b97dcbfde025558c9fd68f0ddbcd0",
+      "candidate_wall_count": 15381,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_attempted",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "space15",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "631b7b0d1a3a9ebce17749a1ad1d0ac09a734e99232f3cc95a3ddde01dc90d7d",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 2296,
+      "old_V": 1285,
+      "old_expected": 835868,
+      "old_family": "integer",
+      "old_hi": 835868,
+      "old_lo": 835868,
+      "old_match": true,
+      "old_proof_O": 2296,
+      "old_proof_V": 1285,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "164fd3312666974279d20fabe57389bd82f2c02f5474d9eb265c84bd9aed1a72",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "f951bbb1c72a316b0fb296f39ad3313e875587cb1f6f88723fe8be598a4eab25",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 264,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 0,
+        "legacy-new-proof": 1,
+        "new-score-proof": 14,
+        "old-proof": 1,
+        "old-score-proof": 146,
+        "output-commit": 1,
+        "physical-render": 2457,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5153,
+        "search4": 11404,
+        "setup": 2096,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          3,
+          46
+        ],
+        "final-fence": [
+          -1,
+          -1
+        ],
+        "legacy-new-proof": [
+          79308,
+          79741
+        ],
+        "old-proof": [
+          77686,
+          79308
+        ],
+        "proposer": [
+          46,
+          77614
+        ],
+        "seal": [
+          77614,
+          77686
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "physical-render",
+      "proof_engine": "q20cert-v1",
+      "proof_in_budget": false,
+      "proof_phase": "legacy-new-proof",
+      "proof_reason": "score tiny-volume mix undecided",
+      "proof_state": "exception",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 933,
+      "q4_seen": 933,
+      "rank": null,
+      "raw_bytes": 188318,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "legacy-new-proof",
+      "wall_us": 79741,
+      "warm_observed": 18
+    },
+    {
+      "arm": "L",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 12963,
+      "candidate_V": 1006,
+      "candidate_math_hi": 32669,
+      "candidate_math_lo": 32669,
+      "candidate_prefix": 512,
+      "candidate_raw_sha256": "4abf588203e058dfac8b6bad5f5efa2bc5303d5c3b8b1783544e744606f0ab20",
+      "candidate_wall_count": 10957,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_attempted",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "cluster15",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "f7a49b5c9613ff1cc5f0f2573c0e52d6b8a08209905022c2461621eab4510471",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 5539,
+      "old_V": 1004,
+      "old_expected": 33281,
+      "old_family": "dose-moving",
+      "old_hi": 33281,
+      "old_lo": 33281,
+      "old_match": true,
+      "old_proof_O": 5539,
+      "old_proof_V": 1004,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "a8c50203fb7b8c637c0367e305fdc085168edd86a6d60691069250e939b65226",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "8853fe2783f11c12dd3affc46bd2ed191c6f64ada618f07f2f51a796a293d2ae",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 264,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 0,
+        "legacy-new-proof": 1,
+        "new-score-proof": 22,
+        "old-proof": 1,
+        "old-score-proof": 349,
+        "output-commit": 1,
+        "physical-render": 1454,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 6622,
+        "search4": 37272,
+        "setup": 2237,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          4,
+          48
+        ],
+        "final-fence": [
+          -1,
+          -1
+        ],
+        "legacy-new-proof": [
+          145761,
+          146286
+        ],
+        "old-proof": [
+          140831,
+          145761
+        ],
+        "proposer": [
+          48,
+          140676
+        ],
+        "seal": [
+          140676,
+          140831
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "physical-render",
+      "proof_engine": "q20cert-v1",
+      "proof_in_budget": false,
+      "proof_phase": "legacy-new-proof",
+      "proof_reason": "score tiny-volume mix undecided",
+      "proof_state": "exception",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 1000,
+      "q4_seen": 1000,
+      "rank": null,
+      "raw_bytes": 138943,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "legacy-new-proof",
+      "wall_us": 146286,
+      "warm_observed": 18
+    },
+    {
+      "arm": "U",
+      "both_hi": 32669,
+      "both_lo": 32669,
+      "candidate_H": 1000,
+      "candidate_O": 12963,
+      "candidate_V": 1006,
+      "candidate_math_hi": 32669,
+      "candidate_math_lo": 32669,
+      "candidate_prefix": 512,
+      "candidate_raw_sha256": "4abf588203e058dfac8b6bad5f5efa2bc5303d5c3b8b1783544e744606f0ab20",
+      "candidate_wall_count": 10957,
+      "cert_H": 1000,
+      "cert_O": 12963,
+      "cert_V": 1006,
+      "comparison": "model_strict",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "cluster15",
+      "ideal_hi": 32669,
+      "ideal_lo": 32669,
+      "input_sha256": "f7a49b5c9613ff1cc5f0f2573c0e52d6b8a08209905022c2461621eab4510471",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": true,
+      "official_score": null,
+      "old_O": 5539,
+      "old_V": 1004,
+      "old_expected": 33281,
+      "old_family": "dose-moving",
+      "old_hi": 33281,
+      "old_lo": 33281,
+      "old_match": true,
+      "old_proof_O": 5539,
+      "old_proof_V": 1004,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "a8c50203fb7b8c637c0367e305fdc085168edd86a6d60691069250e939b65226",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "8853fe2783f11c12dd3affc46bd2ed191c6f64ada618f07f2f51a796a293d2ae",
+      "parsed_hi": 32669,
+      "parsed_lo": 32669,
+      "phase_polls": {
+        "accounts": 264,
+        "compare": 1,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 3322,
+        "old-proof": 1,
+        "old-score-proof": 349,
+        "output-commit": 3,
+        "physical-render": 1454,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 6622,
+        "search4": 37272,
+        "setup": 2237,
+        "u-both": 812,
+        "u-integer": 837,
+        "u-parsed": 812,
+        "u-topology": 860
+      },
+      "phase_us": {
+        "compare": [
+          150341,
+          150342
+        ],
+        "convert": [
+          2,
+          43
+        ],
+        "final-fence": [
+          150342,
+          150343
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          129000,
+          133949
+        ],
+        "proposer": [
+          43,
+          128926
+        ],
+        "seal": [
+          128926,
+          129000
+        ],
+        "u-both": [
+          145584,
+          150341
+        ],
+        "u-integer": [
+          137884,
+          140639
+        ],
+        "u-parsed": [
+          140639,
+          145584
+        ],
+        "u-topology": [
+          133949,
+          137884
+        ]
+      },
+      "producer_q_phase": "physical-render",
+      "proof_engine": "U-mask-mass",
+      "proof_in_budget": true,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "singleton",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 1000,
+      "q4_seen": 1000,
+      "rank": null,
+      "raw_bytes": 138943,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": true,
+      "stopped_step": "none",
+      "wall_us": 150343,
+      "warm_observed": 18
+    },
+    {
+      "arm": "U",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 2000,
+      "candidate_V": 1000,
+      "candidate_math_hi": 1,
+      "candidate_math_lo": 1,
+      "candidate_prefix": 0,
+      "candidate_raw_sha256": "5946b473a710161eaf5ef405d20efcebfbaacaf2c7d92a102c8dfa2747b9dac9",
+      "candidate_wall_count": 0,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_strict_screen",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "mono20",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "e6df4c4f47f4d0664e940309f82b79a3be7a5f17b75a5c5fa37fa8af61bbdefe",
+      "ladder_done": 0,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 2000,
+      "old_V": 1000,
+      "old_expected": 1,
+      "old_family": "integer",
+      "old_hi": null,
+      "old_lo": null,
+      "old_match": false,
+      "old_proof_O": null,
+      "old_proof_V": null,
+      "old_proof_reason": "",
+      "old_proof_state": "not_attempted",
+      "old_seal_sha256": "5071b366168914844224a00f77cb8912d0e5b28485fc3399643d450491ce0205",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "95abe6644f18ba0b6c25e4653149ec2d37fed374e9dd488a6261b6ab18e17631",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 64,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 0,
+        "old-proof": 0,
+        "old-score-proof": 0,
+        "output-commit": 3,
+        "physical-render": 81,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5126,
+        "search4": 1,
+        "setup": 3934,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          3,
+          48
+        ],
+        "final-fence": [
+          47313,
+          47314
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          -1,
+          -1
+        ],
+        "proposer": [
+          48,
+          47297
+        ],
+        "seal": [
+          47297,
+          47313
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "search4",
+      "proof_engine": "U-mask-mass",
+      "proof_in_budget": false,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "not_attempted",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 0,
+      "q4_seen": 0,
+      "rank": null,
+      "raw_bytes": 15520,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "none",
+      "wall_us": 47314,
+      "warm_observed": 9
+    },
+    {
+      "arm": "L",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 2000,
+      "candidate_V": 1000,
+      "candidate_math_hi": 1,
+      "candidate_math_lo": 1,
+      "candidate_prefix": 0,
+      "candidate_raw_sha256": "5946b473a710161eaf5ef405d20efcebfbaacaf2c7d92a102c8dfa2747b9dac9",
+      "candidate_wall_count": 0,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_strict_screen",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "mono20",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "e6df4c4f47f4d0664e940309f82b79a3be7a5f17b75a5c5fa37fa8af61bbdefe",
+      "ladder_done": 0,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 2000,
+      "old_V": 1000,
+      "old_expected": 1,
+      "old_family": "integer",
+      "old_hi": null,
+      "old_lo": null,
+      "old_match": false,
+      "old_proof_O": null,
+      "old_proof_V": null,
+      "old_proof_reason": "",
+      "old_proof_state": "not_attempted",
+      "old_seal_sha256": "5071b366168914844224a00f77cb8912d0e5b28485fc3399643d450491ce0205",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "95abe6644f18ba0b6c25e4653149ec2d37fed374e9dd488a6261b6ab18e17631",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 64,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 0,
+        "old-proof": 0,
+        "old-score-proof": 0,
+        "output-commit": 3,
+        "physical-render": 81,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5126,
+        "search4": 1,
+        "setup": 3934,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          3,
+          46
+        ],
+        "final-fence": [
+          47241,
+          47242
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          -1,
+          -1
+        ],
+        "proposer": [
+          46,
+          47224
+        ],
+        "seal": [
+          47224,
+          47241
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "search4",
+      "proof_engine": "q20cert-v1",
+      "proof_in_budget": false,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "not_attempted",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 0,
+      "q4_seen": 0,
+      "rank": null,
+      "raw_bytes": 15520,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "none",
+      "wall_us": 47242,
+      "warm_observed": 9
+    },
+    {
+      "arm": "L",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 17353,
+      "candidate_V": 1012,
+      "candidate_math_hi": 420452,
+      "candidate_math_lo": 420452,
+      "candidate_prefix": 950,
+      "candidate_raw_sha256": "c6efca8a6e82ae1f1606e360b6da6c8ec788af5a7175dc900f2202c84fab554c",
+      "candidate_wall_count": 15341,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_attempted",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "space20",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "58e4e0aff88ed3c1c9fe007caed84c6e55771e9a4043366b90105c98776b4982",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 8782,
+      "old_V": 1008,
+      "old_expected": 702912,
+      "old_family": "dose-moving",
+      "old_hi": 702912,
+      "old_lo": 702912,
+      "old_match": true,
+      "old_proof_O": 8782,
+      "old_proof_V": 1008,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "4b20c08595cf5a6ec342ba287d8219569365e2803c13862ad0ffebace14350a9",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "c5c4b88443e8f691e9ee3578d1ea2c048295345e1ff3f48aa8f8de8f05e0428d",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 453,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 0,
+        "legacy-new-proof": 1,
+        "new-score-proof": 19,
+        "old-proof": 1,
+        "old-score-proof": 552,
+        "output-commit": 1,
+        "physical-render": 4290,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5374,
+        "search4": 10668,
+        "setup": 4272,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          3,
+          48
+        ],
+        "final-fence": [
+          -1,
+          -1
+        ],
+        "legacy-new-proof": [
+          135754,
+          136255
+        ],
+        "old-proof": [
+          127682,
+          135754
+        ],
+        "proposer": [
+          48,
+          127609
+        ],
+        "seal": [
+          127609,
+          127682
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "physical-render",
+      "proof_engine": "q20cert-v1",
+      "proof_in_budget": false,
+      "proof_phase": "legacy-new-proof",
+      "proof_reason": "score tiny-volume mix undecided",
+      "proof_state": "exception",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 950,
+      "q4_seen": 950,
+      "rank": null,
+      "raw_bytes": 195027,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "legacy-new-proof",
+      "wall_us": 136255,
+      "warm_observed": 18
+    },
+    {
+      "arm": "U",
+      "both_hi": 420452,
+      "both_lo": 420452,
+      "candidate_H": 1000,
+      "candidate_O": 17353,
+      "candidate_V": 1012,
+      "candidate_math_hi": 420452,
+      "candidate_math_lo": 420452,
+      "candidate_prefix": 950,
+      "candidate_raw_sha256": "c6efca8a6e82ae1f1606e360b6da6c8ec788af5a7175dc900f2202c84fab554c",
+      "candidate_wall_count": 15341,
+      "cert_H": 1000,
+      "cert_O": 17353,
+      "cert_V": 1012,
+      "comparison": "model_strict",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "space20",
+      "ideal_hi": 420452,
+      "ideal_lo": 420452,
+      "input_sha256": "58e4e0aff88ed3c1c9fe007caed84c6e55771e9a4043366b90105c98776b4982",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": true,
+      "official_score": null,
+      "old_O": 8782,
+      "old_V": 1008,
+      "old_expected": 702912,
+      "old_family": "dose-moving",
+      "old_hi": 702912,
+      "old_lo": 702912,
+      "old_match": true,
+      "old_proof_O": 8782,
+      "old_proof_V": 1008,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "4b20c08595cf5a6ec342ba287d8219569365e2803c13862ad0ffebace14350a9",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "c5c4b88443e8f691e9ee3578d1ea2c048295345e1ff3f48aa8f8de8f05e0428d",
+      "parsed_hi": 420452,
+      "parsed_lo": 420452,
+      "phase_polls": {
+        "accounts": 453,
+        "compare": 1,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 4418,
+        "old-proof": 1,
+        "old-score-proof": 552,
+        "output-commit": 3,
+        "physical-render": 4290,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 5374,
+        "search4": 10668,
+        "setup": 4272,
+        "u-both": 1086,
+        "u-integer": 1111,
+        "u-parsed": 1086,
+        "u-topology": 1134
+      },
+      "phase_us": {
+        "compare": [
+          156518,
+          156519
+        ],
+        "convert": [
+          3,
+          47
+        ],
+        "final-fence": [
+          156519,
+          156520
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          127531,
+          135526
+        ],
+        "proposer": [
+          47,
+          127458
+        ],
+        "seal": [
+          127458,
+          127531
+        ],
+        "u-both": [
+          150046,
+          156518
+        ],
+        "u-integer": [
+          140897,
+          144024
+        ],
+        "u-parsed": [
+          144024,
+          150046
+        ],
+        "u-topology": [
+          135526,
+          140897
+        ]
+      },
+      "producer_q_phase": "physical-render",
+      "proof_engine": "U-mask-mass",
+      "proof_in_budget": true,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "singleton",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 950,
+      "q4_seen": 950,
+      "rank": null,
+      "raw_bytes": 195027,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": true,
+      "stopped_step": "none",
+      "wall_us": 156520,
+      "warm_observed": 18
+    },
+    {
+      "arm": "U",
+      "both_hi": 30504,
+      "both_lo": 30504,
+      "candidate_H": 1000,
+      "candidate_O": 13178,
+      "candidate_V": 1006,
+      "candidate_math_hi": 30504,
+      "candidate_math_lo": 30504,
+      "candidate_prefix": 512,
+      "candidate_raw_sha256": "c0a310f8e7b86055c800a0a842eef9e6cda5de5f965eb9c390a7cce1c9b22d09",
+      "candidate_wall_count": 11172,
+      "cert_H": 1000,
+      "cert_O": 13178,
+      "cert_V": 1006,
+      "comparison": "model_strict",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "cluster20",
+      "ideal_hi": 30504,
+      "ideal_lo": 30504,
+      "input_sha256": "1060834b90dfb86ecc9d9e5d739136cd3983e8a2382a03e177e3306c8e69f91c",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": true,
+      "official_score": null,
+      "old_O": 5811,
+      "old_V": 1008,
+      "old_expected": 31521,
+      "old_family": "dose-moving",
+      "old_hi": 31521,
+      "old_lo": 31521,
+      "old_match": true,
+      "old_proof_O": 5811,
+      "old_proof_V": 1008,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "fc4fd2ab3198ac9d139b0bf250aa2d5bfdcd9ea2ad0960665fce30d7518ffd80",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "9ec9f5a2e780f8d023834ed032c0ed3ed2f0a4b16f40461c32f6a7efcb13794f",
+      "parsed_hi": 30504,
+      "parsed_lo": 30504,
+      "phase_polls": {
+        "accounts": 201,
+        "compare": 1,
+        "convert": 1,
+        "final-fence": 2,
+        "legacy-new-proof": 0,
+        "new-score-proof": 3374,
+        "old-proof": 1,
+        "old-score-proof": 367,
+        "output-commit": 3,
+        "physical-render": 973,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 6949,
+        "search4": 47036,
+        "setup": 4541,
+        "u-both": 825,
+        "u-integer": 850,
+        "u-parsed": 825,
+        "u-topology": 873
+      },
+      "phase_us": {
+        "compare": [
+          212867,
+          212868
+        ],
+        "convert": [
+          3,
+          47
+        ],
+        "final-fence": [
+          212868,
+          212869
+        ],
+        "legacy-new-proof": [
+          -1,
+          -1
+        ],
+        "old-proof": [
+          190886,
+          196571
+        ],
+        "proposer": [
+          47,
+          190795
+        ],
+        "seal": [
+          190795,
+          190886
+        ],
+        "u-both": [
+          208069,
+          212867
+        ],
+        "u-integer": [
+          200714,
+          203267
+        ],
+        "u-parsed": [
+          203267,
+          208069
+        ],
+        "u-topology": [
+          196571,
+          200714
+        ]
+      },
+      "producer_q_phase": "accounts",
+      "proof_engine": "U-mask-mass",
+      "proof_in_budget": true,
+      "proof_phase": "final-fence",
+      "proof_reason": "",
+      "proof_state": "singleton",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 1000,
+      "q4_seen": 1000,
+      "rank": null,
+      "raw_bytes": 145939,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": true,
+      "stopped_step": "none",
+      "wall_us": 212869,
+      "warm_observed": 18
+    },
+    {
+      "arm": "L",
+      "both_hi": null,
+      "both_lo": null,
+      "candidate_H": 1000,
+      "candidate_O": 13178,
+      "candidate_V": 1006,
+      "candidate_math_hi": 30504,
+      "candidate_math_lo": 30504,
+      "candidate_prefix": 512,
+      "candidate_raw_sha256": "c0a310f8e7b86055c800a0a842eef9e6cda5de5f965eb9c390a7cce1c9b22d09",
+      "candidate_wall_count": 11172,
+      "cert_H": null,
+      "cert_O": null,
+      "cert_V": null,
+      "comparison": "not_attempted",
+      "cut_us": 480000,
+      "deadline_late": false,
+      "deadline_overrun_us": 0,
+      "external_error": null,
+      "final_reason": "",
+      "full_recipe_search": true,
+      "id": "cluster20",
+      "ideal_hi": null,
+      "ideal_lo": null,
+      "input_sha256": "1060834b90dfb86ecc9d9e5d739136cd3983e8a2382a03e177e3306c8e69f91c",
+      "ladder_done": 11,
+      "legacy_new_hi": null,
+      "legacy_new_lo": null,
+      "legality": null,
+      "official_score": null,
+      "old_O": 5811,
+      "old_V": 1008,
+      "old_expected": 31521,
+      "old_family": "dose-moving",
+      "old_hi": 31521,
+      "old_lo": 31521,
+      "old_match": true,
+      "old_proof_O": 5811,
+      "old_proof_V": 1008,
+      "old_proof_reason": "",
+      "old_proof_state": "returned",
+      "old_seal_sha256": "fc4fd2ab3198ac9d139b0bf250aa2d5bfdcd9ea2ad0960665fce30d7518ffd80",
+      "old_stdout_agrees": true,
+      "old_stdout_sha256": "9ec9f5a2e780f8d023834ed032c0ed3ed2f0a4b16f40461c32f6a7efcb13794f",
+      "parsed_hi": null,
+      "parsed_lo": null,
+      "phase_polls": {
+        "accounts": 201,
+        "compare": 0,
+        "convert": 1,
+        "final-fence": 0,
+        "legacy-new-proof": 1,
+        "new-score-proof": 16,
+        "old-proof": 1,
+        "old-score-proof": 367,
+        "output-commit": 1,
+        "physical-render": 973,
+        "proposer": 1,
+        "seal": 1,
+        "search3": 6949,
+        "search4": 47036,
+        "setup": 4541,
+        "u-both": 0,
+        "u-integer": 0,
+        "u-parsed": 0,
+        "u-topology": 0
+      },
+      "phase_us": {
+        "compare": [
+          -1,
+          -1
+        ],
+        "convert": [
+          4,
+          47
+        ],
+        "final-fence": [
+          -1,
+          -1
+        ],
+        "legacy-new-proof": [
+          183582,
+          184050
+        ],
+        "old-proof": [
+          178294,
+          183582
+        ],
+        "proposer": [
+          47,
+          178204
+        ],
+        "seal": [
+          178204,
+          178294
+        ],
+        "u-both": [
+          -1,
+          -1
+        ],
+        "u-integer": [
+          -1,
+          -1
+        ],
+        "u-parsed": [
+          -1,
+          -1
+        ],
+        "u-topology": [
+          -1,
+          -1
+        ]
+      },
+      "producer_q_phase": "accounts",
+      "proof_engine": "q20cert-v1",
+      "proof_in_budget": false,
+      "proof_phase": "legacy-new-proof",
+      "proof_reason": "score tiny-volume mix undecided",
+      "proof_state": "exception",
+      "proposer_reason": "",
+      "proposer_state": "complete",
+      "q3_count": 1000,
+      "q4_expected": 1000,
+      "q4_seen": 1000,
+      "rank": null,
+      "raw_bytes": 145939,
+      "raw_complete": true,
+      "raw_in_budget": true,
+      "raw_late": false,
+      "raw_store_status": "saved",
+      "selected": false,
+      "source_build_pinned": false,
+      "source_model_strict": false,
+      "stopped_step": "legacy-new-proof",
+      "wall_us": 184050,
+      "warm_observed": 18
+    }
+  ],
+  "selected": false,
+  "source_build_pinned": false
+}
