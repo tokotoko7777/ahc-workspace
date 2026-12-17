@@ -1,0 +1,58 @@
+edition	new-synthetic-Cpp-meter-v1	diamond_closed	offset_slots	0:1:1;	END
+scan_start	1	raw	-1	-1	0b6a5d9a2363c49c	END
+scan_finish	1	raw	-1	-1	1	END
+draft	raw	0:1:1;2:3:1;	1,1,2	0b6a5d9a2363c49c	1	uncommitted	END
+scan_start	2	repair_base	0	-1	0b6a5d9a2363c49c	END
+scan_finish	2	repair_base	0	-1	1	END
+scan_start	3	repair_slot	0	0	58b0a2f6e1313df7	END
+scan_finish	3	repair_slot	0	0	0	END
+rollback	repair_slot	0	0	active	complete	0:1:1;2:3:1;|1,1,2|0,30,0,6,	2:3:1;|2,1,2|0,0,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+scan_start	4	repair_slot	0	1	87be3f3de0550516	END
+scan_finish	4	repair_slot	0	1	0	END
+rollback	repair_slot	0	1	active	complete	0:1:1;2:3:1;|1,1,2|0,30,0,6,	0:1:1;|1,2,2|0,30,0,0,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+scan_start	5	repair_slot	0	2	0b6a5d9a2363c49c	END
+scan_finish	5	repair_slot	0	2	1	END
+rollback	repair_slot	0	2	padding	complete	0:1:1;2:3:1;|1,1,2|0,30,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+scan_start	6	repair_base	1	-1	58b0a2f6e1313df7	END
+scan_finish	6	repair_base	1	-1	0	END
+scan_start	7	repair_slot	1	0	58b0a2f6e1313df7	END
+scan_finish	7	repair_slot	1	0	0	END
+rollback	repair_slot	1	0	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	8	repair_slot	1	1	58b0a2f6e1313df7	END
+scan_finish	8	repair_slot	1	1	0	END
+rollback	repair_slot	1	1	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	9	repair_slot	1	2	58b0a2f6e1313df7	END
+scan_finish	9	repair_slot	1	2	0	END
+rollback	repair_slot	1	2	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	10	post_repair	-1	-1	58b0a2f6e1313df7	END
+scan_finish	10	post_repair	-1	-1	0	END
+draft	after_repair	2:3:1;	2,1,2	58b0a2f6e1313df7	0	uncommitted	END
+fill_pass	0	END
+scan_start	11	fill_slot	0	0	0b6a5d9a2363c49c	END
+scan_finish	11	fill_slot	0	0	1	END
+rollback	fill_slot	0	0	active	complete	2:3:1;|2,1,2|0,0,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	12	fill_slot	0	0	c38cbd2a0ce3c1b8	END
+scan_finish	12	fill_slot	0	0	0	END
+rollback	fill_slot	0	1	active	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	13	fill_slot	0	2	48acbc5384e62d7e	END
+scan_finish	13	fill_slot	0	2	0	END
+rollback	fill_slot	0	2	active	complete	2:3:1;|2,1,2|0,0,0,6,	1:2:1;2:3:1;|1,1,2|0,0,30,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	14	fill_slot	0	3	58b0a2f6e1313df7	END
+scan_finish	14	fill_slot	0	3	0	END
+rollback	fill_slot	0	3	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+fill_pass	1	END
+scan_start	15	fill_slot	1	0	c38cbd2a0ce3c1b8	END
+scan_finish	15	fill_slot	1	0	0	END
+rollback	fill_slot	1	0	padding	complete	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	END
+scan_start	16	fill_slot	1	1	c38cbd2a0ce3c1b8	END
+scan_finish	16	fill_slot	1	1	0	END
+rollback	fill_slot	1	1	padding	complete	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	END
+scan_start	17	fill_slot	1	2	f5291d5920f33b93	END
+scan_finish	17	fill_slot	1	2	0	END
+rollback	fill_slot	1	2	active	complete	2:3:1;4:1:4;|2,1,1|0,112,0,6,	1:2:1;2:3:1;4:1:4;|1,1,1|0,112,30,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	END
+scan_start	18	fill_slot	1	3	c38cbd2a0ce3c1b8	END
+scan_finish	18	fill_slot	1	3	0	END
+rollback	fill_slot	1	3	padding	complete	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	2:3:1;4:1:4;|2,1,1|0,112,0,6,	END
+draft	after_fill	1:2:1;2:3:1;4:1:4;	1,1,1	f5291d5920f33b93	0	uncommitted	END
+independent_validation	0	0	1:2:1;2:3:1;4:1:4;	1,1,1	END
+refusal	proposal coordinate duplicate or missing	0:1:1;	END

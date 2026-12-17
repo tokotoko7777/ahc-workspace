@@ -1,0 +1,9 @@
+edition	new-synthetic-Cpp-meter-v1	diamond_closed	cut_repair	0:1:1;	END
+scan_start	1	raw	-1	-1	0b6a5d9a2363c49c	END
+scan_finish	1	raw	-1	-1	1	END
+draft	raw	0:1:1;2:3:1;	1,1,2	0b6a5d9a2363c49c	1	uncommitted	END
+scan_start	2	repair_base	0	-1	0b6a5d9a2363c49c	END
+scan_finish	2	repair_base	0	-1	1	END
+scan_start	3	repair_slot	0	0	58b0a2f6e1313df7	END
+rollback	repair_slot	0	0	active	cut	0:1:1;2:3:1;|1,1,2|0,30,0,6,	2:3:1;|2,1,2|0,0,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+refusal	intentional in-scan stop; no completion	0:1:1;	END

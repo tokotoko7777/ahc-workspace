@@ -1,0 +1,20 @@
+--- probe_meter_cpp.cpp	2026-12-17 21:40:53.100368039 +0900
++++ probe_meter_cpp_after_rename.cpp	2026-12-17 21:42:47.531271111 +0900
+@@ -209,7 +209,7 @@
+     }
+ };
+ struct AbortProbe {};
+-static U span(const Fixture& g,U open) {
++static U reachable_mask(const Fixture& g,U open) {
+     U seen=open&bit(g.root),q=seen;
+     while(q) {
+         const int u=countr_zero(q);
+@@ -231,7 +231,7 @@
+             if(q.p==d+1) wanted.push_back({d,0,q.v,q.id});
+             if(t.d==d) wanted.push_back({d,1,q.v,q.id});
+         }
+-        const U reach=span(f,(bit(f.n())-1)^blocked);
++        const U reach=reachable_mask(f,(bit(f.n())-1)^blocked);
+         for(auto x:wanted) if(!(reach&bit(x.v))) r.denied.push_back(x);
+         if(cut_after_phase&&d==1) throw AbortProbe{};
+     }

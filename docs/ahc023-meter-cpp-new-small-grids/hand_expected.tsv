@@ -1,0 +1,5 @@
+case	raw_missed	focus_phase	focus_cell	focus_missed	expected_scan_calls	repair_plan	fill_plan
+diamond_closed	1	2	3	1	18	2:3:1;	1:2:1;2:3:1;4:1:4;
+diamond_open	0	2	3	0	18	0:1:1;2:3:1;	0:1:1;2:3:1;
+perimeter_closed	2	2	3	2	24	2:4:2;4:3:1;6:3:3;	2:4:2;4:3:1;6:3:3;8:1:5;
+perimeter_open	0	2	3	0	24	0:1:1;2:4:2;4:3:1;6:3:3;	0:1:1;2:4:2;4:3:1;6:3:3;8:1:5;

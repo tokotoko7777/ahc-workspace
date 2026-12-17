@@ -1,0 +1,9 @@
+edition	new-synthetic-Cpp-meter-v1	perimeter_closed	cut_repair	0:1:1;	END
+scan_start	1	raw	-1	-1	6aa2caee7e391587	END
+scan_finish	1	raw	-1	-1	2	END
+draft	raw	0:1:1;2:4:2;4:3:1;6:3:3;	1,1,1,1,2	6aa2caee7e391587	2	uncommitted	END
+scan_start	2	repair_base	0	-1	6aa2caee7e391587	END
+scan_finish	2	repair_base	0	-1	2	END
+scan_start	3	repair_slot	0	0	2b0f3ab17a44def6	END
+rollback	repair_slot	0	0	active	cut	0:1:1;2:4:2;4:3:1;6:3:3;|1,1,1,1,2|0,30,0,126,60,0,	2:4:2;4:3:1;6:3:3;|2,1,1,1,2|0,0,0,126,60,0,	0:1:1;2:4:2;4:3:1;6:3:3;|1,1,1,1,2|0,30,0,126,60,0,	END
+refusal	intentional in-scan stop; no completion	0:1:1;	END

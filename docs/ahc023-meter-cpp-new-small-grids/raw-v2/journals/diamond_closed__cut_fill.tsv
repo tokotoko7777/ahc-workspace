@@ -1,0 +1,33 @@
+edition	new-synthetic-Cpp-meter-v1	diamond_closed	cut_fill	0:1:1;	END
+scan_start	1	raw	-1	-1	0b6a5d9a2363c49c	END
+scan_finish	1	raw	-1	-1	1	END
+draft	raw	0:1:1;2:3:1;	1,1,2	0b6a5d9a2363c49c	1	uncommitted	END
+scan_start	2	repair_base	0	-1	0b6a5d9a2363c49c	END
+scan_finish	2	repair_base	0	-1	1	END
+scan_start	3	repair_slot	0	0	58b0a2f6e1313df7	END
+scan_finish	3	repair_slot	0	0	0	END
+rollback	repair_slot	0	0	active	complete	0:1:1;2:3:1;|1,1,2|0,30,0,6,	2:3:1;|2,1,2|0,0,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+scan_start	4	repair_slot	0	1	87be3f3de0550516	END
+scan_finish	4	repair_slot	0	1	0	END
+rollback	repair_slot	0	1	active	complete	0:1:1;2:3:1;|1,1,2|0,30,0,6,	0:1:1;|1,2,2|0,30,0,0,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+scan_start	5	repair_slot	0	2	0b6a5d9a2363c49c	END
+scan_finish	5	repair_slot	0	2	1	END
+rollback	repair_slot	0	2	padding	complete	0:1:1;2:3:1;|1,1,2|0,30,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	END
+scan_start	6	repair_base	1	-1	58b0a2f6e1313df7	END
+scan_finish	6	repair_base	1	-1	0	END
+scan_start	7	repair_slot	1	0	58b0a2f6e1313df7	END
+scan_finish	7	repair_slot	1	0	0	END
+rollback	repair_slot	1	0	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	8	repair_slot	1	1	58b0a2f6e1313df7	END
+scan_finish	8	repair_slot	1	1	0	END
+rollback	repair_slot	1	1	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	9	repair_slot	1	2	58b0a2f6e1313df7	END
+scan_finish	9	repair_slot	1	2	0	END
+rollback	repair_slot	1	2	padding	complete	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+scan_start	10	post_repair	-1	-1	58b0a2f6e1313df7	END
+scan_finish	10	post_repair	-1	-1	0	END
+draft	after_repair	2:3:1;	2,1,2	58b0a2f6e1313df7	0	uncommitted	END
+fill_pass	0	END
+scan_start	11	fill_slot	0	0	0b6a5d9a2363c49c	END
+rollback	fill_slot	0	0	active	cut	2:3:1;|2,1,2|0,0,0,6,	0:1:1;2:3:1;|1,1,2|0,30,0,6,	2:3:1;|2,1,2|0,0,0,6,	END
+refusal	intentional in-scan stop; no completion	0:1:1;	END

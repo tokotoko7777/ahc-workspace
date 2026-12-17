@@ -1,0 +1,18 @@
+probe_meter_cpp.cpp: In function ‘Report inspect_actual(const State&, bool)’:
+probe_meter_cpp.cpp:234:23: error: reference to ‘span’ is ambiguous
+  234 |         const U reach=span(f,(bit(f.n())-1)^blocked);
+      |                       ^~~~
+In file included from /usr/include/c++/14/format:49,
+                 from /usr/include/c++/14/ostream:43,
+                 from /usr/include/c++/14/bits/unique_ptr.h:43,
+                 from /usr/include/c++/14/memory:78,
+                 from /usr/include/x86_64-linux-gnu/c++/14/bits/stdc++.h:56,
+                 from probe_meter_cpp.cpp:2:
+/usr/include/c++/14/span:54:11: note: candidates are: ‘template<class _Type, long unsigned int _Extent> class std::span’
+   54 |     class span;
+      |           ^~~~
+probe_meter_cpp.cpp:212:10: note:                 ‘U span(const Fixture&, U)’
+  212 | static U span(const Fixture& g,U open) {
+      |          ^~~~
+probe_meter_cpp.cpp: At global scope:
+probe_meter_cpp.cpp:212:10: warning: ‘U span(const Fixture&, U)’ defined but not used [-Wunused-function]

@@ -1,0 +1,296 @@
+{
+  "totals": {
+    "durable_drafts": 72,
+    "commit": 4,
+    "active_rollbacks": 110,
+    "rollbacks": 380,
+    "rejected_but_saved": 24,
+    "equal_total_offset": 4,
+    "duplicate_actual_id": 4,
+    "incomplete_calls": 8,
+    "active_cut_rollbacks": 4,
+    "torn_preserves_drafts": 4
+  },
+  "details": [
+    {
+      "case": "diamond_closed",
+      "mode": "normal",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "1:2:1;2:3:1;4:1:4;",
+      "successful": true,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_closed",
+      "mode": "double_count",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_closed",
+      "mode": "offset_slots",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_closed",
+      "mode": "ticket_collision",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_closed",
+      "mode": "cut_repair",
+      "calls": 3,
+      "completed": 2,
+      "saved_drafts": 1,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 1
+    },
+    {
+      "case": "diamond_closed",
+      "mode": "cut_fill",
+      "calls": 11,
+      "completed": 10,
+      "saved_drafts": 2,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 7
+    },
+    {
+      "case": "diamond_closed",
+      "mode": "torn_guard",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_open",
+      "mode": "normal",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;2:3:1;",
+      "successful": true,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_open",
+      "mode": "double_count",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_open",
+      "mode": "offset_slots",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_open",
+      "mode": "ticket_collision",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "diamond_open",
+      "mode": "cut_repair",
+      "calls": 3,
+      "completed": 2,
+      "saved_drafts": 1,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 1
+    },
+    {
+      "case": "diamond_open",
+      "mode": "cut_fill",
+      "calls": 11,
+      "completed": 10,
+      "saved_drafts": 2,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 7
+    },
+    {
+      "case": "diamond_open",
+      "mode": "torn_guard",
+      "calls": 18,
+      "completed": 18,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 14
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "normal",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "2:4:2;4:3:1;6:3:3;8:1:5;",
+      "successful": true,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "double_count",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "offset_slots",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "ticket_collision",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "cut_repair",
+      "calls": 3,
+      "completed": 2,
+      "saved_drafts": 1,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 1
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "cut_fill",
+      "calls": 15,
+      "completed": 14,
+      "saved_drafts": 2,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 11
+    },
+    {
+      "case": "perimeter_closed",
+      "mode": "torn_guard",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "normal",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;2:4:2;4:3:1;6:3:3;8:1:5;",
+      "successful": true,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "double_count",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "offset_slots",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "ticket_collision",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "cut_repair",
+      "calls": 3,
+      "completed": 2,
+      "saved_drafts": 1,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 1
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "cut_fill",
+      "calls": 15,
+      "completed": 14,
+      "saved_drafts": 2,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 11
+    },
+    {
+      "case": "perimeter_open",
+      "mode": "torn_guard",
+      "calls": 24,
+      "completed": 24,
+      "saved_drafts": 3,
+      "returned": "0:1:1;",
+      "successful": false,
+      "rolled_back": 20
+    }
+  ]
+}
