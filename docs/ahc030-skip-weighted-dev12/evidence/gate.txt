@@ -1,0 +1,18 @@
+all
+strong	1307217379	1297	46	10.217379	0	1.625504	9.999776	0	0	0
+skip	1318217379	1308	46	10.217379	0	1.559453	9.783832	88	0	0
+weighted-shadow	1302394070	1292	46	10.39407	0	1.667754	9.867026	87	62	61
+weighted	1282761540	1269	52	13.761539	0	1.555664	9.523263	75	46	40
+natural
+strong	312083486	303	43	9.083486	0	1.603937	2.535366	0	0	0
+skip	323083486	314	43	9.083486	0	1.559453	2.602301	6	0	0
+weighted-shadow	312260177	303	43	9.260176	0	1.560472	2.549722	10	7	7
+weighted	315906099	306	41	9.906098	0	1.555664	2.469656	9	7	6
+stress
+strong	995133893	994	3	1.133893	0	1.625504	7.46441	0	0	0
+skip	995133893	994	3	1.133893	0	1.533463	7.181531	82	0	0
+weighted-shadow	990133893	989	3	1.133893	0	1.667754	7.317304	77	55	54
+weighted	966855441	963	11	3.855441	0	1.494181	7.053607	66	39	34
+proof_only {"score_delta": 11000000, "elapsed_delta": -0.24773656399999988, "faster_cases": 6, "same_actions": 11}
+weighted {"strong": {"gain": 24455839, "sum_excluding_best": 18875, "no_wrong_gain": 24455839, "best_gain": 24436964, "best_case": ["skip-high12", "0002", "16643242880388774404"], "wins": 3, "ties": 3, "losses": 6, "max_regression": 0.05643181496694064, "identical_actions": 3}, "skip": {"gain": 35455839, "sum_excluding_best": 11018875, "no_wrong_gain": 35455839, "best_gain": 24436964, "best_case": ["skip-high12", "0002", "16643242880388774404"], "wins": 4, "ties": 3, "losses": 5, "max_regression": 0.05643181496694064, "identical_actions": 3}, "weighted-shadow": {"gain": 19632530, "sum_excluding_best": -4804434, "no_wrong_gain": 19632530, "best_gain": 24436964, "best_case": ["skip-high12", "0002", "16643242880388774404"], "wins": 4, "ties": 2, "losses": 6, "max_regression": 0.05643181496694064, "identical_actions": 2}}
+gate {"independent_and_time": true, "beats_strong_skip_shadow": true, "largest_improvement_removed": false, "ignoring_wrong_guess_fees": true, "natural_and_stress_not_worse": true, "max_regression_15p": true, "declared_changes_two_cases": true} pass False
