@@ -1,0 +1,28 @@
+{
+  "protocol": "ahc045-observe-natural12-v1",
+  "status": "NOT_ISSUED_NOT_GENERATED_NOT_RUN",
+  "panel_size": 12,
+  "panel_kind": "official-generator outputs, unconditional; no metadata retention filter",
+  "prior_seed_exclusion_required": true,
+  "issuance": {
+    "extraction": "first 8 bytes of SHA-256(domain ASCII || index uint64 big endian), unsigned big endian",
+    "domain_ascii": "20261217-AHC045-natural12-observer-v1",
+    "index_min": 0,
+    "index_max_inclusive": 63,
+    "skip": [
+      "any known prior seed",
+      "duplicate seed within issued list"
+    ],
+    "selection": "first 12 eligible seed integers in index order; no metadata-based resampling",
+    "shortage": "stop before official generation"
+  },
+  "generator_sha256": "04fd39228e33fe273d45b5e2978b9b1073d61459f493e51a8dd211a6d3677dcd",
+  "baseline_source_sha256": "6f5e8ce44d5d88474de6b424514e6709e328abf8e949ad6df9157781933be5db",
+  "observer_manifest_sha256": "9fe257e8975ffe70817c5e651eab8915c9627436af6f946fc2d1376d4aff8d6b",
+  "synthetic_evidence_manifest_sha256": "65289f392250d8501ddc87b9d11e38fd76fa9906d64064b20a09e82ddf5d326e",
+  "reference_clock_if_approved": "same deterministic counter clock as synthetic QA, not production timing",
+  "observer_response_policy_if_approved": "prefix replay from reference only; no oracle response on mismatch",
+  "production_clock": false,
+  "scoring": false,
+  "formal_data": false
+}

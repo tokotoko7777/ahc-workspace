@@ -1,0 +1,32 @@
+{
+  "stage": "artificial-only no solver integration",
+  "compiled_modes": [
+    "gnu++23",
+    "gnu++17"
+  ],
+  "committed_results": {
+    "brute_queries_each": 50029,
+    "random_pairs_each": 5160,
+    "checked64_range_rejections_each": 8,
+    "cancelled_builds_each": 15,
+    "cancelled_queries_each": 7,
+    "allocation_failures_each": 7
+  },
+  "example": "preferred payload",
+  "bundled_status": "same result and source comment",
+  "candidate_sha": {
+    "library/morton-nearest-3d.hpp": "dbff92fc6d54c3975f267f1e4d58db57158cffdaa38908ff3d99a383df96d88d",
+    "tests/morton-nearest-3d-test.cpp": "c89bff98cb5e7464353307be5b6a472044e11a3dbca562388f3bf717f2f84eec",
+    "examples/morton-nearest-3d-usage.cpp": "bf680d7d59ccfffc15409d744dd68803e92aabd840c186b7a7133c2a51156ed5",
+    "raw-v1/test23.stdout": "c2cc4327112cf1c79f2e2b378fda962fd7b354bbfc0978b1a0f3e871592aaa56",
+    "raw-v1/test17.stdout": "c2cc4327112cf1c79f2e2b378fda962fd7b354bbfc0978b1a0f3e871592aaa56",
+    "raw-v1/bundled-example.cpp": "593b50c3382339dba0f2c4e83a17c76343bc6dd4652d2971eaeed4c76b0cde55"
+  },
+  "lock_occupancy_not_speed": {
+    "acquired": "2026-12-17T21:58:52,829968108+09:00",
+    "released": "2026-12-17T21:59:09,972764128+09:00"
+  },
+  "performance_measured": false,
+  "old_solver_changed": false,
+  "official_cases_run": 0
+}

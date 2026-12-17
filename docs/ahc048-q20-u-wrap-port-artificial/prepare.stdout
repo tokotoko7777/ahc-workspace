@@ -1,0 +1,80 @@
+{
+  "artificial_only": true,
+  "fixed_expected": {
+    "no_wrap_control": {
+      "O": 52,
+      "V": 5,
+      "raw_sha": "7473ee9c5e08504ea79ddb08b5f67799fe63c34a9ace47a630416a5c994c7fd2",
+      "status": "fixed"
+    },
+    "triple22_reject": {
+      "status": "insufficient_slots"
+    },
+    "triple23": {
+      "O": 186,
+      "V": 24,
+      "raw_sha": "db0e9b31f9416cb16b4cdd330f6f69fef3a9db8a416d42b3071cfb0ac44fc29f",
+      "status": "fixed"
+    },
+    "triple27": {
+      "O": 186,
+      "V": 24,
+      "raw_sha": "db0e9b31f9416cb16b4cdd330f6f69fef3a9db8a416d42b3071cfb0ac44fc29f",
+      "status": "fixed"
+    }
+  },
+  "fixed_wire_sha": "20d0525eba4b8fc37981e24a2d7ce46a5ef8f40b8bf3cb1f93fa930fa6eca7d9",
+  "native_processes": 0,
+  "study_expected": {
+    "actual_O_equal_T24000": {
+      "O": 24000,
+      "V": 2,
+      "oracle_recipes": 42,
+      "raw_sha": "57f60c80df717ed2ffc5e58b857ef9d7ebb60b72bd3cc7c3f58ee9efc7fcaec4",
+      "status": "complete"
+    },
+    "actual_O_plus_one": {
+      "O": 10,
+      "V": 2,
+      "oracle_recipes": 42,
+      "raw_sha": "593bcd6787ee99ecce5c08b1d7cbe7667492defb3cce7c0dc919a4939ec4035b",
+      "status": "operation_cap"
+    },
+    "generated_wrap_Q10": {
+      "O": 24,
+      "V": 4,
+      "oracle_recipes": 198,
+      "raw_sha": "b17a067bb9f67fd3b31d4544bca1f0e8028e3ca02a0e1d401963ed9bb77595f7",
+      "status": "complete"
+    },
+    "generated_wrap_Q20": {
+      "O": 44,
+      "V": 4,
+      "oracle_recipes": 693,
+      "raw_sha": "bd01f8e8934c495cd7b5540336744f207c8460f3ec083078ebd4ea6521c8784b",
+      "status": "complete"
+    },
+    "pure_old_case": {
+      "O": 4,
+      "V": 2,
+      "oracle_recipes": 42,
+      "raw_sha": "6fd379da412188e14cad8b8a0a1fabd86aac98cb7bc8d7190683ffcd196a7c32",
+      "status": "operation_cap"
+    },
+    "small_Q10": {
+      "O": 14,
+      "V": 3,
+      "oracle_recipes": 22,
+      "raw_sha": "5a6504be4e10e8480c7283395e4cda39d43e595fe956ce5b6a17ffaed4597555",
+      "status": "complete"
+    },
+    "small_Q20": {
+      "O": 22,
+      "V": 2,
+      "oracle_recipes": 42,
+      "raw_sha": "9203edcec0c206277297145ae7e523841944fdbaa11486d4eb07dfad6e730494",
+      "status": "complete"
+    }
+  },
+  "study_wire_sha": "8b83b9af112ff45b6b1964c492afa05e92c9b82a563050007a0daeef6e556a0d"
+}
