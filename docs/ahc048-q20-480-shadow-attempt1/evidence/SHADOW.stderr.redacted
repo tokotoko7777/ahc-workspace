@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[stage]/run_q20_s480.py", line 205, in <module>
+    main()
+  File "[stage]/run_q20_s480.py", line 199, in main
+    if a.mode=="run-authorized":bench(exe,root,cases)
+                                ^^^^^^^^^^^^^^^^^^^^^
+  File "[stage]/run_q20_s480.py", line 172, in bench
+    need(summary["all_six_shadow_old_bytes_match"] and summary["matched_when_both_raw"]
+  File "[stage]/run_q20_s480.py", line 25, in need
+    if not x: raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: contradiction or missing evidence; retain, never retry silently

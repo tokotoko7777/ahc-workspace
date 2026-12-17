@@ -1,0 +1,68 @@
+{
+  "bundler_sha256": "b3675790209eb4b6b8f010b5928e0ac8f9152337c0d0d8814dd1729f3279c077",
+  "driver_sha256": "ed69b71087edc20674b23b78fe22928330d3b1384a7e550e9270f398c30c8f99",
+  "fixture_sha_all6": {
+    "cluster15": {
+      "input": "f7a49b5c9613ff1cc5f0f2573c0e52d6b8a08209905022c2461621eab4510471",
+      "old": "8853fe2783f11c12dd3affc46bd2ed191c6f64ada618f07f2f51a796a293d2ae",
+      "seal": "a8c50203fb7b8c637c0367e305fdc085168edd86a6d60691069250e939b65226"
+    },
+    "cluster20": {
+      "input": "1060834b90dfb86ecc9d9e5d739136cd3983e8a2382a03e177e3306c8e69f91c",
+      "old": "9ec9f5a2e780f8d023834ed032c0ed3ed2f0a4b16f40461c32f6a7efcb13794f",
+      "seal": "fc4fd2ab3198ac9d139b0bf250aa2d5bfdcd9ea2ad0960665fce30d7518ffd80"
+    },
+    "mono15": {
+      "input": "a26e85dc0918a48e8f63e6c54f24a9c41c6eaf7657a89dea134bb2058151cd77",
+      "old": "95abe6644f18ba0b6c25e4653149ec2d37fed374e9dd488a6261b6ab18e17631",
+      "seal": "fa8070b42b6aa44079d861c00b83bab97cb5c29040ad7ee38aa367e95ebfc541"
+    },
+    "mono20": {
+      "input": "e6df4c4f47f4d0664e940309f82b79a3be7a5f17b75a5c5fa37fa8af61bbdefe",
+      "old": "95abe6644f18ba0b6c25e4653149ec2d37fed374e9dd488a6261b6ab18e17631",
+      "seal": "5071b366168914844224a00f77cb8912d0e5b28485fc3399643d450491ce0205"
+    },
+    "space15": {
+      "input": "631b7b0d1a3a9ebce17749a1ad1d0ac09a734e99232f3cc95a3ddde01dc90d7d",
+      "old": "f951bbb1c72a316b0fb296f39ad3313e875587cb1f6f88723fe8be598a4eab25",
+      "seal": "164fd3312666974279d20fabe57389bd82f2c02f5474d9eb265c84bd9aed1a72"
+    },
+    "space20": {
+      "input": "58e4e0aff88ed3c1c9fe007caed84c6e55771e9a4043366b90105c98776b4982",
+      "old": "c5c4b88443e8f691e9ee3578d1ea2c048295345e1ff3f48aa8f8de8f05e0428d",
+      "seal": "4b20c08595cf5a6ec342ba287d8219569365e2803c13862ad0ffebace14350a9"
+    }
+  },
+  "old_manifest_sha256": "b15b33feca07facafa0820597b9e87c279231694fd9e1fbae495be9d76cfee83",
+  "old_proof_sha256": "0f68454299e6cd0c41810bc4108f192c9bfccc06cc8d9dedb59bca2d676b7a5e",
+  "py_ast": 2,
+  "runner_sha256": "390a0e0e5bc6eb5a904b984770f02759ce59b702064b5124fcb6a295151148b6",
+  "status": "static_only",
+  "tu_bytes": 271180,
+  "tu_sha256": "cd361245c96d8840c9bbceb0a24d6e28b07c0e9b2a36bbe3116f277ff4db0c9e",
+  "syntax_predecessor": {
+    "failed_draft_tu": "86df267c2db5d472fd2f0fd56379d90008d7708f9a9a326a094709d06776d572",
+    "reason": "non-dependent inactive template branch was type-checked; restore MU template with static assertion",
+    "syntax_pass_tu": "bbe98c0c4a3c4f19821590b904f6b850252c4cd6412780178cc333e80edc1571",
+    "cpu": 6,
+    "lock": "verified_device_inode",
+    "final_tu_syntax": "not_ran_lock_busy; final delta only outer return fence, status not link"
+  },
+  "deliberate_proof_engine_status": {
+    "old_byte_identical_to_v1": true,
+    "matrix_timegate_byte_identical": true,
+    "official_build_present": false
+  },
+  "artifact_checks": {
+    "synthetic_input_sha": 6,
+    "old_raw_sha": 6,
+    "old_capsule_sha": 6,
+    "old_count_checks": 6,
+    "cpp_link": 0,
+    "cpp_unit": 0,
+    "clock_probes": 0,
+    "natural_cases": 0,
+    "official": 0
+  },
+  "prereg_note": "ahc048-max-q20-480-proof-shadow-20261218.json"
+}
