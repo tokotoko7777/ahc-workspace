@@ -1,0 +1,804 @@
+{
+  "aggregate": {
+    "cases_by_mechanism": {
+      "3_support_continuous_headroom_only": 9
+    },
+    "ideal_room_3_vs_A": {
+      "drop_one_biggest_signed_gain_hi": 340965,
+      "drop_one_biggest_signed_gain_lo": 340965,
+      "sum_hi": 447641,
+      "sum_lo": 447641
+    },
+    "ideal_room_4_vs_A": {
+      "drop_one_biggest_signed_gain_hi": 397180,
+      "drop_one_biggest_signed_gain_lo": 397180,
+      "sum_hi": 515034,
+      "sum_lo": 515034
+    },
+    "ideal_support4_effect": {
+      "drop_one_biggest_signed_gain_hi": 56215,
+      "drop_one_biggest_signed_gain_lo": 56215,
+      "sum_hi": 67393,
+      "sum_lo": 67393
+    },
+    "math_3_vs_A_verdict": {
+      "strict_ideal_color_headroom_math": 9
+    },
+    "math_4_vs_A_verdict": {
+      "strict_ideal_color_headroom_math": 9
+    }
+  },
+  "audit_flags": {},
+  "domain": "ideal continuum, case-level mathematical rounding only, no material/T/peak guarantee",
+  "eligible_count": 9,
+  "physical_or_scoring_evidence": false,
+  "result": "fixed_known9_geometry_diagnosis_only",
+  "rows": [
+    {
+      "106_cost": 56741,
+      "106_material": 168,
+      "106_ops": 12240,
+      "106_pours": 1007,
+      "D": 24,
+      "K": 16,
+      "T": 27177,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 9943,
+          "e_lo": 9943,
+          "open_hi": 1,
+          "scaled_sum_hi": 99430875243928212,
+          "scaled_sum_lo": 99430875243927212
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 99430875243928212,
+          "scaled_sum_lo": 99430875243927212
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 9943,
+          "e_lo": 9943,
+          "open_hi": 1,
+          "scaled_sum_hi": 9943087524885,
+          "scaled_sum_lo": 9943087523885
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K0-T1-D0",
+      "input_sha": "9e6b55742536979b9d6872d1ff0bf11c4547d254df7a4366cc0badcd9089e09e",
+      "math_3": {
+        "B_hi": 9944,
+        "B_lo": 9944,
+        "headroom_hi": 46797,
+        "headroom_lo": 46797,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 1949,
+        "ideal_extra_grams_cap_lo": 1949
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 56740,
+        "headroom_lo": 56740,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 2364,
+        "ideal_extra_grams_cap_lo": 2364
+      },
+      "math_B3_minus_B4_hi": 9943,
+      "math_B3_minus_B4_lo": 9943,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 19,
+      "q16_P_archived": 19,
+      "q16_fixed_color_only": 80170,
+      "q16_fixed_cost": 80314,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 144,
+      "q16_minus3_ideal_color_hi": 70226,
+      "q16_minus3_ideal_color_lo": 70226,
+      "q16_ops": 9563,
+      "q16_pours": 1006
+    },
+    {
+      "106_cost": 60766,
+      "106_material": 5436,
+      "106_ops": 12120,
+      "106_pours": 1009,
+      "D": 604,
+      "K": 16,
+      "T": 27987,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 9315,
+          "e_lo": 9315,
+          "open_hi": 1,
+          "scaled_sum_hi": 93154387501256091,
+          "scaled_sum_lo": 93154387501255091
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 93154387501256091,
+          "scaled_sum_lo": 93154387501255091
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 9315,
+          "e_lo": 9315,
+          "open_hi": 1,
+          "scaled_sum_hi": 9315438750616,
+          "scaled_sum_lo": 9315438749616
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K0-T1-D1",
+      "input_sha": "38b11bf376dd07e32c59e72ee5a09858fa4b90a93d127eae8f24844448cd330d",
+      "math_3": {
+        "B_hi": 9316,
+        "B_lo": 9316,
+        "headroom_hi": 51450,
+        "headroom_lo": 51450,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 85,
+        "ideal_extra_grams_cap_lo": 85
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 60765,
+        "headroom_lo": 60765,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 100,
+        "ideal_extra_grams_cap_lo": 100
+      },
+      "math_B3_minus_B4_hi": 9315,
+      "math_B3_minus_B4_lo": 9315,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 18,
+      "q16_P_archived": 18,
+      "q16_fixed_color_only": 73580,
+      "q16_fixed_cost": 77808,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 4228,
+      "q16_minus3_ideal_color_hi": 64264,
+      "q16_minus3_ideal_color_lo": 64264,
+      "q16_ops": 9615,
+      "q16_pours": 1007
+    },
+    {
+      "106_cost": 117855,
+      "106_material": 21308,
+      "106_ops": 10806,
+      "106_pours": 1004,
+      "D": 5327,
+      "K": 15,
+      "T": 24947,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 11178,
+          "e_lo": 11178,
+          "open_hi": 1,
+          "scaled_sum_hi": 111784550675025616,
+          "scaled_sum_lo": 111784550675024616
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 111784550675025616,
+          "scaled_sum_lo": 111784550675024616
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 11178,
+          "e_lo": 11178,
+          "open_hi": 1,
+          "scaled_sum_hi": 11178455067996,
+          "scaled_sum_lo": 11178455066996
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K0-T1-D2",
+      "input_sha": "8792584545268438973f5b9e3a361898af139ea4272d19bde8868a3cb87939e2",
+      "math_3": {
+        "B_hi": 11179,
+        "B_lo": 11179,
+        "headroom_hi": 106676,
+        "headroom_lo": 106676,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 20,
+        "ideal_extra_grams_cap_lo": 20
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 117854,
+        "headroom_lo": 117854,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 22,
+        "ideal_extra_grams_cap_lo": 22
+      },
+      "math_B3_minus_B4_hi": 11178,
+      "math_B3_minus_B4_lo": 11178,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 18,
+      "q16_P_archived": 18,
+      "q16_fixed_color_only": 80548,
+      "q16_fixed_cost": 117837,
+      "q16_fixed_free_material_strict_win": true,
+      "q16_fixed_outcome_vs_106": "win",
+      "q16_material": 37289,
+      "q16_minus3_ideal_color_hi": 69369,
+      "q16_minus3_ideal_color_lo": 69369,
+      "q16_ops": 9587,
+      "q16_pours": 1007
+    },
+    {
+      "106_cost": 50799,
+      "106_material": 91,
+      "106_ops": 12319,
+      "106_pours": 1007,
+      "D": 13,
+      "K": 17,
+      "T": 27861,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 8252,
+          "e_lo": 8252,
+          "open_hi": 1,
+          "scaled_sum_hi": 82521445145197062,
+          "scaled_sum_lo": 82521445145196062
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 82521445145197062,
+          "scaled_sum_lo": 82521445145196062
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 8252,
+          "e_lo": 8252,
+          "open_hi": 1,
+          "scaled_sum_hi": 8252144515024,
+          "scaled_sum_lo": 8252144514024
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K1-T1-D0",
+      "input_sha": "0de5300d895d3d2f3024460be57e778f98167eaf363fb3c5075fcac80a341a6e",
+      "math_3": {
+        "B_hi": 8253,
+        "B_lo": 8253,
+        "headroom_hi": 42546,
+        "headroom_lo": 42546,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 3272,
+        "ideal_extra_grams_cap_lo": 3272
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 50798,
+        "headroom_lo": 50798,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 3907,
+        "ideal_extra_grams_cap_lo": 3907
+      },
+      "math_B3_minus_B4_hi": 8252,
+      "math_B3_minus_B4_lo": 8252,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 20,
+      "q16_P_archived": 20,
+      "q16_fixed_color_only": 71652,
+      "q16_fixed_cost": 71769,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 117,
+      "q16_minus3_ideal_color_hi": 63399,
+      "q16_minus3_ideal_color_lo": 63399,
+      "q16_ops": 9618,
+      "q16_pours": 1009
+    },
+    {
+      "106_cost": 52922,
+      "106_material": 2478,
+      "106_ops": 12317,
+      "106_pours": 1007,
+      "D": 354,
+      "K": 17,
+      "T": 29292,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 7553,
+          "e_lo": 7553,
+          "open_hi": 1,
+          "scaled_sum_hi": 75527033400269375,
+          "scaled_sum_lo": 75527033400268375
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 75527033400269375,
+          "scaled_sum_lo": 75527033400268375
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 7553,
+          "e_lo": 7553,
+          "open_hi": 1,
+          "scaled_sum_hi": 7552703340527,
+          "scaled_sum_lo": 7552703339527
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K1-T1-D1",
+      "input_sha": "d730df1e7359ed265f5479572f8206bc8d9fb2a554b452c21e647d55a2308dee",
+      "math_3": {
+        "B_hi": 7554,
+        "B_lo": 7554,
+        "headroom_hi": 45368,
+        "headroom_lo": 45368,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 128,
+        "ideal_extra_grams_cap_lo": 128
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 52921,
+        "headroom_lo": 52921,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 149,
+        "ideal_extra_grams_cap_lo": 149
+      },
+      "math_B3_minus_B4_hi": 7553,
+      "math_B3_minus_B4_lo": 7553,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 20,
+      "q16_P_archived": 20,
+      "q16_fixed_color_only": 73626,
+      "q16_fixed_cost": 76812,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 3186,
+      "q16_minus3_ideal_color_hi": 66072,
+      "q16_minus3_ideal_color_lo": 66072,
+      "q16_ops": 9567,
+      "q16_pours": 1009
+    },
+    {
+      "106_cost": 53557,
+      "106_material": 11268,
+      "106_ops": 12378,
+      "106_pours": 1006,
+      "D": 1878,
+      "K": 18,
+      "T": 40599,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 5752,
+          "e_lo": 5752,
+          "open_hi": 1,
+          "scaled_sum_hi": 57517462153735568,
+          "scaled_sum_lo": 57517462153734568
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 57517462153735568,
+          "scaled_sum_lo": 57517462153734568
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 5752,
+          "e_lo": 5752,
+          "open_hi": 1,
+          "scaled_sum_hi": 5751746215878,
+          "scaled_sum_lo": 5751746214878
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K1-T1-D2",
+      "input_sha": "cefd028fb34853d0cd84ecbb495d1064968b9e236508c0b5b877468f377ddc52",
+      "math_3": {
+        "B_hi": 5753,
+        "B_lo": 5753,
+        "headroom_hi": 47804,
+        "headroom_lo": 47804,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 25,
+        "ideal_extra_grams_cap_lo": 25
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 53556,
+        "headroom_lo": 53556,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 28,
+        "ideal_extra_grams_cap_lo": 28
+      },
+      "math_B3_minus_B4_hi": 5752,
+      "math_B3_minus_B4_lo": 5752,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 21,
+      "q16_P_archived": 21,
+      "q16_fixed_color_only": 67951,
+      "q16_fixed_cost": 82975,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 15024,
+      "q16_minus3_ideal_color_hi": 62198,
+      "q16_minus3_ideal_color_lo": 62198,
+      "q16_ops": 9594,
+      "q16_pours": 1008
+    },
+    {
+      "106_cost": 37754,
+      "106_material": 91,
+      "106_ops": 12648,
+      "106_pours": 1007,
+      "D": 13,
+      "K": 20,
+      "T": 27890,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 5742,
+          "e_lo": 5742,
+          "open_hi": 1,
+          "scaled_sum_hi": 57420675918915451,
+          "scaled_sum_lo": 57420675918914451
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 57420675918915451,
+          "scaled_sum_lo": 57420675918914451
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 5742,
+          "e_lo": 5742,
+          "open_hi": 1,
+          "scaled_sum_hi": 5742067592387,
+          "scaled_sum_lo": 5742067591387
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K2-T1-D0",
+      "input_sha": "e92ce82deab40f4bd418f1bf781d27f889eb4fe0facc8465145d4377f2e09218",
+      "math_3": {
+        "B_hi": 5743,
+        "B_lo": 5743,
+        "headroom_hi": 32011,
+        "headroom_lo": 32011,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 2462,
+        "ideal_extra_grams_cap_lo": 2462
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 37753,
+        "headroom_lo": 37753,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 2904,
+        "ideal_extra_grams_cap_lo": 2904
+      },
+      "math_B3_minus_B4_hi": 5742,
+      "math_B3_minus_B4_lo": 5742,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 23,
+      "q16_P_archived": 23,
+      "q16_fixed_color_only": 66930,
+      "q16_fixed_cost": 67047,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 117,
+      "q16_minus3_ideal_color_hi": 61187,
+      "q16_minus3_ideal_color_lo": 61187,
+      "q16_ops": 9572,
+      "q16_pours": 1009
+    },
+    {
+      "106_cost": 36471,
+      "106_material": 1190,
+      "106_ops": 12500,
+      "106_pours": 1007,
+      "D": 170,
+      "K": 20,
+      "T": 49135,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 4340,
+          "e_lo": 4340,
+          "open_hi": 1,
+          "scaled_sum_hi": 43400799934781561,
+          "scaled_sum_lo": 43400799934780561
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 43400799934781561,
+          "scaled_sum_lo": 43400799934780561
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 4340,
+          "e_lo": 4340,
+          "open_hi": 1,
+          "scaled_sum_hi": 4340079993999,
+          "scaled_sum_lo": 4340079992999
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K2-T1-D1",
+      "input_sha": "4af983fd7aa70c60b00f5602d9c4f629ef8871b9dfd4cd513482b10984282f8a",
+      "math_3": {
+        "B_hi": 4341,
+        "B_lo": 4341,
+        "headroom_hi": 32130,
+        "headroom_lo": 32130,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 188,
+        "ideal_extra_grams_cap_lo": 188
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 36470,
+        "headroom_lo": 36470,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 214,
+        "ideal_extra_grams_cap_lo": 214
+      },
+      "math_B3_minus_B4_hi": 4340,
+      "math_B3_minus_B4_lo": 4340,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 23,
+      "q16_P_archived": 23,
+      "q16_fixed_color_only": 58635,
+      "q16_fixed_cost": 60335,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 1700,
+      "q16_minus3_ideal_color_hi": 54294,
+      "q16_minus3_ideal_color_lo": 54294,
+      "q16_ops": 9620,
+      "q16_pours": 1010
+    },
+    {
+      "106_cost": 48178,
+      "106_material": 11016,
+      "106_ops": 12426,
+      "106_pours": 1009,
+      "D": 1224,
+      "K": 19,
+      "T": 34491,
+      "audit_flags": [],
+      "geometry": {
+        "affine_dim": 3,
+        "cert_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "cert_three": {
+          "e_hi": 5318,
+          "e_lo": 5318,
+          "open_hi": 1,
+          "scaled_sum_hi": 53180292489013300,
+          "scaled_sum_lo": 53180292489012300
+        },
+        "exterior": 0,
+        "interior_d3_minus_d4_raw_at_L_cert": {
+          "open_hi": 1,
+          "scaled_sum_hi": 53180292489013300,
+          "scaled_sum_lo": 53180292489012300
+        },
+        "interior_on_three_support": 0,
+        "interior_only_four_continuous": 1000,
+        "native_four": {
+          "e_hi": 0,
+          "e_lo": 0,
+          "open_hi": 0,
+          "scaled_sum_hi": 0,
+          "scaled_sum_lo": 0
+        },
+        "native_three": {
+          "e_hi": 5318,
+          "e_lo": 5318,
+          "open_hi": 1,
+          "scaled_sum_hi": 5318029249396,
+          "scaled_sum_lo": 5318029248396
+        },
+        "relative_boundary": 0,
+        "relative_interior": 1000
+      },
+      "id": "K2-T1-D2",
+      "input_sha": "7f029b7fbc4d5334fb6b094a4b826fd202c447ca80c680d330b37c130c84f5aa",
+      "math_3": {
+        "B_hi": 5319,
+        "B_lo": 5319,
+        "headroom_hi": 42859,
+        "headroom_lo": 42859,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 35,
+        "ideal_extra_grams_cap_lo": 35
+      },
+      "math_4": {
+        "B_hi": 1,
+        "B_lo": 1,
+        "headroom_hi": 48177,
+        "headroom_lo": 48177,
+        "ideal_color_reference_test": "strict_ideal_color_headroom_math",
+        "ideal_extra_grams_cap_hi": 39,
+        "ideal_extra_grams_cap_lo": 39
+      },
+      "math_B3_minus_B4_hi": 5318,
+      "math_B3_minus_B4_lo": 5318,
+      "mechanism": "3_support_continuous_headroom_only",
+      "q16_B_need_archived": 22,
+      "q16_P_archived": 22,
+      "q16_fixed_color_only": 60907,
+      "q16_fixed_cost": 71923,
+      "q16_fixed_free_material_strict_win": false,
+      "q16_fixed_outcome_vs_106": "loss",
+      "q16_material": 11016,
+      "q16_minus3_ideal_color_hi": 55588,
+      "q16_minus3_ideal_color_lo": 55588,
+      "q16_ops": 9584,
+      "q16_pours": 1009
+    }
+  ],
+  "version": 1
+}
