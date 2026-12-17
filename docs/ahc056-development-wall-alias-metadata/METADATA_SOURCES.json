@@ -1,0 +1,132 @@
+{
+  "schema": "ahc056-wall-alias-stored-dev-metadata-v1",
+  "status": "STATIC_ONLY_NO_REPLAY",
+  "no_overlap_against": "already saved identifier metadata only: formal 2000, frozen24, and previously authenticated hold.txt/rep/rep-stress/capacity confirmation",
+  "known_holdout_ids_checked": 272,
+  "BLOCKED_NO_ISSUE": true,
+  "validated_base_joins": 20,
+  "raw_stdout_claim": "CRC/container SHA not read; expected member SHA from signed result CSV",
+  "sha256_pairs_csv": "f0b2b178292408bb03426b4b0edb6ac1895b31f713a4cbca44a3905aac248a1d",
+  "sha256_derived_free_metadata": "c5b18e5be5add14fc77720338da327358958d2e60d6f92c46ba4fdcb468a9ba6",
+  "data_source_checks": [
+    {
+      "root": "docs/ahc056-stationary-probe",
+      "git_content_manifest_sha256": "858c845f66c9b7013b5556fe624e07782f2d94fe5ae573bff8561832511e30a2",
+      "git_content_manifest_blob": "a7a8310fa1e9d115d669e12edfdbe3ff03eb1c5f",
+      "anchors": {
+        "PLAN.md": {
+          "git_blob": "884a8b4a367f152ed6b7c7f159859e2f6f6f8eeb",
+          "sha256": "f83675bf85e4e6e394ef6a45241d071c78a949484d9a3242d964174a3b6a3461"
+        },
+        "METHOD.md": {
+          "git_blob": "628c42b8dbc09aab40c00f98daf2539ab585da0f",
+          "sha256": "c8c546c8a0eb6f2a1c5b6a6df7d3fa93c38ab30bb66583a95047d12bd3ed7db5"
+        },
+        "RESULT.md": {
+          "git_blob": "2184bd9021f5abad43754312360f44a2e1ad9d06",
+          "sha256": "2b1f67b3cada6bc37e34ad66ed96cec30ab94314afade52009d2f08032a86c1a"
+        },
+        "manifests/probe.csv": {
+          "git_blob": "65dd4db9008f1a8a25df3d1644c5d923859e06c5",
+          "sha256": "68c8530d85022e3c71367fac48b8a5daf99224f7f141872a4d760092d085012b"
+        },
+        "results/probe.csv": {
+          "git_blob": "edc6c4400544d4c32b60699ae954214e8def8f64",
+          "sha256": "f4598818966fde9cdad9b1abf3ada9514c4e92fc8911a42c857800ebb44101a5"
+        },
+        "layout.json": {
+          "git_blob": "624236438744c20f47c8b2719b6e09f9b997ce5f",
+          "sha256": "7ad8e832d7cdabe25f3594c3db9cd12b6bd4cf139d02e1b52cfcbcf9aa520543"
+        },
+        "run.py": {
+          "git_blob": "c845a65430394e217c0c31ea17def1219beaba63",
+          "sha256": "fe90ca2839f30ea0f9621611e28fef491625d849c44a39f1e193a32fb8c41c58"
+        },
+        "verify.py": {
+          "git_blob": "73e3bc84af3831de414258f64f5f90b72a5ca203",
+          "sha256": "49595827b7800dd95c3b44b73a1ef8dc868615a42ff6098a86d0f3a6a23b9ed9"
+        },
+        "source/base.cpp": {
+          "git_blob": "b2ec8056ecead0fd30c5a99c6801add64b7b624a",
+          "sha256": "f3338c6933bbda16e733eb057de56665a964bf3803e3d7fb48d01308b1ffa26d"
+        }
+      },
+      "result_arm_names": [
+        "base",
+        "more",
+        "random",
+        "stop",
+        "window",
+        "double",
+        "shadow",
+        "rescue"
+      ],
+      "result_metadata_rows": 96,
+      "raw_archive_filename": "ahc056-stationary-probe-raw-20261217.tar.gz",
+      "raw_archive_library_metadata_bytes": 137288,
+      "raw_archive_sha256": null,
+      "raw_member_body_read": false,
+      "old_base_binary_sha256": null
+    },
+    {
+      "root": "docs/ahc056-slack-route",
+      "git_content_manifest_sha256": "1bcfd56d198e5b31965129d639ba4e59d8f4f8a7d7649a325490097b343909ed",
+      "git_content_manifest_blob": "55702953da1fac38640918034f4922f688f83aec",
+      "anchors": {
+        "PLAN.md": {
+          "git_blob": "333101665d197ba5eff61bd19905b9380c549503",
+          "sha256": "08d5dc0a82e4e4aafcc10274e431123cf1de20e665f7dcb537d8aae7e21cad48"
+        },
+        "METHOD.md": {
+          "git_blob": "63c1d997b2b99152036d36f8e11cfbacfe188e28",
+          "sha256": "7a01a64825ca9d65c33d2129b958085ad3550abd8034069286989c9c869bf13b"
+        },
+        "RESULT.md": {
+          "git_blob": "0716cfe5c7b685589f83af9adf615dc8c1ed3ca4",
+          "sha256": "53949899dd352aeaec1b8e671f761c93cc789cf90224ad18480510b495ccd0bc"
+        },
+        "manifests/probe.csv": {
+          "git_blob": "1225910b0dfeb5cc6590e5ebf473c690c5b429bc",
+          "sha256": "132e751028f8b0be57eb5ba4cfa0acb01e61b43dcdf2b083d7bd372f86671d6c"
+        },
+        "results/probe.csv": {
+          "git_blob": "b3241b2cc4bacb04863063d6865ad6ab23661ffe",
+          "sha256": "9e332c0916d4b577802fd8c406583398b7b69030b7d5d8b1b9b1c2db4cc980db"
+        },
+        "layout.json": {
+          "git_blob": "918660c126a90334214df211b3fc903a96d32d89",
+          "sha256": "a43c39544e7c8f85bb6210bb736ce52c1e132bd5a007b5bf469a009e567d57a1"
+        },
+        "run.py": {
+          "git_blob": "c845a65430394e217c0c31ea17def1219beaba63",
+          "sha256": "fe90ca2839f30ea0f9621611e28fef491625d849c44a39f1e193a32fb8c41c58"
+        },
+        "verify.py": {
+          "git_blob": "8266f76a6f7b66816cbd26012e14fc14535d9f6f",
+          "sha256": "095c620d57e4cfcfe66a99d255d914b968bb4de5ac8cf14c4515824f7b722882"
+        },
+        "source/base.cpp": {
+          "git_blob": "b2ec8056ecead0fd30c5a99c6801add64b7b624a",
+          "sha256": "f3338c6933bbda16e733eb057de56665a964bf3803e3d7fb48d01308b1ffa26d"
+        }
+      },
+      "result_arm_names": [
+        "base",
+        "more",
+        "fixedshort",
+        "square",
+        "local",
+        "layer",
+        "shadow",
+        "mix",
+        "multi"
+      ],
+      "result_metadata_rows": 72,
+      "raw_archive_filename": "ahc056-slack-route-raw-20261217.tar.gz",
+      "raw_archive_library_metadata_bytes": 626044,
+      "raw_archive_sha256": null,
+      "raw_member_body_read": false,
+      "old_base_binary_sha256": null
+    }
+  ]
+}
