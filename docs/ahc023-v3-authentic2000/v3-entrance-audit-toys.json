@@ -1,0 +1,40 @@
+[
+  {
+    "case": "plant_behind_after_harvesting_entrance",
+    "independent_legal": true,
+    "python_legal": true,
+    "native_stdout": [
+      "Score = 100"
+    ],
+    "score": 100
+  },
+  {
+    "case": "simultaneous_plant_and_harvest_through_entrance",
+    "independent_legal": true,
+    "python_legal": true,
+    "native_stdout": [
+      "Score = 100"
+    ],
+    "score": 100
+  },
+  {
+    "case": "plant_blocked_until_harvesting_phase",
+    "independent_legal": false,
+    "python_legal": false,
+    "native_stdout": [
+      "Score = 0",
+      "2 is scheduled at unreachable position 0, 1"
+    ],
+    "score": null
+  },
+  {
+    "case": "harvest_blocked_behind_immature_entrance",
+    "independent_legal": false,
+    "python_legal": false,
+    "native_stdout": [
+      "Score = 0",
+      "Cannot harvest crop 2 in month 2"
+    ],
+    "score": null
+  }
+]
