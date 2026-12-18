@@ -1,0 +1,312 @@
+--- protected-candidate.cpp
++++ speed114.cpp
+@@ -1,3 +1,9 @@
++#ifndef SPEED114
++#define SPEED114 3
++#endif
++#define RANK0_MODE ((SPEED114&2)?4:0)
++#define CACHE_TOP 1
++#define CACHE_BOUNDARY 1
+ #ifndef ADAPT_ROOT
+ #define ADAPT_ROOT 1
+ #endif
+@@ -50,6 +56,8 @@
+ // SOFTWARE.
+ 
+ #pragma GCC optimize("O3")
++#include <bit>
++#include <ctime>
+ #include <algorithm>
+ #include <cassert>
+ #include <array>
+@@ -497,6 +505,30 @@
+     static constexpr Mask all=(Mask(1)<<100)-1;
+     static constexpr Mask col0=Mask(0x4010040)<<64 | Mask(0x1004010040100401ULL);
+     static Mask grow(Mask b){return (b>>10)|(b<<10)|((b&~col0)>>1)|((b&~(col0<<9))<<1);}
++#if (SPEED114&2)
++    static int pop64(uint64_t m){
++        if constexpr(RANK0_MODE==4){
++            m-=(m>>1)&0x5555555555555555ULL;
++            m=(m&0x3333333333333333ULL)+((m>>2)&0x3333333333333333ULL);
++            return int((((m+(m>>4))&0x0f0f0f0f0f0f0f0fULL)*0x0101010101010101ULL)>>56);
++        }else return __builtin_popcountll(m);
++    }
++    static int pop(Mask m){return pop64(uint64_t(m))+pop64(uint64_t(m>>64));}
++    static int first(Mask m){
++        const uint64_t lo=m;
++        return lo?__builtin_ctzll(lo):64+__builtin_ctzll(uint64_t(m>>64));
++    }
++    static int pull(Mask& m){int j=first(m);m&=m-1;return j;}
++    static int select(Mask m,int n){
++        if constexpr(RANK0_MODE==1||RANK0_MODE>=3)if(n==0)return first(m);
++        uint64_t lo=m;
++        const int low=pop64(lo);
++        int offset=0;
++        if(n>=low){n-=low;lo=m>>64;offset=64;}
++        while(n--)lo&=lo-1;
++        return offset+__builtin_ctzll(lo);
++    }
++#else
+     static int pop(Mask m){return __builtin_popcountll(uint64_t(m))+__builtin_popcountll(uint64_t(m>>64));}
+     static int first(Mask m){
+         const uint64_t lo=m;
+@@ -511,22 +543,40 @@
+         while(n--)lo&=lo-1;
+         return offset+__builtin_ctzll(lo);
+     }
++#endif
+     std::array<Mask,13> value_groups{};
+     std::array<Mask,100> same_value{};
++#if (SPEED114&1)
++    std::array<Mask,100> strictly_higher{};
++#endif
+     void prepare_groups(){
+         std::array<int,100> ids;
+         std::iota(ids.begin(),ids.end(),0);
+         std::stable_sort(ids.begin(),ids.end(),[&](int a,int b){return V[a]>V[b];});
+         for(int i=0;i<100;++i)value_groups[i/8]|=bit(ids[i]);
++#if (SPEED114&1)
++        Mask prefix=0;
++#endif
+         for(int i=0;i<100;){
+             int j=i;Mask equal=0;
++#if (SPEED114&1)
++            const int first114=i;
++#endif
+             while(j<100&&V[ids[i]]==V[ids[j]])equal|=bit(ids[j++]);
+             for(;i<j;++i)same_value[ids[i]]=equal;
++#if (SPEED114&1)
++            for(int p=first114;p<i;++p)strictly_higher[ids[p]]=prefix;
++            prefix|=equal;
++#endif
+         }
+     }
+     struct Compact {
+         std::array<Mask,8> mine{};
+         Mask occupied=0,unclaimed=all,one=0,full=0;
++#if (SPEED114&1)
++        mutable unsigned whole=0;
++        bool memo=true;
++#endif
+         std::array<uint8_t,100> owner{},level{};
+         std::array<int,8> piece{},score{};
+     };
+@@ -538,6 +588,9 @@
+     Compact compact(const State& cur)const{
+         Compact b;
+         b.piece=cur.piece;
++#if (SPEED114&1)
++        b.memo=M>2;
++#endif
+         for(int i=0;i<100;++i){
+             const int p=cur.owner[i];
+             b.owner[i]=p<0?8:p;b.level[i]=cur.level[i];
+@@ -551,11 +604,26 @@
+         for(int i=0;i<M;++i)b.occupied|=bit(b.piece[i]);
+         return b;
+     }
++#if (SPEED114&1)
++    static Mask connected(const Compact& b,int p){
++        if(!b.memo)return uncached(b,p);
++        if(b.whole&(1u<<p))return b.mine[p];
++        Mask group=uncached(b,p);
++        if(group==b.mine[p])b.whole|=1u<<p;
++        return group;
++    }
++    static Mask uncached(const Compact& b,int p){
++        Mask cells=bit(b.piece[p]),prev;
++        do{prev=cells;cells|=grow(cells)&b.mine[p];}while(prev!=cells);
++        return cells;
++    }
++#else
+     static Mask connected(const Compact& b,int p){
+         Mask cells=bit(b.piece[p]),prev;
+         do{prev=cells;cells|=grow(cells)&b.mine[p];}while(prev!=cells);
+         return cells;
+     }
++#endif
+     static Mask legal(const Compact& b,int p){
+         const Mask conn=connected(b,p);
+         return (conn|grow(conn))&all&(~b.occupied|bit(b.piece[p]));
+@@ -574,7 +642,12 @@
+                     if(lv+1==U)b.full|=q;
+                 }
+             }else if(lv<=1){
+-                if(o<8)b.mine[o]^=q,b.score[o]-=V[a];
++                if(o<8){
++                    b.mine[o]^=q;b.score[o]-=V[a];
++#if (SPEED114&1)
++                    b.whole&=~(1u<<o);
++#endif
++                }
+                 else b.unclaimed^=q;
+                 b.one|=q;
+                 if(U==1)b.full|=q;
+@@ -593,6 +666,105 @@
+         double random=0,chosen=0;
+         int move=0;
+     };
++#if (SPEED114&1)
++    Greedy opponent_for(int p,int model,double r1,double r2,double noise,Mask choices,
++                         const std::array<Mask,5>& cats,const std::array<int8_t,4>* hint=nullptr,
++                         std::array<int8_t,4>* ret=nullptr,long long* top_hit=nullptr)const{
++        const auto& w=profile(p,model);
++        double best=-1;Mask winners=0;
++        for(int i=0;i<5;++i)if(cats[i]){
++            double wv=0;Mask ties=cats[i];
++            if(i<4){
++                int winner=-1,vmax=-1;
++                if constexpr(CACHE_TOP)if(hint){
++                    const int z=(*hint)[i];
++                    if(z>=0&&(same_value[z]&cats[i])&&!(strictly_higher[z]&cats[i])){
++                        winner=z;vmax=V[z];++*top_hit;
++                    }
++                }
++                if(winner<0)for(Mask group:value_groups)if(Mask here=group&cats[i]){
++                    for(;here;){
++                        int x=pull(here);
++                        if(V[x]>vmax)vmax=V[x],winner=x;
++                    }
++                    break;
++                }
++                assert(winner>=0);
++                if constexpr(CACHE_TOP)if(ret)(*ret)[i]=winner;
++                wv=vmax*w[i];ties&=same_value[winner];
++            }
++            if(wv>best)best=wv,winners=0;
++            if(wv==best)winners|=ties;
++        }
++        if constexpr(RANK0_MODE>=2){
++            const bool all_moves=r1<(noise<0?w[4]:noise);
++            const int available=pop(choices),win=pop(winners);
++            const Mask pool=all_moves?choices:winners;
++            const int index=int(r2*(all_moves?available:win));
++            return {winners,choices,w[4]/available,(1-w[4])/win,select(pool,index)};
++        }else{
++            Mask q=r1<(noise<0?w[4]:noise)?choices:winners;
++            return {winners,choices,w[4]/pop(choices),(1-w[4])/pop(winners),select(q,int(r2*pop(q)))};
++        }
++    }
++    struct RivalGeometry {
++        Mask valid=0,our=0,empty=0,one=0,full=0;
++        bool operator==(const RivalGeometry&) const = default;
++        std::array<Mask,5> categories()const{
++            const Mask enemy=valid&~(our|empty);
++            return {empty,our&~full,one,enemy&~one,full};
++        }
++    };
++    RivalGeometry see_rival(const Compact& b,int p,Mask valid)const{
++        const Mask our=valid&b.mine[p],empty=valid&b.unclaimed;
++        return {valid,our,empty,valid&~(our|empty)&b.one,our&b.full};
++    }
++    struct RivalFrame {
++        Mask conn=0,contour=0;
++        RivalGeometry key{};
++        Greedy response{};
++        std::array<int8_t,4> top{{-1,-1,-1,-1}};
++        int epoch=0;
++    };
++    long long rival_asks=0,rival_avoided_trace=0,rival_avoided_bfs=0,rival_populated=0,top_hits=0;
++    bool conn_saved(const Compact& b,int p,Mask c) const {
++        return (c&bit(b.piece[p])) && !(c&~b.mine[p]) && !(grow(c)&b.mine[p]&~c);
++    }
++    Greedy share_rival(const Compact& b,int p,int model,double r1,double r2,double noise,RivalFrame& saved,int epoch) {
++        ++rival_asks;
++        const bool match=saved.epoch==epoch;
++        Mask cc,contour;
++        if constexpr(CACHE_BOUNDARY){
++            const Mask own=b.mine[p];
++            if(match&&(saved.conn&bit(b.piece[p]))&&!(saved.conn&~own)&&!(saved.contour&own)){
++                cc=saved.conn;contour=saved.contour;++rival_avoided_bfs;
++            }else{
++                cc=connected(b,p);contour=grow(cc)&all&~cc;
++            }
++        }else{
++            if(match&&conn_saved(b,p,saved.conn)){cc=saved.conn;++rival_avoided_bfs;}
++            else cc=connected(b,p);
++            contour=grow(cc)&all&~cc;
++        }
++        const Mask valid=(cc|contour)&(~b.occupied|bit(b.piece[p]));
++        const auto key=see_rival(b,p,valid);
++        if(match&&saved.key==key){++rival_avoided_trace;return saved.response;}
++        std::array<int8_t,4> values{{-1,-1,-1,-1}};
++        Greedy fresh=opponent_for(p,model,r1,r2,noise,valid,key.categories(),
++                                 match?&saved.top:nullptr,!match?&values:nullptr,&top_hits);
++        if(!match){
++            saved={cc,contour,key,fresh,values,epoch};
++            ++rival_populated;
++        }
++        return fresh;
++    }
++
++    Greedy opponent(const Compact& b,int p,int model,double r1,double r2,double noise=-1)const{
++        const Mask choices=legal(b,p);
++        const auto key=see_rival(b,p,choices);
++        return opponent_for(p,model,r1,r2,noise,choices,key.categories());
++    }
++#else
+     Greedy opponent(const Compact& b,int p,int model,double r1,double r2,double noise=-1)const{
+         Mask choices=legal(b,p);
+         const auto& w=profile(p,model);
+@@ -616,9 +788,18 @@
+             if(wv>best)best=wv,winners=0;
+             if(wv==best)winners|=ties;
+         }
+-        Mask q=r1<(noise<0?w[4]:noise)?choices:winners;
+-        return {winners,choices,w[4]/pop(choices),(1-w[4])/pop(winners),select(q,int(r2*pop(q)))};
++        if constexpr(RANK0_MODE>=2){
++            const bool all_moves=r1<(noise<0?w[4]:noise);
++            const int available=pop(choices),win=pop(winners);
++            const Mask pool=all_moves?choices:winners;
++            const int index=int(r2*(all_moves?available:win));
++            return {winners,choices,w[4]/available,(1-w[4])/win,select(pool,index)};
++        }else{
++            Mask q=r1<(noise<0?w[4]:noise)?choices:winners;
++            return {winners,choices,w[4]/pop(choices),(1-w[4])/pop(winners),select(q,int(r2*pop(q)))};
++        }
+     }
++#endif
+     struct Frame{
+         std::array<double,8> r1{},r2{};
+     };
+@@ -645,11 +826,18 @@
+         Mask reach=(conn|grow(conn))&all;
+         Mask mask=reach&(~b.occupied|bit(b.piece[0]));
+         int high=*std::max_element(b.score.begin()+1,b.score.begin()+M);
++#if (SPEED114&2)
++        Mask shared=0;
++        for(int p=1;p<M;++p)shared|=mask&foe[p].legal_mask;
++#endif
+         double best=-1;int choice=b.piece[0];
+         for(;mask;){
+             int a=pull(mask),o=b.owner[a],lv=b.level[a];
+             const Mask z=bit(a);
+             double safe=1,once=0;
++#if (SPEED114&2)
++            if(shared&z)
++#endif
+             for(int p=1;p<M;++p)if(foe[p].legal_mask&z){
+                 const double hit=(foe[p].mask&z?foe[p].chosen:0)+foe[p].random;
+                 once=once*(1-hit)+safe*hit;safe*=1-hit;
+@@ -1020,6 +1208,9 @@
+             Mask m=legal(init,0);
+             return (m&bit(ranks[best].second))!=0;
+         };
++#if (SPEED114&1)
++        std::array<std::array<RivalFrame,8>,12> frames;
++#endif
+         for(int sample=0;sample<end_work;++sample){
+             if(std::chrono::steady_clock::now()>=deadline){++shortfall;break;}
+             const auto c=scenario(rng,horizon);
+@@ -1058,6 +1249,11 @@
+                     }else {
+                         std::array<Greedy,8> foe{};
+                         for(int p=1;p<M;++p){
++#if (SPEED114&1)
++                            if(M>2)
++                                foe[p]=share_rival(b,p,c.type[p],c.frame[d].r1[p],c.frame[d].r2[p],c.noise[p],frames[d][p],sample+1);
++                            else
++#endif
+                             foe[p]=opponent(b,p,c.type[p],c.frame[d].r1[p],c.frame[d].r2[p],c.noise[p]);
+                             actions[p]=foe[p].move;
+                         }
