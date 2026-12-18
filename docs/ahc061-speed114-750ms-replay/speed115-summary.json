@@ -1,0 +1,314 @@
+{
+  "natural": {
+    "oldA": {
+      "games": 12,
+      "sum": 1526541,
+      "full_moves": 10,
+      "full_visits": 10,
+      "cutoffs": 43,
+      "cutoff_cases": [
+        "0003",
+        "0010"
+      ],
+      "runtime_max": 0.767003,
+      "cpu": 6.54942,
+      "wall": 6.6657715,
+      "solver_cpu": 6.453692
+    },
+    "oldB": {
+      "games": 12,
+      "sum": 1529289,
+      "full_moves": 10,
+      "full_visits": 10,
+      "cutoffs": 19,
+      "cutoff_cases": [
+        "0003",
+        "0010"
+      ],
+      "runtime_max": 0.757282,
+      "cpu": 6.592415,
+      "wall": 6.6981139,
+      "solver_cpu": 6.501924
+    },
+    "fastA": {
+      "games": 12,
+      "sum": 1535147,
+      "full_moves": 12,
+      "full_visits": 12,
+      "cutoffs": 0,
+      "cutoff_cases": [],
+      "runtime_max": 0.6476025,
+      "cpu": 5.371147,
+      "wall": 5.4693808,
+      "solver_cpu": 5.286517
+    },
+    "fastB": {
+      "games": 12,
+      "sum": 1535147,
+      "full_moves": 12,
+      "full_visits": 12,
+      "cutoffs": 0,
+      "cutoff_cases": [],
+      "runtime_max": 0.6871448,
+      "cpu": 5.427563,
+      "wall": 5.5403811,
+      "solver_cpu": 5.337103
+    },
+    "oldAA": [
+      {
+        "case": "0003",
+        "scores": [
+          77161,
+          79394
+        ],
+        "synthetic_visits": [
+          305438,
+          310580
+        ],
+        "trunc": [
+          11,
+          5
+        ],
+        "moves_agree": false
+      },
+      {
+        "case": "0010",
+        "scores": [
+          110390,
+          110905
+        ],
+        "synthetic_visits": [
+          264996,
+          306058
+        ],
+        "trunc": [
+          32,
+          14
+        ],
+        "moves_agree": false
+      }
+    ],
+    "fastAA": [],
+    "difference": {
+      "raw_deltas": {
+        "0000": 0.0,
+        "0001": 0.0,
+        "0002": 0.0,
+        "0003": 2202.5,
+        "0004": 0.0,
+        "0005": 0.0,
+        "0006": 0.0,
+        "0007": 0.0,
+        "0008": 0.0,
+        "0009": 0.0,
+        "0010": 5029.5,
+        "0011": 0.0
+      },
+      "sum": 7232.0,
+      "max_game_removed": 2202.5,
+      "worst": [
+        0.0,
+        "0000"
+      ],
+      "best": [
+        5029.5,
+        "0010"
+      ],
+      "parts": {
+        "A": 8606,
+        "B": 5858
+      }
+    },
+    "restored": [
+      [
+        "0003",
+        "A",
+        11,
+        77161,
+        80480
+      ],
+      [
+        "0003",
+        "B",
+        5,
+        79394,
+        80480
+      ],
+      [
+        "0010",
+        "A",
+        32,
+        110390,
+        115677
+      ],
+      [
+        "0010",
+        "B",
+        14,
+        110905,
+        115677
+      ]
+    ],
+    "new_differs_from_full": []
+  },
+  "forced": {
+    "oldA": {
+      "games": 12,
+      "sum": 1730326,
+      "full_moves": 11,
+      "full_visits": 9,
+      "cutoffs": 12,
+      "cutoff_cases": [
+        "0000",
+        "0001",
+        "0011"
+      ],
+      "runtime_max": 0.7572567,
+      "cpu": 6.714813,
+      "wall": 6.8264956,
+      "solver_cpu": 6.622844
+    },
+    "oldB": {
+      "games": 12,
+      "sum": 1685909,
+      "full_moves": 11,
+      "full_visits": 11,
+      "cutoffs": 13,
+      "cutoff_cases": [
+        "0001"
+      ],
+      "runtime_max": 0.7597052,
+      "cpu": 6.761906,
+      "wall": 6.8702914,
+      "solver_cpu": 6.673285
+    },
+    "fastA": {
+      "games": 12,
+      "sum": 1680699,
+      "full_moves": 12,
+      "full_visits": 12,
+      "cutoffs": 0,
+      "cutoff_cases": [],
+      "runtime_max": 0.6372549,
+      "cpu": 5.689002,
+      "wall": 5.8010098,
+      "solver_cpu": 5.581468
+    },
+    "fastB": {
+      "games": 12,
+      "sum": 1680699,
+      "full_moves": 12,
+      "full_visits": 12,
+      "cutoffs": 0,
+      "cutoff_cases": [],
+      "runtime_max": 0.6259984,
+      "cpu": 5.510873,
+      "wall": 5.6136397,
+      "solver_cpu": 5.426067
+    },
+    "oldAA": [
+      {
+        "case": "0000",
+        "scores": [
+          141557,
+          141557
+        ],
+        "synthetic_visits": [
+          313700,
+          313760
+        ],
+        "trunc": [
+          1,
+          0
+        ],
+        "moves_agree": true
+      },
+      {
+        "case": "0001",
+        "scores": [
+          110362,
+          115572
+        ],
+        "synthetic_visits": [
+          309664,
+          303046
+        ],
+        "trunc": [
+          10,
+          13
+        ],
+        "moves_agree": false
+      },
+      {
+        "case": "0011",
+        "scores": [
+          172201,
+          122574
+        ],
+        "synthetic_visits": [
+          315380,
+          316400
+        ],
+        "trunc": [
+          1,
+          0
+        ],
+        "moves_agree": false
+      }
+    ],
+    "fastAA": [],
+    "difference": {
+      "raw_deltas": {
+        "0000": 0.0,
+        "0001": -2605.0,
+        "0002": 0.0,
+        "0003": 0.0,
+        "0004": 0.0,
+        "0005": 0.0,
+        "0006": 0.0,
+        "0007": 0.0,
+        "0008": 0.0,
+        "0009": 0.0,
+        "0010": 0.0,
+        "0011": -24813.5
+      },
+      "sum": -27418.5,
+      "max_game_removed": -27418.5,
+      "worst": [
+        -24813.5,
+        "0011"
+      ],
+      "best": [
+        0.0,
+        "0010"
+      ],
+      "parts": {
+        "A": -49627,
+        "B": -5210
+      }
+    },
+    "restored": [
+      [
+        "0001",
+        "B",
+        13,
+        115572,
+        110362
+      ],
+      [
+        "0011",
+        "A",
+        1,
+        172201,
+        122574
+      ]
+    ],
+    "new_differs_from_full": []
+  },
+  "total": {
+    "rows": 96,
+    "cpu": 48.617139,
+    "wall": 49.4850838,
+    "max": 0.767003
+  }
+}

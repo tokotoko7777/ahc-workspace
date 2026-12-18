@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+L=$(realpath ../ahc-research-recovery-20261217/benchmark.lock)
+first=${1:-0};last=${2:-11};seed=${3:-197512143}
+for ((i=first;i<=last;++i)); do
+ for g in natural forced; do
+  (
+   flock -x 7
+   [[ ! -e runs/.pause_speed115 ]] || exit 44
+   (($(date +%s) < $(date -d "2026-12-18T17:55:00+09:00" +%s)-10)) || exit 44
+   a=(oldA=build/speed114-0,6,44,10,8,750,"$seed" oldB=build/speed114-0,6,44,10,8,750,"$seed"
+      fastA=build/speed114-3,6,44,10,8,750,"$seed" fastB=build/speed114-3,6,44,10,8,750,"$seed")
+   shift=0; [[ $g == natural ]] || shift=1; rot=$(((i+shift)%4))
+   f=(); ((i%2==0)) || f=(--reverse)
+   taskset -c 6 python3 -B tools/bench_speed115.py official/target/release/tester "historical/opening100-$g" "runs/speed115-$seed-$g-$i" \
+    --start "$i" --end "$((i+1))" --reps 1 ${f[@]} ${a[@]:rot} ${a[@]:0:rot}
+  ) 7<"$L"
+ done
+done
