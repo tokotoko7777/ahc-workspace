@@ -1,0 +1,6 @@
+# AHC045 interaction of tree quotas and stronger final inference
+
+Factorial 2×2 after the individual experiments: original, tree quota cuts only, stronger existing final gradient (max 32 particles) only, and both. The DP mainly improved fixed-membership true MST but the reconstructed large-tree gap could worsen. Stronger gradient improved the end-to-end low-L development score relative to focused axis, so use the existing gradient rather than the provisional new fitter in this factorial. Phase/headroom restrictions are identical. Clock and score are measured, source SHA and case IDs pinned. No arithmetic change to participation or forecasting, no new seed.
+
+Known comparison population: the 11 scoped used cases v3_nat/v3_thin plus 12 separately archived used validation cases v4_natural70/v4_large/v4_short/v2_thin. Do not pool a natural regression into supposed proof of generalization. Record D+G−D−G+old interaction by case, changing group counts, Q and max negative margin. Adequate further progress requires >0.6% aggregate against both single-change contenders, >0 aggregate advantage after largest gain deletion, half of cases winning, both natural subgroups not degrading on total, no >4% deterioration and all <1.9s. This is known dev only, never qualifying by itself for formal rank.
+
