@@ -209,5 +209,6 @@
 | 空・範囲外を区別してk番目の立っているビットを取る | ビット選択、AHC061 | [境界テスト・使用例](https://github.com/tokotoko7777/ahc-workspace/tree/bf6cdde5dcb7c9fa5b690e9fedc583a5d2ec57ed/docs/library-proposals/bit-rank) |
 | 共通の始点または終点を持つ重み付き単位仕事を容量付きで選ぶ | 片側窓の単位仕事、AHC061 | [交換法の証明・使用例・全探索](https://github.com/tokotoko7777/ahc-workspace/tree/7c5400691cd3282fdde5de7ca974d35af009ac97/docs/library-proposals/weighted-unit-windows)。両端がバラバラな窓は対象外 |
 | 粒子ごとにペア距離の上三角だけを同じ加算順で蓄積 | 距離三角形、AHC045 | [スカラー・SSE2、ビット同値、強対照つきの速度試験](https://github.com/tokotoko7777/ahc-workspace/tree/2ca1040fcced9e6818b19e39f62db6744adcac40/docs/library-proposals/distance-triangle)。人工での確認のみ |
+| 離散分布の3次までの積分を2点で残す | 重み付き二点求積、AHC061 | [例・3次までの条件・4次の反例・独立試験](https://github.com/tokotoko7777/ahc-workspace/tree/de1476174fe42f6aeb2172a95cb707081c49466d/docs/library-proposals/quadrature-two)。長い観測列や全分布の同値ではない |
 
 全て提案。問題の本番順位を更新したことや、一般の入力でも高速化することを意味しません。
