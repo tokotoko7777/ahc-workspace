@@ -1,0 +1,230 @@
+{
+  "artificial_fit": {
+    "A": {
+      "cases": 8,
+      "dense_s": {
+        "A_A_max_s": 0.04523200000000001,
+        "A_A_sum_s": 0.052048,
+        "cpu_s": [
+          0.430342,
+          0.109765,
+          0.156364
+        ],
+        "nested_vs_old": -74.49354234539041,
+        "vector_vs_nested": 42.45342322233863,
+        "vector_vs_old": -63.66517792825241,
+        "vector_worst_vs_nested": 101.86991869918698,
+        "vector_worst_vs_old": -53.44621197917419
+      },
+      "max_short_lock_wall_s": 7.9328846400021575,
+      "total_cpu": {
+        "A_A_max_s": 0.288841,
+        "A_A_sum_s": 0.35542700000000005,
+        "cpu_s": [
+          4.8388884999999995,
+          4.827237,
+          4.501103
+        ],
+        "nested_vs_old": -0.24078876791642223,
+        "vector_vs_nested": -6.756121566022144,
+        "vector_vs_old": -6.980642352060807,
+        "vector_worst_vs_nested": 15.603278995106429,
+        "vector_worst_vs_old": 0.4278248625815717
+      }
+    },
+    "B": {
+      "cases": 8,
+      "dense_s": {
+        "A_A_max_s": 0.007227999999999998,
+        "A_A_sum_s": 0.022632999999999986,
+        "cpu_s": [
+          0.3583925,
+          0.074735,
+          0.129875
+        ],
+        "nested_vs_old": -79.1471640729089,
+        "vector_vs_nested": 73.78069177761424,
+        "vector_vs_old": -63.76179747065021,
+        "vector_worst_vs_nested": 101.46551724137933,
+        "vector_worst_vs_old": -58.20888795408792
+      },
+      "max_short_lock_wall_s": 5.606058302000747,
+      "total_cpu": {
+        "A_A_max_s": 0.029938999999999938,
+        "A_A_sum_s": 0.09673800000000003,
+        "cpu_s": [
+          4.538609,
+          4.309613,
+          4.26771
+        ],
+        "nested_vs_old": -5.045510639933958,
+        "vector_vs_nested": -0.9723146834762053,
+        "vector_vs_old": -5.968767082601745,
+        "vector_worst_vs_nested": 7.004371475289473,
+        "vector_worst_vs_old": -1.955777465311237
+      }
+    },
+    "N800": {
+      "cases": 8,
+      "dense_s": {
+        "A_A_max_s": 0.04523200000000001,
+        "A_A_sum_s": 0.058459999999999984,
+        "cpu_s": [
+          0.618939,
+          0.144752,
+          0.22795900000000002
+        ],
+        "nested_vs_old": -76.61288107551795,
+        "vector_vs_nested": 57.48245274676691,
+        "vector_vs_old": -63.169391490922365,
+        "vector_worst_vs_nested": 101.86991869918698,
+        "vector_worst_vs_old": -53.44621197917419
+      },
+      "max_short_lock_wall_s": 7.9328846400021575,
+      "total_cpu": {
+        "A_A_max_s": 0.288841,
+        "A_A_sum_s": 0.4044960000000001,
+        "cpu_s": [
+          7.875868,
+          7.591095,
+          7.393423
+        ],
+        "nested_vs_old": -3.6157665415418316,
+        "vector_vs_nested": -2.6039985008750377,
+        "vector_vs_old": -6.125610535879977,
+        "vector_worst_vs_nested": 8.665768365928606,
+        "vector_worst_vs_old": 0.17295838318271972
+      }
+    },
+    "all": {
+      "cases": 16,
+      "dense_s": {
+        "A_A_max_s": 0.04523200000000001,
+        "A_A_sum_s": 0.07468099999999998,
+        "cpu_s": [
+          0.7887345,
+          0.1845,
+          0.286239
+        ],
+        "nested_vs_old": -76.60809816230937,
+        "vector_vs_nested": 55.14308943089432,
+        "vector_vs_old": -63.70908081236462,
+        "vector_worst_vs_nested": 101.86991869918698,
+        "vector_worst_vs_old": -53.44621197917419
+      },
+      "max_short_lock_wall_s": 7.9328846400021575,
+      "total_cpu": {
+        "A_A_max_s": 0.288841,
+        "A_A_sum_s": 0.4521650000000001,
+        "cpu_s": [
+          9.377497499999999,
+          9.13685,
+          8.768813
+        ],
+        "nested_vs_old": -2.5662230248528206,
+        "vector_vs_nested": -4.028051243043295,
+        "vector_vs_old": -6.490905489444265,
+        "vector_worst_vs_nested": 15.603278995106429,
+        "vector_worst_vs_old": 0.4278248625815717
+      }
+    }
+  },
+  "kernel": {
+    "N800": {
+      "cases": 4,
+      "cpu_s": [
+        2.868065271,
+        0.62117225,
+        0.181206594,
+        0.059028024
+      ],
+      "vector_max_relative_pct": -88.9703123308643,
+      "vector_relative_wtl": [
+        4,
+        0,
+        0
+      ],
+      "vector_vs_strong_scalar_pct": -90.49731793395472
+    },
+    "all": {
+      "cases": 48,
+      "cpu_s": [
+        8.525279432,
+        2.034462086,
+        0.805202518,
+        0.528455323
+      ],
+      "vector_max_relative_pct": 6.305249890634701,
+      "vector_relative_wtl": [
+        43,
+        0,
+        5
+      ],
+      "vector_vs_strong_scalar_pct": -74.02481340711502
+    },
+    "at_least128": {
+      "cases": 26,
+      "cpu_s": [
+        5.767569673,
+        1.250269706,
+        0.41643126,
+        0.140292518
+      ],
+      "vector_max_relative_pct": -76.857537371116,
+      "vector_relative_wtl": [
+        26,
+        0,
+        0
+      ],
+      "vector_vs_strong_scalar_pct": -88.77901965258046
+    },
+    "bank0_high": {
+      "cases": 13,
+      "cpu_s": [
+        2.931896962,
+        0.640885675,
+        0.206063886,
+        0.071059913
+      ],
+      "vector_max_relative_pct": -78.75499128556176,
+      "vector_relative_wtl": [
+        13,
+        0,
+        0
+      ],
+      "vector_vs_strong_scalar_pct": -88.9122325912496
+    },
+    "bank1_high": {
+      "cases": 13,
+      "cpu_s": [
+        2.835672711,
+        0.609384031,
+        0.210367374,
+        0.069232605
+      ],
+      "vector_max_relative_pct": -76.857537371116,
+      "vector_relative_wtl": [
+        13,
+        0,
+        0
+      ],
+      "vector_vs_strong_scalar_pct": -88.63892037236532
+    },
+    "below128": {
+      "cases": 22,
+      "cpu_s": [
+        2.757709759,
+        0.78419238,
+        0.388771258,
+        0.388162805
+      ],
+      "vector_max_relative_pct": 6.305249890634701,
+      "vector_relative_wtl": [
+        17,
+        0,
+        5
+      ],
+      "vector_vs_strong_scalar_pct": -50.5015841903488
+    }
+  }
+}
