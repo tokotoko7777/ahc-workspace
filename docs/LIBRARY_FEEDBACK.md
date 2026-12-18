@@ -6,6 +6,7 @@
 
 | 問題番号 | 使った部品 | やりたかったこと・困った点 | 実際の回避策 | 改善案・対応状況 |
 |---|---|---|---|---|
+| AHC061 | 2観測までの離散事後期待 | 51節点をそのまま複製すると短い仮想継続でも計算が重い | 平均・分散・3次モーメントを保つ正の2節点に置換。次数を越える更新には使わない | [二点の重み付き求積](https://github.com/tokotoko7777/ahc-workspace/tree/de1476174fe42f6aeb2172a95cb707081c49466d/docs/library-proposals/quadrature-two)。C++17/23、独立22,000分布。現行ソルバには未導入 |
 | AHC061 | 重み付き単位仕事 | 解禁時間か締切の一方だけが異なる処理に汎用割当は重い | 共通端点を利用して、価値順に最早または最遅の空き枠を埋める | [単位仕事の厳密部品](https://github.com/tokotoko7777/ahc-workspace/tree/7c5400691cd3282fdde5de7ca974d35af009ac97/docs/library-proposals/weighted-unit-windows)。C++17/23各7,000容量付き全探索一致。両側制約には別方式が必要 |
 | AHC045 | 上三角の全ペア距離 | 平坦な配列の添字展開が重いが、単体SIMDの速さが呼出元では転移しなかった | まず単純二重ループを強い対照にし、加算順を固定。SIMDとスカラーの境界・CPU条件を分けた | [距離の三角行列](https://github.com/tokotoko7777/ahc-workspace/tree/2ca1040fcced9e6818b19e39f62db6744adcac40/docs/library-proposals/distance-triangle)。人工でbit同値、強い二重ループとの速度逆転も保全。採用なし |
 | AHC045 | 整数区間の重み付き抽選 | 小さな座標幅の固定対話で区間端点のソートが重い。旧共通の逆CDFは最大乱数で計算質量0の末尾を返す | 狭い幅をマスクで昇順列挙し、広い幅は旧ソートへ。丸めで走査が尽きたときは最後の正質量へ戻す | [修正版・境界テスト](https://github.com/tokotoko7777/ahc-workspace/tree/ad781e266fe5ec35d76f19a42f2cff78222f6ecd/docs/library-proposals/masked-weighted-intervals-rounded-tail)。元速度比較は固定6の再生CPU−16.8%、境界修正は別。main未導入 |
