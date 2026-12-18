@@ -1,0 +1,40 @@
+{
+  "already_complete_untouched": 1765,
+  "approval_sha256": "65f3f0a86ee6f03ecabc9432cda47cee35c7de73b2d0ee1660d4305b797a1468",
+  "bounded_runner_sha256": "f5783fffb648c91b51263ef4f1dd46af5aa70fba9147faa3cde2c62b4b34d695",
+  "candidate_binary_sha256": "eda2f555d3b4630bc5a8924f766284daebd9d568326df5944578c6c68c9c1163",
+  "candidate_source_sha256": "b7d12bc2ffbbc2590e3af638794d9e76bf17bfa45e97a28c2d7edbdd8b550ba2",
+  "cpu": 8,
+  "exclusive_lock": [
+    65040,
+    1222241
+  ],
+  "input_sha256": "26dd4226106a2c503d47daccfee5ec70bbaad9fb80153ab3bd0489041d66b013",
+  "interrupted": "1765",
+  "interrupted_case_has_measured_result": false,
+  "interrupted_case_has_output": false,
+  "no_live_formal_process_confirmed": true,
+  "ordinal": 2,
+  "original_runner_sha256": "dc2c85a4c86385692ac1cb017e48c0dddee991495551dad7a24eb361f9a7565b",
+  "original_started_utc": "2026-12-18T03:58:56.653640+00:00",
+  "prior_clock_log": "auth-v1-compute-resume.log",
+  "prior_clock_log_sha256": "679a3b39175b56f706c0ad21c8f5a1d10827816ec28fd0dd8e444848afc0e63a",
+  "quarantine_files": {
+    "out.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "started.json": {
+      "bytes": 234,
+      "sha256": "33c959ac2a429163cf63693891ff7c3c3af3309323a529683a4cb8d81104b72e"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "raw_stdout_stderr_and_clock_verified": 1765,
+  "reason": "visible executor runtime disconnected; sole partial operation has empty outputs and no exit/timing/score evidence",
+  "recorded_utc": "2026-12-18T04:01:16.029228+00:00",
+  "recovery_scope": "one same-seed rerun because no outcome/timing; only unique receipt contributes; total incident retries cap 3"
+}

@@ -1,0 +1,37 @@
+{
+  "already_complete_untouched": 1726,
+  "approval_sha256": "65f3f0a86ee6f03ecabc9432cda47cee35c7de73b2d0ee1660d4305b797a1468",
+  "candidate_binary_sha256": "eda2f555d3b4630bc5a8924f766284daebd9d568326df5944578c6c68c9c1163",
+  "candidate_source_sha256": "b7d12bc2ffbbc2590e3af638794d9e76bf17bfa45e97a28c2d7edbdd8b550ba2",
+  "exclusive_lock": [
+    65040,
+    1222241
+  ],
+  "hashes_match_completed": 1726,
+  "input_sha256": "2a2002c0575c7345c98b9c752c95aaad024db4245a8566fcccaac1920ead6bd4",
+  "interrupted": "1726",
+  "interrupted_case_has_measured_result": false,
+  "interrupted_case_has_output": false,
+  "no_live_formal_process_confirmed": true,
+  "original_clock_log_sha256": "9dba8b212833fa6a40db1fd564f5dd6eab7c7209630e04cfc826d63effa53496",
+  "original_runner_sha256": "dc2c85a4c86385692ac1cb017e48c0dddee991495551dad7a24eb361f9a7565b",
+  "original_started_utc": "2026-12-18T03:55:05.661646+00:00",
+  "quarantine_files": {
+    "out.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "started.json": {
+      "bytes": 234,
+      "sha256": "3103cc46e4ee50cf754c5bff0029e9b99d3bb5f1b2360c190fb7cc708bbc0c81"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "reason": "executor connection/runtime stopped before the invocation produced stdout, stderr or a wait4 timing receipt",
+  "recorded_utc": "2026-12-18T03:57:44.548869+00:00",
+  "recovery": "move sole incomplete record out of cases; resume the unchanged, previously authorized command once",
+  "root_scope": "one explicit environment interruption recovery in the same environment; no populated receipt, score, seed substitution or repeated measured case"
+}
