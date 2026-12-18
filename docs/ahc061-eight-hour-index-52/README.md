@@ -141,3 +141,5 @@ publication-51 da50542ae75f2a0366580e60c7ac47a8e0b1daf1e4facdfdae2cf7706f1f604a
 publication-52 5eca4728f709ff9c707fa9b18dfa58208cf413b835f499bb6b6ac685641d2616
 tree-budget-library-proposal a39f6565fdbcd43e32cfe38eaeb63fdefa7011997bf28819968629b35ca29a28
 ```
+
+**探索本数の表記**：旧44／52／88は基礎設定 `paths` の値です。打ち切りがなければ末尾に最大45本の追加評価があり、世界数の上限はそれぞれ89／97／133。本比較の同一訪問数・得点、および採否は変わりません。
