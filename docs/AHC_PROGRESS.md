@@ -2784,3 +2784,9 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - **AHC061 / 205位相当のまま**。ビット選択など3変更で固定仕事を保ったまま solver CPU -4.02%、独立の既使用12でも -4.75%。同時計で追加探索し直すと強い旧版に負けたので、方策や得点は更新しない。[盤面非依存のbit-rankライブラリ提案](https://github.com/tokotoko7777/ahc-workspace/tree/bf6cdde5dcb7c9fa5b690e9fedc583a5d2ec57ed/docs/library-proposals/bit-rank)に仕様・例・C++17/23テストを保存。汎用ヘッダ単体が4%速いという意味ではない。
 
 この時点で公式提出・mainへのマージなし。
+
+### 2026-12-18 15:10 JST — 本番再現の途中、汎用部品と採否
+
+- **AHC023**: V3の公開本番2,000入力再現は1,685件が公式採点器・独立評価器で一致し合法。採点出力は全数まで集計せず、14位相当V1を保持。固定したV3以外の設定変更なし。
+- **AHC045**: 旧薄盤の生成仕様に基づき、[自然事例の小計だけを訂正](https://github.com/tokotoko7777/ahc-workspace/tree/53df503bb97970268e642a91c97967ffb3a328db/docs/ahc045-cohort-provenance-correction)。全体・合法・採否は不変。[区間サンプリングの丸め境界修正](https://github.com/tokotoko7777/ahc-workspace/tree/ad781e266fe5ec35d76f19a42f2cff78222f6ecd/docs/library-proposals/masked-weighted-intervals-rounded-tail)、[固定コアMST](https://github.com/tokotoko7777/ahc-workspace/tree/ec3c27aff0d0fd92e255fdd042e8dceda5404be6/docs/library-proposals/fixed-core-mst)、[共有辺の条件付き周辺化](https://github.com/tokotoko7777/ahc-workspace/tree/828621450a7018bbb30cc4aef1d6fe0522aa8f94/docs/library-proposals/anchor-pair-forest)を独立保全。質問候補の人工54,912分布をビット同一に評価し、準備含むCPU6.308→1.627秒。低Lの「質問後に選ぶ辺の期待長」での選択は独立人工416盤面で合計道路長−1.204%／−1.045%（2バンク）だが、単一座標配置で大きな悪化もある。次は固定した既使用対話の一問だけで、旧強・確定証明・単純直接を比較。62位相当は据え置き。
+- **AHC061**: 52組の一手介入で、仮想8手と実8手の点差の符号一致27/52。それに対し実8手と終局は36/52。[深さより相手モデルかを切り分ける手順](https://github.com/tokotoko7777/ahc-workspace/blob/d03d88f3fd3315c45f2b3a8e23b9891c7cba3a69/docs/ahc061-eight-hour-index-52/ROLLOUT_VS_FINAL_SCORE.md)を独立保全。公開情報だけによる相手予測は既使用39,900要求でNLL 1.388375→1.332508。別24実対話では強い旧版と最大悪化の条件を満たさず不採用。次は相手ごとの公開尤度の証拠が揃う時だけ同じ推定を使う検証と、格子の同値クラスによる純高速化。205位相当は据え置き。
