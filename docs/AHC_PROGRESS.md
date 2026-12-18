@@ -2790,3 +2790,17 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 - **AHC023**: V3の公開本番2,000入力再現は1,685件が公式採点器・独立評価器で一致し合法。採点出力は全数まで集計せず、14位相当V1を保持。固定したV3以外の設定変更なし。
 - **AHC045**: 旧薄盤の生成仕様に基づき、[自然事例の小計だけを訂正](https://github.com/tokotoko7777/ahc-workspace/tree/53df503bb97970268e642a91c97967ffb3a328db/docs/ahc045-cohort-provenance-correction)。全体・合法・採否は不変。[区間サンプリングの丸め境界修正](https://github.com/tokotoko7777/ahc-workspace/tree/ad781e266fe5ec35d76f19a42f2cff78222f6ecd/docs/library-proposals/masked-weighted-intervals-rounded-tail)、[固定コアMST](https://github.com/tokotoko7777/ahc-workspace/tree/ec3c27aff0d0fd92e255fdd042e8dceda5404be6/docs/library-proposals/fixed-core-mst)、[共有辺の条件付き周辺化](https://github.com/tokotoko7777/ahc-workspace/tree/828621450a7018bbb30cc4aef1d6fe0522aa8f94/docs/library-proposals/anchor-pair-forest)を独立保全。質問候補の人工54,912分布をビット同一に評価し、準備含むCPU6.308→1.627秒。低Lの「質問後に選ぶ辺の期待長」での選択は独立人工416盤面で合計道路長−1.204%／−1.045%（2バンク）だが、単一座標配置で大きな悪化もある。次は固定した既使用対話の一問だけで、旧強・確定証明・単純直接を比較。62位相当は据え置き。
 - **AHC061**: 52組の一手介入で、仮想8手と実8手の点差の符号一致27/52。それに対し実8手と終局は36/52。[深さより相手モデルかを切り分ける手順](https://github.com/tokotoko7777/ahc-workspace/blob/d03d88f3fd3315c45f2b3a8e23b9891c7cba3a69/docs/ahc061-eight-hour-index-52/ROLLOUT_VS_FINAL_SCORE.md)を独立保全。公開情報だけによる相手予測は既使用39,900要求でNLL 1.388375→1.332508。別24実対話では強い旧版と最大悪化の条件を満たさず不採用。次は相手ごとの公開尤度の証拠が揃う時だけ同じ推定を使う検証と、格子の同値クラスによる純高速化。205位相当は据え置き。
+
+### 2026-12-18 15:25 JST以降 — AHC023、7位相当
+
+**AHC023 / 7位相当へ更新。** [公開された本番と同じ2,000入力、公式整数得点](https://atcoder.jp/contests/ahc023/tasks/asprocon10_a)で、V1 **1,698,134,600（14位相当）→ V3 1,744,660,975（7位相当）**。+46,526,375（+2.74%）、全2,000勝、悪化0、同点0、最小改善+10,675。公式・独立Python・別C++検算で全件合法。最大1.7863935秒、最大RSS19,044KiB。公開[ケース別得点](https://img.atcoder.jp/ahc_standings/ahc023/result.csv)の本番1位 sugim48 は **1,782,120,500**、差 **37,459,525**。実順位・提出の更新ではなく、同一条件のローカル再現。V1とは計測日程が違うので実行時間比較とは扱わない。
+
+- [凍結C++23単一ソース・入力/採点の出典・再現手順](https://github.com/tokotoko7777/ahc-workspace/tree/f3000fc3b3226107d4e4a7b298601955e87a02fa/docs/ahc023-v3-authentic2000)。研究ブランチ `research/ahc023-v3-authentic2000`。候補ソースSHA-256 `61cf09be33440a938683012a0555984365b207d495b73d28886602b197515b12`。追加最適化フラグなしのGNU C++23単体ビルドも確認。
+- [完全独立の2,000件の順位検算と入口ルールの回帰例](https://github.com/tokotoko7777/ahc-workspace/tree/ab089aab76660918e07539e7afe63e96b6b0b936/docs/ahc023-v3-authentic2000-independent)。
+- [通路の暦と作物の在庫配分を分ける考え方](https://github.com/tokotoko7777/ahc-workspace/blob/f3000fc3b3226107d4e4a7b298601955e87a02fa/docs/ahc023-v3-authentic2000/PHASE_CALENDAR.md)。次は在庫の疎な表現で同じ仕事を軽くする案と、関節点を共有する区画の2時点同時交換を別々に比較。V3は保護し、本番入力を調整には使わない。
+
+**AHC045 / 62位相当を保持。** 人工で良かった低Lの質問選びは、既使用28の同じ公式対話・同じ所属・1枠だけで、強旧7,659,879に対して7,659,963（+84、長い方が悪い）。古い質問を置き換えたことで2小群の厳密MSTを回復できなくなる副作用もあり、不採用。次は質問ごとの証明出典に基づき、置き換えても必須群の証明が消えない仕組みを試す。
+
+**AHC061 / 205位相当を保持。** [同じ仮想相手モデルの固定仕事での速度検証](https://github.com/tokotoko7777/ahc-workspace/blob/5d94bdd455e8d896234c6ad25b174f3eb3b7a1f5/docs/library-proposals/prefix-partition/AHC061_FIXED_WORK.md)。等しい履歴を共有する圧縮で、予め使用した開発側の等仕事36対は全一致・CPU−17.06%、別の自然側の完遂35対は35/35同じ手・訪問・点、35.050→28.639秒（−18.29%）。非圧縮版のみ打切りとなった1対は別扱い。同時間の得点や本番順位は未更新。 [展開後のC++に入れるpragmaと外部-O2の比較](https://github.com/tokotoko7777/ahc-workspace/blob/244601f8604e5af3ee3534778e606dba65a12de2/docs/ahc061-eight-hour-index-52/GCC_OPTIMIZATION_PLACEMENT.md)も保存。次は局所の候補に効く相手だけモデルを変える案を、同一ビルドの強い旧版と検証。
+
+いずれも他参加者のコード・解説を用いていない。実提出・mainマージなし。
