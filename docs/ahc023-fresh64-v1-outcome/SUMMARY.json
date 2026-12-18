@@ -1,0 +1,88 @@
+{
+  "status": "one_time_gate_passed",
+  "caveat": "prospective local absolute gate only; not original standings or formal approval; no tuning from this cohort",
+  "original_registry_exact": false,
+  "formal_2000_opened": false,
+  "size": 64,
+  "old_per_case_envelope": 51647525,
+  "candidate": 54383250,
+  "delta": 2735725,
+  "pct_gain": 5.296914034118769,
+  "wins": 64,
+  "ties": 0,
+  "losses": 0,
+  "min_delta": 18175,
+  "maximum_loss": 0,
+  "max_delta": 68275,
+  "without_max_gain": 2667450,
+  "n_bundled_inputs_read_for_scoring": 0,
+  "by_d": {
+    "1": {
+      "old": 12859075,
+      "candidate": 13561300,
+      "delta": 702225,
+      "wins": 16,
+      "losses": 0
+    },
+    "2": {
+      "old": 12943700,
+      "candidate": 13509025,
+      "delta": 565325,
+      "wins": 16,
+      "losses": 0
+    },
+    "3": {
+      "old": 12925675,
+      "candidate": 13608125,
+      "delta": 682450,
+      "wins": 16,
+      "losses": 0
+    },
+    "4": {
+      "old": 12919075,
+      "candidate": 13704800,
+      "delta": 785725,
+      "wins": 16,
+      "losses": 0
+    }
+  },
+  "by_arm": {
+    "candidate": {
+      "sum_score": 54383250,
+      "maximum_wall_ms": 1734.2108,
+      "median_wall_ms": 1711.56455,
+      "median_cpu_ms": 1700.2585
+    },
+    "full": {
+      "sum_score": 51338025,
+      "maximum_wall_ms": 1780.2856,
+      "median_wall_ms": 1710.86425,
+      "median_cpu_ms": 1700.0865
+    },
+    "graph-lazy": {
+      "sum_score": 51589850,
+      "maximum_wall_ms": 1737.2668,
+      "median_wall_ms": 1710.7763,
+      "median_cpu_ms": 1695.5525
+    },
+    "longtail": {
+      "sum_score": 51519000,
+      "maximum_wall_ms": 1746.8196,
+      "median_wall_ms": 1711.9128999999998,
+      "median_cpu_ms": 1697.8585
+    }
+  },
+  "criteria": {
+    "integer_gate_1000v_ge_1008baseline": true,
+    "wins_at_least_39": true,
+    "delta_without_best_gain_positive": true,
+    "all_four_d_subtotals_nonnegative": true,
+    "all_256_official_and_independent_legal": true,
+    "all_arms_maximum_lt_1900ms": true
+  },
+  "fresh_manifest_sha": "8a9e081af8fc973acd7392f8042149c98b32bceb94f66a7f2ded959f1fa2b544",
+  "fresh_seeds_sha": "2ccacb6f75fe29b9a7d4fc7878f346ac38bfed9e6b247fbd3b51c60f3d5dfba9",
+  "raw_csv_sha": "1af44380a76aafc6dc291ba10f1bb76eefb2ae44df969d9668ad2d3f6388fc66",
+  "freezes": "c43c38751a7d7a5a8875b40a285bb85faab66d294754b1285baa89615f77006e",
+  "time_finished_catalogued_utc": "2026-12-18T02:39:32.542456+00:00"
+}

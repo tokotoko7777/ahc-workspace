@@ -1,0 +1,24 @@
+{
+  "utc_started": "2026-12-18T01:52:36.994720+00:00",
+  "freeze_sha256": "c43c38751a7d7a5a8875b40a285bb85faab66d294754b1285baa89615f77006e",
+  "argv": [
+    "taskset",
+    "-c",
+    "8",
+    "python3",
+    "-B",
+    "src/bench_focus_fair.py",
+    "fresh64-v1",
+    "--output",
+    "pub/fresh64-v1.csv",
+    "--arm",
+    "candidate=run/candidate-reroute-v1",
+    "--arm",
+    "full=run/incumbent",
+    "--arm",
+    "graph-lazy=run/graph-lazy",
+    "--arm",
+    "longtail=run/longtail"
+  ],
+  "no_retry": true
+}
