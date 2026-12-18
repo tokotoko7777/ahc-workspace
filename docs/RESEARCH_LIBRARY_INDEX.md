@@ -196,3 +196,16 @@
 ## 追加提案：制約を足したカットを少額の余裕で試す
 
 [予算付き残余カット](../library/bounded-residual-cut.hpp) / [小さい予算で連続照会する配列版](../library/tiny-budget-residual-cut.hpp)（AHC008終盤、担当が重なる柵の差し替え）。[仕様・短い例・全列挙検証・計測](proposals/BOUNDED_RESIDUAL_CUT.md)。
+
+## 追加提案：固定仕事を減らす候補（2026-12-18）
+
+| やりたいこと | 部品・由来 | 例・検証 |
+|---|---|---|
+| 小さい座標幅で重み付き整数区間を繰り返し抽選 | マスク付き区間、AHC045 | [例、回帰テストと丸め修正](https://github.com/tokotoko7777/ahc-workspace/tree/ad781e266fe5ec35d76f19a42f2cff78222f6ecd/docs/library-proposals/masked-weighted-intervals-rounded-tail)。最大有効幅4095、広い場合はソート |
+| 同じ固定コアで任意の少数候補を取り替えたMST | 固定コアMST、AHC045 | [全辺IDの愚直比較と中断時の契約](https://github.com/tokotoko7777/ahc-workspace/tree/ec3c27aff0d0fd92e255fdd042e8dceda5404be6/docs/library-proposals/fixed-core-mst) |
+| 共通辺と葉からなる観測を、情報を重ねず集約 | 共通辺の三項因子、AHC045 | [条件付きの独立性・全列挙テスト](https://github.com/tokotoko7777/ahc-workspace/tree/828621450a7018bbb30cc4aef1d6fe0522aa8f94/docs/library-proposals/anchor-pair-forest)。閉路や重複葉に契約あり |
+| 棄却が確定した試行で残りの変数を引かない | 遅延棄却、AHC045 | [支持集合と固定乱数キーの例・テスト](https://github.com/tokotoko7777/ahc-workspace/tree/b0ac7b97bba10754fcaed988dc83c0174d41f94a/docs/library-proposals/lazy-conditioned-sampler) |
+| 同じラベル列を辿る候補の状態更新を共有 | PrefixPartition、AHC061 | [C++17/23例と固定仕事の測定](https://github.com/tokotoko7777/ahc-workspace/tree/5d94bdd455e8d896234c6ad25b174f3eb3b7a1f5/docs/library-proposals/prefix-partition) |
+| 空・範囲外を区別してk番目の立っているビットを取る | ビット選択、AHC061 | [境界テスト・使用例](https://github.com/tokotoko7777/ahc-workspace/tree/bf6cdde5dcb7c9fa5b690e9fedc583a5d2ec57ed/docs/library-proposals/bit-rank) |
+
+全て提案。問題の本番順位を更新したことや、一般の入力でも高速化することを意味しません。
