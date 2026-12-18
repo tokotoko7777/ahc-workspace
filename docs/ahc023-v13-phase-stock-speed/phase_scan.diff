@@ -1,0 +1,65 @@
+--- frozen-v3.cpp
++++ solver.cpp
+@@ -999,7 +999,10 @@
+     uint8_t open[Q][V]{};
+     array<int,V> seenScratch{};
+     int stamp=0;
+-    int stock[Q][Q]{},slots[Q][Q]{},value[Q]{},touch[Q]{},count=0,score=0,optimum=0;
++    int stock[Q][Q]{},value[Q]{},touch[Q]{},count=0,score=0,optimum=0;
++    uint16_t slots[Q][Q]{};
++    const monotone_stock::Scan<Q>* const sameStock;
++    uint64_t scoreChecks=0;
+     bool dirty[Q]{};
+     long long deletes=0,smallCert=0,bfs=0,visited=0,rejected=0,patches=0,dpCalls=0,dpWins=0;
+     Xor rng;
+@@ -1070,7 +1073,7 @@
+         return a.cut[v]?0:1;
+     }
+ 
+-    explicit ConnectedPhases(const State& source,int mode=0):g(source.g),dates(source.access),best(dates) {
++    explicit ConnectedPhases(const State& source,int mode=0):g(source.g),dates(source.access),best(dates),sameStock(source.prefix) {
+         cutMode=mode;
+         for(int d=0;d<Q;++d)copy_n(source.stock[d],Q,stock[d]);
+         for(int v=0;v<g.n;++v){
+@@ -1090,11 +1093,12 @@
+     void slot(int left,int right,int x){
+         if(right-left<2)return;
+         const int d=right-1;
+-        slots[d][left]+=x;
+-        assert(slots[d][left]>=0);
++        const int next=int(slots[d][left])+x;
++        assert(0<=next&&next<=g.n-1);
++        slots[d][left]=uint16_t(next);
+         if(!dirty[d])dirty[d]=true,touch[count++]=d;
+     }
+-    int row(int d,const int* sl)const{
++    template<class Int> int row(int d,const Int* sl)const{
+         int a=0,score=0;
+         for(int p=1;p<d;++p){
+             a+=sl[p];
+@@ -1105,7 +1109,11 @@
+     int refresh(){
+         const int old=score;
+         for(int i=0;i<count;++i){
+-            const int d=touch[i],ans=row(d,slots[d]);
++            const int d=touch[i],ans=sameStock[d].value(d,stock[d],slots[d],g.n-1);
++#ifdef AHC023_PHASESCAN_AUDIT
++            ++scoreChecks;
++            assert(ans==row(d,slots[d]));
++#endif
+             score+=ans-value[d];value[d]=ans;
+             dirty[d]=false;
+         }
+@@ -1351,7 +1359,11 @@
+         cerr<<" connected_start="<<initial<<" connected_best="<<score<<" connected_steps="<<steps
+             <<" connected_kept="<<kept<<" connected_up="<<upr<<" cut_tests="<<deletes<<" local_cert="<<smallCert
+             <<" bfs="<<bfs<<" bfs_visits="<<visited<<" cut_fails="<<rejected<<" ring_swaps="<<patches
+-            <<" dp_calls="<<dpCalls<<" dp_wins="<<dpWins<<" global_cut="<<globalCut<<" cut_cache_hits="<<cacheHit<<" cut_cache_build="<<cacheBuild<<" cut_cache_nodes="<<cacheNodes<<'\n';
++            <<" dp_calls="<<dpCalls<<" dp_wins="<<dpWins<<" global_cut="<<globalCut<<" cut_cache_hits="<<cacheHit<<" cut_cache_build="<<cacheBuild<<" cut_cache_nodes="<<cacheNodes
++#ifdef AHC023_PHASESCAN_AUDIT
++            <<" phase_row_checks="<<scoreChecks
++#endif
++            <<'\n';
+         return solution();
+     }
+ };
