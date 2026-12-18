@@ -1,0 +1,17 @@
+版	パック	検証の種類	結論	SHA256SUMSのSHA256
+V1	ahc023-v1-authentic2000-final	公式2,000のローカル再現	1,698,134,600／14位相当; 初回52位相当から改善	459e92daca9a7d65a0295cde79140b20f2b59efb0197adaed368f26543fec2ca
+V3 gate	ahc023-v3-prospective64-final	未使用64一回限り	+531,400、64W、旧入力から分離	219dd772452359846c019fccdf3b078a6d8b63a4c3c87081c571259854117487
+V3	ahc023-v3-authentic2000-compact	公式2,000のローカル再現・最良	1,744,660,975／7位相当; C++23と独立検算	e582b6fdc1c3d0b7ee5b4afeb78abb095c4f6ccab90318001d9fc2b0971a5b30
+V4 T+	ahc023-v4-dynamic-equal-old8-interrupted	旧固定は完了・旧等時間は中断	5/8のみ。等時間の勝敗に含めない	dab98d819484583fcf655e11fd837c5ea96b184735cd305422cb6a69f3c8893f
+V4 3相	ahc023-v4-local-cycle-closed	旧固定8	長−4,025; 局所循環の人工反例は保存	ebb387a50ce19a4213f4c1aa0d93b0bc90fe1108421ffc2a6b807d15ad13e8d2
+V5	ahc023-v5-pair-window-closed	旧固定・別旧等時間	最強ケース包絡比−9,950; 最大8時点の2セル	a879586b13df0c27cb6c9271c2d95728c565c9db41f54d15efeac0b5bed66dca
+V6	ahc023-v6-horizon-pair-closed	旧固定・別旧等時間	全期間末尾。旧等時間強い対照包絡比−4,925。失敗した起動は集計外	6c8267e5f4dc66284710af32260a5bc877499943387646904e71ff6b139da4e1
+V7	ahc023-v7-calendar-restart-closed	既使用保存テープだけ	最大+125; 元テープを残し別形から探索	842747fd13330e7ec164d086ee0e447c99fb3264ac823504463aa7294cff6dc5
+V8	ahc023-v8-whole-phase-screen-closed	旧固定8	長+2,925; 2,029精査に真に正の局面3	2ff9a5289770c2f2b5b49431c59d4524f02578b9470e120818d291fdf2adbcac
+V8d	ahc023-v8d-directional-phase-closed	旧固定・別旧等時間	等時間−11,750。精査行−42%程度、採用4→30でも得点の転移なし	be00084d70262dbf083f7a33f37eae46fb11f1235511cc3022b7df37db2d4bf0
+V10	ahc023-v10-shared-opening-closed	旧固定・別旧等時間	初期+3,042面積から等時間の強対照−11,350点	96375eaf2e32a357f6131a4ab87cea6366d2ff21196c1e821c43d49e4ee7f325
+V11	ahc023-v11-sparse-tree-update-closed	同仕事と実CPU	出力一致、CPU中央値+0.70%で不採用	41a61cc5c47f3c5c3ea2d61e27f72ad63adedaf0d428ff423782d483786ee095
+V11b	ahc023-v11b-common-prefix-closed	同仕事と実CPU	約796万歩を削っても暖機CPU合計+1.96%。不採用	f010001997040e7a3698107a1e09b0e173676488f68721bd55297525b070e984
+V12	ahc023-v12-shared-path-overlay-closed	旧固定のみ	長+275、最大改善除外−175。等時間の結果なし	a3c4977f780d739c9004c74cbfc488178f1f43fe0f4964a6575de63795eddc19
+V13	ahc023-v13-phase-stock-reproduction	固定仕事・別旧等時間・A/A	CPU−9.93%、連結手+21.67%、旧等時間+0.126%。正式未計測	00a2fd0ee8b2c19203650c259ff8d95786e7a91d855278aff7fbacdb41f5a2a8
+V14	ahc023-v14-layered-calendar-artificial	人工のみ・次仮説	2層の前回開通を持つDP。自然・時刻未実験	a9301f59651454ee9cab8998c33e31bf7254741c3be65cb296e60c50b285e513
