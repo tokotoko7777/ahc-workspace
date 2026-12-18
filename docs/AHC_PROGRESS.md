@@ -2804,3 +2804,10 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 **AHC061 / 205位相当を保持。** [同じ仮想相手モデルの固定仕事での速度検証](https://github.com/tokotoko7777/ahc-workspace/blob/5d94bdd455e8d896234c6ad25b174f3eb3b7a1f5/docs/library-proposals/prefix-partition/AHC061_FIXED_WORK.md)。等しい履歴を共有する圧縮で、予め使用した開発側の等仕事36対は全一致・CPU−17.06%、別の自然側の完遂35対は35/35同じ手・訪問・点、35.050→28.639秒（−18.29%）。非圧縮版のみ打切りとなった1対は別扱い。同時間の得点や本番順位は未更新。 [展開後のC++に入れるpragmaと外部-O2の比較](https://github.com/tokotoko7777/ahc-workspace/blob/244601f8604e5af3ee3534778e606dba65a12de2/docs/ahc061-eight-hour-index-52/GCC_OPTIMIZATION_PLACEMENT.md)も保存。次は局所の候補に効く相手だけモデルを変える案を、同一ビルドの強い旧版と検証。
 
 いずれも他参加者のコード・解説を用いていない。実提出・mainマージなし。
+
+### 2026-12-18 17:05 JST — 固定仕事と同時間の違い
+
+- **AHC023（7位相当のV3を保護）**：[V13のSIMD在庫採点](https://github.com/tokotoko7777/ahc-workspace/tree/8d31c850ad4c9b02ca38284cfdd594d1b0caafed/docs/ahc023-v13-phase-stock-speed)は以前使った8ケース×2回の同一仕事で、全16比較の出力・統計が一致、総CPU−9.93%。別の既使用8×2回を各1.7秒にそろえると連結探索が+21.67%、得点+0.126%（12勝4敗）。+0.30%の採用目安に届かず、V3の本番2,000ケースの成績は不変。全期間の2マス同時DPと初期葉グループのDPも等時間の強い対照に対して不採用。[研究全体と次の仮説](https://github.com/tokotoko7777/ahc-workspace/tree/c818f80a75a3912c9e2e1b7a928b73ecb8fa8a55/docs/ahc023-eight-hour-index)。
+- **AHC045（62位相当を保持）**：潜在座標の勾配をまとめる案は人工でCPU約半減したが、[公式順の既使用8から同一仕事を再構成すると逆に+94.50%](https://github.com/tokotoko7777/ahc-workspace/tree/569407bbb3505626e1fdafed8e5ef5518054fede/docs/ahc045-grouped-latent-fixed8-rejected)であり不採用。別の[固定質問順の自由化](https://github.com/tokotoko7777/ahc-workspace/tree/f387e115b257a549e33307c7f8cb982d58973633/docs/ahc045-fixed-query-order)では、同じ最悪保証と同じ返答を保ち、人工192盤面の実質問数−15.02%。本番の道路長や順位は変えていない。
+- **AHC061（205位相当を保持）**：空白をまとめて取りにいく案などは、一手介入で旧44には伸びるが強い旧88と別の既使用群には届かなかった。なるべく少ない探索で終局点を当てる道は継続検討。C67の固定仕事の−18.29%だけは再現済みで、点数とは別に保護。[一手介入の読み物](https://github.com/tokotoko7777/ahc-workspace/blob/31bac624909c4c45337d1fdc29a7e3abedb81da6/docs/ahc061-eight-hour-index-52/ROLLOUT_VS_FINAL_SCORE.md)。
+- 汎用部品と不便の観測を [研究ライブラリの用途別索引](RESEARCH_LIBRARY_INDEX.md) と [不便メモ](LIBRARY_FEEDBACK.md) に追記した。試験付き提案の段階で、mainに導入したものではない。
