@@ -1,0 +1,100 @@
+{
+  "all": {
+    "cases": 23,
+    "score": {
+      "base/base/32": 5820463,
+      "base/base/6": 5905112,
+      "base/quota/32": 6247331,
+      "base/quota/6": 6369013,
+      "quota/base/32": 6200933,
+      "quota/base/6": 6308936,
+      "quota/quota/32": 5826064,
+      "quota/quota/6": 5905375
+    },
+    "ideal": {
+      "base": 4712446,
+      "quota": 4708844
+    },
+    "fit_effect": {
+      "base/base": {
+        "sum": -84649,
+        "without_max": -74591,
+        "W": 21,
+        "T": 0,
+        "L": 2
+      },
+      "base/quota": {
+        "sum": -121682,
+        "without_max": -106545,
+        "W": 23,
+        "T": 0,
+        "L": 0
+      },
+      "quota/base": {
+        "sum": -108003,
+        "without_max": -94489,
+        "W": 20,
+        "T": 0,
+        "L": 3
+      },
+      "quota/quota": {
+        "sum": -79311,
+        "without_max": -65724,
+        "W": 22,
+        "T": 0,
+        "L": 1
+      }
+    },
+    "same_source_change": 5338,
+    "difference_of_differences": 65725
+  },
+  "natural": {
+    "cases": 7,
+    "score": {
+      "base/base/32": 1553318,
+      "base/base/6": 1568625,
+      "base/quota/32": 1640460,
+      "base/quota/6": 1668330,
+      "quota/base/32": 1618861,
+      "quota/base/6": 1637779,
+      "quota/quota/32": 1552288,
+      "quota/quota/6": 1576593
+    },
+    "ideal": {
+      "base": 1280862,
+      "quota": 1277110
+    },
+    "fit_effect": {
+      "base/base": {
+        "sum": -15307,
+        "without_max": -5249,
+        "W": 6,
+        "T": 0,
+        "L": 1
+      },
+      "base/quota": {
+        "sum": -27870,
+        "without_max": -12733,
+        "W": 7,
+        "T": 0,
+        "L": 0
+      },
+      "quota/base": {
+        "sum": -18918,
+        "without_max": -5404,
+        "W": 4,
+        "T": 0,
+        "L": 3
+      },
+      "quota/quota": {
+        "sum": -24305,
+        "without_max": -10718,
+        "W": 6,
+        "T": 0,
+        "L": 1
+      }
+    },
+    "same_source_change": -8998,
+    "difference_of_differences": 7176
+  }
+}
