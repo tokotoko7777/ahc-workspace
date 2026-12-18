@@ -2756,3 +2756,10 @@ S字でも犬・猫を含め4マスに合法に隔離できた。各S字系列�
 
 - [AHC056／旧命令を2発火だけ変える案](https://github.com/tokotoko7777/ahc-workspace/tree/b239943271c45f2433114cffa95ccc5277147e21/docs/ahc056-wall-alias-fixed-work)：人工は7→6、次読を壊す負例は拒否、上限到達時は旧を保持。 [既出開発20の幾何調査](https://github.com/tokotoko7777/ahc-workspace/tree/aba8b1853e85f5cf43ec8dfedd31ea6ab9c9054d/docs/ahc056-development-wall-alias-geometry) は合法・最短20/20、候補訪問22,068/48,159。しかし、この案で得点を下げる必要条件「旧状態が全行程で1回だけ使われる」は内部発火48,159件中0。幾何の候補組7,710,499を展開せず、同じ制限下の全4腕で候補0・旧合計C+Q=956のまま。一般の再符号化・実移動案までは否定しない。固定24は未開封、40位相当版を保持。
 - [AHC072／元入力の保管照合](https://github.com/tokotoko7777/ahc-workspace/tree/e70d27bb83f34ff71b4ee053310db146381b548c/docs/ahc072-capacity-gate-buffer-dev-archive-check)：調整済み10件の旧出力名はGitに10件、対応する元入力は0。本文を開けず、人工98→96から実戦の発火へは進めない。371位相当版と現行強対照を保護。
+
+
+## 2026-12-18 10:43 JST：AHC023・045・061の集中改善（途中）
+
+- **AHC023** [通路と作付けを初期から共同で選ぶ版](https://github.com/tokotoko7777/ahc-workspace/tree/8634eb5bdc59240614c02f84375c0534c5aec18c/docs/ahc023-phase-calendar-reroute-v1)。既使用の非重複2群×24件、各1,700ms。旧3版のケース別最大の合計38,238,700→40,279,975（+5.338%、48勝0敗）、最大改善を除いても+1,976,750、候補最長1.7253931秒。公式vis＋独立再生で全192出力一致。未使用・正式は未判定。52位相当1,614,347,600と首位1,782,120,500は別物。次は一圃場の厳密カレンダーDPと除外台帳の検証。
+- **AHC045** [最初の3検証](https://github.com/tokotoko7777/ahc-workspace/tree/85f9618f126a44396bb28c9437277aeb98051bef/docs/ahc045-focus-initial-cycles) は旧開発25件、公式＋独立で合法。前半木での再編、ペアの全体割当、辺比較の合成のいずれも不採用。低L用の群サイズ制約付きカットDPは既使用11件で計算影より道路長−0.613%だが、自然4件が悪化。座標推定の高速版は同一対話11件で強い勾配版と同程度（5勝6敗）、推定中央値170→63ms。システム順位62位相当2,390,046,175,386、首位2,988,855,588,054は更新なし。次は1,710ms全体で、質問数・出力余裕を含めて再検証。
+- **AHC061** [Lv2攻撃の継続](https://github.com/tokotoko7777/ahc-workspace/tree/e689eea17e4cb59cfa3a601bfbe4167f9bf363ac/docs/ahc061-two-turn-pressure-ladder)、[完全同一枝の併合](https://github.com/tokotoko7777/ahc-workspace/tree/eab80457bcdeda8fba538e3e4e2dff303a991345/docs/ahc061-root-noop-merge)、[高価値地域への先回り](https://github.com/tokotoko7777/ahc-workspace/tree/674ea7b842e59b9cfb16e3204a1508e64d45268b/docs/ahc061-region-route-intent) は不採用。相手の行動重みを条件付きで更新する案は既使用30件で4,199,778→4,410,870（+5.03%、14勝16敗）、公式・独立150対話一致。別群と同じ追加計算の対照が必要。205位相当1,725,773,248,502、首位2,424,026,986,327は更新なし。
