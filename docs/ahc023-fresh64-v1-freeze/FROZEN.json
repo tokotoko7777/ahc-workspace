@@ -1,0 +1,86 @@
+{
+  "bench_sha256": "c179eae7607c822d69aceca21a3e143fb700ba77ce86628e2c1f5f80234731c2",
+  "candidate_source_git": "8634eb5bdc59240614c02f84375c0534c5aec18c",
+  "canonical_display_already_used_inputs_validated": 48,
+  "canonical_display_sha256": "9e1803fbbc5cbed50ee5b7ccc925e8623e75aa9fa67744c8b291bcdc58a9fa84",
+  "code": {
+    "candidate": {
+      "binary": "run/candidate-reroute-v1",
+      "binary_sha256": "eda2f555d3b4630bc5a8924f766284daebd9d568326df5944578c6c68c9c1163",
+      "source": "pub/candidate_reroute_v1.cpp",
+      "source_sha256": "b7d12bc2ffbbc2590e3af638794d9e76bf17bfa45e97a28c2d7edbdd8b550ba2"
+    },
+    "full": {
+      "binary": "run/incumbent",
+      "binary_sha256": "d20cec6232e5b139ccae0e8fd83aa869b82c719f2266fd142233545ebfec3b3c",
+      "source": "src/incumbent.cpp",
+      "source_sha256": "68181d48bad6aeff93d14e5730572c6f5cd7c19d60cdd595bae8b20dbe748ef9"
+    },
+    "graph-lazy": {
+      "binary": "run/graph-lazy",
+      "binary_sha256": "2f9c792db421547780bb34c6986b7213f3b49cf68093894db8167479ac13e85a",
+      "source": "src/graph-lazy.cpp",
+      "source_sha256": "ae6d152f67e6fc1980721754b7c6bd55c368a1bb62cab9fa423300402b328e80"
+    },
+    "longtail": {
+      "binary": "run/longtail",
+      "binary_sha256": "cea403b390ceabe3853173699042bf4bd3fae9dfc5edecf8298c07b89011e59e",
+      "source": "src/parent-longtail.cpp",
+      "source_sha256": "a53f883ad2baea699235bf65fabd82897ca59ea0ced96452ff72eb98b151a589"
+    }
+  },
+  "cpu": 8,
+  "exclusion_manifest_sha256": "1423d8c050de6202956e314e463e546232306bb94e4c6554461ebd9e95adc2de",
+  "exclusions": {
+    "computed_normalized_distinct": 1244,
+    "conservative_numeric_exclusion": 4976,
+    "conservative_raw_exclusion": 4808,
+    "exact_prior_268_numeric_only_identity": "unverified",
+    "historical_discrepancy_before_bundle": 100,
+    "historical_exact_registry_identity": "unverified",
+    "known_issued_same_gen_additional": 746,
+    "known_measured_or_generated": 4708,
+    "known_recovered_numeric_without_raw": 168,
+    "new_seed_or_scoring": 0,
+    "official_bundled_protective_numeric": 100,
+    "old_original_raw_proofs": 3962,
+    "reconstructed_old_numeric": 4876
+  },
+  "execution": "approved one prospective gate, 64 distinct natural seeds from fixed plan; no generation before this freeze",
+  "flags": [
+    "g++",
+    "-std=gnu++23"
+  ],
+  "flow": "one gate for v1 only, no substitution, no tuning from these cases and no official system seeds",
+  "gxx_version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "hard_limit_ms": 2000,
+  "in_source_optimization": "GCC optimize O3",
+  "independent_replay_sha256": "083fdaa19c02b4b2b26578a32d6604681ab70cb9f072d22c14f595d0c3938928",
+  "lock_device_inode": [
+    65040,
+    1222241
+  ],
+  "max_wall_ms_strict": 1900,
+  "nominal_budget_ms": 1700,
+  "per_case_serialized": true,
+  "preregistration_manifest_sha256": "7f40fbb7e1a64d83ce1c800643f24d5467548b48c251f98c79691e61ed048b23",
+  "thresholds": {
+    "adjusted_gain_positive": true,
+    "all_d_delta_nonnegative": true,
+    "envelope": "case-wise max score of full, graph-lazy, longtail",
+    "every_arm_legal": true,
+    "minimum_wins": 39,
+    "relative_gain_min": 0.008
+  },
+  "tools": {
+    "gen": {
+      "path": "run/native/exact-target/release/gen",
+      "sha256": "16252936a4829731293f78407b78dda4a3d21aea5104ee4a6d171fcb995fdc40"
+    },
+    "vis": {
+      "path": "run/native/exact-target/release/vis",
+      "sha256": "71346accd2bed747b9317b4bc3e499d6d4d3457324309d48a5cee87d091ec9c4"
+    }
+  },
+  "unknown_scope": "Legacy 4,976 exact numeric identity not proven. 4,708 confirmed known-issued/measured plus 100 source-backed official-bundled inputs screened by raw hash. 168 more enumerated numeric-only IDs. The earlier exact reservation types are unverified."
+}
