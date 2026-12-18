@@ -1,0 +1,4 @@
+# AHC023 V3: prospective gate aggregate
+The frozen V3 reaches 55,772,275 on 64 generated cases unused during tuning, versus V1's 54,397,400 (+2.5275%) or the per-case strongest of four controls (55,240,875, +0.9620%). All 320 measured outputs were legal, independently rescored and matched native tools. All 64 cases beat the strongest envelope; excluding the best gain leaves +516,650. Max V3 wall 1.7185843 s.
+ 
+This is the aggregate-only record. There are no raw cases, solution outputs, clocks per case, case seeds, or compressed evidence in this Git path. The exact comparison plan was preregistered at 71ce9bdd8d455ac82ffd5e2dd51b348d7cd17545 and the frozen archive attestation is SHA-256 219dd772452359846c019fccdf3b078a6d8b63a4c3c87081c571259854117487. Independent and detached integer reaggregation checked all 320 score rows. At this check V3 did not access the official 2,000-case cohort. This is not an official rank or submission.
