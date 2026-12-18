@@ -1,0 +1,147 @@
+{
+  "archived_aligned_v1_diagnostic": {
+    "candidate": 41615500,
+    "candidate_max_ms": 1716.2993,
+    "count": 48,
+    "delta": 1335525,
+    "envelope": 40279975,
+    "largest_removed": 1291225,
+    "losses": 0,
+    "max_wall_ms": 1726.5772,
+    "ties": 0,
+    "wins": 48,
+    "worst": 12850
+  },
+  "by_d": {
+    "1": {
+      "candidate": 8366725,
+      "candidate_max_ms": 1713.7202,
+      "count": 10,
+      "delta": 91475,
+      "envelope": 8275250,
+      "largest_removed": 76425,
+      "losses": 0,
+      "max_wall_ms": 1726.5772,
+      "ties": 0,
+      "wins": 10,
+      "worst": 6725
+    },
+    "2": {
+      "candidate": 8556675,
+      "candidate_max_ms": 1712.8346,
+      "count": 10,
+      "delta": 90000,
+      "envelope": 8466675,
+      "largest_removed": 75625,
+      "losses": 0,
+      "max_wall_ms": 1714.4364,
+      "ties": 0,
+      "wins": 10,
+      "worst": 4525
+    },
+    "3": {
+      "candidate": 8882475,
+      "candidate_max_ms": 1712.2195,
+      "count": 10,
+      "delta": 89875,
+      "envelope": 8792600,
+      "largest_removed": 76700,
+      "losses": 0,
+      "max_wall_ms": 1718.8057,
+      "ties": 0,
+      "wins": 10,
+      "worst": 4600
+    },
+    "4": {
+      "candidate": 8774250,
+      "candidate_max_ms": 1716.2993,
+      "count": 10,
+      "delta": 89175,
+      "envelope": 8685075,
+      "largest_removed": 76875,
+      "losses": 0,
+      "max_wall_ms": 1716.2993,
+      "ties": 0,
+      "wins": 10,
+      "worst": 5100
+    }
+  },
+  "cohorts": {
+    "dev2": {
+      "candidate": 20678275,
+      "candidate_max_ms": 1712.8346,
+      "count": 24,
+      "delta": 207525,
+      "envelope": 20470750,
+      "largest_removed": 192475,
+      "losses": 0,
+      "max_wall_ms": 1726.5772,
+      "ties": 0,
+      "wins": 24,
+      "worst": 4525
+    },
+    "dev3": {
+      "candidate": 13901850,
+      "candidate_max_ms": 1716.2993,
+      "count": 16,
+      "delta": 153000,
+      "envelope": 13748850,
+      "largest_removed": 138625,
+      "losses": 0,
+      "max_wall_ms": 1718.8057,
+      "ties": 0,
+      "wins": 16,
+      "worst": 5800
+    }
+  },
+  "comparison_caveat": "V1 old log comparison aligned SHA and same nominal constraint; separate session, not official or an unused matched case.",
+  "criteria": {
+    "each_cohort": true,
+    "full_relative": true,
+    "minimum_wins": true,
+    "no_negative_d": true,
+    "peak_removed": true,
+    "safety": true
+  },
+  "gate40": {
+    "candidate": 34580125,
+    "candidate_max_ms": 1716.2993,
+    "count": 40,
+    "delta": 360525,
+    "envelope": 34219600,
+    "largest_removed": 345475,
+    "losses": 0,
+    "max_wall_ms": 1726.5772,
+    "ties": 0,
+    "wins": 40,
+    "worst": 4525
+  },
+  "initial8_not_part_of_gate": {
+    "candidate": 7035375,
+    "candidate_max_ms": 1715.2046,
+    "count": 8,
+    "delta": 65300,
+    "envelope": 6970075,
+    "largest_removed": 54325,
+    "losses": 0,
+    "max_wall_ms": 1720.5984,
+    "ties": 0,
+    "wins": 8,
+    "worst": 5250
+  },
+  "no_protected_bodies_or_new_seeds": true,
+  "overall48": {
+    "candidate": 41615500,
+    "candidate_max_ms": 1716.2993,
+    "count": 48,
+    "delta": 425825,
+    "envelope": 41189675,
+    "largest_removed": 410775,
+    "losses": 0,
+    "max_wall_ms": 1726.5772,
+    "ties": 0,
+    "wins": 48,
+    "worst": 4525
+  },
+  "status": "archive_gate_passed"
+}
