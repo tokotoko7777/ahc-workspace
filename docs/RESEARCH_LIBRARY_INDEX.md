@@ -207,5 +207,7 @@
 | 棄却が確定した試行で残りの変数を引かない | 遅延棄却、AHC045 | [支持集合と固定乱数キーの例・テスト](https://github.com/tokotoko7777/ahc-workspace/tree/b0ac7b97bba10754fcaed988dc83c0174d41f94a/docs/library-proposals/lazy-conditioned-sampler) |
 | 同じラベル列を辿る候補の状態更新を共有 | PrefixPartition、AHC061 | [C++17/23例と固定仕事の測定](https://github.com/tokotoko7777/ahc-workspace/tree/5d94bdd455e8d896234c6ad25b174f3eb3b7a1f5/docs/library-proposals/prefix-partition) |
 | 空・範囲外を区別してk番目の立っているビットを取る | ビット選択、AHC061 | [境界テスト・使用例](https://github.com/tokotoko7777/ahc-workspace/tree/bf6cdde5dcb7c9fa5b690e9fedc583a5d2ec57ed/docs/library-proposals/bit-rank) |
+| 共通の始点または終点を持つ重み付き単位仕事を容量付きで選ぶ | 片側窓の単位仕事、AHC061 | [交換法の証明・使用例・全探索](https://github.com/tokotoko7777/ahc-workspace/tree/7c5400691cd3282fdde5de7ca974d35af009ac97/docs/library-proposals/weighted-unit-windows)。両端がバラバラな窓は対象外 |
+| 粒子ごとにペア距離の上三角だけを同じ加算順で蓄積 | 距離三角形、AHC045 | [スカラー・SSE2、ビット同値、強対照つきの速度試験](https://github.com/tokotoko7777/ahc-workspace/tree/2ca1040fcced9e6818b19e39f62db6744adcac40/docs/library-proposals/distance-triangle)。人工での確認のみ |
 
 全て提案。問題の本番順位を更新したことや、一般の入力でも高速化することを意味しません。
