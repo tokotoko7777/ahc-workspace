@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "v3": {
+      "max_kib": 16896,
+      "max_s": 1.711290194,
+      "mean_cpu_s": 1.70103840625,
+      "median_s": 1.7068784055000001,
+      "over2": 0,
+      "slow": 0,
+      "total": 27801375,
+      "valid": 32
+    },
+    "v31": {
+      "max_kib": 16896,
+      "max_s": 1.7166258120000002,
+      "mean_cpu_s": 1.70292709375,
+      "median_s": 1.7063592055,
+      "over2": 0,
+      "slow": 0,
+      "total": 28455250,
+      "valid": 32
+    }
+  },
+  "candidate": "v31",
+  "cohort": "independent",
+  "finished": "2026-12-21T21:08:41Z",
+  "n": 32,
+  "sha256": "db8134009d42c7732c5c3b3d012d67a1bc5e938bbe76cda3ee75ff6c6ff08c58",
+  "submitted": false,
+  "vs_v3": {
+    "best": 25300,
+    "by_d": [
+      146675,
+      164400,
+      174875,
+      167925
+    ],
+    "clean_delta": 653875,
+    "delta": 653875,
+    "drop_best": 628575,
+    "losses": 0,
+    "min": 13000,
+    "relative_pct": 2.3519520167617607,
+    "slow_pair": 0,
+    "wins": 32
+  }
+}
