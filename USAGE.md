@@ -2,6 +2,9 @@
 
 ## そのまま貼る
 
+**探索から始める場合**は [焼きなまし・ビームの 4 本](template/README.md) から 1 本の全文を、直下の空の `main.cpp` に貼ります。
+出典 URL と標準ヘッダを残し、定数と `Problem` を変更します。未編集でも [5 点の入力例](template/README.md#まず同じ入力で試す) で動きます。
+
 [部品と短い例](library/README.md) から使う `.hpp` を開き、**全文をリポジトリ直下の `main.cpp` の先頭**に貼ります。
 標準ヘッダと出典 URL を残します。複数の部品を使う場合も各 1 回だけ貼ります。
 これで 1 ファイルとして使えます。Python もコミット指定も不要です。
@@ -56,20 +59,22 @@ git ls-files --eol -- library template
 [手法別の雛形](template/README.md) から、解の作り方に合うファイルを選びます。
 完成解をコピーして改善するなら [全評価型の焼きなまし](template/sa/full-score.cpp)、
 候補を残しながら構築するなら [状態コピー型のビーム](template/beam/simple.cpp) から始められます。
-問題固有の型・関数はTODO付きの宣言、探索ループは接続済みです。
-**未編集の雛形は実行用サンプルではありません。TODOの型と関数を実装して使います。**
+下表の最初の 4 本は単体で実行できます。ほかの雛形は `library/` と組み合わせ、TODO を実装します。
 
 | 状況 | コピーするファイル |
 |---|---|
 | 完成解をコピーして全評価しながら焼きなまししたい | [sa/full-score.cpp](template/sa/full-score.cpp) |
 | 差分評価で焼きなまし / 山登りしたい | [sa/delta.cpp](template/sa/delta.cpp) |
 | 小さい状態でビームを組みたい | [simple.cpp](template/beam/simple.cpp) |
+| 選抜後だけコピーし、親 ID で復元したい | [action.cpp](template/beam/action.cpp) |
 | 一部を壊して修復したい | [destroy-repair.cpp](template/lns/destroy-repair.cpp) |
-| 状態コピー削減、巻き戻し、可変手数、行動列評価、先読み | [雛形一覧](template/README.md) |
+| 巻き戻し、可変手数、行動列評価、先読み | [雛形一覧](template/README.md) |
 | 実問題の入力から出力まで読みたい | [問題別の完成例](examples/search/README.md) |
 | 編集せず小さなコードを動かしたい | [basic_usage.cpp](examples/basic_usage.cpp)（入力不要） |
 
 ## 問題ごとに書く部分
+
+手動で貼る代わりに、次のようにコピーもできます。
 
 ```sh
 # 使いたい手法の雛形を選ぶ。ここでは全評価の焼きなまし。
@@ -102,7 +107,7 @@ test -e main.cpp || cp template/sa/full-score.cpp main.cpp
 
 ## 手元で実行する
 
-TODOを実装し、公式のテスト入力を `inputs/0000.txt` に用意します。
+問題に合わせて編集し、公式のテスト入力を `inputs/0000.txt` に用意します。
 `main.cpp` のあるリポジトリ直下でコンパイルします。
 
 ```sh

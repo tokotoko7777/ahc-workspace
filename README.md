@@ -5,6 +5,10 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 
 ## 使い始める
 
+**[焼きなまし・ビームを 1 ファイルで始める](template/README.md)** · [全評価](template/sa/full-score.cpp) / [差分](template/sa/delta.cpp) / [基本ビーム](template/beam/simple.cpp) / [親 ID ビーム](template/beam/action.cpp)
+
+1 本の全文を直下の空の `main.cpp` に貼り、冒頭の定数と `Problem` を変更します。[共通の入力例](template/README.md#まず同じ入力で試す) でそのまま実行できます。
+
 **[部品を選ぶ](library/README.md) → `.hpp` の全文をコピー → リポジトリ直下の `main.cpp` の先頭に貼る。**
 標準ヘッダと出典 URL のコメントも一緒に貼ります。事前生成、Python、コミット指定は不要です。
 
@@ -23,13 +27,12 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 ## 手法別の雛形
 
 **[手法別の雛形](template/README.md) から、使いたい1本を選んでください。**
-各ファイルに問題ごとに実装するTODOと、探索への接続を示しています。
-雛形は未実装部分を含み、そのまま実行するためのコードではありません。
+冒頭の 4 本は標準ヘッダだけで動きます。残り 6 本は `library/` を使い、TODO を実装して使います。
 
 | ジャンル | 雛形の入口 |
 |---|---|
 | 焼きなまし・山登り | [全評価](template/sa/full-score.cpp)、[差分評価](template/sa/delta.cpp)、[行動列・期待値の評価](template/README.md#焼きなまし山登り) |
-| ビームサーチ | [状態コピー型](template/beam/simple.cpp)、[Action型・木上型・可変手数型](template/README.md#ビームサーチ) |
+| ビームサーチ | [状態コピー型](template/beam/simple.cpp)、[親 ID 復元](template/beam/action.cpp)、[木上型・可変手数型](template/README.md#ビームサーチ) |
 | 破壊・修復（LNS） | [部分的に壊して作り直す](template/lns/destroy-repair.cpp) |
 | 先読み（Rollout） | [候補の先を仮実行して1手選ぶ](template/rollout/deterministic.cpp) |
 

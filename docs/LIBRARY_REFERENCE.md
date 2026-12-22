@@ -103,7 +103,7 @@ if (sa.accept(candidate - cache.score())) {
 
 | ヘッダ | 主な呼び出しと契約 | 接続例 |
 |---|---|---|
-| [`action-beam-search.hpp`](../library/action-beam-search.hpp) | `ActionBeamRunner`。行動列挙・子の絶対順位値・採用後の適用。選抜後にStateをコピー | [雛形](../template/beam/action.cpp)、[AHC071](../examples/search/ahc071_action_beam.cpp) |
+| [`action-beam-search.hpp`](../library/action-beam-search.hpp) | `ActionBeamRunner`。行動列挙・子の絶対順位値・採用後の適用。選抜後にStateをコピー | [AHC071](../examples/search/ahc071_action_beam.cpp)、[同じ方針の単体版](../template/beam/action.cpp) |
 | [`chokudai-search.hpp`](../library/chokudai-search.hpp) | `ChokudaiSearch`。ActionBeamと同じ3関数＋`is_terminal` / `final_score`。深さ別の容量・締切を指定 | [AHC032](../examples/search/ahc032_chokudai.cpp) |
 | [`large-neighborhood-search.hpp`](../library/large-neighborhood-search.hpp) | `LargeNeighborhoodSearch`。`destroy`→`repair`。修復後の絶対スコア、失敗は`nullopt` | [雛形](../template/lns/destroy-repair.cpp)、[AHC059](../examples/search/ahc059_lns.cpp) |
 | [`iterated-local-search.hpp`](../library/iterated-local-search.hpp) | `IteratedLocalSearch`。`perturb`→`local_search`。合法な完成候補を残して絶対スコアを返す。内側でも`IlsBudget`を見る | [AHC059](../examples/search/ahc059_ils.cpp) |
