@@ -4,6 +4,8 @@
 
 [実装を読み比べる](#実装を読み比べる) · [21 本の探索例](../examples/search/README.md) · [過去問の検証記録](#過去問の検証記録)
 
+[時空間 BFS・盤面の到達範囲・辺交換・木上ビームの実装と比較](PATH_SEARCH.md) · [次に試す候補](PATH_SEARCH.md#次に試す候補)
+
 ## 最初の一本
 
 - **今ある解を改善できる**なら、[全評価の焼きなまし](../examples/route/sa/full-score.cpp) の `propose_candidate` と `evaluate` から読みます。どんな変更なら合法か、変更後に何点になるかを追えます。

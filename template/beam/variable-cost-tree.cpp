@@ -1,63 +1,88 @@
 // AHC_SOURCE: template/beam/variable-cost-tree.cpp
-// Source repository: https://github.com/tokotoko7777/ahc-workspace
-// 1手で進む世代数が異なるビーム。tree.cppとの主な違いはget_advance。
-// TODOの型・関数宣言を問題に合わせて実装する。
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/template/beam/variable-cost-tree.cpp
+// main.cpp に貼り、下のローカル include をヘッダ全文に置換。問題部だけ実装。
+#include <chrono>
+#include <cstdlib>
+#include <cstdint>
 #include <iostream>
+#include <optional>
+#include <utility>
 #include <vector>
-#include "library/best-keeper.hpp"
 #include "library/cost-tree-beam-search.hpp"
-#include "library/timer.hpp"
 
-constexpr double TIME_LIMIT_MS = 1900.0;  // TODO
-constexpr int BEAM_WIDTH = 100;           // TODO
+constexpr int TIME_LIMIT_MS = 1850;  // 入出力・重い 1 手・選抜に余裕を取る
+constexpr int BEAM_WIDTH = 100;
 
+// ===== 問題部 =====
+#error "木上ビームの TODO ①〜⑤ を実装したら、この行を消してください"
 struct Problem {
-    using Score = long long;
-    struct State {
-        // TODO: 盤面、消費手数、得点、cache、出力に必要な情報。
-    };
-    struct Move {
-        // TODO: 行動・正の消費手数・undo情報。
-    };
-    // TODO: 固定入力と入出力。
-    void read_input();
-    int max_generation() const;  // 探索可能な最大の消費手数。
+    using Score = long long;  // 大きいほど良い。最小化は符号を反転。
+    // TODO ① 固定入力はここ、変わる盤面・累積点・補助情報は State に置く。
+    struct State {};
+    struct Move {};  // 行動、消費手数と巻き戻しに必要な値。出力に使うのでコピー可能に。
+    bool read_input();  // 入力がなければ false
     State make_initial_state() const;
-    State make_fallback() const;  // 合法な完成解。
-    bool is_complete(const State& state) const;
-    Score final_score(const State& complete) const;
-    void print_answer(const State& complete) const;
+    int max_generation() const;  // 消費手数の上限（両端を含む 0..上限）
 
-    // TODO: 完成状態からは空を返す。期限を超える手は生成しない。
-    std::vector<Move> generate_moves(const State& state) const;
-    void apply_move(State& state, Move& move) const;
-    void revert_move(State& state, const Move& move) const;  // cache・履歴も戻す。
-    Score evaluate(const State& state) const;               // 子の絶対順位値。
-    int get_advance(const Move& move) const;                // 必ず1以上。
+    // TODO ② 時間切れでも出せる合法な完成手順とその正式得点。出力は解だけ。
+    std::pair<Score, std::vector<Move>> make_fallback() const;
+    void print_answer(const std::vector<Move>& moves) const;
+
+    // TODO ③ 合法手を列挙（終端・手なしは空）。探索中に何度も往復する。
+    std::vector<Move> generate_moves(const State&) const;
+    int get_advance(const Move&) const;  // apply 前に読める正の手数。上限超過は除外
+    void apply_move(State&, Move&) const;         // 変更前の値を Move に記録
+    void revert_move(State&, const Move&) const;  // 累積点・補助情報も元どおりに
+
+    // TODO ④ evaluate は子の順位値そのもの。final_score は完成時だけ正式得点。
+    Score evaluate(const State&) const;
+    std::optional<Score> final_score(const State&) const;
+
+    // TODO ⑤ 初期値 false なら実装不要。同じ消費手数で将来の合法手と追加点が同じ、
+    // かつ順位の優劣が累積点と一致する場合だけ true。ハッシュ単独は不可。
+    static constexpr bool DEDUP = false;
+    using Key = std::uint64_t;  // 一意な符号化か、== と std::hash のある完全な鍵
+    Key make_key(const State&) const;
 };
 
-int main() {
-    Timer timer;
+// ===== 探索部（ここから下はそのまま） =====
+int main(int argc, char** argv) {
+    using Clock = std::chrono::steady_clock;
+    const auto deadline = Clock::now() + std::chrono::milliseconds(TIME_LIMIT_MS);
+    const bool timed = argc == 1;  // ./solver 20 なら時間制限を外し最大 20 回展開
+    const int limit = timed ? 0 : std::atoi(argv[1]);
+    auto stop = [&] { return timed && Clock::now() >= deadline; };
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
-    Problem problem;
-    problem.read_input();
-    auto fallback = problem.make_fallback();
-    BestKeeper<Problem::Score, Problem::State> best(problem.final_score(fallback), fallback);
-    const auto save_complete = [&](const Problem::State& state) {
-        if (problem.is_complete(state)) best.update(problem.final_score(state), state);
-    };
-    auto initial = problem.make_initial_state();
-    save_complete(initial);
-    CostTreeBeamRunner<Problem> beam(
-        problem, initial, problem.evaluate(initial), BEAM_WIDTH, problem.max_generation());
-    while (!timer.is_over(TIME_LIMIT_MS)) {
-        if (!beam.step_and_observe(
-                [&](int, const Problem::Move&, const Problem::State& child,
-                    const Problem::Score&, int /* next_generation */) {
-                    save_complete(child);
-                })) break;
+    Problem p;
+    if (!p.read_input()) return 0;
+    auto [best, answer] = p.make_fallback();
+    auto root = p.make_initial_state();
+    if (auto score = p.final_score(root); score && *score > best) {
+        best = *score;
+        answer.clear();
     }
-    // 早く完成した候補も保存済み。最後の層だけから選ばない。
-    problem.print_answer(best.best_state);
+    const auto rank = p.evaluate(root);
+    CostTreeBeamRunner<Problem, Problem::Key> beam(
+        p, std::move(root), rank, BEAM_WIDTH, p.max_generation());
+    int layers = 0;
+    long long evaluated = 0;
+    auto observe = [&](int parent, const Problem::Move& move,
+                       const Problem::State& child, Problem::Score, int /* 到着世代 */) {
+        ++evaluated;
+        if (auto score = p.final_score(child); score && *score > best) {
+            best = *score;
+            beam.restore_candidate(parent, move, answer);
+        }
+    };
+    while (timed ? !stop() : layers < limit) {
+        if constexpr (Problem::DEDUP) {
+            if (!beam.step_with_key_and_observe(observe, stop)) break;
+        } else {
+            if (!beam.step_and_observe(observe, stop)) break;
+        }
+        ++layers;
+    }
+    p.print_answer(answer);
+    std::cerr << "layers=" << layers << " evaluated=" << evaluated << " best=" << best << '\n';
 }

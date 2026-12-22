@@ -1,3 +1,4 @@
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/tree-beam-search.hpp
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -35,15 +36,21 @@
 // }
 // vector<Move> answer = beam.restore();
 //
-// 同じ盤面を1つにまとめる場合:
+// 同じ鍵なら合法手・将来の得点差が同じで、順位の優劣も累積点と一致する場合だけまとめる。
+// ハッシュ値単独ではなく、完全な鍵を返す（標準の hash と == が必要）。
 // beam.step_with_key(expand, apply, revert, evaluate,
-//                    [](const State& s) { return s.hash; });
+//                    [](const State& s) { return s.exact_key; });
 //
 // 幅から落ちる候補も含め、生成した全候補を調べたい場合は
 // step_and_observe（key付きはstep_with_key_and_observe）を使う。
 // observerは候補をapplyしたState上で、選抜前にちょうど1回呼ばれる。
 template <class State, class Action, class Score>
 struct TreeBeamSearch {
+  // step_*_and_observe の末尾に stop() を渡せる。true なら途中の層を捨て、
+  // 根まで巻き戻して false。観測済みの解は呼び出し側で保存する。
+  // 候補生成・1 手の評価・選抜自体は中断しない。出力時間も含めて余裕を取る。
+  struct NoStop { bool operator()() const { return false; } };
+
   struct Node {
     int parent;
     int depth;
@@ -168,13 +175,14 @@ struct TreeBeamSearch {
             class Apply,
             class Revert,
             class Evaluate,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_and_observe(Expand&& expand,
                         Apply&& apply,
                         Revert&& revert,
                         Evaluate&& evaluate,
-                        Observer&& observer) {
-    return step_impl<true>(expand, apply, revert, evaluate, observer);
+                        Observer&& observer, Stop&& stop = Stop{}) {
+    return step_impl<true>(expand, apply, revert, evaluate, observer, stop);
   }
 
   // 同じ key の状態は、評価値が一番良い候補だけを残す。
@@ -200,15 +208,16 @@ struct TreeBeamSearch {
             class Revert,
             class Evaluate,
             class MakeKey,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_with_key_and_observe(Expand&& expand,
                                  Apply&& apply,
                                  Revert&& revert,
                                  Evaluate&& evaluate,
                                  MakeKey&& make_key,
-                                 Observer&& observer) {
+                                 Observer&& observer, Stop&& stop = Stop{}) {
     return step_with_key_impl<true>(
-        expand, apply, revert, evaluate, make_key, observer);
+        expand, apply, revert, evaluate, make_key, observer, stop);
   }
 
   const Score& best_score() const {
@@ -306,18 +315,25 @@ struct TreeBeamSearch {
             class Apply,
             class Revert,
             class Evaluate,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_impl(Expand& expand,
                  Apply& apply,
                  Revert& revert,
                  Evaluate& evaluate,
-                 Observer& observer) {
+                 Observer& observer, Stop&& stop = Stop{}) {
     begin_candidate_step();
+    bool interrupted = false;
+    auto cancelled = [&] {
+      if (!interrupted && stop()) interrupted = true;
+      return interrupted;
+    };
     for_each_active_leaf(
         [&](int parent) {
           auto&& actions = expand(state);
           std::uint64_t action_order = 0;
           for (auto&& expanded_action : actions) {
+            if (cancelled()) break;
             Action action = std::move(expanded_action);
             apply(state, action);
             Score score = evaluate(state);
@@ -339,7 +355,8 @@ struct TreeBeamSearch {
           }
         },
         apply,
-        revert);
+        revert, cancelled);
+    if (cancelled()) return false;
 
     last_unique_count_ = last_generated_count_;
     return select_and_advance();
@@ -351,23 +368,30 @@ struct TreeBeamSearch {
             class Revert,
             class Evaluate,
             class MakeKey,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_with_key_impl(Expand& expand,
                           Apply& apply,
                           Revert& revert,
                           Evaluate& evaluate,
                           MakeKey& make_key,
-                          Observer& observer) {
+                          Observer& observer, Stop&& stop = Stop{}) {
     using Key = std::decay_t<decltype(make_key(state))>;
 
     begin_candidate_step();
     std::unordered_map<Key, int> index_by_key;
     index_by_key.reserve(static_cast<std::size_t>(beam_width) * 4);
+    bool interrupted = false;
+    auto cancelled = [&] {
+      if (!interrupted && stop()) interrupted = true;
+      return interrupted;
+    };
     for_each_active_leaf(
         [&](int parent) {
           auto&& actions = expand(state);
           std::uint64_t action_order = 0;
           for (auto&& expanded_action : actions) {
+            if (cancelled()) break;
             Action action = std::move(expanded_action);
             apply(state, action);
             Score score = evaluate(state);
@@ -400,7 +424,8 @@ struct TreeBeamSearch {
           }
         },
         apply,
-        revert);
+        revert, cancelled);
+    if (cancelled()) return false;
 
     last_unique_count_ = candidate_buffer.size();
     last_buffered_peak_count_ = candidate_buffer.size();
@@ -435,9 +460,9 @@ struct TreeBeamSearch {
     return first.action_order < second.action_order;
   }
 
-  template <class VisitLeaf, class Apply, class Revert>
+  template <class VisitLeaf, class Apply, class Revert, class Stop = NoStop>
   void for_each_active_leaf(
-      VisitLeaf visit_leaf, Apply& apply, Revert& revert) {
+      VisitLeaf visit_leaf, Apply& apply, Revert& revert, Stop&& stop = Stop{}) {
     // 外からmove_toを呼ばれていても、探索開始時はrootへ戻す。
     move_to(0, apply, revert);
 
@@ -445,6 +470,10 @@ struct TreeBeamSearch {
     bool entering = true;
     while (true) {
       if (entering) {
+        if (stop()) {
+          move_to(0, apply, revert);
+          return;
+        }
         if (node != 0) {
           apply(state, *nodes[node].action);
           current_node = node;
@@ -587,6 +616,7 @@ struct TreeBeamRunner {
   using State = typename Problem::State;
   using Move = typename Problem::Move;
   using Score = typename Problem::Score;
+  using NoStop = typename TreeBeamSearch<State, Move, Score>::NoStop;
 
   TreeBeamRunner(Problem& problem,
                  State initial_state,
@@ -626,8 +656,8 @@ struct TreeBeamRunner {
 
   // key重複除去前の全候補をobserverで受け取る。
   // observer(parent_rank, move, child_state, rank_score)の形。
-  template <class Observer>
-  bool step_with_key_and_observe(Observer&& observer) {
+  template <class Observer, class Stop = NoStop>
+  bool step_with_key_and_observe(Observer&& observer, Stop&& stop = Stop{}) {
     return beam_.step_with_key_and_observe(
         [&](const State& state) -> decltype(auto) {
           return problem_.generate_moves(state);
@@ -638,11 +668,11 @@ struct TreeBeamRunner {
         },
         [&](const State& state) { return problem_.evaluate(state); },
         [&](const State& state) { return problem_.make_key(state); },
-        std::forward<Observer>(observer));
+        std::forward<Observer>(observer), std::forward<Stop>(stop));
   }
 
-  template <class Observer>
-  bool step_and_observe(Observer&& observer) {
+  template <class Observer, class Stop = NoStop>
+  bool step_and_observe(Observer&& observer, Stop&& stop = Stop{}) {
     return beam_.step_and_observe(
         [&](const State& state) -> decltype(auto) {
           return problem_.generate_moves(state);
@@ -652,7 +682,7 @@ struct TreeBeamRunner {
           problem_.revert_move(state, move);
         },
         [&](const State& state) { return problem_.evaluate(state); },
-        std::forward<Observer>(observer));
+        std::forward<Observer>(observer), std::forward<Stop>(stop));
   }
 
   int run(int turns) {

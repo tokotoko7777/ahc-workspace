@@ -54,12 +54,14 @@
 
 ## ビームサーチ
 
-盤面を直接更新する場合は、得点やキャッシュも含めて完全に巻き戻せるようにします。
+**[手順と動く例](../docs/PATH_SEARCH.md#木上ビーム)**　下の 1 本を直下の `main.cpp` に貼り、ローカル include 1 行を対応するヘッダ全文に置換します。
+① 入力と状態、② 合法な完成手順と出力、③ 遷移と巻き戻し、④ 順位と正式得点、⑤ 必要なら完全な鍵を実装します。
+両方とも `./solver 20` で最大 20 回展開。引数なしでは層の途中も時計を確認し、出力用に完成した最良の手順を保存します。
 
 | やりたいこと | 雛形 | 自分で書く中心部分 |
 |---|---|---|
-| 状態を進めて戻しながらビーム探索する | [tree.cpp](beam/tree.cpp) | apply / revert、順位値 |
-| 1行動で進む手数が異なるビーム | [variable-cost-tree.cpp](beam/variable-cost-tree.cpp) | apply / revert、正の消費手数 |
+| 状態を進めて戻しながらビーム探索する | [tree.cpp](beam/tree.cpp) | [定手数ヘッダ](../library/tree-beam-search.hpp) と `apply_move` / `revert_move`、順位値 |
+| 1行動で進む手数が異なるビーム | [variable-cost-tree.cpp](beam/variable-cost-tree.cpp) | [可変手数ヘッダ](../library/cost-tree-beam-search.hpp) と上記の処理、正の消費手数 |
 
 ## 破壊・修復（LNS）
 

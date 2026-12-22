@@ -6,13 +6,15 @@
 たとえば [lowlink.hpp](lowlink.hpp) を貼れば `Lowlink g(n, edges);`、[timer.hpp](timer.hpp) なら `Timer timer;` と書けます。
 [そのまま動く短い例](#短い例) · [各 API の詳細](../docs/LIBRARY_REFERENCE.md) · [焼きなまし・ビームの枠](../template/README.md)
 
+[時空間 BFS と予約表・格子の到達範囲・辺交換の短い例](../docs/PATH_SEARCH.md) · [木上ビームの問題部を埋める例](../docs/PATH_SEARCH.md#木上ビーム)
+
 ## 目的から選ぶ
 
 - [時間と計測](#時間と計測) · [乱数と候補管理](#乱数と候補管理) · [焼きなましと局所探索](#焼きなましと局所探索) · [ビームと先読み](#ビームと先読み) · [差分評価と経路](#差分評価と経路)
 - [配列と集合](#配列と集合) · [区間集計](#区間集計) · [最短路と到達性](#最短路と到達性) · [連結性と木](#連結性と木) · [マッチングと制約](#マッチングと制約)
 - [幾何と配置](#幾何と配置) · [文字列と数列](#文字列と数列) · [数学と基本操作](#数学と基本操作) · [特殊用途](#特殊用途)
 
-以下は全 108 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
+以下は全 110 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
 `.hpp` は自分のコードに足す部品です。入出力から書き始めるときは [雛形](../template/README.md) を 1 本選びます。
 
 ## 時間と計測
@@ -115,6 +117,8 @@
 | やりたいこと | 全文をコピー | 書き方・型名 |
 |---|---|---|
 | 重みなし・単一始点。経路も復元 | [graph-bfs.hpp](graph-bfs.hpp) | `graph_bfs(adj, start)` |
+| 時刻で変わる通行可否、待機、経路復元と他の人の予約 | [space-time-bfs.hpp](space-time-bfs.hpp) | `SpaceTimeBfs bfs;` |
+| 幅 64 以下の格子。壁と複数始点、歩数指定に対応 | [grid-flood64.hpp](grid-flood64.hpp) | `GridFlood64 f(h, w);` |
 | 重みなし・複数始点。最寄りの始点も記録 | [multi-source-bfs.hpp](multi-source-bfs.hpp) | `multi_source_bfs(adj, starts)` |
 | 重みなし・全始点の距離表を作る | [all-pairs-bfs.hpp](all-pairs-bfs.hpp) | `all_pairs_bfs(adj)` |
 | 壁のある格子で 4 方向に移動 | [grid-bfs.hpp](grid-bfs.hpp) | `grid_bfs(grid, {r, c})` |
@@ -128,7 +132,7 @@
 
 | やりたいこと | 全文をコピー | 書き方・型名 |
 |---|---|---|
-| 無向辺や頂点を 1 個取り除く。橋・関節点 | [lowlink.hpp](lowlink.hpp) | `Lowlink g(n, edges);` |
+| 無向グラフの橋・関節点と辺交換後の連結性 | [lowlink.hpp](lowlink.hpp) | `Lowlink g(n, edges);` |
 | 辺を加えて連結性を管理 | [dsu.hpp](dsu.hpp) | `Dsu uf(n);` |
 | 連結操作を過去の時点まで巻き戻す | [rollback-dsu.hpp](rollback-dsu.hpp) | `RollbackDsu uf(n);` |
 | 頂点の値の差を制約として管理 | [weighted-dsu.hpp](weighted-dsu.hpp) | `WeightedDsu<long long> uf(n);` |
@@ -231,8 +235,8 @@ int main() {
 ```
 
 - **削除**　連結な通路網から 1 本だけ消すなら橋を、1 マスだけ塞ぐなら関節点を除外します。入口など必ず残す点は別に守ります。
-- **移動**　迂回路を先に足し、その状態で Lowlink を作ってから元の道の削除を判定します。元は橋でも、追加後なら消せることがあります。
-- 判定は同じグラフからの単独削除用です。変更を採用したら作り直します。複数の非関節点を同時に消せる保証はありません。
+- **辺交換**　`g.connected_after_exchange(3, 0, 3)` は 3 番辺を外して 0–3 を張った後の連結性を O(1) で返します。上の例なら真です。[仕組みと制約](../docs/PATH_SEARCH.md#道を交換する)
+- 各照会は構築時のグラフが基準です。変更を採用したら作り直します。複数の非関節点を同時に消せる保証はありません。
 - `components()` は現在、`components_after_removing(v)` は頂点 v を除いた後のグラフ全体の連結成分数です。孤立点を消すと 1 減ります。非連結・平行辺・自己ループに対応し、再帰を使いません。前処理 O(V+E)、各判定 O(1)。
 
 ## 最寄りの拠点を選ぶ
