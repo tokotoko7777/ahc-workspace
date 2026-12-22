@@ -1,61 +1,14 @@
 # 探索ライブラリを実問題に使う例
 
-ヘッダと使用例を分けた、21本のC++コードです。
-入力、状態、近傍または遷移、評価、最良解の保存、出力まで含みます。
-`Problem`、`State`、`Move` / `Action` の書き方や、探索Runnerへの接続を読むために使えます。
+入力から出力までを含む 21 本です。問題固有の処理を各 `.cpp`、汎用の探索処理を [ライブラリ](../../library/README.md) で読めます。
+[手法を選ぶ](../../SEARCH_GUIDE.md) · [空の雛形に書く](../../template/README.md) · [別の題材を探す](../../docs/README.md)
 
-汎用の探索処理は [`library/`](../../library/)、問題固有の処理は各 `.cpp` にあります。
-探索手法の選び方は [SEARCH_GUIDE.md](../../SEARCH_GUIDE.md)、
-部品ごとの短い使用例は [APIリファレンス](../../docs/LIBRARY_REFERENCE.md) を参照してください。
-実問題の処理を読み解く前に型だけ使いたい場合は [編集用の雛形](../../template/README.md) を使えます。
+## 読む順番
 
-## 使い方と1ファイルでの提出
+- ビームは [状態を作ってから選ぶ](intro_heuristics_simple_beam.cpp) → [行動を選んでから状態を作る](intro_heuristics_action_beam.cpp) の順で、同じ問題の状態コピーの場所を比べます。
+- 焼きなましは [AHC006](ahc006_sa.cpp) で近傍・差分評価・採用時の更新を追います。小さな入力で試すなら [同じ 5 点を解く 4 本](../route/README.md) が使えます。
 
-手動で必要なヘッダを貼るほか、リポジトリのルートから次のように展開できます。
-
-```sh
-python3 scripts/bundle.py examples/search/intro_heuristics_action_beam.cpp -o /tmp/submit.cpp
-g++ -O2 -std=c++17 /tmp/submit.cpp -o /tmp/submit_check
-```
-
-自分の問題へコピーする時は、`../../library/` のincludeを `library/` 形式にすると
-コピー先の階層に依存せず `-I .` でコンパイルできます。
-コマンドの仕様は [USAGE.md](../../USAGE.md#コマンドで展開する任意) を参照してください。
-手動の場合は次の手順です。
-
-1. 使いたい `.cpp` を開き、問題固有の状態・評価・更新の書き方を確認する。
-2. 新しい問題へ使う場合は、必要な部分を自分の `main.cpp` へコピーして書き換える。
-3. 提出時は `#include "../../library/○○.hpp"` などのローカルinclude行を、該当ヘッダの全文に置き換える。
-4. 必要なヘッダをすべて貼った `main.cpp` だけをコンパイル・実行し、その1ファイルを提出する。
-
-例えば `intro_heuristics_action_beam.cpp` なら、次の1行を
-[`action-beam-search.hpp`](../../library/action-beam-search.hpp) の全文へ置き換えます。
-
-```cpp
-#include "../../library/action-beam-search.hpp"
-```
-
-`#include <iostream>` などの標準ライブラリのincludeはそのまま残します。
-複数のヘッダを使う例は元のinclude順に貼り、同じヘッダを二重に貼らないでください。
-ヘッダ内の参考リンクと、著作権・許諾表示も保持します。
-
-リポジトリ上で元の使用例を動かす場合は、以下のようにコンパイルできます。
-相対includeは各 `.cpp` から `library/` を参照します。コマンドはリポジトリのルートで実行します。
-
-```sh
-g++ -O2 -std=c++17 examples/search/intro_heuristics_action_beam.cpp -o /tmp/search_example
-/tmp/search_example < input.txt > output.txt
-```
-
-提出用にヘッダを貼り終えた後は、そのファイルだけで確認します。
-
-```sh
-g++ -O2 -std=c++17 main.cpp -o /tmp/submit_check
-/tmp/submit_check < input.txt > output.txt
-```
-
-`input.txt` には、その例が対象とする問題の入力を用意してください。
-AHC003の例は対話形式なので、対応するローカルテスタで実行します。
+時間、幅、温度などの設定は各例の定数やマクロで確認できます。[ビルドと提出方法](#使い方と1ファイルでの提出)
 
 ## ビームサーチ
 
@@ -93,11 +46,22 @@ AHC003の例は対話形式なので、対応するローカルテスタで実�
 | [`ahc026_deterministic_rollout.cpp`](ahc026_deterministic_rollout.cpp) | `DeterministicRolloutRunner` | AHC026 | 各候補の先を貪欲で仮実行し、消費energyが最小の手を選ぶ |
 | [`ahc058_deterministic_rollout.cpp`](ahc058_deterministic_rollout.cpp) | `DeterministicRolloutRunner` | AHC058 | 合法手・投資・生産をProblemにまとめ、先読みして最初の1手だけを適用 |
 
-## 読む順番
+## 使い方と1ファイルでの提出
 
-初めてビームサーチを組むなら、`intro_heuristics_simple_beam.cpp` から始め、
-次に `intro_heuristics_action_beam.cpp` で `Problem` に処理をまとめる形を読むと追いやすいです。
-焼きなましなら `ahc006_sa.cpp` で近傍・差分評価・採用後の更新の対応を確認できます。
-時間制限、ビーム幅、温度などは各コードの定数・マクロで指定しています。
+1. リポジトリ直下の `main.cpp` に例を貼り、`#include "../../library/○○.hpp"` を各ヘッダの全文に置き換えます。[行動を先に選ぶ例](intro_heuristics_action_beam.cpp) なら [action-beam-search.hpp](../../library/action-beam-search.hpp) です。
+2. 標準ヘッダ、出典 URL と [著作権・許諾表示](../../LICENSE) を残し、同じヘッダは 1 回だけ貼ります。手元で include を使い続ける場合は、直下に合わせて `"library/○○.hpp"` に直します。
+3. [単一ファイルでビルド](../../USAGE.md#手元で実行する) し、例に対応する入力で確認します。AHC003 は対話形式なのでローカルテスタを使います。
 
-[リポジトリのREADMEへ戻る](../../README.md)
+元の例をその場所でビルドする場合は、リポジトリ直下で次を実行します。
+
+```sh
+g++ -O2 -std=gnu++23 examples/search/intro_heuristics_action_beam.cpp -o /tmp/search_example
+/tmp/search_example < input.txt > output.txt
+```
+
+ローカルヘッダを [コマンドで展開する](../../USAGE.md#コマンドで展開する任意) こともできます。
+
+```sh
+python3 scripts/bundle.py examples/search/intro_heuristics_action_beam.cpp -o /tmp/submit.cpp
+g++ -O2 -std=gnu++23 /tmp/submit.cpp -o /tmp/submit_check
+```
