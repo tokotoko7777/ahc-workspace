@@ -172,7 +172,7 @@ class Skeletons(unittest.TestCase):
             with self.subTest(name=name):
                 source = source_for(name)
                 self.assertIn(f']({path})', index)
-                self.assertIn(f'https://github.com/tokotoko7777/ahc-workspace/blob/main/template/{path}', source)
+                self.assertIn(f'https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-search-skeletons/template/{path}', source)
                 self.assertNotRegex(source, r'(?m)^\s*#include\s*"')
                 (self.cwd / 'main.cpp').write_text(source, encoding='utf-8')
                 proc = subprocess.run([*FLAGS, '-fsyntax-only', 'main.cpp'], cwd=self.cwd,
