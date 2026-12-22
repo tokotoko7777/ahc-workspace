@@ -8,8 +8,11 @@
 問題側で定義します。同じ節のコード片が、それぞれ別の使用形を示す場合もあります。
 必要なヘッダは各節に記載しています。
 
+[部品をそのまま貼る手順と、単独で動く例](../library/README.md)
+
 | 目的 | 主な項目 |
 |---|---|
+| 通路・拠点・交換近傍 | [Lowlink・多始点 BFS・2 点の抽選・交換差分](#通路と交換近傍) |
 | 時間・乱数・探索の制御 | [Timer](#timer)、[Random](#random)、[焼きなまし](#タイマー内蔵の焼きなまし)、[BestKeeper](#bestkeeper)、[MultiStart](#multistart) |
 | 配列・区間・集合 | [累積和](#累積和)、[Fenwick Tree](#fenwick-tree)、[Segment Tree](#segment-tree)、[DenseIntSet](#denseintset) |
 | グラフ・経路・割当 | [Graph BFS](#graph-bfs)、[Dijkstra](#dijkstra)、[Max Flow](#max-flow)、[Hungarian Algorithm](#hungarian-algorithm) |
@@ -20,6 +23,15 @@
 | 比較予算つきの整列 | [合併挿入法](#比較予算つきの合併挿入法) |
 | 比較しかできない品の二分割 | [符号付き束](#比較だけで二分割する) |
 | 追加の探索・補助部品 | [ActionBeam・LNS・ILS・Chokudai・MCTS・照合・計測](#追加の探索補助部品) |
+
+## 通路と交換近傍
+
+| 全文をコピーするヘッダ | API と用途 |
+|---|---|
+| [`lowlink.hpp`](../library/lowlink.hpp) | `ahc::Lowlink g(n, edges)`。無向辺を入力順に番号付け。`is_bridge(id)` と `is_articulation(v)` で単独削除による分断を判定。`components_after_removing(v)` で頂点削除後の全成分数を取得。 |
+| [`multi-source-bfs.hpp`](../library/multi-source-bfs.hpp) | `ahc::multi_source_bfs(adj, starts)`。重みなしの最短距離 `distance` と最寄りの始点 `source` を同時に計算。 |
+| [`distinct-pair.hpp`](../library/distinct-pair.hpp) | `ahc::distinct_pair(n, rng)`。順序付きの異なる 2 点を抽選。`n < 2` は `std::nullopt`。 |
+| [`edge-swap-delta.hpp`](../library/edge-swap-delta.hpp) | `ahc::EdgeSwapDelta g(n, edges)`。`g.delta(x, a, b, cost)` は値の交換に伴う全辺の整数コスト差（新−旧）。 |
 
 ## CoverageCounter
 

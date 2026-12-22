@@ -1,4 +1,6 @@
-#pragma once
+#ifndef AHC_WORKSPACE_LIBRARY_WEIGHTED_BOTTLENECK_WITNESS_HPP
+#define AHC_WORKSPACE_LIBRARY_WEIGHTED_BOTTLENECK_WITNESS_HPP
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/weighted-bottleneck-witness.hpp
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -141,3 +143,5 @@ struct BidirBottleneck {
         return cutoff_impl<true>(weights,-1,u,v,marginal);
     }
 };
+
+#endif  // AHC_WORKSPACE_LIBRARY_WEIGHTED_BOTTLENECK_WITNESS_HPP

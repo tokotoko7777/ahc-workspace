@@ -1,6 +1,7 @@
 // https://github.com/tokotoko7777/ahc-workspace
 // Comparison-budgeted stable sorting of opaque IDs. C++20 or later.
-#pragma once
+#ifndef AHC_WORKSPACE_LIBRARY_MERGE_INSERTION_ORDER_HPP
+#define AHC_WORKSPACE_LIBRARY_MERGE_INSERTION_ORDER_HPP
 #include <algorithm>
 #include <bit>
 #include <cassert>
@@ -93,3 +94,5 @@ certified_order merge_insertion_order(int n, Compare compare) {
     return out;
 }
 } // namespace ahc
+
+#endif  // AHC_WORKSPACE_LIBRARY_MERGE_INSERTION_ORDER_HPP

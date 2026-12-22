@@ -1,73 +1,38 @@
-# 使い方: 作業フォルダを作る → 雛形を編集する → 1ファイルで提出
+# main.cpp に部品を入れる
 
-GitとC++17を使える環境を用意します。コマンド展開を使う場合だけPython 3.9以上も必要です。
-コマンドはBash（WindowsではGit Bashなど）を想定しています。
-Pythonのコマンド名が `python` の環境では、以下の `python3` を読み替えてください。
-ヘッダの個別APIは [リファレンス](docs/LIBRARY_REFERENCE.md)、探索手法の判断は [SEARCH_GUIDE.md](SEARCH_GUIDE.md) に分けています。
+## そのまま貼る
+
+[部品と短い例](library/README.md) から使う `.hpp` を開き、**全文をリポジトリ直下の `main.cpp` の先頭**に貼ります。
+標準ヘッダと出典 URL を残します。複数の部品を使う場合も各 1 回だけ貼ります。
+これで 1 ファイルとして使えます。Python もコミット指定も不要です。
+
+## include を使う場合
+
+```cpp
+#include <iostream>
+#include "library/lowlink.hpp"
+
+int main() {
+  ahc::Lowlink g(3, {{0, 1}, {1, 2}});
+  std::cout << g.is_articulation(1) << '\n';  // 1
+}
+```
+
+この `main.cpp` はルートで直接コンパイルできます。1 ファイルにするには、引用符付き include をヘッダの全文に置き換えるか、
+`python3 scripts/bundle.py main.cpp -o submit.cpp` で展開します。[展開オプション](#コマンドで展開する任意)
 
 ## コンテスト開始時の準備
 
-コンテストごとに `AHCXXX` フォルダを作り、その中へリポジトリ全体を取得して始められます。
-初めて取得するコマンドが **`git clone`**、取得済みのリポジトリを更新するコマンドが **`git pull`** です。
-以下はAHC004の例です。`AHC004` と `problems/ahc004` の番号を参加する回に合わせて置き換えます。
-
-### 新しく取得する場合
+手元でヘッダや雛形を使う場合は、`library/` と `scripts/` が見える場所を開きます。
+初回は `git clone https://github.com/tokotoko7777/ahc-workspace.git` で取得できます。
+以下は Bash 用の例です。コマンド展開を使う場合だけ Python 3.9 以上が必要です。
 
 ```sh
-# AHC004フォルダの作成と、リポジトリ全体の取得をまとめて行う。
-git clone https://github.com/tokotoko7777/ahc-workspace.git AHC004
-cd AHC004
-
-# まだproblems/にない回でも、このコマンドで作業フォルダを用意できる。
-mkdir -p problems/ahc004 inputs outputs build
+mkdir -p inputs outputs build
 ```
 
-`AHC004/` 自体がリポジトリのルートになります。以降のコマンドはすべてここで実行します。
-`library/`、`template/`、`scripts/` も一緒に取得されるので、別途コピーする必要はありません。
-
-雛形のコピー・入力の用意・ビルド後は次の配置になります。
-
-```text
-AHC004/                        ← コマンドを実行する場所
-├── library/                   ← 再利用するヘッダ
-├── template/                  ← 手法別の雛形
-│   ├── sa/                    ← 焼きなまし・山登り
-│   ├── beam/                  ← ビームサーチ
-│   ├── lns/                   ← 破壊・修復
-│   └── rollout/               ← 先読み
-├── scripts/bundle.py          ← 提出用の1ファイル化
-├── problems/ahc004/main.cpp    ← 今回編集する解法
-├── inputs/0000.txt             ← 公式のテスト入力
-├── outputs/                   ← 手元で実行した結果
-└── build/                     ← 実行ファイルと提出用submit.cpp
-```
-
-`inputs/`、`outputs/`、`build/` は既存の `.gitignore` の対象です。
-公式ツールは `problems/ahc004/tools/` などへ置けます。
-このあと [雛形を選び](#まず開くファイル)、[問題用のmain.cppへコピー](#問題ごとに書く部分) して実装します。
-
-### 既に取得済みの場合
-
-編集を始める前に、取得済みのフォルダで更新します。`cd` のパスは保存場所に合わせてください。
-
-```sh
-cd AHC004
-git status
-git pull --ff-only
-mkdir -p problems/ahc004 inputs outputs build
-```
-
-手元に未保存の変更がある場合は、コミットやstashで保存してから更新します。
-`--ff-only` は履歴が分岐している場合に停止するので、その場合は自分の変更との統合を別途行います。
-自分の `problems/ahc004/main.cpp` がある場合は、次の雛形コピーを省略して続きから編集します。
-
-Human Only向けに事前公開版の出典を残す場合は、開始前に
-[公開したコミットIDを記録](docs/SOURCE_PROVENANCE.md#開始前に版を決める) しておきます。
-
-```sh
-# 公開済みの版を取得した後、大会開始前に一度記録する。
-git rev-parse HEAD > build/source-ref.txt
-```
+入力は `inputs/0000.txt`、実行結果は `outputs/`、ビルド成果物は `build/` に置けます。
+公開版を固定した URL が必要なら [開始前の記録方法](docs/SOURCE_PROVENANCE.md#開始前に版を決める) を参照してください。
 
 ### Windowsの改行
 
@@ -108,7 +73,7 @@ git ls-files --eol -- library template
 
 ```sh
 # 使いたい手法の雛形を選ぶ。ここでは全評価の焼きなまし。
-cp template/sa/full-score.cpp problems/ahc004/main.cpp
+test -e main.cpp || cp template/sa/full-score.cpp main.cpp
 ```
 
 コピーしたファイルで、次を実装します。既に自分の解法がある場合は、必要なincludeと呼び出しだけ取り込めます。
@@ -138,10 +103,10 @@ cp template/sa/full-score.cpp problems/ahc004/main.cpp
 ## 手元で実行する
 
 TODOを実装し、公式のテスト入力を `inputs/0000.txt` に用意します。
-`AHC004/` で、ルートをインクルードパスに追加してコンパイルします。
+`main.cpp` のあるリポジトリ直下でコンパイルします。
 
 ```sh
-g++ -O2 -std=c++17 -Wall -Wextra -I . problems/ahc004/main.cpp -o build/solver
+g++ -O2 -std=gnu++23 -Wall -Wextra main.cpp -o build/solver
 ./build/solver < inputs/0000.txt > outputs/0000.txt
 ```
 
@@ -159,7 +124,7 @@ AHCに提出するのは、ローカルヘッダに依存しない **1つのC++�
 
 ### 手動で貼る
 
-1. 自分のソースを別の `build/submit.cpp` へコピーする。
+1. 貼り付け済みの `main.cpp` はそのまま使えます。include で書いた場合は、別の `submit.cpp` にコピーして以下を行います。
 2. `#include "library/xxx.hpp"` を、そのヘッダの全文へ置き換える。ローカルヘッダ内のローカルincludeも展開する。
 3. 同じヘッダを二重に貼らない。標準の `#include <...>` は残す。
 4. ヘッダ内の出典コメントを残し、[LICENSE](LICENSE) の著作権・許諾表示をコメントとして先頭に含める。
@@ -173,13 +138,13 @@ AHCに提出するのは、ローカルヘッダに依存しない **1つのC++�
 [`scripts/bundle.py`](scripts/bundle.py) はPython標準ライブラリだけで動きます。追加インストールは不要です。
 
 ```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp -o build/submit.cpp
+python3 scripts/bundle.py main.cpp -o submit.cpp
 ```
 
 別のヘッダ置き場を使う場合は `-I` を追加できます。探索順は「include元のディレクトリ → 指定した `-I` → このリポジトリのルート」です。
 
 ```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp -I my_headers -o build/submit.cpp
+python3 scripts/bundle.py main.cpp -I my_headers -o submit.cpp
 ```
 
 - `#include "..."` を再帰展開し、`#include <...>` はそのまま残します。第三者ヘッダを山括弧で読み込む場合は、提出環境で提供されている必要があります。
@@ -188,13 +153,13 @@ python3 scripts/bundle.py problems/ahc004/main.cpp -I my_headers -o build/submit
 - 存在しないinclude・循環includeはエラーにします。マクロによるinclude、複数行のinclude、X-macroなど同じファイルを繰り返し評価する用途には対応しません。
 - `-o` を省略すると標準出力へ書きます。入力ファイル自身へのリダイレクトはせず、別ファイルを指定してください。`-o` では入力・依存ヘッダへの上書きを検出します。
 
-### 公開した版のURLを残す
+### 公開した版のURLを残す（任意）
 
 大会開始前に公開したコミットを記録済みなら、Gitも使って次のように結合できます。
 
 ```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp \
-  --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
+python3 scripts/bundle.py main.cpp \
+  --source-ref "$(cat build/source-ref.txt)" -o submit.cpp
 ```
 
 各ヘッダとコピー元の雛形へ、そのコミットのURLを付けます。
@@ -207,11 +172,11 @@ python3 scripts/bundle.py problems/ahc004/main.cpp \
 
 ```sh
 # -I . を付けず、生成したファイルだけをコンパイルする。
-g++ -O2 -std=c++17 -Wall -Wextra build/submit.cpp -o build/submit_solver
-./build/submit_solver < inputs/0000.txt > outputs/submit_0000.txt
+g++ -O2 -std=gnu++23 -Wall -Wextra submit.cpp -o submit_solver
+./submit_solver < inputs/0000.txt > outputs/submit_0000.txt
 ```
 
-この `build/submit.cpp` を提出します。時間制限で終わる探索では反復数が変わるため、
+この `submit.cpp` を提出します。時間制限で終わる探索では反復数が変わるため、
 ローカル版と出力が一致するとは限りません。合法性と得点をテスタで確認します。
 生成後の修正は元の `main.cpp` に行い、再度展開します。
 

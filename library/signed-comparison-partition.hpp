@@ -1,7 +1,8 @@
 // Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/signed-comparison-partition.hpp
 // Signed pair disjoint differencing. No numerical weight is needed.
 // Material for tokotoko7777/ahc-workspace, AHC025 study.
-#pragma once
+#ifndef AHC_WORKSPACE_LIBRARY_SIGNED_COMPARISON_PARTITION_HPP
+#define AHC_WORKSPACE_LIBRARY_SIGNED_COMPARISON_PARTITION_HPP
 #ifndef FJ_PLAN
 #define FJ_PLAN 0
 #endif
@@ -347,3 +348,5 @@ public:
     }
 };
 }
+
+#endif  // AHC_WORKSPACE_LIBRARY_SIGNED_COMPARISON_PARTITION_HPP
