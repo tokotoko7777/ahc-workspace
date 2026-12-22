@@ -3,57 +3,38 @@
 AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードです。
 汎用の部品を選び、入力・状態・近傍・評価は問題に合わせて書くことを想定しています。
 
+## 使い始める
+
+**[焼きなまし・ビームを 1 ファイルで始める](template/README.md)** · [全評価](template/sa/full-score.cpp) / [差分](template/sa/delta.cpp) / [基本ビーム](template/beam/simple.cpp) / [親 ID ビーム](template/beam/action.cpp)
+
+1 本の全文を直下の空の `main.cpp` に貼り、冒頭の定数と `Problem` を変更します。[共通の入力例](template/README.md#まず同じ入力で試す) でそのまま実行できます。
+
+**[部品を選ぶ](library/README.md) → `.hpp` の全文をコピー → リポジトリ直下の `main.cpp` の先頭に貼る。**
+標準ヘッダと出典 URL のコメントも一緒に貼ります。事前生成、Python、コミット指定は不要です。
+
+| 困りごと | コピーするファイル |
+|---|---|
+| 道やマスを消すと分断されるか知りたい | [Lowlink で橋・関節点を調べる](library/lowlink.hpp) |
+| 最寄りの拠点を知りたい | [多始点 BFS](library/multi-source-bfs.hpp) |
+| 重複せずに交換候補を選びたい | [異なる 2 点の一様抽選](library/distinct-pair.hpp) |
+| 2 点の値を入れ替えたときの差だけ知りたい | [辺コストの交換差分](library/edge-swap-delta.hpp) |
+
+[そのまま試せる短い例](library/README.md) · [全ヘッダのリファレンス](docs/LIBRARY_REFERENCE.md)
+
+`#include "library/lowlink.hpp"` などを使って書く場合は、任意で
+`python3 scripts/bundle.py main.cpp -o submit.cpp` と展開できます。[使い方](USAGE.md)
+
+## 手法別の雛形
+
 **[手法別の雛形](template/README.md) から、使いたい1本を選んでください。**
-各ファイルに問題ごとに実装するTODOと、探索への接続を示しています。
-雛形は未実装部分を含み、そのまま実行するためのコードではありません。
+冒頭の 4 本は標準ヘッダだけで動きます。残り 6 本は `library/` を使い、TODO を実装して使います。
 
 | ジャンル | 雛形の入口 |
 |---|---|
 | 焼きなまし・山登り | [全評価](template/sa/full-score.cpp)、[差分評価](template/sa/delta.cpp)、[行動列・期待値の評価](template/README.md#焼きなまし山登り) |
-| ビームサーチ | [状態コピー型](template/beam/simple.cpp)、[Action型・木上型・可変手数型](template/README.md#ビームサーチ) |
+| ビームサーチ | [状態コピー型](template/beam/simple.cpp)、[親 ID 復元](template/beam/action.cpp)、[木上型・可変手数型](template/README.md#ビームサーチ) |
 | 破壊・修復（LNS） | [部分的に壊して作り直す](template/lns/destroy-repair.cpp) |
 | 先読み（Rollout） | [候補の先を仮実行して1手選ぶ](template/rollout/deterministic.cpp) |
-
-## 使い始める
-
-コンテストごとに `AHCXXX` フォルダへリポジトリ全体を取得して使えます。
-初回は `git clone` でフォルダごと作成します。以下はAHC004の例なので、参加する回の番号に置き換えてください。
-コマンドはBash（WindowsではGit Bashなど）で実行します。
-
-```sh
-git clone https://github.com/tokotoko7777/ahc-workspace.git AHC004
-cd AHC004
-mkdir -p problems/ahc004 inputs outputs build
-# 大会開始前に、使う版が公開済みであることを確認して記録する。
-git rev-parse HEAD > build/source-ref.txt
-# 例: 全評価の焼きなまし。使いたい手法の雛形に置き換えられる。
-cp template/sa/full-score.cpp problems/ahc004/main.cpp
-# コピー先のTODO（型・入力・初期解・評価・近傍・出力）を実装する。
-# 公式のテスト入力を inputs/0000.txt に用意してから実行する。
-g++ -O2 -std=c++17 -I . problems/ahc004/main.cpp -o build/solver
-./build/solver < inputs/0000.txt > outputs/0000.txt
-```
-
-以降のコマンドも `AHC004/`（リポジトリのルート）で実行します。
-取得済みのフォルダを更新する時は、編集を始める前にその中で `git pull --ff-only` を使います。
-作業フォルダの配置と取得済みの場合の手順は [コンテスト開始時の準備](USAGE.md#コンテスト開始時の準備) を参照してください。
-
-AHCの提出は1ファイルにまとめます。必要なヘッダを手で貼っても、次のコマンドで展開しても構いません。
-
-```sh
-# Python 3.9以上。追加パッケージは不要。
-python3 scripts/bundle.py problems/ahc004/main.cpp \
-  --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
-# ローカルincludeパスなしでコンパイルし、テスタで確認してからsubmit.cppを提出。
-g++ -O2 -std=c++17 build/submit.cpp -o build/submit_solver
-./build/submit_solver < inputs/0000.txt > outputs/submit_0000.txt
-```
-
-提出するファイルは `build/submit.cpp` です。
-`--source-ref` には開始前に記録した版を渡し、提出時の `HEAD` で記録を上書きしません。
-公開版の確認と出典の仕組みは [出典付き結合](docs/SOURCE_PROVENANCE.md)、
-Windowsの既存クローンで改行差分が出る場合は [改行の確認](USAGE.md#windowsの改行) を参照してください。
-[使い方](USAGE.md) に、初回の準備、実装箇所、評価値の契約、手動結合とコマンド展開の詳細をまとめています。
 
 ## 目的別の入口
 
@@ -86,11 +67,11 @@ Windowsの既存クローンで改行差分が出る場合は [改行の確認](
 
 ## 構成
 
-- `library/`: 再利用できるC++ヘッダ101個。
+- `library/`: [そのまま貼れる C++ 部品と使用例](library/README.md)。
 - `template/`: 手法ごとに分類した10本の雛形。選んだ1本を問題用の `main.cpp` にコピーします。
 - `examples/`: 実行できる使用例。
 - `scripts/bundle.py`: 提出用1ファイルへの任意の展開コマンド。
-- `problems/ahc001/` 〜 `problems/ahc074/`: 各回の作業フォルダ。AHC004以降は空です。
+- `problems/ahc001/` 〜 `problems/ahc074/`: 各回の作業フォルダ。実装の有無は各フォルダを参照してください。
 
 | 問題 | 状態 |
 |---|---|
@@ -98,7 +79,7 @@ Windowsの既存クローンで改行差分が出る場合は [改行の確認](
 | [AHC002](problems/ahc002/) | 実装済み。追加20件で検証 |
 | [AHC003](problems/ahc003/) | 現状版を保存。合計50件で検証し、比較の目安は未達 |
 
-各問題の既存 `main.cpp` はC++17の単独ファイルとしてコンパイルできます。
+上の AHC001〜003 の `main.cpp` はC++17の単独ファイルとしてコンパイルできます。
 AHC003は対話問題なので、対応する公式ローカルテスタで実行します。
 入力・出力・実行ファイル・公式ツールは各作業フォルダに置けますが、Gitには含めません。
 

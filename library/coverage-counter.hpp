@@ -1,4 +1,5 @@
-#pragma once
+#ifndef AHC_WORKSPACE_LIBRARY_COVERAGE_COUNTER_HPP
+#define AHC_WORKSPACE_LIBRARY_COVERAGE_COUNTER_HPP
 
 #include <cmath>
 #include <cstddef>
@@ -132,3 +133,5 @@ private:
         state.counts[id] = next;
     }
 };
+
+#endif  // AHC_WORKSPACE_LIBRARY_COVERAGE_COUNTER_HPP

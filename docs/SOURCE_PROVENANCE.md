@@ -4,7 +4,7 @@
 Human Only部門で事前に生成AIを用いて作ったコードを使う場合、開始前に公開し、
 提出コードの該当部分へ参照URLを記載する必要があります。参加回・部門の適用ルールも確認してください。
 
-このリポジトリでは、**大会開始前に公開したコミット**を選び、その版へのURLを残す運用にします。
+通常の展開ではヘッダ内の出典URLコメントがそのまま残ります。**公開時の版へのURLも残したい場合**は、以下のオプションでコミットを指定できます。参加回・部門のルールに沿って出典を確認してください。
 Gitのコミット日時だけではWebでの公開日時は証明できません。手元にあるだけのコミットや、
 大会開始後に初めて公開したコミットを、開始前の公開版として扱わないでください。
 
@@ -26,16 +26,13 @@ GitHubで `https://github.com/tokotoko7777/ahc-workspace/tree/<記録したコ�
 
 ## 雛形をコピーする
 
-```sh
-mkdir -p problems/ahc004
-cp template/sa/full-score.cpp problems/ahc004/main.cpp
-```
+[使い方の手順](../USAGE.md#問題ごとに書く部分) に従って、問題用の `main.cpp` がまだない場合だけ雛形をコピーします。
 
 雛形先頭には次のようなコピー元の記録があります。問題用に編集するときも残します。
 
 ```cpp
 // AHC_SOURCE: template/sa/full-score.cpp
-// Source repository: https://github.com/tokotoko7777/ahc-workspace
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-library-copy-parts/template/sa/full-score.cpp
 ```
 
 各雛形には `template/beam/simple.cpp` など、そのファイルのパスが入っています。
@@ -44,9 +41,9 @@ cp template/sa/full-score.cpp problems/ahc004/main.cpp
 ## 出典付きで結合する
 
 ```sh
-python3 scripts/bundle.py problems/ahc004/main.cpp \
-  --source-ref "$(cat build/source-ref.txt)" -o build/submit.cpp
-g++ -O2 -std=c++17 build/submit.cpp -o build/submit_solver
+python3 scripts/bundle.py main.cpp \
+  --source-ref "$(cat build/source-ref.txt)" -o submit.cpp
+g++ -O2 -std=c++23 submit.cpp -o submit_solver
 ```
 
 生成結果には次のURLがコメントとして付きます。
@@ -61,17 +58,19 @@ g++ -O2 -std=c++17 build/submit.cpp -o build/submit_solver
 
 `*.cpp` と `*.hpp` は [.gitattributes](../.gitattributes) でLFに固定しているため、
 `core.autocrlf=true` の新規クローンでもヘッダのバイト列が一致します。
-以前のクローンやエディタの保存設定による改行差分は [Windowsの改行](../USAGE.md#windowsの改行) を参照してください。
+以前のクローンで差分が出たら、ルートで `git ls-files --eol -- library` を実行します。`w/crlf` や `w/mixed` のヘッダはエディタでLFに揃えてください。
 旧版の雛形からコピー済みの解法は、元の `AHC_SOURCE` と記録したコミットIDを残します。
 雛形の移動に合わせてコピー元だけを現在のパスに書き換える必要はありません。
 
 URLはこの `tokotoko7777/ahc-workspace` を参照します。別のリポジトリのコードや
 `-I` で追加した外部ヘッダは、その出典を手動で残してください。
-この機能を使わない通常の結合でもリポジトリURLとMIT表示は付きますが、版は固定されません。
+この機能を使わない通常の結合では、ヘッダ内の出典URLコメント、リポジトリURLとMIT表示が残ります。版は固定されません。
 
 ## 手動で結合する場合
 
-コピーするヘッダや雛形のGitHub画面で、ブランチ名ではなく開始前に公開したコミットIDのURLを使い、
+[部品](../library/README.md) を全文コピーすれば、ヘッダ内の URL コメントも残ります。特定の公開版を明示する場合のみ、次のように参照先を追加します。
+
+コピーするヘッダや雛形のGitHub画面で、開始前に公開したコミット ID の URL を取得し、
 該当部分の直前へコメントとして貼ります。元からある出典と著作権・許諾表示も残します。
 
 ```cpp
