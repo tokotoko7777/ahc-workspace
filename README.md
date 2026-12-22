@@ -7,7 +7,7 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 
 **[焼きなまし・ビームを 1 ファイルで始める](template/README.md)** · [全評価](template/sa/full-score.cpp) / [差分](template/sa/delta.cpp) / [基本ビーム](template/beam/simple.cpp) / [親 ID ビーム](template/beam/action.cpp)
 
-1 本の全文を直下の空の `main.cpp` に貼り、冒頭の定数と `Problem` を変更します。[共通の入力例](template/README.md#まず同じ入力で試す) でそのまま実行できます。
+1 本の全文を直下の空の `main.cpp` に貼り、冒頭の `Problem` の番号付き TODO を実装して `#error` を消します。探索部はそのまま使えます。[動く経路問題の完成例](examples/route/README.md)
 
 **[部品を選ぶ](library/README.md) → `.hpp` の全文をコピー → リポジトリ直下の `main.cpp` の先頭に貼る。**
 標準ヘッダと出典 URL のコメントも一緒に貼ります。事前生成、Python、コミット指定は不要です。
@@ -27,7 +27,7 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 ## 手法別の雛形
 
 **[手法別の雛形](template/README.md) から、使いたい1本を選んでください。**
-冒頭の 4 本は標準ヘッダだけで動きます。残り 6 本は `library/` を使い、TODO を実装して使います。
+冒頭の 4 本は問題部を埋めれば標準ヘッダだけで動きます。残り 6 本は `library/` を使い、TODO を実装して使います。
 
 | ジャンル | 雛形の入口 |
 |---|---|

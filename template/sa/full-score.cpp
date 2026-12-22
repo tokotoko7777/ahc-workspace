@@ -1,65 +1,62 @@
 // AHC_SOURCE: template/sa/full-score.cpp
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-library-copy-parts/template/sa/full-score.cpp
-// 焼きなまし（全評価）。全文を main.cpp に貼り、定数と Problem を変更する。
-// 例: N (0..60) と N 組の x y。全点を一度ずつ訪れる順番 (0 始まり) を出力。
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-search-skeletons/template/sa/full-score.cpp
+// 全評価の焼きなまし。全文を main.cpp に貼り、問題部の TODO を埋める。
 #include <algorithm>
+#include <cassert>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
-#include <cstdlib>
 #include <iostream>
-#include <numeric>
 #include <optional>
 #include <random>
 #include <string>
 #include <utility>
 #include <vector>
 
-constexpr int TIME_LIMIT_MS = 1800;  // 2 秒なら入出力・重い 1 手に余裕を取る
-constexpr double START_TEMPERATURE = 10.0, END_TEMPERATURE = 0.1;  // 正、改善量と同じ単位
+constexpr int TIME_LIMIT_MS = 1800;  // 2 秒制の例。入出力・重い 1 手に余裕を取る
 constexpr std::uint64_t SEED = 0;
+constexpr double LOSS_SCALE = 0;  // 0 で自動。正の値なら代表的な悪化量を固定
 
+// ===== 問題部 =====
+#error "Problem 未設定。番号付き TODO を実装してから、この #error を削除してください。"
 struct Problem {
-    using Score = long long;  // 最大化。距離最小化なら -距離で統一
-    using State = std::vector<int>;
-    int n = 0;
-    std::vector<int> x, y;
+    // TODO 1 変わらない入力はここへ。State には出力できる完成解を入れる。
+    using Score = long long;  // 大きいほど良い。最小化なら -コスト。差も収まる型で。
+    struct State { /* 解 */ };
+    bool read_input();  // 標準入力を読み、前計算する。読めたら true。
 
-    bool read_input() {
-        if (!(std::cin >> n) || n < 0 || n > 60) return false;
-        x.resize(n);
-        y.resize(n);
-        for (int i = 0; i < n; ++i) std::cin >> x[i] >> y[i];
-        return bool(std::cin);
-    }
-    State make_initial_state() const {
-        State order(n);
-        std::iota(order.begin(), order.end(), 0);  // 必ず合法な完成解
-        return order;
-    }
-    void print_answer(const State& order) const {
-        for (int i = 0; i < n; ++i) std::cout << (i ? " " : "") << order[i];
-        std::cout << '\n';
-    }
-    Score edge(int a, int b) const {
-        return -std::abs(1LL * x[a] - x[b]) - std::abs(1LL * y[a] - y[b]);
-    }
-    Score evaluate(const State& order) const {
-        Score score = 0;
-        for (int k = 1; k < n; ++k) score += edge(order[k - 1], order[k]);
-        return score;  // 始点には戻らない
-    }
+    // TODO 2 時間切れでもそのまま出力できる合法な解を作る。
+    State make_initial_state() const;
+    // TODO 3 完成解全体を採点する。最良解の比較にも使う。
+    Score evaluate(const State& s) const;
 
-    bool can_search() const { return n >= 2; }
-    // 異なる 2 点を交換。合法な候補を作れない試行は std::nullopt。
+    // TODO 4 s のコピーを変更して合法な候補を 1 つ作成。今回だけ見送るなら std::nullopt。
     std::optional<State> propose_candidate(
-        const State& current, std::mt19937_64& rng, double /*progress*/) const {
-        int i = std::uniform_int_distribution<int>(0, n - 1)(rng);
-        int j = std::uniform_int_distribution<int>(0, n - 2)(rng);
-        if (j >= i) ++j;
-        State next = current;
-        std::swap(next[i], next[j]);
-        return next;
+        const State& s, std::mt19937_64& rng, double progress) const;  // 進捗 0～1
+    bool can_search(const State&) const { return true; }  // 手が尽きたら false にする
+
+    // TODO 5 最良解だけを指定の形式で標準出力に書く。
+    void print_answer(const State& best) const;
+};
+
+// ===== 探索部（ここから下はそのまま） =====
+// 最初の 31 件までの悪化量を小さい順に保持。追加の候補生成・評価はしない。
+struct Cooling {
+    std::vector<double> losses;
+    std::exponential_distribution<double> exponential{1.0};
+
+    bool accept(double delta, double progress, std::mt19937_64& rng) {
+        if (!std::isfinite(delta)) return false;
+        if (delta >= 0) return true;  // 同点でも動く。悪化がなければ温度は不要
+        const double loss = -delta;
+        double scale = LOSS_SCALE;
+        if (scale <= 0) {
+            if (losses.size() < 31)
+                losses.insert(std::lower_bound(losses.begin(), losses.end(), loss), loss);
+            scale = losses[(losses.size() - 1) / 2];  // 1 件目から暫定中央値を使う
+        }
+        // 温度を代表値の 2 倍から 0.02 倍へ。悪化の採用確率は exp(-loss / 温度)。
+        return loss / scale < 2.0 * std::pow(0.01, progress) * exponential(rng);
     }
 };
 
@@ -77,9 +74,9 @@ int main(int argc, char** argv) {
     auto best = current;
     auto best_score = score;
     std::mt19937_64 rng(SEED);
-    std::exponential_distribution<double> exponential(1.0);
-    long long steps = 0, accepted = 0;
-    while (p.can_search()) {
+    Cooling cooling;
+    long long steps = 0, evaluated = 0, accepted = 0;
+    while (p.can_search(current)) {
         double progress;
         if (limit >= 0) {
             if (steps >= limit) break;
@@ -87,17 +84,15 @@ int main(int argc, char** argv) {
         } else {
             const double ms = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
             if (ms >= TIME_LIMIT_MS) break;
-            progress = ms / TIME_LIMIT_MS;
+            progress = ms / std::max(1, TIME_LIMIT_MS);
         }
         ++steps;
-        const double temp = START_TEMPERATURE * std::pow(END_TEMPERATURE / START_TEMPERATURE, progress);
-        // 改善は必ず採用。悪化は確率 exp(改善量 / 温度) で採用する。
-        const double threshold = -temp * exponential(rng);
         auto next = p.propose_candidate(current, rng, progress);
         if (!next) continue;
         auto next_score = p.evaluate(*next);
-        auto delta = next_score - score;
-        if (delta < threshold) continue;  // 厳密な山登りなら delta <= 0 で棄却
+        ++evaluated;
+        const auto delta = static_cast<long double>(next_score) - score;
+        if (!cooling.accept(delta, progress, rng)) continue;
         current = std::move(*next);
         score = next_score;
         ++accepted;
@@ -107,5 +102,6 @@ int main(int argc, char** argv) {
         }
     }
     p.print_answer(best);
-    std::cerr << "steps=" << steps << " accepted=" << accepted << " best_score=" << best_score << '\n';
+    std::cerr << "steps=" << steps << " evaluated=" << evaluated
+              << " accepted=" << accepted << " best_score=" << best_score << '\n';
 }

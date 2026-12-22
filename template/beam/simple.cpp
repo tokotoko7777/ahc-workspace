@@ -1,68 +1,41 @@
 // AHC_SOURCE: template/beam/simple.cpp
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-library-copy-parts/template/beam/simple.cpp
-// 基本ビーム。全文を main.cpp に貼り、定数と Problem を変更する。
-// 例: N (0..60) と N 組の x y。全点を一度ずつ訪れる順番 (0 始まり) を出力。
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-search-skeletons/template/beam/simple.cpp
+// 基本ビーム。全文を main.cpp に貼り、問題部の TODO を埋める。
 #include <algorithm>
 #include <chrono>
-#include <cstdlib>
 #include <iostream>
-#include <numeric>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
-constexpr int TIME_LIMIT_MS = 1800;  // 2 秒なら選抜・復元・出力の余裕を取る
-constexpr int BEAM_WIDTH = 64;
+constexpr int TIME_LIMIT_MS = 1800;  // 2 秒制の例。入出力・重い 1 手に余裕を取る
+constexpr int BEAM_WIDTH = 64;  // 1 層に残す途中状態の上限
 
+// ===== 問題部 =====
+#error "Problem 未設定。番号付き TODO を実装してから、この #error を削除してください。"
 struct Problem {
-    using Score = long long;  // 最大化。距離最小化なら -距離で統一
-    struct State {
-        std::vector<int> path;
-        Score score = 0;
-    };
-    int n = 0;
-    std::vector<int> x, y;
+    // TODO 1 固定入力はここへ。State には途中の状態と出力に必要な情報を入れる。
+    using Score = long long;  // 最大化。最小化なら -コスト
+    using Rank = Score;       // 途中の順位値。大きいほど優先
+    struct State { /* 部分解または完成解 */ };
+    bool read_input();  // 標準入力を読み、前計算する。読めたら true。
 
-    bool read_input() {
-        if (!(std::cin >> n) || n < 0 || n > 60) return false;
-        x.resize(n);
-        y.resize(n);
-        for (int i = 0; i < n; ++i) std::cin >> x[i] >> y[i];
-        return bool(std::cin);
-    }
-    Score edge(int a, int b) const {
-        return -std::abs(1LL * x[a] - x[b]) - std::abs(1LL * y[a] - y[b]);
-    }
-    State make_initial_state() const { return {}; }
-    State make_fallback() const {  // 途中で打ち切っても出力できる完成解
-        State s;
-        s.path.resize(n);
-        std::iota(s.path.begin(), s.path.end(), 0);
-        for (int i = 1; i < n; ++i) s.score += edge(i - 1, i);
-        return s;
-    }
-    bool is_complete(const State& s) const { return int(s.path.size()) == n; }
-    Score rank_score(const State& s) const { return s.score; }  // 途中の順位値
-    Score final_score(const State& s) const { return s.score; }  // 完成時の本当の得点
-    void print_answer(const State& s) const {
-        for (int i = 0; i < n; ++i) std::cout << (i ? " " : "") << s.path[i];
-        std::cout << '\n';
-    }
+    // TODO 2 構築の出発点と、時間切れでも出せる合法な完成解を別々に用意する。
+    State make_initial_state() const;
+    State make_fallback() const;
+    // TODO 3 完成なら正式な得点（0 も有効）、未完成なら std::nullopt。
+    std::optional<Score> final_score(const State& s) const;
 
-    // 合法な子を順に渡す。重い列挙の途中でも時間切れなら false。
-    bool generate_children(const State& s, auto visit, auto stop) const {
-        for (int city = 0; city < n; ++city) {
-            if (stop()) return false;
-            if (std::find(s.path.begin(), s.path.end(), city) != s.path.end()) continue;
-            State child = s;
-            if (!s.path.empty()) child.score += edge(s.path.back(), city);
-            child.path.push_back(city);
-            visit(std::move(child));
-        }
-        return true;
-    }
+    // TODO 4 合法な子だけを列挙する。手が尽きたら空。順序が同点時の優先順。
+    std::vector<State> generate_children(const State& parent) const;
+    // TODO 5 途中の子を幅で絞るための評価。親との差分でなく子の順位値を返す。
+    Rank rank_score(const State& child) const;
+    // TODO 6 最良の完成解だけを指定形式で標準出力に書く。
+    void print_answer(const State& best) const;
 };
 
+// ===== 探索部（ここから下はそのまま） =====
 // 以下は探索。引数なしで時間制、ローカルでは第 1 引数で最大深さ、第 2 引数で幅を指定。
 int main(int argc, char** argv) {
     using Clock = std::chrono::steady_clock;
@@ -76,37 +49,56 @@ int main(int argc, char** argv) {
     int depth = 0;
     auto stop = [&] { return limit >= 0 ? depth >= limit : Clock::now() >= deadline; };
     using State = Problem::State;
-    long long generated = 0, kept = 0;
     auto best = p.make_fallback();
-    auto save = [&](const State& s) {
-        if (p.final_score(s) > p.final_score(best)) best = s;
-    };
-    std::vector<State> beam{p.make_initial_state()};
-    if (p.is_complete(beam.front())) {
-        save(beam.front());
-        beam.clear();
+    auto best_score = p.final_score(best);
+    if (!best_score) {
+        std::cerr << "make_fallback() が未完成です\n";
+        return 1;
     }
+    std::vector<State> beam;
+    auto save = [&](const State& s) {
+        auto value = p.final_score(s);
+        if (!value) return false;
+        if (*value > *best_score) {
+            best = s;
+            best_score = value;
+        }
+        return true;
+    };
+    auto root = p.make_initial_state();
+    if (!save(root)) beam.push_back(std::move(root));
+
+    struct Candidate { Problem::Rank rank; long long serial; State state; };
+    auto better = [](const Candidate& a, const Candidate& b) {
+        return a.rank != b.rank ? a.rank > b.rank : a.serial < b.serial;
+    };
+    long long generated = 0, kept = 0;
     while (!beam.empty() && width > 0 && !stop()) {
-        std::vector<State> next;
-        auto visit = [&](State child) {
-            ++generated;
-            if (p.is_complete(child)) save(child);  // 幅で落とす前に完成解を比較
-            else next.push_back(std::move(child));
-        };
-        for (const State& parent : beam) {
-            if (!p.generate_children(parent, visit, stop)) break;
+        std::vector<Candidate> top;
+        for (const auto& parent : beam) {
+            if (stop()) break;
+            for (auto& child : p.generate_children(parent)) {
+                if (stop()) break;
+                ++generated;
+                if (save(child)) continue;  // 完成候補は順位にかかわらず比較
+                Candidate c{p.rank_score(child), generated, std::move(child)};
+                if (int(top.size()) == width) {  // 先頭は残した中で最も弱い候補
+                    if (!better(c, top.front())) continue;
+                    std::pop_heap(top.begin(), top.end(), better);
+                    top.pop_back();
+                }
+                top.push_back(std::move(c));
+                std::push_heap(top.begin(), top.end(), better);
+            }
         }
         if (stop()) break;
-        // 同点なら生成順を保つ。rank_score が重ければ子の生成時に保存する。
-        std::stable_sort(next.begin(), next.end(), [&](const State& a, const State& b) {
-            return p.rank_score(a) > p.rank_score(b);
-        });
-        if (int(next.size()) > width) next.resize(width);
-        kept += next.size();
-        beam = std::move(next);
+        std::sort_heap(top.begin(), top.end(), better);
+        beam.clear();
+        for (auto& c : top) beam.push_back(std::move(c.state));
+        kept += beam.size();
         ++depth;
     }
     p.print_answer(best);
     std::cerr << "depth=" << depth << " generated=" << generated << " kept=" << kept
-              << " best_score=" << p.final_score(best) << '\n';
+              << " best_score=" << *best_score << '\n';
 }
