@@ -9,6 +9,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ROUTE = ROOT / 'examples/route'
 SOURCES = {
     'full': 'sa/full-score.cpp',
     'delta': 'sa/delta.cpp',
@@ -83,7 +84,7 @@ class SearchTemplates(unittest.TestCase):
                             '-pedantic', *flags, 'main.cpp', '-o', name], cwd=cls.cwd, check=True)
 
         for name, path in SOURCES.items():
-            source = (ROOT / 'template' / path).read_text(encoding='utf-8')
+            source = (ROUTE / path).read_text(encoding='utf-8')
             build(name, source)
             if name == 'delta':
                 build('checked', source, '-DAHC_VERIFY')
@@ -104,16 +105,19 @@ class SearchTemplates(unittest.TestCase):
         return path, stats
 
     def test_documented_copy_and_sample(self):
-        index = (ROOT / 'template/README.md').read_text(encoding='utf-8')
+        index = (ROUTE / 'README.md').read_text(encoding='utf-8')
         sample = re.search(r'```text\n(.*?)```', index, re.S).group(1).splitlines()
         points = [tuple(map(int, line.split())) for line in sample[1:]]
         self.assertEqual(len(points), int(sample[0]))
         for name, path in SOURCES.items():
             with self.subTest(name=name):
                 self.assertIn(f']({path})', index)
-                text = (ROOT / 'template' / path).read_text(encoding='utf-8')
+                text = (ROUTE / path).read_text(encoding='utf-8')
                 self.assertIn('https://github.com/tokotoko7777/ahc-workspace/blob/'
-                              'docs/ahc-library-copy-parts/template/' + path, text)
+                              'main/examples/route/' + path, text)
+                template = (ROOT / 'template' / path).read_text(encoding='utf-8')
+                marker = '// ===== 探索部（ここから下はそのまま） ====='
+                self.assertEqual(text[text.index(marker):], template[template.index(marker):])
                 self.assertNotRegex(text, r'(?m)^\s*#include\s*"')
                 args = (5000,) if name in ('full', 'delta') else (len(points), 64)
                 _, stats = self.solve(name, points, *args)

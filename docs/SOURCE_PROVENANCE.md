@@ -32,7 +32,7 @@ GitHubで `https://github.com/tokotoko7777/ahc-workspace/tree/<記録したコ�
 
 ```cpp
 // AHC_SOURCE: template/sa/full-score.cpp
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-library-copy-parts/template/sa/full-score.cpp
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/template/sa/full-score.cpp
 ```
 
 各雛形には `template/beam/simple.cpp` など、そのファイルのパスが入っています。
