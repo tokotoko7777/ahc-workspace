@@ -1,10 +1,11 @@
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/edge-swap-delta.hpp
 // Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-library-copy-parts/library/edge-swap-delta.hpp
 // Copyright (c) 2026 tokotoko7777 and contributors (MIT)
 #ifndef AHC_WORKSPACE_LIBRARY_EDGE_SWAP_DELTA_HPP
 #define AHC_WORKSPACE_LIBRARY_EDGE_SWAP_DELTA_HPP
 
 // 頂点 a,b の値を交換したときの全辺の整数コスト差（新−旧）。値は変更しない。
-// ahc::EdgeSwapDelta g(3, {{0, 1}, {1, 2}});
+// EdgeSwapDelta g(3, {{0, 1}, {1, 2}});
 // std::vector<int> x{0, 0, 1};
 // auto d = g.delta(x, 1, 2, [](int, int u, int v) { return u != v; });  // +1
 #include <cassert>
@@ -49,5 +50,9 @@ class EdgeSwapDelta {
   }
 };
 }  // namespace ahc
+
+#ifndef AHC_NO_SHORT_NAMES
+using ahc::EdgeSwapDelta;
+#endif
 
 #endif  // AHC_WORKSPACE_LIBRARY_EDGE_SWAP_DELTA_HPP

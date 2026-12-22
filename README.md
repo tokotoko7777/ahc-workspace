@@ -9,17 +9,18 @@ AtCoder Heuristic Contest（AHC）の練習と事前準備用のC++コードで�
 
 1 本の全文を直下の空の `main.cpp` に貼り、冒頭の `Problem` の番号付き TODO を実装して `#error` を消します。探索部はそのまま使えます。[動く経路問題の完成例](examples/route/README.md)
 
-**[部品を選ぶ](library/README.md) → `.hpp` の全文をコピー → リポジトリ直下の `main.cpp` の先頭に貼る。**
-標準ヘッダと出典 URL のコメントも一緒に貼ります。事前生成、Python、コミット指定は不要です。
+**[全 108 部品を用途から選ぶ](library/README.md) → `.hpp` の全文をコピー → リポジトリ直下の `main.cpp` の先頭に貼る。**
+標準ヘッダと出典 URL も一緒に貼れば、`Lowlink g(n, edges);` や `Timer timer;` とそのまま書けます。事前生成、Python、コミット指定は不要です。
 
 | 困りごと | コピーするファイル |
 |---|---|
+| 制限時間まで探索したい | [時計](library/timer.hpp) / [読み取りを間引く時計](library/batched-timer.hpp) |
 | 道やマスを消すと分断されるか知りたい | [Lowlink で橋・関節点を調べる](library/lowlink.hpp) |
 | 最寄りの拠点を知りたい | [多始点 BFS](library/multi-source-bfs.hpp) |
 | 重複せずに交換候補を選びたい | [異なる 2 点の一様抽選](library/distinct-pair.hpp) |
 | 2 点の値を入れ替えたときの差だけ知りたい | [辺コストの交換差分](library/edge-swap-delta.hpp) |
 
-[そのまま試せる短い例](library/README.md) · [全ヘッダのリファレンス](docs/LIBRARY_REFERENCE.md)
+[そのまま試せる短い例](library/README.md#短い例) · [全ヘッダのリファレンス](docs/LIBRARY_REFERENCE.md)
 
 `#include "library/lowlink.hpp"` などを使って書く場合は、任意で
 `python3 scripts/bundle.py main.cpp -o submit.cpp` と展開できます。[使い方](USAGE.md)

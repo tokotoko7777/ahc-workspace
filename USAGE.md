@@ -7,6 +7,7 @@
 
 [部品と短い例](library/README.md) から使う `.hpp` を開き、**全文をリポジトリ直下の `main.cpp` の先頭**に貼ります。
 標準ヘッダと出典 URL を残します。複数の部品を使う場合も各 1 回だけ貼ります。
+貼った後は `Lowlink g(n, edges);`、`Timer timer;` のように直接書けます。以前の `ahc::Lowlink` も有効です。[名前が重なるとき](library/README.md#名前が重なるとき)
 これで 1 ファイルとして使えます。Python もコミット指定も不要です。
 
 ## include を使う場合
@@ -16,7 +17,7 @@
 #include "library/lowlink.hpp"
 
 int main() {
-  ahc::Lowlink g(3, {{0, 1}, {1, 2}});
+  Lowlink g(3, {{0, 1}, {1, 2}});
   std::cout << g.is_articulation(1) << '\n';  // 1
 }
 ```
