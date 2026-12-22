@@ -1,14 +1,13 @@
 # ライブラリAPIリファレンス
 
 各ヘッダの契約と呼び出し例を調べるための資料です。
-最初の組み込み手順は [USAGE.md](../USAGE.md)、編集用のC++雛形は
-[template/README.md](../template/README.md) を参照してください。
+[貼り付けとビルド](../USAGE.md) · [編集用の雛形](../template/README.md) · [題材別の読み方](README.md)
 
 コード片では `std::` と入力処理を省略しています。`State`、`Move`、`n` などは
 問題側で定義します。同じ節のコード片が、それぞれ別の使用形を示す場合もあります。
 必要なヘッダは各節に記載しています。
 
-[部品をそのまま貼る手順と、単独で動く例](../library/README.md)
+[全ヘッダの用途別索引と短い例](../library/README.md) から、使う `.hpp` を 1 本ずつ選べます。以下の短い名前と、従来の `ahc::`・`polar::` 付きの名前は併用できます。[名前が重なるとき](../library/README.md#名前が重なるとき)
 
 | 目的 | 主な項目 |
 |---|---|
@@ -28,10 +27,10 @@
 
 | 全文をコピーするヘッダ | API と用途 |
 |---|---|
-| [`lowlink.hpp`](../library/lowlink.hpp) | `ahc::Lowlink g(n, edges)`。無向辺を入力順に番号付け。`is_bridge(id)` と `is_articulation(v)` で単独削除による分断を判定。`components_after_removing(v)` で頂点削除後の全成分数を取得。 |
-| [`multi-source-bfs.hpp`](../library/multi-source-bfs.hpp) | `ahc::multi_source_bfs(adj, starts)`。重みなしの最短距離 `distance` と最寄りの始点 `source` を同時に計算。 |
-| [`distinct-pair.hpp`](../library/distinct-pair.hpp) | `ahc::distinct_pair(n, rng)`。順序付きの異なる 2 点を抽選。`n < 2` は `std::nullopt`。 |
-| [`edge-swap-delta.hpp`](../library/edge-swap-delta.hpp) | `ahc::EdgeSwapDelta g(n, edges)`。`g.delta(x, a, b, cost)` は値の交換に伴う全辺の整数コスト差（新−旧）。 |
+| [`lowlink.hpp`](../library/lowlink.hpp) | `Lowlink g(n, edges)`。無向辺を入力順に番号付け。`is_bridge(id)` と `is_articulation(v)` で単独削除による分断を判定。`components_after_removing(v)` で頂点削除後の全成分数を取得。 |
+| [`multi-source-bfs.hpp`](../library/multi-source-bfs.hpp) | `multi_source_bfs(adj, starts)`。重みなしの最短距離 `distance` と最寄りの始点 `source` を同時に計算。 |
+| [`distinct-pair.hpp`](../library/distinct-pair.hpp) | `distinct_pair(n, rng)`。順序付きの異なる 2 点を抽選。`n < 2` は `std::nullopt`。 |
+| [`edge-swap-delta.hpp`](../library/edge-swap-delta.hpp) | `EdgeSwapDelta g(n, edges)`。`g.delta(x, a, b, cost)` は値の交換に伴う全辺の整数コスト差（新−旧）。 |
 
 ## CoverageCounter
 
@@ -2054,8 +2053,8 @@ ID昇順で初期化したグラフは、期限切れ辺を `erase_next(id,u,v)`
 集合型に、空集合のデフォルト構築、集合和 `a | b`、差 `a.cut(b)`、同一判定、
 空でないかの真偽判定を実装します。重さが数値として分かる場合は通常の差分法の方が簡単です。
 
-品を `polar::Piece<Set>{単品集合, {}}` にして、比較関数と残り質問数を渡します。
-`polar::Search<Set, decltype(ask)> search(ask, remaining);` の
+品を `SignedPiece<Set>{単品集合, {}}` にして、比較関数と残り質問数を渡します。
+`SignedPartition<Set, decltype(ask)> search(ask, remaining);` の
 `search.run(pieces, 3, 6)` が返す `pos` と `neg` が分割です。
 `ask(a,b)` は左が軽ければ −1、同じなら0、重ければ1を返し、実際に新しい質問をした場合だけ
 `remaining` を減らします。2品以上、最低でも品数−1問が必要。探索オブジェクトは実行ごとに作ります。
@@ -2069,8 +2068,8 @@ GNU C++23、例外、コンパイラの符号なし128ビット整数を使用�
 #include "library/merge-insertion-order.hpp"
 
 // 残り回数が足りなければ部分順位など別の処理へ。
-if (ahc::merge_insertion_bound(n) <= remaining) {
-    auto result = ahc::merge_insertion_order(n, [&](int i, int j) {
+if (merge_insertion_bound(n) <= remaining) {
+    auto result = merge_insertion_order(n, [&](int i, int j) {
         return compare_with_judge(i, j); // 小さい -1、同じ 0、大きい +1
     });
     auto ranked = result.buckets();

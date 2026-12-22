@@ -113,8 +113,7 @@ class SearchTemplates(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(f']({path})', index)
                 text = (ROUTE / path).read_text(encoding='utf-8')
-                self.assertIn('https://github.com/tokotoko7777/ahc-workspace/blob/'
-                              'main/examples/route/' + path, text)
+                self.assertIn(f'https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-search-skeletons/examples/route/{path}', text)
                 template = (ROOT / 'template' / path).read_text(encoding='utf-8')
                 marker = '// ===== 探索部（ここから下はそのまま） ====='
                 self.assertEqual(text[text.index(marker):], template[template.index(marker):])

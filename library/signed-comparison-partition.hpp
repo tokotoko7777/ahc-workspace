@@ -349,4 +349,11 @@ public:
 };
 }
 
+#ifndef AHC_NO_SHORT_NAMES
+// Search や Stats は他の探索でもよく使うので、用途が分かる名前だけ公開する。
+template<class Set> using SignedPiece = ::polar::Piece<Set>;
+template<class Set, class Compare> using SignedPartition = ::polar::Search<Set, Compare>;
+using SignedPartitionStats = ::polar::Stats;
+#endif
+
 #endif  // AHC_WORKSPACE_LIBRARY_SIGNED_COMPARISON_PARTITION_HPP

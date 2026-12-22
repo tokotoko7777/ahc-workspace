@@ -14,14 +14,14 @@ struct Bits{
 };
 int main(){
     constexpr int value[]={8,7,6,5,4};int remaining=64;
-    std::vector<polar::Piece<Bits>> input;
+    std::vector<SignedPiece<Bits>> input;
     for(unsigned i=0;i<5;++i)input.push_back({Bits{1ull<<i},Bits{}});
     auto mass=[&](Bits b){int n=0;for(auto x=b.x;x;x&=x-1)n+=value[std::countr_zero(x)];return n;};
     auto ask=[&](Bits a,Bits b){
         assert(a&&b&&a==a.cut(b)&&remaining>0);--remaining;
         int t=mass(a)-mass(b);return (t>0)-(t<0);
     };
-    polar::Search<Bits,decltype(ask)> search(ask,remaining);
+    SignedPartition<Bits,decltype(ask)> search(ask,remaining);
     auto p=search.run(input,3,6);
     assert(mass(p.pos)==15&&mass(p.neg)==15);
     std::cout<<mass(p.pos)<<" / "<<mass(p.neg)<<'\n';

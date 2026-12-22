@@ -1,10 +1,11 @@
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/lowlink.hpp
 // Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-library-copy-parts/library/lowlink.hpp
 // Copyright (c) 2026 tokotoko7777 and contributors (MIT)
 #ifndef AHC_WORKSPACE_LIBRARY_LOWLINK_HPP
 #define AHC_WORKSPACE_LIBRARY_LOWLINK_HPP
 
 // 無向グラフの橋・関節点。頂点は [0,n)、辺 ID は入力順。前処理 O(n+m)、照会 O(1)。
-// ahc::Lowlink g(3, {{0, 1}, {1, 2}});
+// Lowlink g(3, {{0, 1}, {1, 2}});
 // g.is_articulation(1) と g.is_bridge(0) は true。グラフを変えたら作り直す。
 #include <algorithm>
 #include <cassert>
@@ -71,5 +72,9 @@ class Lowlink {
   int components_after_removing(int v) const { return components_ - 1 + parts_[v]; }
 };
 }  // namespace ahc
+
+#ifndef AHC_NO_SHORT_NAMES
+using ahc::Lowlink;
+#endif
 
 #endif  // AHC_WORKSPACE_LIBRARY_LOWLINK_HPP
