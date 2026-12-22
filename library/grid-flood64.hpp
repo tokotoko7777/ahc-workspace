@@ -1,4 +1,4 @@
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/grid-flood64.hpp
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/fbfbe26165951da3b97c5783e8561213305c8fbe/library/grid-flood64.hpp
 // Copyright (c) 2026 tokotoko7777 and contributors (MIT)
 #ifndef AHC_WORKSPACE_GRID_FLOOD64_HPP
 #define AHC_WORKSPACE_GRID_FLOOD64_HPP

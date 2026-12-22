@@ -1,4 +1,4 @@
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/tree-beam-search.hpp
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/fbfbe26165951da3b97c5783e8561213305c8fbe/library/tree-beam-search.hpp
 #include <algorithm>
 #include <cassert>
 #include <cmath>

@@ -1,4 +1,4 @@
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/library/safe-interval-path.hpp
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/fbfbe26165951da3b97c5783e8561213305c8fbe/library/safe-interval-path.hpp
 // Copyright (c) 2026 tokotoko7777 and contributors (MIT)
 #ifndef AHC_WORKSPACE_SAFE_INTERVAL_PATH_HPP
 #define AHC_WORKSPACE_SAFE_INTERVAL_PATH_HPP

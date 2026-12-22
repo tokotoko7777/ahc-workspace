@@ -1,5 +1,5 @@
 // AHC_SOURCE: template/beam/tree.cpp
-// Source: https://github.com/tokotoko7777/ahc-workspace/blob/main/template/beam/tree.cpp
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/fbfbe26165951da3b97c5783e8561213305c8fbe/template/beam/tree.cpp
 // main.cpp に貼り、下のローカル include をヘッダ全文に置換。問題部だけ実装。
 #include <chrono>
 #include <cstdlib>
