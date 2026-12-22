@@ -10,13 +10,15 @@
 
 [同時変更の採点と安全区間探索の直貼り例・速度比較](../docs/INTERVAL_AND_DELTA.md)
 
+[経路の並べ直し・競合付き割当・辺コストのキャッシュ](../docs/LOCAL_REPAIR.md)
+
 ## 目的から選ぶ
 
 - [時間と計測](#時間と計測) · [乱数と候補管理](#乱数と候補管理) · [焼きなましと局所探索](#焼きなましと局所探索) · [ビームと先読み](#ビームと先読み) · [差分評価と経路](#差分評価と経路)
 - [配列と集合](#配列と集合) · [区間集計](#区間集計) · [最短路と到達性](#最短路と到達性) · [連結性と木](#連結性と木) · [マッチングと制約](#マッチングと制約)
 - [幾何と配置](#幾何と配置) · [文字列と数列](#文字列と数列) · [数学と基本操作](#数学と基本操作) · [特殊用途](#特殊用途)
 
-以下は全 112 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
+以下は全 114 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
 `.hpp` は自分のコードに足す部品です。入出力から書き始めるときは [雛形](../template/README.md) を 1 本選びます。
 
 ## 時間と計測
@@ -75,9 +77,10 @@
 | やりたいこと | 全文をコピー | 書き方・型名 |
 |---|---|---|
 | 頂点の値の交換で変化する辺だけを採点 | [edge-swap-delta.hpp](edge-swap-delta.hpp) | `EdgeSwapDelta g(n, edges);` |
-| 複数頂点を同時に書き換えたときの全辺の得点差 | [edge-batch-delta.hpp](edge-batch-delta.hpp) | `EdgeBatchDelta g(n, edges);` |
+| 複数頂点の同時変更。重い辺コストは保存可能 | [edge-batch-delta.hpp](edge-batch-delta.hpp) | `EdgeBatchDelta g(n, edges);` |
 | 何回覆っても 1 回だけ加点。追加と削除を一括評価 | [coverage-counter.hpp](coverage-counter.hpp) | `CoverageCounter<long long> c(weights);` |
 | 経路長と挿入・削除・反転・移動・交換の差分 | [route-utils.hpp](route-utils.hpp) | `route_length(route, dist)` |
+| 両端を固定し、区間内の訪問順を最小費用に直す | [route-window-dp.hpp](route-window-dp.hpp) | `RouteWindowDP dp;` |
 | 順序を守って 2 点を挿入する位置を選ぶ | [ordered-pair-insertion.hpp](ordered-pair-insertion.hpp) | `best_ordered_pair_insertion(route, a, b, dist)` |
 | 変わらない行動列の先頭部分を再利用 | [prefix-replay.hpp](prefix-replay.hpp) | `PrefixReplay<State, Action> replay(root, stride);` |
 | 移動に失敗する確率を含む分布を前へ進める | [probability-move-dp.hpp](probability-move-dp.hpp) | `ProbabilityMoveDP<double> dp(n, start);` |
@@ -155,6 +158,7 @@
 | コスト行列から最小費用の割当 | [hungarian.hpp](hungarian.hpp) | `hungarian_minimum_assignment(cost)` |
 | 容量制約下の最大流 | [max-flow.hpp](max-flow.hpp) | `MaxFlow<long long> flow(n);` |
 | 単位費用付きのフロー | [min-cost-flow.hpp](min-cost-flow.hpp) | `MinCostFlow<int, long long> flow(n);` |
+| 同時に選べない組を避けて小さな割当を修復 | [conflict-assignment.hpp](conflict-assignment.hpp) | `ConflictAssignment a(n, m);` |
 | 2 リテラルの節を満たす真偽値割当 | [two-sat.hpp](two-sat.hpp) | `TwoSat sat(n);` |
 
 ## 幾何と配置
