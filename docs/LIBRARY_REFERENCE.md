@@ -32,6 +32,8 @@
 | [`grid-flood64.hpp`](../library/grid-flood64.hpp) | `GridFlood64 f(h, w);` の `run(open, seeds, steps)` で到達範囲を行マスクで取得。[壁の指定](PATH_SEARCH.md#64-列までの到達範囲) |
 | [`multi-source-bfs.hpp`](../library/multi-source-bfs.hpp) | `multi_source_bfs(adj, starts)`。重みなしの最短距離 `distance` と最寄りの始点 `source` を同時に計算。 |
 | [`distinct-pair.hpp`](../library/distinct-pair.hpp) | `distinct_pair(n, rng)`。順序付きの異なる 2 点を抽選。`n < 2` は `std::nullopt`。 |
+| [`edge-batch-delta.hpp`](../library/edge-batch-delta.hpp) | `EdgeBatchDelta g(n, edges);` の `delta(x, edits, cost)` で複数頂点を変えた全辺の新−旧、採用後は `apply(x, edits)`。[重複時の規則と例](INTERVAL_AND_DELTA.md#複数頂点を同時に変更する) |
+| [`safe-interval-path.hpp`](../library/safe-interval-path.hpp) | `SafeIntervalPath p(n, T);` で閉鎖を追加し、`find(adj, s, goal, t0, limit, earliest)` で最早到着の圧縮経路。`block_path` で逆方向も予約。[待機と居残りの条件](INTERVAL_AND_DELTA.md#安全区間で経路を探す) |
 | [`edge-swap-delta.hpp`](../library/edge-swap-delta.hpp) | `EdgeSwapDelta g(n, edges)`。`g.delta(x, a, b, cost)` は値の交換に伴う全辺の整数コスト差（新−旧）。 |
 
 ## CoverageCounter

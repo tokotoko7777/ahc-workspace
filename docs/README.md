@@ -6,6 +6,8 @@
 
 [時空間 BFS・盤面の到達範囲・辺交換・木上ビームの実装と比較](PATH_SEARCH.md) · [次に試す候補](PATH_SEARCH.md#次に試す候補)
 
+[複数頂点の差分・安全区間の例と測定](INTERVAL_AND_DELTA.md) · [焼きなましへの接続](INTERVAL_AND_DELTA.md#差分版の焼きなましに組み込む)
+
 ## 最初の一本
 
 - **今ある解を改善できる**なら、[全評価の焼きなまし](../examples/route/sa/full-score.cpp) の `propose_candidate` と `evaluate` から読みます。どんな変更なら合法か、変更後に何点になるかを追えます。

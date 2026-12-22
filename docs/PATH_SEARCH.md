@@ -173,13 +173,13 @@ g++ -std=gnu++23 -O2 -DNDEBUG tests/bench_path_search.cpp -o /tmp/bench_path_sea
 
 ## 次に試す候補
 
-1. **複数頂点を同時に書き換える差分評価**。今の [2 点交換](../library/edge-swap-delta.hpp) を起点に、変更点間の辺を二重計上しないよう辺 ID を [世代印](../library/stamp-array.hpp) で管理する。変更点 2、4、8 個で全再計算と照合し、2 点専用版との境目を調べる。
-2. **通行可能な時間区間でまとめる経路探索**。予約がまばらで待機時間が長い場合、連続した空き区間を 1 状態にする。自由に待てる条件の下で、逆方向の辺予約を見落とさず、今回の時空間 BFS と最早到着時刻が一致するか調べる。
-3. **木上ビームの共有済み手順の省略**。全候補の共通の先頭部分が長い場合だけ、その末尾を巡回の起点にする案。復元・中断・可変手数の予約済み層を壊さず、同じ幅で更新回数が減るか調べる。
+[複数頂点の同時変更と長い待機の圧縮](INTERVAL_AND_DELTA.md) を追加しました。従来の 2 点交換・時空間 BFS との使い分けも比較しています。
 
-世代カウンタ単体は既存の `StampArray`、手数の異なるビームは `CostTreeBeamRunner` を利用できます。独立した同機能の部品は追加しません。
+1. **変更前の辺得点をキャッシュする**。同じ解から多数の案を試し、ごく少数を採用する場合、変更前の辺得点を保持して採用時だけ更新する。軽い得点関数と重い関数で、採用率を変えて比較する。
+2. **予約済み経路を 1 人分だけ引き直す**。時間区間ごとに予約者を持ち、その人の制約だけを取り除く。表全体の再構築を基準に、取り消し後の衝突判定と復元を検証する。
+3. **木上ビームの共通接頭辞**。幅 64・6 分岐・120 層の[合成 2 例](../tests/profile_tree_prefix.cpp)では、全 `apply` のうち全候補で共有する接頭辞の再生は約 0.015% と 0.75% でした。幅 1 では約 91% ですが、この条件には単一路の探索も使えます。各層から根に戻る契約、途中停止、可変手数の未来層を維持するため、今回の木上ビームは据え置きます。
 
 ## 参考にする一次資料
 
 - [Stern ほか、Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks](https://arxiv.org/abs/1906.08291) は、頂点の衝突、すれ違い、追従、ゴール後に残るか消えるかを区別しています。このページの予約表は上の例で明記した組み合わせに限定しています。
-- [Phillips と Likhachev、SIPP](https://publications.ri.cmu.edu/sipp-safe-interval-path-planning-for-dynamic-environments) は、通行できる時間区間を利用する考え方です。上記の候補 2 の比較対象です。
+- [Phillips と Likhachev、SIPP](https://publications.ri.cmu.edu/sipp-safe-interval-path-planning-for-dynamic-environments) は、通行できる時間区間を利用する考え方です。[実装と適用条件](INTERVAL_AND_DELTA.md#安全区間で経路を探す) に離散時刻での使い方があります。
