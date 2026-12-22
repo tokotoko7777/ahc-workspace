@@ -8,7 +8,7 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 
 | やりたいこと | 開くもの | 直下の `main.cpp` でやること |
 |---|---|---|
-| 自分の解法に 1 つ足す | [全 114 ヘッダの索引](library/README.md) | `.hpp` の全文を先頭に貼り、`Lowlink g(n, edges);` や `Timer timer;` と書く |
+| 自分の解法に 1 つ足す | [全 115 ヘッダの索引](library/README.md) | `.hpp` の全文を先頭に貼り、`Lowlink g(n, edges);` や `Timer timer;` と書く |
 | 探索から書き始める | [4 本の汎用雛形](template/README.md) | 空のファイルに 1 本貼り、`Problem` の番号付き TODO を埋めて `#error` を消す |
 | まず動かしてみる | [5 点の経路問題と入力例](examples/route/README.md) | 完成例を 1 本貼り、サンプル入力で実行する |
 
@@ -24,6 +24,8 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 [複数頂点の書き換え差分](docs/INTERVAL_AND_DELTA.md#複数頂点を同時に変更する) · [長い待機をまとめる安全区間探索](docs/INTERVAL_AND_DELTA.md#安全区間で経路を探す)
 
 [経路の並べ直し・競合付き割当・辺コストの保存](docs/LOCAL_REPAIR.md) · [経路を部分的に修復する LNS の例](examples/route/window-lns.cpp)
+
+[集荷を配達より先にする](docs/ORDERED_ROUTES.md#集荷を配達より先にする) · [2 列の順序を守って合流する](docs/ORDERED_ROUTES.md#二つの列を混ぜる)
 
 ### 手法別の雛形
 

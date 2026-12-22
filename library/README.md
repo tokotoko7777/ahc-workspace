@@ -12,13 +12,15 @@
 
 [経路の並べ直し・競合付き割当・辺コストのキャッシュ](../docs/LOCAL_REPAIR.md)
 
+[集荷と配達の順を守る区間修復・2 列を合流する例](../docs/ORDERED_ROUTES.md)
+
 ## 目的から選ぶ
 
 - [時間と計測](#時間と計測) · [乱数と候補管理](#乱数と候補管理) · [焼きなましと局所探索](#焼きなましと局所探索) · [ビームと先読み](#ビームと先読み) · [差分評価と経路](#差分評価と経路)
 - [配列と集合](#配列と集合) · [区間集計](#区間集計) · [最短路と到達性](#最短路と到達性) · [連結性と木](#連結性と木) · [マッチングと制約](#マッチングと制約)
 - [幾何と配置](#幾何と配置) · [文字列と数列](#文字列と数列) · [数学と基本操作](#数学と基本操作) · [特殊用途](#特殊用途)
 
-以下は全 114 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
+以下は全 115 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
 `.hpp` は自分のコードに足す部品です。入出力から書き始めるときは [雛形](../template/README.md) を 1 本選びます。
 
 ## 時間と計測
@@ -80,7 +82,8 @@
 | 複数頂点の同時変更。重い辺コストは保存可能 | [edge-batch-delta.hpp](edge-batch-delta.hpp) | `EdgeBatchDelta g(n, edges);` |
 | 何回覆っても 1 回だけ加点。追加と削除を一括評価 | [coverage-counter.hpp](coverage-counter.hpp) | `CoverageCounter<long long> c(weights);` |
 | 経路長と挿入・削除・反転・移動・交換の差分 | [route-utils.hpp](route-utils.hpp) | `route_length(route, dist)` |
-| 両端を固定し、区間内の訪問順を最小費用に直す | [route-window-dp.hpp](route-window-dp.hpp) | `RouteWindowDP dp;` |
+| 両端を固定して訪問順を最適化。先行制約も指定可能 | [route-window-dp.hpp](route-window-dp.hpp) | `RouteWindowDP dp;` |
+| 2 列の順をそれぞれ守り、最小費用で 1 列に合流 | [route-merge-dp.hpp](route-merge-dp.hpp) | `RouteMergeDP dp;` |
 | 順序を守って 2 点を挿入する位置を選ぶ | [ordered-pair-insertion.hpp](ordered-pair-insertion.hpp) | `best_ordered_pair_insertion(route, a, b, dist)` |
 | 変わらない行動列の先頭部分を再利用 | [prefix-replay.hpp](prefix-replay.hpp) | `PrefixReplay<State, Action> replay(root, stride);` |
 | 移動に失敗する確率を含む分布を前へ進める | [probability-move-dp.hpp](probability-move-dp.hpp) | `ProbabilityMoveDP<double> dp(n, start);` |
