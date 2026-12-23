@@ -1,6 +1,6 @@
 // AHC045 - Oracle-Guided Road Network Planning
 // https://atcoder.jp/contests/ahc045/tasks/ahc045_a
-// 既存部品を用いた練習解。公式テスターを通して標準入出力で対話する。
+// 枝の再割当と距離制約を使う練習解。公式テスターを通して標準入出力で対話する。
 #include "library/hilbert-order.hpp"
 #include "library/dsu.hpp"
 #include "library/hungarian.hpp"
@@ -70,13 +70,15 @@ struct Solver {
             int root=0;
             double best=-1;
             for (int v=0;v<n;++v) {
-                double value=(100+sqrt(variance[v]))*(1+rand01())/(1+seen[v]);
+                double value=(80+sqrt(variance[v]))*(1+rand01())/(1+seen[v]);
                 if (value>best) best=value,root=v;
             }
             vector<pair<double,int>> rank;
             for (int v=0;v<n;++v) if (v!=root) {
                 double d=sqrt((pos[root]-pos[v]).norm2());
-                rank.emplace_back((d+100)*(0.75+0.5*rand01())*(1+0.6*together[root][v]),v);
+                // 同じ都市の組み合わせを避け、未観測で不確かな都市にも質問を回す。
+                double novelty=(1+1.2*together[root][v])*sqrt((1.+seen[v])/(240+sqrt(variance[v])));
+                rank.emplace_back((d+120)*(0.80+0.40*rand01())*novelty,v);
             }
             partial_sort(rank.begin(),rank.begin()+L-1,rank.end());
             vector<int> v{root};
@@ -142,11 +144,90 @@ struct Solver {
                 sum[i]=sum[i]+p[i];
                 sq[i]+=p[i].norm2();
             }
+            if (limit==12 && t<6) initial.push_back(p);
             ++samples;
         }
         if (samples>1) for (int i=0;i<n;++i) {
             pos[i]=sum[i]*(1.0/samples);
             variance[i]=max(0.0,sq[i]/samples-pos[i].norm2());
+        }
+    }
+
+    // 位置推定の補正。1 都市の仮座標を動かし、影響する順序制約だけを検算する。
+    vector<vector<Point>> initial;
+    void refine() {
+        if (initial.empty() || rules.empty()) return;
+        vector<int> index(n*n,-1);
+        vector<vector<Edge>> incident(n);
+        vector<vector<Edge>> test(n);
+        int edges=0;
+        auto id=[&](int a,int b) {
+            int& i=index[min(a,b)*n+max(a,b)];
+            if (i<0) {
+                i=edges++;
+                incident[a].emplace_back(i,b);
+                incident[b].emplace_back(i,a);
+            }
+            return i;
+        };
+        for (auto [a,b,c,d]:rules) {
+            int u=id(a,b),v=id(c,d);
+            test[a].emplace_back(u,v);
+            test[b].emplace_back(u,v);
+            if (c!=a && c!=b) test[c].emplace_back(u,v);
+            if (d!=a && d!=b) test[d].emplace_back(u,v);
+        }
+        vector<float> old(edges),next(edges);
+        vector<int> order(n);
+        iota(order.begin(),order.end(),0);
+        vector<Point> sum(n);
+        vector<double> sq(n),radius(n);
+        for (int i=0;i<n;++i) radius[i]=sqrt(variance[i]+1.0);
+        int samples=0;
+        mt19937 state=rng;  // 補正後の探索で使う乱数列を固定する。
+        for (auto& p:initial) {
+            for (int i=0;i<n;++i) for (auto [e,v]:incident[i])
+                if (v<i) old[e]=next[e]=sqrt((p[i]-p[v]).norm2());
+            for (int t=0;t<30;++t) {
+                if (timer.is_over(790)) break;
+                shuffle(order.begin(),order.end(),rng);
+                for (int i:order) {
+                    if (test[i].empty()) continue;
+                    auto [lx,rx,ly,ry]=box[i];
+                    double z=radius[i]*(rng()%3==0 ? 0.36:1.20);
+                    Point q={p[i].x+z*(2*rand01()-1),p[i].y+z*(2*rand01()-1)};
+                    if (rng()%5==0) q={lx+(rx-lx)*rand01(),ly+(ry-ly)*rand01()};
+                    if (q.x<lx || q.x>rx || q.y<ly || q.y>ry) continue;
+                    for (auto [e,v]:incident[i]) next[e]=sqrt((q-p[v]).norm2());
+                    // 距離の順序に反する量の総和をエネルギーとする。
+                    // 連続距離・有限温度での近似なので真の座標を保証するものではない。
+                    float d=0;
+                    for (auto [u,v]:test[i]) {
+                        d+=max(0.f,next[u]-next[v])-max(0.f,old[u]-old[v]);
+                    }
+                    double scale=(t<7 ? 30.:10.);
+                    if (d<=0 || rand01()<exp(-d/scale)) {
+                        p[i]=q;
+                        for (auto [e,v]:incident[i]) old[e]=next[e];
+                    } else {
+                        for (auto [e,v]:incident[i]) next[e]=old[e];
+                    }
+                }
+                if (t>=12 && t%3==0) {
+                    ++samples;
+                    for (int i=0;i<n;++i) {
+                        sum[i]=sum[i]+p[i];
+                        sq[i]+=p[i].norm2();
+                    }
+                }
+            }
+        }
+        rng=state;
+        if (samples>=12) for (int i=0;i<n;++i) if (!test[i].empty()) {
+            auto mean=sum[i]*(1.0/samples);
+            double var=max(0.,sq[i]/samples-mean.norm2());
+            pos[i]=pos[i]*0.20+mean*0.80;
+            variance[i]=0.20*variance[i]+0.80*var;
         }
     }
 
@@ -164,6 +245,19 @@ struct Solver {
             double d2=(pos[i]-pos[j]).norm2()+0.85*(variance[i]+variance[j]);
             cost[i][j]=cost[j][i]=int(sqrt(d2)+0.5);
             sorted_edges.emplace_back(i,j);
+        }
+        // 問い合わせで判明した距離の順序を、辺ごとの推定費用にも反映する。
+        for (int pass=0;pass<3;++pass) {
+            for (auto [a,b,c,d]:rules) {
+                int x=cost[a][b],y=cost[c][d];
+                if (x+1000<y) continue;
+                double u=1+variance[a]+variance[b],v=1+variance[c]+variance[d];
+                int gap=x+int(0.30*sqrt(u+v)+0.5)-y;
+                if (gap<=0) continue;
+                int shift=min(x,int(gap*u/(u+v)+0.5));
+                cost[a][b]=cost[b][a]=x-shift;
+                cost[c][d]=cost[d][c]=y+gap-shift;
+            }
         }
         sort(sorted_edges.begin(),sorted_edges.end(),[&](Edge a,Edge b) {
             return cost[a.first][a.second]<cost[b.first][b.second];
@@ -194,7 +288,7 @@ struct Solver {
         SimulatedAnnealing sa(75,1.0,45);
         auto weight=[&](int,int a,int b){return cost[a][b];};
         constexpr int rounds=24, steps=45000;
-        for (int round=0;round<rounds && !timer.is_over(1310);++round) {
+        for (int round=0;round<rounds && !timer.is_over(1080);++round) {
             auto t=forest();
             EdgeBatchDelta delta(n,t);
             long long value=0;
@@ -205,7 +299,7 @@ struct Solver {
             edits.reserve(3);
             for (int it=0;it<steps;++it) {
                 if (it%256==0) {
-                    if (timer.is_over(1310)) break;
+                    if (timer.is_over(1080)) break;
                     sa.set_progress((round+double(it)/steps)/rounds);
                 }
                 int a=rng()%n,b=near[a][rng()%min(n-1,24)];
@@ -234,7 +328,163 @@ struct Solver {
         }
     }
 
-    // ⑤ 異なる組から都市を 1 個ずつ外し、各組に 1 個ずつ戻す最小費用割当。
+#ifdef AHC_VERIFY
+    // 解の合法性と、木の差分が元の費用で改善または同点であることを再検算。
+    int objective() const {
+        vector<int> p(n,-1);
+        for (int i=0;i<n;++i) {
+            assert(0<=slot[i] && slot[i]<n && p[slot[i]]<0);
+            p[slot[i]]=group[i];
+        }
+        Dsu cc(n);
+        int sum=0;
+        for (auto [a,b]:sorted_edges)
+            if (p[a]==p[b] && cc.unite(a,b)) sum+=cost[a][b];
+        assert(cc.component_count()==m);
+        return sum;
+    }
+#endif
+
+    // ⑤ 木を一辺で切り、同じ個数の都市をまとめて再配置する。
+    // 組全体も候補。丸ごと外した組は空になるので、遠くの枝も費用 0 で引き取れる。
+    struct Cut { int g, l, r, d; bool outside; };
+    void branches(double until,int rounds,int amplitude) {
+        if (m<2 || timer.is_over(until)) return;
+#ifdef AHC_VERIFY
+        int original=objective();
+#endif
+        vector<vector<int>> city(m);
+        for (int i=0;i<n;++i) city[group[i]].push_back(slot[i]);
+        vector<vector<Cut>> cuts(m);
+        vector<vector<int>> child(n);
+        vector<int> dist(n),parent(n),alive(n);
+        vector<int> dirty(m,1),total(m);
+        auto rebuild=[&](int g) {
+            auto& c=city[g];
+            int k=int(c.size());
+            for (int v:c) {
+                child[v].clear();
+                dist[v]=1000000;
+                alive[v]=1;
+            }
+            int root=c[0];
+            dist[root]=0;
+            for (int i=0;i<k;++i) {
+                int u=-1;
+                for (int v:c) if (alive[v] && (u<0 || dist[v]<dist[u])) u=v;
+                alive[u]=0;
+                if (u!=root) child[parent[u]].push_back(u);
+                for (int v:c) if (alive[v] && cost[u][v]<dist[v])
+                    dist[v]=cost[u][v],parent[v]=u;
+            }
+            total[g]=0;
+            for (int v:c) total[g]+=dist[v];
+            c.clear();
+            cuts[g].clear();
+            auto dfs=[&](auto&& self,int v)->void {
+                // DFS の順に並べたとき、切り出す枝は区間 [l,r) またはその補集合。
+                int l=int(c.size());
+                c.push_back(v);
+                for (int u:child[v]) self(self,u);
+                int r=int(c.size());
+                cuts[g].push_back({g,l,r,dist[v],false});
+                if (v!=root) cuts[g].push_back({g,l,r,dist[v],true});
+            };
+            dfs(dfs,root);
+            dirty[g]=0;
+        };
+        vector<vector<Cut>> by(n+1);
+        vector<int> active;
+        int best=100000000;
+        for (int step=0;step<=rounds;++step) {
+            for (int g=0;g<m;++g) if (dirty[g]) rebuild(g);
+            int sum=accumulate(total.begin(),total.end(),0);
+            if (sum<best) {
+                best=sum;
+                int i=0;
+                for (auto& c:city) for (int v:c) slot[i++]=v;
+            }
+            if (step==rounds || timer.is_over(until)) break;
+            // 接続辺の見積もりだけに揺らぎを加える。記録するのは元の費用での最良解。
+            int noise=int(amplitude*max(0.0,1-1.35*step/rounds));
+            active.clear();
+            for (auto& list:by) list.clear();
+            for (auto& list:cuts) for (auto a:list) {
+                int k=a.outside ? size[a.g]-(a.r-a.l):a.r-a.l;
+                if (by[k].size()==1) active.push_back(k);
+                by[k].push_back(a);
+            }
+            shuffle(active.begin(),active.end(),rng);
+            bool moved=false;
+            vector<double> key(m);
+            vector<Cut> pick(m);
+            for (int k:active) {
+                if (timer.is_over(until)) break;
+                vector<int> ids,free;
+                for (auto a:by[k]) {
+                    int g=a.g;
+                    if (dirty[g]) continue;
+                    double score=(a.d+30)*(0.2+rand01());
+                    if (!key[g]) (size[g]==k?free:ids).push_back(g);
+                    if (key[g]<score) key[g]=score,pick[g]=a;
+                }
+                for (int g:ids) key[g]=0;
+                for (int g:free) key[g]=0;
+                if (ids.empty() || ids.size()+free.size()<2) continue;
+                shuffle(free.begin(),free.end(),rng);
+                // 空の行は全て費用 0。回転した Hilbert 順で地域を分け、行列サイズを制限。
+                if (free.size()>ids.size()) free.resize(ids.size());
+                ids.insert(ids.end(),free.begin(),free.end());
+                if (ids.size()>48) {
+                    vector<uint64_t> code(m);
+                    double rot=rand01()*6.28,co=cos(rot),si=sin(rot);
+                    for (int g:ids) {
+                        auto a=pick[g];
+                        auto [x,y]=pos[city[g][a.outside?(a.l?0:a.r):a.l]];
+                        x-=5000; y-=5000;
+                        code[g]=hilbert_order_2d(int(8000+x*co-y*si),int(8000+x*si+y*co),14);
+                    }
+                    sort(ids.begin(),ids.end(),[&](int a,int b){return code[a]<code[b];});
+                }
+                for (int l=0;l<int(ids.size());l+=48) {
+                    int h=min(48,int(ids.size())-l);
+                    if (h<2) break;
+                    vector<vector<int>> core(h),piece(h),w(h,vector<int>(h));
+                    for (int i=0;i<h;++i) {
+                        auto a=pick[ids[l+i]];
+                        for (int j=0;j<size[a.g];++j)
+                            ((a.outside!=(a.l<=j && j<a.r))?piece[i]:core[i]).push_back(city[a.g][j]);
+                        assert(int(piece[i].size())==k);
+                    }
+                    // 元の木の内部辺は固定されている。比較するのは接続辺の長さだけ。
+                    for (int i=0;i<h;++i) if (!core[i].empty()) for (int j=0;j<h;++j) {
+                        int d=1000000;
+                        for (int u:core[i]) for (int v:piece[j]) d=min(d,cost[u][v]);
+                        w[i][j]=d+(noise ? int(rng()%noise):0);
+                    }
+                    auto assign=hungarian_minimum_assignment(w);
+                    int gain=0;
+                    for (int i=0;i<h;++i) gain+=w[i][i]-w[i][assign[i]];
+                    if (gain<=0) continue;
+                    moved=true;
+                    for (int i=0;i<h;++i) if (i!=assign[i]) {
+                        int g=ids[l+i];
+                        auto& p=piece[assign[i]];
+                        city[g]=move(core[i]);
+                        city[g].insert(city[g].end(),p.begin(),p.end());
+                        dirty[g]=1;
+                    }
+                }
+            }
+            if (!moved && !noise && step>12) break;
+        }
+        for (int i=0;i<n;++i) at[slot[i]]=i;
+#ifdef AHC_VERIFY
+        assert(objective()==best && best<=original);
+#endif
+    }
+
+    // ⑥ 異なる組から都市を 1 個ずつ外し、各組に 1 個ずつ戻す最小費用割当。
     // 行ごとに「残した都市 + 候補 1 個」の MST 長を計算する。
     int price(const vector<int>& core,int v) const {
         int d[48];
@@ -326,7 +576,7 @@ struct Solver {
         }
     }
 
-    // ⑥ 小さな隣接 2 組は、定員を保つ全ての分け方を調べて推定総長を最小化。
+    // ⑦ 小さな隣接 2 組は、定員を保つ全ての分け方を調べて推定総長を最小化。
     void repartition() {
         if (m<2) return;
         vector<vector<int>> slots(m);
@@ -372,7 +622,7 @@ struct Solver {
         }
     }
 
-    // ⑦ 小組は丸ごと質問。大組は今の木の連結部分を切り出して質問し、
+    // ⑧ 小組は丸ごと質問。大組は今の木の連結部分を切り出して質問し、
     // その内部の木だけを置き換える。同じ所属のまま真の道路長は悪化しない。
     void finish() {
         vector<vector<int>> members(m);
@@ -381,37 +631,63 @@ struct Solver {
         for (auto [i,j]:forest()) road[group[i]].emplace_back(slot[i],slot[j]);
         for (int h=0;h<m;++h) if (size[h]>=3 && size[h]<=L)
             road[h]=ask(members[h]);
-        vector<int> seen(n);
-        while (used<Q && !timer.is_over(1700)) {
-            double best=-1;
-            int h=-1,root=-1;
-            for (int g=0;g<m;++g) if (size[g]>L) for (int v:members[g]) {
-                double value=(100+sqrt(variance[v]))/(1+seen[v]);
-                if (value>best) best=value,h=g,root=v;
-            }
-            if (h<0) break;
-            vector<vector<int>> adj(n);
-            for (auto [a,b]:road[h]) {
-                adj[a].push_back(b);
-                adj[b].push_back(a);
-            }
-            vector<char> inside(n);
-            vector<int> part{root};
-            inside[root]=1;
-            while (int(part.size())<L) {
-                double key=-1;
-                int next=-1;
-                for (int u:part) for (int v:adj[u]) if (!inside[v]) {
-                    double value=(100+cost[u][v]+sqrt(variance[v]))/(1+seen[v]);
-                    if (value>key) key=value,next=v;
+        // 未検査の近道と木の経路の最大辺を比較し、短縮余地の大きい連結部分から聞く。
+        vector<vector<unsigned char>> done(n,vector<unsigned char>(n));
+        vector<vector<int>> adj(n);
+        vector<double> sd(n);
+        for (int i=0;i<n;++i) sd[i]=sqrt(variance[i]);
+        auto potential=[&](int u,int v,int a,int b) {
+            if (done[u][v]) return 0.0;
+            // 推定の差と不確かさによる優先度。最終決定は問い合わせ結果を使う。
+            double gap=cost[u][v]-cost[a][b];
+            double width=1+0.46*(sd[u]+sd[v]+sd[a]+sd[b]);
+            double z=max(0.,gap)/width;
+            return max(0.,-gap)+0.40*width/((1+z)*(1+z)*(1+z));
+        };
+        vector<char> inside(n);
+        vector<int> path(L);
+        while (used<Q && !timer.is_over(1720)) {
+            for (auto& c:adj) c.clear();
+            for (int g=0;g<m;++g) if (size[g]>L)
+                for (auto [a,b]:road[g]) adj[a].push_back(b),adj[b].push_back(a);
+            double best=0;
+            int h=-1;
+            vector<int> part;
+            auto dfs=[&](auto&& self,int u,int len,int a,int b)->void {
+                path[len-1]=u;
+                if (len>=3 && path[0]<u) {
+                    double gain=potential(path[0],u,a,b);
+                    if (gain>best) {
+                        best=gain;
+                        h=group[at[u]];
+                        part.assign(path.begin(),path.begin()+len);
+                    }
                 }
-                inside.at(next)=1;
-                part.push_back(next);
+                if (len>=min(5,L)) return;
+                for (int v:adj[u]) if (len==1 || path[len-2]!=v) {
+                    if (len==1 || cost[u][v]>cost[a][b]) self(self,v,len+1,u,v);
+                    else self(self,v,len+1,a,b);
+                }
+            };
+            for (int u=0;u<n;++u) if (!adj[u].empty()) dfs(dfs,u,1,u,u);
+            if (h<0) break;
+            for (int u:part) inside[u]=1;
+            while (int(part.size())<L) {
+                double top=-1;
+                int add=-1;
+                for (int u:part) for (int v:adj[u]) if (!inside[v]) {
+                    double gain=0;
+                    for (int w:part) if (w!=u) gain+=potential(w,v,u,v);
+                    if (gain>top) top=gain,add=v;
+                }
+                inside.at(add)=1;
+                part.push_back(add);
             }
-            for (int v:part) ++seen[v];
+            for (int a:part) for (int b:part) done[a][b]=1;
             auto exact=ask(part);
             erase_if(road[h],[&](Edge e){return inside[e.first] && inside[e.second];});
             road[h].insert(road[h].end(),exact.begin(),exact.end());
+            for (int u:part) inside[u]=0;
         }
         cout << "!\n";
         for (int g=0;g<m;++g) {
@@ -438,14 +714,25 @@ struct Solver {
         }
         // 3 点しか聞けないときは、質問を最後の道路の張り替えに使う。
         if (L>=4) {
-            observe(min(Q-reserve,int(Q*(0.25+0.03*L))));
-            estimate(12);
+            int big=0;
+            for (int x:size) if (x>L) big+=x;
+            int left=Q-reserve;
+            // 小組を確定する質問は必ず残す。大組の都市数に応じて残りを配分。
+            int base=min(left,int(Q*(min(0.81,0.39+0.038*L))));
+            int count=max(base,left-(big+L-1)/L);
+            if (count) {
+                observe(count);
+                estimate(12);
+                refine();
+            }
         }
         initialize();
 #ifndef AHC_INITIAL
         improve();
 #ifndef AHC_SA_ONLY
+        branches(1220,115,180);
         reassign();
+        branches(1500,45,0);
         repartition();
 #endif
 #endif
