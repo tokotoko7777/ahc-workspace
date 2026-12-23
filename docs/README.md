@@ -1,5 +1,7 @@
 # AHC の読み物
 
+[最適化100問　巡回セールスマン問題から始める C++23 練習帳](../practice/optimization100/README.md)
+
 **[部品の索引](../library/README.md) · [雛形を選ぶ](../template/README.md) · [貼り付けと提出](../USAGE.md) · [API の詳細](LIBRARY_REFERENCE.md)**
 
 [実装を読み比べる](#実装を読み比べる) · [21 本の探索例](../examples/search/README.md) · [過去問の検証記録](#過去問の検証記録)
