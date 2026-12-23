@@ -1022,6 +1022,8 @@ for (auto [person, job] : result.pairs()) {
 
 ヘッダ: [`hungarian.hpp`](../library/hungarian.hpp)
 
+[ハンガリー法の読み物](HUNGARIAN.md) では、2 組交換で動けない例と、AHC045 で木の枝を割り当てる費用表の作り方を説明します。
+
 左右の数が同じ費用行列で、全てを1対1に対応させた時の合計費用を最小化します。
 
 ```cpp

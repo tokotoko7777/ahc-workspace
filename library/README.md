@@ -144,7 +144,7 @@
 |---|---|---|
 | 二部グラフか判定して色分け | [bipartite-check.hpp](bipartite-check.hpp) | `bipartite_check(adj)` |
 | 重みなしの最大二部マッチング | [bipartite-matching.hpp](bipartite-matching.hpp) | `BipartiteMatching m(n, msize);` |
-| コスト行列から最小費用の割当 | [hungarian.hpp](hungarian.hpp) | `hungarian_minimum_assignment(cost)` |
+| [ハンガリー法](../docs/HUNGARIAN.md) で 1 対 1 の合計費用を最小化 | [hungarian.hpp](hungarian.hpp) | `hungarian_minimum_assignment(cost)` |
 | 容量制約下の最大流 | [max-flow.hpp](max-flow.hpp) | `MaxFlow<long long> flow(n);` |
 | 単位費用付きのフロー | [min-cost-flow.hpp](min-cost-flow.hpp) | `MinCostFlow<int, long long> flow(n);` |
 | 2 リテラルの節を満たす真偽値割当 | [two-sat.hpp](two-sat.hpp) | `TwoSat sat(n);` |
