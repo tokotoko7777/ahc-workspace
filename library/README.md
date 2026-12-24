@@ -6,13 +6,21 @@
 たとえば [lowlink.hpp](lowlink.hpp) を貼れば `Lowlink g(n, edges);`、[timer.hpp](timer.hpp) なら `Timer timer;` と書けます。
 [そのまま動く短い例](#短い例) · [各 API の詳細](../docs/LIBRARY_REFERENCE.md) · [焼きなまし・ビームの枠](../template/README.md)
 
+[時空間 BFS と予約表・格子の到達範囲・辺交換の短い例](../docs/PATH_SEARCH.md) · [木上ビームの問題部を埋める例](../docs/PATH_SEARCH.md#木上ビーム)
+
+[同時変更の採点と安全区間探索の直貼り例・速度比較](../docs/INTERVAL_AND_DELTA.md)
+
+[経路の並べ直し・競合付き割当・辺コストのキャッシュ](../docs/LOCAL_REPAIR.md)
+
+[集荷と配達の順を守る区間修復・2 列を合流する例](../docs/ORDERED_ROUTES.md)
+
 ## 目的から選ぶ
 
 - [時間と計測](#時間と計測) · [乱数と候補管理](#乱数と候補管理) · [焼きなましと局所探索](#焼きなましと局所探索) · [ビームと先読み](#ビームと先読み) · [差分評価と経路](#差分評価と経路)
 - [配列と集合](#配列と集合) · [区間集計](#区間集計) · [最短路と到達性](#最短路と到達性) · [連結性と木](#連結性と木) · [マッチングと制約](#マッチングと制約)
 - [幾何と配置](#幾何と配置) · [文字列と数列](#文字列と数列) · [数学と基本操作](#数学と基本操作) · [特殊用途](#特殊用途)
 
-以下は全 108 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
+以下は全 115 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
 `.hpp` は自分のコードに足す部品です。入出力から書き始めるときは [雛形](../template/README.md) を 1 本選びます。
 
 ## 時間と計測
@@ -71,8 +79,11 @@
 | やりたいこと | 全文をコピー | 書き方・型名 |
 |---|---|---|
 | 頂点の値の交換で変化する辺だけを採点 | [edge-swap-delta.hpp](edge-swap-delta.hpp) | `EdgeSwapDelta g(n, edges);` |
+| 複数頂点の同時変更。重い辺コストは保存可能 | [edge-batch-delta.hpp](edge-batch-delta.hpp) | `EdgeBatchDelta g(n, edges);` |
 | 何回覆っても 1 回だけ加点。追加と削除を一括評価 | [coverage-counter.hpp](coverage-counter.hpp) | `CoverageCounter<long long> c(weights);` |
 | 経路長と挿入・削除・反転・移動・交換の差分 | [route-utils.hpp](route-utils.hpp) | `route_length(route, dist)` |
+| 両端を固定して訪問順を最適化。先行制約も指定可能 | [route-window-dp.hpp](route-window-dp.hpp) | `RouteWindowDP dp;` |
+| 2 列の順をそれぞれ守り、最小費用で 1 列に合流 | [route-merge-dp.hpp](route-merge-dp.hpp) | `RouteMergeDP dp;` |
 | 順序を守って 2 点を挿入する位置を選ぶ | [ordered-pair-insertion.hpp](ordered-pair-insertion.hpp) | `best_ordered_pair_insertion(route, a, b, dist)` |
 | 変わらない行動列の先頭部分を再利用 | [prefix-replay.hpp](prefix-replay.hpp) | `PrefixReplay<State, Action> replay(root, stride);` |
 | 移動に失敗する確率を含む分布を前へ進める | [probability-move-dp.hpp](probability-move-dp.hpp) | `ProbabilityMoveDP<double> dp(n, start);` |
@@ -115,6 +126,9 @@
 | やりたいこと | 全文をコピー | 書き方・型名 |
 |---|---|---|
 | 重みなし・単一始点。経路も復元 | [graph-bfs.hpp](graph-bfs.hpp) | `graph_bfs(adj, start)` |
+| 時刻で変わる通行可否、待機、経路復元と他の人の予約 | [space-time-bfs.hpp](space-time-bfs.hpp) | `SpaceTimeBfs bfs;` |
+| 長い待機を安全区間でまとめる。圧縮経路と逆方向の予約 | [safe-interval-path.hpp](safe-interval-path.hpp) | `SafeIntervalPath p(n, limit);` |
+| 幅 64 以下の格子。壁と複数始点、歩数指定に対応 | [grid-flood64.hpp](grid-flood64.hpp) | `GridFlood64 f(h, w);` |
 | 重みなし・複数始点。最寄りの始点も記録 | [multi-source-bfs.hpp](multi-source-bfs.hpp) | `multi_source_bfs(adj, starts)` |
 | 重みなし・全始点の距離表を作る | [all-pairs-bfs.hpp](all-pairs-bfs.hpp) | `all_pairs_bfs(adj)` |
 | 壁のある格子で 4 方向に移動 | [grid-bfs.hpp](grid-bfs.hpp) | `grid_bfs(grid, {r, c})` |
@@ -128,7 +142,7 @@
 
 | やりたいこと | 全文をコピー | 書き方・型名 |
 |---|---|---|
-| 無向辺や頂点を 1 個取り除く。橋・関節点 | [lowlink.hpp](lowlink.hpp) | `Lowlink g(n, edges);` |
+| 無向グラフの橋・関節点と辺交換後の連結性 | [lowlink.hpp](lowlink.hpp) | `Lowlink g(n, edges);` |
 | 辺を加えて連結性を管理 | [dsu.hpp](dsu.hpp) | `Dsu uf(n);` |
 | 連結操作を過去の時点まで巻き戻す | [rollback-dsu.hpp](rollback-dsu.hpp) | `RollbackDsu uf(n);` |
 | 頂点の値の差を制約として管理 | [weighted-dsu.hpp](weighted-dsu.hpp) | `WeightedDsu<long long> uf(n);` |
@@ -147,6 +161,7 @@
 | コスト行列から最小費用の割当 | [hungarian.hpp](hungarian.hpp) | `hungarian_minimum_assignment(cost)` |
 | 容量制約下の最大流 | [max-flow.hpp](max-flow.hpp) | `MaxFlow<long long> flow(n);` |
 | 単位費用付きのフロー | [min-cost-flow.hpp](min-cost-flow.hpp) | `MinCostFlow<int, long long> flow(n);` |
+| 同時に選べない組を避けて小さな割当を修復 | [conflict-assignment.hpp](conflict-assignment.hpp) | `ConflictAssignment a(n, m);` |
 | 2 リテラルの節を満たす真偽値割当 | [two-sat.hpp](two-sat.hpp) | `TwoSat sat(n);` |
 
 ## 幾何と配置
@@ -231,8 +246,8 @@ int main() {
 ```
 
 - **削除**　連結な通路網から 1 本だけ消すなら橋を、1 マスだけ塞ぐなら関節点を除外します。入口など必ず残す点は別に守ります。
-- **移動**　迂回路を先に足し、その状態で Lowlink を作ってから元の道の削除を判定します。元は橋でも、追加後なら消せることがあります。
-- 判定は同じグラフからの単独削除用です。変更を採用したら作り直します。複数の非関節点を同時に消せる保証はありません。
+- **辺交換**　`g.connected_after_exchange(3, 0, 3)` は 3 番辺を外して 0–3 を張った後の連結性を O(1) で返します。上の例なら真です。[仕組みと制約](../docs/PATH_SEARCH.md#道を交換する)
+- 各照会は構築時のグラフが基準です。変更を採用したら作り直します。複数の非関節点を同時に消せる保証はありません。
 - `components()` は現在、`components_after_removing(v)` は頂点 v を除いた後のグラフ全体の連結成分数です。孤立点を消すと 1 減ります。非連結・平行辺・自己ループに対応し、再帰を使いません。前処理 O(V+E)、各判定 O(1)。
 
 ## 最寄りの拠点を選ぶ

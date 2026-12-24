@@ -1,5 +1,7 @@
 # ahc-workspace
 
+[最適化100問　巡回セールスマン問題から始める C++23 練習帳](practice/optimization100/README.md)
+
 AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練習記録です。
 
 **[部品を探す](library/README.md) · [焼きなまし・ビームを始める](template/README.md) · [読み物・過去問](docs/README.md)**
@@ -8,7 +10,7 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 
 | やりたいこと | 開くもの | 直下の `main.cpp` でやること |
 |---|---|---|
-| 自分の解法に 1 つ足す | [全 108 部品の索引](library/README.md) | `.hpp` の全文を先頭に貼り、`Lowlink g(n, edges);` や `Timer timer;` と書く |
+| 自分の解法に 1 つ足す | [全 115 ヘッダの索引](library/README.md) | `.hpp` の全文を先頭に貼り、`Lowlink g(n, edges);` や `Timer timer;` と書く |
 | 探索から書き始める | [4 本の汎用雛形](template/README.md) | 空のファイルに 1 本貼り、`Problem` の番号付き TODO を埋めて `#error` を消す |
 | まず動かしてみる | [5 点の経路問題と入力例](examples/route/README.md) | 完成例を 1 本貼り、サンプル入力で実行する |
 
@@ -18,6 +20,14 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 ### よく使う部品
 
 [時間管理](library/timer.hpp) · [乱数](library/random.hpp) · [橋と関節点](library/lowlink.hpp) · [多始点 BFS](library/multi-source-bfs.hpp) · [異なる 2 点を抽選](library/distinct-pair.hpp) · [交換の差分](library/edge-swap-delta.hpp)
+
+[時空間 BFS と予約表](docs/PATH_SEARCH.md#時空間-bfs) · [格子の一括到達判定](docs/PATH_SEARCH.md#64-列までの到達範囲) · [辺交換後の連結性](docs/PATH_SEARCH.md#道を交換する) · [木上ビームの動く例](docs/PATH_SEARCH.md#木上ビーム)
+
+[複数頂点の書き換え差分](docs/INTERVAL_AND_DELTA.md#複数頂点を同時に変更する) · [長い待機をまとめる安全区間探索](docs/INTERVAL_AND_DELTA.md#安全区間で経路を探す)
+
+[経路の並べ直し・競合付き割当・辺コストの保存](docs/LOCAL_REPAIR.md) · [経路を部分的に修復する LNS の例](examples/route/window-lns.cpp)
+
+[集荷を配達より先にする](docs/ORDERED_ROUTES.md#集荷を配達より先にする) · [2 列の順序を守って合流する](docs/ORDERED_ROUTES.md#二つの列を混ぜる)
 
 ### 手法別の雛形
 

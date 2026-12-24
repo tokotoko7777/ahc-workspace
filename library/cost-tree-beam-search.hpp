@@ -1,3 +1,4 @@
+// Source: https://github.com/tokotoko7777/ahc-workspace/blob/fbfbe26165951da3b97c5783e8561213305c8fbe/library/cost-tree-beam-search.hpp
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -31,7 +32,8 @@
 // applyとrevertは必ず逆の操作にし、advanceは正の整数にする。
 // const候補コンテナはコピーし、非const候補コンテナの要素はmoveして消費する。
 // 不正な幅、最大世代、advanceにはinvalid_argumentを投げる。
-// Keyは標準ではuint64_t。別の型はRunnerの第2テンプレート引数に指定する。
+// Key は標準では uint64_t。完全な鍵と一致する型・ハッシュ関数を第 2・3 引数に指定。
+// 同じ世代・鍵で未来が同じ、かつ順位の優劣が累積点と一致する場合だけまとめる。
 // 幅から落ちる候補も調べる場合はstep_and_observe、key付きなら
 // step_with_key_and_observeを使う。observerは上限内の全候補について、
 // MoveをapplyしたState上で選抜前にちょうど1回呼ばれる。
@@ -42,6 +44,11 @@ template <class State,
           class Key = std::uint64_t,
           class KeyHash = std::hash<Key>>
 struct CostTreeBeamSearch {
+  // step_*_and_observe の末尾に stop() を渡せる。true なら途中の層を捨て、
+  // 根まで巻き戻して false。観測済みの解は呼び出し側で保存する。
+  // 候補生成・1 手の評価・選抜自体は中断しない。出力時間も含めて余裕を取る。
+  struct NoStop { bool operator()() const { return false; } };
+
   CostTreeBeamSearch(State initial_state,
                      Score initial_score,
                      int beam_width,
@@ -104,16 +111,17 @@ struct CostTreeBeamSearch {
             class Revert,
             class Evaluate,
             class GetAdvance,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_and_observe(Expand&& expand,
                         Apply&& apply,
                         Revert&& revert,
                         Evaluate&& evaluate,
                         GetAdvance&& get_advance,
-                        Observer&& observer) {
+                        Observer&& observer, Stop&& stop = Stop{}) {
     NoKeyMaker make_key;
     return step_impl<false, true>(
-        expand, apply, revert, evaluate, get_advance, make_key, observer);
+        expand, apply, revert, evaluate, get_advance, make_key, observer, stop);
   }
 
   // 同じ generation かつ同じ key の候補は、最良の1個だけを残す。
@@ -142,16 +150,17 @@ struct CostTreeBeamSearch {
             class Evaluate,
             class GetAdvance,
             class MakeKey,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_with_key_and_observe(Expand&& expand,
                                  Apply&& apply,
                                  Revert&& revert,
                                  Evaluate&& evaluate,
                                  GetAdvance&& get_advance,
                                  MakeKey&& make_key,
-                                 Observer&& observer) {
+                                 Observer&& observer, Stop&& stop = Stop{}) {
     return step_impl<true, true>(
-        expand, apply, revert, evaluate, get_advance, make_key, observer);
+        expand, apply, revert, evaluate, get_advance, make_key, observer, stop);
   }
 
   template <class Expand,
@@ -230,7 +239,14 @@ struct CostTreeBeamSearch {
   // visit(rank, state) のstateはそのrankの状態。終了時はrootへ戻る。
   template <class Visit, class Apply, class Revert>
   void for_each_state(Visit&& visit, Apply&& apply, Revert&& revert) {
-    begin_marking();
+    NoStop stop;
+    walk_states(visit, apply, revert, stop);
+  }
+
+ private:
+  template <class Visit, class Apply, class Revert, class Stop>
+  void walk_states(Visit& visit, Apply& apply, Revert& revert, Stop& stop) {
+    if (!begin_marking(stop)) return;
     traversal_stack_.clear();
     traversal_stack_.push_back(
         TraversalFrame{0, marked_first_child_[0]});
@@ -241,7 +257,8 @@ struct CostTreeBeamSearch {
 
     while (!traversal_stack_.empty()) {
       TraversalFrame& frame = traversal_stack_.back();
-      if (frame.next_child == -1) {
+      // 中断時もスタックに残った経路だけは根まで戻す。
+      if (frame.next_child == -1 || stop()) {
         const int node = frame.node;
         traversal_stack_.pop_back();
         if (node != 0) revert(state_, *nodes_[node].action);
@@ -261,6 +278,7 @@ struct CostTreeBeamSearch {
     }
   }
 
+ public:
   const Score& best_score() const {
     assert(!beam_.empty());
     return beam_.front().score;
@@ -518,7 +536,8 @@ struct CostTreeBeamSearch {
     }
   }
 
-  void begin_marking() {
+  template <class Stop>
+  bool begin_marking(Stop& stop) {
     ++mark_stamp_;
     if (mark_stamp_ == 0) {
       std::fill(mark_.begin(), mark_.end(), 0);
@@ -536,6 +555,7 @@ struct CostTreeBeamSearch {
       int child = -1;
 
       while (node != -1 && mark_[node] != mark_stamp_) {
+        if (stop()) return false;
         mark_[node] = mark_stamp_;
         marked_first_child_[node] = -1;
         marked_next_sibling_[node] = -1;
@@ -552,6 +572,7 @@ struct CostTreeBeamSearch {
         marked_first_child_[node] = child;
       }
     }
+    return true;
   }
 
   template <bool UseKey,
@@ -562,7 +583,8 @@ struct CostTreeBeamSearch {
             class Evaluate,
             class GetAdvance,
             class MakeKey,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool expand_node(int node,
                    Expand& expand,
                    Apply& apply,
@@ -570,11 +592,12 @@ struct CostTreeBeamSearch {
                    Evaluate& evaluate,
                    GetAdvance& get_advance,
                    MakeKey& make_key,
-                   Observer& observer) {
+                   Observer& observer, Stop&& stop = Stop{}) {
     assert(current_beam_rank_[node] >= 0);
     auto&& actions = expand(static_cast<const State&>(state_));
     int action_index = 0;
     for (auto&& expanded_action : actions) {
+      if (stop()) break;
       Action action = std::move(expanded_action);
       const int this_action_index = action_index++;
       const long long advance =
@@ -719,14 +742,15 @@ struct CostTreeBeamSearch {
             class Evaluate,
             class GetAdvance,
             class MakeKey,
-            class Observer>
+            class Observer,
+            class Stop = NoStop>
   bool step_impl(Expand& expand,
                  Apply& apply,
                  Revert& revert,
                  Evaluate& evaluate,
                  GetAdvance& get_advance,
                  MakeKey& make_key,
-                 Observer& observer) {
+                 Observer& observer, Stop&& stop = Stop{}) {
     const int requested_mode = UseKey ? 2 : 1;
     if (mode_ == 0) mode_ = requested_mode;
     if (mode_ != requested_mode) {
@@ -737,24 +761,27 @@ struct CostTreeBeamSearch {
     candidates_.clear();
     touched_generations_.clear();
     current_step_order_ = next_step_order_++;
+    bool interrupted = false;
+    auto cancelled = [&] {
+      if (!interrupted && stop()) interrupted = true;
+      return interrupted;
+    };
     bool valid_advance = true;
-    for_each_state(
-        [&](int rank, const State&) {
-          if (!valid_advance) return;
-          const int node = beam_[rank].node;
-          valid_advance = expand_node<UseKey, Observe>(
-              node, expand, apply, revert, evaluate, get_advance, make_key,
-              observer);
-        },
-        apply,
-        revert);
+    auto expand_leaf = [&](int rank, const State&) {
+      if (!valid_advance) return;
+      valid_advance = expand_node<UseKey, Observe>(
+          beam_[rank].node, expand, apply, revert, evaluate, get_advance, make_key,
+          observer, cancelled);
+    };
+    walk_states(expand_leaf, apply, revert, cancelled);
 
-    if (!valid_advance) {
+    if (!valid_advance || cancelled()) {
       for (int next_generation : touched_generations_) {
         first_candidate_[next_generation] = -1;
       }
       candidates_.clear();
       touched_generations_.clear();
+      if (valid_advance) return false;
       throw std::invalid_argument("advance must be positive");
     }
 
@@ -807,6 +834,7 @@ struct CostTreeBeamRunner {
   using State = typename Problem::State;
   using Move = typename Problem::Move;
   using Score = typename Problem::Score;
+  using NoStop = typename CostTreeBeamSearch<State, Move, Score, Key, KeyHash>::NoStop;
 
   CostTreeBeamRunner(Problem& problem,
                      State initial_state,
@@ -848,8 +876,8 @@ struct CostTreeBeamRunner {
         [&](const State& state) { return problem_.make_key(state); });
   }
 
-  template <class Observer>
-  bool step_and_observe(Observer&& observer) {
+  template <class Observer, class Stop = NoStop>
+  bool step_and_observe(Observer&& observer, Stop&& stop = Stop{}) {
     return beam_.step_and_observe(
         [&](const State& state) -> decltype(auto) {
           return problem_.generate_moves(state);
@@ -860,11 +888,11 @@ struct CostTreeBeamRunner {
         },
         [&](const State& state) { return problem_.evaluate(state); },
         [&](const Move& move) { return problem_.get_advance(move); },
-        std::forward<Observer>(observer));
+        std::forward<Observer>(observer), std::forward<Stop>(stop));
   }
 
-  template <class Observer>
-  bool step_with_key_and_observe(Observer&& observer) {
+  template <class Observer, class Stop = NoStop>
+  bool step_with_key_and_observe(Observer&& observer, Stop&& stop = Stop{}) {
     return beam_.step_with_key_and_observe(
         [&](const State& state) -> decltype(auto) {
           return problem_.generate_moves(state);
@@ -876,7 +904,7 @@ struct CostTreeBeamRunner {
         [&](const State& state) { return problem_.evaluate(state); },
         [&](const Move& move) { return problem_.get_advance(move); },
         [&](const State& state) { return problem_.make_key(state); },
-        std::forward<Observer>(observer));
+        std::forward<Observer>(observer), std::forward<Stop>(stop));
   }
 
   int run() {

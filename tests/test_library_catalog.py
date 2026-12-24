@@ -46,6 +46,14 @@ struct Search {};
 struct Stats {};
 struct Piece {};
 static_assert(std::is_same_v<Lowlink, ahc::Lowlink>);
+static_assert(std::is_same_v<SpaceTimeBfs, ahc::SpaceTimeBfs>);
+static_assert(std::is_same_v<PathReservations, ahc::PathReservations>);
+static_assert(std::is_same_v<GridFlood64, ahc::GridFlood64>);
+static_assert(std::is_same_v<RouteMergeDP, ahc::RouteMergeDP>);
+static_assert(std::is_same_v<RouteWindowDP, ahc::RouteWindowDP>);
+static_assert(std::is_same_v<ConflictAssignment, ahc::ConflictAssignment>);
+static_assert(std::is_same_v<EdgeBatchDelta, ahc::EdgeBatchDelta>);
+static_assert(std::is_same_v<SafeIntervalPath, ahc::SafeIntervalPath>);
 static_assert(std::is_same_v<EdgeSwapDelta, ahc::EdgeSwapDelta>);
 static_assert(std::is_same_v<MultiSourceBfsResult, ahc::MultiSourceBfsResult>);
 static_assert(std::is_same_v<certified_order, ahc::certified_order>);
@@ -70,11 +78,20 @@ int main() {
 
     @unittest.skipUnless(shutil.which('g++'), 'requires GNU C++23')
     def test_opt_out_preserves_user_names(self):
-        names = ['lowlink', 'distinct-pair', 'edge-swap-delta', 'multi-source-bfs',
+        names = ['route-merge-dp', 'route-window-dp', 'conflict-assignment', 'safe-interval-path', 'edge-batch-delta',
+                 'space-time-bfs', 'grid-flood64', 'lowlink', 'distinct-pair', 'edge-swap-delta', 'multi-source-bfs',
                  'merge-insertion-order', 'signed-comparison-partition']
         text = '\n'.join((LIB / (n + '.hpp')).read_text(encoding='utf-8') for n in names)
         self.compile_run('#define AHC_NO_SHORT_NAMES\n' + text + r'''
 struct Lowlink {};
+struct SpaceTimeBfs {};
+struct PathReservations {};
+struct GridFlood64 {};
+struct EdgeBatchDelta {};
+struct RouteMergeDP {};
+struct RouteWindowDP {};
+struct ConflictAssignment {};
+struct SafeIntervalPath {};
 struct EdgeSwapDelta {};
 struct MultiSourceBfsResult {};
 struct certified_order {};

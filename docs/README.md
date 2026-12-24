@@ -1,8 +1,18 @@
 # AHC の読み物
 
+[最適化100問　巡回セールスマン問題から始める C++23 練習帳](../practice/optimization100/README.md)
+
 **[部品の索引](../library/README.md) · [雛形を選ぶ](../template/README.md) · [貼り付けと提出](../USAGE.md) · [API の詳細](LIBRARY_REFERENCE.md)**
 
 [実装を読み比べる](#実装を読み比べる) · [21 本の探索例](../examples/search/README.md) · [過去問の検証記録](#過去問の検証記録)
+
+[時空間 BFS・盤面の到達範囲・辺交換・木上ビームの実装と比較](PATH_SEARCH.md) · [次に試す候補](ORDERED_ROUTES.md#次の候補)
+
+[複数頂点の差分・安全区間の例と測定](INTERVAL_AND_DELTA.md) · [焼きなましへの接続](INTERVAL_AND_DELTA.md#差分版の焼きなましに組み込む)
+
+[経路の並べ直し・競合付き割当・辺コストの保存](LOCAL_REPAIR.md) · [LNS で区間を選んで直す例](LOCAL_REPAIR.md#探索に組み込む)
+
+[先行制約を守る区間修復と 2 列の合流](ORDERED_ROUTES.md) · [全列挙や 2 点挿入との比較](ORDERED_ROUTES.md#速度の目安)
 
 ## 最初の一本
 

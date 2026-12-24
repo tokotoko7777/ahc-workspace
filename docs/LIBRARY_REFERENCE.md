@@ -27,9 +27,16 @@
 
 | 全文をコピーするヘッダ | API と用途 |
 |---|---|
-| [`lowlink.hpp`](../library/lowlink.hpp) | `Lowlink g(n, edges)`。無向辺を入力順に番号付け。`is_bridge(id)` と `is_articulation(v)` で単独削除による分断を判定。`components_after_removing(v)` で頂点削除後の全成分数を取得。 |
+| [`lowlink.hpp`](../library/lowlink.hpp) | `Lowlink g(n, edges)`。無向辺を入力順に番号付け。`is_bridge(id)` と `is_articulation(v)` で単独削除による分断を判定。`components_after_removing(v)` で頂点削除後の全成分数を取得。`connected_after_exchange(id,a,b)` で [1 辺交換後の連結性](PATH_SEARCH.md#道を交換する) を判定。 |
+| [`space-time-bfs.hpp`](../library/space-time-bfs.hpp) | `SpaceTimeBfs bfs;` の `find(adj, s, goal, t0, limit, enter, step, wait, goal_from)` で最早到着経路。`PathReservations r(n, limit);` で予約。 [通行条件と短い例](PATH_SEARCH.md#時空間-bfs) |
+| [`grid-flood64.hpp`](../library/grid-flood64.hpp) | `GridFlood64 f(h, w);` の `run(open, seeds, steps)` で到達範囲を行マスクで取得。[壁の指定](PATH_SEARCH.md#64-列までの到達範囲) |
 | [`multi-source-bfs.hpp`](../library/multi-source-bfs.hpp) | `multi_source_bfs(adj, starts)`。重みなしの最短距離 `distance` と最寄りの始点 `source` を同時に計算。 |
 | [`distinct-pair.hpp`](../library/distinct-pair.hpp) | `distinct_pair(n, rng)`。順序付きの異なる 2 点を抽選。`n < 2` は `std::nullopt`。 |
+| [`edge-batch-delta.hpp`](../library/edge-batch-delta.hpp) | `EdgeBatchDelta g(n, edges);` の `delta(x, edits, cost)` で複数頂点を変えた全辺の新−旧、採用後は `apply(x, edits)`。[重複時の規則と例](INTERVAL_AND_DELTA.md#複数頂点を同時に変更する) · [`make_cache` と `cached_delta`](LOCAL_REPAIR.md#変更前の辺コストを保存する) |
+| [`route-window-dp.hpp`](../library/route-window-dp.hpp) | `RouteWindowDP dp;` の `solve(route,l,r,cost)` で両端を固定した最小費用と訪問順を取得。[復元と LNS](LOCAL_REPAIR.md#経路の途中を並べ直す) · [`solve_before(route,l,r,before,cost)` で先行制約を指定](ORDERED_ROUTES.md#集荷を配達より先にする) |
+| [`route-merge-dp.hpp`](../library/route-merge-dp.hpp) | `RouteMergeDP dp;` の `solve(start,a,b,goal,cost)` で最小費用と 2 列の内部順を保つ訪問列を取得。[取り出した列の復元と採点](ORDERED_ROUTES.md#二つの列を混ぜる) |
+| [`conflict-assignment.hpp`](../library/conflict-assignment.hpp) | `ConflictAssignment a(n,m);` の `allow` で候補、`forbid_pair` で競合を登録し `solve(limit)` で最小化。[打ち切り時の扱い](LOCAL_REPAIR.md#競合のある割当を解く) |
+| [`safe-interval-path.hpp`](../library/safe-interval-path.hpp) | `SafeIntervalPath p(n, T);` で閉鎖を追加し、`find(adj, s, goal, t0, limit, earliest)` で最早到着の圧縮経路。`block_path` で逆方向も予約。[待機と居残りの条件](INTERVAL_AND_DELTA.md#安全区間で経路を探す) |
 | [`edge-swap-delta.hpp`](../library/edge-swap-delta.hpp) | `EdgeSwapDelta g(n, edges)`。`g.delta(x, a, b, cost)` は値の交換に伴う全辺の整数コスト差（新−旧）。 |
 
 ## CoverageCounter
@@ -1696,23 +1703,11 @@ vector<Move> answer = beam.restore();
 幅から落ちる生成直後の候補まで見る場合は`step_and_observe`を使い、
 `restore_candidate(parent_rank, move)`でその候補の手順を復元します。
 
-同じ盤面へ別の手順で到達する問題では、`step_with_key` を使えます。
-`state.hash` が同じ候補は、評価値が一番良い1件だけ残ります。
+`step_with_key` は同じ鍵の中で順位値が最高の候補（最小化なら最低）を残します。今後の合法手・追加点が一致し、順位でも累積点の優劣を判定できるときだけまとめます。
+鍵には位置や資源などを一意に表す値、または `==` と `std::hash` のある完全な型を使います。64 ビットのハッシュ単独は衝突で別局面を落とし得ます。
 
-```cpp
-for (int turn = 0; turn < 100; ++turn) {
-  bool advanced = beam.step_with_key(
-      expand,
-      apply,
-      revert,
-      evaluate,
-      [](const State& state) { return state.hash; });
-  if (!advanced) break;
-}
-```
-
-`hash` は自分で更新します。盤面のswapなら `zobrist-hash.hpp` と組み合わせると
-差分更新しやすいです。64bit hashにはごく小さい衝突可能性があります。
+`step_and_observe` と `step_with_key_and_observe` の最後に任意の `stop()` を追加できます。途中で真になると未確定の層を捨てて根まで戻り、`false` を返します。
+再開する場合は観測済みの手が再び出ます。列挙・採点・選抜や出力に余裕を取ります。[両形式の動く例と停止時の扱い](PATH_SEARCH.md#木上ビーム)
 
 ## CostTreeBeamSearch
 
@@ -1740,7 +1735,7 @@ vector<Move> answer = beam.restore();
 ```
 
 `advance`は正の整数にします。最大世代を超える行動は自動で候補から
-外れます。重複を消す場合は、同じ1つのbeamで`step`と`step_with_key`を
+外れます。`stop()` は定手数版と同じで、既に確定した未来層を保ちます。鍵が `uint64_t` 以外なら `CostTreeBeamRunner<Problem, Key>` に型を指定します。重複を消す場合は、同じ1つのbeamで`step`と`step_with_key`を
 混ぜず、最初から最後までどちらか一方を使います。
 途中で幅を縮める時は`set_beam_width`を使います。現在層だけでなく、
 既に予約された未来層も同じ幅まで縮みます。
