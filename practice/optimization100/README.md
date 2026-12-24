@@ -1,14 +1,10 @@
-# 最適化 120問　AHC の練習帳
+# 最適化 100問　AHC の練習帳
 
-**独自の10問を解く**　[111〜120 最適化実験室](LAB.md) · [アニメーション付きの問題文](112/README.md) · [再生と採点](lab.html)
-
-[001 巡回セールスマン問題](001/README.md) で始め、[100 二人で回る巡回セールスマン](100/README.md) に戻ります。[短期AHC 実戦編](SPRINT.md) と [最適化実験室](LAB.md) を加え、全120問で67部品を使います。
+[001 巡回セールスマン問題](001/README.md) で始め、[100 二人で回る巡回セールスマン](100/README.md) に戻ります。自作の問題100問と解答に、既存の66部品を使いました。
 
 - **経路の改善を試す**　[001](001/README.md) → [003](003/README.md) → [009](009/README.md) → [100](100/README.md)
 - **ハンガリー法を使う**　[011 交換だけでは詰まる例](011/README.md) → [018 未割当を許す](018/README.md) → [090 定員を守りながら班分け](090/README.md)
 - **AHC 向けの実装から入る**　[027 時空間 BFS](027/README.md) → [028 長い待機](028/README.md) → [081 焼きなまし](081/README.md) → [093 ビームの重複排除](093/README.md)
-
-- **短期AHCの実装例を探す**　[実戦編10問の索引](SPRINT.md) → [101 集配](101/README.md) · [103 地図](103/README.md) · [110 配車](110/README.md)
 
 ## まず動かす
 
@@ -22,7 +18,7 @@ python3 scripts/bundle.py practice/optimization100/001/solve.cpp --source-ref HE
 
 ## 分類と検証
 
-入力値は特記がなければ整数で、番号は0始まりです。厳密79問は最適値を求めます。近似40問は制約を満たした解の得点を競います。001だけは16都市以下で厳密、17都市以上で近似です。近似では一般に最適性を保証しません。069は最適半径の2倍以内です。
+入力値は特記がなければ整数で、番号は0始まりです。厳密79問は最適値を求めます。近似20問は制約を満たした解の得点を競います。001だけは16都市以下で厳密、17都市以上で近似です。近似では一般に最適性を保証しません。069は最適半径の2倍以内です。
 
 このディレクトリ（practice/optimization100）から Python 3.10 以上で実行できます。検証に使った環境は Python 3.12.16 と GCC 14.2.0 です。
 
@@ -33,7 +29,7 @@ python3 judge.py 001 --exe ./tsp
 python3 judge.py all -j 4
 ```
 
-各問に固定12入力、合計1,440入力があります。総当たりや小さい参照解と照合し、配置や操作を出す問題は出力から得点を再計算します。入力は `tests/ch01.py` などで生成します。判定は空白区切りです。実行1回の待ち時間は10秒です。`--exe` は自分でビルドした実行ファイルを指定し、近似解が基準を下回っても値を表示します。標準解答の検査では基準以上の品質も確認します。
+各問に固定12入力、合計1,200入力があります。総当たりや小さい参照解と照合し、配置や操作を出す問題は出力から得点を再計算します。入力は `tests/ch01.py` などで生成します。判定は空白区切りです。実行1回の待ち時間は10秒です。`--exe` は自分でビルドした実行ファイルを指定し、近似解が基準を下回っても値を表示します。標準解答の検査では基準以上の品質も確認します。
 
 |比較した範囲|基準|改善|同点|悪化|
 |---|---|---:|---:|---:|
@@ -213,38 +209,4 @@ python3 judge.py all -j 4
 | [099　畑ごとの休耕日](099/README.md) | 近似 | `simple-beam-search` | [solve.cpp](099/solve.cpp) |
 | [100　二人で回る巡回セールスマン](100/README.md) | 近似 | `route-utils` · `route-window-dp` · `point-2d` | [solve.cpp](100/solve.cpp) |
 
-## 第11章　短期AHC 実戦編
-
-[どこを借りるか・検証結果](SPRINT.md)
-
-| 問題 | 実装で使う工夫 | 解答 | 参考にした公式問題 |
-|---|---|---|---|
-| [101 遅配と積載上限のある宅配便](101/README.md) | 時間窓と積載を守るペア挿入 | [solve.cpp](101/solve.cpp) | [AHC006](https://atcoder.jp/contests/ahc006/tasks/ahc006_a) |
-| [102 通信が途切れる鍵付き迷路](102/README.md) | 鍵の有無を含む前向き・後ろ向き DP | [solve.cpp](102/solve.cpp) | [AHC009](https://atcoder.jp/contests/ahc009/tasks/ahc009_a) |
-| [103 隣接関係を残す学区再編](103/README.md) | 境界辺の本数と連結性を別々に管理 | [solve.cpp](103/solve.cpp) | [AHC024](https://atcoder.jp/contests/ahc024/tasks/ahc024_a) |
-| [104 二段取りできる倉庫クレーン](104/README.md) | 退避をまとめて1手にするビーム | [solve.cpp](104/solve.cpp) | [AHC026](https://atcoder.jp/contests/ahc026/tasks/ahc026_a) |
-| [105 重複キーのある速記盤](105/README.md) | 順番は焼きなまし、場所は DP で復元 | [solve.cpp](105/solve.cpp) | [AHC028](https://atcoder.jp/contests/ahc028/tasks/ahc028_a) |
-| [106 回転スタンプで色を合わせる](106/README.md) | 古い影響を消してから新しい差分を足す | [solve.cpp](106/solve.cpp) | [AHC032](https://atcoder.jp/contests/ahc032/tasks/ahc032_a) |
-| [107 残土輸送の配車と空車回送](107/README.md) | 最小費用流の輸送量を有向経路に変換 | [solve.cpp](107/solve.cpp) | [AHC034](https://atcoder.jp/contests/ahc034/tasks/ahc034_a) |
-| [108 壊れ物を守るスライド仕分け](108/README.md) | 幅外の完成解も保存するビーム | [solve.cpp](108/solve.cpp) | [AHC042](https://atcoder.jp/contests/ahc042/tasks/ahc042_a) |
-| [109 当番表を生む引き継ぎ規則](109/README.md) | 近傍ごとの成果を測って選択率を調整 | [solve.cpp](109/solve.cpp) | [AHC044](https://atcoder.jp/contests/ahc044/tasks/ahc044_a) |
-| [110 交差する搬送ロボットの配車](110/README.md) | 仮割当と予約付き時空間 BFS を分離 | [solve.cpp](110/solve.cpp) | [AHC046](https://atcoder.jp/contests/ahc046/tasks/ahc046_a) |
-
-## 第12章　最適化実験室
-
-[再生方法と探索量の比較](LAB.md)
-
-| 問題 | 何を決める？ | 実装の見どころ |
-|---|---|---|
-| [111 二色の影絵工房](111/README.md) | ガラスの列と表裏 | [2本の投影を同時に差分更新](111/solve.cpp) |
-| [112 夜光虫の波紋](112/README.md) | 毎晩の栄養の注ぎ先 | [同時発火を解決して1層進める](112/solve.cpp) |
-| [113 化石標本の鑑定台](113/README.md) | 検査木の形と分岐条件 | [検査費を引いて葉を分割する](113/solve.cpp) |
-| [114 蓄電島の潮車](114/README.md) | 全車の開始位相と回転方向 | [周期の位相を選び、蓄電を時系列で評価](114/solve.cpp) |
-| [115 天文台の最後の乾板](115/README.md) | 毎夜の天体と現像の時機 | [未現像の価値を順位に加える](115/solve.cpp) |
-| [116 風待ちモビール](116/README.md) | 部品の組み合わせと左右 | [部分木を交換して組立順の制約を守る](116/solve.cpp) |
-| [117 うわさの満ちる前に](117/README.md) | 誰にいつ訂正を届けるか | [競合する二陣営を同期更新する](117/solve.cpp) |
-| [118 交互に開く活字箱](118/README.md) | 辞書の二分と印刷手順 | [辞書を外で探索し、内側の DP で組版を復元](118/solve.cpp) |
-| [119 雲母を切り出す二枚刃](119/README.md) | 総面積を守る左右の切り口 | [残り面積の上下界でビームを枝刈り](119/solve.cpp) |
-| [120 鉱物館の封印入札](120/README.md) | 全相場に共通の入札額 | [落札の境目だけで頑健な入札を探す](120/solve.cpp) |
-
-基本100問の部品の出典は [ahc-workspace](https://github.com/tokotoko7777/ahc-workspace/tree/c82cba1bcf0801844701b77c621ab2b5af2ea8dc/library) にあります。
+部品の出典は [ahc-workspace](https://github.com/tokotoko7777/ahc-workspace/tree/c82cba1bcf0801844701b77c621ab2b5af2ea8dc/library) にあります。

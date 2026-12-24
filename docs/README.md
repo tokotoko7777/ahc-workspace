@@ -1,6 +1,6 @@
 # AHC の読み物
 
-[最適化実験室　新作10問とリプレイ](../practice/optimization100/LAB.md) · [短期AHC 実戦編10問](../practice/optimization100/SPRINT.md) · [C++23 最適化練習帳 全120問](../practice/optimization100/README.md)
+[最適化100問　巡回セールスマン問題から始める C++23 練習帳](../practice/optimization100/README.md)
 
 **[部品の索引](../library/README.md) · [雛形を選ぶ](../template/README.md) · [貼り付けと提出](../USAGE.md) · [API の詳細](LIBRARY_REFERENCE.md)**
 
