@@ -15,7 +15,7 @@ from common import check, rng
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("number", help="001〜110 または all")
+    parser.add_argument("number", help="001〜120 または all")
     parser.add_argument(
         "--exe", type=Path, help="自分でビルドした実行ファイル。1問だけ指定"
     )
@@ -26,14 +26,14 @@ def main():
     args = parser.parse_args()
     all_tasks = args.number == "all"
     if not all_tasks and (
-        not args.number.isdecimal() or not 1 <= int(args.number) <= 110
+        not args.number.isdecimal() or not 1 <= int(args.number) <= 120
     ):
-        parser.error("番号は 001〜110 または all")
+        parser.error("番号は 001〜120 または all")
     if args.j < 1 or (all_tasks and (args.exe or args.input is not None)):
         parser.error("並列数は正の整数。--exe と --input は1問だけ指定")
     if args.input is not None and not 0 <= args.input <= 11:
         parser.error("テスト番号は 0〜11")
-    ids = range(1, 111) if all_tasks else [int(args.number)]
+    ids = range(1, 121) if all_tasks else [int(args.number)]
 
     def run(i):
         no = f"{i:03}"
