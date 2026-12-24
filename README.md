@@ -1,6 +1,6 @@
 # ahc-workspace
 
-[最適化100問　巡回セールスマン問題から始める C++23 練習帳](practice/optimization100/README.md)
+[短期AHC 実戦編10問](practice/optimization100/SPRINT.md) · [C++23 最適化練習帳 全110問](practice/optimization100/README.md)
 
 AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練習記録です。
 
