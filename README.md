@@ -43,6 +43,7 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 |---|---|
 | 貼る場所、ビルド、提出用の 1 ファイル化 | [使い方](USAGE.md) · [複数部品の例](USAGE.md#そのまま貼る) · [任意の bundle.py](USAGE.md#コマンドで展開する任意) |
 | どの手法を選び、どこから改善するか | [探索ガイド](SEARCH_GUIDE.md) · [題材別の読み順](docs/README.md#実装を読み比べる) |
+| 盤面の移動や候補の採点が重い | [盤面変化と評価を高速に回すためのデータ構造の工夫](docs/BOARD_SPEED.md) |
 | 引数、戻り値、使える条件 | [API リファレンス](docs/LIBRARY_REFERENCE.md) |
 | 実問題での使い方や検証方法 | [21 本の探索例](examples/search/README.md) · [差分と巻き戻しの検査](examples/debug/README.md) |
 | 過去問の解法、実験結果、再現手順 | [7 問の記録と解説](docs/README.md#過去問の検証記録) |
