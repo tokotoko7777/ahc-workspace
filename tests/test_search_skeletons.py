@@ -67,7 +67,7 @@ struct Problem {
     using Action = char;
     struct State { int i = 0, taken = 0; Score value = 0; std::string bits; };
     int n, k;
-    std::vector<int> v;
+    std::vector<Score> v;
     bool read_input() {
         if (!(std::cin >> n >> k)) return false;
         v.resize(n);
@@ -127,7 +127,7 @@ ACTION = SUBSEQ + r'''
     };
     Evaluation evaluate_action(const State& s, Action a) const {
         Score score = s.value + (a == '1' ? v[s.i] : 0);
-        if (s.i + 1 == n) return {-score, score, std::nullopt};
+        if (s.i + 1 == n) return {0, score, std::nullopt};
         return {score, std::nullopt, std::pair{s.taken + (a == '1'), score}};
     }
     void print_answer(const std::vector<Action>& a) const {
@@ -165,6 +165,11 @@ class Skeletons(unittest.TestCase):
             (cls.cwd / 'main.cpp').write_text(filled(name), encoding='utf-8')
             flags = ['-DAHC_VERIFY'] if name == 'delta' else []
             subprocess.run([*FLAGS, *flags, 'main.cpp', '-o', name], cwd=cls.cwd, check=True)
+            if name in ('simple', 'action'):
+                minimize = filled(name).replace('bool MAXIMIZE = true', 'bool MAXIMIZE = false')
+                (cls.cwd / 'main.cpp').write_text(minimize, encoding='utf-8')
+                subprocess.run([*FLAGS, '-DAHC_VERIFY', 'main.cpp', '-o', name + '_min'],
+                               cwd=cls.cwd, check=True)
 
     def test_unfilled_copy_diagnoses_problem(self):
         index = (ROOT / 'template/README.md').read_text(encoding='utf-8')
@@ -212,6 +217,28 @@ class Skeletons(unittest.TestCase):
                 answer, stats = solve(self.cwd / name, data, 20)
                 self.assertEqual((answer, stats['steps'], stats['evaluated'], stats['accepted']),
                                  (output, steps, evaluated, evaluated))
+
+    def test_beam_direction_with_one_setting(self):
+        for name in ('simple', 'action'):
+            for minimize in (True, False):
+                exe = self.cwd / (name + '_min' if minimize else name)
+                # Both directions see identical input and break the first tie by
+                # skipping 0. A wider beam also compares candidates with the same key.
+                data = '4 1\n0 -8 7 -5'
+                expected = ('0100', -8) if minimize else ('0010', 7)
+                for width in (1, 16):
+                    bits, stats = solve(exe, data, 4, width)
+                    self.assertEqual((bits, stats['best_score']), expected)
+                    if name == 'action' and width == 16:
+                        self.assertGreater(stats['duplicates'], 0)
+                for limit, width in ((0, 5), (5, 0)):
+                    bits, stats = solve(exe, data, limit, width)
+                    self.assertEqual((bits, stats['best_score']), ('1000', 0))
+                # Avoid negating any score, including the smallest signed integer.
+                data = f'2 1\n0 {-2**63}'
+                bits, stats = solve(exe, data, 2, 2)
+                self.assertEqual((bits, stats['best_score']),
+                                 ('01', -2**63) if minimize else ('10', 0))
 
     def test_subsequence_legal_best_and_stop(self):
         for name in ('simple', 'action'):
