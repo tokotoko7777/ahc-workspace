@@ -60,12 +60,22 @@ struct Problem {
 
 # Choose a subsequence of k elements. Output a binary string. Cut branches that
 # cannot finish. The empty prefix is complete only for the empty input.
+FALLBACK = r'''
+    std::pair<Score, std::vector<Move>> make_fallback() const {
+        std::vector<Move> moves(n, '0');
+        State s;
+        for (int i = 0; i < n; ++i) {
+            if (i < k) moves[i] = '1';
+            apply_move(s, moves[i]);
+        }
+        return {s.value, moves};
+    }
+'''
 SUBSEQ = r'''
 struct Problem {
     using Score = long long;
-    using Rank = Score;
-    using Action = char;
-    struct State { int i = 0, taken = 0; Score value = 0; std::string bits; };
+    using Move = char;
+    struct State { int i = 0, taken = 0; Score value = 0; };
     int n, k;
     std::vector<Score> v;
     bool read_input() {
@@ -79,64 +89,26 @@ struct Problem {
         if (s.i == n && s.taken == k) return s.value;
         return std::nullopt;
     }
-    std::vector<Action> generate_actions(const State& s) const {
-        std::vector<Action> a;
+    std::vector<Move> generate_moves(const State& s) const {
+        std::vector<Move> a;
+        if (s.i == n) return a;
         if (k == 0) return a;  // only the fallback is needed
         if (s.taken + n - s.i > k) a.push_back('0');
         if (s.taken < k) a.push_back('1');
         return a;
     }
-    void apply_action(State& s, Action a) const {
+    void apply_move(State& s, Move& a) const {
         if (a == '1') { s.value += v[s.i]; ++s.taken; }
         ++s.i;
     }
-    std::string fallback() const { return std::string(k, '1') + std::string(n-k, '0'); }
-'''
-SIMPLE_FALLBACK = r'''
-    State make_fallback() const {
-        State s;
-        s.bits = fallback();
-        for (char a : s.bits) apply_action(s, a);
-        return s;
-    }
-'''
-SIMPLE = SUBSEQ + SIMPLE_FALLBACK + r'''
-    std::vector<State> generate_children(const State& s) const {
-        std::vector<State> children;
-        for (char a : generate_actions(s)) {
-            auto child = s;
-            child.bits += a;
-            apply_action(child, a);
-            children.push_back(std::move(child));
-        }
-        return children;
-    }
-    Rank rank_score(const State& s) const { return s.value; }
-    void print_answer(const State& s) const { std::cout << s.bits << '\n'; }
-};
-'''
-ACTION_FALLBACK = r'''
-    std::vector<Action> make_fallback() const {
-        auto bits = fallback();
-        return {bits.begin(), bits.end()};
-    }
-'''
-ACTION = SUBSEQ + ACTION_FALLBACK + r'''
-    using Key = int;  // At fixed depth only the number taken affects the suffix.
-    struct Hash { std::size_t operator()(int) const { return 0; } };
-    struct Evaluation {
-        Rank rank;
-        std::optional<Score> final_score;
-        std::optional<std::pair<Key, Score>> merge;
-    };
-    Evaluation evaluate_action(const State& s, Action a) const {
-        Score score = s.value + (a == '1' ? v[s.i] : 0);
-        if (s.i + 1 == n) return {0, score, std::nullopt};
-        return {score, std::nullopt, std::pair{s.taken + (a == '1'), score}};
-    }
-    void print_answer(const std::vector<Action>& a) const {
+    Score evaluate(const State& s) const { return s.value; }
+    void print_answer(const std::vector<Move>& a) const {
         std::cout << std::string(a.begin(), a.end()) << '\n';
     }
+    static constexpr bool DEDUP = true;
+    using Key = int;
+    Key make_key(const State& s) const { return s.taken; }
+''' + FALLBACK + r'''
 };
 '''
 
@@ -147,7 +119,7 @@ def source_for(name):
 
 def filled(name):
     source = source_for(name)
-    problem = {'simple': SIMPLE, 'action': ACTION}.get(name, BUDGET)
+    problem = SUBSEQ if name in ('simple', 'action') else BUDGET
     return source[:source.index('#error')] + problem + '\n' + source[source.index('// ===== 探索部'):]
 
 
@@ -246,8 +218,8 @@ class Skeletons(unittest.TestCase):
 
     def test_beams_without_fallback(self):
         data = '4 1\n0 -8 7 -5'
-        for name, fallback in [('simple', SIMPLE_FALLBACK), ('action', ACTION_FALLBACK)]:
-            source = filled(name).replace(fallback, '')
+        for name in ('simple', 'action'):
+            source = filled(name).replace(FALLBACK, '')
             # Force a dead end after two actions for k=0.
             source = source.replace('if (k == 0)', 'if (k == 0 && s.i == 2)')
             for minimize, partial in [(False, True), (True, True), (False, False)]:

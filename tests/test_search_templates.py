@@ -40,8 +40,10 @@ def beam_reference(points, width, limit, dedup):
                 if len(child) == n:
                     if distance(points, child) < distance(points, best):
                         best = child
-                else:
-                    children.append(child)
+                # Recording a score and selecting a layer are independent.
+                children.append(child)
+        if not children:
+            break
         children.sort(key=lambda path: distance(points, path))
         if dedup:
             unique = {}
