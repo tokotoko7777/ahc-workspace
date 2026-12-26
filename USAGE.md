@@ -41,7 +41,7 @@ int main() {
 4 本の単体雛形は、冒頭の `Problem` の番号付き TODO を埋め、`#error` の 1 行を消します。`探索部` より下はそのまま使えます。
 
 1. `read_input` に入力と前計算、`State` に探索中に変わる情報を書きます。
-2. 焼きなましは `make_initial_state` に合法な完成解を用意します。ビームは構築の出発点を `make_initial_state` に、時間切れでも出せる完成解や手順を `make_fallback` に用意します。
+2. 焼きなましは `make_initial_state` に合法な完成解を用意します。ビームは構築の出発点を `make_initial_state` に、時間切れでも出せる完成解や手順を `make_fallback` に用意します。[定手数の木上版](template/README.md#木上版で予備解を省略する) では `make_fallback` を省略でき、完成解がない場合は途中の手順を出力できます。
 3. 評価と近傍・遷移を実装します。ビームは[冒頭の `MAXIMIZE`](template/README.md#ビームの設定) が `true` なら最大化、`false` なら最小化です。距離や得点はそのまま返します。焼きなましの全評価版と差分版で最小化する場合は `-コスト` とします。
 4. `print_answer` で解だけを標準出力へ書きます。`TIME_LIMIT_MS` は入力・初期化・出力に余裕がある値にします。
 
