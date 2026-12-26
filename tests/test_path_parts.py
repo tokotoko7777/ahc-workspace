@@ -80,6 +80,50 @@ class PathParts(unittest.TestCase):
                             self.assertEqual(r.stdout.strip(), moves)
                             self.assertIn(f'best={score}\n', r.stderr)
 
+    def test_tree_without_fallback(self):
+        raw = (ROOT / 'template/beam/tree.cpp').read_text(encoding='utf-8')
+        # Use the same problem, omitting the entire make_fallback member.
+        problem = JUMP[:JUMP.index('    std::pair<Score,')] + JUMP[JUMP.index('    void print_answer'):]
+        source = raw[:raw.index('#error')] + problem + raw[raw.index('// ===== 探索部'):]
+        source = source.replace('#include "library/tree-beam-search.hpp"', paste('tree-beam-search'))
+        data = '4 5 -100 6 3'
+        with tempfile.TemporaryDirectory() as d:
+            exe = Path(d) / 'solver'
+            for minimize, partial in [(False, True), (True, True), (False, False)]:
+                with self.subTest(minimize=minimize, partial=partial):
+                    code = source
+                    if minimize:
+                        code = code.replace('MAXIMIZE = true', 'MAXIMIZE = false')
+                        code = code.replace('DEDUP = true', 'DEDUP = false')
+                    if not partial:
+                        code = code.replace('PRINT_PARTIAL = true', 'PRINT_PARTIAL = false')
+                    (Path(d) / 'main.cpp').write_text(code, encoding='utf-8')
+                    subprocess.run([*FLAGS, 'main.cpp', '-o', exe], check=True, cwd=d)
+                    best, value = ('2 2', -97) if minimize else ('1 2 1', 14)
+                    cases = [
+                        (0, 2, data, '', None),  # no layer selected
+                        (8, 0, data, '', None),
+                        (0, 2, '0', '', 0),  # complete empty path, even with printing disabled
+                        (1, 2, data, '2' if minimize else '1', None),
+                        (8, 2, data, best, value),
+                    ]
+                    if not minimize:
+                        # With width 1 no solution is reached. With width 2 the negative
+                        # completion is observed before pruning, even though it ranks last.
+                        cases += [(2, 1, data, '1 2', None), (2, 2, data, '2 2', -97)]
+                    for depth, width, inp, moves, score in cases:
+                        r = subprocess.run([exe, str(depth), str(width)], input=inp, text=True,
+                                           capture_output=True, timeout=5)
+                        if score is None and not partial:
+                            self.assertEqual(r.returncode, 1)
+                            self.assertEqual(r.stdout, '')
+                            self.assertIn('no complete solution', r.stderr)
+                        else:
+                            self.assertEqual(r.returncode, 0, r.stderr)
+                            self.assertEqual(r.stdout.strip(), moves)
+                            expected = 'partial' if score is None else score
+                            self.assertIn(f'best={expected}\n', r.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

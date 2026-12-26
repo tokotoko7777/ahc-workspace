@@ -11,7 +11,7 @@
 | 状態のコピーを減らす | [ビーム・親 ID 復元](beam/action.cpp) | ③ `final_score` で完成判定 → ④ `generate_actions` で合法手 → ⑤ `evaluate_action` で選抜用の評価 → ⑥ `apply_action` で遷移 |
 
 - **① 入力と型**　固定入力・前計算は `read_input`、変化する情報は `State` に置きます。得点と差分が収まる型を選びます。
-- **② 初期解**　焼きなましの `make_initial_state` は合法な完成解。ビームは同関数に出発点、`make_fallback` に必ず合法な完成解（親 ID 版は完成手順）を書きます。
+- **② 初期解**　焼きなましの `make_initial_state` は合法な完成解。基本ビームと親 ID 版は同関数に出発点、`make_fallback` に合法な完成解（親 ID 版は完成手順）を書きます。定手数の木上版では[予備解を省略できます](#木上版で予備解を省略する)。
 - **最後の TODO**　`print_answer` で完成解を出力します。親 ID 版には復元済みの手順が先頭から渡ります。
 
 4 本は標準ヘッダだけの GNU C++23 です。未設定のままではコンパイルが止まります。
@@ -29,7 +29,16 @@ constexpr bool MAXIMIZE = false;
 
 途中の順位値、重複時に残す候補、予備解を含む完成解の比較が一緒に切り替わります。例えば途中はマンハッタン距離の合計、完成時は手数をそのまま返せます。両方とも小さい方が残ります。以前のコードを移すときは、各評価に付けていた符号反転も外します。
 
-`main` は `solve(argc, argv)` を呼ぶだけです。入出力を自分で組みたい場合は、入力済みの `Problem p` に対して `auto result = beam_search(p);` で探索だけを呼べます。基本版と親 ID 版は予備解が未完成なら `std::nullopt`、成功時は `result->answer` と `result->score` を使います。木上版は予備解と得点を組で渡すため、`result.answer` と `result.score` を使います。
+`main` は `solve(argc, argv)` を呼ぶだけです。入出力を自分で組みたい場合は、入力済みの `Problem p` に対して `auto result = beam_search(p);` で探索だけを呼べます。基本版と親 ID 版は予備解が未完成なら `std::nullopt`、成功時は `result->answer` と `result->score` を使います。木上版は `result.answer` と `result.score` を使います。可変手数版では予備解が必要です。
+
+### 木上版で予備解を省略する
+
+[定手数の木上版](beam/tree.cpp) は `make_fallback` を書かずに動かせます。例えばプレゼント配達なら、`MAXIMIZE = false` にして、`evaluate` で距離の和、`final_score` で全配達時の手数を返します。未配達が残る間は `std::nullopt` を返します。
+
+- **完成解あり**　`result.answer` は最良の完成手順で、`*result.score` が完成得点です。予備解があれば同じ基準で比較します。
+- **完成解なし**　最後に選抜を終えた層の首位を 1 回だけ復元し、`result.answer` に入れます。1 層も進めなければ空手順です。`result.score` は `std::nullopt` で、既定では手順を出力し、標準エラーに `best=partial` と記録します。
+
+途中の手順を提出できない問題では `PRINT_PARTIAL = false` にすると、未完成のときは標準出力に何も書かず終了コード 1 を返します。必ず完成手順を用意したい場合は [例](../docs/PATH_SEARCH.md#木上ビーム) のように `make_fallback` を実装します。
 
 ## 探索部に任せられること
 
@@ -45,7 +54,7 @@ constexpr bool MAXIMIZE = false;
 
 ## 時間と再現確認
 
-- 提出時は引数なしで入力前から `TIME_LIMIT_MS`（例は 1,800 ms）を計ります。1 回の評価・列挙・選抜・復元・出力には余裕を取ります。ビームは完成前に止まっても保存済みの完成解を返します。
+- 提出時は引数なしで入力前から `TIME_LIMIT_MS`（例は 1,800 ms）を計ります。1 回の評価・列挙・選抜・復元・出力には余裕を取ります。ビームは打ち切り時点で完成解があれば、その中の最良解を返します。
 - `BEAM_WIDTH = 64` は途中状態数の上限です。適切な幅は分岐数、評価の質、状態の重さに依存します。制限時間と幅は各ファイル冒頭で 1 行ずつ変更できます。
 - ローカルで第 1 引数を 0 以上にすると時計による打ち切りを外します。同じビルド・入力・乱数種で比較できます。`stdout` は解、`stderr` は探索量と `best_score` です。
 
