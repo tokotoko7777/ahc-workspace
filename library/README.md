@@ -18,9 +18,10 @@
 
 - [時間と計測](#時間と計測) · [乱数と候補管理](#乱数と候補管理) · [焼きなましと局所探索](#焼きなましと局所探索) · [ビームと先読み](#ビームと先読み) · [差分評価と経路](#差分評価と経路)
 - [配列と集合](#配列と集合) · [区間集計](#区間集計) · [最短路と到達性](#最短路と到達性) · [連結性と木](#連結性と木) · [マッチングと制約](#マッチングと制約)
+- [NP 困難な最適化 10 問](#np-困難な最適化-10-問) · [動く例と探索上限の決め方](../docs/NP_HARD.md)
 - [幾何と配置](#幾何と配置) · [文字列と数列](#文字列と数列) · [数学と基本操作](#数学と基本操作) · [特殊用途](#特殊用途)
 
-以下は全 115 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
+以下は全 125 本の索引です。`n`、`a`、`State` などは手元の変数・型に置き換えます。型名だけの欄は、ヘッダ内の例かリファレンスで引数を確認できます。
 `.hpp` は自分のコードに足す部品です。入出力から書き始めるときは [雛形](../template/README.md) を 1 本選びます。
 
 ## 時間と計測
@@ -163,6 +164,23 @@
 | 単位費用付きのフロー | [min-cost-flow.hpp](min-cost-flow.hpp) | `MinCostFlow<int, long long> flow(n);` |
 | 同時に選べない組を避けて小さな割当を修復 | [conflict-assignment.hpp](conflict-assignment.hpp) | `ConflictAssignment a(n, m);` |
 | 2 リテラルの節を満たす真偽値割当 | [two-sat.hpp](two-sat.hpp) | `TwoSat sat(n);` |
+
+## NP 困難な最適化 10 問
+
+[10 問の実行例・返り値・計算量・測定](../docs/NP_HARD.md)。目的値は `value`、最適性の確認は `optimal`。最後の引数に `0` を追加すると初期解を素早く作れます。
+
+| やりたいこと | 全文をコピー | 書き方・型名 |
+|---|---|---|
+| 壁のある格子や重み付きグラフで指定点を結ぶ | [steiner-tree.hpp](steiner-tree.hpp) | `SteinerTree::grid(board, terminals)` |
+| 全ての組が両立する最大の集合を選ぶ | [maximum-clique.hpp](maximum-clique.hpp) | `MaximumClique::solve(n, edges)` |
+| 競合する頂点を異なる色にして色数を最小化 | [graph-coloring.hpp](graph-coloring.hpp) | `GraphColoring::solve(n, edges)` |
+| 2 組に分けて組をまたぐ辺の重みを最大化 | [max-cut.hpp](max-cut.hpp) | `MaxCut::solve(n, edges)` |
+| 全地点を覆う候補の合計費用を最小化 | [set-cover.hpp](set-cover.hpp) | `SetCover::solve(n, sets, cost)` |
+| 同じ容量の箱に荷物を詰めて箱数を最小化 | [bin-packing.hpp](bin-packing.hpp) | `BinPacking::solve(size, capacity)` |
+| 台数を固定して最後の仕事の終了時刻を最小化 | [makespan.hpp](makespan.hpp) | `Makespan::solve(duration, machines)` |
+| 対称な移動費用で全地点を巡り出発点に戻る | [traveling-salesman.hpp](traveling-salesman.hpp) | `TravelingSalesman::solve(cost)` |
+| 容量内で品物を各 1 個まで選び価値を最大化 | [knapsack.hpp](knapsack.hpp) | `Knapsack::solve(items, capacity)` |
+| 全ての語を含む最短の文字列を作る | [shortest-superstring.hpp](shortest-superstring.hpp) | `ShortestSuperstring::solve(words)` |
 
 ## 幾何と配置
 

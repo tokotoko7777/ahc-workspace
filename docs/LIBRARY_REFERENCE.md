@@ -11,6 +11,7 @@
 
 | 目的 | 主な項目 |
 |---|---|
+| NP 困難な最適化 | [シュタイナー木・クリーク・彩色・カット・被覆・箱詰め・日程・巡回・ナップサック・文字列の 10 問](NP_HARD.md) |
 | 通路・拠点・交換近傍 | [Lowlink・多始点 BFS・2 点の抽選・交換差分](#通路と交換近傍) |
 | 時間・乱数・探索の制御 | [Timer](#timer)、[Random](#random)、[焼きなまし](#タイマー内蔵の焼きなまし)、[BestKeeper](#bestkeeper)、[MultiStart](#multistart) |
 | 配列・区間・集合 | [累積和](#累積和)、[Fenwick Tree](#fenwick-tree)、[Segment Tree](#segment-tree)、[DenseIntSet](#denseintset) |
