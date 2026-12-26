@@ -53,10 +53,12 @@ class PathParts(unittest.TestCase):
                 self.assertIn('TODO', fail.stderr)
                 before = raw[:raw.index('#error')]
                 after = raw[raw.index('// ===== 探索部'):]
-                for bundle in [False, True]:
-                    with self.subTest(file=file, bundle=bundle):
+                for bundle, minimize in [(False, False), (True, False), (False, True)]:
+                    with self.subTest(file=file, bundle=bundle, minimize=minimize):
                         problem = JUMP if not bundle else JUMP.replace('DEDUP = true', 'DEDUP = false')
                         source = before + problem + after
+                        if minimize:
+                            source = source.replace('bool MAXIMIZE = true', 'bool MAXIMIZE = false')
                         if bundle:
                             main.write_text(source, encoding='utf-8')
                             subprocess.run([sys.executable, ROOT / 'scripts/bundle.py',
@@ -65,10 +67,13 @@ class PathParts(unittest.TestCase):
                             main.write_text(source.replace(inc, paste(header)), encoding='utf-8')
                         subprocess.run([*FLAGS, 'submit.cpp' if bundle else 'main.cpp',
                                         '-o', 'solver'], check=True, cwd=d)
+                        best, value = ('2 2', -97) if minimize else ('1 2 1', 14)
                         for args, data, moves, score in [
                                 (['0'], '4 5 -100 6 3', '1 1 1 1', -86),
-                                ([], '4 5 -100 6 3', '1 2 1', 14),
-                                (['20'], '4 5 -100 6 3', '1 2 1', 14),
+                                (['20', '0'], '4 5 -100 6 3', '1 1 1 1', -86),
+                                ([], '4 5 -100 6 3', best, value),
+                                (['20'], '4 5 -100 6 3', best, value),
+                                (['20', '1'], '4 5 -100 6 3', best, value),
                                 (['10'], '0', '', 0)]:
                             r = subprocess.run([Path(d) / 'solver', *args], input=data, text=True,
                                                capture_output=True, check=True, timeout=5)

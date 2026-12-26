@@ -13,10 +13,11 @@
 
 constexpr int TIME_LIMIT_MS = 1800;  // 2 秒制の例。入出力・重い 1 手に余裕を取る
 constexpr int BEAM_WIDTH = 64;  // 1 層に残す途中状態の上限
+constexpr bool MAXIMIZE = false;  // true なら大きい値、false なら小さい値を優先
 
 // ===== 問題部 =====
 struct Problem {
-    using Score = long long;  // 最大化。距離最小化なら -距離で統一
+    using Score = long long;  // 得点や距離をそのまま使う
     using Rank = Score;
     struct State {
         std::vector<int> path;
@@ -33,7 +34,7 @@ struct Problem {
         return bool(std::cin);
     }
     Score edge(int a, int b) const {
-        return -std::abs(1LL * x[a] - x[b]) - std::abs(1LL * y[a] - y[b]);
+        return std::abs(1LL * x[a] - x[b]) + std::abs(1LL * y[a] - y[b]);
     }
     State make_initial_state() const { return {}; }
     State make_fallback() const {  // 途中で打ち切っても出力できる完成解
@@ -66,30 +67,40 @@ struct Problem {
 };
 
 // ===== 探索部（ここから下はそのまま） =====
-// 以下は探索。引数なしで時間制、ローカルでは第 1 引数で最大深さ、第 2 引数で幅を指定。
-int main(int argc, char** argv) {
+
+// 符号を反転せず、指定された向きで比較する。
+constexpr bool better_score(const auto& a, const auto& b) {
+    return MAXIMIZE ? b < a : a < b;
+}
+
+struct BeamOptions {
+    int limit = -1;  // 0 以上なら時計を使わず、この層数まで展開する
+    int width = BEAM_WIDTH;
     using Clock = std::chrono::steady_clock;
-    const auto deadline = Clock::now() + std::chrono::milliseconds(TIME_LIMIT_MS);
-    const int limit = argc > 1 ? std::stoi(argv[1]) : -1;
-    const int width = argc > 2 ? std::stoi(argv[2]) : BEAM_WIDTH;
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-    Problem p;
-    if (!p.read_input()) return 1;
+    Clock::time_point deadline = Clock::now() + std::chrono::milliseconds(TIME_LIMIT_MS);
+    bool stop(int depth) const { return limit >= 0 ? depth >= limit : Clock::now() >= deadline; }
+};
+
+struct BeamResult {
+    Problem::State answer;
+    Problem::Score score;
+    int depth;
+    long long generated, kept;
+};
+
+std::optional<BeamResult> beam_search(Problem& p, const BeamOptions& options = {}) {
+    const int width = options.width;
     int depth = 0;
-    auto stop = [&] { return limit >= 0 ? depth >= limit : Clock::now() >= deadline; };
+    auto stop = [&] { return options.stop(depth); };
     using State = Problem::State;
     auto best = p.make_fallback();
     auto best_score = p.final_score(best);
-    if (!best_score) {
-        std::cerr << "make_fallback() が未完成です\n";
-        return 1;
-    }
+    if (!best_score) return std::nullopt;
     std::vector<State> beam;
     auto save = [&](const State& s) {
         auto value = p.final_score(s);
         if (!value) return false;
-        if (*value > *best_score) {
+        if (better_score(*value, *best_score)) {
             best = s;
             best_score = value;
         }
@@ -100,7 +111,7 @@ int main(int argc, char** argv) {
 
     struct Candidate { Problem::Rank rank; long long serial; State state; };
     auto better = [](const Candidate& a, const Candidate& b) {
-        return a.rank != b.rank ? a.rank > b.rank : a.serial < b.serial;
+        return a.rank != b.rank ? better_score(a.rank, b.rank) : a.serial < b.serial;
     };
     long long generated = 0, kept = 0;
     while (!beam.empty() && width > 0 && !stop()) {
@@ -128,7 +139,30 @@ int main(int argc, char** argv) {
         kept += beam.size();
         ++depth;
     }
-    p.print_answer(best);
-    std::cerr << "depth=" << depth << " generated=" << generated << " kept=" << kept
-              << " best_score=" << *best_score << '\n';
+    return BeamResult{std::move(best), *best_score, depth, generated, kept};
+}
+
+// 引数なしで時間制。ローカルでは ./solver 20 64 で最大 20 層、幅 64。
+int solve(int argc, char** argv) {
+    BeamOptions options;  // 入力時間も計測に含める
+    if (argc > 1) options.limit = std::stoi(argv[1]);
+    if (argc > 2) options.width = std::stoi(argv[2]);
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    Problem p;
+    if (!p.read_input()) return 1;
+    auto result = beam_search(p, options);
+    if (!result) {
+        std::cerr << "make_fallback() が未完成です\n";
+        return 1;
+    }
+    p.print_answer(result->answer);
+    std::cerr << "depth=" << result->depth << " generated=" << result->generated
+              << " kept=" << result->kept
+              << " best_score=" << result->score << '\n';
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    return solve(argc, argv);
 }

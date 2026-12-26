@@ -2,6 +2,7 @@
 // Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-search-skeletons/template/beam/action.cpp
 // 親 ID で復元するビーム。全文を main.cpp に貼り、問題部の TODO を埋める。
 #include <algorithm>
+#include <cassert>
 #include <chrono>
 #include <functional>
 #include <iostream>
@@ -13,13 +14,14 @@
 
 constexpr int TIME_LIMIT_MS = 1800;  // 2 秒制の例。入出力・重い 1 手に余裕を取る
 constexpr int BEAM_WIDTH = 64;  // 1 層に残す途中状態の上限
+constexpr bool MAXIMIZE = true;  // true なら大きい値、false なら小さい値を優先
 constexpr bool DEDUP = true;  // 同値を保証できる候補だけ鍵を渡す
 
 // ===== 問題部 =====
 #error "Problem 未設定。番号付き TODO を実装してから、この #error を削除してください。"
 struct Problem {
     // TODO 1 固定入力はここへ。State は途中状態、Action は出力まで復元できる 1 手。
-    using Score = long long;  // 最大化。最小化なら -コスト
+    using Score = long long;  // 得点や距離をそのまま使う
     using Rank = Score;
     struct State { /* 状態。出力用の手順は探索側が保持する */ };
     struct Action { /* 1 手の情報 */ };
@@ -34,12 +36,13 @@ struct Problem {
     // TODO 4 合法手を列挙する。手が尽きたら空。順序が同点時の優先順。
     std::vector<Action> generate_actions(const State& s) const;
     // TODO 5 親を変更せずに 1 手先を評価。途中なら {順位値}、完成なら {0, 正式な得点}。
+    // 探索は戻り値の第 2 項で完成を判定。-DAHC_VERIFY で実際の子と照合できる。
     // 任意で {順位値, std::nullopt, std::pair{鍵, 累積得点}}。鍵が等しければ
     // 以後の合法手と追加得点がすべて同じ場合に限る。ハッシュ値だけを鍵にしない。
     using Key = std::string;  // 未使用ならこのまま。変更時は == と Hash を用意
     using Hash = std::hash<Key>;
     struct Evaluation {
-        Rank rank;  // 途中の子の順位値（大きいほど優先）
+        Rank rank;  // 途中の子の順位値
         std::optional<Score> final_score = std::nullopt;  // 完成時だけ正式な得点
         std::optional<std::pair<Key, Score>> merge = std::nullopt;  // 同値な鍵と累積得点
     };
@@ -51,18 +54,31 @@ struct Problem {
 };
 
 // ===== 探索部（ここから下はそのまま） =====
-// 以下は探索。引数なしで時間制、ローカルでは第 1 引数で最大深さ、第 2 引数で幅を指定。
-int main(int argc, char** argv) {
+
+// 符号を反転せず、指定された向きで比較する。
+constexpr bool better_score(const auto& a, const auto& b) {
+    return MAXIMIZE ? b < a : a < b;
+}
+
+struct BeamOptions {
+    int limit = -1;  // 0 以上なら時計を使わず、この層数まで展開する
+    int width = BEAM_WIDTH;
     using Clock = std::chrono::steady_clock;
-    const auto deadline = Clock::now() + std::chrono::milliseconds(TIME_LIMIT_MS);
-    const int limit = argc > 1 ? std::stoi(argv[1]) : -1;
-    const int width = argc > 2 ? std::stoi(argv[2]) : BEAM_WIDTH;
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-    Problem p;
-    if (!p.read_input()) return 1;
+    Clock::time_point deadline = Clock::now() + std::chrono::milliseconds(TIME_LIMIT_MS);
+    bool stop(int depth) const { return limit >= 0 ? depth >= limit : Clock::now() >= deadline; }
+};
+
+struct BeamResult {
+    std::vector<Problem::Action> answer;
+    Problem::Score score;
+    int depth;
+    long long generated, kept, duplicates;
+};
+
+std::optional<BeamResult> beam_search(Problem& p, const BeamOptions& options = {}) {
+    const int width = options.width;
     int depth = 0;
-    auto stop = [&] { return limit >= 0 ? depth >= limit : Clock::now() >= deadline; };
+    auto stop = [&] { return options.stop(depth); };
     using Action = Problem::Action;
     using Score = Problem::Score;
     struct Node { Problem::State state; int id; };
@@ -74,23 +90,20 @@ int main(int argc, char** argv) {
         long long serial;
     };
     auto better = [](const Candidate& a, const Candidate& b) {
-        return a.rank != b.rank ? a.rank > b.rank : a.serial < b.serial;
+        return a.rank != b.rank ? better_score(a.rank, b.rank) : a.serial < b.serial;
     };
 
     auto best = p.make_fallback();
     auto fallback = p.make_initial_state();
     for (const auto& a : best) p.apply_action(fallback, a);
     auto best_score = p.final_score(fallback);
-    if (!best_score) {
-        std::cerr << "make_fallback() が未完成です\n";
-        return 1;
-    }
+    if (!best_score) return std::nullopt;
     std::vector<Trace> history;
     std::optional<Trace> last;
     std::vector<Node> beam;
     auto root = p.make_initial_state();
     if (auto value = p.final_score(root)) {
-        if (*value > *best_score) {
+        if (better_score(*value, *best_score)) {
             best.clear();
             best_score = value;
         }
@@ -109,8 +122,15 @@ int main(int argc, char** argv) {
                 if (stop()) break;
                 ++generated;
                 auto e = p.evaluate_action(s, a);
+#ifdef AHC_VERIFY
+                {  // 候補の完成判定を、実際に 1 手進めた状態と照合
+                    auto child = s;
+                    p.apply_action(child, a);
+                    assert(e.final_score == p.final_score(child));
+                }
+#endif
                 if (e.final_score) {  // 完成したら絞り込み前に比較
-                    if (*e.final_score > *best_score) {
+                    if (better_score(*e.final_score, *best_score)) {
                         best_score = e.final_score;
                         last = Trace{beam[i].id, std::move(a)};
                     }
@@ -123,7 +143,7 @@ int main(int argc, char** argv) {
                     if (!added) {
                         ++duplicates;
                         auto& old = it->second;
-                        if (score > old.score) {  // 累積得点で比較。同点は先着
+                        if (better_score(score, old.score)) {  // 累積得点で比較。同点は先着
                             old.score = score;
                             pool[old.pos] = std::move(c);
                         }
@@ -161,7 +181,30 @@ int main(int argc, char** argv) {
         std::reverse(path.begin(), path.end());
         best = std::move(path);
     }
-    p.print_answer(best);
-    std::cerr << "depth=" << depth << " generated=" << generated << " kept=" << kept
-              << " duplicates=" << duplicates << " best_score=" << *best_score << '\n';
+    return BeamResult{std::move(best), *best_score, depth, generated, kept, duplicates};
+}
+
+// 引数なしで時間制。ローカルでは ./solver 20 64 で最大 20 層、幅 64。
+int solve(int argc, char** argv) {
+    BeamOptions options;  // 入力時間も計測に含める
+    if (argc > 1) options.limit = std::stoi(argv[1]);
+    if (argc > 2) options.width = std::stoi(argv[2]);
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    Problem p;
+    if (!p.read_input()) return 1;
+    auto result = beam_search(p, options);
+    if (!result) {
+        std::cerr << "make_fallback() が未完成です\n";
+        return 1;
+    }
+    p.print_answer(result->answer);
+    std::cerr << "depth=" << result->depth << " generated=" << result->generated
+              << " kept=" << result->kept << " duplicates=" << result->duplicates
+              << " best_score=" << result->score << '\n';
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    return solve(argc, argv);
 }

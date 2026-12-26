@@ -18,8 +18,8 @@ SOURCES = {
 }
 
 
-def score(points, path):
-    return -sum(abs(points[a][0] - points[b][0]) + abs(points[a][1] - points[b][1])
+def distance(points, path):
+    return sum(abs(points[a][0] - points[b][0]) + abs(points[a][1] - points[b][1])
                 for a, b in zip(path, path[1:]))
 
 
@@ -38,11 +38,11 @@ def beam_reference(points, width, limit, dedup):
                 generated += 1
                 child = path + [a]
                 if len(child) == n:
-                    if score(points, child) > score(points, best):
+                    if distance(points, child) < distance(points, best):
                         best = child
                 else:
                     children.append(child)
-        children.sort(key=lambda path: -score(points, path))
+        children.sort(key=lambda path: distance(points, path))
         if dedup:
             unique = {}
             for path in children:
@@ -52,7 +52,7 @@ def beam_reference(points, width, limit, dedup):
         beam = children[:width]
         kept += len(beam)
         depth += 1
-    stats = dict(depth=depth, generated=generated, kept=kept, best_score=score(points, best))
+    stats = dict(depth=depth, generated=generated, kept=kept, best_score=distance(points, best))
     if dedup:
         stats['duplicates'] = duplicates
     return best, stats
@@ -89,7 +89,7 @@ class SearchTemplates(unittest.TestCase):
             if name == 'delta':
                 build('checked', source, '-DAHC_VERIFY')
             if name == 'action':
-                build('collision', source, '-DAHC_FORCE_COLLISION')
+                build('collision', source, '-DAHC_FORCE_COLLISION', '-DAHC_VERIFY')
                 build('plain', source.replace('bool DEDUP = true', 'bool DEDUP = false'))
 
     def solve(self, name, points, *args):
@@ -100,8 +100,10 @@ class SearchTemplates(unittest.TestCase):
         path = list(map(int, proc.stdout.split()))
         self.assertEqual(sorted(path), list(range(len(points))))
         stats = {k: int(v) for k, v in (word.split('=') for word in proc.stderr.split())}
-        self.assertEqual(stats['best_score'], score(points, path))
-        self.assertGreaterEqual(stats['best_score'], score(points, list(range(len(points)))))
+        # Beam examples minimize the natural distance. SA examples still maximize -distance.
+        length = distance(points, path)
+        self.assertEqual(stats['best_score'], -length if name in ('full', 'delta', 'checked') else length)
+        self.assertLessEqual(length, distance(points, list(range(len(points)))))
         return path, stats
 
     def test_documented_copy_and_sample(self):
@@ -120,7 +122,7 @@ class SearchTemplates(unittest.TestCase):
                 self.assertNotRegex(text, r'(?m)^\s*#include\s*"')
                 args = (5000,) if name in ('full', 'delta') else (len(points), 64)
                 _, stats = self.solve(name, points, *args)
-                self.assertEqual(stats['best_score'], -20)
+                self.assertEqual(stats['best_score'], -20 if name in ('full', 'delta') else 20)
                 self.solve(name, points)  # submission entry point, wall clock
 
     def test_delta_and_reverse_swap_against_full(self):
@@ -154,7 +156,7 @@ class SearchTemplates(unittest.TestCase):
                 self.assertEqual(self.solve(name, points, 1000), result)
                 if name in ('simple', 'action'):
                     self.assertEqual(result[1]['depth'], len(points))
-                    self.assertGreater(result[1]['best_score'], score(points, list(range(60))))
+                    self.assertLess(result[1]['best_score'], distance(points, list(range(60))))
                     for limit in (0, 1, 59):
                         path, stats = self.solve(name, points, limit, 3)
                         self.assertEqual(path, list(range(60)))
