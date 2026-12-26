@@ -14,6 +14,7 @@
 constexpr int TIME_LIMIT_MS = 1800;  // 2 秒制の例。入出力・重い 1 手に余裕を取る
 constexpr int BEAM_WIDTH = 64;  // 1 層に残す途中状態の上限
 constexpr bool MAXIMIZE = false;  // true なら大きい値、false なら小さい値を優先
+constexpr bool PRINT_PARTIAL = true;  // 完成解がないときに途中の手順を出力する
 
 // ===== 問題部 =====
 struct Problem {
@@ -50,7 +51,7 @@ struct Problem {
     }
     Rank rank_score(const State& s) const { return s.score; }
     void print_answer(const State& s) const {
-        for (int i = 0; i < n; ++i) std::cout << (i ? " " : "") << s.path[i];
+        for (int i = 0; i < int(s.path.size()); ++i) std::cout << (i ? " " : "") << s.path[i];
         std::cout << '\n';
     }
     std::vector<State> generate_children(const State& s) const {
@@ -83,25 +84,31 @@ struct BeamOptions {
 
 struct BeamResult {
     Problem::State answer;
-    Problem::Score score;
+    std::optional<Problem::Score> score;  // 完成得点。未完成なら std::nullopt
     int depth;
     long long generated, kept;
 };
 
-std::optional<BeamResult> beam_search(Problem& p, const BeamOptions& options = {}) {
+// 明示した予備解が未完成のときだけ、結果全体を std::nullopt にする。
+template<class P>
+std::optional<BeamResult> beam_search(P& p, const BeamOptions& options = {}) {
     const int width = options.width;
     int depth = 0;
     auto stop = [&] { return options.stop(depth); };
     using State = Problem::State;
-    auto best = p.make_fallback();
-    auto best_score = p.final_score(best);
-    if (!best_score) return std::nullopt;
+    std::optional<State> best;
+    std::optional<Problem::Score> best_score;
+    if constexpr (requires { p.make_fallback(); }) {
+        best.emplace(p.make_fallback());
+        best_score = p.final_score(*best);
+        if (!best_score) return std::nullopt;
+    }
     std::vector<State> beam;
     auto save = [&](const State& s) {
         auto value = p.final_score(s);
         if (!value) return false;
-        if (better_score(*value, *best_score)) {
-            best = s;
+        if (!best_score || better_score(*value, *best_score)) {
+            best.emplace(s);
             best_score = value;
         }
         return true;
@@ -133,13 +140,16 @@ std::optional<BeamResult> beam_search(Problem& p, const BeamOptions& options = {
             }
         }
         if (stop()) break;
+        if (top.empty() && !best_score) break;  // 行き止まりでも直前の層を残す
         std::sort_heap(top.begin(), top.end(), better);
         beam.clear();
         for (auto& c : top) beam.push_back(std::move(c.state));
         kept += beam.size();
         ++depth;
     }
-    return BeamResult{std::move(best), *best_score, depth, generated, kept};
+    // 選抜済みの層は先頭が最良。未選抜なら初期状態を返す。
+    return BeamResult{best ? std::move(*best) : std::move(beam.front()),
+                      best_score, depth, generated, kept};
 }
 
 // 引数なしで時間制。ローカルでは ./solver 20 64 で最大 20 層、幅 64。
@@ -156,10 +166,17 @@ int solve(int argc, char** argv) {
         std::cerr << "make_fallback() が未完成です\n";
         return 1;
     }
+    if (!result->score && !PRINT_PARTIAL) {
+        std::cerr << "no complete solution found, depth=" << result->depth
+                  << " generated=" << result->generated << '\n';
+        return 1;
+    }
     p.print_answer(result->answer);
     std::cerr << "depth=" << result->depth << " generated=" << result->generated
               << " kept=" << result->kept
-              << " best_score=" << result->score << '\n';
+              << " best_score=";
+    if (result->score) std::cerr << *result->score << '\n';
+    else std::cerr << "partial\n";
     return 0;
 }
 
