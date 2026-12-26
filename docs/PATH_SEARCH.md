@@ -75,6 +75,8 @@ int main() {
 
 ## 木上ビーム
 
+[4 種共通の書き換え手順](../template/beam/README.md) に、最短到達・T ターン以内・ちょうど T ターンの書き分けがあります。ここでは 1 行動に掛かる手数を変えて、層の違いを試します。
+
 1. 1 手ずつなら [tree.cpp](../template/beam/tree.cpp)、1 行動で複数手進むなら [variable-cost-tree.cpp](../template/beam/variable-cost-tree.cpp) を直下の空の `main.cpp` に貼ります。
 2. `#include "library/…hpp"` の **1 行**をそれぞれ [tree-beam-search.hpp](../library/tree-beam-search.hpp) または [cost-tree-beam-search.hpp](../library/cost-tree-beam-search.hpp) の全文で置き換えます。
 3. `#error` から `struct Problem` の末尾までを実装します。動かしてみるなら下の例でその範囲を置き換えます。探索部は共通です。

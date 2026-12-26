@@ -34,7 +34,7 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 ### 手法別の雛形
 
 - 焼きなましは [全評価](template/sa/full-score.cpp) か [差分評価](template/sa/delta.cpp) を選びます。
-- ビームは [基本版](template/beam/simple.cpp)、[選抜後に盤面をコピーする版](template/beam/action.cpp)、[盤面を進めて戻す木上版](template/README.md#ビームサーチ) から選べます。距離や手数を最小化するときは [`MAXIMIZE = false`](template/README.md#ビームの設定) にします。
+- [ビーム 4 種の書き換え手順と最短到達・得点最大化の例](template/beam/README.md) は [基本版](template/beam/simple.cpp)、[親 ID 版](template/beam/action.cpp)、[盤面を進めて戻す木上版](template/README.md#ビームサーチ) で共通です。距離や手数を最小化するときは [`MAXIMIZE = false`](template/README.md#ビームの設定) にします。
 - [行動列の再利用・木上ビーム・破壊と修復・先読み](template/README.md#ほかの雛形とライブラリ) はヘッダと組み合わせて使います。
 
 ## 読み物

@@ -2,51 +2,40 @@
 // Source: https://github.com/tokotoko7777/ahc-workspace/blob/docs/ahc-search-skeletons/examples/route/beam/action.cpp
 // 親 ID で復元するビーム。経路の完成例。入力と出力は examples/route/README.md を参照。
 #include <algorithm>
-#include <bit>
 #include <cassert>
+#include <bit>
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
 #include <functional>
 #include <iostream>
-#include <numeric>
 #include <optional>
+#include <stdexcept>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
 constexpr int TIME_LIMIT_MS = 1800;  // 2 秒制の例。入出力・重い 1 手に余裕を取る
-constexpr int BEAM_WIDTH = 64;  // 1 層に残す途中状態の上限
-constexpr bool MAXIMIZE = false;  // true なら大きい値、false なら小さい値を優先
-constexpr bool PRINT_PARTIAL = true;  // 完成解がないときに途中の手順を出力する
-constexpr bool DEDUP = true;  // 同値を保証できる候補だけ鍵を渡す
+constexpr int BEAM_WIDTH = 64;  // 1 層に残す状態の上限
+constexpr bool MAXIMIZE = false;  // 得点を最大化するなら true、手数や距離を最小化するなら false
+constexpr bool PRINT_PARTIAL = true;  // 提出できる手順が見つからなければ途中の手順を出力
 
 // ===== 問題部 =====
 struct Problem {
-    using Score = long long;  // 得点や距離をそのまま使う
-    using Rank = Score;
-    using Action = int;  // 次に訪れる点
-    // 同じ層の (訪問集合, 末尾) が一致すれば、その後の合法手と追加得点が同じ。
+    // ① 入力と初期状態。訪問集合と末尾だけで次の手が決まる。
+    using Score = long long;
     struct Key {
         std::uint64_t used = 0;
         int last = -1;
         bool operator==(const Key&) const = default;
     };
-    struct Hash {
-        std::size_t operator()(const Key& k) const {
-#ifdef AHC_FORCE_COLLISION
-            (void)k;
-            return 0;  // 検証用。衝突しても Key の比較で区別する
-#else
-            return std::hash<std::uint64_t>{}(k.used ^ (0x9e3779b97f4a7c15ULL * (k.last + 1)));
-#endif
-        }
-    };
     struct State {
         Key key;
-        Score score = 0;  // 大きな盤面・キャッシュを持つ場合はここに追加
+        Score score = 0;
     };
+    struct Move { int city; int prev = -1; };
     int n = 0;
     std::vector<int> x, y;
 
@@ -61,40 +50,61 @@ struct Problem {
         return std::abs(1LL * x[a] - x[b]) + std::abs(1LL * y[a] - y[b]);
     }
     State make_initial_state() const { return {}; }
-    std::vector<Action> make_fallback() const {
-        std::vector<Action> order(n);
-        std::iota(order.begin(), order.end(), 0);
-        return order;  // 必ず合法な完成手順
-    }
-    void print_answer(const std::vector<Action>& order) const {
-        for (int i = 0; i < int(order.size()); ++i) std::cout << (i ? " " : "") << order[i];
+
+    // ② 出力と任意の予備解。入力順に回れば全点を訪問できる。
+    void print_answer(const std::vector<Move>& order) const {
+        for (int i = 0; i < int(order.size()); ++i) std::cout << (i ? " " : "") << order[i].city;
         std::cout << '\n';
     }
+    std::pair<Score, std::vector<Move>> make_fallback() const {
+        auto s = make_initial_state();
+        std::vector<Move> order;
+        for (int i = 0; i < n; ++i) {
+            order.push_back({i});
+            apply_move(s, order.back());
+        }
+        return {s.score, std::move(order)};
+    }
 
-    std::vector<Action> generate_actions(const State& s) const {
-        std::vector<Action> actions;
-        for (int a = 0; a < n; ++a)
-            if (!(s.key.used & (1ULL << a))) actions.push_back(a);
-        return actions;
+    // ③ 遷移。未訪問の点がなくなると空の手一覧を返す。
+    std::vector<Move> generate_moves(const State& s) const {
+        std::vector<Move> moves;
+        for (int i = 0; i < n; ++i)
+            if (!(s.key.used & (1ULL << i))) moves.push_back({i});
+        return moves;
     }
-    struct Evaluation {
-        Rank rank;  // 途中の子の順位値
-        std::optional<Score> final_score = std::nullopt;  // 完成時だけ正式な得点
-        std::optional<std::pair<Key, Score>> merge = std::nullopt;  // 同値な鍵と累積得点
-    };
+    void apply_move(State& s, Move& m) const {
+        m.prev = s.key.last;
+        if (m.prev >= 0) s.score += edge(m.prev, m.city);
+        s.key.used |= 1ULL << m.city;
+        s.key.last = m.city;
+    }
+    void revert_move(State& s, const Move& m) const {
+        s.key.last = m.prev;
+        s.key.used &= ~(1ULL << m.city);
+        if (m.prev >= 0) s.score -= edge(m.prev, m.city);
+    }
+
+    // ④ 選抜には累積距離を使う。全点を訪れたときだけ提出できる。
+    Score evaluate(const State& s) const { return s.score; }
     std::optional<Score> final_score(const State& s) const {
-        if (std::popcount(s.key.used) != n) return std::nullopt;
-        return s.score;
+        if (std::popcount(s.key.used) == n) return s.score;
+        return std::nullopt;
     }
-    void apply_action(State& s, Action a) const {
-        if (s.key.last >= 0) s.score += edge(s.key.last, a);
-        s.key = {s.key.used | (1ULL << a), a};
-    }
-    Evaluation evaluate_action(const State& s, Action a) const {
-        Key key{s.key.used | (1ULL << a), a};
-        Score score = s.score + (s.key.last < 0 ? 0 : edge(s.key.last, a));
-        if (std::popcount(key.used) == n) return {0, score};
-        return {score, std::nullopt, std::pair{key, score}};
+
+    // ⑤ 同じ層の (訪問集合, 末尾) が一致すれば、その後の合法手と追加距離が同じ。
+    static constexpr bool DEDUP = true;
+    Key make_key(const State& s) const { return s.key; }
+};
+
+template<> struct std::hash<Problem::Key> {
+    std::size_t operator()(const Problem::Key& k) const {
+#ifdef AHC_FORCE_COLLISION
+        (void)k;
+        return 0;  // 検証用。衝突しても Key の比較で区別する
+#else
+        return std::hash<std::uint64_t>{}(k.used ^ (0x9e3779b97f4a7c15ULL * (k.last + 1)));
+#endif
     }
 };
 
@@ -114,98 +124,129 @@ struct BeamOptions {
 };
 
 struct BeamResult {
-    std::vector<Problem::Action> answer;
-    std::optional<Problem::Score> score;  // 完成得点。未完成なら std::nullopt
-    int depth;
-    long long generated, kept, duplicates;
+    std::vector<Problem::Move> answer;
+    std::optional<Problem::Score> score;  // 完成得点。途中の手順なら std::nullopt
+    int layers = 0;
+    long long evaluated = 0;
+    long long kept = 0;
+    long long duplicates = 0;
 };
 
-// 明示した予備解が未完成のときだけ、結果全体を std::nullopt にする。
+// ⑤ を省略した場合も、問題側でダミーの鍵を用意せずに使える。
+template<class P> struct BeamKeys {
+    static constexpr bool enabled = false;
+    using Key = std::uint64_t;
+};
+template<class P> requires P::DEDUP
+struct BeamKeys<P> {
+    static constexpr bool enabled = true;
+    using Key = typename P::Key;
+};
+
+// make_fallback を省略したときは初期状態から探索する。
 template<class P>
-std::optional<BeamResult> beam_search(P& p, const BeamOptions& options = {}) {
-    const int width = options.width;
-    int depth = 0;
-    auto stop = [&] { return options.stop(depth); };
-    using Action = Problem::Action;
-    using Score = Problem::Score;
-    struct Node { Problem::State state; int id; };
-    struct Trace { int parent; Action action; };
+BeamResult initial_result(P& p) {
+    if constexpr (requires { p.make_fallback(); }) {
+        auto [score, answer] = p.make_fallback();
+        auto check = p.make_initial_state();
+        for (auto& move : answer) p.apply_move(check, move);
+        if (p.final_score(check) != score)
+            throw std::invalid_argument("make_fallback() の手順が未完成か得点が一致しません");
+        return {std::move(answer), score};
+    } else {
+        return {};
+    }
+}
+
+// 順位値、提出得点、重複判定の鍵をまとめて取得。選抜まで子の盤面は保持しない。
+template<class P>
+auto preview(P& p, typename P::State& state, typename P::Move& move) {
+    using Info = std::tuple<typename P::Score, std::optional<typename P::Score>, typename BeamKeys<P>::Key>;
+    [[maybe_unused]] auto inspect = [&](const auto& child) -> Info {
+        if constexpr (BeamKeys<P>::enabled) return {p.evaluate(child), p.final_score(child), p.make_key(child)};
+        else return {p.evaluate(child), p.final_score(child), {}};
+    };
+    if constexpr (requires { p.evaluate_move(std::as_const(state), std::as_const(move)); }) {
+        auto info = p.evaluate_move(std::as_const(state), std::as_const(move));
+#ifdef AHC_VERIFY
+        auto check = state;
+        auto action = move;
+        p.apply_move(check, action);
+        auto expected = inspect(check);
+        assert(std::get<0>(info) == std::get<0>(expected));
+        assert(std::get<1>(info) == std::get<1>(expected));
+        if constexpr (BeamKeys<P>::enabled) assert(std::get<2>(info) == std::get<2>(expected));
+#endif
+        return info;
+    } else if constexpr (requires { p.revert_move(state, move); }) {
+        p.apply_move(state, move);
+        auto info = inspect(state);
+        p.revert_move(state, move);
+        return info;
+    } else {
+        auto child = state;
+        p.apply_move(child, move);
+        return inspect(child);
+    }
+}
+
+template<class P>
+BeamResult beam_search(P& p, const BeamOptions& options = {}) {
+    using Move = typename P::Move;
+    using Score = typename P::Score;
+    struct Node { typename P::State state; int id; };
+    struct Trace { int parent; Move move; };
     struct Candidate {
         int parent;  // 現在の beam 内の添字。履歴の ID とは別
-        Action action;
-        Problem::Rank rank;
+        Move move;
+        Score rank;
         long long serial;
     };
     auto better = [](const Candidate& a, const Candidate& b) {
         return a.rank != b.rank ? better_score(a.rank, b.rank) : a.serial < b.serial;
     };
 
-    std::vector<Action> best;
-    std::optional<Score> best_score;
-    if constexpr (requires { p.make_fallback(); }) {
-        best = p.make_fallback();
-        auto fallback = p.make_initial_state();
-        for (const auto& a : best) p.apply_action(fallback, a);
-        best_score = p.final_score(fallback);
-        if (!best_score) return std::nullopt;
-    }
+    auto result = initial_result(p);
+    auto& [answer, best, layers, evaluated, kept, duplicates] = result;
+    auto stop = [&] { return options.stop(layers); };
     std::vector<Trace> history;
     std::optional<Trace> last;
     std::vector<Node> beam;
-    auto root = p.make_initial_state();
-    if (auto value = p.final_score(root)) {
-        if (!best_score || better_score(*value, *best_score)) {
-            best.clear();
-            best_score = value;
-        }
-    } else {
-        beam.push_back({std::move(root), -1});
+    beam.push_back({p.make_initial_state(), -1});
+    if (auto score = p.final_score(beam.front().state); score && (!best || better_score(*score, *best))) {
+        best = score;
+        answer.clear();
     }
 
-    long long generated = 0, duplicates = 0, kept = 0;
-    while (!beam.empty() && width > 0 && !stop()) {
+    const int width = options.width;
+    while (width > 0 && !stop()) {
         std::vector<Candidate> pool;
-        struct Slot { std::size_t pos; Score score; };
-        std::unordered_map<Problem::Key, Slot, Problem::Hash> index;
+        std::unordered_map<typename BeamKeys<P>::Key, std::size_t> index;
         for (int i = 0; i < int(beam.size()) && !stop(); ++i) {
-            const auto& s = beam[i].state;
-            for (auto& a : p.generate_actions(s)) {
+            auto& parent = beam[i];
+            for (auto move : p.generate_moves(parent.state)) {
                 if (stop()) break;
-                ++generated;
-                auto e = p.evaluate_action(s, a);
-#ifdef AHC_VERIFY
-                {  // 候補の完成判定を、実際に 1 手進めた状態と照合
-                    auto child = s;
-                    p.apply_action(child, a);
-                    assert(e.final_score == p.final_score(child));
+                auto [rank, score, key] = preview(p, parent.state, move);
+                ++evaluated;
+                // 改善時だけ末尾の 1 手をコピー。選抜にも同じ手を回す。
+                if (score && (!best || better_score(*score, *best))) {
+                    best = score;
+                    last = Trace{parent.id, move};
                 }
-#endif
-                if (e.final_score) {  // 完成したら絞り込み前に比較
-                    if (!best_score || better_score(*e.final_score, *best_score)) {
-                        best_score = e.final_score;
-                        last = Trace{beam[i].id, std::move(a)};
-                    }
-                    continue;
-                }
-                Candidate c{i, std::move(a), e.rank, generated};
-                if (DEDUP && e.merge) {
-                    auto& [key, score] = *e.merge;
-                    auto [it, added] = index.try_emplace(std::move(key), Slot{pool.size(), score});
+                Candidate c{i, std::move(move), rank, evaluated};
+                if constexpr (BeamKeys<P>::enabled) {
+                    auto [it, added] = index.try_emplace(std::move(key), pool.size());
                     if (!added) {
                         ++duplicates;
-                        auto& old = it->second;
-                        if (better_score(score, old.score)) {  // 累積得点で比較。同点は先着
-                            old.score = score;
-                            pool[old.pos] = std::move(c);
-                        }
+                        auto& old = pool[it->second];
+                        if (better(c, old)) old = std::move(c);
                         continue;
                     }
                 }
                 pool.push_back(std::move(c));
             }
         }
-        if (stop()) break;
-        if (pool.empty() && !best_score) break;  // 行き止まりでも直前の層を残す
+        if (stop() || pool.empty()) break;
         const int count = std::min(width, int(pool.size()));
         auto cut = pool.begin() + count;
         if (cut != pool.end()) std::nth_element(pool.begin(), cut, pool.end(), better);
@@ -216,54 +257,52 @@ std::optional<BeamResult> beam_search(P& p, const BeamOptions& options = {}) {
         for (int i = 0; i < count && !stop(); ++i) {
             auto& c = pool[i];
             const auto& parent = beam[c.parent];
-            next.push_back({parent.state, int(history.size())});  // 選抜後だけ State をコピー
-            p.apply_action(next.back().state, c.action);
-            history.push_back({parent.id, std::move(c.action)});
+            next.push_back({parent.state, int(history.size())});
+            p.apply_move(next.back().state, c.move);
+            history.push_back({parent.id, std::move(c.move)});
         }
         if (int(next.size()) != count) break;
         kept += count;
         beam = std::move(next);
-        ++depth;
+        ++layers;
     }
-    // 完成手順、または最後に選抜した層の首位を 1 回だけ復元する。
-    if (last || !best_score) {
-        std::vector<Action> path;
-        if (last) path.push_back(std::move(last->action));
+    // 最良手順、または最後に選抜した層の首位を 1 回だけ復元する。
+    if (last || !best) {
+        answer.clear();
+        if (last) answer.push_back(std::move(last->move));
         int id = last ? last->parent : beam.front().id;
         for (; id != -1; id = history[id].parent)
-            path.push_back(std::move(history[id].action));
-        std::reverse(path.begin(), path.end());
-        best = std::move(path);
+            answer.push_back(std::move(history[id].move));
+        std::reverse(answer.begin(), answer.end());
     }
-    return BeamResult{std::move(best), best_score, depth, generated, kept, duplicates};
+    return result;
 }
 
 // 引数なしで時間制。ローカルでは ./solver 20 64 で最大 20 層、幅 64。
-int solve(int argc, char** argv) {
+int solve(int argc, char** argv) try {
     BeamOptions options;  // 入力時間も計測に含める
     if (argc > 1) options.limit = std::stoi(argv[1]);
     if (argc > 2) options.width = std::stoi(argv[2]);
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     Problem p;
-    if (!p.read_input()) return 1;
+    if (!p.read_input()) return 0;
     auto result = beam_search(p, options);
-    if (!result) {
-        std::cerr << "make_fallback() が未完成です\n";
+    if (!result.score && !PRINT_PARTIAL) {
+        std::cerr << "no complete solution found, depth=" << result.layers
+                  << " generated=" << result.evaluated << '\n';
         return 1;
     }
-    if (!result->score && !PRINT_PARTIAL) {
-        std::cerr << "no complete solution found, depth=" << result->depth
-                  << " generated=" << result->generated << '\n';
-        return 1;
-    }
-    p.print_answer(result->answer);
-    std::cerr << "depth=" << result->depth << " generated=" << result->generated
-              << " kept=" << result->kept << " duplicates=" << result->duplicates
+    p.print_answer(result.answer);
+    std::cerr << "depth=" << result.layers << " generated=" << result.evaluated
+              << " kept=" << result.kept << " duplicates=" << result.duplicates
               << " best_score=";
-    if (result->score) std::cerr << *result->score << '\n';
+    if (result.score) std::cerr << *result.score << '\n';
     else std::cerr << "partial\n";
     return 0;
+} catch (const std::invalid_argument& error) {
+    std::cerr << error.what() << '\n';
+    return 1;
 }
 
 int main(int argc, char** argv) {
