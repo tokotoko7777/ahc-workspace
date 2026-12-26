@@ -11,8 +11,8 @@
 | 状態のコピーを減らす | [ビーム・親 ID 復元](beam/action.cpp) | ③ `final_score` で完成判定 → ④ `generate_actions` で合法手 → ⑤ `evaluate_action` で選抜用の評価 → ⑥ `apply_action` で遷移 |
 
 - **① 入力と型**　固定入力・前計算は `read_input`、変化する情報は `State` に置きます。得点と差分が収まる型を選びます。
-- **② 初期解**　焼きなましの `make_initial_state` は合法な完成解。基本ビームと親 ID 版は同関数に出発点、`make_fallback` に合法な完成解（親 ID 版は完成手順）を書きます。定手数の木上版では[予備解を省略できます](#木上版で予備解を省略する)。
-- **最後の TODO**　`print_answer` で完成解を出力します。親 ID 版には復元済みの手順が先頭から渡ります。
+- **② 初期解**　`make_initial_state` に、焼きなましでは合法な完成解、ビームでは構築の出発点を書きます。ビームは 4 種とも[予備解を省略できます](#予備解を省略する)。
+- **最後の TODO**　`print_answer` で解を出力します。親 ID 版には復元済みの手順が先頭から渡ります。途中解を出す場合は、実際の手順の長さに合わせて出力します。
 
 4 本は標準ヘッダだけの GNU C++23 です。未設定のままではコンパイルが止まります。
 [経路問題を埋めた 4 本と入力例](../examples/route/README.md) · [別題材の検証例](../tests/test_search_skeletons.py) · [ほかの雛形](#ほかの雛形とライブラリ)
@@ -29,16 +29,24 @@ constexpr bool MAXIMIZE = false;
 
 途中の順位値、重複時に残す候補、予備解を含む完成解の比較が一緒に切り替わります。例えば途中はマンハッタン距離の合計、完成時は手数をそのまま返せます。両方とも小さい方が残ります。以前のコードを移すときは、各評価に付けていた符号反転も外します。
 
-`main` は `solve(argc, argv)` を呼ぶだけです。入出力を自分で組みたい場合は、入力済みの `Problem p` に対して `auto result = beam_search(p);` で探索だけを呼べます。基本版と親 ID 版は予備解が未完成なら `std::nullopt`、成功時は `result->answer` と `result->score` を使います。木上版は `result.answer` と `result.score` を使います。可変手数版では予備解が必要です。
+`main` は `solve(argc, argv)` を呼ぶだけです。入出力を自分で組みたい場合は、入力済みの `Problem p` に対して `auto result = beam_search(p);` で探索だけを呼べます。
 
-### 木上版で予備解を省略する
+### 予備解を省略する
 
-[定手数の木上版](beam/tree.cpp) は `make_fallback` を書かずに動かせます。例えばプレゼント配達なら、`MAXIMIZE = false` にして、`evaluate` で距離の和、`final_score` で全配達時の手数を返します。未配達が残る間は `std::nullopt` を返します。
+**4 種とも `make_fallback` は書かずに始められます。** 例えばプレゼント配達なら、`MAXIMIZE = false` にして、途中の順位値に距離の和を使います。`final_score` では未配達が残る間は `std::nullopt`、全配達時は手数を返します。
 
-- **完成解あり**　`result.answer` は最良の完成手順で、`*result.score` が完成得点です。予備解があれば同じ基準で比較します。
-- **完成解なし**　最後に選抜を終えた層の首位を 1 回だけ復元し、`result.answer` に入れます。1 層も進めなければ空手順です。`result.score` は `std::nullopt` で、既定では手順を出力し、標準エラーに `best=partial` と記録します。
+- **完成解あり**　見つけた完成解のうち最良のものを出力します。得点が 0 や負でも完成解が優先されます。予備解を用意した場合も同じ基準で比較します。
+- **完成解なし**　最後に選抜を終えた層の首位を出力します。1 層も進めなければ基本版は初期状態、それ以外は空手順です。標準エラーには基本版と親 ID 版で `best_score=partial`、木上 2 種で `best=partial` と記録します。
 
-途中の手順を提出できない問題では `PRINT_PARTIAL = false` にすると、未完成のときは標準出力に何も書かず終了コード 1 を返します。必ず完成手順を用意したい場合は [例](../docs/PATH_SEARCH.md#木上ビーム) のように `make_fallback` を実装します。
+途中解を提出できない問題では、`PRINT_PARTIAL = false` にすると未完成時は標準出力に何も書かず終了コード 1 を返します。時間切れでも完成解を出すには、下の型で `make_fallback()` を実装します。
+
+| 雛形 | 任意の `make_fallback()` の戻り値 | `beam_search` の結果から解と得点を読む |
+|---|---|---|
+| [基本版](beam/simple.cpp) | 完成した `State` | `result->answer`、`result->score` |
+| [親 ID 版](beam/action.cpp) | 完成手順 `std::vector<Action>` | `result->answer`、`result->score` |
+| [定手数](beam/tree.cpp)・[可変手数](beam/variable-cost-tree.cpp)の木上版 | 得点と完成手順 `std::pair<Score, std::vector<Move>>` | `result.answer`、`result.score` |
+
+`score` は全版で `std::optional<Score>` です。途中解なら `std::nullopt`、完成解なら中身が正式な得点です。基本版と親 ID 版は、明示した予備解が未完成の場合に限り `result` 自体が `std::nullopt` になるため、先に `if (!result)` で確認します。[経路の例](../examples/route/README.md)と[木上の例](../docs/PATH_SEARCH.md#木上ビーム)も参照してください。
 
 ## 探索部に任せられること
 
@@ -46,7 +54,7 @@ constexpr bool MAXIMIZE = false;
 
 改善と同点は採用し、最良解は別に残します。既定の `LOSS_SCALE = 0` は、通常の試行で得た最初の悪化量を最大 31 件まで集め、中央値の 2 倍から 0.02 倍へ温度を下げます。1 件目から暫定値を使い、悪化がなければ温度を使いません。追加の試行はありません。序盤と終盤で近傍の尺度が大きく変わる場合、代表的な悪化量を正の値で固定できます。
 
-**ビーム**　`final_score` は未完成なら `std::nullopt`、完成なら正式な得点を返します。基本版と親 ID 版は完成候補を選抜前に比較し、途中状態を `MAXIMIZE` で指定した順に残します。同点は生成順、合法手がなければ空を返します。基本版は上位だけをヒープに保持し、親 ID 版は選抜後に親の状態をコピーして最後に 1 回だけ手順を復元します。1 手の更新と巻き戻しが軽い場合は、盤面 1 個を使い回す [木上版](beam/tree.cpp) が使えます。
+**ビーム**　`final_score` は未完成なら `std::nullopt`、完成なら正式な得点を返します。基本版と親 ID 版は完成候補を選抜前に比較し、途中状態を `MAXIMIZE` で指定した順に残します。同点は生成順です。合法手がない状態では、列挙関数が空を返します。基本版は上位だけをヒープに保持し、親 ID 版は選抜後に親の状態をコピーして最後に 1 回だけ手順を復元します。1 手の更新と巻き戻しが軽い場合は、盤面 1 個を使い回す [木上版](beam/tree.cpp) が使えます。
 
 親 ID 版の `evaluate_action` は途中なら `{順位値}`、完成なら `{0, 得点}` で十分です。ローカルで `-DAHC_VERIFY` を付けると、各候補をコピーに適用して完成判定と正式得点を `final_score` と照合できます。
 

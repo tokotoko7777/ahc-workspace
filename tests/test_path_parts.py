@@ -81,11 +81,17 @@ class PathParts(unittest.TestCase):
                             self.assertIn(f'best={score}\n', r.stderr)
 
     def test_tree_without_fallback(self):
-        raw = (ROOT / 'template/beam/tree.cpp').read_text(encoding='utf-8')
+        for file, header in [('tree', 'tree-beam-search'),
+                             ('variable-cost-tree', 'cost-tree-beam-search')]:
+            with self.subTest(file=file):
+                self.check_tree_without_fallback(file, header)
+
+    def check_tree_without_fallback(self, file, header):
+        raw = (ROOT / 'template/beam' / (file + '.cpp')).read_text(encoding='utf-8')
         # Use the same problem, omitting the entire make_fallback member.
         problem = JUMP[:JUMP.index('    std::pair<Score,')] + JUMP[JUMP.index('    void print_answer'):]
         source = raw[:raw.index('#error')] + problem + raw[raw.index('// ===== 探索部'):]
-        source = source.replace('#include "library/tree-beam-search.hpp"', paste('tree-beam-search'))
+        source = source.replace(f'#include "library/{header}.hpp"', paste(header))
         data = '4 5 -100 6 3'
         with tempfile.TemporaryDirectory() as d:
             exe = Path(d) / 'solver'
@@ -104,13 +110,23 @@ class PathParts(unittest.TestCase):
                         (0, 2, data, '', None),  # no layer selected
                         (8, 0, data, '', None),
                         (0, 2, '0', '', 0),  # complete empty path, even with printing disabled
-                        (1, 2, data, '2' if minimize else '1', None),
                         (8, 2, data, best, value),
                     ]
-                    if not minimize:
+                    if file == 'variable-cost-tree':
+                        # A jump to 2 is pending when generation 1 becomes current.
+                        # The next expansion merges the two paths to 2. From there
+                        # we see a completion at 4 while generation 3 is current.
+                        cases += [(1, 2, data, '1', None),
+                                  (2, 2, data, '2' if minimize else '1 1', None),
+                                  (3, 2, data, '2 2' if minimize else '1 1 2',
+                                   -97 if minimize else -92)]
+                    elif minimize:
+                        cases.append((1, 2, data, '2', None))
+                    else:
                         # With width 1 no solution is reached. With width 2 the negative
                         # completion is observed before pruning, even though it ranks last.
-                        cases += [(2, 1, data, '1 2', None), (2, 2, data, '2 2', -97)]
+                        cases += [(1, 2, data, '1', None), (2, 1, data, '1 2', None),
+                                  (2, 2, data, '2 2', -97)]
                     for depth, width, inp, moves, score in cases:
                         r = subprocess.run([exe, str(depth), str(width)], input=inp, text=True,
                                            capture_output=True, timeout=5)

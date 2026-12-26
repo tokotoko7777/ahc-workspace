@@ -92,13 +92,15 @@ struct Problem {
     }
     std::string fallback() const { return std::string(k, '1') + std::string(n-k, '0'); }
 '''
-SIMPLE = SUBSEQ + r'''
+SIMPLE_FALLBACK = r'''
     State make_fallback() const {
         State s;
         s.bits = fallback();
         for (char a : s.bits) apply_action(s, a);
         return s;
     }
+'''
+SIMPLE = SUBSEQ + SIMPLE_FALLBACK + r'''
     std::vector<State> generate_children(const State& s) const {
         std::vector<State> children;
         for (char a : generate_actions(s)) {
@@ -113,11 +115,13 @@ SIMPLE = SUBSEQ + r'''
     void print_answer(const State& s) const { std::cout << s.bits << '\n'; }
 };
 '''
-ACTION = SUBSEQ + r'''
+ACTION_FALLBACK = r'''
     std::vector<Action> make_fallback() const {
         auto bits = fallback();
         return {bits.begin(), bits.end()};
     }
+'''
+ACTION = SUBSEQ + ACTION_FALLBACK + r'''
     using Key = int;  // At fixed depth only the number taken affects the suffix.
     struct Hash { std::size_t operator()(int) const { return 0; } };
     struct Evaluation {
@@ -239,6 +243,45 @@ class Skeletons(unittest.TestCase):
                 bits, stats = solve(exe, data, 2, 2)
                 self.assertEqual((bits, stats['best_score']),
                                  ('01', -2**63) if minimize else ('10', 0))
+
+    def test_beams_without_fallback(self):
+        data = '4 1\n0 -8 7 -5'
+        for name, fallback in [('simple', SIMPLE_FALLBACK), ('action', ACTION_FALLBACK)]:
+            source = filled(name).replace(fallback, '')
+            # Force a dead end after two actions for k=0.
+            source = source.replace('if (k == 0)', 'if (k == 0 && s.i == 2)')
+            for minimize, partial in [(False, True), (True, True), (False, False)]:
+                with self.subTest(name=name, minimize=minimize, partial=partial):
+                    code = source
+                    if minimize:
+                        code = code.replace('MAXIMIZE = true', 'MAXIMIZE = false')
+                    if not partial:
+                        code = code.replace('PRINT_PARTIAL = true', 'PRINT_PARTIAL = false')
+                    exe = self.cwd / 'no_fallback'
+                    (self.cwd / 'main.cpp').write_text(code, encoding='utf-8')
+                    subprocess.run([*FLAGS, '-DAHC_VERIFY', 'main.cpp', '-o', exe],
+                                   cwd=self.cwd, check=True)
+                    for depth, width, inp, bits in [
+                            (0, 16, data, ''), (4, 0, data, ''),
+                            (2, 16, data, '01' if minimize else '00'),
+                            (3, 16, data, '010' if minimize else '001'),
+                            (8, 16, '4 0\n9 8 7 6', '00')]:
+                        r = subprocess.run([exe, str(depth), str(width)], input=inp, text=True,
+                                           capture_output=True, timeout=5)
+                        if partial:
+                            self.assertEqual(r.returncode, 0, r.stderr)
+                            self.assertEqual(r.stdout, bits + '\n')
+                            self.assertIn('best_score=partial\n', r.stderr)
+                        else:
+                            self.assertEqual(r.returncode, 1)
+                            self.assertEqual(r.stdout, '')
+                            self.assertIn('no complete solution', r.stderr)
+                    for inp, depth, expected in [
+                            ('0 0', 0, ('', 0)),
+                            (data, 4, ('0100', -8) if minimize else ('0010', 7)),
+                            ('3 1\n-9 -5 -3', 3, ('100', -9) if minimize else ('001', -3))]:
+                        bits, stats = solve(exe, inp, depth, 16)
+                        self.assertEqual((bits, stats['best_score']), expected)
 
     def test_subsequence_legal_best_and_stop(self):
         for name in ('simple', 'action'):
