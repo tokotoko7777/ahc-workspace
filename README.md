@@ -12,7 +12,8 @@ AtCoder Heuristic Contest（AHC）向けの C++ 部品、探索の雛形、練�
 
 | やりたいこと | 開くもの | 直下の `main.cpp` でやること |
 |---|---|---|
-| 自分の解法に 1 つ足す | [全 115 ヘッダの索引](library/README.md) | `.hpp` の全文を先頭に貼り、`Lowlink g(n, edges);` や `Timer timer;` と書く |
+| 自分の解法に 1 つ足す | [全 125 ヘッダの索引](library/README.md) | `.hpp` の全文を先頭に貼り、`Lowlink g(n, edges);` や `Timer timer;` と書く |
+| 通路・巡回・割当などを解く | [NP 困難な最適化 10 問](docs/NP_HARD.md) | 該当するヘッダを 1 本貼り、`solve()` で目的値と解を受け取る |
 | 探索から書き始める | [4 本の汎用雛形](template/README.md) | 空のファイルに 1 本貼り、`Problem` の番号付き TODO を埋めて `#error` を消す |
 | まず動かしてみる | [5 点の経路問題と入力例](examples/route/README.md) | 完成例を 1 本貼り、サンプル入力で実行する |
 
